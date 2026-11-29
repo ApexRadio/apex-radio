@@ -247,8 +247,15 @@ class Traffic:
         name = class_name(c.get("cls", ""))
         secs = int(round(gap))
         if lapping:
-            msg = L_(f"Le leader de ta catégorie arrive pour te prendre un tour, {secs} secondes derrière.",
-                     f"Class leader coming to lap you, {secs} seconds behind.")
+            # sa place dans la catégorie : « leader » seulement si c'est vraiment le P1
+            cp = 1 + sum(1 for o in s.cars if o["c"] == c["c"] and o is not c and 0 < (o.get("p") or 0) < (c.get("p") or 0))
+            who = (c.get("name") or "").split()[-1] if c.get("name") else ""
+            if cp == 1:
+                msg = L_(f"Le leader de ta catégorie arrive pour te prendre un tour, {secs} secondes derrière.",
+                         f"Class leader coming to lap you, {secs} seconds behind.")
+            else:
+                msg = L_(f"P{cp} {who} arrive pour te prendre un tour, {secs} secondes derrière.".replace("  ", " "),
+                         f"P{cp} {who} coming to lap you, {secs} seconds behind.".replace("  ", " "))
         elif len(group) > 1:
             msg = L_(f"{len(group)} {name} arrivent derrière, {secs} secondes. Laisse-les passer proprement.",
                      f"{len(group)} {name} cars coming up behind, {secs} seconds. Let them by cleanly.")

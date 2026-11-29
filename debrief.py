@@ -219,7 +219,7 @@ document.addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(t); ok = true; } catch (_) {
     const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
     try { ok = document.execCommand("copy"); } catch (__) {} a.remove(); }
-  b.textContent = ok ? "✓ """ + L("Copié ! Discord s'ouvre sur le salon chronos : colle-le (Ctrl+V)", "Copied! Discord opens the lap times channel: paste it (Ctrl+V)") + """" : old;
+  b.textContent = ok ? "✓ """ + L("Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)", "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)") + """" : old;
   if (ok) fetch("/api/share/open", { method: "POST", body: JSON.stringify({ kind: "chronos", game: "GAMEID" }) });
   b.classList.toggle("ok", ok); setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 5000);
 });</script>""" + TEAM_JS
@@ -370,7 +370,7 @@ def records_page() -> str:
         best = r.get("best_sectors") or []
         ideal = sum(best) if len(best) == 3 else None
         sec_html = " · ".join(f"S{i + 1} {x:.3f}" for i, x in enumerate(sec)) if sec else ""
-        # message prêt à coller dans le Discord (#chronos-laptimes)
+        # message prêt à coller dans le Discord (forum ⏱️-chronos du jeu, un sujet par circuit)
         share = (f"🏁 {track}{' 🌧️' if wet else ''} · {class_name(cls)}" + (f" · {r.get('car')}" if r.get('car') else "") + f"\n⏱️ {fmt(r.get('lap'))}"
                  + (f"  ({' · '.join(f'S{i + 1} {x:.3f}' for i, x in enumerate(sec))})" if sec else "")
                  + (f"\n🎯 {L('Tour idéal', 'Ideal lap')} {fmt(ideal)}" if ideal else "")
@@ -410,7 +410,7 @@ document.addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(t); ok = true; } catch (_) {
     const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
     try { ok = document.execCommand("copy"); } catch (__) {} a.remove(); }
-  b.textContent = ok ? "✓ """ + L("Copié ! Discord s'ouvre sur le salon chronos : colle-le (Ctrl+V)", "Copied! Discord opens the lap times channel: paste it (Ctrl+V)") + """" : old;
+  b.textContent = ok ? "✓ """ + L("Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)", "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)") + """" : old;
   const g = (b.closest(".rec") || {}).dataset ? b.closest(".rec").dataset.game : "lmu";
   if (ok) fetch("/api/share/open", { method: "POST", body: JSON.stringify({ kind: "chronos", game: g || "lmu" }) });
   b.classList.toggle("ok", ok); setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 5000);

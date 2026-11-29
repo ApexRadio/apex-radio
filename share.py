@@ -21,9 +21,10 @@ from pathlib import Path
 GUILD = "1566786232422236232"           # serveur Discord Apex Radio
 CHANNELS = {                            # salons par jeu (liens donnés par Laurent le 21/11/2026)
     ("lmu", "setups"): "1566787776639406102",
-    ("lmu", "chronos"): "1566787790425825310",
+    ("lmu", "chronos"): "1576552372505673819",      # forum ⏱️-chronos-lmu (un sujet par circuit, depuis le 29/11/2026)
     ("acevo", "setups"): "1573709270241902622",
-    ("acevo", "chronos"): "1573709338793607311",
+    ("acevo", "chronos"): "1576553424101572698",    # forum ⏱️-chronos-ac-evo
+    ("ams2", "chronos"): "1576553465948405780",     # forum ⏱️-chronos-ams2
 }
 WEBHOOK_RX = re.compile(r"^https://(?:ptb\.|canary\.)?(?:discord|discordapp)\.com/api/webhooks/\d+/[\w-]+$")
 
@@ -87,7 +88,7 @@ def copy_file(path: Path) -> bool:
 
 def open_discord(kind: str = "", game: str = "lmu") -> bool:
     """Ouvre le bon salon du serveur Apex Radio (chronos / setups du jeu) dans l'appli Discord, sinon dans le navigateur."""
-    ch = CHANNELS.get((game if game in ("lmu", "acevo") else "lmu", kind))
+    ch = CHANNELS.get((game if game in ("lmu", "acevo", "ams2") else "lmu", kind))
     path = f"{GUILD}/{ch}" if ch else GUILD
     try:
         if sys.platform == "win32":

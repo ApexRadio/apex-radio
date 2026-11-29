@@ -1780,8 +1780,8 @@
    "texte": "Delen op Discord"
   },
   {
-   "fr": "Copié ! Discord s'ouvre sur le salon chronos : colle-le (Ctrl+V)",
-   "en": "Copied! Discord opens the lap times channel: paste it (Ctrl+V)",
+   "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
+   "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
    "ou": "debrief.py:222",
    "texte": ""
   },
@@ -5418,7 +5418,7 @@
   {
    "fr": "Setup",
    "en": "Setup",
-   "ou": "share.py:120",
+   "ou": "share.py:121",
    "texte": ""
   },
   {
@@ -5431,6 +5431,12 @@
    "fr": "acevo",
    "en": "setups",
    "ou": "share.py:25",
+   "texte": ""
+  },
+  {
+   "fr": "ams2",
+   "en": "chronos",
+   "ou": "share.py:27",
    "texte": ""
   },
   {
@@ -9106,11 +9112,5 @@
     "hallo|hoi|goedemorgen|goedendag"
    ]
   }
- ],
- "_anciennes": {
-  "Super tour, {0} seconde de mieux que le précédent !": "Super ronde, {0} seconden sneller dan de vorige!",
-  "Gros tour ! {0} seconde de mieux.": "Dikke ronde! {0} seconden sneller.",
-  "Excellent, tu as gagné {0} seconde sur ce tour.": "Uitstekend, je hebt {0} seconden gevonden deze ronde.",
-  "Dernier tour pour purger la pénalité, rentre au stand à la fin de ce tour !": "Laatste ronde om de straf uit te zitten, box aan het einde van deze ronde!"
- }
+ ]
 }

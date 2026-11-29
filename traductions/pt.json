@@ -1780,8 +1780,8 @@
    "texte": "Compartilhar no Discord"
   },
   {
-   "fr": "Copié ! Discord s'ouvre sur le salon chronos : colle-le (Ctrl+V)",
-   "en": "Copied! Discord opens the lap times channel: paste it (Ctrl+V)",
+   "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
+   "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
    "ou": "debrief.py:222",
    "texte": ""
   },
@@ -5418,7 +5418,7 @@
   {
    "fr": "Setup",
    "en": "Setup",
-   "ou": "share.py:120",
+   "ou": "share.py:121",
    "texte": ""
   },
   {
@@ -5431,6 +5431,12 @@
    "fr": "acevo",
    "en": "setups",
    "ou": "share.py:25",
+   "texte": ""
+  },
+  {
+   "fr": "ams2",
+   "en": "chronos",
+   "ou": "share.py:27",
    "texte": ""
   },
   {
@@ -9106,11 +9112,5 @@
     "oi|ola|bom dia|e ai"
    ]
   }
- ],
- "_anciennes": {
-  "Super tour, {0} seconde de mieux que le précédent !": "Ótima volta, {0} segundos melhor que a anterior!",
-  "Gros tour ! {0} seconde de mieux.": "Voltaço! {0} segundos melhor.",
-  "Excellent, tu as gagné {0} seconde sur ce tour.": "Excelente, você ganhou {0} segundos nesta volta.",
-  "Dernier tour pour purger la pénalité, rentre au stand à la fin de ce tour !": "Última volta para cumprir a punição, box no fim desta volta!"
- }
+ ]
 }

@@ -80,8 +80,8 @@ def _curve(trace) -> dict | None:
 
 APPROACH = 0.06      # on cherche le freinage jusqu'à 6 % de tour avant le virage
 EXIT = 0.04          # et la remise des gaz jusqu'à 4 % après
-GAP = {"course": 120.0}   # s entre deux conseils (en course on parle moins)
-GAP_DEFAULT = 25.0
+GAP = {"course": 240.0}   # s entre deux conseils (en course on parle moins : ~1 tous les 2 tours)
+GAP_DEFAULT = 40.0
 
 
 def _rel(f: float, start: float) -> float:

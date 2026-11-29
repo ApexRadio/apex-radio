@@ -246,7 +246,10 @@ class Traffic:
         self.blue_last = now
         name = class_name(c.get("cls", ""))
         secs = int(round(gap))
+        if lapping and now - getattr(self, "lap_call", -999) < 150:
+            return          # déjà prévenu il y a peu qu'une voiture de ta catégorie te prend un tour : pas en boucle
         if lapping:
+            self.lap_call = now
             # sa place dans la catégorie : « leader » seulement si c'est vraiment le P1
             cp = 1 + sum(1 for o in s.cars if o["c"] == c["c"] and o is not c and 0 < (o.get("p") or 0) < (c.get("p") or 0))
             who = (c.get("name") or "").split()[-1] if c.get("name") else ""

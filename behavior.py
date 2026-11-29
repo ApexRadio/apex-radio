@@ -38,6 +38,43 @@ def set_coach(on) -> None:
 COACH_RACE = True   # « tu perds du temps au virage X » aussi en course (réglage : certains pilotes préfèrent pas)
 
 
+def _merge_notes(notes: list[str]) -> list[str]:
+    """« sous-virage au milieu du virage 5 : barre AR souple » + « … du virage 6 : barre AR souple »
+    -> « sous-virage au milieu des virages 5 et 6 : barre AR souple » (une seule fois chaque conseil)."""
+    import re as _re
+    sep = L(" : ", ": ")
+    groups, order = {}, []
+    for n in notes:
+        what, _, advice = n.partition(sep)
+        m = _re.match(r"^(.*?)\s+(?:du virage|des virages|at turn|at turns|in turn|in turns)\s+([\d ,et&and]+)$", what.strip())
+        if not advice or not m:
+            key = (n, None)
+            if key not in groups:
+                groups[key] = None
+                order.append(key)
+            continue
+        key = (m.group(1), advice)
+        nums = [int(x) for x in _re.findall(r"\d+", m.group(2))]
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key] += [x for x in nums if x not in groups[key]]
+    out = []
+    for key in order:
+        nums = groups[key]
+        if nums is None:
+            out.append(key[0])
+            continue
+        nums = sorted(nums)
+        if len(nums) == 1:
+            where = L(f"du virage {nums[0]}", f"at turn {nums[0]}")
+        else:
+            liste = ", ".join(map(str, nums[:-1]))
+            where = L(f"des virages {liste} et {nums[-1]}", f"at turns {liste} and {nums[-1]}")
+        out.append(f"{key[0]} {where}{sep}{key[1]}")
+    return out
+
+
 def set_coach_race(on) -> None:
     global COACH_RACE
     COACH_RACE = bool(on)
@@ -406,7 +443,10 @@ class Behavior:
                 self.hold_until = self.laps_seen + HOLD_LAPS
                 if k == "bias":
                     self.bias_done = True
-                if self.say:
+                last = getattr(self, "ctrl_said", {}).get(k, -999)
+                self.ctrl_said = getattr(self, "ctrl_said", {})
+                if self.say and now - last > (300 if k == "map" else 120):
+                    self.ctrl_said[k] = now
                     if k == "bias":
                         val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))
                     else:
@@ -677,6 +717,7 @@ class Behavior:
             notes += self.tyre_tips[:2]
         if not notes:
             return None
+        notes = _merge_notes(notes)
         return L("Pour le setup, voici ce que je changerais : ", "For the setup, here's what I'd change: ") + " ; ".join(notes[:4]) \
             + (L(". J'ouvre l'atelier setup avec mes propositions.", ". I'm opening the setup workshop with my suggestions.")
                if self.game == "lmu" else ".")

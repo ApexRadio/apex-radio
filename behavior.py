@@ -445,7 +445,9 @@ class Behavior:
                     self.bias_done = True
                 last = getattr(self, "ctrl_said", {}).get(k, -999)
                 self.ctrl_said = getattr(self, "ctrl_said", {})
-                if self.say and now - last > (300 if k == "map" else 120):
+                # la carto moteur : le pilote sait ce qu'il vient de faire, et LMU la remonte parfois avec du retard
+                # (annonce « passée sur 6 » plusieurs tours après, 29/11) : on la note sans la dire
+                if self.say and k != "map" and now - last > 120:
                     self.ctrl_said[k] = now
                     if k == "bias":
                         val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))

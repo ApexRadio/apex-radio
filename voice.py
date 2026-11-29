@@ -435,6 +435,19 @@ class Voice:
         if r.returncode:
             print(f"  Erreur voix Windows : {r.stderr.strip()[:300]}")
 
+    # Phrases liées à l'instant (« 4 secondes derrière », « voiture arrêtée »…) : sans intérêt si elles arrivent en retard.
+    _INSTANT = re.compile(r"secondes? derri|seconds? behind|arrive derri|coming up behind|prendre un tour|to lap you|"
+                          r"voiture arrêtée|car stopped|drapeau jaune|yellow flag|plus lentes? devant|slower .* ahead|"
+                          r"collé|right behind|dans les roues|on your tail|attaque|défends|defend", re.I)
+
+    def _max_age(self, text: str, prio: int, again: bool) -> float:
+        """Combien de secondes une phrase peut attendre son tour avant de ne plus avoir de sens."""
+        if self._INSTANT.search(text):
+            return 8.0
+        if again:
+            return 15.0                # phrase coupée par le spotter : on la redit seulement si c'est encore frais
+        return 45.0 if prio <= 0 else 25.0   # urgent / réponse à ta question : plus de patience
+
     def _worker(self) -> None:
         self._load()
         self._warm()
@@ -446,6 +459,12 @@ class Voice:
                 self._warm()
             if spot and _t.monotonic() - t0 > 1.2:
                 continue   # info du spotter périmée : on ne la dit pas
+            age = _t.monotonic() - t0
+            if not spot and age > self._max_age(text, prio, again):
+                print(f"  [radio] (trop tard, pas dite après {age:.0f} s) {text}")
+                continue   # elle a trop attendu derrière d'autres phrases : elle ne veut plus rien dire
+            if age > 4 and not spot:
+                print(f"  [radio] (a attendu {age:.0f} s)")
             if not self.enabled and text != getattr(self, "farewell", None):
                 continue                      # radio coupée : seul « Radio coupée » passe encore
             self.farewell = None if text == getattr(self, "farewell", None) else getattr(self, "farewell", None)
@@ -465,7 +484,7 @@ class Voice:
                     self._busy = None
                     if not done and not again:   # coupée par le spotter : on la redit une fois (pas en boucle)
                         self._n += 1
-                        self._q.put((min(prio, 0), self._n, text, _t.monotonic(), False, True))
+                        self._q.put((min(prio, 0), self._n, text, t0, False, True))   # garde son heure d'origine
                 elif self.engine == "Windows":
                     self._speak_windows(spoken(text))
             except Exception as e:

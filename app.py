@@ -85,6 +85,8 @@ class State:
         voices.CHOICE.update(self.radio.cfg.get("voices") or {})      # voix choisie pour chaque langue
         self.voice = Voice()
         self.radio.on_press = self.voice.hush
+        self.radio.on_hold = self.voice.set_hold
+        self.radio.on_warn = lambda t: self.voice.say(t)
         self.workshop = None
         self.beh = None
         self.demo = False

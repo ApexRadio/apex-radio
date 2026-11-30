@@ -242,9 +242,28 @@ class Radio:
         if getattr(self, "asr_model", None) != want and not getattr(self, "asr_loading", False):
             threading.Thread(target=self._load_whisper, daemon=True).start()
 
+    def _check_clip(self, audio) -> None:
+        """Micro qui sature (son écrêté à 100 %) : la reconnaissance se trompe beaucoup plus. On prévient, une fois."""
+        try:
+            import numpy as np
+            sat = float((np.abs(audio) > 0.985).mean()) if len(audio) else 0.0
+        except Exception:
+            return
+        if sat > 0.003:
+            self.clips_sat = getattr(self, "clips_sat", 0) + 1
+            print(f"  Micro saturé : {sat * 100:.1f} % du son écrêté")
+            if self.clips_sat == 2 and getattr(self, "on_warn", None):   # 2 fois : ce n'est pas un hasard
+                self.on_warn(L("Ton micro sature, je te comprends moins bien. Baisse son volume dans Windows, "
+                               "Paramètres, Son, Entrée.",
+                               "Your mic is clipping, I understand you less well. Lower its volume in Windows, "
+                               "Settings, Sound, Input."))
+
     def transcribe(self, audio) -> str:
         try:
             import numpy as np
+            self._check_clip(audio)
+            # (essayé le 30/11 sur 30 vraies questions : couper les silences et beam 1 ne gagnent que 3 à 5 % de temps
+            #  mais font plus d'erreurs — « P1 » compris « PA ». Le temps perdu en course vient du processeur partagé.)
             peak = float(np.max(np.abs(audio))) if len(audio) else 0.0
             if 0.005 < peak < 0.5:
                 audio = (audio * (0.7 / peak)).astype(audio.dtype)   # micro trop bas : on remonte le volume
@@ -376,6 +395,10 @@ class Radio:
             import traceback; traceback.print_exc()
             self.state = "erreur"
             self.detail = repr(e)
+        finally:
+            hold = getattr(self, "on_hold", None)
+            if hold:
+                hold(False)         # l'ingé peut reparler (sa réponse passe en premier)
 
     # ------------------------------------------------------------- bouton
     def _init_pygame(self) -> bool:
@@ -578,6 +601,9 @@ class Radio:
                         hush = getattr(self, "on_press", None)
                         if hush:
                             hush()          # l'ingé se tait quand le pilote prend la parole
+                        hold = getattr(self, "on_hold", None)
+                        if hold:
+                            hold(True)      # et ne prépare plus de phrase tant qu'il écoute / comprend
                         self._start_rec()
                         self._rec_t0 = time.time()
                         self._bip()

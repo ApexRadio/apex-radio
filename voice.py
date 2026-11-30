@@ -305,6 +305,12 @@ class Voice:
         except queue.Empty:
             pass
 
+    hold = 0.0     # ≠ 0 : le pilote parle ou Apex analyse sa phrase (heure du début) — pas de nouvelle voix
+
+    def set_hold(self, on: bool) -> None:
+        import time as _t
+        self.hold = _t.monotonic() if on else 0.0
+
     def hush(self) -> None:
         """Le pilote reprend la parole : on coupe la phrase en cours et on oublie celles en attente."""
         import time as _t
@@ -454,6 +460,12 @@ class Voice:
         while True:
             prio, _, text, t0, spot, again = self._q.get()
             import time as _t
+            if self.hold and not spot and _t.monotonic() - self.hold < 40:
+                # le pilote parle / Apex comprend sa phrase : on ne prépare pas de voix pendant ce temps (le processeur
+                # va à la reconnaissance). Le spotter, lui, passe toujours. Les phrases trop vieilles seront jetées après.
+                self._q.put((prio, _, text, t0, spot, again))
+                _t.sleep(0.15)
+                continue
             if self.loaded != (voice_lang(), current_id()):   # langue ou voix changée : on charge l'autre voix
                 self._load()
                 self._warm()

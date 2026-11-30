@@ -8,6 +8,7 @@ données de course. Plusieurs sujets dans la même phrase = plusieurs réponses.
 from __future__ import annotations
 
 import re
+import time
 import i18n
 import unicodedata
 
@@ -491,7 +492,7 @@ TOPICS = [
     (r"stand|\bbox|arret|rentr|\bpit|ravitaill|strateg|\bstop\b|come in", pit),
     (r"pneu|pner|peneu|pneumatique|gomme|usure|pression|crev|\betat (des?|de mes|d) ?(neu|peu|pne|ne|nu|beu|meu)\w*|\bpneus?\b|\bdes p?neus?\b|\betat d(u|e|es)\b(?!.*(voiture|caisse|carrosserie|course|jeu de la))|\btyre|\btire|rubber|\bwear|\bpressure", tyres),
     (r"ecart|devant|derriere|\bgap|attaque|rattrap|revient|remont|rapproch|monte fort|montant fort|ahead|behind|in front|catching|closing", gaps),
-    (r"repar(?!ti)|degat|degare|dommage|abime|casse|etat (de |d |est )?(la|ma) (voiture|caisse|bagnole)|(voiture|caisse|bagnole) (est )?(en|dans) quel etat|comment (va|est) (la|ma) (voiture|caisse)|damage|repair", repairs),
+    (r"(?<!p)repar(?!ti)|degat|degare|dommage|abime|casse|etat (de |d |est )?(la|ma) (voiture|caisse|bagnole)|(voiture|caisse|bagnole) (est )?(en|dans) quel etat|comment (va|est) (la|ma) (voiture|caisse)|damage|repair", repairs),
     (r"position|place|classement|placement|cassement|quelle p\b|combien ?t?i?eme|combien siam|combien.*(je suis|suis je)|je suis ou\b|where am i|what p\b", position),
     (r"meteo|pluie|pleut|pleuvoir|mouill|humid|sec\b|temperature (de la piste|piste|de l air|exterieur)|nuage|quel temps|temps qu il fait|temps il fait|sous la pluie|a la pluie|qualif|calif|weather|\brain|\bwet\b|\bdry\b|cloud", weather),
     (r"chrono|dernier tour|meilleur tour|temps au tour|mon tour|rythme|tourne en|je tourne|lap time|last lap|best lap|\bpace\b", laptimes),
@@ -1248,6 +1249,71 @@ def rival(t: str, s: Snapshot) -> str | None:
     return " ".join(parts)
 
 
+# Erreurs de reconnaissance vues dans les vraies questions des joueurs (dossier questions, 30/11/2026) :
+# ce que Whisper entend -> ce que le pilote a dit. Appliqué au texte normalisé (minuscules, sans accents).
+FIXES = [
+    (r"\bcommencons mes pneus\b|\bcomment son mes pneus\b|\bcomment sont les pneus\b", "comment sont mes pneus"),
+    (r"\b(et )?t as des pneus\b|\betat de pneus?\b|\bles etats des pneus\b", "etat des pneus"),
+    (r"\bon (ne )?repart pas\b", "on ne repare pas"),
+    (r"\b(reostande?|reostante|reaustande?|rheostat)\b", "arret au stand"),
+    (r"\bassez descendre\b|\bassez de sang\b", "assez d essence"),
+    (r"\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\b", "\\1 p1"),
+    # « répare » entendu à la place de « prépare » quand il s'agit d'essence / de l'arrêt (on ne répare pas l'essence)
+    (r"\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\d+ litres?)\b",
+     "prepare\\2 \\3\\4"),
+    (r"\bprepare( moi)? le plan\b", "prepare\\1 le plein"),
+    (r"\bpenalite d ete\b", "penalite"),
+]
+
+
+def fix_mishearing(t: str) -> str:
+    for pat, rep in FIXES:
+        t = re.sub(pat, rep, t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# Pour retrouver la question la plus proche quand rien ne correspond (« et ça dipne »…) : quelques phrases types par sujet.
+CANON = [
+    ("comment sont mes pneus", "tyres"), ("etat des pneus", "tyres"), ("usure des pneus", "tyres"),
+    ("combien d essence", "fuel"), ("il me reste combien d essence", "fuel"), ("assez d essence pour finir", "to_finish"),
+    ("quand est ce que je rentre au stand", "pit"), ("a quel tour je m arrete", "pit"), ("prepare l arret au stand", "pit"),
+    ("les ecarts", "gaps"), ("ecart devant", "gaps"), ("ecart derriere", "gaps"),
+    ("ma position", "position"), ("je suis combien", "position"),
+    ("est ce que j ai des degats", "repairs"), ("les degats", "repairs"),
+    ("la meteo", "weather"), ("il va pleuvoir", "weather"),
+    ("mes temps au tour", "laptimes"), ("mon meilleur tour", "record"),
+    ("dans quel secteur je perds du temps", "sectors"), ("mes freins", "brakes"),
+]
+
+
+STOP_WORDS = {"et", "est", "ce", "c", "que", "qu", "j", "je", "tu", "t", "le", "la", "les", "l", "de", "des", "du", "d",
+              "mes", "ma", "mon", "a", "au", "en", "il", "me", "ai", "as", "un", "une", "on", "pour", "quand", "combien"}
+
+
+def closest_topic(t: str) -> tuple[str | None, float]:
+    """La question type la plus proche (mots et lettres), avec un score de 0 à 1."""
+    import difflib
+    best, score = None, 0.0
+    for phrase, topic in CANON:
+        r = difflib.SequenceMatcher(None, t, phrase).ratio()
+        if r > score:
+            best, score = topic, r
+    return best, score
+
+
+def _log_unclear(raw: str, t: str) -> None:
+    """Garde les phrases non comprises (sur le PC seulement) pour ajouter les façons de dire des joueurs."""
+    print(f"  [pas compris] {raw}")
+    try:
+        from paths import LOCAL
+        d = LOCAL / "questions"
+        d.mkdir(parents=True, exist_ok=True)
+        with open(d / "pas_compris.txt", "a", encoding="utf-8") as f:
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M')}\t{raw}\n")
+    except Exception:
+        pass
+
+
 def answer(text: str, s: Snapshot, p: Plan) -> str:
     global LAST_TEXT
     text = i18n.understand(text)   # autres langues : leurs tournures deviennent la question française
@@ -1257,6 +1323,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     t = _norm(text).strip()
     if not t:
         return L("Je n'ai rien entendu, répète.", "I didn't hear anything, say again.")
+    if not i18n.en():
+        t = fix_mishearing(t)
     # un seul mot souvent mal compris par la reconnaissance (« écart » → « et car », « écard », « les cartes »…)
     if len(t.split()) <= 3 and re.fullmatch(r"\s*(les? |l |des |et |eh |e )?(e ?)?(c|k)ar(t|d|re|te)?s?( [a-z]+)?\s*", t) \
             and not re.search(r"essence|carbu|carros|carte des|carto", t) and _wanted_place(t) is None:
@@ -1339,12 +1407,29 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
                 continue
             if fn in (fuel, energy, pit, laps) and any(r[0] is to_finish for r in replies):
                 continue
+            if fn in (fuel, energy, pit, laps, repairs) and any(r[0] is penalty for r in replies):
+                continue
             replies.append((fn, fn(s, p)))
     if not replies and not said:
+        topic, score = closest_topic(t)
+        fn = globals().get(topic) if topic else None
+        if fn and score >= 0.72:
+            return fn(s, p)                      # presque la même phrase qu'une question connue
+        _log_unclear(text, t)
         # longue phrase sans question claire (tu parlais peut-être à quelqu'un d'autre) : on demande de répéter
         if len(t.split()) > 9:
             return L("Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
                      "I didn't get your question. Ask me in one short sentence.")
-        # phrase courte : on donne le point complet
-        return L("Pas sûr d'avoir compris, voilà le point. ", "Not sure I got that, here's the update. ") + status(s, p)
+        shared = set(t.split()) & {w for ph, tp in CANON if tp == topic for w in ph.split()} - STOP_WORDS
+        if fn and score >= 0.55 and shared:
+            names = {"tyres": ("Les pneus ?", "Tyres?"), "fuel": ("L'essence ?", "Fuel?"), "to_finish": ("L'essence pour finir ?", "Fuel to the end?"),
+                     "pit": ("L'arrêt au stand ?", "The pit stop?"), "gaps": ("Les écarts ?", "The gaps?"),
+                     "position": ("Ta position ?", "Your position?"), "repairs": ("Les dégâts ?", "Damage?"),
+                     "weather": ("La météo ?", "The weather?"), "laptimes": ("Tes temps ?", "Your lap times?"),
+                     "record": ("Ton record ?", "Your best lap?"), "sectors": ("Les secteurs ?", "Sectors?"),
+                     "brakes": ("Les freins ?", "Brakes?")}
+            fr, en = names.get(topic, ("", ""))
+            return L(f"Pas sûr d'avoir compris. {fr} Répète-moi.", f"Not sure I got that. {en} Say again.")
+        # phrase courte incomprise : une demande courte (le point complet prenait 10 s de radio pour rien)
+        return L("Pas compris, répète ?", "Didn't get that, say again?")
     return " ".join(said + [r[1] for r in replies[:3]])

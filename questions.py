@@ -1261,7 +1261,8 @@ FIXES = [
     # « répare » entendu à la place de « prépare » quand il s'agit d'essence / de l'arrêt (on ne répare pas l'essence)
     (r"\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\d+ litres?)\b",
      "prepare\\2 \\3\\4"),
-    (r"\bprepare( moi)? le plan\b", "prepare\\1 le plein"),
+    (r"\bprepare( moi)? le (plan|plein)( au stand)?\b", "prepare l arret au stand"),
+    (r"^mes temps$", "mes temps au tour"),
     (r"\bpenalite d ete\b", "penalite"),
 ]
 

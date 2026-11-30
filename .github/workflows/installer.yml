@@ -48,12 +48,12 @@ jobs:
           build\app\python\python.exe get-pip.py --no-warn-script-location
           build\app\python\python.exe -m pip install --no-warn-script-location setuptools wheel
           build\app\python\python.exe -m pip install --no-warn-script-location -r requirements.txt
-          build\app\python\python.exe -c "import piper, faster_whisper, sounddevice, pygame, pystray, PIL, webview; print('composants OK')"
+          build\app\python\python.exe -c "import piper, faster_whisper, sounddevice, pygame, pystray, PIL, webview, vosk; print('composants OK')"
 
       - name: Test de démarrage (import de l'appli)
         shell: pwsh
         working-directory: build\app
-        run: python\python.exe -c "import phrases, strategy, questions, laptimes, behavior, setups, tactics, alerts, debrief, i18n, updates, desktop, pystray; print('appli OK')"
+        run: python\python.exe -c "import phrases, strategy, questions, laptimes, behavior, setups, tactics, alerts, debrief, i18n, updates, desktop, pystray, quickcmd; print('appli OK')"
 
       - name: Test de la fenêtre intégrée (WebView2)
         shell: pwsh

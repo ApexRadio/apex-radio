@@ -189,6 +189,11 @@ class Radio:
     # ------------------------------------------------------------- whisper
     def _load_whisper(self) -> None:
         try:
+            from quickcmd import QUICK
+            QUICK.load(i18n.LANG)        # le petit moteur des commandes rapides se prépare en même temps
+        except Exception:
+            pass
+        try:
             from faster_whisper import WhisperModel
             model = "medium" if self.cfg.get("asr") == "precise" else WHISPER_MODEL
             self.asr_loading = True
@@ -259,6 +264,16 @@ class Radio:
                                "Settings, Sound, Input."))
 
     def transcribe(self, audio) -> str:
+        try:
+            from quickcmd import QUICK
+            QUICK.load(i18n.LANG)                    # 1re fois : charge le petit modèle en arrière-plan
+            q = QUICK.recognize(audio, i18n.LANG)
+            if q:
+                print("  (commande rapide reconnue)")
+                self._keep_clip(audio, q)
+                return q                             # une question connue, comprise en ~0,1 s
+        except Exception:
+            pass
         try:
             import numpy as np
             self._check_clip(audio)

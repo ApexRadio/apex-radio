@@ -10,6 +10,12 @@ case "$file" in
   *.py) ;;
   *) exit 0 ;;
 esac
+# only files of this project (Claude may edit files elsewhere, e.g. another repo)
+proj=$(pwd -P)
+case "$file" in
+  "$proj"/*|"$PWD"/*) ;;
+  *) exit 0 ;;
+esac
 case "$file" in
   */vendor/*|*/.venv/*) exit 0 ;;
 esac

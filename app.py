@@ -389,6 +389,7 @@ def loop(state: State, demo: bool) -> None:
                         print(f"  Pneus °C (AVG/AVD/ARG/ARD) surface {r(sn.tyre_surface_temp)} · couche {r(sn.tyre_inner_temp)}"
                               f" · carcasse {r(sn.tyre_carcass_temp)} · idéal {sn.tyre_opt:.0f} · freins {r(sn.brake_temp)}")
                     n_ok, t_rate = 0, time.monotonic()
+                sys.modules["behavior"].VEHICLE = state.snap.car or ""
                 beh.feed(m)
                 reflap.feed(m, state.snap, say)
                 k += 1

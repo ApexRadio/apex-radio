@@ -612,6 +612,13 @@ class Workshop:
     # ----------------------------------------------------------- crans
     def _step(self, setup: Setup, section: str, key: str, delta: int):
         """Index + delta, avec l'affichage attendu si on l'a déjà vu dans un de tes fichiers."""
+        try:
+            import driverlimits as dl
+            pname = dl.from_setup(section, key)
+            if pname and dl.blocked(setup.vehicle or "", pname):
+                return None        # le pilote a dit que ce réglage était déjà au bout sur cette voiture
+        except Exception:
+            pass
         cur = setup.get(section, key)
         if cur is None:
             return None

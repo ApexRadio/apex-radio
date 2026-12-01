@@ -1326,6 +1326,20 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return L("Je n'ai rien entendu, répète.", "I didn't hear anything, say again.")
     if not i18n.en():
         t = fix_mishearing(t)
+    # « le carrossage avant est déjà au minimum » : on le retient et on arrête de le proposer
+    if re.search(r"\b(deja|suis|est|sommes|on est|c est|already|i m|it s)\b", t):
+        try:
+            import driverlimits as dl
+            import behavior as _bh
+            got = dl.parse(t, _bh.LAST_PARAM)
+        except Exception:
+            got = None
+        if got:
+            param, side = got
+            dl.remember(getattr(s, "car", "") or "", param, side)
+            mot = {"min": L("au minimum", "at minimum"), "max": L("au maximum", "at maximum")}.get(side, L("au bout", "at its limit"))
+            return L(f"Bien noté, {dl.say_name(param)} est déjà {mot}. Je ne te le propose plus sur cette voiture.",
+                     f"Copy, {dl.say_name(param, False)} is already {mot}. I won't suggest it again on this car.")
     # un seul mot souvent mal compris par la reconnaissance (« écart » → « et car », « écard », « les cartes »…)
     if len(t.split()) <= 3 and re.fullmatch(r"\s*(les? |l |des |et |eh |e )?(e ?)?(c|k)ar(t|d|re|te)?s?( [a-z]+)?\s*", t) \
             and not re.search(r"essence|carbu|carros|carte des|carto", t) and _wanted_place(t) is None:

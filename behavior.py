@@ -12,6 +12,7 @@ Un problème n'est annoncé que s'il revient sur 2 des 3 derniers tours.
 
 from __future__ import annotations
 
+import re
 import threading
 import time
 
@@ -155,11 +156,41 @@ def _tip(k: str, w: str) -> str:
     return L(TIPS[(k, w)], TIPS_EN[(k, w)])
 
 
+VEHICLE = ""          # voiture en cours (pour les réglages que le pilote dit déjà au bout)
+LAST_PARAM = None     # dernier réglage conseillé à la radio (« je suis déjà au mini » s'y rapporte)
+
+# conseil garage -> (réglage, bout qui l'empêche)
+_GARAGE_PARAM = [("barre antiroulis avant plus souple", "arb_f", ("min", "bout")),
+                 ("barre antiroulis arrière plus souple", "arb_r", ("min", "bout")),
+                 ("cran d'aileron arrière", "wing", ("max", "bout")),
+                 ("front anti-roll bar softer", "arb_f", ("min", "bout")),
+                 ("rear anti-roll bar softer", "arb_r", ("min", "bout"))]
+
+
+def _drop_blocked(text: str) -> str:
+    """Retire d'un conseil garage ce que le pilote a dit impossible (« la barre avant est déjà au minimum »)."""
+    global LAST_PARAM
+    try:
+        import driverlimits as dl
+    except Exception:
+        return text
+    parts = [x.strip() for x in re.split(r",? ou |, or ", text) if x.strip()]
+    keep = []
+    for part in parts:
+        hit = next(((pname, sides) for sub, pname, sides in _GARAGE_PARAM if sub in part), None)
+        if hit and dl.blocked(VEHICLE, hit[0]) in hit[1]:
+            continue
+        if hit:
+            LAST_PARAM = hit[0]
+        keep.append(part)
+    return L(" ou ", " or ").join(keep)
+
+
 def _garage(k: str, w) -> str:
     fr = GARAGE_TIPS.get((k, w)) or GARAGE_TIPS.get((k, None)) or ""
     if not fr:
         return ""
-    return L(fr, GARAGE_TIPS_EN.get((k, w)) or fr)
+    return _drop_blocked(L(fr, GARAGE_TIPS_EN.get((k, w)) or fr))
 
 
 def _in_car(k: str, w: str) -> bool:
@@ -608,6 +639,17 @@ class Behavior:
                 findings.append(("pressure_down", i))
             elif edges - mid > 6:
                 findings.append(("pressure_up", i))
+        try:
+            import driverlimits as dl
+            def _ok(kind, i):
+                pname = "camber_" + ("f" if i < 2 else "r") if kind.startswith("camber") else None
+                if not pname:
+                    return True
+                bl = dl.blocked(VEHICLE, pname)
+                return not ((kind == "camber_less" and bl in ("min", "bout")) or (kind == "camber_more" and bl in ("max", "bout")))
+            findings = [f for f in findings if _ok(*f)]
+        except Exception:
+            pass
         self.tyre_findings = findings
         # texte : on regroupe avant / arrière quand les deux côtés disent la même chose
         TXT = {
@@ -638,6 +680,12 @@ class Behavior:
         said, when = self.tyre_said
         if self.say and key and said is None and self.laps_seen - self.last_say >= 1:
             self.tyre_said = (key, self.laps_seen)
+            global LAST_PARAM
+            k0, i0 = findings[0] if findings else (None, 0)
+            if k0 and k0.startswith("camber"):
+                LAST_PARAM = "camber_" + ("f" if i0 < 2 else "r")
+            elif k0 and k0.startswith("pressure"):
+                LAST_PARAM = "press_" + ("f" if i0 < 2 else "r")
             self.say(None, L("Côté pneus : ", "Tyres: ") + " ; ".join(self.tyre_tips[:2])
                      + L(". C'est pour le garage, je te le rappelle après la course.", ". That's for the garage, I'll remind you after the race."))
 
@@ -717,6 +765,17 @@ class Behavior:
                 if g and not any(i["text"] in n for n in notes):
                     notes.append(f"{i['text']}{L(' : ', ': ')}{g}")
             notes += self.tyre_tips[:2]
+        sep = L(" : ", ": ")
+        clean = []
+        for n in notes:                 # un réglage dit « déjà au bout » entre-temps : on ne le repropose pas
+            what, _, adv = n.partition(sep)
+            if adv:
+                adv = _drop_blocked(adv)
+                if not adv:
+                    continue
+                n = f"{what}{sep}{adv}"
+            clean.append(n)
+        notes = clean
         if not notes:
             return None
         notes = _merge_notes(notes)

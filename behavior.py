@@ -158,6 +158,7 @@ def _tip(k: str, w: str) -> str:
 
 VEHICLE = ""          # voiture en cours (pour les réglages que le pilote dit déjà au bout)
 LAST_PARAM = None     # dernier réglage conseillé à la radio (« je suis déjà au mini » s'y rapporte)
+CAN_TYRE = None       # branché par app.py : atelier.can_tyre(kind, roue) -> le réglage n'est-il pas déjà au bout ?
 
 # conseil garage -> (réglage, bout qui l'empêche)
 _GARAGE_PARAM = [("barre antiroulis avant plus souple", "arb_f", ("min", "bout")),
@@ -644,9 +645,11 @@ class Behavior:
             def _ok(kind, i):
                 pname = "camber_" + ("f" if i < 2 else "r") if kind.startswith("camber") else None
                 if not pname:
-                    return True
+                    return CAN_TYRE is None or CAN_TYRE(kind, i)
                 bl = dl.blocked(VEHICLE, pname)
-                return not ((kind == "camber_less" and bl in ("min", "bout")) or (kind == "camber_more" and bl in ("max", "bout")))
+                if (kind == "camber_less" and bl in ("min", "bout")) or (kind == "camber_more" and bl in ("max", "bout")):
+                    return False
+                return CAN_TYRE is None or CAN_TYRE(kind, i)
             findings = [f for f in findings if _ok(*f)]
         except Exception:
             pass

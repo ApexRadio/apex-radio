@@ -606,8 +606,27 @@ class Workshop:
             return None
         had = bool(st["current"])
         self.select(track, folder, file)
+        try:
+            self.loaded = Setup(self.dir / folder / file)
+        except Exception:
+            self.loaded = None
         print(f"  Setup chargé dans LMU détecté : {file}")
         return file if had else None   # 1re détection : l'analyse en cours porte déjà sur ce setup, on la garde
+
+    def can_tyre(self, kind: str, i: int) -> bool:
+        """Le conseil pneu (« un peu moins de carrossage » sur la roue i) est-il encore possible avec le setup chargé ?
+        Faux si le réglage est déjà au bout (limites du garage LMU, butée apprise, ou le pilote l'a dit)."""
+        s = getattr(self, "loaded", None)
+        if s is None:
+            return True                       # setup inconnu : on garde le conseil
+        sec = WHEEL_SECTIONS[i]
+        if kind in ("camber_less", "camber_more"):
+            d = self._direction(s, sec, "CamberSetting", +1)
+            return self._step(s, sec, "CamberSetting", d if kind == "camber_less" else -d) is not None
+        if kind in ("pressure_down", "pressure_up"):
+            d = self._direction(s, sec, "PressureSetting", +1)
+            return self._step(s, sec, "PressureSetting", -d if kind == "pressure_down" else d) is not None
+        return True
 
     # ----------------------------------------------------------- crans
     def _step(self, setup: Setup, section: str, key: str, delta: int):

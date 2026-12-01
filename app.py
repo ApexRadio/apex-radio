@@ -363,6 +363,11 @@ def loop(state: State, demo: bool) -> None:
         state.workshop.car_class = state.radio.cfg.get("last_car_class", "")
         state.workshop.car = state.radio.cfg.get("last_car", "")
     state.workshop.scan(force=True)
+    try:
+        import behavior as _bh_mod
+        _bh_mod.CAN_TYRE = lambda kind, i: state.workshop.can_tyre(kind, i)   # pas de conseil pneu impossible
+    except Exception:
+        pass
     print(f"  Setups LMU : {state.workshop.dir} ({'trouvé' if state.workshop.ok() else 'introuvable'})")
     if state.workshop.ok():   # touches LMU du joueur, pour les commandes voiture du Stream Deck
         try:

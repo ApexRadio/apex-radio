@@ -1,7 +1,6 @@
 name: CI
 
-# Every push and pull request: version checks, ruff (lint + format) and tests.
-# Ruff only warns for now: its problems show as annotations on the pull request, without failing the build.
+# Lint, format and tests on every push and pull request. Same checks as `just lci` on a dev machine.
 on:
   push:
   pull_request:
@@ -29,16 +28,5 @@ jobs:
       - name: Install
         run: just install
 
-      - name: Version and requirements
-        run: just check-version check-requirements
-
-      - name: Ruff lint (warning only)
-        continue-on-error: true
-        run: uv run ruff check --output-format github .
-
-      - name: Ruff format (warning only)
-        continue-on-error: true
-        run: uv run ruff format --check .
-
-      - name: Tests
-        run: just test
+      - name: Local CI (version, requirements, lint, format, tests)
+        run: just lci

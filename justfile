@@ -40,12 +40,9 @@ fix:
 test *args:
     uv run pytest {{ args }}
 
-# Local CI: everything the CI job checks, in the same order. Ruff only warns for now (not blocking yet).
-lci: check-version check-requirements
-    -just lint
-    -just fmt-check
-    just test
-    @echo "✓ local CI passed (ruff warnings above are not blocking yet)"
+# Local CI: everything the CI job checks, in the same order
+lci: check-version check-requirements lint fmt-check test
+    @echo "✓ local CI passed"
 
 # VERSION, pyproject.toml, CHANGELOG.md and installer/release-notes.md agree on the version
 check-version:

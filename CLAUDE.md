@@ -63,11 +63,12 @@ Créateur : Laurent (pseudo lolotuner), francophone : **réponds-lui en françai
   `just test`, `just lint`, `just fmt`, `just lci` (comme la CI), `just demo` (course simulée, sans le jeu).
 - Dépendances : dans `pyproject.toml` ET `requirements.txt` (lu par l'installateur Windows) ; `just check-requirements` vérifie.
   Après un changement : `uv lock`. Version : `just bump X.Y.Z` (VERSION + pyproject), `just check-version` vérifie CHANGELOG et release-notes.
-- CI : `.github/workflows/ci.yml` à chaque push : vérifications de version, tests, et ruff (lint + format) qui pour
-  l'instant prévient sans bloquer.
+- CI : `.github/workflows/ci.yml` lance `just lci` à chaque push (ruff bloquant). Les hooks Claude (`.claude/`) formatent
+  chaque fichier Python modifié et lancent lint + tests avant la fin d'un tour.
+- `git blame` : `git config blame.ignoreRevsFile .git-blame-ignore-revs` une fois, pour sauter le commit de formatage.
 - Tests dans `tests/` (pytest). Les modules ne doivent pas importer au niveau du fichier les grosses bibliothèques
   (piper, faster_whisper, vosk, webview, pystray) : `tests/test_imports.py` le vérifie, et la CI tourne sous Linux sans le jeu.
-- Terminé = `just lci` passe sans nouvel avertissement ruff, une ligne dans CHANGELOG.md si l'utilisateur le voit, et un test pour toute logique nouvelle ou corrigée.
+- Terminé = `just lci` passe, une ligne dans CHANGELOG.md si l'utilisateur le voit, et un test pour toute logique nouvelle ou corrigée.
 - Commits : titre court (moins de 72 caractères), le détail dans le corps du message.
 - État en cours, branches, reste à faire : `STATUS.md` (à tenir à jour, daté).
 - Laurent lance l'appli INSTALLÉE (`%LOCALAPPDATA%\Programs\Apex Radio`), pas IngenieurCourse : pour un essai, copier les

@@ -1,5 +1,6 @@
 """Logos du paquet Microsoft Store, dessinés à partir de apex.ico (Pillow).
 Usage : python make_assets.py <apex.ico> <dossier de sortie>"""
+
 import sys
 from pathlib import Path
 from PIL import Image
@@ -11,11 +12,13 @@ sizes = getattr(ico, "info", {}).get("sizes") or [ico.size]
 ico.size = max(sizes)
 logo = ico.convert("RGBA")
 
+
 def square(n, pad=0.0):
     im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
     k = int(n * (1 - 2 * pad))
     im.alpha_composite(logo.resize((k, k), Image.LANCZOS), ((n - k) // 2, (n - k) // 2))
     return im
+
 
 # fichiers sans qualificatif d'échelle : pas besoin de resources.pri (makepri), le manifeste les trouve tels quels
 for name, n, pad in (("Square44x44Logo", 44, 0.0), ("Square150x150Logo", 150, 0.12), ("StoreLogo", 50, 0.0)):

@@ -14,10 +14,10 @@ DEFAULT = {
     "chrono": {"essais": True, "qualif": True, "course": False},
     # écarts avec devant / derrière en course : "chaque" tour, "normal" (de temps en temps), "demande" (jamais tout seul)
     "ecarts": "normal",
-    "jaunes": True,          # drapeaux jaunes devant toi
-    "jaunes_leves": False,   # « drapeaux jaunes levés » : coupé par défaut (info en trop selon les joueurs, 28/11)
-    "trafic": True,          # « GT3 plus lente devant, tu la rattrapes dans 20 s » (multiclasse)
-    "bip": True,             # petit bip quand on appuie sur le bouton radio
+    "jaunes": True,  # drapeaux jaunes devant toi
+    "jaunes_leves": False,  # « drapeaux jaunes levés » : coupé par défaut (info en trop selon les joueurs, 28/11)
+    "trafic": True,  # « GT3 plus lente devant, tu la rattrapes dans 20 s » (multiclasse)
+    "bip": True,  # petit bip quand on appuie sur le bouton radio
 }
 
 CFG: dict = {}
@@ -41,7 +41,7 @@ def load(saved: dict | None) -> dict:
 
 
 def _sess(session: str) -> str:
-    return session if session in SESSIONS else "essais"     # warm-up et séances inconnues = essais
+    return session if session in SESSIONS else "essais"  # warm-up et séances inconnues = essais
 
 
 def chrono(session: str) -> bool:

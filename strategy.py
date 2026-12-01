@@ -10,20 +10,19 @@ Moteur de stratégie : transforme les données de course en décisions d'ingéni
 from __future__ import annotations
 
 import math
-import random
 import statistics
 from collections import deque
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from telemetry import Snapshot
 from i18n import L, dec
 from phrases import pick, dress
 
 ENERGY_MARGIN_LAPS = 1.0  # marge pour l'énergie virtuelle au stand (en tours)
-MARGIN_LAPS = 0.5        # marge de sécurité en tours d'essence / énergie (quantité à mettre, arrêts nécessaires)
-BOX_RESERVE = 0.2        # réserve gardée en arrivant au stand : on roule jusqu'au dernier tour possible
-TYRE_LIMIT = 0.30        # on considère un pneu à changer sous 30 % restant
-AVG_OVER = 5             # moyenne sur les 5 derniers tours propres
+MARGIN_LAPS = 0.5  # marge de sécurité en tours d'essence / énergie (quantité à mettre, arrêts nécessaires)
+BOX_RESERVE = 0.2  # réserve gardée en arrivant au stand : on roule jusqu'au dernier tour possible
+TYRE_LIMIT = 0.30  # on considère un pneu à changer sous 30 % restant
+AVG_OVER = 5  # moyenne sur les 5 derniers tours propres
 
 
 def lift_hint(tmap) -> str:
@@ -46,40 +45,44 @@ def lift_hint(tmap) -> str:
         return generic
     ids = [cid for g, cid in top if g >= 0.6 * top[0][0]]
     import cornernames
+
     names_fr = [cornernames.rename(f"au virage {i}") for i in ids]
     names_en = [cornernames.rename(f"into turn {i}") for i in ids]
     if len(ids) == 1:
-        return L(f"Lève le pied un peu plus tôt {names_fr[0]}, au bout de la grande ligne droite.",
-                 f"Lift a bit earlier {names_en[0]}, at the end of the long straight.")
-    return L(f"Lève le pied un peu plus tôt {names_fr[0]} et {names_fr[1]}, au bout des lignes droites.",
-             f"Lift a bit earlier {names_en[0]} and {names_en[1]}, at the end of the straights.")
+        return L(
+            f"Lève le pied un peu plus tôt {names_fr[0]}, au bout de la grande ligne droite.",
+            f"Lift a bit earlier {names_en[0]}, at the end of the long straight.",
+        )
+    return L(
+        f"Lève le pied un peu plus tôt {names_fr[0]} et {names_fr[1]}, au bout des lignes droites.",
+        f"Lift a bit earlier {names_en[0]} and {names_en[1]}, at the end of the straights.",
+    )
 
 
 @dataclass
-
 class Plan:
-    ready: bool = False                 # assez de tours pour calculer
+    ready: bool = False  # assez de tours pour calculer
     fuel_per_lap: float | None = None
     energy_per_lap: float | None = None
     avg_lap: float | None = None
     laps_to_finish: float | None = None
-    range_laps: float | None = None     # autonomie (min essence / énergie)
-    limited_by: str = ""                # "essence" ou "énergie"
+    range_laps: float | None = None  # autonomie (min essence / énergie)
+    limited_by: str = ""  # "essence" ou "énergie"
     stops_needed: int | None = None
-    box_lap: int | None = None          # rentrer à la fin de ce tour
+    box_lap: int | None = None  # rentrer à la fin de ce tour
     laps_until_box: int | None = None
     fuel_to_add: float | None = None
     energy_target: float | None = None  # niveau d'énergie à viser au stand (0..1)
     change_tyres: bool | None = None
-    tyre_wheels: tuple | None = None    # ordre du pilote : roues à changer (0=AVG 1=AVD 2=ARG 3=ARD), () = on garde
-    tyre_compound: str = ""             # "pluie" / "slicks" / ""
+    tyre_wheels: tuple | None = None  # ordre du pilote : roues à changer (0=AVG 1=AVD 2=ARG 3=ARD), () = on garde
+    tyre_compound: str = ""  # "pluie" / "slicks" / ""
     tyre_laps_left: float | None = None
-    save_per_lap: float | None = None   # litres à économiser par tour pour éviter un arrêt
+    save_per_lap: float | None = None  # litres à économiser par tour pour éviter un arrêt
     weather: str = ""
-    repair: bool = False                # réparations à faire au prochain arrêt
-    no_repair: bool = False             # le pilote a dit « pas de réparation »
-    repair_all: bool = False            # « Tout réparer » (mécanique) plutôt que « Réparer la carrosserie »
-    fuel_total: float | None = None     # niveau d'essence voulu après l'arrêt (menu des stands LMU)
+    repair: bool = False  # réparations à faire au prochain arrêt
+    no_repair: bool = False  # le pilote a dit « pas de réparation »
+    repair_all: bool = False  # « Tout réparer » (mécanique) plutôt que « Réparer la carrosserie »
+    fuel_total: float | None = None  # niveau d'essence voulu après l'arrêt (menu des stands LMU)
 
 
 @dataclass
@@ -108,9 +111,13 @@ class Engineer:
 
     # ------------------------------------------------------------------ radio
     def say(self, key: str | None, text: str, urgent: bool = False, elapsed: float = 0.0) -> None:
-        if key is not None and getattr(self, "_done", False) and key.split(":")[0] in ("stint", "once", "plan", "save") \
-                and key != "once:finish":
-            return          # course finie : plus de stratégie essence (« pas besoin de rentrer » après le damier, 20/11)
+        if (
+            key is not None
+            and getattr(self, "_done", False)
+            and key.split(":")[0] in ("stint", "once", "plan", "save")
+            and key != "once:finish"
+        ):
+            return  # course finie : plus de stratégie essence (« pas besoin de rentrer » après le damier, 20/11)
         if key is not None:
             if key in self._said:
                 return
@@ -171,7 +178,7 @@ class Engineer:
             lead_f, lead_lap = s.lap_frac, avg
         else:
             lead_f = leader.get("f") or 0.0
-            lead_lap = (leader.get("best") or avg) * 1.03       # rythme de course ≈ meilleur tour + 3 %
+            lead_lap = (leader.get("best") or avg) * 1.03  # rythme de course ≈ meilleur tour + 3 %
         frac_at_zero = (lead_f + s.time_left / lead_lap) % 1.0  # où sera le 1er quand le chrono tombe à 0
         return s.time_left + (1.0 - frac_at_zero) * lead_lap
 
@@ -255,12 +262,12 @@ class Engineer:
         if s.in_pits:
             self._pit_t = s.elapsed  # dans la voie des stands / au stand : l'essence monte pendant le ravitaillement
         if s.elapsed < getattr(self, "_pit_t", -1e9):
-            self._pit_t = -1e9       # nouvelle séance : le chrono est reparti de zéro
+            self._pit_t = -1e9  # nouvelle séance : le chrono est reparti de zéro
         if s.in_pits or s.elapsed - getattr(self, "_pit_t", -1e9) < 60:
-            self.plan = p          # pas de conseil essence pendant l'arrêt ni juste après (« économise » puis « assez » : 21/11)
+            self.plan = p  # pas de conseil essence pendant l'arrêt ni juste après (« économise » puis « assez » : 21/11)
             return p
         if s.pit_stops and self._stop_lap is not None and s.laps_done - self._stop_lap < 2:
-            self.plan = p          # juste après l'arrêt : on attend un tour propre avant de parler essence
+            self.plan = p  # juste après l'arrêt : on attend un tour propre avant de parler essence
             return p
         # il manque moins d'un demi-tour d'essence (sans la marge) : un arrêt coûterait bien plus cher
         # que de lever un peu le pied. On ne rentre pas, on économise.
@@ -272,23 +279,56 @@ class Engineer:
                 q = dec(f"{p.save_per_lap:.1f}") + L(" litre", " litres")
             else:
                 # énergie virtuelle : même conseil, dans la bonne unité (avant : « 0,8 % d'énergie » puis « 0,1 litre » d'affilée, 21/11)
-                q = dec(f"{max(0.1, (max(real_short, 0.0) + 0.2) * epl * 100 / max(p.laps_to_finish, 1)):.1f}") + L(" % d'énergie", " % energy")
+                q = dec(f"{max(0.1, (max(real_short, 0.0) + 0.2) * epl * 100 / max(p.laps_to_finish, 1)):.1f}") + L(
+                    " % d'énergie", " % energy"
+                )
             # même clé que « économise pour éviter l'arrêt » : un seul conseil d'économie par relais
-            self.say("stint:save", pick("tight", [
-                (f"C'est juste, mais on ne s'arrête pas. Économise environ {q} par tour.",
-                 f"It's tight, but we're not stopping. Save about {q} a lap."),
-                (f"On va au bout sans s'arrêter, mais il faut gratter {q} par tour. " + lift_hint(getattr(self, "map", None)),
-                 f"We go to the end without stopping, but find {q} a lap. " + lift_hint(getattr(self, "map", None))),
-                (f"Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {q} par tour.",
-                 f"No stop: pitting would cost too much. Just save {q} a lap.")]), elapsed=et)
+            self.say(
+                "stint:save",
+                pick(
+                    "tight",
+                    [
+                        (
+                            f"C'est juste, mais on ne s'arrête pas. Économise environ {q} par tour.",
+                            f"It's tight, but we're not stopping. Save about {q} a lap.",
+                        ),
+                        (
+                            f"On va au bout sans s'arrêter, mais il faut gratter {q} par tour. " + lift_hint(getattr(self, "map", None)),
+                            f"We go to the end without stopping, but find {q} a lap. " + lift_hint(getattr(self, "map", None)),
+                        ),
+                        (
+                            f"Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {q} par tour.",
+                            f"No stop: pitting would cost too much. Just save {q} a lap.",
+                        ),
+                    ],
+                ),
+                elapsed=et,
+            )
             self.plan = p
             return p
         if p.stops_needed == 0:
-            self.say("once:enough", pick("enough", [
-                ("Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.", "You've got enough to make the finish, no need to pit."),
-                ("Bonne nouvelle : l'essence suffit jusqu'à l'arrivée, on ne s'arrête plus.", "Good news: fuel's fine to the end, no more stops."),
-                ("C'est bon pour l'essence, on va au bout sans rentrer.", "Fuel is good, we go to the end without pitting."),
-                ("Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.", "No more stops, you've got enough to finish. Just drive.")]), elapsed=et)
+            self.say(
+                "once:enough",
+                pick(
+                    "enough",
+                    [
+                        (
+                            "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
+                            "You've got enough to make the finish, no need to pit.",
+                        ),
+                        (
+                            "Bonne nouvelle : l'essence suffit jusqu'à l'arrivée, on ne s'arrête plus.",
+                            "Good news: fuel's fine to the end, no more stops.",
+                        ),
+                        ("C'est bon pour l'essence, on va au bout sans rentrer.", "Fuel is good, we go to the end without pitting."),
+                        (
+                            "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
+                            "No more stops, you've got enough to finish. Just drive.",
+                        ),
+                    ],
+                ),
+                elapsed=et,
+            )
             self.plan = p
             return p
 
@@ -301,7 +341,7 @@ class Engineer:
                 p.save_per_lap = short_laps * fpl / p.laps_to_finish
                 ok = 0.1 <= p.save_per_lap <= 0.12 * fpl
             else:
-                save_e = short_laps * epl / p.laps_to_finish          # fraction d'énergie par tour
+                save_e = short_laps * epl / p.laps_to_finish  # fraction d'énergie par tour
                 ok = 0.001 <= save_e <= 0.12 * epl
         else:
             ok = False
@@ -309,32 +349,58 @@ class Engineer:
             p.save_per_lap = None
         if ok and p.limited_by == "essence" and k == 0:
             q = dec(f"{p.save_per_lap:.1f}")
-            self.say("stint:save", pick("save", [
-                (f"Il manque un peu d'essence pour finir. Si tu économises {q} litre par tour, on évite l'arrêt.",
-                 f"We're a little short on fuel. Save {q} litres a lap and we can skip the stop."),
-                (f"On est juste en essence. Gagne {q} litre par tour et on va au bout sans s'arrêter.",
-                 f"Fuel is tight. Find {q} litres a lap and we go to the end without stopping."),
-                (f"Mode économie : {q} litre par tour à gagner, et l'arrêt saute. " + lift_hint(getattr(self, "map", None)),
-                 f"Fuel save mode: {q} litres a lap, lift a bit earlier before braking, and we skip the stop."),
-                (f"Si tu veux éviter l'arrêt, il faut {q} litre de moins par tour. Lift and coast, c'est jouable.",
-                 f"To skip the stop we need {q} litres less a lap. Lift and coast, it's doable.")]), elapsed=et)
+            self.say(
+                "stint:save",
+                pick(
+                    "save",
+                    [
+                        (
+                            f"Il manque un peu d'essence pour finir. Si tu économises {q} litre par tour, on évite l'arrêt.",
+                            f"We're a little short on fuel. Save {q} litres a lap and we can skip the stop.",
+                        ),
+                        (
+                            f"On est juste en essence. Gagne {q} litre par tour et on va au bout sans s'arrêter.",
+                            f"Fuel is tight. Find {q} litres a lap and we go to the end without stopping.",
+                        ),
+                        (
+                            f"Mode économie : {q} litre par tour à gagner, et l'arrêt saute. " + lift_hint(getattr(self, "map", None)),
+                            f"Fuel save mode: {q} litres a lap, lift a bit earlier before braking, and we skip the stop.",
+                        ),
+                        (
+                            f"Si tu veux éviter l'arrêt, il faut {q} litre de moins par tour. Lift and coast, c'est jouable.",
+                            f"To skip the stop we need {q} litres less a lap. Lift and coast, it's doable.",
+                        ),
+                    ],
+                ),
+                elapsed=et,
+            )
         elif ok and p.limited_by == "essence":
             q = dec(f"{p.save_per_lap:.1f}")
             n_now, n_new = p.stops_needed, k
-            self.say("stint:save", L(f"Si tu économises {q} litre par tour, on fait {n_new} arrêt{'s' if n_new > 1 else ''} "
-                                     f"au lieu de {n_now}. " + lift_hint(getattr(self, "map", None)),
-                                     f"Save {q} litres a lap and we make {n_new} stop{'s' if n_new > 1 else ''} instead of {n_now}. "
-                                     "Lift a bit earlier before braking."), elapsed=et)
+            self.say(
+                "stint:save",
+                L(
+                    f"Si tu économises {q} litre par tour, on fait {n_new} arrêt{'s' if n_new > 1 else ''} "
+                    f"au lieu de {n_now}. " + lift_hint(getattr(self, "map", None)),
+                    f"Save {q} litres a lap and we make {n_new} stop{'s' if n_new > 1 else ''} instead of {n_now}. "
+                    "Lift a bit earlier before braking.",
+                ),
+                elapsed=et,
+            )
         elif ok:
             q = dec(f"{save_e * 100:.1f}")
             if k == 0:
-                txt = L(f"Si tu économises {q} % d'énergie par tour, on évite l'arrêt. " + lift_hint(getattr(self, "map", None)),
-                        f"Save {q} % energy a lap and we can skip the stop. " + lift_hint(getattr(self, "map", None)))
+                txt = L(
+                    f"Si tu économises {q} % d'énergie par tour, on évite l'arrêt. " + lift_hint(getattr(self, "map", None)),
+                    f"Save {q} % energy a lap and we can skip the stop. " + lift_hint(getattr(self, "map", None)),
+                )
             else:
-                txt = L(f"Si tu économises {q} % d'énergie par tour, on fait {k} arrêt{'s' if k > 1 else ''} au lieu de "
-                        f"{p.stops_needed}. " + lift_hint(getattr(self, "map", None)),
-                        f"Save {q} % energy a lap and we make {k} stop{'s' if k > 1 else ''} instead of {p.stops_needed}. "
-                        "Lift a bit earlier before braking.")
+                txt = L(
+                    f"Si tu économises {q} % d'énergie par tour, on fait {k} arrêt{'s' if k > 1 else ''} au lieu de "
+                    f"{p.stops_needed}. " + lift_hint(getattr(self, "map", None)),
+                    f"Save {q} % energy a lap and we make {k} stop{'s' if k > 1 else ''} instead of {p.stops_needed}. "
+                    "Lift a bit earlier before braking.",
+                )
             self.say("stint:save", txt, elapsed=et)
 
         # tour d'arrêt
@@ -346,7 +412,7 @@ class Engineer:
         # quantités au stand
         laps_driven_before = max(0.0, max(1, k) - s.lap_frac)
         laps_after = max(0.0, p.laps_to_finish - laps_driven_before)
-        fpl_safe = self._per_lap("fuel", safe=True) or fpl    # prudent : mieux vaut 1 litre de trop qu'un tour de moins
+        fpl_safe = self._per_lap("fuel", safe=True) or fpl  # prudent : mieux vaut 1 litre de trop qu'un tour de moins
         fuel_at_pit = max(0.0, s.fuel - laps_driven_before * fpl_safe)
         # plusieurs arrêts restants : on répartit ce qu'il reste à rouler sur les relais à venir au lieu de faire
         # le plein complet à chaque fois (voiture plus légère, arrêts plus courts, même nombre d'arrêts)
@@ -369,7 +435,7 @@ class Engineer:
         else:
             p.change_tyres = None
         if getattr(self, "relay_tyres", False) and not p.tyre_compound and p.tyre_wheels is None:
-            p.change_tyres = True      # planning des relais : pneus neufs au changement de pilote
+            p.change_tyres = True  # planning des relais : pneus neufs au changement de pilote
         # ordres du pilote pour le prochain arrêt (« énergie à 100 % », « mets les pneus pluie ») : ils passent avant le calcul
         ao = getattr(self, "amount_order", None)
         if ao and ao[0] == s.pit_stops:
@@ -403,71 +469,135 @@ class Engineer:
             parts.append(L("retour en slicks", "back to slicks"))
         elif p.tyre_wheels is not None:
             from questions import wheels_text
-            parts.append(wheels_text(p.tyre_wheels) if not p.tyre_wheels else L("4 pneus neufs", "four new tyres") if len(p.tyre_wheels) == 4
-                         else L(f"pneus neufs : {wheels_text(p.tyre_wheels)}", f"new tyres: {wheels_text(p.tyre_wheels)}"))
+
+            parts.append(
+                wheels_text(p.tyre_wheels)
+                if not p.tyre_wheels
+                else L("4 pneus neufs", "four new tyres")
+                if len(p.tyre_wheels) == 4
+                else L(f"pneus neufs : {wheels_text(p.tyre_wheels)}", f"new tyres: {wheels_text(p.tyre_wheels)}")
+            )
         elif p.change_tyres:
             parts.append(L("4 pneus neufs", "four new tyres"))
         elif p.change_tyres is False:
             parts.append(L("on garde les pneus", "we keep the tyres"))
         if p.repair:
-            parts.append(L("et on répare tout", "and full repairs") if p.repair_all else L("et on répare la carrosserie", "and we fix the bodywork"))
+            parts.append(
+                L("et on répare tout", "and full repairs") if p.repair_all else L("et on répare la carrosserie", "and we fix the bodywork")
+            )
         elif p.no_repair:
             parts.append(L("et on ne répare pas", "and no repairs"))
         return ", ".join(parts)
 
     def _pit_calls(self, s: Snapshot, p: Plan) -> None:
         et = s.elapsed
-        if p.laps_until_box is None or s.in_pits or s.game_phase == 8:   # 8 = drapeau à damier : plus d'arrêt
+        if p.laps_until_box is None or s.in_pits or s.game_phase == 8:  # 8 = drapeau à damier : plus d'arrêt
             return
         # hors LMU, Apex ne peut pas régler le menu des stands : c'est le pilote qui le fait
         hand = getattr(self, "_game", "lmu") != "lmu"
         if p.laps_until_box <= 1:
             sv = self._pit_service(p)
             if hand:
-                self.say("stint:box", L(f"Box, box ce tour ! Vérifie ton menu des stands : {sv}.",
-                                        f"Box, box this lap! Check your pit menu: {sv}."), urgent=True, elapsed=et)
+                self.say(
+                    "stint:box",
+                    L(f"Box, box ce tour ! Vérifie ton menu des stands : {sv}.", f"Box, box this lap! Check your pit menu: {sv}."),
+                    urgent=True,
+                    elapsed=et,
+                )
             else:
-              self.say("stint:box", pick("box", [
-                (f"Box, box ce tour ! On met {sv}.", f"Box, box this lap! {sv}."),
-                (f"Tu rentres à la fin de ce tour, box box ! On met {sv}.", f"Pit at the end of this lap, box box! {sv}."),
-                (f"Box box box ! L'équipe est prête : {sv}.", f"Box box box! The crew is ready: {sv}."),
-                (f"Ce tour, c'est le bon : box, box ! Au programme, {sv}.", f"This is the lap: box, box! On the list, {sv}."),
-                (f"Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {sv}.",
-                 f"Box this time! Watch the pit speed limit. {sv}.")]), urgent=True, elapsed=et)
+                self.say(
+                    "stint:box",
+                    pick(
+                        "box",
+                        [
+                            (f"Box, box ce tour ! On met {sv}.", f"Box, box this lap! {sv}."),
+                            (f"Tu rentres à la fin de ce tour, box box ! On met {sv}.", f"Pit at the end of this lap, box box! {sv}."),
+                            (f"Box box box ! L'équipe est prête : {sv}.", f"Box box box! The crew is ready: {sv}."),
+                            (f"Ce tour, c'est le bon : box, box ! Au programme, {sv}.", f"This is the lap: box, box! On the list, {sv}."),
+                            (
+                                f"Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {sv}.",
+                                f"Box this time! Watch the pit speed limit. {sv}.",
+                            ),
+                        ],
+                    ),
+                    urgent=True,
+                    elapsed=et,
+                )
         elif p.laps_until_box <= 3:
             n, sv = p.laps_until_box, self._pit_service(p)
             if hand:
-                self.say("stint:box3", L(f"Arrêt dans {n} tours. Règle le menu des stands dans le volant : {sv}.",
-                                         f"Pit stop in {n} laps. Set the pit menu on your wheel: {sv}."), elapsed=et)
+                self.say(
+                    "stint:box3",
+                    L(
+                        f"Arrêt dans {n} tours. Règle le menu des stands dans le volant : {sv}.",
+                        f"Pit stop in {n} laps. Set the pit menu on your wheel: {sv}.",
+                    ),
+                    elapsed=et,
+                )
             else:
-              self.say("stint:box3", pick("box3", [
-                (f"Arrêt dans {n} tours. Prévu : {sv}.", f"Pit stop in {n} laps. Plan: {sv}."),
-                (f"On s'arrête dans {n} tours. L'équipe prépare {sv}.", f"We stop in {n} laps. The crew is getting {sv} ready."),
-                (f"Encore {n} tours et on rentre. Au menu : {sv}.", f"{n} more laps and we pit. On the menu: {sv}."),
-                (f"Prépare-toi, box dans {n} tours. On met {sv}.", f"Get ready, box in {n} laps. {sv}.")]), elapsed=et)
+                self.say(
+                    "stint:box3",
+                    pick(
+                        "box3",
+                        [
+                            (f"Arrêt dans {n} tours. Prévu : {sv}.", f"Pit stop in {n} laps. Plan: {sv}."),
+                            (
+                                f"On s'arrête dans {n} tours. L'équipe prépare {sv}.",
+                                f"We stop in {n} laps. The crew is getting {sv} ready.",
+                            ),
+                            (f"Encore {n} tours et on rentre. Au menu : {sv}.", f"{n} more laps and we pit. On the menu: {sv}."),
+                            (f"Prépare-toi, box dans {n} tours. On met {sv}.", f"Get ready, box in {n} laps. {sv}."),
+                        ],
+                    ),
+                    elapsed=et,
+                )
         if not ("stint:plan" in self._said):
             lim = L("l'énergie", "energy") if p.limited_by == "énergie" else L("l'essence", "fuel")
             c, r, k = dec(f"{p.fuel_per_lap:.1f}"), dec(f"{p.range_laps:.1f}"), p.stops_needed
             st_fr, st_en = f"{k} arrêt{'s' if k > 1 else ''}", f"{k} stop{'s' if k > 1 else ''}"
-            self.say("stint:plan", pick("plan", [
-                (f"Conso {c} litres par tour. Autonomie {r} tours, c'est {lim} qui limite. Il faudra {st_fr}.",
-                 f"Using {c} litres a lap. Range {r} laps, {lim} is the limit. We need {st_en}."),
-                (f"Point stratégie : tu consommes {c} litres au tour, ça fait {r} tours d'autonomie. On part sur {st_fr}, c'est {lim} qui décide.",
-                 f"Strategy update: {c} litres a lap, that's {r} laps of range. We're on {st_en}, {lim} decides."),
-                (f"Le plan : {st_fr}. Tu tiens {r} tours avec ce que tu as, à {c} litres par tour. C'est {lim} qui limite.",
-                 f"The plan: {st_en}. You can do {r} laps on what you've got, at {c} litres a lap. {lim} is the limit.")]),
-                     elapsed=et)
+            self.say(
+                "stint:plan",
+                pick(
+                    "plan",
+                    [
+                        (
+                            f"Conso {c} litres par tour. Autonomie {r} tours, c'est {lim} qui limite. Il faudra {st_fr}.",
+                            f"Using {c} litres a lap. Range {r} laps, {lim} is the limit. We need {st_en}.",
+                        ),
+                        (
+                            f"Point stratégie : tu consommes {c} litres au tour, ça fait {r} tours d'autonomie. On part sur {st_fr}, c'est {lim} qui décide.",
+                            f"Strategy update: {c} litres a lap, that's {r} laps of range. We're on {st_en}, {lim} decides.",
+                        ),
+                        (
+                            f"Le plan : {st_fr}. Tu tiens {r} tours avec ce que tu as, à {c} litres par tour. C'est {lim} qui limite.",
+                            f"The plan: {st_en}. You can do {r} laps on what you've got, at {c} litres a lap. {lim} is the limit.",
+                        ),
+                    ],
+                ),
+                elapsed=et,
+            )
 
     def _weather(self, s: Snapshot, p: Plan) -> None:
         et = s.elapsed
         wet = s.wetness > 0.35 or s.raining > 0.3
         dry = s.wetness < 0.12 and s.raining < 0.05
         if s.raining > 0.1 and not self._was_wet:
-            self.say(None, pick("rain", [
-                ("Il commence à pleuvoir, attention à l'adhérence.", "It's starting to rain, watch the grip."),
-                ("Quelques gouttes sur le circuit, sois doux sur les gaz.", "Some drops on track, be gentle on the throttle."),
-                ("La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.", "Rain's coming. Brake a bit earlier and watch the kerbs."),
-                ("Ça commence à mouiller, garde de la marge.", "It's getting wet out there, keep some margin.")]), elapsed=et)
+            self.say(
+                None,
+                pick(
+                    "rain",
+                    [
+                        ("Il commence à pleuvoir, attention à l'adhérence.", "It's starting to rain, watch the grip."),
+                        ("Quelques gouttes sur le circuit, sois doux sur les gaz.", "Some drops on track, be gentle on the throttle."),
+                        (
+                            "La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.",
+                            "Rain's coming. Brake a bit earlier and watch the kerbs.",
+                        ),
+                        ("Ça commence à mouiller, garde de la marge.", "It's getting wet out there, keep some margin."),
+                    ],
+                ),
+                elapsed=et,
+            )
             self._was_wet = True
         if dry:
             self._was_wet = False
@@ -478,20 +608,44 @@ class Engineer:
         if wet and not s.wet_tyres:
             p.tyre_compound = "pluie"
             p.weather = L("Piste mouillée — pneus pluie conseillés", "Wet track — wets recommended")
-            self.say("stint:wets", pick("wets", [
-                ("La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.", "Track's properly wet, we go to wets at the next stop."),
-                ("Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.", "Too wet for slicks now. Wets at the next stop."),
-                ("On change de plan : pneus pluie au prochain passage au stand.", "Change of plan: wets at the next stop.")]), elapsed=et)
+            self.say(
+                "stint:wets",
+                pick(
+                    "wets",
+                    [
+                        (
+                            "La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.",
+                            "Track's properly wet, we go to wets at the next stop.",
+                        ),
+                        (
+                            "Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.",
+                            "Too wet for slicks now. Wets at the next stop.",
+                        ),
+                        ("On change de plan : pneus pluie au prochain passage au stand.", "Change of plan: wets at the next stop."),
+                    ],
+                ),
+                elapsed=et,
+            )
         elif dry and s.wet_tyres:
             p.tyre_compound = "slicks"
             p.weather = L("Piste sèche — repasser en slicks", "Drying track — back to slicks")
-            self.say("stint:slicks", pick("slicks", [
-                ("La piste sèche, on repasse en slicks au prochain arrêt.", "Track is drying, back to slicks at the next stop."),
-                ("Une trajectoire sèche apparaît. Slicks au prochain arrêt.", "A dry line is coming. Slicks at the next stop."),
-                ("Ça sèche bien. On remet les slicks au prochain passage.", "It's drying nicely. Slicks back on at the next stop.")]), elapsed=et)
+            self.say(
+                "stint:slicks",
+                pick(
+                    "slicks",
+                    [
+                        ("La piste sèche, on repasse en slicks au prochain arrêt.", "Track is drying, back to slicks at the next stop."),
+                        ("Une trajectoire sèche apparaît. Slicks au prochain arrêt.", "A dry line is coming. Slicks at the next stop."),
+                        ("Ça sèche bien. On remet les slicks au prochain passage.", "It's drying nicely. Slicks back on at the next stop."),
+                    ],
+                ),
+                elapsed=et,
+            )
         elif s.raining > 0.05:
-            p.weather = L(f"Pluie {s.raining * 100:.0f} %, piste humide à {s.wetness * 100:.0f} %",
-                          f"Rain {s.raining * 100:.0f} %, track {s.wetness * 100:.0f} % wet")
+            p.weather = L(
+                f"Pluie {s.raining * 100:.0f} %, piste humide à {s.wetness * 100:.0f} %",
+                f"Rain {s.raining * 100:.0f} %, track {s.wetness * 100:.0f} % wet",
+            )
         else:
             p.weather = L("Sec", "Dry")
 
@@ -512,48 +666,115 @@ class Engineer:
             if getattr(self, "_fcy_said", None) is None:
                 self._fcy_said = "far"
             return
-        if st == 2:      # stands fermés pour l'instant
+        if st == 2:  # stands fermés pour l'instant
             if getattr(self, "_fcy_said", None) != "closed":
                 self._fcy_said = "closed"
-                self.say(None, L(f"Neutralisation : tu devais t'arrêter dans {p.laps_until_box} tour{'s' if p.laps_until_box > 1 else ''}. "
-                                 "Les stands sont fermés, je te dis dès qu'ils ouvrent.",
-                                 f"Neutralisation: you were due to pit in {p.laps_until_box} lap{'s' if p.laps_until_box != 1 else ''}. "
-                                 "Pits are closed, I'll tell you as soon as they open."), urgent=True, elapsed=s.elapsed)
+                self.say(
+                    None,
+                    L(
+                        f"Neutralisation : tu devais t'arrêter dans {p.laps_until_box} tour{'s' if p.laps_until_box > 1 else ''}. "
+                        "Les stands sont fermés, je te dis dès qu'ils ouvrent.",
+                        f"Neutralisation: you were due to pit in {p.laps_until_box} lap{'s' if p.laps_until_box != 1 else ''}. "
+                        "Pits are closed, I'll tell you as soon as they open.",
+                    ),
+                    urgent=True,
+                    elapsed=s.elapsed,
+                )
             return
         self._fcy_said = "advice"
         n = p.laps_until_box
-        self.say(None, L(f"Neutralisation ! Tu devais t'arrêter dans {n} tour{'s' if n > 1 else ''} : rentre maintenant, "
-                         "l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
-                         f"Neutralisation! You were due to pit in {n} lap{'s' if n != 1 else ''}: box now, the stop costs far less time "
-                         "while everyone is slow. Say \"I'm pitting\" and I'll set the menu."), urgent=True, elapsed=s.elapsed)
+        self.say(
+            None,
+            L(
+                f"Neutralisation ! Tu devais t'arrêter dans {n} tour{'s' if n > 1 else ''} : rentre maintenant, "
+                "l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
+                f"Neutralisation! You were due to pit in {n} lap{'s' if n != 1 else ''}: box now, the stop costs far less time "
+                "while everyone is slow. Say \"I'm pitting\" and I'll set the menu.",
+            ),
+            urgent=True,
+            elapsed=s.elapsed,
+        )
 
     def _flags(self, s: Snapshot) -> None:
         if s.yellow and not self._was_yellow:
-            self.say(None, pick("yellow", [
-                ("Drapeau jaune ! Ralentis.", "Full course yellow! Slow down."),
-                ("Drapeau jaune sur tout le circuit, on ralentit !", "Full course yellow, slow it down!"),
-                ("Drapeau jaune ! Pas de dépassement, on lève le pied.", "Full course yellow! No overtaking, ease off.")]), urgent=True, elapsed=s.elapsed)
+            self.say(
+                None,
+                pick(
+                    "yellow",
+                    [
+                        ("Drapeau jaune ! Ralentis.", "Full course yellow! Slow down."),
+                        ("Drapeau jaune sur tout le circuit, on ralentit !", "Full course yellow, slow it down!"),
+                        ("Drapeau jaune ! Pas de dépassement, on lève le pied.", "Full course yellow! No overtaking, ease off."),
+                    ],
+                ),
+                urgent=True,
+                elapsed=s.elapsed,
+            )
         if not s.yellow and self._was_yellow:
-            self.say(None, pick("green", [
-                ("Fin du drapeau jaune, la course reprend.", "Yellow's over, we're racing again."),
-                ("Vert, vert, vert ! On repart à l'attaque.", "Green, green, green! Back to racing."),
-                ("C'est reparti, la piste est libre. Remets les pneus en température.", "We're back on, track is clear. Get the heat back in the tyres.")]), elapsed=s.elapsed)
+            self.say(
+                None,
+                pick(
+                    "green",
+                    [
+                        ("Fin du drapeau jaune, la course reprend.", "Yellow's over, we're racing again."),
+                        ("Vert, vert, vert ! On repart à l'attaque.", "Green, green, green! Back to racing."),
+                        (
+                            "C'est reparti, la piste est libre. Remets les pneus en température.",
+                            "We're back on, track is clear. Get the heat back in the tyres.",
+                        ),
+                    ],
+                ),
+                elapsed=s.elapsed,
+            )
         self._was_yellow = s.yellow
         blue = bool(getattr(s, "blue", False)) and s.on_track and not s.in_pits and not s.done
         if blue and not getattr(self, "_was_blue", False) and s.elapsed - getattr(self, "_blue_t", -999) > 30:
             self._blue_t = s.elapsed
-            self.say(None, pick("blue", [
-                ("Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.", "Blue flag, faster car behind. Let it through."),
-                ("Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.", "Blue flag! Faster car coming, hold your line and let it by.")]),
-                urgent=True, elapsed=s.elapsed)
+            self.say(
+                None,
+                pick(
+                    "blue",
+                    [
+                        ("Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.", "Blue flag, faster car behind. Let it through."),
+                        (
+                            "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
+                            "Blue flag! Faster car coming, hold your line and let it by.",
+                        ),
+                    ],
+                ),
+                urgent=True,
+                elapsed=s.elapsed,
+            )
         self._was_blue = blue
         if s.done and s.session != "course":
-            self.say("once:finish", pick("finish_session", [
-                ("Drapeau à damier, séance terminée.", "Chequered flag, session over."),
-                ("Damier ! Fin de la séance, rentre tranquillement.", "Chequered flag! Session done, bring it in easy.")]), elapsed=s.elapsed)
+            self.say(
+                "once:finish",
+                pick(
+                    "finish_session",
+                    [
+                        ("Drapeau à damier, séance terminée.", "Chequered flag, session over."),
+                        ("Damier ! Fin de la séance, rentre tranquillement.", "Chequered flag! Session done, bring it in easy."),
+                    ],
+                ),
+                elapsed=s.elapsed,
+            )
         elif s.done:
-            self.say("once:finish", pick("finish", [
-                ("Drapeau à damier ! Bien joué.", "Chequered flag! Well done."),
-                ("Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.", "And that's the chequered flag! Great race, thanks for the work."),
-                ("Damier ! Course terminée, bravo. Tour de décélération tranquille.", "Chequered flag! Race done, well driven. Easy on the cool-down lap."),
-                ("C'est fini ! Beau travail, toute l'équipe est contente.", "That's it! Great job, the whole team is happy.")]), elapsed=s.elapsed)
+            self.say(
+                "once:finish",
+                pick(
+                    "finish",
+                    [
+                        ("Drapeau à damier ! Bien joué.", "Chequered flag! Well done."),
+                        (
+                            "Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.",
+                            "And that's the chequered flag! Great race, thanks for the work.",
+                        ),
+                        (
+                            "Damier ! Course terminée, bravo. Tour de décélération tranquille.",
+                            "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
+                        ),
+                        ("C'est fini ! Beau travail, toute l'équipe est contente.", "That's it! Great job, the whole team is happy."),
+                    ],
+                ),
+                elapsed=s.elapsed,
+            )

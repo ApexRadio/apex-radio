@@ -29,8 +29,9 @@ def _documents() -> Path:
     try:
         import ctypes
         from ctypes import wintypes
+
         buf = ctypes.create_unicode_buffer(wintypes.MAX_PATH)
-        if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:   # CSIDL_PERSONAL
+        if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # CSIDL_PERSONAL
             return Path(buf.value)
     except Exception:
         pass
@@ -64,7 +65,7 @@ def _writable(folder: Path) -> bool:
 
 
 DATA, LOCAL = _resolve()
-DATA_BLOCKED = None      # dossier Documents refusé par Windows : Apex range ses données ailleurs (voir journal)
+DATA_BLOCKED = None  # dossier Documents refusé par Windows : Apex range ses données ailleurs (voir journal)
 if DATA != APP and not os.environ.get("APEX_DATA") and not _writable(DATA):
     DATA_BLOCKED, DATA = DATA, LOCAL / "Données"
 
@@ -90,7 +91,7 @@ def migrate() -> list[str]:
         if src.is_dir() and not dst.exists():
             shutil.copytree(src, dst)
             done.append(name + "/")
-    for name in LOCAL_DIRS:          # voix et reconnaissance : déplacées (gros fichiers, même disque en général)
+    for name in LOCAL_DIRS:  # voix et reconnaissance : déplacées (gros fichiers, même disque en général)
         src, dst = APP / name, LOCAL / name
         if src.is_dir() and not dst.exists():
             try:

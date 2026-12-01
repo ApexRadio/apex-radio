@@ -19,13 +19,14 @@ import conditions
 from i18n import L as tr, dec, en
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
+
 RECORDS = DATA / "records.json"
-TRACES = DATA / "traces"     # temps de passage du tour record (pour le delta en direct)
+TRACES = DATA / "traces"  # temps de passage du tour record (pour le delta en direct)
 BINS = 200
-COMPARE_EVERY = 5        # annonce de comparaison tous les 5 tours
-MAX_SECTOR_GAP = 2.5     # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
-NOTABLE = 0.25           # écart de secteur (s) jugé important
+COMPARE_EVERY = 5  # annonce de comparaison tous les 5 tours
+MAX_SECTOR_GAP = 2.5  # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
+NOTABLE = 0.25  # écart de secteur (s) jugé important
 
 
 def fmt_lap(t: float | None) -> str:
@@ -40,16 +41,27 @@ def _say_lap(t: float) -> str:
     return dec(f"{int(m)} minute {r:.2f}") if m else dec(tr(f"{r:.2f} secondes", f"{r:.2f} seconds"))
 
 
-MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
-        "septembre", "octobre", "novembre", "décembre"]
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
 def _say_date(d: str) -> str:
     try:
         j, m, a = d.split("/")
         if en():
-            return ["January", "February", "March", "April", "May", "June", "July", "August", "September",
-                    "October", "November", "December"][int(m) - 1] + f" {int(j)}"
+            return [
+                "January",
+                "February",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December",
+            ][int(m) - 1] + f" {int(j)}"
         return f"{int(j)} {MOIS[int(m) - 1]}"
     except Exception:
         return d
@@ -74,21 +86,22 @@ class LapTimes:
         self._invalid = False
         self._in_pits = False
         self._lap_count = 0
-        self.last = {}          # dernière analyse pour l'UI / les questions
-        self.trace = [None] * BINS      # tour en cours : temps de passage par case
-        self.ref = None                 # tour de référence (record, sinon meilleur tour de la session)
+        self.last = {}  # dernière analyse pour l'UI / les questions
+        self.trace = [None] * BINS  # tour en cours : temps de passage par case
+        self.ref = None  # tour de référence (record, sinon meilleur tour de la session)
         self.ref_kind = ""
         self.ref_key = None
         self.session_best = None
         self.delta = None
-        self._wet_lap = False           # clé du tour en cours : piste mouillée ?
-        self._wet_n = [0, 0]            # [échantillons mouillés, total] sur le tour en cours
-        self._mixed = False             # tour fini à moitié sec, à moitié mouillé : on ne le compare à rien
+        self._wet_lap = False  # clé du tour en cours : piste mouillée ?
+        self._wet_n = [0, 0]  # [échantillons mouillés, total] sur le tour en cours
+        self._mixed = False  # tour fini à moitié sec, à moitié mouillé : on ne le compare à rien
         self._wet_said = None
 
     # ------------------------------------------------------------- delta en direct
     def _trace_file(self, key: str) -> Path:
         import re
+
         return TRACES / (re.sub(r"[^A-Za-z0-9_-]+", "_", key).strip("_") + ".json")
 
     def _load_ref(self, s: Snapshot) -> None:
@@ -173,12 +186,12 @@ class LapTimes:
         """Tour invalidé : on le dit tout de suite (au virage où c'est arrivé), pas en passant la ligne."""
         tl = getattr(s, "tl_steps", 0) or 0
         if tl != getattr(self, "_tl", tl):
-            self._tl_t = time.monotonic()          # avertissement « limites de piste » du jeu : déjà annoncé
+            self._tl_t = time.monotonic()  # avertissement « limites de piste » du jeu : déjà annoncé
         self._tl = tl
         if not s.lap_invalid or self._invalid or s.in_pits or getattr(self, "_told", False):
             return
         now = time.monotonic()
-        if now - getattr(self, "_lap_t0", 0.0) < 2.0:   # début de tour : l'info du tour d'avant traîne parfois
+        if now - getattr(self, "_lap_t0", 0.0) < 2.0:  # début de tour : l'info du tour d'avant traîne parfois
             return
         self._told = True
         if now - getattr(self, "_tl_t", -1e9) < 4.0:
@@ -192,8 +205,7 @@ class LapTimes:
             c = None
         if c:
             where = tr(f" au virage {c}", f" at turn {c}")
-        say(None, tr(f"Tour invalidé{where}. Attention aux limites de piste.",
-                     f"Lap invalidated{where}. Watch the track limits."))
+        say(None, tr(f"Tour invalidé{where}. Attention aux limites de piste.", f"Lap invalidated{where}. Watch the track limits."))
 
     def update(self, s: Snapshot, say) -> None:
         if not s.on_track:
@@ -206,10 +218,15 @@ class LapTimes:
         elif now_wet != self._wet_said and not s.in_pits:
             self._wet_said = now_wet
             if annonces.chrono(s.session):
-                say(None, tr("Piste mouillée : je compare tes chronos avec tes tours sous la pluie, pas avec le sec.",
-                             "Wet track: I'm comparing your laps with your wet laps, not the dry ones.") if now_wet else
-                          tr("La piste sèche : on repart sur tes références du sec.",
-                             "Track's drying: back to your dry references."))
+                say(
+                    None,
+                    tr(
+                        "Piste mouillée : je compare tes chronos avec tes tours sous la pluie, pas avec le sec.",
+                        "Wet track: I'm comparing your laps with your wet laps, not the dry ones.",
+                    )
+                    if now_wet
+                    else tr("La piste sèche : on repart sur tes références du sec.", "Track's drying: back to your dry references."),
+                )
         if s.laps_done == self._laps_seen:
             self._feed_trace(s)
         if self._laps_seen is None or s.laps_done < self._laps_seen:
@@ -231,7 +248,7 @@ class LapTimes:
         try:
             self._lap_done(s, say)
         finally:
-            self._wet_lap, self._wet_n, self._mixed = now_wet, [0, 0], False   # le nouveau tour : état actuel
+            self._wet_lap, self._wet_n, self._mixed = now_wet, [0, 0], False  # le nouveau tour : état actuel
             self._load_ref(s)
 
     def _lap_done(self, s: Snapshot, say) -> None:
@@ -244,8 +261,7 @@ class LapTimes:
         self._lap_count += 1
         lap, sec = s.last_lap, s.sectors
         rec0 = self.record(s)
-        is_rec = (bool(lap) and not invalid and not in_pits and s.laps_done > 1 and not self._mixed
-                  and (rec0 is None or lap < rec0["lap"]))
+        is_rec = bool(lap) and not invalid and not in_pits and s.laps_done > 1 and not self._mixed and (rec0 is None or lap < rec0["lap"])
         if lap:
             self._close_trace(s, lap, not invalid and not in_pits, is_rec)
         if not lap or s.laps_done <= 1:
@@ -253,26 +269,45 @@ class LapTimes:
         vs_old = [a - b for a, b in zip(sec, rec0["sectors"])] if (sec and rec0 and rec0.get("sectors")) else None
 
         et = s.elapsed
-        talk = annonces.chrono(s.session)     # réglage « Chrono et secteurs » de cette séance
+        talk = annonces.chrono(s.session)  # réglage « Chrono et secteurs » de cette séance
         rec = self.record(s)
         valid = not invalid and not in_pits
 
         # --- record perso (pas sur un tour mi-sec mi-mouillé : il ne vaut ni pour l'un ni pour l'autre)
         if valid and not self._mixed and (rec is None or lap < rec["lap"]):
             old = rec["lap"] if rec else None
-            new = {"lap": lap, "sectors": sec, "car": s.car, "date": time.strftime("%d/%m/%Y"),
-                   "best_sectors": (rec or {}).get("best_sectors") or sec}
+            new = {
+                "lap": lap,
+                "sectors": sec,
+                "car": s.car,
+                "date": time.strftime("%d/%m/%Y"),
+                "best_sectors": (rec or {}).get("best_sectors") or sec,
+            }
             self.records[self.key(s)] = new
             rec = new
             if old:
-                say(None, tr(f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
-                             f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.")
-                    + (self._sector_bits(vs_old) if s.session != "course" and talk else ""), elapsed=et)
+                say(
+                    None,
+                    tr(
+                        f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
+                        f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
+                    )
+                    + (self._sector_bits(vs_old) if s.session != "course" and talk else ""),
+                    elapsed=et,
+                )
             elif self._lap_count > 1 and talk:
-                say(None, tr(f"Premier chrono de référence sur piste mouillée : {_say_lap(lap)}." if self._wet_lap else
-                             f"Premier chrono de référence sur ce circuit : {_say_lap(lap)}.",
-                             f"First wet-track reference lap: {_say_lap(lap)}." if self._wet_lap else
-                             f"First reference lap on this track: {_say_lap(lap)}."), elapsed=et)
+                say(
+                    None,
+                    tr(
+                        f"Premier chrono de référence sur piste mouillée : {_say_lap(lap)}."
+                        if self._wet_lap
+                        else f"Premier chrono de référence sur ce circuit : {_say_lap(lap)}.",
+                        f"First wet-track reference lap: {_say_lap(lap)}."
+                        if self._wet_lap
+                        else f"First reference lap on this track: {_say_lap(lap)}.",
+                    ),
+                    elapsed=et,
+                )
         if valid and sec and rec and not self._mixed:
             best = rec.get("best_sectors") or sec
             rec["best_sectors"] = [min(a, b) for a, b in zip(best, sec)]
@@ -282,18 +317,32 @@ class LapTimes:
         # --- comparaison devant / derrière
         d_ahead = self.compare(sec, s.ahead) if valid else None
         d_behind = self.compare(sec, s.behind) if valid else None
-        self.last = {"lap": lap, "sectors": sec, "valid": valid, "ahead": d_ahead, "behind": d_behind,
-                     "ahead_name": (s.ahead or {}).get("name"), "behind_name": (s.behind or {}).get("name"),
-                     "vs_record": [a - b for a, b in zip(sec, rec["sectors"])] if (sec and rec and rec.get("sectors")) else None}
+        self.last = {
+            "lap": lap,
+            "sectors": sec,
+            "valid": valid,
+            "ahead": d_ahead,
+            "behind": d_behind,
+            "ahead_name": (s.ahead or {}).get("name"),
+            "behind_name": (s.behind or {}).get("name"),
+            "vs_record": [a - b for a, b in zip(sec, rec["sectors"])] if (sec and rec and rec.get("sectors")) else None,
+        }
 
         if invalid and not in_pits and not told:
             say(None, tr("Tour invalidé, attention aux limites de piste.", "Lap invalidated, watch the track limits."), elapsed=et)
         elif not talk or self._mixed:
-            pass      # pas d'annonce voulue dans cette séance, ou tour mixte sec / mouillé (comparer n'aurait pas de sens)
+            pass  # pas d'annonce voulue dans cette séance, ou tour mixte sec / mouillé (comparer n'aurait pas de sens)
         elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and lap >= rec0["lap"] and vs_old:
             # qualif / essais : où tu as gagné et perdu par rapport à ton record
-            say(None, tr(f"{_say_lap(lap)}, à {_dixiemes(lap - rec0['lap'])} du record.",
-                         f"{_say_lap(lap)}, {_dixiemes(lap - rec0['lap'])} off your best.") + self._sector_bits(vs_old), elapsed=et)
+            say(
+                None,
+                tr(
+                    f"{_say_lap(lap)}, à {_dixiemes(lap - rec0['lap'])} du record.",
+                    f"{_say_lap(lap)}, {_dixiemes(lap - rec0['lap'])} off your best.",
+                )
+                + self._sector_bits(vs_old),
+                elapsed=et,
+            )
         elif s.session == "course" and self._lap_count % COMPARE_EVERY == 0:
             text = self.summary("ahead") or self.summary("behind")
             if text:
@@ -309,9 +358,12 @@ class LapTimes:
             if abs(x) < 0.1:
                 continue
             q = _dixiemes(x)
-            pl = ("e" if "seconde" in q else "") + ("s" if q.endswith("s") else "")   # « 1,3 seconde perdue », « 3 dixièmes perdus »
-            parts.append(tr(f"{q} gagné{pl} au secteur {i + 1}", f"{q} gained in sector {i + 1}") if x < 0 else
-                         tr(f"{q} perdu{pl} au secteur {i + 1}", f"{q} lost in sector {i + 1}"))
+            pl = ("e" if "seconde" in q else "") + ("s" if q.endswith("s") else "")  # « 1,3 seconde perdue », « 3 dixièmes perdus »
+            parts.append(
+                tr(f"{q} gagné{pl} au secteur {i + 1}", f"{q} gained in sector {i + 1}")
+                if x < 0
+                else tr(f"{q} perdu{pl} au secteur {i + 1}", f"{q} lost in sector {i + 1}")
+            )
         return (" " + ", ".join(parts).capitalize() + ".") if parts else ""
 
     def _one(self, deltas: list | None, who: str) -> str | None:
@@ -322,15 +374,23 @@ class LapTimes:
         total = sum(deltas)
         parts = []
         if deltas[lose] > 0.05:
-            parts.append(tr(f"tu perds {_dixiemes(deltas[lose])} dans le secteur {lose + 1}",
-                            f"you lose {_dixiemes(deltas[lose])} in sector {lose + 1}"))
+            parts.append(
+                tr(
+                    f"tu perds {_dixiemes(deltas[lose])} dans le secteur {lose + 1}",
+                    f"you lose {_dixiemes(deltas[lose])} in sector {lose + 1}",
+                )
+            )
         if deltas[gain] < -0.05:
-            parts.append(tr(f"tu reprends {_dixiemes(deltas[gain])} dans le {gain + 1}",
-                            f"you gain {_dixiemes(deltas[gain])} in sector {gain + 1}"))
+            parts.append(
+                tr(f"tu reprends {_dixiemes(deltas[gain])} dans le {gain + 1}", f"you gain {_dixiemes(deltas[gain])} in sector {gain + 1}")
+            )
         if not parts:
             return tr(f"Même rythme que {who}.", f"Same pace as {who}.")
-        tot = (tr(f"Au total tu gagnes {_dixiemes(total)} au tour.", f"Overall you gain {_dixiemes(total)} a lap.") if total < 0
-               else tr(f"Au total tu perds {_dixiemes(total)} au tour.", f"Overall you lose {_dixiemes(total)} a lap."))
+        tot = (
+            tr(f"Au total tu gagnes {_dixiemes(total)} au tour.", f"Overall you gain {_dixiemes(total)} a lap.")
+            if total < 0
+            else tr(f"Au total tu perds {_dixiemes(total)} au tour.", f"Overall you lose {_dixiemes(total)} a lap.")
+        )
         return tr(f"Sur {who}, ", f"Against {who}, ") + tr(" et ", " and ").join(parts) + ". " + tot
 
     def summary(self, which: str = "both") -> str:
@@ -352,20 +412,33 @@ class LapTimes:
         rec = self.record(s)
         if not rec:
             return tr("Pas encore de record sur ce circuit dans cette catégorie.", "No record on this track in this class yet.")
-        out = tr(f"Ton record ici, c'est {_say_lap(rec['lap'])}, le {_say_date(rec['date'])}.",
-                 f"Your record here is {_say_lap(rec['lap'])}, set on {_say_date(rec['date'])}.")
+        out = tr(
+            f"Ton record ici, c'est {_say_lap(rec['lap'])}, le {_say_date(rec['date'])}.",
+            f"Your record here is {_say_lap(rec['lap'])}, set on {_say_date(rec['date'])}.",
+        )
         if s.best_lap:
             d = s.best_lap - rec["lap"]
-            out += tr(" Tu es dessus aujourd'hui.", " You matched it today.") if abs(d) < 0.001 else \
-                tr(f" Aujourd'hui tu es à {_dixiemes(d)}.", f" Today you're {_dixiemes(d)} off.")
+            out += (
+                tr(" Tu es dessus aujourd'hui.", " You matched it today.")
+                if abs(d) < 0.001
+                else tr(f" Aujourd'hui tu es à {_dixiemes(d)}.", f" Today you're {_dixiemes(d)} off.")
+            )
         bs = rec.get("best_sectors")
         if bs:
-            out += tr(f" Avec tes meilleurs secteurs, le tour idéal serait {_say_lap(sum(bs))}.",
-                      f" With your best sectors, the ideal lap would be {_say_lap(sum(bs))}.")
+            out += tr(
+                f" Avec tes meilleurs secteurs, le tour idéal serait {_say_lap(sum(bs))}.",
+                f" With your best sectors, the ideal lap would be {_say_lap(sum(bs))}.",
+            )
         return out
 
     def ui(self, s: Snapshot) -> dict:
         rec = self.record(s) or {}
-        return {"record": rec.get("lap"), "record_sectors": rec.get("sectors"), "record_date": rec.get("date"),
-                "ideal": sum(rec["best_sectors"]) if rec.get("best_sectors") else None,
-                "last": self.last, "delta": self.delta, "delta_ref": self.ref_kind}
+        return {
+            "record": rec.get("lap"),
+            "record_sectors": rec.get("sectors"),
+            "record_date": rec.get("date"),
+            "ideal": sum(rec["best_sectors"]) if rec.get("best_sectors") else None,
+            "last": self.last,
+            "delta": self.delta,
+            "delta_ref": self.ref_kind,
+        }

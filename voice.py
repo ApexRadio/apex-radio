@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import evenements
 import io
-import math
 import queue
 import re
 import subprocess
@@ -25,40 +24,54 @@ import wave
 from pathlib import Path
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import LOCAL  # noqa: E402
+
 MODELS = LOCAL / "models"
 import i18n
 
 # Voix proposées : seulement des licences libres sans restriction commerciale (vérifié sur les MODEL_CARD de Piper).
 # id -> (langue, nom du modèle, dossier sur Hugging Face, n° de voix, nom affiché, femme ?, taille en Mo)
 VOICES = {
-    "jessica":  ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 0, "Jessica", True, 77),   # CC BY-SA 4.0 (MaryTTS upmc)
-    "pierre":   ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 1, "Pierre", False, 77),   # même fichier que Jessica
-    "siwis":    ("fr", "fr_FR-siwis-medium", "fr/fr_FR/siwis/medium/", 0, "Siwis", True, 63),   # CC BY 4.0 (SIWIS, Univ. Édimbourg)
-    "lj":       ("en", "en_US-ljspeech-high", "en/en_US/ljspeech/high/", 0, "LJ", True, 114),   # domaine public (LJ Speech)
-    "kristin":  ("en", "en_US-kristin-medium", "en/en_US/kristin/medium/", 0, "Kristin", True, 64),   # domaine public (LibriVox)
-    "john":     ("en", "en_US-john-medium", "en/en_US/john/medium/", 0, "John", False, 64),     # domaine public (LibriVox)
-    "northern": ("en", "en_GB-northern_english_male-medium", "en/en_GB/northern_english_male/medium/", 0,
-                 "Northern", False, 63),                                                       # CC BY-SA 4.0 (OpenSLR 83)
+    "jessica": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 0, "Jessica", True, 77),  # CC BY-SA 4.0 (MaryTTS upmc)
+    "pierre": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 1, "Pierre", False, 77),  # même fichier que Jessica
+    "siwis": ("fr", "fr_FR-siwis-medium", "fr/fr_FR/siwis/medium/", 0, "Siwis", True, 63),  # CC BY 4.0 (SIWIS, Univ. Édimbourg)
+    "lj": ("en", "en_US-ljspeech-high", "en/en_US/ljspeech/high/", 0, "LJ", True, 114),  # domaine public (LJ Speech)
+    "kristin": ("en", "en_US-kristin-medium", "en/en_US/kristin/medium/", 0, "Kristin", True, 64),  # domaine public (LibriVox)
+    "john": ("en", "en_US-john-medium", "en/en_US/john/medium/", 0, "John", False, 64),  # domaine public (LibriVox)
+    "northern": (
+        "en",
+        "en_GB-northern_english_male-medium",
+        "en/en_GB/northern_english_male/medium/",
+        0,
+        "Northern",
+        False,
+        63,
+    ),  # CC BY-SA 4.0 (OpenSLR 83)
     # allemand (Piper 1.5 ou plus) : données CC0 ; Kerstin affinée depuis Hi-Fi TTS 92 (CC BY 4.0), Thorsten depuis rdh (CC0)
-    "kerstin":  ("de", "de_DE-kerstin-medium", "de/de_DE/kerstin/medium/", 0, "Kerstin", True, 63),
+    "kerstin": ("de", "de_DE-kerstin-medium", "de/de_DE/kerstin/medium/", 0, "Kerstin", True, 63),
     "thorsten": ("de", "de_DE-thorsten-medium", "de/de_DE/thorsten/medium/", 0, "Thorsten", False, 63),
     # espagnol, italien, portugais (Brésil), néerlandais (Piper 1.5 ou plus) : données CC0 (OHF-Voice voice-datasets),
     # sauf Sharvard (CC BY 3.0, Univ. Édimbourg) ; bases d'entraînement Hi-Fi TTS 92 (CC BY 4.0) ou rdh (CC0)
     "sharvard": ("es", "es_ES-sharvard-medium", "es/es_ES/sharvard/medium/", 1, "Sharvard", True, 77),
-    "davefx":   ("es", "es_ES-davefx-medium", "es/es_ES/davefx/medium/", 0, "Davefx", False, 63),
-    "paola":    ("it", "it_IT-paola-medium", "it/it_IT/paola/medium/", 0, "Paola", True, 63),
-    "faber":    ("pt", "pt_BR-faber-medium", "pt/pt_BR/faber/medium/", 0, "Faber", False, 63),
-    "cadu":     ("pt", "pt_BR-cadu-medium", "pt/pt_BR/cadu/medium/", 0, "Cadu", False, 63),
+    "davefx": ("es", "es_ES-davefx-medium", "es/es_ES/davefx/medium/", 0, "Davefx", False, 63),
+    "paola": ("it", "it_IT-paola-medium", "it/it_IT/paola/medium/", 0, "Paola", True, 63),
+    "faber": ("pt", "pt_BR-faber-medium", "pt/pt_BR/faber/medium/", 0, "Faber", False, 63),
+    "cadu": ("pt", "pt_BR-cadu-medium", "pt/pt_BR/cadu/medium/", 0, "Cadu", False, 63),
     "nathalie": ("nl", "nl_BE-nathalie-medium", "nl/nl_BE/nathalie/medium/", 0, "Nathalie", True, 63),
-    "pim":      ("nl", "nl_NL-pim-medium", "nl/nl_NL/pim/medium/", 0, "Pim", False, 63),
+    "pim": ("nl", "nl_NL-pim-medium", "nl/nl_NL/pim/medium/", 0, "Pim", False, 63),
 }
 DEFAULT = {"fr": "jessica", "en": "lj", "de": "kerstin", "es": "sharvard", "it": "paola", "pt": "faber", "nl": "nathalie"}
 # prononciation des symboles, et virgule décimale (3,6) ou point (3.6), par langue de voix
-SPOKEN = {"fr": (" pour cent", " degrés", True), "en": (" percent", " degrees", False), "de": (" Prozent", " Grad", True),
-          "es": (" por ciento", " grados", True), "it": (" per cento", " gradi", True),
-          "pt": (" por cento", " graus", True), "nl": (" procent", " graden", True)}
-CHOICE = dict(DEFAULT)   # langue -> id de voix choisie (rempli depuis config.json au démarrage)
+SPOKEN = {
+    "fr": (" pour cent", " degrés", True),
+    "en": (" percent", " degrees", False),
+    "de": (" Prozent", " Grad", True),
+    "es": (" por ciento", " grados", True),
+    "it": (" per cento", " gradi", True),
+    "pt": (" por cento", " graus", True),
+    "nl": (" procent", " graden", True),
+}
+CHOICE = dict(DEFAULT)  # langue -> id de voix choisie (rempli depuis config.json au démarrage)
 
 
 def voice_lang(lang: str | None = None) -> str:
@@ -88,12 +101,16 @@ def engineer_female() -> bool:
 def catalog(lang: str | None = None) -> list[dict]:
     """Voix proposées pour une langue, pour le menu du tableau de bord."""
     lang = voice_lang(lang)
-    return [{"id": k, "name": v[4], "female": v[5], "mb": v[6],
-             "ready": (MODELS / f"{v[1]}.onnx").exists()}
-            for k, v in VOICES.items() if v[0] == lang]
+    return [
+        {"id": k, "name": v[4], "female": v[5], "mb": v[6], "ready": (MODELS / f"{v[1]}.onnx").exists()}
+        for k, v in VOICES.items()
+        if v[0] == lang
+    ]
+
+
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 SPEAKER = 0
-SPEED = 0.92         # < 1 = plus rapide
+SPEED = 0.92  # < 1 = plus rapide
 RADIO_EFFECT = True
 
 
@@ -101,7 +118,7 @@ def spoken(text: str) -> str:
     """Adapte le texte pour qu'il soit bien prononcé."""
     pct, deg, comma = SPOKEN.get(voice_lang(), SPOKEN["en"])
     if comma:
-        text = re.sub(r"(\d)\.(\d)", r"\1,\2", text)      # 3.6 -> 3,6
+        text = re.sub(r"(\d)\.(\d)", r"\1,\2", text)  # 3.6 -> 3,6
     text = text.replace("%", pct).replace("°", deg)
     text = re.sub(r"\bP(\d+)\b", r"P \1", text)
     text = text.replace("!", ".")
@@ -134,15 +151,20 @@ _FEM = {"place", "seconde", "minute", "pénalité", "voiture", "fois", "position
 _WORDS = ("tour", "seconde", "minute", "litre", "arrêt", "place", "pénalité", "degré", "dixième", "voiture", "position")
 _PL_RE = re.compile(r"(?<![\d,.])(\d+(?:[.,]\d+)?)\s(" + "|".join(_WORDS) + r")s?\b")
 _SPELL = [
-    (re.compile(r"\bsetups\b", re.I), "sétups"), (re.compile(r"\bsetup\b", re.I), "sétup"),
+    (re.compile(r"\bsetups\b", re.I), "sétups"),
+    (re.compile(r"\bsetup\b", re.I), "sétup"),
     # lettres seules : écrites comme on les dit (un « é » seul était lu « e accent aigu », « E » seul disparaissait)
-    (re.compile(r"\bTC Cut\b", re.I), "té cé, keutt,"), (re.compile(r"\bTC Slip\b", re.I), "TC slip"),
-    (re.compile(r"\bELMS\b"), "eu èl èm èss"), (re.compile(r"\bABS\b"), "a bé èss"),
+    (re.compile(r"\bTC Cut\b", re.I), "té cé, keutt,"),
+    (re.compile(r"\bTC Slip\b", re.I), "TC slip"),
+    (re.compile(r"\bELMS\b"), "eu èl èm èss"),
+    (re.compile(r"\bABS\b"), "a bé èss"),
     (re.compile(r"\bHypercars?\b", re.I), "Hyper car"),
     # « GT 3 » était lu « gé 3 » par la voix : on épelle
-    (re.compile(r"\b(LM)?GT(\d)\b"), r"gé té \2"), (re.compile(r"\b(LM)?GTE\b"), "gé té euh"),
+    (re.compile(r"\b(LM)?GT(\d)\b"), r"gé té \2"),
+    (re.compile(r"\b(LM)?GTE\b"), "gé té euh"),
     (re.compile(r"\bLMP(\d)\b"), r"L M P \1"),
-    (re.compile(r"\bLMDh\b", re.I), "L M D H"), (re.compile(r"\bLMH\b"), "èl èm ache"),
+    (re.compile(r"\bLMDh\b", re.I), "L M D H"),
+    (re.compile(r"\bLMH\b"), "èl èm ache"),
 ]
 
 
@@ -189,6 +211,7 @@ def output_devices() -> list[dict]:
     """Sorties son disponibles (API MME de Windows, comme pour les micros : la plus compatible)."""
     try:
         import sounddevice as sd
+
         default_out = sd.default.device[1]
         out, seen = [], set()
         for i, d in enumerate(sd.query_devices()):
@@ -207,6 +230,7 @@ def output_index(name: str | None):
         return None
     try:
         import sounddevice as sd
+
         for i, d in enumerate(sd.query_devices()):
             if d["max_output_channels"] > 0 and d["hostapi"] == 0 and d["name"] == name:
                 return i
@@ -218,26 +242,27 @@ def output_index(name: str | None):
 class Voice:
     def __init__(self) -> None:
         self.enabled = True
-        self.quiet = False      # mode silence : seulement l'urgent (box, neutralisation, spotter, réponses)
+        self.quiet = False  # mode silence : seulement l'urgent (box, neutralisation, spotter, réponses)
         self.volume = 1.3
-        self.out_name = None    # sortie son choisie dans les réglages (None = sortie par défaut de Windows)
+        self.out_name = None  # sortie son choisie dans les réglages (None = sortie par défaut de Windows)
         self.engine = "aucune"
         self._q: queue.PriorityQueue = queue.PriorityQueue()
         self._n = 0
         self._piper = None
-        self.loaded = None          # (langue, id de voix) actuellement chargé
-        self.downloading = None     # {"name": ..., "pct": ...} pendant un téléchargement
-        self._hush = threading.Event()   # le pilote appuie sur le bouton radio : on se tait
+        self.loaded = None  # (langue, id de voix) actuellement chargé
+        self.downloading = None  # {"name": ..., "pct": ...} pendant un téléchargement
+        self._hush = threading.Event()  # le pilote appuie sur le bouton radio : on se tait
         self._slot = 0
-        self._cut = threading.Event()    # une annonce du spotter arrive : on coupe la phrase en cours
-        self._busy = None                # None, "spot" ou "info" : ce qui est en train d'être dit
-        self._spot_cache = {}            # phrases du spotter déjà prêtes (pas de calcul au moment de parler)
+        self._cut = threading.Event()  # une annonce du spotter arrive : on coupe la phrase en cours
+        self._busy = None  # None, "spot" ou "info" : ce qui est en train d'être dit
+        self._spot_cache = {}  # phrases du spotter déjà prêtes (pas de calcul au moment de parler)
         threading.Thread(target=self._worker, daemon=True).start()
 
     # ------------------------------------------------------------ chargement
     def _load(self) -> None:
         try:
             from piper import PiperVoice  # noqa
+
             MODELS.mkdir(parents=True, exist_ok=True)
             vid = current_id()
             _, name, folder, speaker, shown, _, _ = VOICES[vid]
@@ -248,7 +273,7 @@ class Voice:
                     if not self.downloading:
                         threading.Thread(target=self._fetch, args=(vid,), daemon=True).start()
                     return
-                self._fetch(vid)          # tout premier lancement : il faut bien une voix
+                self._fetch(vid)  # tout premier lancement : il faut bien une voix
             if self._piper is None or getattr(self, "_model", None) != name:
                 self._piper = PiperVoice.load(onnx, config_path=cfg)
                 self._model = name
@@ -256,8 +281,10 @@ class Voice:
             self.loaded = (voice_lang(), vid)
             self.engine = f"Piper · {shown}"
         except Exception as e:
-            import traceback; traceback.print_exc()
-            self.loaded = (voice_lang(), current_id())   # pas de nouvel essai à chaque annonce
+            import traceback
+
+            traceback.print_exc()
+            self.loaded = (voice_lang(), current_id())  # pas de nouvel essai à chaque annonce
             if self._piper is None:
                 print(f"  Voix Piper indisponible ({e!r}). Utilisation de la voix Windows.")
                 self.engine = "Windows" if sys.platform == "win32" else "aucune"
@@ -283,11 +310,11 @@ class Voice:
                 _download(url + ".onnx", onnx, lambda pct: self.downloading and self.downloading.update(pct=pct))
         except Exception as e:
             print(f"  Téléchargement de la voix {shown} impossible : {e!r}")
-            self.loaded = (voice_lang(), vid)   # on n'insiste pas
+            self.loaded = (voice_lang(), vid)  # on n'insiste pas
         finally:
             self.downloading = None
         if threading.current_thread() is not threading.main_thread() and self._piper is not None:
-            self.say(L_ready(shown), urgent=True)   # elle se présente dès qu'elle est prête
+            self.say(L_ready(shown), urgent=True)  # elle se présente dès qu'elle est prête
 
     # ------------------------------------------------------------ API
     def choose(self, vid: str) -> bool:
@@ -305,17 +332,19 @@ class Voice:
         except queue.Empty:
             pass
 
-    hold = 0.0     # ≠ 0 : le pilote parle ou Apex analyse sa phrase (heure du début) — pas de nouvelle voix
+    hold = 0.0  # ≠ 0 : le pilote parle ou Apex analyse sa phrase (heure du début) — pas de nouvelle voix
 
     def set_hold(self, on: bool) -> None:
         import time as _t
+
         self.hold = _t.monotonic() if on else 0.0
 
     def hush(self) -> None:
         """Le pilote reprend la parole : on coupe la phrase en cours et on oublie celles en attente."""
         import time as _t
+
         if self._busy == "info" or not self._q.empty():
-            self.cut_at = _t.monotonic()   # le pilote a appuyé pour la faire taire (pas forcément pour parler)
+            self.cut_at = _t.monotonic()  # le pilote a appuyé pour la faire taire (pas forcément pour parler)
         self.flush()
         self._hush.set()
 
@@ -325,19 +354,21 @@ class Voice:
             return
         self._n += 1
         if not spot:
-            self.last_text = text          # pour « répète » (touche Stream Deck)
+            self.last_text = text  # pour « répète » (touche Stream Deck)
         import time as _t
+
         self._q.put((-1 if spot else 0 if urgent else 1, self._n, text, _t.monotonic(), spot, False))
         if spot and self._busy == "info" and text.strip(" .!").lower() not in ("dégagé", "clear", "c'est libre"):
-            self._cut.set()   # (« Dégagé » ne coupe personne : il attend la fin de la phrase)      # « à gauche ! » ne doit pas attendre la fin d'une phrase d'info
+            self._cut.set()  # (« Dégagé » ne coupe personne : il attend la fin de la phrase)      # « à gauche ! » ne doit pas attendre la fin d'une phrase d'info
 
     # ------------------------------------------------------------ rendu
     def _render_piper(self, text: str) -> bytes:
         from piper import SynthesisConfig
+
         cfg = SynthesisConfig(speaker_id=getattr(self, "speaker", SPEAKER), length_scale=SPEED)
         pcm = bytearray()
         rate = 22050
-        text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)   # pseudos du type « Yin# Long » : ne pas lire « dièse »
+        text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)  # pseudos du type « Yin# Long » : ne pas lire « dièse »
         if voice_lang() == "fr":
             text = speakable_fr(text)
         for chunk in self._piper.synthesize(text, syn_config=cfg):
@@ -346,7 +377,9 @@ class Voice:
         data = _radio(bytes(pcm), rate, self.volume) if RADIO_EFFECT else bytes(pcm)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
             w.writeframes(data)
         return buf.getvalue()
 
@@ -364,8 +397,11 @@ class Voice:
         if self._piper is None:
             return
         fr = voice_lang() == "fr"
-        for t in (["À gauche !", "À droite !", "Des deux côtés !", "C'est libre !"] if fr else
-                  ["Car left!", "Car right!", "Three wide!", "Clear."]):
+        for t in (
+            ["À gauche !", "À droite !", "Des deux côtés !", "C'est libre !"]
+            if fr
+            else ["Car left!", "Car right!", "Three wide!", "Clear."]
+        ):
             try:
                 self._wav(t, True)
             except Exception:
@@ -382,6 +418,7 @@ class Voice:
         if sys.platform == "win32":
             import time as _t
             import winsound
+
             # lecture asynchrone depuis un fichier pour pouvoir couper la phrase si le pilote appuie sur le bouton
             self._slot ^= 1
             f = LOCAL / f"_voix_{self._slot}.wav"
@@ -391,7 +428,7 @@ class Voice:
                     dur = w.getnframes() / float(w.getframerate() or 22050)
                 winsound.PlaySound(str(f), winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
             except Exception:
-                winsound.PlaySound(wav, winsound.SND_MEMORY)   # repli : lecture bloquante comme avant
+                winsound.PlaySound(wav, winsound.SND_MEMORY)  # repli : lecture bloquante comme avant
                 return
             end = _t.monotonic() + dur + 0.05
             while _t.monotonic() < end:
@@ -412,6 +449,7 @@ class Voice:
             import time as _t
             import numpy as np
             import sounddevice as sd
+
             with wave.open(io.BytesIO(wav)) as w:
                 rate = w.getframerate() or 22050
                 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype("float32") / 32768.0
@@ -432,27 +470,36 @@ class Voice:
 
     def _speak_windows(self, text: str) -> None:
         safe = text.replace("'", "''")
-        ps = ("Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
-              f"$v=$s.GetInstalledVoices()|?{{$_.VoiceInfo.Culture.Name -like '{voice_lang()}*'}}|select -First 1; "
-              "if($v){$s.SelectVoice($v.VoiceInfo.Name)}; $s.Rate=1; "
-              f"$s.Speak('{safe}')")
-        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        ps = (
+            "Add-Type -AssemblyName System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            f"$v=$s.GetInstalledVoices()|?{{$_.VoiceInfo.Culture.Name -like '{voice_lang()}*'}}|select -First 1; "
+            "if($v){$s.SelectVoice($v.VoiceInfo.Name)}; $s.Rate=1; "
+            f"$s.Speak('{safe}')"
+        )
+        r = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps],
+            capture_output=True,
+            text=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
         if r.returncode:
             print(f"  Erreur voix Windows : {r.stderr.strip()[:300]}")
 
     # Phrases liées à l'instant (« 4 secondes derrière », « voiture arrêtée »…) : sans intérêt si elles arrivent en retard.
-    _INSTANT = re.compile(r"secondes? derri|seconds? behind|arrive derri|coming up behind|prendre un tour|to lap you|"
-                          r"voiture arrêtée|car stopped|drapeau jaune|yellow flag|plus lentes? devant|slower .* ahead|"
-                          r"collé|right behind|dans les roues|on your tail|attaque|défends|defend", re.I)
+    _INSTANT = re.compile(
+        r"secondes? derri|seconds? behind|arrive derri|coming up behind|prendre un tour|to lap you|"
+        r"voiture arrêtée|car stopped|drapeau jaune|yellow flag|plus lentes? devant|slower .* ahead|"
+        r"collé|right behind|dans les roues|on your tail|attaque|défends|defend",
+        re.I,
+    )
 
     def _max_age(self, text: str, prio: int, again: bool) -> float:
         """Combien de secondes une phrase peut attendre son tour avant de ne plus avoir de sens."""
         if self._INSTANT.search(text):
             return 8.0
         if again:
-            return 15.0                # phrase coupée par le spotter : on la redit seulement si c'est encore frais
-        return 45.0 if prio <= 0 else 25.0   # urgent / réponse à ta question : plus de patience
+            return 15.0  # phrase coupée par le spotter : on la redit seulement si c'est encore frais
+        return 45.0 if prio <= 0 else 25.0  # urgent / réponse à ta question : plus de patience
 
     def _worker(self) -> None:
         self._load()
@@ -460,45 +507,47 @@ class Voice:
         while True:
             prio, _, text, t0, spot, again = self._q.get()
             import time as _t
+
             if self.hold and not spot and _t.monotonic() - self.hold < 40:
                 # le pilote parle / Apex comprend sa phrase : on ne prépare pas de voix pendant ce temps (le processeur
                 # va à la reconnaissance). Le spotter, lui, passe toujours. Les phrases trop vieilles seront jetées après.
                 self._q.put((prio, _, text, t0, spot, again))
                 _t.sleep(0.15)
                 continue
-            if self.loaded != (voice_lang(), current_id()):   # langue ou voix changée : on charge l'autre voix
+            if self.loaded != (voice_lang(), current_id()):  # langue ou voix changée : on charge l'autre voix
                 self._load()
                 self._warm()
             if spot and _t.monotonic() - t0 > 1.2:
-                continue   # info du spotter périmée : on ne la dit pas
+                continue  # info du spotter périmée : on ne la dit pas
             age = _t.monotonic() - t0
             if not spot and age > self._max_age(text, prio, again):
                 print(f"  [radio] (trop tard, pas dite après {age:.0f} s) {text}")
-                continue   # elle a trop attendu derrière d'autres phrases : elle ne veut plus rien dire
+                continue  # elle a trop attendu derrière d'autres phrases : elle ne veut plus rien dire
             if age > 4 and not spot:
                 print(f"  [radio] (a attendu {age:.0f} s)")
             if not self.enabled and text != getattr(self, "farewell", None):
-                continue                      # radio coupée : seul « Radio coupée » passe encore
+                continue  # radio coupée : seul « Radio coupée » passe encore
             self.farewell = None if text == getattr(self, "farewell", None) else getattr(self, "farewell", None)
             print(f"  [radio] {text}")
             if not again:
-                evenements.noter("radio", texte=text, urgent=True if prio <= 0 and not spot else None,
-                                 spot=True if spot else None)
+                evenements.noter("radio", texte=text, urgent=True if prio <= 0 and not spot else None, spot=True if spot else None)
             try:
                 if self._piper is not None:
                     self._cut.clear()
                     self._busy = "spot" if spot else "info"
                     wav = self._wav(text, spot)
                     if not spot and self._cut.is_set():
-                        done = False          # un « à gauche » est arrivé pendant le calcul : il passe d'abord
+                        done = False  # un « à gauche » est arrivé pendant le calcul : il passe d'abord
                     else:
                         done = self._play(wav)
                     self._busy = None
-                    if not done and not again:   # coupée par le spotter : on la redit une fois (pas en boucle)
+                    if not done and not again:  # coupée par le spotter : on la redit une fois (pas en boucle)
                         self._n += 1
-                        self._q.put((min(prio, 0), self._n, text, t0, False, True))   # garde son heure d'origine
+                        self._q.put((min(prio, 0), self._n, text, t0, False, True))  # garde son heure d'origine
                 elif self.engine == "Windows":
                     self._speak_windows(spoken(text))
             except Exception as e:
-                import traceback; traceback.print_exc()
+                import traceback
+
+                traceback.print_exc()
                 print(f"  Erreur voix : {e!r}")

@@ -8,7 +8,7 @@ On enlève donc la signature avant rcedit ; le Store signe lui-même le paquet M
 Usage : python strip_signature.py fichier.exe [--check]
   --check : ne modifie rien, échoue si le fichier a une signature abîmée.
 """
-import os
+
 import struct
 import sys
 
@@ -16,12 +16,12 @@ import sys
 def sec_dir(data: bytes) -> int:
     """Position, dans le fichier, de l'entrée « Certificate Table » des en-têtes PE."""
     pe = struct.unpack_from("<I", data, 0x3C)[0]
-    if data[pe:pe + 4] != b"PE\0\0":
+    if data[pe : pe + 4] != b"PE\0\0":
         raise ValueError("pas un fichier PE")
     opt = pe + 24
     magic = struct.unpack_from("<H", data, opt)[0]
-    dirs = opt + (96 if magic == 0x10B else 112)   # PE32 ou PE32+
-    return dirs + 4 * 8                             # 5e répertoire (index 4)
+    dirs = opt + (96 if magic == 0x10B else 112)  # PE32 ou PE32+
+    return dirs + 4 * 8  # 5e répertoire (index 4)
 
 
 def main():
@@ -41,7 +41,7 @@ def main():
         return
     struct.pack_into("<II", data, pos, 0, 0)
     if not broken and off + size == len(data):
-        del data[off:]                              # la signature était à la fin : on la coupe
+        del data[off:]  # la signature était à la fin : on la coupe
     open(path, "wb").write(data)
     print(f"{path} : signature enlevée ({size} octets)")
 

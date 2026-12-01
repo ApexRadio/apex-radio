@@ -25,9 +25,10 @@ from pathlib import Path
 from i18n import L, dec
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
+
 HISTORY = DATA / "setups_history.json"
-BACKUPS = DATA / "setup_backups"   # anciennes versions, gardées hors du dossier LMU
+BACKUPS = DATA / "setup_backups"  # anciennes versions, gardées hors du dossier LMU
 DEFAULT_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Le Mans Ultimate\UserData\player\Settings"
 LMU_APPID = 2399420
 WHEEL_SECTIONS = ["FRONTLEFT", "FRONTRIGHT", "REARLEFT", "REARRIGHT"]
@@ -35,11 +36,22 @@ FIXED = ("n/a", "non-adjustable", "non adjustable")
 
 # Pour reconnaître le dossier de setup à partir du nom de circuit donné par le jeu
 ALIASES = {
-    "lemans": ["sarthe", "le mans"], "paulricard": ["ricard", "castellet"], "daytonarc": ["daytona"],
-    "lagunaseca": ["laguna"], "longbeach": ["long beach"], "circuitoftheamericas": ["americas", "cota"],
-    "circuitdebarcelona": ["barcelona", "catalunya"], "imola": ["imola", "enzo"], "interlagos": ["interlagos", "pace"],
-    "portimao": ["portimao", "algarve"], "bahrain": ["bahrain", "sakhir"], "spa": ["spa", "francorchamps"],
-    "qatar": ["lusail", "qatar", "losail"], "sebring": ["sebring"], "fuji": ["fuji"], "monza": ["monza"],
+    "lemans": ["sarthe", "le mans"],
+    "paulricard": ["ricard", "castellet"],
+    "daytonarc": ["daytona"],
+    "lagunaseca": ["laguna"],
+    "longbeach": ["long beach"],
+    "circuitoftheamericas": ["americas", "cota"],
+    "circuitdebarcelona": ["barcelona", "catalunya"],
+    "imola": ["imola", "enzo"],
+    "interlagos": ["interlagos", "pace"],
+    "portimao": ["portimao", "algarve"],
+    "bahrain": ["bahrain", "sakhir"],
+    "spa": ["spa", "francorchamps"],
+    "qatar": ["lusail", "qatar", "losail"],
+    "sebring": ["sebring"],
+    "fuji": ["fuji"],
+    "monza": ["monza"],
 }
 
 
@@ -59,33 +71,65 @@ def _num(display: str) -> float | None:
 
 
 LABELS = {
-    "RearBrakeSetting": "Répartition de freinage", "FrontAntiSwaySetting": "Barre antiroulis avant",
-    "RearAntiSwaySetting": "Barre antiroulis arrière", "FWSetting": "Aileron avant", "RWSetting": "Aileron arrière",
-    "TractionControlMapSetting": "Contrôle de traction", "DiffPowerSetting": "Différentiel (accélération)",
-    "DiffCoastSetting": "Différentiel (lever de pied)", "CamberSetting": "Carrossage", "PressureSetting": "Pression",
-    "RideHeightSetting": "Hauteur de caisse", "AntilockBrakeSystemMapSetting": "ABS",
-    "BrakePressureSetting": "Pression de freinage", "BrakeDuctSetting": "Écopes de frein avant",
+    "RearBrakeSetting": "Répartition de freinage",
+    "FrontAntiSwaySetting": "Barre antiroulis avant",
+    "RearAntiSwaySetting": "Barre antiroulis arrière",
+    "FWSetting": "Aileron avant",
+    "RWSetting": "Aileron arrière",
+    "TractionControlMapSetting": "Contrôle de traction",
+    "DiffPowerSetting": "Différentiel (accélération)",
+    "DiffCoastSetting": "Différentiel (lever de pied)",
+    "CamberSetting": "Carrossage",
+    "PressureSetting": "Pression",
+    "RideHeightSetting": "Hauteur de caisse",
+    "AntilockBrakeSystemMapSetting": "ABS",
+    "BrakePressureSetting": "Pression de freinage",
+    "BrakeDuctSetting": "Écopes de frein avant",
     "BrakeDuctRearSetting": "Écopes de frein arrière",
-    "SpringSetting": "Ressort", "SlowBumpSetting": "Compression lente", "FastBumpSetting": "Compression rapide",
-    "SlowReboundSetting": "Détente lente", "FastReboundSetting": "Détente rapide", "PackerSetting": "Butée",
-    "FrontToeInSetting": "Pincement avant", "RearToeInSetting": "Pincement arrière",
-    "TCPowerCutMapSetting": "TC Cut", "TCSlipAngleMapSetting": "TC Slip", "DiffPreloadSetting": "Précharge du différentiel",
-    "WaterRadiatorSetting": "Radiateur eau", "OilRadiatorSetting": "Radiateur huile",
+    "SpringSetting": "Ressort",
+    "SlowBumpSetting": "Compression lente",
+    "FastBumpSetting": "Compression rapide",
+    "SlowReboundSetting": "Détente lente",
+    "FastReboundSetting": "Détente rapide",
+    "PackerSetting": "Butée",
+    "FrontToeInSetting": "Pincement avant",
+    "RearToeInSetting": "Pincement arrière",
+    "TCPowerCutMapSetting": "TC Cut",
+    "TCSlipAngleMapSetting": "TC Slip",
+    "DiffPreloadSetting": "Précharge du différentiel",
+    "WaterRadiatorSetting": "Radiateur eau",
+    "OilRadiatorSetting": "Radiateur huile",
 }
 SECTION_FR = {"FRONTLEFT": "AVG", "FRONTRIGHT": "AVD", "REARLEFT": "ARG", "REARRIGHT": "ARD"}
 LABELS_EN = {
-    "RearBrakeSetting": "Brake bias", "FrontAntiSwaySetting": "Front anti-roll bar",
-    "RearAntiSwaySetting": "Rear anti-roll bar", "FWSetting": "Front wing", "RWSetting": "Rear wing",
-    "TractionControlMapSetting": "Traction control", "DiffPowerSetting": "Diff (power)",
-    "DiffCoastSetting": "Diff (coast)", "CamberSetting": "Camber", "PressureSetting": "Pressure",
-    "RideHeightSetting": "Ride height", "AntilockBrakeSystemMapSetting": "ABS",
-    "BrakePressureSetting": "Brake pressure", "BrakeDuctSetting": "Front brake ducts",
+    "RearBrakeSetting": "Brake bias",
+    "FrontAntiSwaySetting": "Front anti-roll bar",
+    "RearAntiSwaySetting": "Rear anti-roll bar",
+    "FWSetting": "Front wing",
+    "RWSetting": "Rear wing",
+    "TractionControlMapSetting": "Traction control",
+    "DiffPowerSetting": "Diff (power)",
+    "DiffCoastSetting": "Diff (coast)",
+    "CamberSetting": "Camber",
+    "PressureSetting": "Pressure",
+    "RideHeightSetting": "Ride height",
+    "AntilockBrakeSystemMapSetting": "ABS",
+    "BrakePressureSetting": "Brake pressure",
+    "BrakeDuctSetting": "Front brake ducts",
     "BrakeDuctRearSetting": "Rear brake ducts",
-    "SpringSetting": "Spring", "SlowBumpSetting": "Slow bump", "FastBumpSetting": "Fast bump",
-    "SlowReboundSetting": "Slow rebound", "FastReboundSetting": "Fast rebound", "PackerSetting": "Packer",
-    "FrontToeInSetting": "Front toe", "RearToeInSetting": "Rear toe",
-    "TCPowerCutMapSetting": "TC cut", "TCSlipAngleMapSetting": "TC slip", "DiffPreloadSetting": "Diff preload",
-    "WaterRadiatorSetting": "Water radiator", "OilRadiatorSetting": "Oil radiator",
+    "SpringSetting": "Spring",
+    "SlowBumpSetting": "Slow bump",
+    "FastBumpSetting": "Fast bump",
+    "SlowReboundSetting": "Slow rebound",
+    "FastReboundSetting": "Fast rebound",
+    "PackerSetting": "Packer",
+    "FrontToeInSetting": "Front toe",
+    "RearToeInSetting": "Rear toe",
+    "TCPowerCutMapSetting": "TC cut",
+    "TCSlipAngleMapSetting": "TC slip",
+    "DiffPreloadSetting": "Diff preload",
+    "WaterRadiatorSetting": "Water radiator",
+    "OilRadiatorSetting": "Oil radiator",
 }
 SECTION_EN = {"FRONTLEFT": "FL", "FRONTRIGHT": "FR", "REARLEFT": "RL", "REARRIGHT": "RR"}
 
@@ -115,7 +159,7 @@ class Setup:
         self.newline = "\r\n" if "\r\n" in raw else "\n"
         self.lines = raw.splitlines()
         self.vehicle = ""
-        self.values = {}      # (section, clé) -> (index, affichage, n° de ligne)
+        self.values = {}  # (section, clé) -> (index, affichage, n° de ligne)
         section = ""
         for n, line in enumerate(self.lines):
             if line.startswith("VehicleClassSetting="):
@@ -147,7 +191,7 @@ class Setup:
                 break
         text = self.newline.join(lines) + self.newline
         if not overwrite:
-            with open(dest, "x", encoding="utf-8", newline="") as f:   # "x" : jamais d'écrasement
+            with open(dest, "x", encoding="utf-8", newline="") as f:  # "x" : jamais d'écrasement
                 f.write(text)
             return
         tmp = dest.with_name(dest.name + ".tmp")
@@ -161,12 +205,14 @@ class Setup:
 
 
 def FACTORY_MSG() -> str:
-    return L("Tu roules avec le setup d'usine : il n'existe pas en fichier, donc Apex ne peut pas le modifier. "
-             "Dans le garage de LMU, clique sur Enregistrer et donne-lui un nom (par exemple « Base »). "
-             "Apex le détectera tout seul et pourra créer le setup modifié.",
-             "You're driving the default setup: it isn't saved as a file, so Apex can't change it. "
-             "In the LMU garage, click Save and give it a name (for example \"Base\"). "
-             "Apex will pick it up automatically and can then create the modified setup.")
+    return L(
+        "Tu roules avec le setup d'usine : il n'existe pas en fichier, donc Apex ne peut pas le modifier. "
+        "Dans le garage de LMU, clique sur Enregistrer et donne-lui un nom (par exemple « Base »). "
+        "Apex le détectera tout seul et pourra créer le setup modifié.",
+        "You're driving the default setup: it isn't saved as a file, so Apex can't change it. "
+        "In the LMU garage, click Save and give it a name (for example \"Base\"). "
+        "Apex will pick it up automatically and can then create the modified setup.",
+    )
 
 
 # ===================================================================== voiture
@@ -206,6 +252,7 @@ def game_limits(vehicle: str) -> dict | None:
     {"SECTION/Clé": [premier cran, dernier cran]}. None si la voiture n'a pas encore été relevée."""
     try:
         from garage_limits import all_limits
+
         table = all_limits()
     except Exception:
         return None
@@ -227,15 +274,18 @@ def setup_class(vehicle: str) -> str:
 def find_settings_dir() -> str:
     """Dossier des setups de LMU, où que soit installé le jeu : bibliothèques Steam
     (libraryfolders.vdf, appmanifest de LMU), puis emplacements courants, sinon l'emplacement par défaut."""
-    import os
     import re as _re
+
     cands: list[Path] = []
     roots: list[Path] = []
     try:
         import winreg
-        for hive, key, name in ((winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
-                                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
-                                (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath")):
+
+        for hive, key, name in (
+            (winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath"),
+            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
+            (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"),
+        ):
             try:
                 with winreg.OpenKey(hive, key) as k:
                     roots.append(Path(str(winreg.QueryValueEx(k, name)[0])))
@@ -281,7 +331,7 @@ def find_settings_dir() -> str:
 
 
 # ===================================================================== atelier
-MAX_BALANCE = 3     # au plus 3 changements d'équilibre à la fois : on doit pouvoir savoir lequel a aidé
+MAX_BALANCE = 3  # au plus 3 changements d'équilibre à la fois : on doit pouvoir savoir lequel a aidé
 
 
 class Workshop:
@@ -293,15 +343,17 @@ class Workshop:
             self.history = json.loads(HISTORY.read_text(encoding="utf-8"))
         except Exception:
             self.history = {}
-        self.catalog = {}     # (véhicule, section, clé) -> {index: affichage}
+        self.catalog = {}  # (véhicule, section, clé) -> {index: affichage}
         self.mode = "Course"  # "Qualif" ou "Course" : un fichier APEX pour chacun
         self._scanned = 0.0
-        self.factory = False      # LMU roule avec le setup d'usine (pas de fichier à copier)
+        self.factory = False  # LMU roule avec le setup d'usine (pas de fichier à copier)
         self._last_active = None
-        self.car_class = ""       # catégorie de la voiture en piste (LMP2, LMP2_ELMS…), mise à jour par app.py
+        self.car_class = ""  # catégorie de la voiture en piste (LMP2, LMP2_ELMS…), mise à jour par app.py
         self.car = ""
-        self.model = cfg.get("last_setup_model", "") if isinstance(cfg, dict) else ""   # modèle du setup en cours (« Porsche 911 GT3 R ») : un historique par voiture
-        self.mismatch = None      # dernier écart setup / voiture détecté (pour le tableau de bord)
+        self.model = (
+            cfg.get("last_setup_model", "") if isinstance(cfg, dict) else ""
+        )  # modèle du setup en cours (« Porsche 911 GT3 R ») : un historique par voiture
+        self.mismatch = None  # dernier écart setup / voiture détecté (pour le tableau de bord)
 
     # ----------------------------------------------------------- inventaire
     def ok(self) -> bool:
@@ -389,7 +441,7 @@ class Workshop:
             src = Path(vers[-1]["backup"]) if vers else None
         try:
             if src is None or car_model(Setup(src).vehicle) != self.model:
-                return            # l'ancien historique est celui d'une autre voiture : on n'y touche pas
+                return  # l'ancien historique est celui d'une autre voiture : on n'y touche pas
         except Exception:
             return
         self.history[new] = self.history.pop(old)
@@ -443,7 +495,7 @@ class Workshop:
         t = self.tag()
         if base is not None:
             sc = setup_class(base.vehicle)
-            if sc and not self.target_vehicle(base):   # converti : le nom suit la voiture en piste
+            if sc and not self.target_vehicle(base):  # converti : le nom suit la voiture en piste
                 t = series_tag(sc)
         m = (car_model(base.vehicle) if base is not None else "") or self.model
         return "APEX " + " ".join(x for x in (m, folder, t, self.mode) if x) + ".svm"
@@ -466,10 +518,22 @@ class Workshop:
         folder = self.cfg.get("setup_folder_for", {}).get(track) or self.guess_folder(track)
         self._migrate(folder)
         h = self.history.get(self._hkey(folder), {})
-        return {"ok": self.ok(), "dir": str(self.dir), "track": track, "folder": folder, "mode": self.mode,
-                "current": h.get("current"), "label": self._label(h), "apex_file": h.get("apex_file"),
-                "apex_label": h.get("apex_label"), "versions": h.get("versions", []), "results": h.get("results", {}),
-                "factory": self.factory, "series": self.tag(), "mismatch": self.mismatch}
+        return {
+            "ok": self.ok(),
+            "dir": str(self.dir),
+            "track": track,
+            "folder": folder,
+            "mode": self.mode,
+            "current": h.get("current"),
+            "label": self._label(h),
+            "apex_file": h.get("apex_file"),
+            "apex_label": h.get("apex_label"),
+            "versions": h.get("versions", []),
+            "results": h.get("results", {}),
+            "factory": self.factory,
+            "series": self.tag(),
+            "mismatch": self.mismatch,
+        }
 
     def state_full(self, track: str) -> dict:
         st = self.state(track)
@@ -494,12 +558,12 @@ class Workshop:
         except Exception:
             m = ""
         if m:
-            self.model = m        # chaque voiture a son historique et son fichier APEX
+            self.model = m  # chaque voiture a son historique et son fichier APEX
             self.cfg["last_setup_model"] = m
         self._migrate(folder)
         h = self.history.setdefault(self._hkey(folder), {"versions": [], "results": {}})
         h["current"] = file
-        self.factory = False      # un vrai fichier est choisi (par toi ou détecté dans LMU)
+        self.factory = False  # un vrai fichier est choisi (par toi ou détecté dans LMU)
         self._save()
 
     def _save(self) -> None:
@@ -512,13 +576,17 @@ class Workshop:
             return None
         if not st["label"]:
             return None
-        r = self.history.setdefault(self._hkey(st["folder"]), {"versions": [], "results": {}}).setdefault("results", {}).setdefault(st["label"], {"best": None, "laps": 0})
+        r = (
+            self.history.setdefault(self._hkey(st["folder"]), {"versions": [], "results": {}})
+            .setdefault("results", {})
+            .setdefault(st["label"], {"best": None, "laps": 0})
+        )
         r["laps"] += 1
         if r["best"] is None or lap < r["best"]:
             r["best"] = lap
         r["issues"] = [i["text"] for i in issues[:4]]
         self._save()
-        if r["laps"] == 3 and not r.get("reviewed"):        # assez de tours avec ce setup : on fait le bilan
+        if r["laps"] == 3 and not r.get("reviewed"):  # assez de tours avec ce setup : on fait le bilan
             rv = self.review(track)
             if rv:
                 r["reviewed"] = True
@@ -556,27 +624,46 @@ class Workshop:
         else:
             gap = dec(L(f"{a:.1f} seconde{'s' if a >= 2 else ''}", f"{a:.1f} second{'s' if a >= 2 else ''}"))
         if verdict == "better":
-            txt = L(f"Bilan du setup {label} : {gap} plus rapide que {base_label}", f"Setup {label} review: {gap} faster than {base_label}") \
-                if delta < 0 else L(f"Bilan du setup {label} : même chrono que {base_label}", f"Setup {label} review: same lap time as {base_label}")
+            txt = (
+                L(f"Bilan du setup {label} : {gap} plus rapide que {base_label}", f"Setup {label} review: {gap} faster than {base_label}")
+                if delta < 0
+                else L(f"Bilan du setup {label} : même chrono que {base_label}", f"Setup {label} review: same lap time as {base_label}")
+            )
             if fixed:
                 txt += L(f", et ce problème a disparu : {fixed[0]}", f", and this problem is gone: {fixed[0]}")
             txt += L(". On le garde.", ". We keep it.")
         elif verdict == "worse":
-            txt = L(f"Bilan du setup {label} : {gap} plus lent que {base_label}", f"Setup {label} review: {gap} slower than {base_label}") \
-                if delta > 0 else L(f"Bilan du setup {label} : même chrono que {base_label}", f"Setup {label} review: same lap time as {base_label}")
+            txt = (
+                L(f"Bilan du setup {label} : {gap} plus lent que {base_label}", f"Setup {label} review: {gap} slower than {base_label}")
+                if delta > 0
+                else L(f"Bilan du setup {label} : même chrono que {base_label}", f"Setup {label} review: same lap time as {base_label}")
+            )
             if new:
                 txt += L(f", et un nouveau problème : {new[0]}", f", and a new problem: {new[0]}")
-            txt += L(f". Je te conseille de revenir à {base_label}, c'est un bouton dans l'atelier.",
-                     f". I'd go back to {base_label}, there's a button in the workshop.")
+            txt += L(
+                f". Je te conseille de revenir à {base_label}, c'est un bouton dans l'atelier.",
+                f". I'd go back to {base_label}, there's a button in the workshop.",
+            )
         else:
-            txt = L(f"Bilan du setup {label} : pas de vraie différence avec {base_label}. Garde celui où tu te sens le mieux.",
-                    f"Setup {label} review: no real difference from {base_label}. Keep the one you feel best in.")
-        return {"verdict": verdict, "delta": round(delta, 3), "label": label, "base": base_label, "base_version": base_ver,
-                "fixed": fixed, "new": new, "text": txt}
+            txt = L(
+                f"Bilan du setup {label} : pas de vraie différence avec {base_label}. Garde celui où tu te sens le mieux.",
+                f"Setup {label} review: no real difference from {base_label}. Keep the one you feel best in.",
+            )
+        return {
+            "verdict": verdict,
+            "delta": round(delta, 3),
+            "label": label,
+            "base": base_label,
+            "base_version": base_ver,
+            "fixed": fixed,
+            "new": new,
+            "text": txt,
+        }
 
     def sync_active(self, track: str) -> str | None:
         """Lit dans LMU le setup chargé ("Paulricard\\Nom") et le sélectionne tout seul. Renvoie son nom s'il a changé."""
         import urllib.request as _u
+
         try:
             op = _u.build_opener(_u.ProxyHandler({}))
             with op.open("http://localhost:6397/rest/garage/summary", timeout=2) as r:
@@ -599,7 +686,7 @@ class Workshop:
         except Exception:
             m = ""
         if m and m != self.model:
-            self.model = m            # changement de voiture : on passe à son historique
+            self.model = m  # changement de voiture : on passe à son historique
             self.cfg["last_setup_model"] = m
         st = self.state(track)
         if st["folder"] == folder and st["current"] == file:
@@ -611,14 +698,14 @@ class Workshop:
         except Exception:
             self.loaded = None
         print(f"  Setup chargé dans LMU détecté : {file}")
-        return file if had else None   # 1re détection : l'analyse en cours porte déjà sur ce setup, on la garde
+        return file if had else None  # 1re détection : l'analyse en cours porte déjà sur ce setup, on la garde
 
     def can_tyre(self, kind: str, i: int) -> bool:
         """Le conseil pneu (« un peu moins de carrossage » sur la roue i) est-il encore possible avec le setup chargé ?
         Faux si le réglage est déjà au bout (limites du garage LMU, butée apprise, ou le pilote l'a dit)."""
         s = getattr(self, "loaded", None)
         if s is None:
-            return True                       # setup inconnu : on garde le conseil
+            return True  # setup inconnu : on garde le conseil
         sec = WHEEL_SECTIONS[i]
         if kind in ("camber_less", "camber_more"):
             d = self._direction(s, sec, "CamberSetting", +1)
@@ -633,9 +720,10 @@ class Workshop:
         """Index + delta, avec l'affichage attendu si on l'a déjà vu dans un de tes fichiers."""
         try:
             import driverlimits as dl
+
             pname = dl.from_setup(section, key)
             if pname and dl.blocked(setup.vehicle or "", pname):
-                return None        # le pilote a dit que ce réglage était déjà au bout sur cette voiture
+                return None  # le pilote a dit que ce réglage était déjà au bout sur cette voiture
         except Exception:
             pass
         cur = setup.get(section, key)
@@ -651,12 +739,12 @@ class Workshop:
             # voiture relevée dans le garage de LMU : on connaît la VRAIE plage, plus besoin de deviner
             rng = game.get(f"{section}/{key}")
             if rng is None or not rng[0] <= new <= rng[1]:
-                return None    # pas réglable sur cette voiture, ou on sortirait de la plage permise par le jeu
+                return None  # pas réglable sur cette voiture, ou on sortirait de la plage permise par le jeu
         else:
             if not disp or disp.lower() in FIXED or any(f in disp.lower() for f in FIXED):
                 return None
             if len(known) <= 1 and _num(disp) is None:
-                return None   # réglage peut-être fixe sur cette voiture : on n'y touche pas
+                return None  # réglage peut-être fixe sur cette voiture : on n'y touche pas
         if new < 0:
             return None
         # l'affichage dit déjà qu'on est au bout (« P1 (soft) », « 10 (max) ») : pas plus loin dans ce sens
@@ -674,7 +762,7 @@ class Workshop:
             # déjà vues dans tes setups de cette voiture, sinon LMU refuse et remet l'ancienne valeur
             return None
         if "AntiSway" in key and new == 0 and idx > 0:
-            return None    # cran 0 = barre « Detached » (débranchée) : ce n'est pas « un cran plus souple »
+            return None  # cran 0 = barre « Detached » (débranchée) : ce n'est pas « un cran plus souple »
         if re.search(r"d[eé]tach", known.get(new, ""), re.I):
             return None
         to_disp, est = known.get(new), False
@@ -698,11 +786,21 @@ class Workshop:
             else:
                 n = abs(delta)
                 # (la valeur actuelle est déjà dite à côté : « de P3 à −1 cran (depuis P3) » faisait doublon)
-                to_disp = L(f"{'+' if delta > 0 else '−'}{n} cran{'s' if n > 1 else ''}",
-                            f"{'+' if delta > 0 else '−'}{n} click{'s' if n > 1 else ''}")
+                to_disp = L(
+                    f"{'+' if delta > 0 else '−'}{n} cran{'s' if n > 1 else ''}",
+                    f"{'+' if delta > 0 else '−'}{n} click{'s' if n > 1 else ''}",
+                )
             est = True
-        return {"section": section, "key": key, "label": label(section, key), "from": idx, "to": new, "from_disp": disp,
-                "to_disp": to_disp, "est": est}
+        return {
+            "section": section,
+            "key": key,
+            "label": label(section, key),
+            "from": idx,
+            "to": new,
+            "from_disp": disp,
+            "to_disp": to_disp,
+            "est": est,
+        }
 
     def _bad_moves(self, st: dict) -> set:
         """Changements déjà essayés sur cette voiture qui ont rendu plus lent (≥ 2 dixièmes sur le meilleur tour,
@@ -717,7 +815,9 @@ class Workshop:
                 continue
             for c in v.get("changes", []):
                 sec = c.get("section", "")
-                axle = "F" if sec.startswith("FRONT") and sec != "FRONTWING" else "R" if sec.startswith("REAR") and sec != "REARWING" else ""
+                axle = (
+                    "F" if sec.startswith("FRONT") and sec != "FRONTWING" else "R" if sec.startswith("REAR") and sec != "REARWING" else ""
+                )
                 if c.get("to") is not None and c.get("from") is not None and c["to"] != c["from"]:
                     out.add((axle + c["key"], 1 if c["to"] > c["from"] else -1))
         return out
@@ -735,7 +835,7 @@ class Workshop:
             except Exception:
                 b = None
             changed = False
-            for (sec, key), (bi, bd, _) in (b.values.items() if b else []):
+            for (sec, key), (bi, bd, _) in b.values.items() if b else []:
                 m = re.match(r"APEX \(avant : (.*)\)$", bd or "")
                 cur = s.get(sec, key)
                 if not m or not cur or cur[1].startswith("APEX") or cur[0] == bi or cur[1].strip() != m.group(1).strip():
@@ -773,7 +873,7 @@ class Workshop:
                 pts[idx] = _num(disp)
             if len(pts) >= 2:
                 xs = sorted(pts)
-                slope = (pts[xs[-1]] - pts[xs[0]]) / (xs[-1] - xs[0])   # % avant par cran
+                slope = (pts[xs[-1]] - pts[xs[0]]) / (xs[-1] - xs[0])  # % avant par cran
                 ref = idx if idx in pts else xs[0]
                 if slope:
                     new = int(round(ref + (bf - pts[ref]) / slope))
@@ -781,18 +881,39 @@ class Workshop:
                         front = pts[ref] + (new - ref) * slope
                         to_disp = known.get(new, f"{front:.1f}:{100 - front:.1f}")
                         from_disp = known.get(idx, disp)
-                        out.append({"section": "CONTROLS", "key": "RearBrakeSetting", "label": label("CONTROLS", "RearBrakeSetting"),
-                                    "from": idx, "to": new, "from_disp": from_disp, "to_disp": to_disp, "live": True,
-                                    "why": L(f"{why} ({dec(f'{bf:.1f}')} % à l'avant)", f"{why} ({bf:.1f} % front)")})
+                        out.append(
+                            {
+                                "section": "CONTROLS",
+                                "key": "RearBrakeSetting",
+                                "label": label("CONTROLS", "RearBrakeSetting"),
+                                "from": idx,
+                                "to": new,
+                                "from_disp": from_disp,
+                                "to_disp": to_disp,
+                                "live": True,
+                                "why": L(f"{why} ({dec(f'{bf:.1f}')} % à l'avant)", f"{why} ({bf:.1f} % front)"),
+                            }
+                        )
         for k, key in (("tc", "TractionControlMapSetting"), ("abs", "AntilockBrakeSystemMapSetting")):
             v, cur = live.get(k), s.get("CONTROLS", key)
             if not v or not cur:
                 continue
             idx, disp, _ = cur
             if _num(disp) is None or int(_num(disp)) != idx or v == idx:
-                continue   # réglage absent sur cette voiture (N/A) ou déjà à la bonne valeur
-            out.append({"section": "CONTROLS", "key": key, "label": label("CONTROLS", key), "from": idx, "to": v,
-                        "from_disp": disp, "to_disp": str(v), "live": True, "why": L(f"{why} (sur {v})", f"{why} ({v})")})
+                continue  # réglage absent sur cette voiture (N/A) ou déjà à la bonne valeur
+            out.append(
+                {
+                    "section": "CONTROLS",
+                    "key": key,
+                    "label": label("CONTROLS", key),
+                    "from": idx,
+                    "to": v,
+                    "from_disp": disp,
+                    "to_disp": str(v),
+                    "live": True,
+                    "why": L(f"{why} (sur {v})", f"{why} ({v})"),
+                }
+            )
         return out
 
     def _fuel(self, s: Setup, fuel: dict) -> dict | None:
@@ -810,7 +931,7 @@ class Workshop:
             xs = sorted(pts)
             slope = (pts[xs[-1]] - pts[xs[0]]) / (xs[-1] - xs[0]) or 1.0
         else:
-            slope = 1.0                     # LMU : 1 cran = 1 litre
+            slope = 1.0  # LMU : 1 cran = 1 litre
         ref = idx if idx in pts else min(pts) if pts else idx
         if ref not in pts:
             return None
@@ -818,12 +939,28 @@ class Workshop:
         if new == idx:
             return None
         val = pts[ref] + (new - ref) * slope
-        return {"section": "GENERAL", "key": "FuelSetting", "label": L("Essence au départ", "Starting fuel"), "from": idx, "to": new,
-                "from_disp": disp.split("(")[0].strip() or disp, "to_disp": f"{val:.1f}L", "fuel": True,
-                "why": L("essence pour la course : ", "fuel for the race: ") + fuel.get("why", "")}
+        return {
+            "section": "GENERAL",
+            "key": "FuelSetting",
+            "label": L("Essence au départ", "Starting fuel"),
+            "from": idx,
+            "to": new,
+            "from_disp": disp.split("(")[0].strip() or disp,
+            "to_disp": f"{val:.1f}L",
+            "fuel": True,
+            "why": L("essence pour la course : ", "fuel for the race: ") + fuel.get("why", ""),
+        }
 
-    def propose(self, track: str, issues: list, findings: list, live: dict | None = None,
-                fuel: dict | None = None, brakes: list | None = None, engine: list | None = None) -> dict:
+    def propose(
+        self,
+        track: str,
+        issues: list,
+        findings: list,
+        live: dict | None = None,
+        fuel: dict | None = None,
+        brakes: list | None = None,
+        engine: list | None = None,
+    ) -> dict:
         self.scan()
         st = self.state_full(track)
         if self.factory:
@@ -838,20 +975,24 @@ class Workshop:
         if mm and fam(mm["car"]) != fam(mm["setup"]):
             # setup d'une autre catégorie (GT3 alors que tu roules en LMP2, 28/11) : ce que l'analyse a vu sur TA voiture
             # ne vaut rien pour ce fichier. On ne propose rien (une LMP2 ELMS avec un setup LMP2 reste possible : conversion)
-            return {**st, "changes": [], "error": L(
-                f"Ce setup est pour une {mm['setup']}, mais tu roules en {mm['car']}. Charge au garage un setup de ta voiture "
-                "(Apex le détecte tout seul) ou choisis-le dans la liste.",
-                f"This setup is for a {mm['setup']}, but you're driving a {mm['car']}. Load a setup for your car in the garage "
-                "(Apex detects it) or pick it in the list.")}
+            return {
+                **st,
+                "changes": [],
+                "error": L(
+                    f"Ce setup est pour une {mm['setup']}, mais tu roules en {mm['car']}. Charge au garage un setup de ta voiture "
+                    "(Apex le détecte tout seul) ou choisis-le dans la liste.",
+                    f"This setup is for a {mm['setup']}, but you're driving a {mm['car']}. Load a setup for your car in the garage "
+                    "(Apex detects it) or pick it in the list.",
+                ),
+            }
         s = Setup(path)
         self._limits = self._learn_limits(st, s)
         changes, used, conflict = [], set(), {}
         act = (self._last_active or "").split("\\")[-1]
-        loaded = not act or "\\" not in (self._last_active or "") or \
-            act.removesuffix(".svm") == st["current"].removesuffix(".svm")
+        loaded = not act or "\\" not in (self._last_active or "") or act.removesuffix(".svm") == st["current"].removesuffix(".svm")
         # « réglé en piste » n'a de sens que si le jeu a bien chargé CE setup (sinon : v2 créée mais pas encore
         # rechargée au garage -> Apex croyait que tu avais remis le TC à la main et créait une v3 pour l'annuler)
-        for ch in (self._live(s, live or {}) if loaded else []):      # ce que tu as réglé toi-même en piste passe en premier
+        for ch in self._live(s, live or {}) if loaded else []:  # ce que tu as réglé toi-même en piste passe en premier
             changes.append(ch)
             used.add((ch["section"], ch["key"]))
         if self.mode == "Course":
@@ -877,8 +1018,13 @@ class Workshop:
         bad = self._bad_moves(st)
 
         def tried_bad(section, key, delta):
-            axle = ("F" if section.startswith("FRONT") and section != "FRONTWING" else
-                    "R" if section.startswith("REAR") and section != "REARWING" else "")
+            axle = (
+                "F"
+                if section.startswith("FRONT") and section != "FRONTWING"
+                else "R"
+                if section.startswith("REAR") and section != "REARWING"
+                else ""
+            )
             return (axle + key, 1 if delta > 0 else -1) in bad
 
         def add_axle(axle, key, delta, why):
@@ -895,8 +1041,7 @@ class Workshop:
                 used.add((ch["section"], ch["key"]))
 
         # répartition de freinage : on raisonne en "% à l'avant"
-        bias_dir = self._direction(s, "CONTROLS", "RearBrakeSetting", -1)   # index↑ = moins d'avant (Oreca)
-
+        bias_dir = self._direction(s, "CONTROLS", "RearBrakeSetting", -1)  # index↑ = moins d'avant (Oreca)
 
         # 1) on regroupe par problème (« sous-virage au milieu » dans 4 virages = un seul problème, plus grave),
         #    on traite d'abord ce qui touche le plus de virages, et au plus MAX_BALANCE changements à la fois :
@@ -908,7 +1053,7 @@ class Workshop:
             g["fast"] += 1 if it.get("fast") else 0
             g["corners"].append(it["corner"])
         prio = {"blocage": 0, "survirage": 1, "sous-virage": 2, "patinage": 3, "surbraquage": 9}
-        coast, power = +1, +1     # différentiel : index↑ = plus de blocage (affichage pas fiable pour le deviner)
+        coast, power = +1, +1  # différentiel : index↑ = plus de blocage (affichage pas fiable pour le deviner)
         less_pressure = -self._direction(s, "CONTROLS", "BrakePressureSetting", +1)
         balance = 0
         for (k, w), g in sorted(groups.items(), key=lambda kv: (-kv[1]["n"], prio.get(kv[0][0], 5))):
@@ -917,63 +1062,109 @@ class Workshop:
             n = g["n"]
             clicks = 2 if n >= 4 else 1
             fast = g["fast"] * 2 > len(g["corners"])
-            why = g["why"] if len(g["corners"]) == 1 else L(f"{g['why']} (et {len(g['corners']) - 1} autre{'s' if len(g['corners']) > 2 else ''})",
-                                                             f"{g['why']} (and {len(g['corners']) - 1} more)")
-            cands = []      # (section, clé, sens) : on prend le premier qui existe sur cette voiture
+            why = (
+                g["why"]
+                if len(g["corners"]) == 1
+                else L(
+                    f"{g['why']} (et {len(g['corners']) - 1} autre{'s' if len(g['corners']) > 2 else ''})",
+                    f"{g['why']} (and {len(g['corners']) - 1} more)",
+                )
+            )
+            cands = []  # (section, clé, sens) : on prend le premier qui existe sur cette voiture
             if k == "blocage":
                 if n <= 2:
-                    continue                          # 1 ou 2 virages : c'est le pilotage, pas le setup
+                    continue  # 1 ou 2 virages : c'est le pilotage, pas le setup
                 if "avant" in w:
-                    cands = [("CONTROLS", "AntilockBrakeSystemMapSetting", +1), ("CONTROLS", "BrakePressureSetting", less_pressure),
-                             ("CONTROLS", "RearBrakeSetting", -bias_dir)]
+                    cands = [
+                        ("CONTROLS", "AntilockBrakeSystemMapSetting", +1),
+                        ("CONTROLS", "BrakePressureSetting", less_pressure),
+                        ("CONTROLS", "RearBrakeSetting", -bias_dir),
+                    ]
                 else:
                     cands = [("DRIVELINE", "DiffCoastSetting", coast), ("CONTROLS", "RearBrakeSetting", bias_dir)]
                 clicks = 1
             elif k == "patinage":
-                cands = [("CONTROLS", "TractionControlMapSetting", +1), ("CONTROLS", "TCPowerCutMapSetting", +1),
-                         ("DRIVELINE", "DiffPowerSetting", -power), ("DRIVELINE", "DiffPreloadSetting", +1),
-                         ("R*", "SpringSetting", -1), ("R*", "SlowBumpSetting", -1)]
+                cands = [
+                    ("CONTROLS", "TractionControlMapSetting", +1),
+                    ("CONTROLS", "TCPowerCutMapSetting", +1),
+                    ("DRIVELINE", "DiffPowerSetting", -power),
+                    ("DRIVELINE", "DiffPreloadSetting", +1),
+                    ("R*", "SpringSetting", -1),
+                    ("R*", "SlowBumpSetting", -1),
+                ]
             elif k == "sous-virage":
                 # de la correction la plus douce à la plus forte ; « F* » / « R* » = les deux roues de l'essieu
                 if w == "entrée":
-                    cands = [("SUSPENSION", "FrontAntiSwaySetting", -1), ("DRIVELINE", "DiffCoastSetting", -coast),
-                             ("F*", "SlowBumpSetting", -1), ("R*", "SlowReboundSetting", +1),
-                             ("SUSPENSION", "FrontToeInSetting", -1),
-                             ("SUSPENSION", "RearAntiSwaySetting", +1), ("CONTROLS", "RearBrakeSetting", -bias_dir)]
+                    cands = [
+                        ("SUSPENSION", "FrontAntiSwaySetting", -1),
+                        ("DRIVELINE", "DiffCoastSetting", -coast),
+                        ("F*", "SlowBumpSetting", -1),
+                        ("R*", "SlowReboundSetting", +1),
+                        ("SUSPENSION", "FrontToeInSetting", -1),
+                        ("SUSPENSION", "RearAntiSwaySetting", +1),
+                        ("CONTROLS", "RearBrakeSetting", -bias_dir),
+                    ]
                 elif w == "milieu":
-                    cands = ([("FRONTWING", "FWSetting", +1), ("SUSPENSION", "FrontAntiSwaySetting", -1)] if fast else
-                             [("SUSPENSION", "FrontAntiSwaySetting", -1), ("FRONTWING", "FWSetting", +1)])
-                    cands += [("F*", "SpringSetting", -1), ("SUSPENSION", "RearAntiSwaySetting", +1),
-                              ("R*", "SpringSetting", +1), ("REARWING", "RWSetting", -1)]
+                    cands = (
+                        [("FRONTWING", "FWSetting", +1), ("SUSPENSION", "FrontAntiSwaySetting", -1)]
+                        if fast
+                        else [("SUSPENSION", "FrontAntiSwaySetting", -1), ("FRONTWING", "FWSetting", +1)]
+                    )
+                    cands += [
+                        ("F*", "SpringSetting", -1),
+                        ("SUSPENSION", "RearAntiSwaySetting", +1),
+                        ("R*", "SpringSetting", +1),
+                        ("REARWING", "RWSetting", -1),
+                    ]
                 else:
-                    cands = [("DRIVELINE", "DiffPowerSetting", -power), ("DRIVELINE", "DiffPreloadSetting", -1),
-                             ("SUSPENSION", "FrontAntiSwaySetting", -1),
-                             ("F*", "SlowReboundSetting", -1), ("R*", "SlowBumpSetting", +1),
-                             ("SUSPENSION", "RearAntiSwaySetting", +1)]
+                    cands = [
+                        ("DRIVELINE", "DiffPowerSetting", -power),
+                        ("DRIVELINE", "DiffPreloadSetting", -1),
+                        ("SUSPENSION", "FrontAntiSwaySetting", -1),
+                        ("F*", "SlowReboundSetting", -1),
+                        ("R*", "SlowBumpSetting", +1),
+                        ("SUSPENSION", "RearAntiSwaySetting", +1),
+                    ]
             elif k == "survirage":
                 if w == "entrée":
-                    cands = [("DRIVELINE", "DiffCoastSetting", coast), ("CONTROLS", "RearBrakeSetting", bias_dir),
-                             ("R*", "SlowReboundSetting", -1), ("F*", "SlowBumpSetting", +1),
-                             ("SUSPENSION", "RearToeInSetting", +1)]
+                    cands = [
+                        ("DRIVELINE", "DiffCoastSetting", coast),
+                        ("CONTROLS", "RearBrakeSetting", bias_dir),
+                        ("R*", "SlowReboundSetting", -1),
+                        ("F*", "SlowBumpSetting", +1),
+                        ("SUSPENSION", "RearToeInSetting", +1),
+                    ]
                 elif w == "milieu":
-                    cands = ([("REARWING", "RWSetting", +1), ("SUSPENSION", "RearAntiSwaySetting", -1)] if fast else
-                             [("SUSPENSION", "RearAntiSwaySetting", -1), ("REARWING", "RWSetting", +1)])
-                    cands += [("R*", "SpringSetting", -1), ("SUSPENSION", "FrontAntiSwaySetting", +1),
-                              ("SUSPENSION", "RearToeInSetting", +1), ("F*", "SpringSetting", +1)]
+                    cands = (
+                        [("REARWING", "RWSetting", +1), ("SUSPENSION", "RearAntiSwaySetting", -1)]
+                        if fast
+                        else [("SUSPENSION", "RearAntiSwaySetting", -1), ("REARWING", "RWSetting", +1)]
+                    )
+                    cands += [
+                        ("R*", "SpringSetting", -1),
+                        ("SUSPENSION", "FrontAntiSwaySetting", +1),
+                        ("SUSPENSION", "RearToeInSetting", +1),
+                        ("F*", "SpringSetting", +1),
+                    ]
                 else:
-                    cands = [("CONTROLS", "TractionControlMapSetting", +1), ("SUSPENSION", "RearAntiSwaySetting", -1),
-                             ("DRIVELINE", "DiffPowerSetting", -power), ("R*", "SlowBumpSetting", -1),
-                             ("F*", "SlowReboundSetting", +1), ("CONTROLS", "TCSlipAngleMapSetting", +1),
-                             ("SUSPENSION", "FrontAntiSwaySetting", +1)]
+                    cands = [
+                        ("CONTROLS", "TractionControlMapSetting", +1),
+                        ("SUSPENSION", "RearAntiSwaySetting", -1),
+                        ("DRIVELINE", "DiffPowerSetting", -power),
+                        ("R*", "SlowBumpSetting", -1),
+                        ("F*", "SlowReboundSetting", +1),
+                        ("CONTROLS", "TCSlipAngleMapSetting", +1),
+                        ("SUSPENSION", "FrontAntiSwaySetting", +1),
+                    ]
             for sec, key, d in cands:
                 before = len(changes)
                 put = (lambda dd: add_axle(sec[0], key, dd, why)) if sec in ("F*", "R*") else (lambda dd: add(sec, key, dd, why))
                 if sec in ("F*", "R*"):
-                    put(d)                            # suspension : un seul cran à la fois
+                    put(d)  # suspension : un seul cran à la fois
                 else:
                     put(d * clicks)
                     if len(changes) == before and clicks > 1:
-                        put(d)                        # pas de 2e cran possible : on en met un
+                        put(d)  # pas de 2e cran possible : on en met un
                 if len(changes) > before:
                     balance += 1
                     break
@@ -982,7 +1173,9 @@ class Workshop:
         if brakes:
             carbon = any(c in (self.car_class or "").upper() for c in ("HYPER", "LMH", "LMDH", "LMP2", "LMP3"))
             hot, cold = (950.0, 400.0) if carbon else (750.0, 350.0)
-            for i, (sec_key, axle) in enumerate((("BrakeDuctSetting", L("avant", "front")), ("BrakeDuctRearSetting", L("arrière", "rear")))):
+            for i, (sec_key, axle) in enumerate(
+                (("BrakeDuctSetting", L("avant", "front")), ("BrakeDuctRearSetting", L("arrière", "rear")))
+            ):
                 t = brakes[i]
                 if t > hot:
                     add("BODYAERO", sec_key, -1, L(f"freins {axle} trop chauds ({t:.0f} °C)", f"{axle} brakes too hot ({t:.0f} °C)"))
@@ -991,8 +1184,10 @@ class Workshop:
 
         # 3) radiateurs : moteur trop chaud = on ouvre, trop froid = on ferme (cran 0 = « Open » dans LMU)
         if engine and len(engine) == 2:
-            for t, key, hot, cold, what in ((engine[0], "WaterRadiatorSetting", 108.0, 75.0, L("eau", "water")),
-                                            (engine[1], "OilRadiatorSetting", 128.0, 85.0, L("huile", "oil"))):
+            for t, key, hot, cold, what in (
+                (engine[0], "WaterRadiatorSetting", 108.0, 75.0, L("eau", "water")),
+                (engine[1], "OilRadiatorSetting", 128.0, 85.0, L("huile", "oil")),
+            ):
                 if t > hot:
                     add("BODYAERO", key, -1, L(f"moteur trop chaud ({what} {t:.0f} °C)", f"engine too hot ({what} {t:.0f} °C)"))
                 elif 0 < t < cold:
@@ -1003,10 +1198,14 @@ class Workshop:
         for kind, i in findings:
             wheels = [i] if i is not None else []
             if sym and i is not None:
-                wheels = [i, i ^ 1]   # même réglage des deux côtés
+                wheels = [i, i ^ 1]  # même réglage des deux côtés
             for wi in wheels:
                 sec = WHEEL_SECTIONS[wi]
-                why = L(f"températures du pneu {names[i]}", f"{names[i]} tyre temperatures") if i is not None else L("fond plat qui touche", "floor bottoming")
+                why = (
+                    L(f"températures du pneu {names[i]}", f"{names[i]} tyre temperatures")
+                    if i is not None
+                    else L("fond plat qui touche", "floor bottoming")
+                )
                 if kind in ("camber_less", "camber_more"):
                     # valeur affichée négative : "moins de carrossage" = valeur qui monte vers 0
                     d = self._direction(s, sec, "CamberSetting", +1)
@@ -1033,8 +1232,12 @@ class Workshop:
         name = self.apex_name(st["folder"], base)
         apex = folder / name
         if apex.exists() and not Setup(apex).is_apex():
-            return {"error": L(f"Un fichier « {name} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
-                               f"A file \"{name}\" already exists and wasn't created by Apex Radio: I won't touch it.")}
+            return {
+                "error": L(
+                    f"Un fichier « {name} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
+                    f"A file \"{name}\" already exists and wasn't created by Apex Radio: I won't touch it.",
+                )
+            }
         h = self.history.setdefault(self._hkey(st["folder"]), {"versions": [], "results": {}})
         mdl = car_model(base.vehicle) or self.model
         bdir = BACKUPS / re.sub(r"[^A-Za-z0-9_-]+", "_", "_".join(x for x in (st["folder"], mdl, self.mode) if x))
@@ -1042,43 +1245,74 @@ class Workshop:
         # v1 = le setup de départ (le tien), gardé pour pouvoir y revenir
         if not h["versions"]:
             shutil.copyfile(base.path, bdir / "v1.svm")
-            h["versions"].append({"version": 1, "label": "v1", "base": st["current"], "date": time.strftime("%d/%m/%Y %H:%M"),
-                                  "changes": [], "backup": str(bdir / "v1.svm"), "origin": True})
+            h["versions"].append(
+                {
+                    "version": 1,
+                    "label": "v1",
+                    "base": st["current"],
+                    "date": time.strftime("%d/%m/%Y %H:%M"),
+                    "changes": [],
+                    "backup": str(bdir / "v1.svm"),
+                    "origin": True,
+                }
+            )
             if st["label"] and st["label"] in h.get("results", {}):
                 h["results"]["v1"] = h["results"].pop(st["label"])
         n = max(v["version"] for v in h["versions"]) + 1
         from_label = st["label"] if st["current"] == name else "v1" if st["current"] == h["versions"][0]["base"] else st["current"]
-        note = "Apex Radio %s v%d (depuis %s) : %s" % (self.mode, n, from_label, "; ".join(
-            f"{c['label']} {c['from_disp']} -> {c['to_disp']}" for c in changes))
+        note = "Apex Radio %s v%d (depuis %s) : %s" % (
+            self.mode,
+            n,
+            from_label,
+            "; ".join(f"{c['label']} {c['from_disp']} -> {c['to_disp']}" for c in changes),
+        )
         conv = self.target_vehicle(base)
         if conv:
-            note = note.replace("Apex Radio %s v%d" % (self.mode, n), "Apex Radio %s v%d (converti %s -> %s)" % (
-                self.mode, n, series_tag(setup_class(base.vehicle)), self.tag()), 1)
+            note = note.replace(
+                "Apex Radio %s v%d" % (self.mode, n),
+                "Apex Radio %s v%d (converti %s -> %s)" % (self.mode, n, series_tag(setup_class(base.vehicle)), self.tag()),
+                1,
+            )
         try:
             base.write_copy(apex, changes, note[:500], overwrite=apex.exists(), vehicle=conv)
         except PermissionError:
-            return {"error": L("Windows refuse l'écriture dans le dossier des setups. "
-                               "Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
-                               "Windows won't allow writing to the setups folder. "
-                               "Run Apex Radio as administrator, or move LMU out of Program Files.")}
+            return {
+                "error": L(
+                    "Windows refuse l'écriture dans le dossier des setups. "
+                    "Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
+                    "Windows won't allow writing to the setups folder. Run Apex Radio as administrator, or move LMU out of Program Files.",
+                )
+            }
         shutil.copyfile(apex, bdir / f"v{n}.svm")
-        h["versions"].append({"version": n, "label": f"v{n}", "base": from_label, "date": time.strftime("%d/%m/%Y %H:%M"),
-                              "backup": str(bdir / f"v{n}.svm"),
-                              "changes": [{k: c[k] for k in ("label", "key", "section", "from", "to", "from_disp", "to_disp", "why") if k in c}
-                                          for c in changes]})
+        h["versions"].append(
+            {
+                "version": n,
+                "label": f"v{n}",
+                "base": from_label,
+                "date": time.strftime("%d/%m/%Y %H:%M"),
+                "backup": str(bdir / f"v{n}.svm"),
+                "changes": [
+                    {k: c[k] for k in ("label", "key", "section", "from", "to", "from_disp", "to_disp", "why") if k in c} for c in changes
+                ],
+            }
+        )
         h["current"], h["apex_file"], h["apex_label"] = name, name, f"v{n}"
         self._prune(h)
         self._save()
         self.scan(force=True)
-        return {"file": name, "version": f"v{n}", "error": None,
-                "converted": (series_tag(setup_class(base.vehicle)), self.tag()) if conv else None}
+        return {
+            "file": name,
+            "version": f"v{n}",
+            "error": None,
+            "converted": (series_tag(setup_class(base.vehicle)), self.tag()) if conv else None,
+        }
 
-    KEEP = 3      # versions APEX gardées en plus de la v1 (ton setup de départ, jamais effacé)
+    KEEP = 3  # versions APEX gardées en plus de la v1 (ton setup de départ, jamais effacé)
 
     def _prune(self, h: dict) -> None:
         """Efface les vieilles versions : on garde la v1 (ton setup de départ) et les 3 dernières."""
         apex = [v for v in h.get("versions", []) if not v.get("origin")]
-        for v in apex[:-self.KEEP]:
+        for v in apex[: -self.KEEP]:
             try:
                 Path(v.get("backup", "")).unlink(missing_ok=True)
             except Exception:
@@ -1096,13 +1330,19 @@ class Workshop:
         name = self.apex_name(st["folder"], Setup(Path(v["backup"])))
         apex = self.dir / st["folder"] / name
         if apex.exists() and not Setup(apex).is_apex():
-            return {"error": L(f"« {name} » n'a pas été créé par Apex Radio : je n'y touche pas.",
-                               f"\"{name}\" wasn't created by Apex Radio: I won't touch it.")}
+            return {
+                "error": L(
+                    f"« {name} » n'a pas été créé par Apex Radio : je n'y touche pas.",
+                    f"\"{name}\" wasn't created by Apex Radio: I won't touch it.",
+                )
+            }
         src = Setup(Path(v["backup"]))
         try:
             src.write_copy(apex, [], f"Apex Radio {self.mode} v{version} (version restaurée)", overwrite=apex.exists())
         except PermissionError:
-            return {"error": L("Windows refuse l'écriture dans le dossier des setups.", "Windows won't allow writing to the setups folder.")}
+            return {
+                "error": L("Windows refuse l'écriture dans le dossier des setups.", "Windows won't allow writing to the setups folder.")
+            }
         h["current"], h["apex_file"], h["apex_label"] = name, name, f"v{version}"
         self._save()
         return {"file": name, "version": f"v{version}", "error": None}

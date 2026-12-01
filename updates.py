@@ -46,24 +46,29 @@ class Updates:
         self.version = current()
         self.latest: str | None = None
         self.url = PAGE
-        self.previous: dict | None = None   # version stable juste avant celle installée (pour revenir en arrière)
-        self.asset = None                    # (url, taille, nom) de l'installateur de la dernière version
+        self.previous: dict | None = None  # version stable juste avant celle installée (pour revenir en arrière)
+        self.asset = None  # (url, taille, nom) de l'installateur de la dernière version
         self.dl = {"state": None, "pct": 0}  # téléchargement en arrière-plan : None / downloading / ready / error
         self.file: Path | None = None
         self._dl_lock = threading.Lock()
 
     def check(self) -> None:
         try:
-            req = urllib.request.Request(API, headers={"Accept": "application/vnd.github+json",
-                                                       "User-Agent": "ApexRadio/" + self.version})
+            req = urllib.request.Request(API, headers={"Accept": "application/vnd.github+json", "User-Agent": "ApexRadio/" + self.version})
             with urllib.request.urlopen(req, timeout=8) as r:
                 d = json.load(r)
             tag = str(d.get("tag_name") or "").lstrip("vV")
             if tag and not d.get("draft") and not d.get("prerelease"):
                 self.latest = tag
                 self.url = d.get("html_url") or PAGE
-                exe = next((a for a in d.get("assets") or [] if str(a.get("name", "")).lower().endswith(".exe")
-                            and "setup" in str(a.get("name", "")).lower()), None)
+                exe = next(
+                    (
+                        a
+                        for a in d.get("assets") or []
+                        if str(a.get("name", "")).lower().endswith(".exe") and "setup" in str(a.get("name", "")).lower()
+                    ),
+                    None,
+                )
                 self.asset = (exe["browser_download_url"], int(exe.get("size") or 0), exe["name"]) if exe else None
                 if self.available():
                     print(f"  Mise à jour disponible : {tag} (installée : {self.version})")
@@ -74,8 +79,7 @@ class Updates:
     def check_previous(self) -> None:
         """Cherche la dernière version stable plus ancienne que celle installée (secours si une mise à jour pose problème)."""
         try:
-            req = urllib.request.Request(LIST, headers={"Accept": "application/vnd.github+json",
-                                                        "User-Agent": "ApexRadio/" + self.version})
+            req = urllib.request.Request(LIST, headers={"Accept": "application/vnd.github+json", "User-Agent": "ApexRadio/" + self.version})
             with urllib.request.urlopen(req, timeout=8) as r:
                 rels = json.load(r)
             best = None
@@ -105,6 +109,7 @@ class Updates:
             return
         try:
             from paths import LOCAL
+
             url, size, name = self.asset
             folder = LOCAL / "maj"
             folder.mkdir(parents=True, exist_ok=True)
@@ -112,7 +117,7 @@ class Updates:
             if dest.exists() and size and dest.stat().st_size == size:
                 self.file, self.dl = dest, {"state": "ready", "pct": 100}
                 return
-            for old in folder.glob("*.exe"):          # anciens installateurs : on fait le ménage
+            for old in folder.glob("*.exe"):  # anciens installateurs : on fait le ménage
                 try:
                     old.unlink()
                 except OSError:
@@ -149,8 +154,9 @@ class Updates:
         if not (self.file and self.file.exists() and self.dl["state"] == "ready"):
             return False
         flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        subprocess.Popen([str(self.file), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"],
-                         close_fds=True, creationflags=flags)
+        subprocess.Popen(
+            [str(self.file), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS"], close_fds=True, creationflags=flags
+        )
         print(f"  Mise à jour : installation de {self.latest} lancée, Apex se ferme.")
         threading.Timer(1.0, lambda: os._exit(0)).start()
         return True
@@ -162,15 +168,23 @@ class Updates:
         if STORE:
             print("  Version Microsoft Store : les mises à jour arrivent par le Store.")
             return
+
         def run() -> None:
             while True:
                 self.check()
                 self.check_previous()
                 time.sleep(6 * 3600)
+
         threading.Thread(target=run, daemon=True).start()
 
     def ui(self) -> dict:
         if STORE:
             return {"version": self.version, "latest": None, "url": self.url, "previous": None, "all": ALL, "dl": None, "store": True}
-        return {"version": self.version, "latest": self.latest if self.available() else None, "url": self.url,
-                "previous": self.previous, "all": ALL, "dl": self.dl if self.available() else None}
+        return {
+            "version": self.version,
+            "latest": self.latest if self.available() else None,
+            "url": self.url,
+            "previous": self.previous,
+            "all": ALL,
+            "dl": self.dl if self.available() else None,
+        }

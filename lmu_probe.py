@@ -17,13 +17,14 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
-try:   # dossier technique (l'appli installée par le Microsoft Store ne peut pas écrire dans son propre dossier)
+try:  # dossier technique (l'appli installée par le Microsoft Store ne peut pas écrire dans son propre dossier)
     from paths import LOCAL
+
     OUT = LOCAL / "lmu_api_probe.json"
 except Exception:
     OUT = HERE / "lmu_api_probe.json"
 BASE = "http://localhost:6397"
-_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # jamais de proxy pour le PC local
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # jamais de proxy pour le PC local
 ENDPOINTS = [
     "/rest/garage/PitMenu/receivePitMenu",
     "/rest/garage/PitMenu",
@@ -78,12 +79,55 @@ try:
     LIGHT_ON = (LOCAL / "releve_garage.txt").exists()
 except Exception:
     LIGHT_ON = False
-GARAGE_DIR = OUT.parent / "lmu_garage"     # un fichier par voiture : tout le menu des réglages vu par le jeu
+GARAGE_DIR = OUT.parent / "lmu_garage"  # un fichier par voiture : tout le menu des réglages vu par le jeu
 # jamais d'appel qui pourrait AGIR dans le jeu, même en GET (charger, enregistrer, quitter…)
-DENY = ("load", "save", "delete", "remove", "reset", "set", "send", "apply", "start", "stop", "exit", "quit",
-        "restart", "drive", "join", "leave", "kick", "ban", "buy", "purchase", "write", "update", "create",
-        "rename", "copy", "toggle", "press", "click", "select", "change", "post", "put", "upload", "install",
-        "receive", "request", "launch", "go", "skip", "end", "finish", "retire", "pit", "chat", "vote")
+DENY = (
+    "load",
+    "save",
+    "delete",
+    "remove",
+    "reset",
+    "set",
+    "send",
+    "apply",
+    "start",
+    "stop",
+    "exit",
+    "quit",
+    "restart",
+    "drive",
+    "join",
+    "leave",
+    "kick",
+    "ban",
+    "buy",
+    "purchase",
+    "write",
+    "update",
+    "create",
+    "rename",
+    "copy",
+    "toggle",
+    "press",
+    "click",
+    "select",
+    "change",
+    "post",
+    "put",
+    "upload",
+    "install",
+    "receive",
+    "request",
+    "launch",
+    "go",
+    "skip",
+    "end",
+    "finish",
+    "retire",
+    "pit",
+    "chat",
+    "vote",
+)
 WANT = ("garage", "setup", "vehicle", "car", "tire", "tyre", "upgrade")
 GARAGE_KNOWN = ("/rest/garage/getPlayerGarageData", "/rest/garage/summary")
 
@@ -91,6 +135,7 @@ GARAGE_KNOWN = ("/rest/garage/getPlayerGarageData", "/rest/garage/summary")
 def _safe_paths(schema: dict) -> list[str]:
     """Chemins GET sans paramètre qui parlent du garage / setup, et dont aucun mot ne ressemble à une action."""
     import re
+
     out = []
     for path, ops in ((schema or {}).get("paths") or {}).items():
         if "get" not in {k.lower() for k in (ops or {})} or "{" in path or "(" in path:
@@ -147,7 +192,7 @@ class Probe:
             self._lt = (s.car, time.monotonic())
             return
         ld = self.__dict__.setdefault("light_done", set())
-        tries = self.__dict__.setdefault("light_tries", {})      # voiture -> (essais, dernier essai)
+        tries = self.__dict__.setdefault("light_tries", {})  # voiture -> (essais, dernier essai)
         n, last = tries.get(s.car, (0, -1e9))
         now = time.monotonic()
         if s.car in ld or now - self._lt[1] < 45 or n >= 5 or now - last < 30:
@@ -159,9 +204,10 @@ class Probe:
 
     def _light(self, car: str) -> None:
         import re
+
         try:
             sm = _get("/rest/garage/summary", 400000).get("json") or {}
-            disp = ((sm.get("car") or {}).get("displayProperties") or {})
+            disp = (sm.get("car") or {}).get("displayProperties") or {}
             if disp.get("displayName") != car:
                 print(f"  Sonde légère : le garage montre encore « {disp.get('displayName')} », pas « {car} » : je réessaierai")
                 self.light_done.discard(car)
@@ -178,12 +224,14 @@ class Probe:
                 return
             sm2 = _get("/rest/garage/summary", 400000).get("json") or {}
             if (((sm2.get("car") or {}).get("displayProperties") or {}).get("displayName")) != car:
-                self.light_done.discard(car)          # la voiture a changé pendant le relevé : on recommencera
+                self.light_done.discard(car)  # la voiture a changé pendant le relevé : on recommencera
                 return
             keep = {k: {x: v.get(x) for x in ("available", "minValue", "maxValue")} for k, v in g.items() if isinstance(v, dict)}
             GARAGE_DIR.mkdir(parents=True, exist_ok=True)
-            dst.write_text(json.dumps({"tree": tree, "car": car, "quand": time.strftime("%d/%m/%Y %H:%M"), "garage": keep},
-                                      ensure_ascii=False), encoding="utf-8")
+            dst.write_text(
+                json.dumps({"tree": tree, "car": car, "quand": time.strftime("%d/%m/%Y %H:%M"), "garage": keep}, ensure_ascii=False),
+                encoding="utf-8",
+            )
             print(f"  Limites des réglages relevées : {model} ({len(keep)} réglages)")
         except Exception as e:
             print(f"  Sonde légère : {e!r}")
@@ -192,6 +240,7 @@ class Probe:
 
     def _garage(self, car_class: str, car: str, track: str) -> None:
         import re
+
         try:
             GARAGE_DIR.mkdir(parents=True, exist_ok=True)
             name = re.sub(r"[^A-Za-z0-9_-]+", "_", f"{car_class}_{car}")[:80] or "voiture"
@@ -205,8 +254,14 @@ class Probe:
                 # les adresses sûres connues (menu des réglages complet avec mini / maxi, résumé du garage), plus celles
                 # trouvées dans la liste du jeu
                 paths = sorted(set(GARAGE_KNOWN) | set(_safe_paths(schema)))
-                cur = {"quand": time.strftime("%d/%m/%Y %H:%M:%S"), "classe": car_class, "voiture": car, "circuit": track,
-                       "chemins": paths, "reponses": {ep: _get(ep, 600000) for ep in paths}}
+                cur = {
+                    "quand": time.strftime("%d/%m/%Y %H:%M:%S"),
+                    "classe": car_class,
+                    "voiture": car,
+                    "circuit": track,
+                    "chemins": paths,
+                    "reponses": {ep: _get(ep, 600000) for ep in paths},
+                }
                 size = sum(len(json.dumps(r)) for r in cur["reponses"].values() if r.get("status") == 200)
                 # le fichier porte le MODÈLE de la voiture (« Aston Martin Vantage AMR LMGT3 »), pas l'équipe / la livrée
                 try:
@@ -234,8 +289,7 @@ class Probe:
 
     def _run(self, stage: str, session: str, track: str, car: str) -> None:
         try:
-            res = {"quand": time.strftime("%d/%m/%Y %H:%M:%S"), "session": session, "circuit": track,
-                   "voiture": car, "reponses": {}}
+            res = {"quand": time.strftime("%d/%m/%Y %H:%M:%S"), "session": session, "circuit": track, "voiture": car, "reponses": {}}
             for ep in ENDPOINTS:
                 res["reponses"][ep] = _get(ep)
             self.data[stage] = res

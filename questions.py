@@ -373,10 +373,6 @@ def position(s: Snapshot, p: Plan) -> str:
 
 def _forecast_text(fc: list, now: float, total: float | None, label: str) -> str:
     """Résumé des prévisions : pluie prévue (quand, combien) ou temps sec."""
-    try:
-        from alerts import SKY_FR, SKY_EN
-    except Exception:
-        SKY_FR = SKY_EN = []
     ahead = [n for n in fc if n["at"] >= now - 0.01]
     if not ahead:
         return ""

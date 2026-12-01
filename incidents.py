@@ -71,7 +71,6 @@ class Incidents:
         if not s.on_track or s.yellow or s.in_pits or not self.say:
             self._ysecs = secs
             return
-        old = getattr(self, "_ysecs", set())
         now = time.monotonic()
         # Un jaune n'est annoncé que s'il TIENT (YELLOW_HOLD = 10 s) : sorties courtes et jaunes « fantômes » du jeu ignorés.
         # Le danger immédiat (voiture arrêtée SUR la piste devant toi) reste annoncé tout de suite par update().

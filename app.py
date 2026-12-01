@@ -595,8 +595,6 @@ def make_demo_setups() -> Path:
 
 
 def make_handler(state: State):
-    html = (HERE / "ui" / "index.html").read_bytes()
-
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path.startswith(("/api/mics", "/api/map", "/api/traductions", "/api/outputs")):

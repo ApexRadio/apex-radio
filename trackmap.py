@@ -16,7 +16,7 @@ from pathlib import Path
 from telemetry import Snapshot
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
 MAPS = DATA / "maps"
 BINS = 400
 SAMPLES = 6          # points moyennés par case avant de la figer

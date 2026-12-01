@@ -8,7 +8,6 @@ On enlève donc la signature avant rcedit ; le Store signe lui-même le paquet M
 Usage : python strip_signature.py fichier.exe [--check]
   --check : ne modifie rien, échoue si le fichier a une signature abîmée.
 """
-import os
 import struct
 import sys
 

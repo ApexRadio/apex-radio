@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import evenements
 import io
-import math
 import queue
 import re
 import subprocess
@@ -25,7 +24,7 @@ import wave
 from pathlib import Path
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import LOCAL  # noqa: E402
 MODELS = LOCAL / "models"
 import i18n
 

@@ -12,7 +12,6 @@ from __future__ import annotations
 import json
 import threading
 import zipfile
-from pathlib import Path
 
 from paths import LOCAL
 

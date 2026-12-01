@@ -19,7 +19,7 @@ import i18n
 from i18n import L
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
 DIR = DATA / "debriefs"
 
 

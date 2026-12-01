@@ -25,7 +25,7 @@ from pathlib import Path
 from i18n import L, dec
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
 HISTORY = DATA / "setups_history.json"
 BACKUPS = DATA / "setup_backups"   # anciennes versions, gardées hors du dossier LMU
 DEFAULT_DIR = r"C:\Program Files (x86)\Steam\steamapps\common\Le Mans Ultimate\UserData\player\Settings"
@@ -227,7 +227,6 @@ def setup_class(vehicle: str) -> str:
 def find_settings_dir() -> str:
     """Dossier des setups de LMU, où que soit installé le jeu : bibliothèques Steam
     (libraryfolders.vdf, appmanifest de LMU), puis emplacements courants, sinon l'emplacement par défaut."""
-    import os
     import re as _re
     cands: list[Path] = []
     roots: list[Path] = []

@@ -19,7 +19,7 @@ import conditions
 from i18n import L as tr, dec, en
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
 RECORDS = DATA / "records.json"
 TRACES = DATA / "traces"     # temps de passage du tour record (pour le delta en direct)
 BINS = 200

@@ -285,7 +285,7 @@ class AMS2Source:
         return alpha, ratio
 
     def read(self):
-        from telemetry import Snapshot, split_sectors
+        from telemetry import Snapshot
         s = Snapshot()
         sm = self._get()
         if sm is None or not self.alive():

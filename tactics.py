@@ -18,7 +18,7 @@ from i18n import L, dec
 from phrases import pick
 
 HERE = Path(__file__).parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import DATA  # noqa: E402
 FUELBOOK = DATA / "fuelbook.json"
 PENALTY_LAPS = 3          # LMU laisse normalement 3 tours pour purger une pénalité
 
@@ -146,7 +146,7 @@ class Penalties:
         elif n == self.count and 5 < s.elapsed - getattr(self, "_tl_pen_t", -1e9) < 60:
             # 5 s plus tard, toujours rien dans le compteur de pénalités du jeu : on la dit quand même
             self._tl_pen_t = -1e9
-            say(None, L(f"Pénalité pour les limites de piste ! Regarde l'écran, il faudra sûrement passer par les stands.",
+            say(None, L("Pénalité pour les limites de piste ! Regarde l'écran, il faudra sûrement passer par les stands.",
                         "Track limits penalty! Check the screen, you'll probably have to go through the pits."), urgent=True)
         elif n < self.count and (s.game_phase == 8 or getattr(s, "finish_status", 0)):
             # au damier, LMU remet le compteur à zéro : ce n'est PAS une pénalité purgée (on disait « purgée » à tort, 28/11)

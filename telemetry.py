@@ -137,7 +137,7 @@ def split_sectors(s1: float, s12: float, lap: float) -> list | None:
 def dynamics_sample(tel, sc, info) -> dict:
     v = tel.mLocalVel
     speed = math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z)
-    alpha, ratio, temps = [], [], []
+    alpha, ratio = [], []
     for w in tel.mWheels:
         lg = abs(w.mLongitudinalGroundVel)
         alpha.append(math.atan2(abs(w.mLateralGroundVel), max(lg, 1.0)))

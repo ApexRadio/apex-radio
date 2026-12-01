@@ -22,7 +22,7 @@ from pathlib import Path
 from i18n import L
 
 HERE = Path(__file__).resolve().parent
-from paths import DATA, LOCAL  # noqa: E402
+from paths import LOCAL  # noqa: E402
 
 
 def _browser_app() -> str | None:

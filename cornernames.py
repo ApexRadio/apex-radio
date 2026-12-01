@@ -18,105 +18,135 @@ TOL = 0.012
 
 # (motif dans le nom du circuit, [(position, nom français avec article, nom anglais), ...])
 TABLE = [
-    (r"sarthe|le mans", [
-        (0.105, "les Esses", "the Esses"),
-        (0.14, "le Tertre Rouge", "Tertre Rouge"),
-        (0.568, "Mulsanne", "Mulsanne"),
-        (0.72, "Indianapolis", "Indianapolis"),
-        (0.745, "Arnage", "Arnage"),
-        (0.845, "les virages Porsche", "the Porsche Curves"),
-        (0.895, "les virages Porsche", "the Porsche Curves"),
-        (0.97, "la chicane Ford", "the Ford chicane"),
-        (0.995, "la chicane Ford", "the Ford chicane"),
-    ]),
-    (r"\bspa\b|francorchamps", [
-        (0.037, "la Source", "La Source"),
-        (0.11, "l'Eau Rouge", "Eau Rouge"),
-        (0.145, "le Raidillon", "Raidillon"),
-        (0.325, "les Combes", "Les Combes"),
-        (0.343, "les Combes", "Les Combes"),
-        (0.362, "Malmedy", "Malmedy"),
-        (0.417, "Rivage", "Rivage"),
-        (0.545, "Pouhon", "Pouhon"),
-        (0.625, "Fagnes", "Fagnes"),
-        (0.65, "Fagnes", "Fagnes"),
-        (0.69, "Stavelot", "Stavelot"),
-        (0.723, "Paul Frère", "Paul Frère"),
-        (0.953, "le Bus Stop", "the Bus Stop"),
-    ]),
-    (r"monza", [
-        (0.013, "la première chicane", "the first chicane"),
-        (0.025, "la première chicane", "the first chicane"),
-        (0.052, "la première chicane", "the first chicane"),
-        (0.165, "la Curva Grande", "Curva Grande"),
-        (0.362, "la Roggia", "Roggia"),
-        (0.378, "la Roggia", "Roggia"),
-        (0.438, "Lesmo 1", "Lesmo 1"),
-        (0.494, "Lesmo 2", "Lesmo 2"),
-        (0.677, "Ascari", "Ascari"),
-        (0.698, "Ascari", "Ascari"),
-        (0.714, "Ascari", "Ascari"),
-        (0.905, "la Parabolica", "Parabolica"),
-    ]),
-    (r"paul ricard|castellet", [
-        (0.043, "le S de la Verrerie", "the Verrerie S"),
-        (0.268, "le virage du Camp", "Le Camp"),
-        (0.515, "la chicane du Mistral", "the Mistral chicane"),
-        (0.667, "Signes", "Signes"),
-        (0.757, "le double droite du Beausset", "the Beausset double right"),
-        (0.823, "Bendor", "Bendor"),
-    ]),
-    (r"daytona", [
-        (0.168, "l'International Horseshoe", "the International Horseshoe"),
-        (0.307, "le West Horseshoe", "the West Horseshoe"),
-        (0.662, "le Bus Stop", "the Bus Stop"),
-        (0.685, "le Bus Stop", "the Bus Stop"),
-    ]),
-    (r"road atlanta", [
-        (0.2, "les Esses", "the Esses"),
-        (0.233, "les Esses", "the Esses"),
-        (0.275, "les Esses", "the Esses"),
-        (0.855, "la chicane", "the chicane"),
-        (0.882, "la chicane", "the chicane"),
-    ]),
-    (r"interlagos|jose carlos pace", [
-        (0.098, "le S de Senna", "the Senna S"),
-        (0.155, "la Curva do Sol", "Curva do Sol"),
-        (0.215, "la Descida do Lago", "Descida do Lago"),
-        (0.237, "la Descida do Lago", "Descida do Lago"),
-        (0.355, "la Ferradura", "Ferradura"),
-        (0.492, "Laranjinha", "Laranjinha"),
-        (0.64, "le Bico de Pato", "Bico de Pato"),
-        (0.77, "le Mergulho", "Mergulho"),
-        (0.858, "la Junção", "Junção"),
-    ]),
-    (r"laguna seca", [
-        (0.135, "l'épingle Andretti", "the Andretti Hairpin"),
-        (0.695, "le Corkscrew", "the Corkscrew"),
-        (0.755, "le virage Rainey", "Rainey Curve"),
-    ]),
-    (r"brands hatch(?!.*indy)", [
-        (0.07, "Paddock Hill", "Paddock Hill Bend"),
-        (0.155, "Druids", "Druids"),
-        (0.215, "Graham Hill", "Graham Hill Bend"),
-        (0.318, "Surtees", "Surtees"),
-        (0.522, "Hawthorn", "Hawthorn"),
-        (0.605, "Westfield", "Westfield"),
-        (0.703, "Dingle Dell", "Dingle Dell"),
-        (0.767, "Stirling's", "Stirling's"),
-        (0.895, "Clearways", "Clearways"),
-        (0.968, "Clark Curve", "Clark Curve"),
-    ]),
-    (r"barcelona|catalunya", [
-        (0.043, "Elf", "Elf"),
-        (0.065, "Elf", "Elf"),
-        (0.177, "Renault", "Renault"),
-        (0.205, "Repsol", "Repsol"),
-        (0.255, "Seat", "Seat"),
-    ]),
+    (
+        r"sarthe|le mans",
+        [
+            (0.105, "les Esses", "the Esses"),
+            (0.14, "le Tertre Rouge", "Tertre Rouge"),
+            (0.568, "Mulsanne", "Mulsanne"),
+            (0.72, "Indianapolis", "Indianapolis"),
+            (0.745, "Arnage", "Arnage"),
+            (0.845, "les virages Porsche", "the Porsche Curves"),
+            (0.895, "les virages Porsche", "the Porsche Curves"),
+            (0.97, "la chicane Ford", "the Ford chicane"),
+            (0.995, "la chicane Ford", "the Ford chicane"),
+        ],
+    ),
+    (
+        r"\bspa\b|francorchamps",
+        [
+            (0.037, "la Source", "La Source"),
+            (0.11, "l'Eau Rouge", "Eau Rouge"),
+            (0.145, "le Raidillon", "Raidillon"),
+            (0.325, "les Combes", "Les Combes"),
+            (0.343, "les Combes", "Les Combes"),
+            (0.362, "Malmedy", "Malmedy"),
+            (0.417, "Rivage", "Rivage"),
+            (0.545, "Pouhon", "Pouhon"),
+            (0.625, "Fagnes", "Fagnes"),
+            (0.65, "Fagnes", "Fagnes"),
+            (0.69, "Stavelot", "Stavelot"),
+            (0.723, "Paul Frère", "Paul Frère"),
+            (0.953, "le Bus Stop", "the Bus Stop"),
+        ],
+    ),
+    (
+        r"monza",
+        [
+            (0.013, "la première chicane", "the first chicane"),
+            (0.025, "la première chicane", "the first chicane"),
+            (0.052, "la première chicane", "the first chicane"),
+            (0.165, "la Curva Grande", "Curva Grande"),
+            (0.362, "la Roggia", "Roggia"),
+            (0.378, "la Roggia", "Roggia"),
+            (0.438, "Lesmo 1", "Lesmo 1"),
+            (0.494, "Lesmo 2", "Lesmo 2"),
+            (0.677, "Ascari", "Ascari"),
+            (0.698, "Ascari", "Ascari"),
+            (0.714, "Ascari", "Ascari"),
+            (0.905, "la Parabolica", "Parabolica"),
+        ],
+    ),
+    (
+        r"paul ricard|castellet",
+        [
+            (0.043, "le S de la Verrerie", "the Verrerie S"),
+            (0.268, "le virage du Camp", "Le Camp"),
+            (0.515, "la chicane du Mistral", "the Mistral chicane"),
+            (0.667, "Signes", "Signes"),
+            (0.757, "le double droite du Beausset", "the Beausset double right"),
+            (0.823, "Bendor", "Bendor"),
+        ],
+    ),
+    (
+        r"daytona",
+        [
+            (0.168, "l'International Horseshoe", "the International Horseshoe"),
+            (0.307, "le West Horseshoe", "the West Horseshoe"),
+            (0.662, "le Bus Stop", "the Bus Stop"),
+            (0.685, "le Bus Stop", "the Bus Stop"),
+        ],
+    ),
+    (
+        r"road atlanta",
+        [
+            (0.2, "les Esses", "the Esses"),
+            (0.233, "les Esses", "the Esses"),
+            (0.275, "les Esses", "the Esses"),
+            (0.855, "la chicane", "the chicane"),
+            (0.882, "la chicane", "the chicane"),
+        ],
+    ),
+    (
+        r"interlagos|jose carlos pace",
+        [
+            (0.098, "le S de Senna", "the Senna S"),
+            (0.155, "la Curva do Sol", "Curva do Sol"),
+            (0.215, "la Descida do Lago", "Descida do Lago"),
+            (0.237, "la Descida do Lago", "Descida do Lago"),
+            (0.355, "la Ferradura", "Ferradura"),
+            (0.492, "Laranjinha", "Laranjinha"),
+            (0.64, "le Bico de Pato", "Bico de Pato"),
+            (0.77, "le Mergulho", "Mergulho"),
+            (0.858, "la Junção", "Junção"),
+        ],
+    ),
+    (
+        r"laguna seca",
+        [
+            (0.135, "l'épingle Andretti", "the Andretti Hairpin"),
+            (0.695, "le Corkscrew", "the Corkscrew"),
+            (0.755, "le virage Rainey", "Rainey Curve"),
+        ],
+    ),
+    (
+        r"brands hatch(?!.*indy)",
+        [
+            (0.07, "Paddock Hill", "Paddock Hill Bend"),
+            (0.155, "Druids", "Druids"),
+            (0.215, "Graham Hill", "Graham Hill Bend"),
+            (0.318, "Surtees", "Surtees"),
+            (0.522, "Hawthorn", "Hawthorn"),
+            (0.605, "Westfield", "Westfield"),
+            (0.703, "Dingle Dell", "Dingle Dell"),
+            (0.767, "Stirling's", "Stirling's"),
+            (0.895, "Clearways", "Clearways"),
+            (0.968, "Clark Curve", "Clark Curve"),
+        ],
+    ),
+    (
+        r"barcelona|catalunya",
+        [
+            (0.043, "Elf", "Elf"),
+            (0.065, "Elf", "Elf"),
+            (0.177, "Renault", "Renault"),
+            (0.205, "Repsol", "Repsol"),
+            (0.255, "Seat", "Seat"),
+        ],
+    ),
 ]
 
-ACTIVE: dict[int, tuple[str, str]] = {}     # virages nommés du circuit en cours : id → (fr, en)
+ACTIVE: dict[int, tuple[str, str]] = {}  # virages nommés du circuit en cours : id → (fr, en)
 
 
 def _norm(t: str) -> str:
@@ -177,7 +207,7 @@ def rename(text: str) -> str:
         elif prep == "le ":
             out = name
         else:
-            out = _a(name)          # « virage 3, tu freines… » → « au Raidillon, tu freines… »
+            out = _a(name)  # « virage 3, tu freines… » → « au Raidillon, tu freines… »
         return out[:1].upper() + out[1:] if cap else out
 
     text = re.sub(r"\b(au |du |le )?virage (\d+)\b", fr, text, flags=re.I)

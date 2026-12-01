@@ -3,8 +3,10 @@ Construit lmu_limits.json à partir d'un relevé compact du garage : {fichier: {
 
   python tools/build_limits.py relevé_compact.json
 """
+
 import json, sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from garage_limits import build
 

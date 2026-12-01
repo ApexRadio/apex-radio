@@ -7,6 +7,7 @@ Si la phrase entendue est exactement une des commandes connues, avec une bonne c
 Sinon (phrase libre, chiffres, doute) : on laisse Whisper faire, comme avant. Rien n'est envoyé sur internet :
 le modèle (~40 Mo) est téléchargé une fois, puis tout tourne sur le PC.
 """
+
 from __future__ import annotations
 
 import json
@@ -23,32 +24,103 @@ MODELS = {
 # Les questions qu'on pose le plus souvent, telles que questions.answer les comprend.
 PHRASES = {
     "fr": [
-        "essence", "combien d'essence", "il me reste combien d'essence", "est-ce que j'ai assez d'essence pour finir",
-        "état des pneus", "comment sont mes pneus", "les pneus", "pneus", "usure des pneus",
-        "les écarts", "écart", "écart devant", "écart derrière", "position", "ma position",
-        "est-ce que j'ai des dégâts", "dégâts", "les dégâts",
-        "à quel tour je m'arrête au stand", "quand est-ce que je rentre", "quand est-ce que je rentre au stand",
-        "prépare l'arrêt au stand", "prépare l'essence", "prépare le plein",
-        "on ne répare pas", "on répare pas", "pas de réparation", "on répare tout",
-        "on garde les pneus", "on change pas les pneus", "on ne change pas les pneus", "change pas les pneus",
-        "la météo", "météo", "il va pleuvoir", "tu m'entends", "répète", "le point", "fais-moi le point",
-        "les secteurs", "dans quel secteur je perds du temps", "mes freins", "les freins",
-        "mon meilleur tour", "mes temps", "qui est devant", "qui est derrière",
+        "essence",
+        "combien d'essence",
+        "il me reste combien d'essence",
+        "est-ce que j'ai assez d'essence pour finir",
+        "état des pneus",
+        "comment sont mes pneus",
+        "les pneus",
+        "pneus",
+        "usure des pneus",
+        "les écarts",
+        "écart",
+        "écart devant",
+        "écart derrière",
+        "position",
+        "ma position",
+        "est-ce que j'ai des dégâts",
+        "dégâts",
+        "les dégâts",
+        "à quel tour je m'arrête au stand",
+        "quand est-ce que je rentre",
+        "quand est-ce que je rentre au stand",
+        "prépare l'arrêt au stand",
+        "prépare l'essence",
+        "prépare le plein",
+        "on ne répare pas",
+        "on répare pas",
+        "pas de réparation",
+        "on répare tout",
+        "on garde les pneus",
+        "on change pas les pneus",
+        "on ne change pas les pneus",
+        "change pas les pneus",
+        "la météo",
+        "météo",
+        "il va pleuvoir",
+        "tu m'entends",
+        "répète",
+        "le point",
+        "fais-moi le point",
+        "les secteurs",
+        "dans quel secteur je perds du temps",
+        "mes freins",
+        "les freins",
+        "mon meilleur tour",
+        "mes temps",
+        "qui est devant",
+        "qui est derrière",
     ],
     "en": [
-        "fuel", "how much fuel", "how much fuel do i have", "do i have enough fuel to finish",
-        "tyres", "tires", "how are my tyres", "how are my tires", "tyre wear", "tire wear",
-        "gaps", "gap", "gap ahead", "gap behind", "position", "my position",
-        "any damage", "damage", "do i have damage",
-        "when do i pit", "which lap do i pit", "prepare the pit stop", "box this lap",
-        "no repairs", "repair everything", "keep the tyres", "keep the tires", "no tyre change", "no tire change",
-        "weather", "is it going to rain", "radio check", "can you hear me", "repeat", "say again", "update",
-        "sectors", "where am i losing time", "brakes", "my brakes", "best lap", "lap times",
-        "who is ahead", "who is behind",
+        "fuel",
+        "how much fuel",
+        "how much fuel do i have",
+        "do i have enough fuel to finish",
+        "tyres",
+        "tires",
+        "how are my tyres",
+        "how are my tires",
+        "tyre wear",
+        "tire wear",
+        "gaps",
+        "gap",
+        "gap ahead",
+        "gap behind",
+        "position",
+        "my position",
+        "any damage",
+        "damage",
+        "do i have damage",
+        "when do i pit",
+        "which lap do i pit",
+        "prepare the pit stop",
+        "box this lap",
+        "no repairs",
+        "repair everything",
+        "keep the tyres",
+        "keep the tires",
+        "no tyre change",
+        "no tire change",
+        "weather",
+        "is it going to rain",
+        "radio check",
+        "can you hear me",
+        "repeat",
+        "say again",
+        "update",
+        "sectors",
+        "where am i losing time",
+        "brakes",
+        "my brakes",
+        "best lap",
+        "lap times",
+        "who is ahead",
+        "who is behind",
     ],
 }
 
-MIN_CONF = 0.92     # confiance mini de chaque mot
+MIN_CONF = 0.92  # confiance mini de chaque mot
 
 
 class Quick:
@@ -70,7 +142,7 @@ class Quick:
             try:
                 from vosk import Model, SetLogLevel
             except Exception:
-                return                                   # module absent (ancienne installation) : Whisper seul
+                return  # module absent (ancienne installation) : Whisper seul
             SetLogLevel(-1)
             name, url = MODELS[lang]
             root = LOCAL / "models" / "vosk"
@@ -79,6 +151,7 @@ class Quick:
                 root.mkdir(parents=True, exist_ok=True)
                 print(f"  Commandes rapides : téléchargement du petit modèle ({name}, ~40 Mo, une seule fois)…")
                 import urllib.request
+
                 tmp = root / (name + ".zip.part")
                 req = urllib.request.Request(url, headers={"User-Agent": "ApexRadio"})
                 with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
@@ -110,6 +183,7 @@ class Quick:
         try:
             import numpy as np
             from vosk import KaldiRecognizer
+
             pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
             r = KaldiRecognizer(self.model, 16000, self.grammar)
             r.SetWords(True)

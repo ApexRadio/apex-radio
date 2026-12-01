@@ -26,9 +26,21 @@ from i18n import L
 from paths import DATA
 
 CFG = DATA / "relais.json"
-TANKS = DATA / "relais_pleins.json"     # durée d'un plein retenue par circuit + voiture (le planning reste jeu fermé)
-DEFAULT = {"on": False, "drivers": ["", ""], "race_min": 360, "stint_min": 60, "mode": "pleins", "tanks": 2, "tank_min": 0, "tyres": True,
-           "name": "", "date": "", "start": "", "unavail": {}}
+TANKS = DATA / "relais_pleins.json"  # durée d'un plein retenue par circuit + voiture (le planning reste jeu fermé)
+DEFAULT = {
+    "on": False,
+    "drivers": ["", ""],
+    "race_min": 360,
+    "stint_min": 60,
+    "mode": "pleins",
+    "tanks": 2,
+    "tank_min": 0,
+    "tyres": True,
+    "name": "",
+    "date": "",
+    "start": "",
+    "unavail": {},
+}
 
 
 def load() -> dict:
@@ -54,7 +66,7 @@ def clean(cfg: dict) -> dict:
     except (TypeError, ValueError):
         tanks = 2
     try:
-        tank_min = max(0, min(300, int(float(cfg.get("tank_min") or 0))))    # 0 = automatique
+        tank_min = max(0, min(300, int(float(cfg.get("tank_min") or 0))))  # 0 = automatique
     except (TypeError, ValueError):
         tank_min = 0
     mode = "temps" if cfg.get("mode") == "temps" else "pleins"
@@ -64,9 +76,20 @@ def clean(cfg: dict) -> dict:
     date = date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else ""
     un = cfg.get("unavail") or {}
     un = {str(k)[:24]: str(v)[:120] for k, v in (un.items() if isinstance(un, dict) else []) if str(k).strip() and str(v).strip()}
-    return {"on": bool(cfg.get("on")), "drivers": drivers, "race_min": race, "stint_min": stint,
-            "mode": mode, "tanks": tanks, "tank_min": tank_min, "tyres": cfg.get("tyres", True) is not False,
-            "name": str(cfg.get("name") or "").strip()[:60], "date": date, "start": start.replace("h", ":"), "unavail": un}
+    return {
+        "on": bool(cfg.get("on")),
+        "drivers": drivers,
+        "race_min": race,
+        "stint_min": stint,
+        "mode": mode,
+        "tanks": tanks,
+        "tank_min": tank_min,
+        "tyres": cfg.get("tyres", True) is not False,
+        "name": str(cfg.get("name") or "").strip()[:60],
+        "date": date,
+        "start": start.replace("h", ":"),
+        "unavail": un,
+    }
 
 
 def _hm(txt: str) -> int | None:
@@ -116,14 +139,14 @@ def _assign(cfg: dict, stints: list[dict]) -> list[dict]:
                 break
         if pick is None:
             pick = k % len(d)
-            st["clash"] = True          # personne de libre : on garde l'ordre, et on le signale
+            st["clash"] = True  # personne de libre : on garde l'ordre, et on le signale
         st["driver"] = d[pick]
         st["clock_start"], st["clock_end"] = clock(cfg, st["start"]), clock(cfg, st["end"])
         k = pick + 1
     return stints
 
 
-RACES = DATA / "relais_courses.json"   # courses gardées (« 6h de Spa », « 4h de Monza »…) pour les préparer à l'avance
+RACES = DATA / "relais_courses.json"  # courses gardées (« 6h de Spa », « 4h de Monza »…) pour les préparer à l'avance
 
 
 def _races() -> dict:
@@ -136,8 +159,11 @@ def _races() -> dict:
 
 def races() -> list[dict]:
     """Liste des courses gardées, les plus proches d'abord."""
-    out = [{"key": k, "name": v.get("name") or k, "date": v.get("date", ""), "start": v.get("start", "")}
-           for k, v in _races().items() if isinstance(v, dict)]
+    out = [
+        {"key": k, "name": v.get("name") or k, "date": v.get("date", ""), "start": v.get("start", "")}
+        for k, v in _races().items()
+        if isinstance(v, dict)
+    ]
     return sorted(out, key=lambda r: (r["date"] or "9999", r["name"].lower()))
 
 
@@ -238,6 +264,7 @@ def race_export(cfg: dict) -> dict:
     except OSError as e:
         return {"ok": False, "error": e.__class__.__name__}
     from compare import reveal
+
     return {"ok": True, "clip": reveal(dst), "file": fn}
 
 
@@ -267,7 +294,7 @@ def count(cfg: dict, fuel_min: float | None = None) -> int:
     """Nombre de relais : la durée visée est un maximum souple (10 % de marge avant d'ajouter un relais)."""
     sm = stint_min(cfg, fuel_min)
     if not sm:
-        return 0           # en pleins, sans durée de plein connue : on ne sait pas encore
+        return 0  # en pleins, sans durée de plein connue : on ne sait pas encore
     return max(1, math.ceil(cfg["race_min"] / (sm * 1.1)))
 
 
@@ -284,8 +311,7 @@ def _plan(cfg: dict, fuel_min: float | None = None) -> list[dict]:
         # relais de N pleins chacun, le dernier finit la course
         sm, race = stint_min(cfg, fuel_min), cfg["race_min"]
         n = max(1, math.ceil(race / sm - 0.05))
-        return [{"n": i + 1, "driver": d[i % len(d)], "start": round(i * sm), "end": round(min(race, (i + 1) * sm))}
-                for i in range(n)]
+        return [{"n": i + 1, "driver": d[i % len(d)], "start": round(i * sm), "end": round(min(race, (i + 1) * sm))} for i in range(n)]
     dur = cfg["race_min"] / n
     return [{"n": i + 1, "driver": d[i % len(d)], "start": round(i * dur), "end": round((i + 1) * dur)} for i in range(n)]
 
@@ -308,7 +334,7 @@ def _same(a: str, b: str) -> bool:
 
 
 class Relay:
-    LAST = None   # lu par les questions (« qui roule après ? »)
+    LAST = None  # lu par les questions (« qui roule après ? »)
 
     def __init__(self) -> None:
         self.cfg = load()
@@ -322,14 +348,14 @@ class Relay:
 
     def _reset(self) -> None:
         self.n = count(self.cfg)
-        self.done = 0               # relais terminés
-        self.cur = 0                # index du pilote au volant dans la liste
-        self.stint_start = None     # temps de séance au début du relais en cours (s)
+        self.done = 0  # relais terminés
+        self.cur = 0  # index du pilote au volant dans la liste
+        self.stint_start = None  # temps de séance au début du relais en cours (s)
         self.last_driver = None
         self.last_stops = None
-        self.pending = False        # le prochain arrêt est un changement de pilote
+        self.pending = False  # le prochain arrêt est un changement de pilote
         self.said = set()
-        self.target = None          # durée visée du relais en cours (s)
+        self.target = None  # durée visée du relais en cours (s)
         self.driven = 0.0
         self.remaining = None
         self.stops0 = 0
@@ -343,7 +369,7 @@ class Relay:
         return L(", avec 4 pneus neufs", ", with four new tyres") if self.cfg["tyres"] else ""
 
     def update(self, s, p, say) -> None:
-        try:   # durée d'un plein, pour placer les relais dans le temps (indisponibilités)
+        try:  # durée d'un plein, pour placer les relais dans le temps (indisponibilités)
             if p is not None and p.fuel_per_lap and p.avg_lap and getattr(s, "fuel_capacity", 0):
                 self._fullmin = round(s.fuel_capacity / p.fuel_per_lap * p.avg_lap / 60)
         except Exception:
@@ -361,14 +387,19 @@ class Relay:
         pleins = self.cfg["mode"] == "pleins"
         if self.stint_start is None:
             if s.game_phase not in (5,) and s.laps_done == 0:
-                return            # on attend le feu vert
+                return  # on attend le feu vert
             self.stint_start, self.last_stops, self.last_driver = s.elapsed, s.pit_stops, s.driver
             self.stops0 = s.pit_stops
             self._match(s.driver)
             order = ", ".join(d[(self.cur + i) % len(d)] for i in range(len(d)))
             if pleins:
-                say(None, L(f"Plan de relais : {self._tanks()} chacun, changement de pilote à l'arrêt{self._tyres()}. Ordre : {order}.",
-                            f"Stint plan: {self._tanks()} each, driver change at the stop{self._tyres()}. Order: {order}."))
+                say(
+                    None,
+                    L(
+                        f"Plan de relais : {self._tanks()} chacun, changement de pilote à l'arrêt{self._tyres()}. Ordre : {order}.",
+                        f"Stint plan: {self._tanks()} each, driver change at the stop{self._tyres()}. Order: {order}.",
+                    ),
+                )
                 return
             # durée réelle de la course donnée par le jeu : elle prime sur celle entrée dans la page
             if s.time_left is not None and s.time_left > 0:
@@ -377,11 +408,21 @@ class Relay:
                     self.n = count({**self.cfg, "race_min": real})
             total = (s.elapsed + s.time_left) if s.time_left else self.cfg["race_min"] * 60
             if self.n == 1:
-                say(None, L(f"Course courte : un seul relais, {d[self.cur]} va jusqu'au bout.",
-                            f"Short race: a single stint, {d[self.cur]} goes to the end."))
+                say(
+                    None,
+                    L(
+                        f"Course courte : un seul relais, {d[self.cur]} va jusqu'au bout.",
+                        f"Short race: a single stint, {d[self.cur]} goes to the end.",
+                    ),
+                )
                 return
-            say(None, L(f"Plan de relais : {self.n} relais d'environ {_min(total / self.n)}. Ordre : {order}.",
-                        f"Stint plan: {self.n} stints of about {_min(total / self.n)}. Order: {order}."))
+            say(
+                None,
+                L(
+                    f"Plan de relais : {self.n} relais d'environ {_min(total / self.n)}. Ordre : {order}.",
+                    f"Stint plan: {self.n} stints of about {_min(total / self.n)}. Order: {order}.",
+                ),
+            )
             return
 
         # changement de pilote : le nom dans le jeu change, ou on vient de faire l'arrêt prévu pour ça
@@ -400,7 +441,7 @@ class Relay:
         avg = p.avg_lap or s.last_lap or s.best_lap
         full = None
         if avg and p.fuel_per_lap and s.fuel_capacity:
-            full = s.fuel_capacity / p.fuel_per_lap * avg       # durée d'un plein complet (s)
+            full = s.fuel_capacity / p.fuel_per_lap * avg  # durée d'un plein complet (s)
         nxt = self._nxt(d)
 
         if pleins:
@@ -414,8 +455,13 @@ class Relay:
             if self.pending and not s.in_pits and p.laps_until_box is not None and p.laps_until_box <= 3 and "ann" not in self.said:
                 self.said.add("ann")
                 n = p.laps_until_box + 1
-                say(None, L(f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
-                            f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}."))
+                say(
+                    None,
+                    L(
+                        f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
+                        f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                    ),
+                )
             return
 
         left_stints = max(1, self.n - self.done)
@@ -435,24 +481,40 @@ class Relay:
             if self.pending and p.laps_until_box <= 3 and "ann" not in self.said:
                 self.said.add("ann")
                 n = p.laps_until_box + 1
-                say(None, L(f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
-                            f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}."))
+                say(
+                    None,
+                    L(
+                        f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
+                        f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                    ),
+                )
             return
         # pas d'arrêt essence au bon moment : fin du relais à l'heure
         left = self.target - self.driven
         if left <= 5 * avg and "ann" not in self.said:
             self.said.add("ann")
             n = max(1, round(left / avg))
-            say(None, L(f"Fin de relais dans {n} tour{'s' if n > 1 else ''}, changement pour {nxt}.",
-                        f"End of stint in {n} lap{'s' if n > 1 else ''}, change for {nxt}."))
+            say(
+                None,
+                L(
+                    f"Fin de relais dans {n} tour{'s' if n > 1 else ''}, changement pour {nxt}.",
+                    f"End of stint in {n} lap{'s' if n > 1 else ''}, change for {nxt}.",
+                ),
+            )
         if left <= 1.2 * avg:
             self.pending = True
             if eng is not None:
                 eng.relay_tyres = self.cfg["tyres"]
             if "box" not in self.said:
                 self.said.add("box")
-                say(None, L(f"Box ce tour : changement de pilote, {nxt} prend le volant{self._tyres()}.",
-                            f"Box this lap: driver change, {nxt} takes over{self._tyres()}."), urgent=True)
+                say(
+                    None,
+                    L(
+                        f"Box ce tour : changement de pilote, {nxt} prend le volant{self._tyres()}.",
+                        f"Box this lap: driver change, {nxt} takes over{self._tyres()}.",
+                    ),
+                    urgent=True,
+                )
 
     def _match(self, driver: str) -> bool:
         for i, name in enumerate(self.cfg["drivers"]):
@@ -472,14 +534,21 @@ class Relay:
         self.stint_start, self.pending, self.said = s.elapsed, False, set()
         self.stops0 = s.pit_stops
         if self.cfg["mode"] == "pleins":
-            say(None, L(f"Relais {self.done + 1} : {d[self.cur]} au volant, pour {self._tanks()}.",
-                        f"Stint {self.done + 1}: {d[self.cur]} driving, for {self._tanks()}."))
+            say(
+                None,
+                L(
+                    f"Relais {self.done + 1} : {d[self.cur]} au volant, pour {self._tanks()}.",
+                    f"Stint {self.done + 1}: {d[self.cur]} driving, for {self._tanks()}.",
+                ),
+            )
             return
         remaining = s.time_left if s.time_left is not None else max(0.0, self.cfg["race_min"] * 60 - s.elapsed)
         left = max(1, self.n - self.done)
         self.target = remaining / left
-        msg = L(f"Relais {self.done + 1} sur {self.n} : {d[self.cur]} au volant, pour environ {_min(self.target)}.",
-                f"Stint {self.done + 1} of {self.n}: {d[self.cur]} driving, for about {_min(self.target)}.")
+        msg = L(
+            f"Relais {self.done + 1} sur {self.n} : {d[self.cur]} au volant, pour environ {_min(self.target)}.",
+            f"Stint {self.done + 1} of {self.n}: {d[self.cur]} driving, for about {_min(self.target)}.",
+        )
         if old_target and abs(self.target - old_target) > 5 * 60:
             msg += L(" Le plan est recalculé.", " The plan has been recalculated.")
         say(None, msg)
@@ -503,8 +572,10 @@ class Relay:
     # ------------------------------------------------------------------ questions / page
     def answer(self) -> str:
         if not self.cfg["on"]:
-            return L("Le planning de relais n'est pas activé. Ça se règle dans la page RELAIS du tableau de bord.",
-                     "The stint planner is off. You can set it up on the STINTS page of the dashboard.")
+            return L(
+                "Le planning de relais n'est pas activé. Ça se règle dans la page RELAIS du tableau de bord.",
+                "The stint planner is off. You can set it up on the STINTS page of the dashboard.",
+            )
         d = names(self.cfg)
         nxt = self._nxt(d)
         order = ", ".join(d[(self.cur + i) % len(d)] for i in range(len(d)))
@@ -512,21 +583,29 @@ class Relay:
             if self.cfg["mode"] == "pleins":
                 return L(f"Relais de {self._tanks()} chacun. Ordre : {order}.", f"Stints of {self._tanks()} each. Order: {order}.")
             p = plan(self.cfg)
-            return L(f"{len(p)} relais prévus, d'environ {_min(self.cfg['race_min'] * 60 / len(p))}. Ordre : {order}.",
-                     f"{len(p)} stints planned, about {_min(self.cfg['race_min'] * 60 / len(p))} each. Order: {order}.")
+            return L(
+                f"{len(p)} relais prévus, d'environ {_min(self.cfg['race_min'] * 60 / len(p))}. Ordre : {order}.",
+                f"{len(p)} stints planned, about {_min(self.cfg['race_min'] * 60 / len(p))} each. Order: {order}.",
+            )
         if self.cfg["mode"] == "pleins":
             if not self.pending and self.eng_plan_last_stop:
-                return L(f"Plus de changement de pilote prévu, {d[self.cur]} va jusqu'au bout.",
-                         f"No more driver changes planned, {d[self.cur]} goes to the end.")
+                return L(
+                    f"Plus de changement de pilote prévu, {d[self.cur]} va jusqu'au bout.",
+                    f"No more driver changes planned, {d[self.cur]} goes to the end.",
+                )
             k = self.cfg["tanks"] - (self.last_stops - self.stops0 if self.last_stops is not None else 0)
             when = L("au prochain arrêt", "at the next stop") if k <= 1 else L(f"dans {k} arrêts", f"in {k} stops")
-            return L(f"Relais {self.done + 1}, {d[self.cur]} au volant. Changement {when}, ensuite c'est {nxt}.",
-                     f"Stint {self.done + 1}, {d[self.cur]} driving. Change {when}, then it's {nxt}.")
+            return L(
+                f"Relais {self.done + 1}, {d[self.cur]} au volant. Changement {when}, ensuite c'est {nxt}.",
+                f"Stint {self.done + 1}, {d[self.cur]} driving. Change {when}, then it's {nxt}.",
+            )
         if self.n - self.done <= 1:
             return L(f"C'est le dernier relais, {d[self.cur]} va jusqu'au bout.", f"Last stint, {d[self.cur]} goes to the end.")
         left = max(0.0, (self.target or 0) - self.driven)
-        return L(f"Relais {self.done + 1} sur {self.n}. Encore environ {_min(left)} pour {d[self.cur]}, ensuite c'est {nxt}.",
-                 f"Stint {self.done + 1} of {self.n}. About {_min(left)} more for {d[self.cur]}, then it's {nxt}.")
+        return L(
+            f"Relais {self.done + 1} sur {self.n}. Encore environ {_min(left)} pour {d[self.cur]}, ensuite c'est {nxt}.",
+            f"Stint {self.done + 1} of {self.n}. About {_min(left)} more for {d[self.cur]}, then it's {nxt}.",
+        )
 
     eng_plan_last_stop = False
 
@@ -547,8 +626,10 @@ class Relay:
             if self.n - self.done <= 1:
                 when, nxt = L("jusqu'au bout", "to the end"), None
             else:
-                when = L(f"dans {max(0, round(((self.target or 0) - self.driven) / 60))} min",
-                         f"in {max(0, round(((self.target or 0) - self.driven) / 60))} min")
+                when = L(
+                    f"dans {max(0, round(((self.target or 0) - self.driven) / 60))} min",
+                    f"in {max(0, round(((self.target or 0) - self.driven) / 60))} min",
+                )
         of = f" / {self.n}" if self.cfg["mode"] == "temps" else ""
         return {"stint": f"{self.done + 1}{of}", "driver": d[self.cur], "next": nxt, "when": when, "soon": self.pending}
 
@@ -562,19 +643,34 @@ class Relay:
         live = None
         if self.stint_start is not None:
             d = names(self.cfg)
-            live = {"stint": self.done + 1, "of": self.n if self.cfg["mode"] == "temps" else None,
-                    "driver": d[self.cur], "next": self._nxt(d),
-                    "driven_min": round(self.driven / 60),
-                    "target_min": round(self.target / 60) if self.target else None,
-                    "remaining_min": round((self.remaining or 0) / 60), "pending": self.pending}
+            live = {
+                "stint": self.done + 1,
+                "of": self.n if self.cfg["mode"] == "temps" else None,
+                "driver": d[self.cur],
+                "next": self._nxt(d),
+                "driven_min": round(self.driven / 60),
+                "target_min": round(self.target / 60) if self.target else None,
+                "remaining_min": round((self.remaining or 0) / 60),
+                "pending": self.pending,
+            }
         pl = plan(self.cfg, full_min)
         try:
             import share
+
             hook = bool(share.webhook())
         except Exception:
             hook = False
-        return {"cfg": self.cfg, "plan": pl, "fuel_stint_min": full_min, "fuel_src": src, "live": live, "share": share_text(self.cfg, pl),
-                "busy": {x: windows(self.cfg, x) for x in names(self.cfg)}, "webhook": hook, "races": races()}
+        return {
+            "cfg": self.cfg,
+            "plan": pl,
+            "fuel_stint_min": full_min,
+            "fuel_src": src,
+            "live": live,
+            "share": share_text(self.cfg, pl),
+            "busy": {x: windows(self.cfg, x) for x in names(self.cfg)},
+            "webhook": hook,
+            "races": races(),
+        }
 
 
 def share_text(cfg: dict, pl: list[dict]) -> str:
@@ -592,8 +688,11 @@ def share_text(cfg: dict, pl: list[dict]) -> str:
         if st.get("start") is None:
             lines.append(f"{st['n']}. {st['driver']}")
             continue
-        when = (f"{st['clock_start']} → {st['clock_end']}" if st.get("clock_start")
-                else f"{st['start'] // 60}h{st['start'] % 60:02d} → {st['end'] // 60}h{st['end'] % 60:02d}")
+        when = (
+            f"{st['clock_start']} → {st['clock_end']}"
+            if st.get("clock_start")
+            else f"{st['start'] // 60}h{st['start'] % 60:02d} → {st['end'] // 60}h{st['end'] % 60:02d}"
+        )
         lines.append(f"{st['n']}. {st['driver']} · {when}" + (" ⚠️" if st.get("clash") else ""))
     if any(st.get("clash") for st in pl):
         lines.append(L("⚠️ personne n'est libre sur ce relais", "⚠️ nobody is free for this stint"))
@@ -748,70 +847,136 @@ function pwLaps(tm, d) {
 
 def page() -> str:
     import debrief
-    t = {k: L(fr, en) for k, (fr, en) in {
-        "title": ("PLANNING DES RELAIS", "STINT PLANNER"),
-        "intro": ("Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan "
-                  "si un relais dure plus ou moins longtemps que prévu.",
-                  "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs "
-                  "longer or shorter than planned."),
-        "on": ("Activer pour la prochaine course", "Use it for the next race"),
-        "race": ("Durée de la course", "Race length"), "h": ("h", "h"), "min": ("min", "min"),
-        "stint": ("Durée visée d'un relais", "Target stint length"),
-        "mode": ("Un relais, c'est", "A stint is"), "mp": ("un nombre de pleins", "a number of tanks"),
-        "mt": ("une durée", "a length of time"), "tanks": ("Pleins par relais", "Tanks per stint"),
-        "tyres": ("Pneus neufs au changement de pilote", "New tyres at each driver change"),
-        "notime": ("Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
-                   "Times show up once Apex knows how long a tank lasts (after a few laps on this track)."),
-        "drivers": ("Pilotes, dans l'ordre", "Drivers, in order"),
-        "add": ("+ Ajouter un pilote", "+ Add a driver"),
-        "save": ("ENREGISTRER", "SAVE"), "saved": ("Enregistré ✓", "Saved ✓"),
-        "new": ("Nouvelle course", "New race"),
-        "races": ("Mes courses", "My races"), "races_none": ("— aucune course gardée —", "— no saved race —"),
-        "races_pick": ("— choisir une course —", "— pick a race —"),
-        "send": ("📤 Envoyer la course à l'équipe", "📤 Send the race to the team"),
-        "imp": ("📥 Importer une course", "📥 Import a race"),
-        "sent": ("✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
-                 "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page."),
-        "sent2": ("✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.", "✓ File created (folder opened): send it to your team on Discord."),
-        "imported": ("✓ Course importée et activée pour la prochaine course.", "✓ Race imported and set for the next race."),
-        "badrace": ("Ce fichier n'est pas une course Apex Radio (.apexrace).", "This file isn't an Apex Radio race (.apexrace)."),
-        "droptip": ("Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.", "Tip: drop a teammate's .apexrace file here."),
-        "keep": ("Garder cette course", "Keep this race"), "kept": ("Course gardée ✓", "Race kept ✓"),
-        "drop": ("Supprimer", "Delete"), "drop_sure": ("Sûr ?", "Sure?"), "new_sure": ("Sûr ? Re-clique pour effacer", "Sure? Click again to clear"),
-        "plan": ("Le plan", "The plan"), "n": ("Relais", "Stint"), "who": ("Pilote", "Driver"),
-        "from": ("Début", "Start"), "to": ("Fin", "End"), "dur": ("Durée", "Length"),
-        "live": ("En course", "Live"),
-        "pw": ("MUR DES STANDS", "PIT WALL"), "pw_wait": ("En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
-                                                         "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate)."),
-        "pw_drv": ("AU VOLANT", "DRIVING"), "pw_pits": ("AUX STANDS", "IN THE PITS"), "pw_next": ("PROCHAIN PILOTE", "NEXT DRIVER"),
-        "pw_in": ("dans", "in"), "pw_at": ("vers", "around"), "pw_stint": ("Relais", "Stint"), "pw_left": ("Restant", "Left"),
-        "pw_laps": ("Tours", "Laps"), "pw_stops": ("Arrêts", "Stops"), "pw_last": ("Dernier tour", "Last lap"), "pw_best": ("Meilleur", "Best"),
-        "pw_ahead": ("DEVANT", "AHEAD"), "pw_behind": ("DERRIÈRE", "BEHIND"), "pw_cls": ("en", "in"), "pw_you": ("toi", "you"),
-        "pw_since": ("au volant depuis", "driving for"), "pw_fuel": ("Essence", "Fuel"), "pw_nrg": ("Énergie", "Energy"),
-        "pw_pen": ("pénalité", "penalty"), "pw_map": ("CIRCUIT", "TRACK"), "pw_laps2": ("TOURS DU RELAIS", "STINT LAPS"),
-        "pw_wx": ("MÉTÉO", "WEATHER"), "pw_air": ("Air", "Air"), "pw_trk": ("Piste", "Track"), "pw_rain": ("Pluie", "Rain"),
-        "pw_wet": ("Piste mouillée", "Wet track"), "pw_car": ("VOITURE", "CAR"), "pw_nomap": ("Le tracé s'affichera après un tour.", "The track will show after one lap."),
-        "pw_nolap": ("Les tours s'afficheront ici.", "Laps will show here."), "pw_dry": ("sèche", "dry"), "pw_now": ("maintenant", "now"), "prep": ("Préparer la course", "Set up the race"),
-        "fuel": ("Un plein dure environ", "A full tank lasts about"),
-        "tankmin": ("Durée d'un plein", "One tank lasts"), "tank_auto": ("auto", "auto"),
-        "tank_tip": ("Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
-                     "Leave empty: Apex measures it while driving and remembers it for this track."),
-        "src_manuel": ("(tapée à la main)", "(typed by you)"), "src_live": ("(mesurée en roulant)", "(measured on track)"),
-        "src_memo": ("(retenue de ta dernière séance)", "(remembered from your last session)"),
-        "fuel2": ("", ""),
-        "name": ("Prénom (comme dans le jeu, si possible)", "Name (as in the game, if possible)"),
-        "tip": ("Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
-                "Tip: write the names as in the game, Apex will recognise who is driving."),
-        "rname": ("Nom de la course", "Race name"), "rname_ph": ("ex. 6h de Spa", "e.g. Spa 6 Hours"),
-        "rdate": ("Date", "Date"), "rstart": ("Heure de départ", "Start time"),
-        "busy_ph": ("Pas dispo : 21:50-22:50", "Not free: 21:50-22:50"),
-        "busy_tip": ("Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). "
-                     "Il faut l'heure de départ.",
-                     "Unavailability: times the driver can't drive (e.g. 21:50-22:50, 01:00-02:00). Needs the start time."),
-        "tl": ("Frise", "Timeline"), "share": ("📋 Partager le planning", "📋 Share the plan"),
-        "copied": ("✓ Copié ! Colle-le dans Discord (Ctrl+V)", "✓ Copied! Paste it in Discord (Ctrl+V)"),
-        "team": ("🚀 Équipe", "🚀 Team"), "clash": ("personne de libre", "nobody free"),
-    }.items()}
+
+    t = {
+        k: L(fr, en)
+        for k, (fr, en) in {
+            "title": ("PLANNING DES RELAIS", "STINT PLANNER"),
+            "intro": (
+                "Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan "
+                "si un relais dure plus ou moins longtemps que prévu.",
+                "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs "
+                "longer or shorter than planned.",
+            ),
+            "on": ("Activer pour la prochaine course", "Use it for the next race"),
+            "race": ("Durée de la course", "Race length"),
+            "h": ("h", "h"),
+            "min": ("min", "min"),
+            "stint": ("Durée visée d'un relais", "Target stint length"),
+            "mode": ("Un relais, c'est", "A stint is"),
+            "mp": ("un nombre de pleins", "a number of tanks"),
+            "mt": ("une durée", "a length of time"),
+            "tanks": ("Pleins par relais", "Tanks per stint"),
+            "tyres": ("Pneus neufs au changement de pilote", "New tyres at each driver change"),
+            "notime": (
+                "Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
+                "Times show up once Apex knows how long a tank lasts (after a few laps on this track).",
+            ),
+            "drivers": ("Pilotes, dans l'ordre", "Drivers, in order"),
+            "add": ("+ Ajouter un pilote", "+ Add a driver"),
+            "save": ("ENREGISTRER", "SAVE"),
+            "saved": ("Enregistré ✓", "Saved ✓"),
+            "new": ("Nouvelle course", "New race"),
+            "races": ("Mes courses", "My races"),
+            "races_none": ("— aucune course gardée —", "— no saved race —"),
+            "races_pick": ("— choisir une course —", "— pick a race —"),
+            "send": ("📤 Envoyer la course à l'équipe", "📤 Send the race to the team"),
+            "imp": ("📥 Importer une course", "📥 Import a race"),
+            "sent": (
+                "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
+                "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
+            ),
+            "sent2": (
+                "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
+                "✓ File created (folder opened): send it to your team on Discord.",
+            ),
+            "imported": ("✓ Course importée et activée pour la prochaine course.", "✓ Race imported and set for the next race."),
+            "badrace": ("Ce fichier n'est pas une course Apex Radio (.apexrace).", "This file isn't an Apex Radio race (.apexrace)."),
+            "droptip": (
+                "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
+                "Tip: drop a teammate's .apexrace file here.",
+            ),
+            "keep": ("Garder cette course", "Keep this race"),
+            "kept": ("Course gardée ✓", "Race kept ✓"),
+            "drop": ("Supprimer", "Delete"),
+            "drop_sure": ("Sûr ?", "Sure?"),
+            "new_sure": ("Sûr ? Re-clique pour effacer", "Sure? Click again to clear"),
+            "plan": ("Le plan", "The plan"),
+            "n": ("Relais", "Stint"),
+            "who": ("Pilote", "Driver"),
+            "from": ("Début", "Start"),
+            "to": ("Fin", "End"),
+            "dur": ("Durée", "Length"),
+            "live": ("En course", "Live"),
+            "pw": ("MUR DES STANDS", "PIT WALL"),
+            "pw_wait": (
+                "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
+                "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
+            ),
+            "pw_drv": ("AU VOLANT", "DRIVING"),
+            "pw_pits": ("AUX STANDS", "IN THE PITS"),
+            "pw_next": ("PROCHAIN PILOTE", "NEXT DRIVER"),
+            "pw_in": ("dans", "in"),
+            "pw_at": ("vers", "around"),
+            "pw_stint": ("Relais", "Stint"),
+            "pw_left": ("Restant", "Left"),
+            "pw_laps": ("Tours", "Laps"),
+            "pw_stops": ("Arrêts", "Stops"),
+            "pw_last": ("Dernier tour", "Last lap"),
+            "pw_best": ("Meilleur", "Best"),
+            "pw_ahead": ("DEVANT", "AHEAD"),
+            "pw_behind": ("DERRIÈRE", "BEHIND"),
+            "pw_cls": ("en", "in"),
+            "pw_you": ("toi", "you"),
+            "pw_since": ("au volant depuis", "driving for"),
+            "pw_fuel": ("Essence", "Fuel"),
+            "pw_nrg": ("Énergie", "Energy"),
+            "pw_pen": ("pénalité", "penalty"),
+            "pw_map": ("CIRCUIT", "TRACK"),
+            "pw_laps2": ("TOURS DU RELAIS", "STINT LAPS"),
+            "pw_wx": ("MÉTÉO", "WEATHER"),
+            "pw_air": ("Air", "Air"),
+            "pw_trk": ("Piste", "Track"),
+            "pw_rain": ("Pluie", "Rain"),
+            "pw_wet": ("Piste mouillée", "Wet track"),
+            "pw_car": ("VOITURE", "CAR"),
+            "pw_nomap": ("Le tracé s'affichera après un tour.", "The track will show after one lap."),
+            "pw_nolap": ("Les tours s'afficheront ici.", "Laps will show here."),
+            "pw_dry": ("sèche", "dry"),
+            "pw_now": ("maintenant", "now"),
+            "prep": ("Préparer la course", "Set up the race"),
+            "fuel": ("Un plein dure environ", "A full tank lasts about"),
+            "tankmin": ("Durée d'un plein", "One tank lasts"),
+            "tank_auto": ("auto", "auto"),
+            "tank_tip": (
+                "Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
+                "Leave empty: Apex measures it while driving and remembers it for this track.",
+            ),
+            "src_manuel": ("(tapée à la main)", "(typed by you)"),
+            "src_live": ("(mesurée en roulant)", "(measured on track)"),
+            "src_memo": ("(retenue de ta dernière séance)", "(remembered from your last session)"),
+            "fuel2": ("", ""),
+            "name": ("Prénom (comme dans le jeu, si possible)", "Name (as in the game, if possible)"),
+            "tip": (
+                "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
+                "Tip: write the names as in the game, Apex will recognise who is driving.",
+            ),
+            "rname": ("Nom de la course", "Race name"),
+            "rname_ph": ("ex. 6h de Spa", "e.g. Spa 6 Hours"),
+            "rdate": ("Date", "Date"),
+            "rstart": ("Heure de départ", "Start time"),
+            "busy_ph": ("Pas dispo : 21:50-22:50", "Not free: 21:50-22:50"),
+            "busy_tip": (
+                "Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). Il faut l'heure de départ.",
+                "Unavailability: times the driver can't drive (e.g. 21:50-22:50, 01:00-02:00). Needs the start time.",
+            ),
+            "tl": ("Frise", "Timeline"),
+            "share": ("📋 Partager le planning", "📋 Share the plan"),
+            "copied": ("✓ Copié ! Colle-le dans Discord (Ctrl+V)", "✓ Copied! Paste it in Discord (Ctrl+V)"),
+            "team": ("🚀 Équipe", "🚀 Team"),
+            "clash": ("personne de libre", "nobody free"),
+        }.items()
+    }
     body = f"""
 <style>
 .card{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}}

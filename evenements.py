@@ -31,6 +31,7 @@ try:
     from paths import DATA
 except Exception:  # tests hors appli
     from pathlib import Path
+
     DATA = Path(".")
 
 ACTIF = True
@@ -77,11 +78,11 @@ def noter(type_evenement: str, decalage: float = 0.0, **infos) -> None:
 class MaVoiture:
     """Surveille TA voiture : sorties de piste, tête-à-queue / accident, nouveaux dégâts."""
 
-    OFF_LINE = 14.0      # m loin de la trajectoire = vraiment dehors (comme pour les autres pilotes, incidents.py)
-    VITE = 25.0          # m/s : vitesse de course
-    ARRET = 8.0          # m/s : presque arrêtée
-    FENETRE = 3.0        # s : de VITE à ARRET en moins de ça = tête-à-queue / accident
-    PAUSE = 6.0          # s : pas deux fois le même événement à moins de ça
+    OFF_LINE = 14.0  # m loin de la trajectoire = vraiment dehors (comme pour les autres pilotes, incidents.py)
+    VITE = 25.0  # m/s : vitesse de course
+    ARRET = 8.0  # m/s : presque arrêtée
+    FENETRE = 3.0  # s : de VITE à ARRET en moins de ça = tête-à-queue / accident
+    PAUSE = 6.0  # s : pas deux fois le même événement à moins de ça
 
     def __init__(self, beh=None) -> None:
         self.beh = beh

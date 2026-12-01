@@ -3,6 +3,7 @@ Réglages que le pilote dit déjà au bout (« le carrossage avant est déjà au
 pour qu'Apex arrête de les proposer (à la radio, dans le débrief et dans l'atelier setup).
 Retour d'un pilote, Corvette GT3, 01/12/2026 : Apex répétait « un peu moins de carrossage » alors qu'il était au minimum.
 """
+
 from __future__ import annotations
 
 import json
@@ -22,10 +23,15 @@ PARAMS = {
     "bias": r"repartition|brake bias",
 }
 NAMES = {
-    "camber": ("le carrossage", "camber"), "arb": ("la barre antiroulis", "the anti-roll bar"),
-    "wing": ("l'aileron", "the wing"), "press": ("la pression", "the pressure"),
-    "tc": ("le contrôle de traction", "traction control"), "bias": ("la répartition de freinage", "brake bias"),
+    "camber": ("le carrossage", "camber"),
+    "arb": ("la barre antiroulis", "the anti-roll bar"),
+    "wing": ("l'aileron", "the wing"),
+    "press": ("la pression", "the pressure"),
+    "tc": ("le contrôle de traction", "traction control"),
+    "bias": ("la répartition de freinage", "brake bias"),
 }
+
+
 # réglage de l'atelier (section, clé) -> paramètre pilote
 def from_setup(section: str, key: str) -> str | None:
     k = key.lower()
@@ -72,7 +78,7 @@ def parse(t: str, last_param: str | None = None) -> tuple[str, str] | None:
     if param is None:
         if not last_param:
             return None
-        return last_param, side          # « je suis déjà au mini » juste après un conseil : c'est ce réglage-là
+        return last_param, side  # « je suis déjà au mini » juste après un conseil : c'est ce réglage-là
     if param in ("camber", "arb", "press"):
         end = "r" if re.search(r"\b(arriere|ar|rear)\b", t) else "f" if re.search(r"\b(avant|av|front)\b", t) else None
         if end is None and last_param and last_param.startswith(param):

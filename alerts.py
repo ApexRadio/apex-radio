@@ -16,6 +16,7 @@ import evenements
 import json
 import math
 import random
+import re
 import sys
 import threading
 import time
@@ -444,9 +445,29 @@ class GapTrend:
         point_every = 1 if mode == "chaque" else {"discret": 6, "normal": 3, "motivant": 2}[ENCOURAGE]
         if not msg and self.count - self.last_point >= point_every:
             msg = self._point(s)
+        if msg and self._same_trend(msg):
+            msg = None      # « P4 s'échappe » déjà dit il y a moins de 3 tours : rien de neuf (Laguna, 01/12 : 7 fois en 6 tours)
         if msg:
             self.last_point = self.count
             say(None, msg.replace("PNone", L("la voiture", "the car")))
+
+    _TREND = [("esc", re.compile(r"s'échappe|prend le large|pulling away|getting away", re.I)),
+              ("gap", re.compile(r"creuses l'écart|prends le large sur|pulling clear|extending", re.I)),
+              ("close", re.compile(r"reviens sur|reprends|te reprend|catching|closing", re.I))]
+
+    def _same_trend(self, msg: str) -> bool:
+        """Même tendance sur la même voiture qu'il y a moins de 3 tours ? (on ne la répète pas)"""
+        m = re.search(r"P(\d+)", msg)
+        kind = next((k for k, rx in self._TREND if rx.search(msg)), None)
+        if not m or not kind:
+            return False
+        key = (kind, m.group(1))
+        seen = getattr(self, "trend_said", {})
+        self.trend_said = seen
+        if self.count - seen.get(key, -99) < 3:
+            return True
+        seen[key] = self.count
+        return False
 
     last_point = 0
 
@@ -475,9 +496,9 @@ class GapTrend:
         a = self.ahead[-1] if self.ahead else (None, None, None)
         b = self.behind[-1] if self.behind else (None, None, None)
         parts = []
-        if a[1] is not None and a[1] < 30:
+        if a[1] is not None and 0.3 <= a[1] < 30:      # 0,0 s : c'est un dépassement en cours, pas un écart
             parts.append(L(f"P{a[2]} à {_sec(a[1])} devant", f"P{a[2]} {_sec(a[1], en=True)} ahead"))
-        if b[1] is not None and b[1] < 30:
+        if b[1] is not None and 0.3 <= b[1] < 30:
             parts.append(L(f"P{b[2]} à {_sec(b[1])} derrière", f"P{b[2]} {_sec(b[1], en=True)} behind"))
         if not parts:
             return None
@@ -1056,6 +1077,9 @@ class Damage:
         self._check = None
         if getattr(self, "_reported", 0) > t0:
             return          # _fetch a déjà annoncé des dégâts aéro / suspension
+        if time.monotonic() - getattr(self, "_light_said", -99) < 20:
+            return          # déjà dit pour ce contact (deux touches rapprochées = un seul message)
+        self._light_said = time.monotonic()
         say(None, L("Contact léger, rien de grave. On continue.", "Light contact, nothing serious. Carry on."))
 
     def _apply(self, s) -> None:

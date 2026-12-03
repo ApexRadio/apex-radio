@@ -1263,6 +1263,7 @@ FIXES = [
      "prepare\\2 \\3\\4"),
     (r"\bprepare( moi)? le (plan|plein)( au stand)?\b", "prepare l arret au stand"),
     (r"^mes temps$", "mes temps au tour"),
+    (r"^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$", "est ce que j ai assez d essence pour finir"),
     (r"\bpenalite d ete\b", "penalite"),
 ]
 

@@ -473,6 +473,18 @@ def loop(state: State, demo: bool) -> None:
                 state.workshop.set_mode("Qualif")
             elif snap.session == "course" and lmu:
                 state.workshop.set_mode("Course")
+                # parti en course avec le setup de qualif (course du 02/12 à Road Atlanta) : on prévient une fois
+                try:
+                    cur = state.workshop.state(snap.track).get("current") or ""
+                    key = (snap.track, cur)
+                    if "qualif" in cur.lower() and getattr(state, "qualif_warned", None) != key:
+                        state.qualif_warned = key
+                        say(None, i18n.L("Attention, c'est ton setup qualif qui est chargé pour la course. "
+                                     "Si tu veux le setup course, change-le au garage avant le départ.",
+                                     "Careful, your qualifying setup is loaded for the race. "
+                                     "If you want the race setup, swap it in the garage before the start."))
+                except Exception:
+                    pass
             L = lt.last
             if L and L.get("lap") != last_lap_seen:
                 last_lap_seen = L.get("lap")

@@ -444,6 +444,7 @@ class Behavior:
         now = time.monotonic()
         if m.get("pits") or m.get("speed", 0) < 20:
             self.ctrl_pending.clear()      # au garage / au stand LMU remet des valeurs à zéro : on ignore
+            self.ctrl_rebase = now + 12    # et en ressortant, les valeurs du setup chargé deviennent la référence
             return
         if m.get("bias") and 0.2 < m["bias"] < 0.8:
             self.bias_front = (1 - m["bias"]) * 100
@@ -459,8 +460,11 @@ class Behavior:
                 self.ctrl_track = self.map.track
                 self.bias_done, self.corner_v = False, {}
             old = self.ctrl.get(k)
-            if old is None:
+            if old is None or now < getattr(self, "ctrl_rebase", 0):
+                # 1re valeur, ou sortie de garage / de stand : nouveau setup chargé, ce n'est pas le pilote qui a
+                # touché aux réglages (02/12 : 4 annonces « TC / ABS / répartition passés sur… » en sortant du garage)
                 self.ctrl[k] = v
+                self.ctrl_pending.pop(k, None)
                 continue
             if v == old:
                 self.ctrl_pending.pop(k, None)

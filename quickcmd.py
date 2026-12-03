@@ -24,7 +24,7 @@ MODELS = {
 # Les questions qu'on pose le plus souvent, telles que questions.answer les comprend.
 PHRASES = {
     "fr": [
-        "essence", "combien d'essence", "il me reste combien d'essence", "est-ce que j'ai assez d'essence pour finir",
+        "essence", "combien d'essence", "il me reste combien d'essence", "est-ce que j'ai assez d'essence pour finir", "est-ce que j'ai assez d'essence", "assez d'essence",
         "état des pneus", "comment sont mes pneus", "les pneus", "pneus", "usure des pneus",
         "les écarts", "écart", "écart devant", "écart derrière", "position", "ma position",
         "est-ce que j'ai des dégâts", "dégâts", "les dégâts",

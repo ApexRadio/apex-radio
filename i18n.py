@@ -58,7 +58,13 @@ def _template_regex(fr: str) -> re.Pattern:
         else:
             seen.add(p)
             one_word = i >= 3 and parts[i - 1] == " "   # « {1} {2} » : la 2e valeur est un seul mot
-            rx.append(f"(?P<v{p}>\\S+)" if one_word else f"(?P<v{p}>.*?)")
+            glued = i + 2 < len(parts) and parts[i + 1] == ""   # « heure{1}{2} », « secteur {0}{1} » : collée à la suivante
+            if glued and parts[i - 1][-1:].isalpha():
+                rx.append(f"(?P<v{p}>s?)")                   # le « s » du pluriel
+            elif glued and parts[i - 1].endswith(" "):
+                rx.append(f"(?P<v{p}>[^\\s,.;:!?]+)")      # un nombre ou un mot, sans la ponctuation qui suit
+            else:
+                rx.append(f"(?P<v{p}>\\S+)" if one_word else f"(?P<v{p}>.*?)")
     return re.compile("^" + "".join(rx) + "$", re.S)
 
 

@@ -1,0 +1,44 @@
+name: CI
+
+# Every push and pull request: version checks, ruff (lint + format) and tests.
+# Ruff only warns for now: its problems show as annotations on the pull request, without failing the build.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+
+      - uses: extractions/setup-just@v4
+
+      - name: Install
+        run: just install
+
+      - name: Version and requirements
+        run: just check-version check-requirements
+
+      - name: Ruff lint (warning only)
+        continue-on-error: true
+        run: uv run ruff check --output-format github .
+
+      - name: Ruff format (warning only)
+        continue-on-error: true
+        run: uv run ruff format --check .
+
+      - name: Tests
+        run: just test

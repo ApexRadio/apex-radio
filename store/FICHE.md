@@ -14,6 +14,7 @@ Textes à copier dans le Partner Center (Produit → Fiches du Store → França
 
 ## Justification des capacités restreintes (demandée à la soumission)
 - **runFullTrust :** Apex Radio est une application de bureau (Win32) : elle lit la mémoire partagée des jeux de course (Le Mans Ultimate, Assetto Corsa EVO, Automobilista 2) et l'interface locale de Le Mans Ultimate (localhost) pour donner les annonces de l'ingénieur de course.
+  - Texte envoyé le 4/12/2026 (case limitée à 500 caractères) : « Win32 desktop voice race engineer for racing sims. Needs full trust to: read the games' shared memory (Le Mans Ultimate, Assetto Corsa EVO, Automobilista 2) for speed, fuel, tyres and positions; talk to LMU's local web API (localhost:6397) for the pit menu; run a local dashboard (localhost:8765); use the mic for offline voice questions. No personal data collected. Site: github.com/ApexRadio/apex-radio - Support: github.com/ApexRadio/apex-radio/issues »
 - **unvirtualizedResources :** RETIRÉE (refusée par Microsoft le 2/12/2026, règle 10.6.3). Pas nécessaire : Documents et le dossier de LMU ne sont pas virtualisés. Ne plus la demander.
 
 ---

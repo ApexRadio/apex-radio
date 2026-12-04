@@ -5,8 +5,7 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
-  IgnorableNamespaces="uap rescap desktop6">
+  IgnorableNamespaces="uap rescap">
 
   <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
 
@@ -14,9 +13,10 @@
     <DisplayName>Apex Radio</DisplayName>
     <PublisherDisplayName>__PUBLISHER_NAME__</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
-    <!-- Apex écrit ses données dans Documents\Apex Radio et %LOCALAPPDATA%\Apex Radio, et ses setups dans le dossier
-         de LMU : sans virtualisation, les fichiers sont au même endroit que dans la version classique. -->
-    <desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+    <!-- Pas de unvirtualizedResources (refusé par Microsoft le 2/12/2026) : Documents\Apex Radio et le dossier de LMU
+         ne sont pas virtualisés ; seul %LOCALAPPDATA%\Apex Radio l'est (modèles, journal.txt), ce qui ne gêne pas
+         l'appli : elle relit au même endroit. Le journal reste accessible par « Copier mon journal » et
+         Documents\Apex Radio\journaux. -->
   </Properties>
 
   <Dependencies>
@@ -46,7 +46,6 @@
     <!-- page téléphone d'Apex (http://<PC>:8765/tel) sur le réseau de la maison -->
     <Capability Name="privateNetworkClientServer" />
     <rescap:Capability Name="runFullTrust" />
-    <rescap:Capability Name="unvirtualizedResources" />
     <DeviceCapability Name="microphone" />
   </Capabilities>
 </Package>

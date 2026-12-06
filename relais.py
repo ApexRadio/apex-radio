@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
 
 from i18n import L
 from paths import DATA
@@ -39,6 +40,9 @@ DEFAULT = {
     "name": "",
     "date": "",
     "start": "",
+    "essais": 0,  # minutes d'essais avant la course (l'heure entrée est celle du début de l'épreuve)
+    "qualif": 0,  # minutes de qualif
+    "attente": 0,  # minutes entre la fin de la qualif et le feu vert (grille, tour de formation)
     "unavail": {},
 }
 
@@ -74,6 +78,16 @@ def clean(cfg: dict) -> dict:
     start = start if re.fullmatch(r"([01]?\d|2[0-3])[:h][0-5]\d", start) else ""
     date = str(cfg.get("date") or "").strip()
     date = date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else ""
+
+    def mins(k):
+        try:
+            return max(0, min(300, int(float(cfg.get(k) or 0))))
+        except (TypeError, ValueError):
+            return 0
+
+    essais, qualif, attente = mins("essais"), mins("qualif"), mins("attente")
+    t0 = _hm(start)
+    green = None if t0 is None else (t0 + essais + qualif + attente) % 1440
     un = cfg.get("unavail") or {}
     un = {str(k)[:24]: str(v)[:120] for k, v in (un.items() if isinstance(un, dict) else []) if str(k).strip() and str(v).strip()}
     return {
@@ -88,6 +102,11 @@ def clean(cfg: dict) -> dict:
         "name": str(cfg.get("name") or "").strip()[:60],
         "date": date,
         "start": start.replace("h", ":"),
+        "essais": essais,
+        "qualif": qualif,
+        "attente": attente,
+        # feu vert prévu : début de l'épreuve + essais + qualif + attente. Toutes les heures de relais partent de là.
+        "green": f"{green // 60:02d}:{green % 60:02d}" if green is not None else "",
         "unavail": un,
     }
 
@@ -100,7 +119,7 @@ def _hm(txt: str) -> int | None:
 
 def windows(cfg: dict, driver: str) -> list[tuple[int, int]]:
     """Indisponibilités d'un pilote, en minutes depuis le départ : « 21:50-22:50, 01:00-02:00 »."""
-    t0 = _hm(cfg.get("start", ""))
+    t0 = _hm(cfg.get("green_real") or cfg.get("green") or cfg.get("start", ""))
     if t0 is None:
         return []
     out = []
@@ -118,7 +137,7 @@ def windows(cfg: dict, driver: str) -> list[tuple[int, int]]:
 
 def clock(cfg: dict, minute: float | None) -> str | None:
     """Minutes depuis le départ → heure réelle (« 23:48 ») si l'heure de départ est connue."""
-    t0 = _hm(cfg.get("start", ""))
+    t0 = _hm(cfg.get("green_real") or cfg.get("green") or cfg.get("start", ""))
     if t0 is None or minute is None:
         return None
     m = int(round(t0 + minute)) % 1440
@@ -368,6 +387,26 @@ class Relay:
     def _tyres(self) -> str:
         return L(", avec 4 pneus neufs", ", with four new tyres") if self.cfg["tyres"] else ""
 
+    def _sync_green(self, s, say) -> None:
+        """Feu vert réel vu en jeu : les heures des relais se recalent dessus, même si les cases étaient mal remplies.
+        Une seule phrase, et seulement si l'écart est grand (5 min ou plus)."""
+        planned = _hm(self.cfg.get("green") or "")
+        if planned is None or s.laps_done > 0:
+            return  # Apex lancé en pleine course : on ne sait pas à quelle heure le départ a été donné
+        now = time.localtime()
+        real = now.tm_hour * 60 + now.tm_min  # c'est maintenant, le feu vert
+        diff = (real - planned + 720) % 1440 - 720
+        if abs(diff) < 5:
+            return
+        self.cfg["green_real"] = f"{real // 60:02d}:{real % 60:02d}"
+        say(
+            None,
+            L(
+                f"Départ réel à {real // 60}h{real % 60:02d}, je recale les relais.",
+                f"Actual start at {real // 60:02d}:{real % 60:02d}, I'm adjusting the stints.",
+            ),
+        )
+
     def update(self, s, p, say) -> None:
         try:  # durée d'un plein, pour placer les relais dans le temps (indisponibilités)
             if p is not None and p.fuel_per_lap and p.avg_lap and getattr(s, "fuel_capacity", 0):
@@ -390,6 +429,7 @@ class Relay:
                 return  # on attend le feu vert
             self.stint_start, self.last_stops, self.last_driver = s.elapsed, s.pit_stops, s.driver
             self.stops0 = s.pit_stops
+            self._sync_green(s, say)
             self._match(s.driver)
             order = ", ".join(d[(self.cur + i) % len(d)] for i in range(len(d)))
             if pleins:
@@ -754,7 +794,7 @@ function dIdx(d, name) {
   return k < 0 ? 0 : k;
 }
 function clockAt(d, min) {
-  const st = (d.cfg.start || "").split(":"); if (st.length < 2) return null;
+  const st = (d.cfg.green || d.cfg.start || "").split(":"); if (st.length < 2) return null;
   const t = (+st[0]) * 60 + (+st[1]) + Math.round(min); return String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
 }
 function drawPit(d) {
@@ -964,7 +1004,12 @@ def page() -> str:
             "rname": ("Nom de la course", "Race name"),
             "rname_ph": ("ex. 6h de Spa", "e.g. Spa 6 Hours"),
             "rdate": ("Date", "Date"),
-            "rstart": ("Heure de départ", "Start time"),
+            "rstart": ("Heure de début de l'épreuve", "Event start time"),
+            "rpre": ("Avant la course", "Before the race"),
+            "ress": ("essais", "practice"),
+            "rqual": ("qualif", "qualifying"),
+            "ratt": ("attente / grille", "wait / grid"),
+            "rgreen": ("Feu vert prévu vers", "Green light expected around"),
             "busy_ph": ("Pas dispo : 21:50-22:50", "Not free: 21:50-22:50"),
             "busy_tip": (
                 "Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). Il faut l'heure de départ.",
@@ -1009,6 +1054,10 @@ th{{color:rgb(168,85,247)}}
    <button id="keep" style="margin-left:10px">{t['keep']}</button> <button id="dropr">{t['drop']}</button></div>
  <div class="f"><label>{t['rname']}</label><input id="rn" maxlength="60" style="width:260px" placeholder="{t['rname_ph']}"></div>
  <div class="f"><label>{t['rdate']}</label><input type="date" id="rd"> <label style="min-width:0;margin-left:14px">{t['rstart']}</label><input type="time" id="rs"></div>
+ <div class="f"><label>{t['rpre']}</label><input type="number" id="pe" min="0" max="300" style="width:64px"> {t['min']} {t['ress']}
+   <input type="number" id="pq" min="0" max="300" style="width:64px"> {t['min']} {t['rqual']}
+   <input type="number" id="pa" min="0" max="300" style="width:64px"> {t['min']} {t['ratt']}
+   <b id="green" style="margin-left:14px;color:#FFE500"></b></div>
  <div class="f"><label>{t['race']}</label><input type="number" id="rh" min="0" max="48"> {t['h']}
    <input type="number" id="rm" min="0" max="59" step="5"> {t['min']}</div>
  <div class="f"><label>{t['mode']}</label><select id="mode"><option value="pleins">{t['mp']}</option><option value="temps">{t['mt']}</option></select></div>
@@ -1057,8 +1106,10 @@ function draw(d, form) {{
     $("st").value = d.cfg.stint_min; $("tk").value = d.cfg.tanks; $("tm").value = d.cfg.tank_min || ""; $("ty").checked = d.cfg.tyres; $("mode").value = d.cfg.mode; modeRows();
     busy = Object.assign({{}}, d.cfg.unavail || {{}});
     $("rn").value = d.cfg.name || ""; $("rd").value = d.cfg.date || ""; $("rs").value = d.cfg.start || "";
+    $("pe").value = d.cfg.essais || ""; $("pq").value = d.cfg.qualif || ""; $("pa").value = d.cfg.attente || "";
     drivers = d.cfg.drivers.length ? d.cfg.drivers.slice() : ["", ""]; drawDrivers();
   }}
+  $("green").textContent = d.cfg.green && (d.cfg.essais || d.cfg.qualif || d.cfg.attente) ? `{t['rgreen']} ${{d.cfg.green.replace(":", "h")}}` : "";
   const known = d.plan.length && d.plan[0].start !== null;
   const order = [];
   $("plan").innerHTML = d.plan.map(p => {{ if (!order.includes(p.driver)) order.push(p.driver); return `<tr><td>${{p.n}}</td><td class="dc${{order.indexOf(p.driver) % 4}}">${{p.driver.replace(/</g, "&lt;")}}</td><td>${{known ? (p.clock_start || hm(p.start)) : "–"}}</td><td>${{known ? (p.clock_end || hm(p.end)) : "–"}}${{p.clash ? " ⚠️" : ""}}</td><td>${{known ? (p.end - p.start) + " min" : (d.cfg.mode === "pleins" ? d.cfg.tanks + " ⛽" : "–")}}</td></tr>`; }}).join("");
@@ -1073,7 +1124,8 @@ function drawTL(d, known, order) {{
   $("tlcard").hidden = false;
   const total = d.cfg.race_min, W = 1000, rowH = 34, left = 130;
   const names = d.cfg.drivers.length ? d.cfg.drivers : order;
-  const t0 = d.cfg.start ? (+d.cfg.start.slice(0, 2)) * 60 + (+d.cfg.start.slice(3, 5)) : null;
+  const g0 = d.cfg.green || d.cfg.start;
+  const t0 = g0 ? (+g0.slice(0, 2)) * 60 + (+g0.slice(3, 5)) : null;
   const x = m => left + (W - left - 10) * Math.min(1, m / total);
   let svg = `<svg viewBox="0 0 ${{W}} ${{(names.length + 1) * rowH + 24}}" style="width:100%;height:auto">`;
   const step = total > 600 ? 120 : 60;
@@ -1121,7 +1173,7 @@ $("mode").onchange = modeRows;
 $("add").onclick = () => {{ if (drivers.length < 8) {{ drivers.push(""); drawDrivers(); }} }};
 $("save").onclick = async () => {{
   const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, unavail: busy }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy }};
   draw(await (await fetch("/api/relais", {{ method: "POST", body: JSON.stringify(cfg) }})).json(), true);
   $("ok").textContent = T.saved; setTimeout(() => $("ok").textContent = "", 2500);
 }};
@@ -1134,7 +1186,7 @@ $("newrace").onclick = () => {{
     return;
   }}
   clearTimeout(armNew); armNew = null; $("newrace").textContent = T.new;
-  $("rn").value = ""; $("rd").value = ""; $("rs").value = ""; $("on").checked = false;
+  $("rn").value = ""; $("rd").value = ""; $("rs").value = ""; $("pe").value = $("pq").value = $("pa").value = ""; $("on").checked = false;
   Object.keys(busy).forEach(k => delete busy[k]);
   drawDrivers();
   $("save").click();
@@ -1154,7 +1206,7 @@ $("races").onchange = () => {{ $("dropr").disabled = !$("races").value; if ($("r
 // ---- envoyer / recevoir une course entre coéquipiers (.apexrace)
 $("sendrace").onclick = async () => {{
   const cfg = {{ race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, unavail: busy }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy }};
   $("racemsg").textContent = "…";
   try {{ const r = await (await fetch("/api/relais/export", {{ method: "POST", body: JSON.stringify(cfg) }})).json();
     $("racemsg").textContent = r.ok ? (r.clip ? T.sent : T.sent2) : "✗"; }} catch (_) {{ $("racemsg").textContent = "✗"; }}
@@ -1173,7 +1225,7 @@ addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => {{ e.preventDefault(); const f = [...e.dataTransfer.files].find(f => /\\.(apexrace|json)$/i.test(f.name)); if (f) importRace(f); }});
 $("keep").onclick = async () => {{
   const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, unavail: busy }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy }};
   await raceAction(Object.assign({{ _race: "store" }}, cfg));
   $("ok").textContent = T.kept; setTimeout(() => $("ok").textContent = "", 2500);
 }};

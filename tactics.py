@@ -458,6 +458,10 @@ class FuelBook:
                     "date": time.strftime("%d/%m/%Y"),
                 }
             )
+            if s.session == "course":
+                # rythme et conso de COURSE (trafic, gestion) : souvent plus lents et plus sobres qu'en essais.
+                # Gardés à part pour l'essence de départ, sinon Apex prévoyait 2 ou 3 tours de trop.
+                d["race_fpl"], d["race_avg"] = d["fpl"], d["avg"]
             changed = True
         if s.session == "course" and s.game_phase == 5 and (s.track, s.session_code) != self._race_key:
             self._race_key = (s.track, s.session_code)
@@ -479,7 +483,7 @@ class FuelBook:
         """Ce qu'il faut pour la course : tours, litres (et énergie). Durée lue dans la session en cours si c'est
         la course, sinon la dernière course connue sur ce circuit. None si on ne sait pas encore."""
         d = self._mine(s)
-        fpl, avg = d.get("fpl"), d.get("avg")
+        fpl, avg = self._pace(d)
         if not fpl:
             return None
         laps = None
@@ -507,6 +511,13 @@ class FuelBook:
             stop = stop or e > 1.0
             energy = min(1.0, e)
         return {"laps": laps, "litres": min(litres, int(cap)) if cap else litres, "stop": stop, "cap": cap, "energy": energy}
+
+    @staticmethod
+    def _pace(d: dict) -> tuple:
+        """Conso et temps au tour pour prévoir une course : ceux d'une vraie course s'il y en a, sinon des essais."""
+        if d.get("race_fpl") and d.get("race_avg"):
+            return d["race_fpl"], d["race_avg"]
+        return d.get("fpl"), d.get("avg")
 
     def _mine(self, s) -> dict:
         """Données du circuit, seulement si elles viennent de la même catégorie de voiture."""
@@ -581,7 +592,7 @@ class FuelBook:
     def _stops(self, s, n) -> tuple[int, int] | None:
         """(arrêts prévus, tour du premier arrêt) en partant le plein fait."""
         d = self._mine(s)
-        fpl, epl, cap = d.get("fpl"), d.get("epl") if n["energy"] is not None else None, n["cap"]
+        fpl, epl, cap = self._pace(d)[0], d.get("epl") if n["energy"] is not None else None, n["cap"]
         stint = min(cap / fpl if cap and fpl else math.inf, 1.0 / epl if epl else math.inf)
         if stint == math.inf:
             return None
@@ -731,6 +742,8 @@ class FuelBook:
         fpl, avg = d.get("fpl"), d.get("avg")
         if fpl and q:
             return self._suggest_qualif(d, out, fpl, avg)
+        fpl, avg = self._pace(d)
+        out["fpl"], out["avg"] = fpl, avg
         if not fpl:
             out["why"] = L(
                 "Fais au moins 3 tours propres sur ce circuit pour que je mesure ta conso.",

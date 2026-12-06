@@ -982,7 +982,9 @@ function drawMap(d) {
   }
   // secteurs colorés selon l'écart avec la voiture devant
   const ahead = ((d.times || {}).last || {}).ahead;
-  const secCol = i => !ahead ? "#2A3646" : ahead[i] < -0.05 ? "var(--good)" : ahead[i] > 0.05 ? "var(--alert)" : "#5B6B80";
+  // secteur sous drapeau jaune (jaune local, ou tout le circuit en FCY / safety car) : en jaune, prioritaire
+  const ysec = new Set(s.fcy_state > 0 || s.yellow ? [1, 2, 3] : (s.yellow_sectors || []));
+  const secCol = i => ysec.has(i + 1) ? "#FFD60A" : !ahead ? "#2A3646" : ahead[i] < -0.05 ? "var(--good)" : ahead[i] > 0.05 ? "var(--alert)" : "#5B6B80";
   let svg = "";
   for (let sec = 0; sec < 3; sec++) {
     let seg = [], segs = [];
@@ -992,7 +994,7 @@ function drawMap(d) {
       else if (seg.length) { segs.push(seg); seg = []; }
     });
     if (seg.length) segs.push(seg);
-    segs.forEach(sg => { if (sg.length > 1) svg += `<polyline points="${sg.map(q => q.join(",")).join(" ")}" fill="none" stroke="${secCol(sec)}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="${ahead ? 0.85 : 1}"/>`; });
+    segs.forEach(sg => { if (sg.length > 1) svg += `<polyline points="${sg.map(q => q.join(",")).join(" ")}" fill="none" stroke="${secCol(sec)}" stroke-width="${ysec.has(sec + 1) ? 14 : 10}" stroke-linecap="round" stroke-linejoin="round" opacity="${ysec.has(sec + 1) ? 1 : ahead ? 0.85 : 1}"/>`; });
   }
   // virages + comportement
   const ISSUE_COL = { "sous-virage": "#4DA3FF", "survirage": "#FF8A3D", "blocage": "#FF2E88", "patinage": "#FFE500" };

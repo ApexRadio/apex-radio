@@ -321,7 +321,17 @@ class LMUSource:
                 hits = [v for v in hits if _txt(v.mVehicleName) == self._team_car] or hits
             car = hits[0] if hits else None
         if car is None:
-            car = next((v for v in vs if self._team_car and _txt(v.mVehicleName) == self._team_car), None)
+            # même séance : ta voiture garde son numéro (mID) quand un coéquipier prend le volant
+            tid = getattr(self, "_team_id", None)
+            if tid and tid[0] == int(info.mSession):
+                car = next((v for v in vs if v.mID == tid[1]), None)
+        if car is None and self._team_car and TEAM_ON:
+            # sinon par le nom de la voiture, seulement si le planning des relais est activé (on court en équipe)
+            # et s'il n'y en a qu'une : en ligne, plusieurs joueurs prennent souvent la même voiture (même nom,
+            # même numéro), et Apex annonçait au départ « Mode équipier : c'est X qui roule » pour un inconnu
+            # alors qu'on roule seul (retour du 06/12)
+            same_name = [v for v in vs if _txt(v.mVehicleName) == self._team_car]
+            car = same_name[0] if len(same_name) == 1 else None
         if car is None or (getattr(self, "_me_name", "") and _txt(car.mDriverName) == self._me_name):
             return None  # personne d'autre au volant (c'est toi, au garage ou en spectateur)
         if not getattr(self, "_team_logged", False) or self._team_logged != _txt(car.mDriverName):
@@ -412,6 +422,7 @@ class LMUSource:
             return s
         s.on_track = True
         self._remember_team_car(_txt(sc.mVehicleName), _txt(info.mTrackName))
+        self._team_id = (int(info.mSession), sc.mID)
         self._me_name = _txt(sc.mDriverName)
 
         s.track = _txt(info.mTrackName)
@@ -1015,4 +1026,6 @@ class DemoSource:
         if s.time_left <= 0:
             s.game_phase = 8
             s.finish_status = 1
+        # démo : la voiture partie à la faute met son secteur en drapeau jaune (comme les jaunes locaux de LMU)
+        s.yellow_sectors = sorted({c["s"] + 1 for c in s.cars if c.get("off")})
         return s

@@ -1572,8 +1572,15 @@ def sd_state(state) -> dict:
             flag = "sc"
         elif getattr(s, "yellow", False):
             flag = "yellow"
-        elif getattr(s, "blue", False):
-            flag = "blue"
+        else:
+            # LMU : les jaunes locaux sont par secteur (s.yellow = seulement le jaune général) : on s'allume quand
+            # TON secteur est en jaune
+            me = next((c for c in (s.cars or []) if c.get("me")), None)
+            mine = me.get("s") if me else None
+            if mine is not None and (mine + 1) in (getattr(s, "yellow_sectors", None) or []):
+                flag = "yellow"
+            elif getattr(s, "blue", False):
+                flag = "blue"
         out.update({"gear": getattr(s, "gear", 0), "flag": flag})
         out.update(
             {

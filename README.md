@@ -7,7 +7,7 @@ Le Mans Ultimate, Assetto Corsa EVO and Automobilista 2. · *Le Mans Ultimate, A
 
 🇬🇧 [English](#english) · 🇫🇷 [Français](#français)
 
-**⬇️ [Download / Télécharger](https://github.com/ApexRadio/apex-radio/releases/latest)** · 💬 [Discord](https://discord.gg/ZHg4qXd26g) · ❤️ [Patreon](https://www.patreon.com/lolotuner) · ☕ [Ko-fi](https://ko-fi.com/apexradio)
+**⬇️ [Microsoft Store](https://apps.microsoft.com/detail/9NPPNPFX1LRB)** · **⬇️ [Download / Télécharger (.exe)](https://github.com/ApexRadio/apex-radio/releases/latest)** · 💬 [Discord](https://discord.gg/ZHg4qXd26g) · ❤️ [Patreon](https://www.patreon.com/lolotuner) · ☕ [Ko-fi](https://ko-fi.com/apexradio)
 
 ![Apex Radio dashboard](docs/dashboard-en.png)
 
@@ -57,6 +57,10 @@ Want another sim? Tell us on [Discord](https://discord.gg/ZHg4qXd26g).
 - **French and English**, voice included (button at the top of the dashboard, or set on first launch from Windows language), with several voices to choose from (female and male).
 
 ### Install
+**Option 1, the easiest: [Microsoft Store](https://apps.microsoft.com/detail/9NPPNPFX1LRB)**. Click "Get": no blue Windows message, and updates install by themselves.
+
+**Option 2: the installer.**
+
 1. Download **[ApexRadio-Setup.exe](https://github.com/ApexRadio/apex-radio/releases/latest)** and run it (Python and everything is included).
    If Windows says "Windows protected your PC": **More info** → **Run anyway** (the app isn't signed yet).
    It's not a virus warning: Windows just doesn't know unsigned apps yet. The installer is built automatically by GitHub from this public code.
@@ -126,6 +130,10 @@ Tu veux un autre simulateur ? Dis-le sur [Discord](https://discord.gg/ZHg4qXd26g
 - **Français et anglais**, voix comprise (bouton en haut du tableau de bord), avec plusieurs voix au choix (femme et homme).
 
 ### Installation
+**Option 1, la plus simple : [Microsoft Store](https://apps.microsoft.com/detail/9NPPNPFX1LRB)**. Clique sur « Obtenir » : pas de message bleu de Windows, et les mises à jour se font toutes seules.
+
+**Option 2 : l'installateur.**
+
 1. Télécharge **[ApexRadio-Setup.exe](https://github.com/ApexRadio/apex-radio/releases/latest)** et lance-le (Python et tout le reste sont inclus).
    Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires** → **Exécuter quand même** (l'appli n'est pas encore signée).
    Ce n'est pas une alerte virus : Windows ne connaît simplement pas encore les applis non signées. L'installateur est fabriqué automatiquement par GitHub à partir de ce code public.

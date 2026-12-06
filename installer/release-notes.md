@@ -1,5 +1,7 @@
 ⬇️ **Télécharge / Download : `ApexRadio-Setup-…exe` dans Assets, en bas de cette page / in Assets, at the bottom of this page.**
 
+🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
+
 ## 🆕 1.5.3
 🇫🇷
 - **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».

@@ -338,6 +338,29 @@ class LMUSource:
 
         ahead = same[k - 1] if k > 0 else None
         behind = same[k + 1] if k + 1 < len(same) else None
+        # relais en cours : tours depuis son dernier arrêt (le jeu donne le nombre d'arrêts, on note le tour de l'arrêt)
+        stint = getattr(self, "_team_stint", None)
+        if stint is None or stint[0] != (_txt(car.mDriverName), car.mNumPitstops):
+            stint = self._team_stint = ((_txt(car.mDriverName), car.mNumPitstops), car.mTotalLaps)
+        # gomme des pneus : le jeu la donne pour toutes les voitures (comme dans TinyPedal)
+        compound = None
+        try:
+            tall = d.telemetry
+            for i in range(min(int(tall.activeVehicles), len(tall.telemInfo))):
+                tv = tall.telemInfo[i]
+                if tv.mID == car.mID:
+                    fr, rr = _txt(tv.mFrontTireCompoundName), _txt(tv.mRearTireCompoundName)
+                    compound = fr if not rr or rr == fr else f"{fr} / {rr}"
+                    break
+        except Exception:
+            compound = None
+
+        def secs(s1, s2, lap):
+            # le jeu donne le secteur 1, puis secteur 1 + 2 cumulés, puis le tour : on remet chaque secteur à part
+            if s1 <= 0 or s2 <= s1 or lap <= s2:
+                return None
+            return [round(s1, 3), round(s2 - s1, 3), round(lap - s2, 3)]
+
         return {
             "driver": _txt(car.mDriverName),
             "car": _txt(car.mVehicleName),
@@ -351,6 +374,10 @@ class LMUSource:
             "best": car.mBestLapTime if car.mBestLapTime > 0 else None,
             "pits": bool(car.mInPits),
             "stops": car.mNumPitstops,
+            "stint_laps": max(0, car.mTotalLaps - stint[1]),
+            "compound": compound or None,
+            "sectors": secs(car.mLastSector1, car.mLastSector2, car.mLastLapTime),
+            "blue": int(getattr(car, "mFlag", 0) or 0) == 6,
             "penalties": car.mNumPenalties,
             "time_left": max(0.0, info.mEndET - info.mCurrentET) if info.mEndET > 0 else None,
             "ahead": {"name": _txt(ahead.mDriverName), "cpos": k, "gap": gap(ahead, car)} if ahead else None,

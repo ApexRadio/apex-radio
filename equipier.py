@@ -49,7 +49,13 @@ class TeamWatch:
         if tm.get("pits") and not self.pits:
             say(None, L(f"{who} rentre aux stands.", f"{who} is coming into the pits."))
         elif self.pits and not tm.get("pits") and (tm.get("stops") or 0) > (self.stops or 0):
-            say(None, L(f"{who} repart des stands, P{tm['cpos']}.", f"{who} is back out, P{tm['cpos']}."))
+            cp = tm.get("compound")
+            say(
+                None,
+                L(f"{who} repart des stands, P{tm['cpos']}, en pneus {cp}.", f"{who} is back out, P{tm['cpos']}, on {cp} tyres.")
+                if cp
+                else L(f"{who} repart des stands, P{tm['cpos']}.", f"{who} is back out, P{tm['cpos']}."),
+            )
         self.pits, self.stops = tm.get("pits"), tm.get("stops")
         c = tm.get("cpos")
         if c and self.cpos and c != self.cpos and not tm.get("pits") and time.monotonic() - self._place_t > 45:

@@ -344,6 +344,21 @@ def team_answer(t: str, tm: dict) -> str | None:
 
     pos = L(f"P{tm['cpos']} dans sa catégorie", f"P{tm['cpos']} in class")
     parts = []
+    if re.search(r"relais|stint|depuis combien|combien de tours (il|elle) (a|fait)|since (the|his|her) stop", t):
+        n = tm.get("stint_laps")
+        if n is not None:
+            return L(
+                f"{who} a fait {n} tour{'s' if n > 1 else ''} depuis son dernier arrêt.",
+                f"{who} has done {n} lap{'s' if n != 1 else ''} since the last stop.",
+            )
+    if re.search(r"secteur|sector", t) and tm.get("sectors"):
+        a, b, c = (dec(f"{x:.1f}") for x in tm["sectors"])
+        return L(f"Dernier tour de {who} : secteurs {a}, {b} et {c}.", f"{who}'s last lap: sectors {a}, {b} and {c}.")
+    if re.search(r"pneu|tyre|tire|gomme", t) and tm.get("compound"):
+        return L(
+            f"{who} roule en pneus {tm['compound']}. L'usure, le jeu ne me la donne pas pour ta voiture d'équipe.",
+            f"{who} is on {tm['compound']} tyres. The game doesn't give me the wear for your team car.",
+        )
     if re.search(r"ecart|gap|devant|derriere|ahead|behind", t):
         a, b = tm.get("ahead"), tm.get("behind")
         if a and a.get("gap") is not None:
@@ -360,7 +375,8 @@ def team_answer(t: str, tm: dict) -> str | None:
                     f"{_sec(b['gap'])} over P{b['cpos']} {_driver(b['name'])} behind".strip(),
                 )
             )
-        return L(f"{who} est {pos}", f"{who} is {pos}") + (", " + ", ".join(parts) + "." if parts else ".")
+        out = L(f"{who} est {pos}", f"{who} is {pos}") + (", " + ", ".join(parts) + "." if parts else ".")
+        return re.sub(r" {2,}", " ", out)
     if re.search(r"reste|temps restant|time left|fin", t) and tm.get("time_left"):
         m = int(tm["time_left"] // 60)
         return L(
@@ -384,10 +400,10 @@ def team_answer(t: str, tm: dict) -> str | None:
         )
     if re.search(r"essence|carbu|fuel|energie|pneu|tyre|tire", t):
         return L(
-            "Quand c'est ton équipier qui roule, le jeu ne me donne ni l'essence ni les pneus de la voiture. "
-            "Je peux te dire la position, les écarts, ses temps et ses arrêts.",
-            "When your teammate drives, the game doesn't give me the car's fuel or tyres. "
-            "I can tell you the position, gaps, lap times and stops.",
+            "Quand c'est ton équipier qui roule, le jeu ne me donne ni l'essence ni l'usure des pneus de la voiture. "
+            "Je peux te dire la position, les écarts, ses temps, ses arrêts, son relais et ses pneus.",
+            "When your teammate drives, the game doesn't give me the car's fuel or tyre wear. "
+            "I can tell you the position, gaps, lap times, stops, stint and tyres.",
         )
     return None
 

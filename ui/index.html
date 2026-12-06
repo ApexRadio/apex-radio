@@ -354,8 +354,12 @@
             <div><span data-en="Behind">Derrière</span><b id="tm_behind">–</b></div>
             <div><span data-en="Stops">Arrêts</span><b id="tm_stops">–</b></div>
             <div><span data-en="Time left">Temps restant</span><b id="tm_left">–</b></div>
+            <div><span data-en="Stint">Relais</span><b id="tm_stint">–</b></div>
+            <div><span data-en="Tyres">Pneus</span><b id="tm_tyres">–</b></div>
+            <div><span data-en="Last lap sectors">Secteurs du dernier tour</span><b id="tm_sectors">–</b></div>
+            <div><span data-en="Overall / penalties">Général / pénalités</span><b id="tm_overall">–</b></div>
           </div>
-          <p style="font-size:13px" data-en="When a teammate drives, the game gives neither the fuel nor the tyres of the car. Ask the radio: position, gap, lap times, stops.">Quand un coéquipier roule, le jeu ne donne ni l'essence ni les pneus de la voiture. Demande à la radio : position, écart, temps au tour, arrêts.</p>
+          <p style="font-size:13px" data-en="When a teammate drives, the game gives neither the fuel nor the tyre wear of the car. Ask the radio: position, gap, lap times, stops, stint, tyres.">Quand un coéquipier roule, le jeu ne donne ni l'essence ni l'usure des pneus de la voiture. Demande à la radio : position, écart, temps au tour, arrêts, relais, pneus.</p>
         </div></div>
       <div id="dash" style="display:none;flex-direction:column;gap:16px;flex-grow:1">
         <div class="tiles">
@@ -840,6 +844,11 @@ function render(d) {
     $("tm_behind").textContent = tmw.behind ? `${tmw.behind.gap != null ? "+" + tmw.behind.gap.toFixed(1) + " s" : "–"} ${nm(tmw.behind.name)}` : "–";
     $("tm_stops").textContent = tmw.stops ?? "–";
     $("tm_left").textContent = tmw.time_left != null ? `${Math.floor(tmw.time_left / 3600)}h${String(Math.floor(tmw.time_left % 3600 / 60)).padStart(2, "0")}` : "–";
+    $("tm_stint").textContent = tmw.stint_laps != null ? T(`${tmw.stint_laps} tour${tmw.stint_laps > 1 ? "s" : ""}`, `${tmw.stint_laps} lap${tmw.stint_laps !== 1 ? "s" : ""}`) : "–";
+    $("tm_tyres").textContent = tmw.compound || "–";
+    $("tm_sectors").textContent = tmw.sectors ? tmw.sectors.map(x => x.toFixed(1)).join(" · ") : "–";
+    $("tm_overall").textContent = `P${tmw.place ?? "–"} / ${tmw.penalties ?? 0}`;
+    if (tmw.blue) $("tm_who").textContent += T(" · drapeau bleu", " · blue flag");
   }
   $("dash").style.display = s.on_track ? "flex" : "none";
   if (!s.on_track) return;

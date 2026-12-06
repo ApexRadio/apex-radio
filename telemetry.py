@@ -159,6 +159,10 @@ def dynamics_sample(tel, sc, info) -> dict:
         "temps": [[t - 273.15 for t in w.mTemperature] for w in tel.mWheels],
         "opt": tel.mWheels[0].mOptimalTemp,
         "ride": [tel.mFrontRideHeight, tel.mRearRideHeight],
+        # relevé suspension (suspension.py) : débattement par roue (m), accélération verticale, appui avant / arrière
+        "defl": [w.mSuspensionDeflection for w in tel.mWheels],
+        "vacc": tel.mLocalAccel.y,
+        "dfa": [tel.mFrontDownforce, tel.mRearDownforce],
         "tc": tel.mTC,
         "abs": tel.mABS,
         "bias": tel.mRearBrakeBias,

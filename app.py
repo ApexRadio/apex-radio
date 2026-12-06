@@ -207,6 +207,9 @@ def loop(state: State, demo: bool) -> None:
     beh.say = lambda key, text, **kw: eng.say(key, text, elapsed=state.snap.elapsed)
     questions.BEHAVIOR = beh
     reflap = RefLap(beh)
+    from suspension import SuspLog
+
+    susp = SuspLog(beh)  # relevé suspension / garde au sol dans le journal (fiche 7, étape 0 : aucun conseil)
     questions.REFLAP = reflap
     import relais
 
@@ -471,6 +474,7 @@ def loop(state: State, demo: bool) -> None:
                     n_ok, t_rate = 0, time.monotonic()
                 sys.modules["behavior"].VEHICLE = state.snap.car or ""
                 beh.feed(m)
+                susp.feed(m)
                 reflap.feed(m, state.snap, say)
                 k += 1
                 if k % 2 == 0:

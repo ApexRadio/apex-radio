@@ -1024,8 +1024,8 @@ def stints(s: Snapshot, p: Plan) -> str:
 
 def vmax(s: Snapshot, p: Plan) -> str:
     lt = LAPTIMES
-    last = lt.vmax_last if lt else None
-    ref = lt.vmax_ref() if lt else None
+    last = getattr(lt, "vmax_last", None)
+    ref = lt.vmax_ref() if last else None
     if not last:
         return L("Pas encore de Vmax, finis un tour d'abord.", "No top speed yet, finish a lap first.")
     v, tow = last

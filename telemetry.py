@@ -291,7 +291,8 @@ class LMUSource:
         # seulement les voitures pilotées par un autre humain (en ligne) : hors ligne, la voiture que tu
         # as pilotée hier peut être conduite par l'IA (ex. TDS #14 hors ligne -> « Mode équipier » en solo)
         vs = [d.scoring.vehScoringInfo[i] for i in range(n)]
-        vs = [v for v in vs if int(getattr(v, "mControl", 2)) == 2]
+        # jamais ta propre voiture, même si ton nom en jeu n'est pas celui que j'ai retenu (« l jeorgelin »)
+        vs = [v for v in vs if int(getattr(v, "mControl", 2)) == 2 and not getattr(v, "mIsPlayer", False)]
         if not vs:
             return None
         if self._team_car is None:

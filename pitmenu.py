@@ -119,7 +119,7 @@ def plan_menu(
             idx, lit = min(ok, key=lambda o: o[1]) if ok else max(opts, key=lambda o: o[1])
             if it["currentSetting"] != idx:
                 it["currentSetting"] = idx
-            changes.append(L(f"essence à {lit:.0f} litres", f"fuel to {lit:.0f} litres"))
+            changes.append(L(f"réservoir à {lit:.0f} litres", f"tank to {lit:.0f} litres"))
     it = _item(menu, TIRES)
     if isinstance(tyres, tuple):  # ordre du pilote, pneu par pneu
         return _plan_wheels(menu, tyres, compound, changes, repair)
@@ -353,7 +353,7 @@ class PitCrew:
                 txt = ", ".join(
                     x
                     for x in [
-                        L(f"essence à {fuel_total:.0f} litres", f"fuel to {fuel_total:.0f} litres")
+                        L(f"réservoir à {fuel_total:.0f} litres", f"tank to {fuel_total:.0f} litres")
                         if fuel_total
                         else L("pas d'essence", "no fuel")
                         if fuel_total == 0

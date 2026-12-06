@@ -594,7 +594,7 @@ class FuelBook:
         parts = []
         mins = (
             round(s.time_left / 60)
-            if (s.session == "course" and s.time_left and s.time_left >= 300 and not s.max_laps and s.game_phase < 5)
+            if (s.session == "course" and s.time_left and s.time_left >= 60 and not s.max_laps and s.game_phase < 5)
             else None
         )
         if mins is None and not s.max_laps:

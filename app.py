@@ -1261,6 +1261,13 @@ class ApexServer(ThreadingHTTPServer):
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         super().server_bind()
 
+    def handle_error(self, request, client_address):
+        # page fermée / rechargée pendant une réponse : rien d'anormal, pas de trace rouge dans la console
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
 
 PORTS = range(8765, 8776)  # 8765, sinon le suivant libre (Pimax Play occupe aussi le 8765)
 PORT_FILE = LOCAL / "port.txt"

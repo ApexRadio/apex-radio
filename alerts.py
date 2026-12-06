@@ -348,7 +348,8 @@ class Traffic:
         if not annonces.get("trafic", True):
             return
         # en multiclasse, on double sans arrêt : 61 annonces en 1 h à Daytona (28/11). Normal : 1 toutes les 75 s au plus
-        gap_min = {"discret": 120.0, "normal": 75.0, "motivant": self.GLOBAL_GAP}[ENCOURAGE]
+        # Le style « motivant » ne doit pas multiplier le trafic : 45 annonces en 1 h à Fuji (06/12, motivant à 30 s)
+        gap_min = {"discret": 180.0, "normal": 120.0, "motivant": 120.0}[ENCOURAGE]
         if now - self.last < gap_min:
             return
         # ~30 s avant sur les grands circuits ; sur un petit (tour de 50 s), 30 s c'est plus d'un demi-tour et trop
@@ -997,10 +998,15 @@ class Morale:
                     ]
                 )
             )
-        if pos == 1:
-            lines.append(L("Tu es en tête, garde la tête froide !", "You're leading, stay cool!"))
-        elif pos and pos <= 3:
-            lines.append(L(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!"))
+        if pos != getattr(self, "podium_said", None):  # « P3, tu es sur le podium » : une fois par place, pas à chaque fois
+            if pos == 1:
+                lines.append(L("Tu es en tête, garde la tête froide !", "You're leading, stay cool!"))
+                self.podium_said = pos
+            elif pos and pos <= 3:
+                lines.append(L(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!"))
+                self.podium_said = pos
+            else:
+                self.podium_said = None
         if not lines:
             lines = [
                 L("Tu fais du bon boulot, reste concentré.", "You're doing a good job, stay focused."),

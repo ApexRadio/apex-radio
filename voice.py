@@ -536,12 +536,22 @@ class Voice:
                     self._cut.clear()
                     self._busy = "spot" if spot else "info"
                     wav = self._wav(text, spot)
+                    heard = 0.0  # part de la phrase déjà entendue quand le spotter coupe
                     if not spot and self._cut.is_set():
                         done = False  # un « à gauche » est arrivé pendant le calcul : il passe d'abord
                     else:
+                        t_play = _t.monotonic()
                         done = self._play(wav)
+                        if not done:
+                            try:
+                                with wave.open(io.BytesIO(wav)) as w:
+                                    heard = (_t.monotonic() - t_play) / max(0.1, w.getnframes() / float(w.getframerate() or 22050))
+                            except Exception:
+                                heard = 0.0
                     self._busy = None
-                    if not done and not again:  # coupée par le spotter : on la redit une fois (pas en boucle)
+                    # coupée par le spotter : on la redit une fois (pas en boucle), sauf si elle était presque finie
+                    # (sinon on réentend toute la phrase qu'on venait d'écouter)
+                    if not done and not again and heard < 0.7:
                         self._n += 1
                         self._q.put((min(prio, 0), self._n, text, t0, False, True))  # garde son heure d'origine
                 elif self.engine == "Windows":

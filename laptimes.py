@@ -219,10 +219,22 @@ class LapTimes:
         now_wet = conditions.wet(s)
         self._wet_n[0] += now_wet
         self._wet_n[1] += 1
-        if self._wet_said is None:
+        if self._wet_said is None or s.laps_done < 1:
+            self._wet_said = now_wet  # tour de sortie : on prend l'état de la piste sans rien dire
+        # la piste doit avoir changé pour de bon (20 s d'affilée, et pas au tout début de séance) : en début
+        # de qualif, « la piste sèche » tombait parfois alors qu'il n'avait jamais plu (Fuji, 06/12)
+        if now_wet == self._wet_said:
+            self._wet_since = None
+        elif getattr(self, "_wet_since", None) is None:
+            self._wet_since = time.monotonic()
+        if (
+            now_wet != self._wet_said
+            and not s.in_pits
+            and s.laps_done >= 1
+            and time.monotonic() - (getattr(self, "_wet_since", None) or time.monotonic()) >= 20
+        ):
             self._wet_said = now_wet
-        elif now_wet != self._wet_said and not s.in_pits:
-            self._wet_said = now_wet
+            self._wet_since = None
             if annonces.chrono(s.session):
                 say(
                     None,

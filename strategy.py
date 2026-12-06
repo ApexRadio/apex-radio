@@ -106,6 +106,7 @@ class Engineer:
         self._was_wet = False
         self._session_key = None
         self._stop_lap = None
+        self._box_at = None
         self.plan = Plan()
         self.on_say = None  # fonction appelée pour dire le message à voix haute
 
@@ -218,6 +219,7 @@ class Engineer:
             self._last_stops = s.pit_stops
             self._stop_lap = s.laps_done
             self._said = {k for k in self._said if k.startswith("once:")}
+            self._box_at = None
 
         fpl = self._per_lap("fuel")
         epl = self._per_lap("energy") if s.energy is not None else None
@@ -523,6 +525,15 @@ class Engineer:
                     urgent=True,
                     elapsed=et,
                 )
+            # rappel court en fin de tour, juste avant l'entrée des stands (comme un vrai ingé, demande GitHub #6)
+            me = next((c for c in (s.cars or []) if c.get("me")), None)
+            f = me.get("f", 0) if me else None
+            if f is not None and getattr(self, "_box_at", None) is None:
+                self._box_at = (s.laps_done, f)  # tour et endroit de l'annonce « box ce tour »
+            at = getattr(self, "_box_at", None)
+            # le rappel tombe sur le tour de l'arrêt : celui de l'annonce si elle est venue tôt, sinon le suivant
+            if at and f is not None and f >= 0.85 and (s.laps_done == at[0] and at[1] < 0.5 or s.laps_done > at[0]):
+                self.say("stint:boxbox", L("Box, box !", "Box, box!"), urgent=True, elapsed=et)
         elif p.laps_until_box <= 3:
             n, sv = p.laps_until_box, self._pit_service(p)
             if hand:

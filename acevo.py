@@ -725,6 +725,7 @@ class ACEvoSource:
         s.energy = None
         s.limiter = bool(g.elec.pitLimiterOn)
         s.speed = max(0.0, float(p.speedKmh) / 3.6)
+        s.gear = int(p.gear) - 1  # AC : 0 = marche arrière, 1 = point mort, 2 = 1re
 
         # pneus et freins
         tyres = (g.tyreLF, g.tyreRF, g.tyreLR, g.tyreRR)

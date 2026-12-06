@@ -4,7 +4,7 @@ import streamDeck, { SingletonAction } from "@elgato/streamdeck";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import { keyImage } from "./images.js";
+import { keyImage, screenTile } from "./images.js";
 
 // Apex prend le port 8765, ou le suivant libre si un autre logiciel l'occupe (ex. Pimax Play).
 // Il écrit le port choisi dans %LOCALAPPDATA%\Apex Radio\port.txt.
@@ -212,7 +212,30 @@ class Chat extends ApexAction {
     }
 }
 
+// « Écran Apex » : à poser sur toutes les touches d'une page. Tout le Stream Deck affiche le rapport engagé
+// en très grand, et prend la couleur du drapeau quand il y en a un (il clignote quelques secondes).
+let flagSeen = null, flagSince = 0;
+class Screen extends ApexAction {
+    constructor() { super("screen"); }
+    render(action) {
+        const c = action.coordinates || { column: 0, row: 0 };
+        const size = (action.device && action.device.size) || { columns: 5, rows: 3 };
+        const f = sd && sd.on_track ? sd.flag : null;
+        if (f !== flagSeen) { flagSeen = f; flagSince = Date.now(); }
+        const age = Date.now() - flagSince;
+        const blinkOn = f === "chequered" || age > 4000 || Math.floor(age / 400) % 2 === 0;  // clignote 4 s, puis fixe
+        const svg = screenTile(sd, c.column, c.row, size.columns, size.rows, blinkOn);
+        if (shown.get(action.id) !== svg) {
+            shown.set(action.id, svg);
+            action.setImage("data:image/svg+xml;charset=utf8," + encodeURIComponent(svg));
+        }
+    }
+    onKeyDown(ev) { return this.press(ev, "/api/voice/repeat"); }   // appuyer = « répète »
+}
+const SCREEN = new Screen();
+
 const ALL = [
+    SCREEN,
     new Car(),
     new Chat(),
     new Radio(),
@@ -241,5 +264,7 @@ async function refresh() {
 streamDeck.connect();
 // 4 fois par seconde en piste (phares, contact… réagissent vite) ou pendant que la radio écoute, sinon 1 fois par seconde
 (function loop() {
-    refresh().finally(() => setTimeout(loop, sd && (sd.radio === "écoute" || sd.on_track) ? 250 : 1000));
+    // avec l'Écran Apex en piste : 10 fois par seconde, pour que le rapport change au moment où tu passes la vitesse
+    const fast = sd && sd.on_track && [...SCREEN.actions].length > 0;
+    refresh().finally(() => setTimeout(loop, fast ? 100 : sd && (sd.radio === "écoute" || sd.on_track) ? 250 : 1000));
 })();

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Name": "Apex Radio",
-  "Version": "0.4.0.0",
+  "Version": "0.5.0.0",
   "Author": "lolotuner",
   "UUID": "com.apexradio.streamdeck",
   "Description": "Voice race engineer for Le Mans Ultimate: radio button, spotter, live race info, car commands that show their real state, and quick chat messages. Requires the free Apex Radio app.",
@@ -36,6 +36,24 @@
       "States": [
         {
           "Image": "imgs/actions/radio-key",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false
+        }
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false
+    },
+    {
+      "UUID": "com.apexradio.streamdeck.screen",
+      "Name": "Apex screen",
+      "Tooltip": "Put it on every key of a page: the whole Stream Deck shows your gear in huge digits and lights up with the flag colour (yellow, blue, safety car, chequered). Press: repeat.",
+      "Icon": "imgs/actions/info",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/info-key",
           "TitleAlignment": "bottom",
           "ShowTitle": false
         }

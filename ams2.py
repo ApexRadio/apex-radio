@@ -498,6 +498,7 @@ class AMS2Source:
         s.energy = None
         s.limiter = bool(sm.mCarFlags & CAR_LIMITER)
         s.speed = max(0.0, float(sm.mSpeed))
+        s.gear = int(sm.mGear)  # -1 marche arrière, 0 point mort
 
         # pneus et freins
         s.tyre_wear = [max(0.0, min(1.0, 1.0 - float(w))) for w in sm.mTyreWear]  # AMS2 : 0 = neuf

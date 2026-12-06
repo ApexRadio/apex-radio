@@ -114,6 +114,7 @@ class Snapshot:
     cut_gain_ms: int = 0  # temps gagné en coupant, à rendre (AC EVO)
     limiter: bool | None = None  # limiteur de vitesse des stands (None : pas de limiteur sur cette voiture)
     speed: float = 0.0  # ta vitesse (m/s)
+    gear: int = 0  # rapport engagé : -1 marche arrière, 0 point mort, 1, 2… (Stream Deck)
 
     @property
     def done(self) -> bool:
@@ -534,6 +535,7 @@ class LMUSource:
 
         s.limiter = bool(tel.mSpeedLimiter) if getattr(tel, "mSpeedLimiterAvailable", 1) else None
         s.speed = math.sqrt(tel.mLocalVel.x**2 + tel.mLocalVel.y**2 + tel.mLocalVel.z**2)
+        s.gear = int(tel.mGear)
 
         s.fuel = tel.mFuel
         try:

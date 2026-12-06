@@ -1564,6 +1564,17 @@ def sd_state(state) -> dict:
         "spotter": bool(sp and sp.enabled),
     }
     if s and s.on_track:
+        # rapport engagé et drapeau en cours : touche « Écran Apex » (tout le Stream Deck)
+        flag = None
+        if s.game_phase == 8:
+            flag = "chequered"
+        elif getattr(s, "fcy_state", 0):
+            flag = "sc"
+        elif getattr(s, "yellow", False):
+            flag = "yellow"
+        elif getattr(s, "blue", False):
+            flag = "blue"
+        out.update({"gear": getattr(s, "gear", 0), "flag": flag})
         out.update(
             {
                 "pos": s.class_position or s.position,

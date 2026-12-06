@@ -423,8 +423,9 @@ def apex(kind, **settings):
         "launch": "Start LMU",
         "car": "Car command",
         "chat": "Quick chat",
+        "screen": "Apex screen",
     }
-    return entry(f"{PLUGIN}.{kind}", names[kind], PLUGIN, "Apex Radio", "0.4.0", settings, state())
+    return entry(f"{PLUGIN}.{kind}", names[kind], PLUGIN, "Apex Radio", "0.5.0", settings, state())
 
 
 def build():
@@ -435,6 +436,7 @@ def build():
     aids = Page("5b0c1a52-7d3e-4c1e-9a51-3c8f2e6a1002")
     chat = Page("5b0c1a52-7d3e-4c1e-9a51-3c8f2e6a1003")
     obsp = Page("5b0c1a52-7d3e-4c1e-9a51-3c8f2e6a1004")
+    screen = Page("5b0c1a52-7d3e-4c1e-9a51-3c8f2e6a1005")
 
     # accueil : la livrée Apex Radio sur les 15 touches ; la touche MENU (en haut à gauche) ouvre le menu
     import home_styles
@@ -486,7 +488,13 @@ def build():
     l.put(1, 2, apex("spotter"))
     l.put(2, 2, apex("quiet"))
     l.put(3, 2, apex("repeat"))
-    l.put(4, 2, apex("ask", q="fais-moi le point", label="Le point"))
+    l.put(4, 2, folder(l, screen, tile("gauge", "ÉCRAN", CYAN, kind="folder")))  # « Le point » reste dans le menu
+
+    # écran Apex : tout le Stream Deck montre le rapport en grand et prend la couleur des drapeaux
+    e = screen
+    for r in range(3):
+        for c in range(5):
+            e.put(c, r, back(e) if (c, r) == (0, 0) else apex("screen"))
 
     # voiture : Apex appuie sur la touche LMU du joueur et la touche affiche l'état réel (phares allumés…)
     v = car
@@ -591,11 +599,11 @@ def build():
             o.put(c, 2, obs("scene", f"SCÈNE {c + 1}"))
 
     empty = Page("4722c796-e705-4a70-aabf-4440297ba767")  # page « par défaut » vide, comme dans les profils du logiciel
-    pages = [home, menu, live, car, aids, chat, obsp, empty]
+    pages = [home, menu, live, car, aids, chat, obsp, screen, empty]
     prof_id = "71DB85AF-2AC5-484C-88C3-4494522CC216"
     # nouvel identifiant depuis la 0.4.0 : le logiciel Stream Deck n'écrase pas un profil déjà importé,
     # il faut donc un profil « neuf » pour que les nouvelles touches (OBS, TikTok) apparaissent
-    prof_id = str(uuid.uuid5(uuid.UUID(prof_id), VARIANT + "-0.4")).upper()
+    prof_id = str(uuid.uuid5(uuid.UUID(prof_id), VARIANT + "-0.5")).upper()  # 0.5 : page ÉCRAN
     base = f"{prof_id}.sdProfile/"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out = OUT if VARIANT == "obs" else OUT.with_name("Apex Radio TikTok.streamDeckProfile")

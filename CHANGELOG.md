@@ -1,5 +1,25 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.3
+- 🇫🇷 **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».
+- 🇬🇧 **Less chatty radio**: far fewer "slower car ahead" calls (one every 2 minutes at most).
+- 🇫🇷 **« Box, box ! »** : en plus de l'annonce « box ce tour », un rappel court juste avant l'entrée des stands.
+- 🇬🇧 **"Box, box!"**: on top of the "box this lap" call, a short reminder just before the pit entry.
+- 🇫🇷 **« Donne-moi la Vmax »** : ta vitesse max du tour, comparée au début de course (pratique après un contact).
+- 🇬🇧 **"What's my top speed"**: your top speed this lap, compared with the start of the race (handy after contact).
+- 🇫🇷 **Carte en plein écran** : bouton ⛶ sur la carte du circuit, idéal pour un petit 2e écran.
+- 🇬🇧 **Full-screen track map**: ⛶ button on the track map, perfect for a small second screen.
+- 🇫🇷 **Mode équipier** : relais, pneus, secteurs, place au général et pénalités de ton coéquipier, à l'écran et à la radio.
+- 🇬🇧 **Teammate mode**: your teammate's stint, tyres, sectors, overall position and penalties, on screen and on the radio.
+- 🇫🇷 **Relais** : durée des essais, de la qualif et de l'attente, pour que les heures des relais tombent juste (« Feu vert prévu vers 13h30 »).
+- 🇬🇧 **Stints**: practice, qualifying and waiting time, so stint times are right ("Green light expected around 13:30").
+- 🇫🇷 **Atelier setup** : l'essence de départ est aussi calculée pour le fichier **Qualif** (durée de la qualif ou nombre de tours lancés).
+- 🇬🇧 **Setup workshop**: starting fuel is now also worked out for the **Qualifying** file (qualifying length or number of flying laps).
+- 🇫🇷 **Stream Deck** : nouvel « Écran Apex », avec le rapport engagé en très grand et les drapeaux sur tout le Stream Deck (plugin 0.5, à télécharger à part).
+- 🇬🇧 **Stream Deck**: new "Apex screen", your gear in huge digits and the flags on the whole Stream Deck (plugin 0.5, separate download).
+- 🇫🇷 **Corrections** : « P3, tu es sur le podium » n'est plus répété, plus de « piste sèche » au début de la séance, menu des stands plus clair (« réservoir à 15 litres »), traductions à 100 %.
+- 🇬🇧 **Fixes**: "P3, you're on the podium" no longer repeated, no more "track's drying" at the start of the session, clearer pit menu ("tank to 15 litres"), translations at 100 %.
+
 ## 1.5.2
 - 🇫🇷 **Choix de la sortie son** : la radio peut passer dans ton casque, tes enceintes… (Réglages → Ingénieur).
 - 🇬🇧 **Audio output choice**: the radio can play through your headset, speakers… (Settings → Engineer).

@@ -1,29 +1,27 @@
 ⬇️ **Télécharge / Download : `ApexRadio-Setup-…exe` dans Assets, en bas de cette page / in Assets, at the bottom of this page.**
 
-## 🆕 1.5.2
+## 🆕 1.5.3
 🇫🇷
-- **Choix de la sortie son** : la radio peut passer dans ton casque, tes enceintes… (Réglages → Ingénieur).
-- **Noms des virages** sur les cartes : Brands Hatch, Barcelone, Laguna Seca pour commencer.
-- **Page Comparer revue** : grande carte, mode suivi avec zoom, et une relecture commentée à la voix.
-- **Pénalités** : Apex te dit quoi faire selon la pénalité reçue (drive-through, stop & go…) et te prévient avant une disqualification.
-- **Réglages simplifiés** : moins de doublons, plus clairs.
-- **Moins de drapeaux jaunes** : seulement ceux devant toi, avec un délai de 10 s, et plus de « drapeaux levés » par défaut.
-- **Multiclasse** : moins d'annonces « voiture plus lente devant », et tu peux les couper (Réglages → Annonces de l'ingé).
-- **Relais** : Apex suit bien ton coéquipier, et plus un autre joueur.
-- **Atelier setup** : plus de réglage GT3 proposé en LMP2, radiateurs corrigés.
-- **Petites corrections** : coach réglé sur « essais et qualif » pour les nouveaux, félicitations de tour plus justes, « prépare 38 litres » compris.
+- **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».
+- **« Box, box ! »** : en plus de l'annonce « box ce tour », un rappel court juste avant l'entrée des stands.
+- **« Donne-moi la Vmax »** : ta vitesse max du tour, comparée au début de course (pratique après un contact).
+- **Carte en plein écran** : bouton ⛶ sur la carte du circuit, idéal pour un petit 2e écran.
+- **Mode équipier** : relais, pneus, secteurs, place au général et pénalités de ton coéquipier, à l'écran et à la radio.
+- **Relais** : durée des essais, de la qualif et de l'attente, pour que les heures des relais tombent juste (« Feu vert prévu vers 13h30 »).
+- **Atelier setup** : l'essence de départ est aussi calculée pour le fichier **Qualif** (durée de la qualif ou nombre de tours lancés).
+- **Stream Deck** : nouvel « Écran Apex », avec le rapport engagé en très grand et les drapeaux sur tout le Stream Deck (plugin 0.5, à télécharger à part).
+- **Corrections** : « P3, tu es sur le podium » n'est plus répété, plus de « piste sèche » au début de la séance, menu des stands plus clair (« réservoir à 15 litres »), traductions à 100 %.
 
 🇬🇧
-- **Audio output choice**: the radio can play through your headset, speakers… (Settings → Engineer).
-- **Corner names** on the maps: Brands Hatch, Barcelona, Laguna Seca to start with.
-- **Compare page reworked**: big map, follow mode with zoom, and a voice-commented replay.
-- **Penalties**: Apex tells you what to do for each penalty (drive-through, stop & go…) and warns you before a disqualification.
-- **Simpler settings**: fewer duplicates, clearer.
-- **Fewer yellow flags**: only those ahead of you, with a 10 s delay, and no more "yellows cleared" by default.
-- **Multiclass**: fewer "slower car ahead" calls, and you can turn them off (Settings → Engineer's calls).
-- **Stints**: Apex follows your teammate, not another player.
-- **Setup workshop**: no more GT3 setup suggested in LMP2, radiators fixed.
-- **Small fixes**: coach set to "practice and qualifying" for new players, fairer lap praise, "prepare 38 litres" understood.
+- **Less chatty radio**: far fewer "slower car ahead" calls (one every 2 minutes at most).
+- **"Box, box!"**: on top of the "box this lap" call, a short reminder just before the pit entry.
+- **"What's my top speed"**: your top speed this lap, compared with the start of the race (handy after contact).
+- **Full-screen track map**: ⛶ button on the track map, perfect for a small second screen.
+- **Teammate mode**: your teammate's stint, tyres, sectors, overall position and penalties, on screen and on the radio.
+- **Stints**: practice, qualifying and waiting time, so stint times are right ("Green light expected around 13:30").
+- **Setup workshop**: starting fuel is now also worked out for the **Qualifying** file (qualifying length or number of flying laps).
+- **Stream Deck**: new "Apex screen", your gear in huge digits and the flags on the whole Stream Deck (plugin 0.5, separate download).
+- **Fixes**: "P3, you're on the podium" no longer repeated, no more "track's drying" at the start of the session, clearer pit menu ("tank to 15 litres"), translations at 100 %.
 
 ## 1.4.5
 🇫🇷

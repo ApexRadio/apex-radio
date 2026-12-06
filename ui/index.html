@@ -127,6 +127,14 @@
   #dock button { font-size: 12px; padding: 3px 10px; border-radius: 999px; }
   .mapcard { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   #map { width: 100%; flex-grow: 1; min-height: 240px; max-height: 44vh; }
+  /* plein écran : le circuit entier, en grand (petit 2e écran) */
+  #mapfsinfo { display: none; }
+  .mapcard:fullscreen { background: var(--bg, #0b0f17); padding: 18px 24px; box-sizing: border-box; }
+  .mapcard:fullscreen #map { max-height: none; min-height: 0; height: calc(100vh - 90px); }
+  .mapcard:fullscreen #mapnote, .mapcard:fullscreen #behav, .mapcard:fullscreen .cardx,
+  .mapcard:fullscreen #mapsmall, .mapcard:fullscreen #mapbig, .mapcard:fullscreen #maplegend { display: none; }
+  .mapcard:fullscreen #mapfsinfo { display: inline; margin-left: 14px; font-size: 20px; font-weight: 700; }
+  .mapcard:fullscreen #mapfsinfo .fl { padding: 2px 10px; border-radius: 6px; margin-left: 10px; color: #111; }
   .chrono { flex-grow: 1; }
   #behav { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
   #behav .it { display: flex; gap: 8px; align-items: baseline; }
@@ -402,7 +410,8 @@
           </div>
           <section class="card mapcard hidecard"><button class="cardx" data-hide="map" title="Masquer le circuit" data-en-title="Hide the track">✕</button>
             <div class="row" style="align-items:baseline;flex-wrap:wrap"><h2 style="margin:0"><span data-en="Track">Circuit</span> <span id="trackname"></span></h2><span class="sub" style="margin:0" id="maplegend"></span>
-              <span class="mapzoom"><button id="mapsmall" title="Circuit plus petit" data-en-title="Smaller track">−</button><button id="mapbig" title="Circuit plus grand" data-en-title="Bigger track">+</button></span></div>
+              <span class="mapzoom"><button id="mapsmall" title="Circuit plus petit" data-en-title="Smaller track">−</button><button id="mapbig" title="Circuit plus grand" data-en-title="Bigger track">+</button><button id="mapfull" title="Circuit en plein écran (Échap pour revenir)" data-en-title="Full-screen track (Esc to go back)">⛶</button></span>
+              <span id="mapfsinfo"></span></div>
             <svg id="map" style="overflow:visible" role="img" aria-label="Carte du circuit avec les voitures en direct" data-en-aria="Live track map with all cars" preserveAspectRatio="xMidYMid meet"></svg>
             <div class="sub" id="mapnote"></div>
             <div id="behav"></div>
@@ -939,6 +948,12 @@ function mapProject(x, z) { const b = mapBox; return [(x - b.x0) * b.k + b.ox, (
 function drawMap(d) {
   const m = d.map || {}, s = d.snap || {};
   $("trackname").textContent = m.track ? "· " + m.track : "";
+  if (document.fullscreenElement) {   // bandeau du plein écran : ta place et le drapeau en cours
+    const fl = s.fcy_state > 0 ? [T("SAFETY CAR / FCY", "SAFETY CAR / FCY"), "#fbbf24"] : s.yellow ? [T("DRAPEAU JAUNE", "YELLOW FLAG"), "#fbbf24"]
+             : s.blue ? [T("DRAPEAU BLEU", "BLUE FLAG"), "#60a5fa"] : null;
+    const p = s.class_position || s.position;
+    $("mapfsinfo").innerHTML = (p ? `P${p}` : "") + (fl ? `<span class="fl" style="background:${fl[1]}">${fl[0]}</span>` : "");
+  }
   const now = Date.now();
   if (m.version !== mapVer && now - mapFetch > (m.ready ? 0 : 2000)) {
     mapFetch = now;
@@ -1405,6 +1420,12 @@ document.querySelectorAll(".cardx").forEach(x => x.onclick = () => laySet(x.data
 const MAPSIZES = ["s", "n", "l", "xl"];
 function mapStep(d) { const i = MAPSIZES.indexOf(layLoad().map || "n"); laySet("map", MAPSIZES[Math.max(0, Math.min(3, i + d))]); }
 $("mapsmall").onclick = () => mapStep(-1); $("mapbig").onclick = () => mapStep(1);
+$("mapfull").onclick = () => {
+  const c = document.querySelector(".mapcard");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (c.requestFullscreen) c.requestFullscreen().catch(() => {});
+};
+document.addEventListener("fullscreenchange", () => window.dispatchEvent(new Event("resize")));
 layApply();
 // --- partage Discord
 async function sharePost(what, data) {

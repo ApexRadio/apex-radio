@@ -16,7 +16,7 @@ DEFAULT = {
     "ecarts": "normal",
     "jaunes": True,  # drapeaux jaunes devant toi
     "jaunes_leves": False,  # « drapeaux jaunes levés » : coupé par défaut (info en trop selon les joueurs, 28/11)
-    "trafic": True,  # « GT3 plus lente devant, tu la rattrapes dans 20 s » (multiclasse)
+    "trafic": True,  # « GT3 plus lente devant, tu es dans ses roues dans 20 s » (multiclasse)
     "bip": True,  # petit bip quand on appuie sur le bouton radio
 }
 

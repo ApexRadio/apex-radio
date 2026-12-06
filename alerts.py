@@ -397,33 +397,33 @@ class Traffic:
             if n > 1:
                 if corner and before:
                     msg = L_(
-                        f"{n} {name} plus lentes devant, tu les rattrapes dans {secs} secondes, avant le virage {corner}.",
+                        f"{n} {name} plus lentes devant, tu es dans leurs roues dans {secs} secondes, avant le virage {corner}.",
                         f"{n} slower {name} cars ahead, you'll catch them in {secs} seconds, before turn {corner}.",
                     )
                 elif corner:
                     msg = L_(
-                        f"{n} {name} plus lentes devant, tu les rattrapes dans {secs} secondes, au virage {corner}.",
+                        f"{n} {name} plus lentes devant, tu es dans leurs roues dans {secs} secondes, au virage {corner}.",
                         f"{n} slower {name} cars ahead, you'll catch them in {secs} seconds, at turn {corner}.",
                     )
                 else:
                     msg = L_(
-                        f"{n} {name} plus lentes devant, tu les rattrapes dans {secs} secondes.",
+                        f"{n} {name} plus lentes devant, tu es dans leurs roues dans {secs} secondes.",
                         f"{n} slower {name} cars ahead, you'll catch them in {secs} seconds.",
                     )
             else:
                 if corner and before:
                     msg = L_(
-                        f"{name} plus lente devant, tu la rattrapes dans {secs} secondes, avant le virage {corner}.",
+                        f"{name} plus lente devant, tu es dans ses roues dans {secs} secondes, avant le virage {corner}.",
                         f"Slower {name} ahead, you'll catch it in {secs} seconds, before turn {corner}.",
                     )
                 elif corner:
                     msg = L_(
-                        f"{name} plus lente devant, tu la rattrapes dans {secs} secondes, au virage {corner}.",
+                        f"{name} plus lente devant, tu es dans ses roues dans {secs} secondes, au virage {corner}.",
                         f"Slower {name} ahead, you'll catch it in {secs} seconds, at turn {corner}.",
                     )
                 else:
                     msg = L_(
-                        f"{name} plus lente devant, tu la rattrapes dans {secs} secondes.",
+                        f"{name} plus lente devant, tu es dans ses roues dans {secs} secondes.",
                         f"Slower {name} ahead, you'll catch it in {secs} seconds.",
                     )
             say(None, msg)

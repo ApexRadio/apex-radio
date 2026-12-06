@@ -5460,19 +5460,19 @@
   {
    "fr": "GENERAL",
    "en": "FuelSetting",
-   "ou": "setups.py:1002",
+   "ou": "setups.py:1007",
    "texte": "GENERAL"
   },
   {
    "fr": "FRONTLEFT",
    "en": "FRONTRIGHT",
-   "ou": "setups.py:1032",
+   "ou": "setups.py:1037",
    "texte": "FRONTLEFT"
   },
   {
    "fr": "REARLEFT",
    "en": "REARRIGHT",
-   "ou": "setups.py:1032",
+   "ou": "setups.py:1037",
    "texte": "REARLEFT"
   },
   {
@@ -5604,91 +5604,91 @@
   {
    "fr": "{0} (et {1} autre{2})",
    "en": "{0} (and {1} more)",
-   "ou": "setups.py:1068",
+   "ou": "setups.py:1073",
    "texte": "{0} (y {1} {2?más:más})"
   },
   {
    "fr": "F*",
    "en": "R*",
-   "ou": "setups.py:1162",
+   "ou": "setups.py:1167",
    "texte": "F*"
   },
   {
    "fr": "freins {0} trop chauds ({1} °C)",
    "en": "{0} brakes too hot ({1} °C)",
-   "ou": "setups.py:1181",
+   "ou": "setups.py:1186",
    "texte": "frenos {0} demasiado calientes ({1} °C)"
   },
   {
    "fr": "freins {0} trop froids ({1} °C)",
    "en": "{0} brakes too cold ({1} °C)",
-   "ou": "setups.py:1183",
+   "ou": "setups.py:1188",
    "texte": "frenos {0} demasiado fríos ({1} °C)"
   },
   {
    "fr": "eau",
    "en": "water",
-   "ou": "setups.py:1188",
+   "ou": "setups.py:1193",
    "texte": "agua"
   },
   {
    "fr": "huile",
    "en": "oil",
-   "ou": "setups.py:1189",
+   "ou": "setups.py:1194",
    "texte": "aceite"
   },
   {
    "fr": "moteur trop chaud ({0} {1} °C)",
    "en": "engine too hot ({0} {1} °C)",
-   "ou": "setups.py:1192",
+   "ou": "setups.py:1197",
    "texte": "motor demasiado caliente ({0} {1} °C)"
   },
   {
    "fr": "moteur trop froid ({0} {1} °C)",
    "en": "engine too cold ({0} {1} °C)",
-   "ou": "setups.py:1194",
+   "ou": "setups.py:1199",
    "texte": "motor demasiado frío ({0} {1} °C)"
   },
   {
    "fr": "températures du pneu {0}",
    "en": "{0} tyre temperatures",
-   "ou": "setups.py:1205",
+   "ou": "setups.py:1210",
    "texte": "Temperaturas de neumáticos {0}"
   },
   {
    "fr": "fond plat qui touche",
    "en": "floor bottoming",
-   "ou": "setups.py:1207",
+   "ou": "setups.py:1212",
    "texte": "el fondo toca el suelo"
   },
   {
    "fr": "Rien à créer.",
    "en": "Nothing to create.",
-   "ou": "setups.py:1229",
+   "ou": "setups.py:1234",
    "texte": "Nada que crear."
   },
   {
    "fr": "Un fichier « {0} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "A file \"{0}\" already exists and wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1236",
+   "ou": "setups.py:1241",
    "texte": "Ya existe un archivo «{0}» que no ha creado Apex Radio: no lo toco."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups. Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
    "en": "Windows won't allow writing to the setups folder. Run Apex Radio as administrator, or move LMU out of Program Files.",
-   "ou": "setups.py:1280",
+   "ou": "setups.py:1285",
    "texte": "Windows no permite escribir en la carpeta de setups. Ejecuta Apex Radio como administrador o saca LMU de Archivos de programa."
   },
   {
    "fr": "Version introuvable.",
    "en": "Version not found.",
-   "ou": "setups.py:1329",
+   "ou": "setups.py:1334",
    "texte": "Versión no encontrada."
   },
   {
    "fr": "« {0} » n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "\"{0}\" wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1334",
+   "ou": "setups.py:1339",
    "texte": "«{0}» no lo ha creado Apex Radio: no lo toco."
   },
   {
@@ -5718,7 +5718,7 @@
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups.",
    "en": "Windows won't allow writing to the setups folder.",
-   "ou": "setups.py:1344",
+   "ou": "setups.py:1349",
    "texte": "Windows no permite escribir en la carpeta de setups."
   },
   {
@@ -5842,27 +5842,33 @@
    "texte": "Combustible de salida"
   },
   {
+   "fr": "essence pour la qualif : ",
+   "en": "fuel for qualifying: ",
+   "ou": "setups.py:952",
+   "texte": "combustible para la clasificación: "
+  },
+  {
    "fr": "essence pour la course : ",
    "en": "fuel for the race: ",
-   "ou": "setups.py:951",
+   "ou": "setups.py:954",
    "texte": "combustible para la carrera: "
   },
   {
    "fr": "Choisis d'abord le setup que tu utilises.",
    "en": "First choose the setup you're using.",
-   "ou": "setups.py:969",
+   "ou": "setups.py:974",
    "texte": "Primero elige el setup que usas."
   },
   {
    "fr": "Fichier introuvable.",
    "en": "File not found.",
-   "ou": "setups.py:972",
+   "ou": "setups.py:977",
    "texte": "Archivo no encontrado."
   },
   {
    "fr": "Ce setup est pour une {0}, mais tu roules en {1}. Charge au garage un setup de ta voiture (Apex le détecte tout seul) ou choisis-le dans la liste.",
    "en": "This setup is for a {0}, but you're driving a {1}. Load a setup for your car in the garage (Apex detects it) or pick it in the list.",
-   "ou": "setups.py:981",
+   "ou": "setups.py:986",
    "texte": "Este setup es para un {0}, pero conduces un {1}. Carga en el garaje un setup de tu coche (Apex lo detecta solo) o elígelo en la lista."
   },
   {
@@ -6586,27 +6592,39 @@
    "texte": "Briefing."
   },
   {
+   "fr": "Indique la durée de la qualif (ou le nombre de tours lancés) pour calculer l'essence.",
+   "en": "Enter the qualifying length (or the number of flying laps) to work out the fuel.",
+   "ou": "tactics.py:693",
+   "texte": "Indica la duración de la clasificación (o el número de vueltas lanzadas) para calcular el combustible."
+  },
+  {
+   "fr": "{0} tour{1} lancé{1} + sortie et rentrée, × {2} L + ½ tour de marge",
+   "en": "{0} flying lap{1} + out and in laps, × {2} L + ½ lap margin",
+   "ou": "tactics.py:708",
+   "texte": "{0} vuelta{1?s:} lanzada{1?s:} + salida y entrada, × {2} L + ½ vuelta de margen"
+  },
+  {
    "fr": "Fais au moins 3 tours propres sur ce circuit pour que je mesure ta conso.",
    "en": "Do at least 3 clean laps on this track so I can measure your consumption.",
-   "ou": "tactics.py:694",
+   "ou": "tactics.py:735",
    "texte": "Haz al menos 3 vueltas limpias en este circuito para que pueda medir tu consumo."
   },
   {
    "fr": "Indique la durée de la course pour calculer l'essence de départ.",
    "en": "Enter the race length to work out the starting fuel.",
-   "ou": "tactics.py:704",
+   "ou": "tactics.py:745",
    "texte": "Introduce la duración de la carrera para calcular el combustible de salida."
   },
   {
    "fr": "{0} tours × {1} L + 1 tour de marge",
    "en": "{0} laps × {1} L + 1 lap margin",
-   "ou": "tactics.py:719",
+   "ou": "tactics.py:760",
    "texte": "{0} vueltas × {1} L + 1 vuelta de margen"
   },
   {
    "fr": " — plus que le réservoir : plein, et un arrêt sera nécessaire",
    "en": " — more than the tank: full tank, and a stop will be needed",
-   "ou": "tactics.py:721",
+   "ou": "tactics.py:762",
    "texte": " — más que el depósito: depósito lleno, y hará falta una parada"
   },
   {
@@ -7362,193 +7380,217 @@
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1331",
+   "ou": "ui/index.html:1332",
    "texte": "consumo medido {0} L/vuelta"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1331",
+   "ou": "ui/index.html:1332",
    "texte": "consumo aún sin medir"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1332",
+   "ou": "ui/index.html:1333",
    "texte": "en la salida"
+  },
+  {
+   "fr": "Durée de la qualif",
+   "en": "Qualifying length",
+   "ou": "ui/index.html:1334",
+   "texte": "Duración de la clasificación"
+  },
+  {
+   "fr": "Durée de la qualif en minutes",
+   "en": "Qualifying length in minutes",
+   "ou": "ui/index.html:1334",
+   "texte": "Duración de la clasificación en minutos"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1333",
+   "ou": "ui/index.html:1334",
    "texte": "Duración de la carrera en minutos"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1334",
+   "ou": "ui/index.html:1335",
    "texte": "o"
+  },
+  {
+   "fr": "Nombre de tours lancés",
+   "en": "Number of flying laps",
+   "ou": "ui/index.html:1335",
+   "texte": "Número de vueltas lanzadas"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1334",
+   "ou": "ui/index.html:1335",
    "texte": "Número de vueltas"
+  },
+  {
+   "fr": "tours lancés",
+   "en": "flying laps",
+   "ou": "ui/index.html:1335",
+   "texte": "vueltas lanzadas"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1361",
+   "ou": "ui/index.html:1362",
    "texte": "Elige tu botón de radio (volante o teclado)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1362",
+   "ou": "ui/index.html:1363",
    "texte": "Prueba la voz del ingeniero"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1363",
+   "ou": "ui/index.html:1364",
    "texte": "Mantén tu botón de radio y di «¿me oyes?»"
   },
   {
    "fr": "Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO ou Automobilista 2)",
    "en": "Start your game (Le Mans Ultimate, Assetto Corsa EVO or Automobilista 2)",
-   "ou": "ui/index.html:1364",
+   "ou": "ui/index.html:1365",
    "texte": "Abre tu juego (Le Mans Ultimate, Assetto Corsa EVO o Automobilista 2)"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1370",
+   "ou": "ui/index.html:1371",
    "texte": "▶ Iniciar"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1370",
+   "ou": "ui/index.html:1371",
    "texte": "Configurar"
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1400",
+   "ou": "ui/index.html:1401",
    "texte": "⏳ Iniciando…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1417",
+   "ou": "ui/index.html:1418",
    "texte": "Volver a mostrar"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1446",
+   "ou": "ui/index.html:1447",
    "texte": "Pega primero el enlace del webhook."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1447",
+   "ou": "ui/index.html:1448",
    "texte": "Probando…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1449",
+   "ou": "ui/index.html:1450",
    "texte": "✓ ¡Vinculado! Ha llegado un mensaje de prueba al canal."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1450",
+   "ou": "ui/index.html:1451",
    "texte": "Este enlace no es un webhook de Discord."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1454",
+   "ou": "ui/index.html:1455",
    "texte": "Webhook eliminado."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1457",
+   "ou": "ui/index.html:1458",
    "texte": "✓ «{0}» copiado, Discord se abre en el canal de setups LMU: pulsa Ctrl+V."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1458",
+   "ou": "ui/index.html:1459",
    "texte": "Aún no hay setup para este circuito: elígelo en el paso 1 o crea el archivo APEX."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1459",
+   "ou": "ui/index.html:1460",
    "texte": "No se ha podido copiar el archivo."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1462",
+   "ou": "ui/index.html:1463",
    "texte": "Enviando…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1464",
+   "ou": "ui/index.html:1465",
    "texte": "✓ «{0}» enviado al canal del equipo."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1465",
+   "ou": "ui/index.html:1466",
    "texte": "Aún no hay setup para este circuito."
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:1470",
+   "ou": "ui/index.html:1471",
    "texte": "Instalando la actualización… Apex se cerrará y se volverá a abrir solo."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:1476",
+   "ou": "ui/index.html:1477",
    "texte": "No se puede instalar, usa el botón DESCARGAR."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:1512",
+   "ou": "ui/index.html:1513",
    "texte": "<span class=\"good\">{0} actualizado ({1})</span> — recárgalo en el garaje de LMU y da unas vueltas para comparar."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:1513",
+   "ou": "ui/index.html:1514",
    "texte": "Tu setup de base era {0}: he convertido la copia APEX para el LMP2 {1} (mismo coche, Oreca 07). Revisa los ajustes en el garaje antes de salir."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:1523",
+   "ou": "ui/index.html:1524",
    "texte": "No se ha podido copiar el registro."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:1524",
+   "ou": "ui/index.html:1525",
    "texte": "¡Registro copiado! Pégalo (Ctrl+V) en Discord, canal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:1525",
+   "ou": "ui/index.html:1526",
    "texte": "Registro guardado: arrastra a Discord el archivo abierto en el Explorador."
   },
   {

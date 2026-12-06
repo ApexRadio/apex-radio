@@ -917,7 +917,7 @@ class Workshop:
         return out
 
     def _fuel(self, s: Setup, fuel: dict) -> dict | None:
-        """Essence de départ (fichier Course) : litres -> cran du réglage FuelSetting."""
+        """Essence de départ (fichier Course ou Qualif) : litres -> cran du réglage FuelSetting."""
         litres = (fuel or {}).get("litres")
         cur = s.get("GENERAL", "FuelSetting")
         if not litres or not cur:
@@ -948,7 +948,12 @@ class Workshop:
             "from_disp": disp.split("(")[0].strip() or disp,
             "to_disp": f"{val:.1f}L",
             "fuel": True,
-            "why": L("essence pour la course : ", "fuel for the race: ") + fuel.get("why", ""),
+            "why": (
+                L("essence pour la qualif : ", "fuel for qualifying: ")
+                if fuel.get("mode") == "Qualif"
+                else L("essence pour la course : ", "fuel for the race: ")
+            )
+            + fuel.get("why", ""),
         }
 
     def propose(
@@ -995,7 +1000,7 @@ class Workshop:
         for ch in self._live(s, live or {}) if loaded else []:  # ce que tu as réglé toi-même en piste passe en premier
             changes.append(ch)
             used.add((ch["section"], ch["key"]))
-        if self.mode == "Course":
+        if self.mode in ("Course", "Qualif") and (fuel or {}).get("mode", "Course") == self.mode:
             ch = self._fuel(s, fuel)
             if ch:
                 changes.append(ch)

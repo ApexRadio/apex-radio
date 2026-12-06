@@ -267,7 +267,7 @@ def loop(state: State, demo: bool) -> None:
                 state.beh.issues,
                 state.beh.tyre_findings,
                 state.beh.live_controls(tr),
-                state.fuel.suggest(tr),
+                state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course")),
                 state.beh.brake_peaks,
                 state.beh.engine_peaks,
             )
@@ -762,7 +762,7 @@ def make_handler(state: State):
                     data = {"ok": False}
                 else:
                     tr = state.track()
-                    fuel = state.fuel.suggest(tr)
+                    fuel = state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course"))
                     data = {
                         **ws.propose(tr, beh.issues, beh.tyre_findings, beh.live_controls(tr), fuel, beh.brake_peaks, beh.engine_peaks),
                         "folders": ws.folders(),
@@ -893,7 +893,7 @@ def make_handler(state: State):
             elif self.path == "/api/setup/race":
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
-                state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"))
+                state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"), req.get("mode") or "Course")
             elif self.path == "/api/pit/mode":
                 n = int(self.headers.get("Content-Length") or 0)
                 mode = json.loads(self.rfile.read(n) or b"{}").get("mode")
@@ -1156,7 +1156,7 @@ def make_handler(state: State):
                         state.beh.issues,
                         state.beh.tyre_findings,
                         state.beh.live_controls(tr),
-                        state.fuel.suggest(tr),
+                        state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course")),
                         state.beh.brake_peaks,
                         state.beh.engine_peaks,
                     )

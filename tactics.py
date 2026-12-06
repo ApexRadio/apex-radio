@@ -667,29 +667,70 @@ class FuelBook:
         self._pre_key = key
         say(None, self.briefing(s))
 
-    def set_race(self, track: str, minutes: int | None, laps: int | None = None) -> None:
+    def set_race(self, track: str, minutes: int | None, laps: int | None = None, mode: str = "Course") -> None:
+        # la qualif a sa propre durée : elle n'écrase pas celle de la course
+        pre = "qual" if mode == "Qualif" else "race"
+        km, kl = pre + "_min", pre + "_laps"
         d = self.data.setdefault(track, {})
-        d.pop("race_min", None)
-        d.pop("race_laps", None)
+        d.pop(km, None)
+        d.pop(kl, None)
         if laps:
-            d["race_laps"] = int(laps)
+            d[kl] = int(laps)
         elif minutes:
-            d["race_min"] = int(minutes)
+            d[km] = int(minutes)
         self._save()
 
-    def suggest(self, track: str) -> dict:
+    def _suggest_qualif(self, d: dict, out: dict, fpl: float, avg: float | None) -> dict:
+        """Qualif : juste l'essence qu'il faut (tour de sortie + tours lancés + tour de rentrée + ½ tour de marge),
+        pour une voiture la plus légère possible."""
+        if d.get("qual_laps"):
+            fast = int(d["qual_laps"])
+            laps = fast + 2  # + tour de sortie et tour de rentrée
+        elif d.get("qual_min") and avg:
+            laps = math.ceil(d["qual_min"] * 60 / avg)  # tout ce qu'on peut rouler dans la séance (sortie et rentrée comprises)
+            fast = max(1, laps - 2)
+        else:
+            out["why"] = L(
+                "Indique la durée de la qualif (ou le nombre de tours lancés) pour calculer l'essence.",
+                "Enter the qualifying length (or the number of flying laps) to work out the fuel.",
+            )
+            return out
+        litres = math.ceil((laps + 0.5) * fpl)
+        cap = d.get("cap")
+        if cap:
+            litres = min(litres, int(cap))
+        out.update(
+            {
+                "laps": laps,
+                "litres": litres,
+                "stop": False,
+                "why": dec(
+                    L(
+                        f"{fast} tour{'s' if fast > 1 else ''} lancé{'s' if fast > 1 else ''} + sortie et rentrée, × {fpl:.2f} L + ½ tour de marge",
+                        f"{fast} flying lap{'s' if fast > 1 else ''} + out and in laps, × {fpl:.2f} L + ½ lap margin",
+                    )
+                ),
+            }
+        )
+        return out
+
+    def suggest(self, track: str, mode: str = "Course") -> dict:
         d = self.data.get(track, {})
+        q = mode == "Qualif"
         out = {
             "fpl": d.get("fpl"),
             "avg": d.get("avg"),
-            "race_min": d.get("race_min"),
-            "race_laps": d.get("race_laps"),
+            "race_min": d.get("qual_min" if q else "race_min"),
+            "race_laps": d.get("qual_laps" if q else "race_laps"),
             "cap": d.get("cap"),
             "litres": None,
             "laps": None,
             "why": "",
+            "mode": mode,
         }
         fpl, avg = d.get("fpl"), d.get("avg")
+        if fpl and q:
+            return self._suggest_qualif(d, out, fpl, avg)
         if not fpl:
             out["why"] = L(
                 "Fais au moins 3 tours propres sur ce circuit pour que je mesure ta conso.",

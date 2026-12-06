@@ -1022,7 +1022,39 @@ def stints(s: Snapshot, p: Plan) -> str:
     return Relay.LAST.answer()
 
 
+def vmax(s: Snapshot, p: Plan) -> str:
+    lt = LAPTIMES
+    last = lt.vmax_last if lt else None
+    ref = lt.vmax_ref() if lt else None
+    if not last:
+        return L("Pas encore de Vmax, finis un tour d'abord.", "No top speed yet, finish a lap first.")
+    v, tow = last
+    if ref is None:
+        return L(
+            f"Vmax {v} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
+            f"Top speed {v} this lap. No reference yet, give me two or three clean laps.",
+        )
+    d = v - ref
+    if d >= 3 and tow:
+        return L(f"Vmax {v}, {d} de mieux qu'au départ, tu as pris l'aspiration.", f"Top speed {v}, {d} up on the start, you had a tow.")
+    if d > -3:
+        return L(f"Vmax {v} sur ce tour, comme au départ.", f"Top speed {v} this lap, same as at the start.")
+    if d > -10:
+        return L(
+            f"Vmax {v}, {-d} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
+            f"Top speed {v}, {-d} down on the start. You may have aero damage.",
+        )
+    return L(
+        f"Vmax {v}, {-d} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
+        f"Top speed {v}, {-d} down on the start. Ask me the repair time if you're thinking of pitting.",
+    )
+
+
 TOPICS[:0] = [
+    (
+        r"\bv ?max\b|vitesse (max|maxi|maximale|de pointe)|vitesse de point|pointe de vitesse|perdu (de la )?vitesse|je perds de la vitesse|top speed|losing speed|lost speed",
+        vmax,
+    ),
     (
         r"(combien de temps|temps|long|secondes|duree).{0,25}(repar(?!ti)|reparation)|(repar(?!ti)|reparation).{0,30}(combien|temps|long|secondes|duree)|how long.{0,20}repair|repair time",
         repair_time,

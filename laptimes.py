@@ -97,6 +97,12 @@ class LapTimes:
         self._wet_n = [0, 0]  # [échantillons mouillés, total] sur le tour en cours
         self._mixed = False  # tour fini à moitié sec, à moitié mouillé : on ne le compare à rien
         self._wet_said = None
+        # Vmax : vitesse max du tour en cours, celle du dernier tour, et la référence (3 premiers tours propres)
+        self._vmax_cur = 0.0
+        self._vmax_tow = False  # aspiration au moment de la Vmax (voiture juste devant)
+        self._vmax_flag = False  # drapeau jaune / safety car pendant le tour
+        self.vmax_last = None  # (km/h, aspiration ?)
+        self.vmax_refs = []  # Vmax des premiers tours propres de la séance (km/h)
 
     # ------------------------------------------------------------- delta en direct
     def _trace_file(self, key: str) -> Path:
@@ -229,7 +235,11 @@ class LapTimes:
                 )
         if s.laps_done == self._laps_seen:
             self._feed_trace(s)
+            self._feed_vmax(s)
         if self._laps_seen is None or s.laps_done < self._laps_seen:
+            if s.laps_done < (self._laps_seen or 0):
+                self.vmax_refs, self.vmax_last = [], None  # nouvelle séance : nouvelle référence
+            self._vmax_cur, self._vmax_tow, self._vmax_flag = 0.0, False, False
             self._laps_seen = s.laps_done
             self._invalid = self._in_pits = False
             self._wet_lap, self._wet_n = now_wet, [0, 0]
@@ -245,11 +255,38 @@ class LapTimes:
         ratio = self._wet_n[0] / self._wet_n[1] if self._wet_n[1] else float(now_wet)
         self._wet_lap = ratio >= 0.5
         self._mixed = 0.15 < ratio < 0.85
+        self._end_vmax(s)
         try:
             self._lap_done(s, say)
         finally:
             self._wet_lap, self._wet_n, self._mixed = now_wet, [0, 0], False  # le nouveau tour : état actuel
             self._load_ref(s)
+
+    def _feed_vmax(self, s: Snapshot) -> None:
+        if s.in_pits:
+            return
+        self._vmax_flag |= bool(getattr(s, "yellow", False) or getattr(s, "fcy_state", 0))
+        kmh = (s.speed or 0.0) * 3.6
+        if kmh > self._vmax_cur:
+            self._vmax_cur = kmh
+            # aspiration : une voiture moins de ~60 m devant dans la ligne droite
+            me = next((c for c in (s.cars or []) if c.get("me")), None)
+            gap = 60.0 / s.track_len if s.track_len else 0.012
+            self._vmax_tow = bool(me) and any(
+                not c.get("me") and 0 < ((c.get("f", 0) - me.get("f", 0)) % 1.0) < gap for c in (s.cars or [])
+            )
+
+    def _end_vmax(self, s: Snapshot) -> None:
+        v, tow = self._vmax_cur, self._vmax_tow
+        clean = v > 50 and not self._in_pits and not self._vmax_flag and s.laps_done > 1
+        if v > 50 and not self._in_pits:
+            self.vmax_last = (round(v), tow)
+        if clean and not tow and len(self.vmax_refs) < 3:
+            self.vmax_refs.append(v)
+        self._vmax_cur, self._vmax_tow, self._vmax_flag = 0.0, False, False
+
+    def vmax_ref(self):
+        return round(sum(self.vmax_refs) / len(self.vmax_refs)) if len(self.vmax_refs) >= 2 else None
 
     def _lap_done(self, s: Snapshot, say) -> None:
         invalid, in_pits = self._invalid, self._in_pits

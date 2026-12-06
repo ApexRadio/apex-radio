@@ -24,34 +24,35 @@ sys.path.insert(0, str(Path(__file__).parent / "vendor"))
 WHEELS = ("AVG", "AVD", "ARG", "ARD")  # avant gauche, avant droit, arrière gauche, arrière droit
 
 
-TEAM_DRIVERS: list[str] = []      # pilotes du planning de relais (app.py), pour retrouver la voiture d'équipe
-TEAM_ON = False                   # planning des relais activé pour cette course (app.py)
+TEAM_DRIVERS: list[str] = []  # pilotes du planning de relais (app.py), pour retrouver la voiture d'équipe
+TEAM_ON = False  # planning des relais activé pour cette course (app.py)
 
 
 def _fold(t: str) -> str:
     import unicodedata
+
     t = unicodedata.normalize("NFD", (t or "").lower())
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
 
 
 @dataclass
 class Snapshot:
-    connected: bool = False          # le jeu est-il lancé
-    game: str = "lmu"                # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO) ou "ams2" (Automobilista 2)
-    on_track: bool = False           # le joueur est-il dans une voiture
+    connected: bool = False  # le jeu est-il lancé
+    game: str = "lmu"  # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO) ou "ams2" (Automobilista 2)
+    on_track: bool = False  # le joueur est-il dans une voiture
     track: str = ""
     car: str = ""
     car_class: str = ""
-    session: str = ""                # "course", "qualif", "essais", "warmup"
-    game_phase: int = 0              # 5 = vert, 6 = FCY/SC, 7 = arrêtée, 8 = terminée (le 1er a fini)
-    finish_status: int = 0           # pour TA voiture : 0 = en course, 1 = arrivée, 2 = abandon, 3 = disqualifié
-    time_left: float | None = None   # secondes restantes (course au temps)
-    max_laps: int | None = None      # course au nombre de tours
-    race_laps_known: int | None = None   # durée de la course du week-end donnée par le jeu dès les essais (iRacing)
+    session: str = ""  # "course", "qualif", "essais", "warmup"
+    game_phase: int = 0  # 5 = vert, 6 = FCY/SC, 7 = arrêtée, 8 = terminée (le 1er a fini)
+    finish_status: int = 0  # pour TA voiture : 0 = en course, 1 = arrivée, 2 = abandon, 3 = disqualifié
+    time_left: float | None = None  # secondes restantes (course au temps)
+    max_laps: int | None = None  # course au nombre de tours
+    race_laps_known: int | None = None  # durée de la course du week-end donnée par le jeu dès les essais (iRacing)
     race_min_known: int | None = None
     elapsed: float = 0.0
     laps_done: int = 0
-    lap_frac: float = 0.0            # progression dans le tour en cours (0..1)
+    lap_frac: float = 0.0  # progression dans le tour en cours (0..1)
     last_lap: float | None = None
     best_lap: float | None = None
     position: int = 0
@@ -59,60 +60,60 @@ class Snapshot:
     num_cars: int = 0
     gap_ahead: float | None = None
     gap_behind: float | None = None
-    fuel: float = 0.0                # litres
+    fuel: float = 0.0  # litres
     fuel_capacity: float = 0.0
-    energy: float | None = None      # énergie virtuelle 0..1 (Hypercar / LMGT3), None si absente
-    tyre_wear: list = field(default_factory=lambda: [1.0] * 4)   # 1.0 = neuf
-    tyre_temp: list = field(default_factory=lambda: [0.0] * 4)   # °C (couche intérieure de la gomme)
-    tyre_surface_temp: list = field(default_factory=lambda: [0.0] * 4)   # °C (surface, varie très vite)
-    tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)   # °C (carcasse, la plus stable)
-    tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)     # °C (couche intérieure de la gomme)
-    car_state: dict = field(default_factory=dict)   # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)
-    tyre_opt: float = 0.0                                        # température idéale des pneus (°C)
+    energy: float | None = None  # énergie virtuelle 0..1 (Hypercar / LMGT3), None si absente
+    tyre_wear: list = field(default_factory=lambda: [1.0] * 4)  # 1.0 = neuf
+    tyre_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
+    tyre_surface_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (surface, varie très vite)
+    tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (carcasse, la plus stable)
+    tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
+    car_state: dict = field(default_factory=dict)  # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)
+    tyre_opt: float = 0.0  # température idéale des pneus (°C)
     brake_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C
     tyre_pressure: list = field(default_factory=lambda: [0.0] * 4)  # kPa
     compound: str = ""
     wet_tyres: bool = False
     in_pits: bool = False
-    pit_state: int = 0               # 0 rien, 1 demandé, 2 entrée, 3 arrêté, 4 sortie
+    pit_state: int = 0  # 0 rien, 1 demandé, 2 entrée, 3 arrêté, 4 sortie
     pit_stops: int = 0
-    raining: float = 0.0             # 0..1
-    wetness: float = 0.0             # humidité moyenne de la piste 0..1
+    raining: float = 0.0  # 0..1
+    wetness: float = 0.0  # humidité moyenne de la piste 0..1
     air_temp: float = 0.0
     track_temp: float = 0.0
     yellow: bool = False
-    fcy_state: int = 0               # LMU : état du drapeau jaune général (2 stands fermés, 4 stands ouverts…)
-    yellow_sectors: list = field(default_factory=list)   # drapeaux jaunes locaux : numéros de secteur (1, 2, 3)
-    blue: bool = False               # drapeau bleu montré à ta voiture (plus rapide derrière qui va te doubler)
-    lap_invalid: bool = False        # tour en cours invalidé (limites de piste…)
-    sectors: list | None = None      # [S1, S2, S3] du dernier tour
-    ahead: dict | None = None        # voiture devant dans ta catégorie
-    behind: dict | None = None       # voiture derrière dans ta catégorie
+    fcy_state: int = 0  # LMU : état du drapeau jaune général (2 stands fermés, 4 stands ouverts…)
+    yellow_sectors: list = field(default_factory=list)  # drapeaux jaunes locaux : numéros de secteur (1, 2, 3)
+    blue: bool = False  # drapeau bleu montré à ta voiture (plus rapide derrière qui va te doubler)
+    lap_invalid: bool = False  # tour en cours invalidé (limites de piste…)
+    sectors: list | None = None  # [S1, S2, S3] du dernier tour
+    ahead: dict | None = None  # voiture devant dans ta catégorie
+    behind: dict | None = None  # voiture derrière dans ta catégorie
     cars: list = field(default_factory=list)  # toutes les voitures, pour la carte
     rivals: list = field(default_factory=list)  # les autres voitures de ta catégorie (place, cpos, gap, tours…)
-    session_code: int = 0            # code LMU de la session (0-13)
-    track_len: float = 0.0           # longueur du tour (m)
-    tl_steps: int = 0                # limites de piste : avertissements cumulés
-    tl_per_penalty: int = 0          # ... avant pénalité
-    tl_per_point: int = 1            # pas par point de limites de piste (pour parler en points)
-    dents: list = field(default_factory=lambda: [0] * 8)   # dégâts carrosserie (0, 1, 2) sur 8 zones
+    session_code: int = 0  # code LMU de la session (0-13)
+    track_len: float = 0.0  # longueur du tour (m)
+    tl_steps: int = 0  # limites de piste : avertissements cumulés
+    tl_per_penalty: int = 0  # ... avant pénalité
+    tl_per_point: int = 1  # pas par point de limites de piste (pour parler en points)
+    dents: list = field(default_factory=lambda: [0] * 8)  # dégâts carrosserie (0, 1, 2) sur 8 zones
     flat: list = field(default_factory=lambda: [False] * 4)
     wheel_off: list = field(default_factory=lambda: [False] * 4)
-    part_off: bool = False           # une pièce s'est détachée
-    repair: bool = False             # réparation conseillée au prochain arrêt (rempli par les alertes)
-    no_repair: bool = False          # le pilote a demandé de ne pas réparer
-    repair_all: bool = False         # mécanique touchée (suspension, roue) : « Tout réparer » plutôt que la carrosserie
-    gap_class_ahead: float | None = None    # écart (s) avec la voiture devant dans ta catégorie
+    part_off: bool = False  # une pièce s'est détachée
+    repair: bool = False  # réparation conseillée au prochain arrêt (rempli par les alertes)
+    no_repair: bool = False  # le pilote a demandé de ne pas réparer
+    repair_all: bool = False  # mécanique touchée (suspension, roue) : « Tout réparer » plutôt que la carrosserie
+    gap_class_ahead: float | None = None  # écart (s) avec la voiture devant dans ta catégorie
     gap_class_behind: float | None = None
     driver: str = ""
-    team: dict | None = None         # mode équipier : ta voiture d'équipe quand c'est un coéquipier qui roule
-    lap_time: float | None = None    # temps écoulé dans le tour en cours (s)
-    penalties: int = 0               # pénalités à purger (drive-through / stop-go)
-    pen_warning: bool = False        # avertissement de la direction de course (AC EVO : drapeau noir et blanc)
-    meatball: bool = False           # drapeau noir à rond orange : voiture trop abîmée (AC EVO)
-    cut_gain_ms: int = 0             # temps gagné en coupant, à rendre (AC EVO)
-    limiter: bool | None = None      # limiteur de vitesse des stands (None : pas de limiteur sur cette voiture)
-    speed: float = 0.0               # ta vitesse (m/s)
+    team: dict | None = None  # mode équipier : ta voiture d'équipe quand c'est un coéquipier qui roule
+    lap_time: float | None = None  # temps écoulé dans le tour en cours (s)
+    penalties: int = 0  # pénalités à purger (drive-through / stop-go)
+    pen_warning: bool = False  # avertissement de la direction de course (AC EVO : drapeau noir et blanc)
+    meatball: bool = False  # drapeau noir à rond orange : voiture trop abîmée (AC EVO)
+    cut_gain_ms: int = 0  # temps gagné en coupant, à rendre (AC EVO)
+    limiter: bool | None = None  # limiteur de vitesse des stands (None : pas de limiteur sur cette voiture)
+    speed: float = 0.0  # ta vitesse (m/s)
 
     @property
     def done(self) -> bool:
@@ -144,19 +145,32 @@ def dynamics_sample(tel, sc, info) -> dict:
         radius = (w.mStaticUndeflectedRadius or 33) / 100
         ratio.append((abs(w.mRotation) * radius - lg) / max(lg, 1.0))
     return {
-        "lap": sc.mTotalLaps, "f": (sc.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0,
-        "pits": bool(sc.mInPits), "speed": speed, "lat": tel.mLocalAccel.x,
-        "steer": tel.mUnfilteredSteering, "thr": tel.mUnfilteredThrottle, "brk": tel.mUnfilteredBrake,
-        "alpha": alpha, "ratio": ratio,
+        "lap": sc.mTotalLaps,
+        "f": (sc.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0,
+        "pits": bool(sc.mInPits),
+        "speed": speed,
+        "lat": tel.mLocalAccel.x,
+        "steer": tel.mUnfilteredSteering,
+        "thr": tel.mUnfilteredThrottle,
+        "brk": tel.mUnfilteredBrake,
+        "alpha": alpha,
+        "ratio": ratio,
         "temps": [[t - 273.15 for t in w.mTemperature] for w in tel.mWheels],
-        "opt": tel.mWheels[0].mOptimalTemp, "ride": [tel.mFrontRideHeight, tel.mRearRideHeight],
-        "tc": tel.mTC, "abs": tel.mABS, "bias": tel.mRearBrakeBias,
-        "tcslip": tel.mTCSlip, "tccut": tel.mTCCut, "map": tel.mMotorMap,
-        "farb": tel.mFrontAntiSway, "rarb": tel.mRearAntiSway,
+        "opt": tel.mWheels[0].mOptimalTemp,
+        "ride": [tel.mFrontRideHeight, tel.mRearRideHeight],
+        "tc": tel.mTC,
+        "abs": tel.mABS,
+        "bias": tel.mRearBrakeBias,
+        "tcslip": tel.mTCSlip,
+        "tccut": tel.mTCCut,
+        "map": tel.mMotorMap,
+        "farb": tel.mFrontAntiSway,
+        "rarb": tel.mRearAntiSway,
         "btemp": [w.mBrakeTemp - 273.15 for w in tel.mWheels],
-        "eng": [float(tel.mEngineWaterTemp), float(tel.mEngineOilTemp)],     # °C (eau, huile)
+        "eng": [float(tel.mEngineWaterTemp), float(tel.mEngineOilTemp)],  # °C (eau, huile)
         # trajectoire : position sur la largeur de la piste et roues sur un vibreur (conseils de ligne)
-        "pl": sc.mPathLateral, "edge": sc.mTrackEdge,
+        "pl": sc.mPathLateral,
+        "edge": sc.mTrackEdge,
         "curb": sum(1 for w in tel.mWheels if int(w.mSurfaceType) == 5),
     }
 
@@ -189,7 +203,7 @@ class LMUSource:
         self._fast = lmu_mmap.MMapControl(lmu_data.LMUConstants.LMU_SHARED_MEMORY_FILE, lmu_data.LMUObjectOut)
         self._fast.create(1)
         self._player_sc = 0
-        self._alive_t = 0.0   # dernière fois où l'interface web de LMU (port 6397) a répondu
+        self._alive_t = 0.0  # dernière fois où l'interface web de LMU (port 6397) a répondu
         self._probe_t = 0.0
         self._last_et = None  # temps de séance : s'il avance, le jeu tourne
 
@@ -199,12 +213,13 @@ class LMUSource:
         now = time.time()
         if et is not None and et != self._last_et:
             if self._last_et is not None:
-                self._alive_t = now   # secours si le port est bloqué : la séance avance
+                self._alive_t = now  # secours si le port est bloqué : la séance avance
             self._last_et = et
         if now - self._probe_t > 3:
             self._probe_t = now
             try:
                 import socket
+
                 socket.create_connection(("127.0.0.1", 6397), timeout=0.3).close()
                 self._alive_t = now
             except OSError:
@@ -245,13 +260,14 @@ class LMUSource:
         return {"me": (me.mPos.x, me.mPos.z), "others": others, "t": me.mElapsedTime}
 
     # ------------------------------------------------------------ mode équipier
-    _team_car = None          # nom de la voiture d'équipe (tel que LMU l'écrit, avec le numéro)
+    _team_car = None  # nom de la voiture d'équipe (tel que LMU l'écrit, avec le numéro)
 
     def _remember_team_car(self, vehicle: str, track: str) -> None:
         if vehicle and vehicle != self._team_car:
             self._team_car = vehicle
             try:
                 from paths import DATA
+
                 (DATA / "equipe.json").write_text(json.dumps({"vehicle": vehicle, "track": track, "t": time.time()}), encoding="utf-8")
             except Exception:
                 pass
@@ -281,6 +297,7 @@ class LMUSource:
         if self._team_car is None:
             try:
                 from paths import DATA
+
                 j = json.loads((DATA / "equipe.json").read_text(encoding="utf-8"))
                 # la voiture d'équipe retenue ne vaut que pour CETTE course : même circuit et notée il y a moins de 30 h.
                 # Avant, celle d'une course précédente restait, et si un autre joueur avait ce nom de voiture,
@@ -295,15 +312,16 @@ class LMUSource:
             # d'abord les noms du planning des relais : c'est ce que le pilote a indiqué lui-même
             def words(x):
                 return {w for w in re.split(r"[^a-z0-9]+", _fold(x)) if len(w) >= 3}
+
             mates = [words(x) for x in TEAM_DRIVERS]
             hits = [v for v in vs if _txt(v.mDriverName) != me and any(m & words(_txt(v.mDriverName)) for m in mates if m)]
-            if len(hits) > 1 and self._team_car:          # deux pilotes au nom proche : la voiture d'équipe départage
+            if len(hits) > 1 and self._team_car:  # deux pilotes au nom proche : la voiture d'équipe départage
                 hits = [v for v in hits if _txt(v.mVehicleName) == self._team_car] or hits
             car = hits[0] if hits else None
         if car is None:
             car = next((v for v in vs if self._team_car and _txt(v.mVehicleName) == self._team_car), None)
         if car is None or (getattr(self, "_me_name", "") and _txt(car.mDriverName) == self._me_name):
-            return None              # personne d'autre au volant (c'est toi, au garage ou en spectateur)
+            return None  # personne d'autre au volant (c'est toi, au garage ou en spectateur)
         if not getattr(self, "_team_logged", False) or self._team_logged != _txt(car.mDriverName):
             self._team_logged = _txt(car.mDriverName)
             print(f"  Mode équipier : {self._team_logged} roule ({_txt(car.mVehicleName)}, P{car.mPlace})")
@@ -320,11 +338,19 @@ class LMUSource:
         ahead = same[k - 1] if k > 0 else None
         behind = same[k + 1] if k + 1 < len(same) else None
         return {
-            "driver": _txt(car.mDriverName), "car": _txt(car.mVehicleName), "track": _txt(info.mTrackName),
-            "session": _session_name(info.mSession), "place": car.mPlace, "cpos": k + 1, "class": _txt(cls),
-            "laps": car.mTotalLaps, "last": car.mLastLapTime if car.mLastLapTime > 0 else None,
-            "best": car.mBestLapTime if car.mBestLapTime > 0 else None, "pits": bool(car.mInPits),
-            "stops": car.mNumPitstops, "penalties": car.mNumPenalties,
+            "driver": _txt(car.mDriverName),
+            "car": _txt(car.mVehicleName),
+            "track": _txt(info.mTrackName),
+            "session": _session_name(info.mSession),
+            "place": car.mPlace,
+            "cpos": k + 1,
+            "class": _txt(cls),
+            "laps": car.mTotalLaps,
+            "last": car.mLastLapTime if car.mLastLapTime > 0 else None,
+            "best": car.mBestLapTime if car.mBestLapTime > 0 else None,
+            "pits": bool(car.mInPits),
+            "stops": car.mNumPitstops,
+            "penalties": car.mNumPenalties,
             "time_left": max(0.0, info.mEndET - info.mCurrentET) if info.mEndET > 0 else None,
             "ahead": {"name": _txt(ahead.mDriverName), "cpos": k, "gap": gap(ahead, car)} if ahead else None,
             "behind": {"name": _txt(behind.mDriverName), "cpos": k + 2, "gap": gap(car, behind)} if behind else None,
@@ -382,14 +408,14 @@ class LMUSource:
         # position dans la catégorie
         cls = sc.mVehicleClass
         s.class_position = 1 + sum(
-            1 for i in range(n)
-            if d.scoring.vehScoringInfo[i].mVehicleClass == cls and d.scoring.vehScoringInfo[i].mPlace < sc.mPlace
+            1 for i in range(n) if d.scoring.vehScoringInfo[i].mVehicleClass == cls and d.scoring.vehScoringInfo[i].mPlace < sc.mPlace
         )
 
         s.lap_invalid = bool(tel.mLapInvalidated)
         s.sectors = split_sectors(sc.mLastSector1, sc.mLastSector2, sc.mLastLapTime)
-        same = sorted((d.scoring.vehScoringInfo[i] for i in range(n)
-                       if d.scoring.vehScoringInfo[i].mVehicleClass == cls), key=lambda v: v.mPlace)
+        same = sorted(
+            (d.scoring.vehScoringInfo[i] for i in range(n) if d.scoring.vehScoringInfo[i].mVehicleClass == cls), key=lambda v: v.mPlace
+        )
         me = next((k for k, v in enumerate(same) if v.mIsPlayer), None)
 
         def gap(a, b):
@@ -399,10 +425,15 @@ class LMUSource:
             return g if g > 0 else None
 
         def other(v):
-            return {"name": _txt(v.mDriverName), "car": _txt(v.mVehicleName), "laps": v.mTotalLaps, "place": v.mPlace,
-                    "last_lap": v.mLastLapTime if v.mLastLapTime > 0 else None,
-                    "sectors": split_sectors(v.mLastSector1, v.mLastSector2, v.mLastLapTime),
-                    "in_pits": bool(v.mInPits)}
+            return {
+                "name": _txt(v.mDriverName),
+                "car": _txt(v.mVehicleName),
+                "laps": v.mTotalLaps,
+                "place": v.mPlace,
+                "last_lap": v.mLastLapTime if v.mLastLapTime > 0 else None,
+                "sectors": split_sectors(v.mLastSector1, v.mLastSector2, v.mLastLapTime),
+                "in_pits": bool(v.mInPits),
+            }
 
         # toute ta catégorie, pour les questions sur une position précise (« où est P6 ? »)
         if me is not None:
@@ -412,7 +443,7 @@ class LMUSource:
                 o = other(v)
                 o["cpos"] = k + 1
                 g = gap(v, sc) if k < me else gap(sc, v)
-                o["gap"] = (g if k < me else -g) if g is not None else None   # > 0 : devant toi
+                o["gap"] = (g if k < me else -g) if g is not None else None  # > 0 : devant toi
                 o["best"] = v.mBestLapTime if v.mBestLapTime > 0 else None
                 s.rivals.append(o)
         if me is not None:
@@ -432,19 +463,29 @@ class LMUSource:
             c = _txt(v.mVehicleClass)
             if c not in classes:
                 classes.append(c)
-            spd = math.sqrt(v.mLocalVel.x ** 2 + v.mLocalVel.y ** 2 + v.mLocalVel.z ** 2)
+            spd = math.sqrt(v.mLocalVel.x**2 + v.mLocalVel.y**2 + v.mLocalVel.z**2)
             edge = abs(v.mTrackEdge)
-            s.cars.append({
-                "x": v.mPos.x, "z": v.mPos.z, "id": v.mID, "spd": spd,
-                "off": edge > 2 and abs(v.mPathLateral) > edge + 1.5,
-                "f": (v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0,
-                "s": sector_index(v.mSector), "c": classes.index(c), "cls": c, "p": v.mPlace,
-                "me": bool(v.mIsPlayer), "pits": bool(v.mInPits),
-                "rel": "ahead" if v.mID == ahead_id else "behind" if v.mID == behind_id else "",
-                "best": v.mBestLapTime if v.mBestLapTime > 0 else None, "name": _txt(v.mDriverName),
-                "dnf": int(v.mFinishStatus) in (2, 3),     # abandon / disqualifié
-                "laps": v.mTotalLaps + ((v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0),
-            })
+            s.cars.append(
+                {
+                    "x": v.mPos.x,
+                    "z": v.mPos.z,
+                    "id": v.mID,
+                    "spd": spd,
+                    "off": edge > 2 and abs(v.mPathLateral) > edge + 1.5,
+                    "f": (v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0,
+                    "s": sector_index(v.mSector),
+                    "c": classes.index(c),
+                    "cls": c,
+                    "p": v.mPlace,
+                    "me": bool(v.mIsPlayer),
+                    "pits": bool(v.mInPits),
+                    "rel": "ahead" if v.mID == ahead_id else "behind" if v.mID == behind_id else "",
+                    "best": v.mBestLapTime if v.mBestLapTime > 0 else None,
+                    "name": _txt(v.mDriverName),
+                    "dnf": int(v.mFinishStatus) in (2, 3),  # abandon / disqualifié
+                    "laps": v.mTotalLaps + ((v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0),
+                }
+            )
         s.session_code = info.mSession
         s.track_len = info.mLapDist
         s.tl_steps = tel.mTrackLimitsSteps
@@ -464,15 +505,26 @@ class LMUSource:
         s.gap_behind = tel.mTimeGapCarBehind if tel.mTimeGapCarBehind > 0 else None
 
         s.limiter = bool(tel.mSpeedLimiter) if getattr(tel, "mSpeedLimiterAvailable", 1) else None
-        s.speed = math.sqrt(tel.mLocalVel.x ** 2 + tel.mLocalVel.y ** 2 + tel.mLocalVel.z ** 2)
+        s.speed = math.sqrt(tel.mLocalVel.x**2 + tel.mLocalVel.y**2 + tel.mLocalVel.z**2)
 
         s.fuel = tel.mFuel
         try:
-            s.car_state = {"lights": bool(tel.mHeadlights), "ign": int(tel.mIgnitionStarter), "rpm": int(tel.mEngineRPM), "limiter": bool(tel.mSpeedLimiter),
-                     "wipers": int(tel.mWiperState), "tc": int(tel.mTC), "tc_max": int(tel.mTCMax),
-                     "tcslip": int(tel.mTCSlip), "tccut": int(tel.mTCCut), "abs": int(tel.mABS), "abs_max": int(tel.mABSMax),
-                     "map": int(tel.mMotorMap), "map_max": int(tel.mMotorMapMax),
-                     "bias": round(100 * (1 - tel.mRearBrakeBias), 1) if 0 < tel.mRearBrakeBias < 1 else None}
+            s.car_state = {
+                "lights": bool(tel.mHeadlights),
+                "ign": int(tel.mIgnitionStarter),
+                "rpm": int(tel.mEngineRPM),
+                "limiter": bool(tel.mSpeedLimiter),
+                "wipers": int(tel.mWiperState),
+                "tc": int(tel.mTC),
+                "tc_max": int(tel.mTCMax),
+                "tcslip": int(tel.mTCSlip),
+                "tccut": int(tel.mTCCut),
+                "abs": int(tel.mABS),
+                "abs_max": int(tel.mABSMax),
+                "map": int(tel.mMotorMap),
+                "map_max": int(tel.mMotorMapMax),
+                "bias": round(100 * (1 - tel.mRearBrakeBias), 1) if 0 < tel.mRearBrakeBias < 1 else None,
+            }
         except (AttributeError, ValueError):
             s.car_state = {}
         s.fuel_capacity = tel.mFuelCapacity
@@ -493,7 +545,7 @@ class LMUSource:
         s.tyre_inner_temp = inner
         s.tyre_pressure = [w[i].mPressure for i in range(4)]
         s.tyre_opt = float(w[0].mOptimalTemp)
-        s.brake_temp = [float(w[i].mBrakeTemp) - 273.15 for i in range(4)]   # LMU donne des kelvins, comme les pneus
+        s.brake_temp = [float(w[i].mBrakeTemp) - 273.15 for i in range(4)]  # LMU donne des kelvins, comme les pneus
         s.compound = _txt(tel.mFrontTireCompoundName)
         name = s.compound.lower()
         s.wet_tyres = any(k in name for k in ("wet", "rain", "pluie", "inter"))
@@ -512,7 +564,7 @@ class LMUSource:
         if y > 127:
             y -= 256
         s.yellow = 1 <= y <= 6 or s.game_phase == 6
-        s.fcy_state = y   # 2 = stands fermés, 3 = voie des stands ouverte aux leaders, 4 = stands ouverts
+        s.fcy_state = y  # 2 = stands fermés, 3 = voie des stands ouverte aux leaders, 4 = stands ouverts
         # jaunes locaux par secteur. L'ordre des cases n'est pas documenté : on pensait « comme mSector »
         # (case 0 = secteur 3), mais un pilote sorti au secteur 1 s'est entendu dire « jaune secteur 3 ».
         # On part donc de l'ordre direct (case 0 = secteur 1) et on vérifie à chaque nouveau jaune avec les
@@ -527,8 +579,10 @@ class LMUSource:
                     ok_d, ok_r = i in slow, sector_index(i) in slow
                     if ok_d != ok_r:
                         votes["direct" if ok_d else "decale"] += 1
-                        print(f"  Drapeaux de secteur : case {i}, voitures lentes au secteur "
-                              f"{sorted(x + 1 for x in slow)} -> ordre {'direct' if ok_d else 'décalé'} ({votes})")
+                        print(
+                            f"  Drapeaux de secteur : case {i}, voitures lentes au secteur "
+                            f"{sorted(x + 1 for x in slow)} -> ordre {'direct' if ok_d else 'décalé'} ({votes})"
+                        )
             order = (lambda i: sector_index(i)) if votes["decale"] > votes["direct"] else (lambda i: i)
             s.yellow_sectors = sorted(order(i) + 1 for i, v in enumerate(raw) if v == 1)
             if raw != old:
@@ -548,6 +602,7 @@ class AutoSource:
     def __init__(self) -> None:
         from acevo import ACEvoSource
         from ams2 import AMS2Source
+
         self.lmu = LMUSource()
         self.acevo = ACEvoSource()
         self.ams2 = AMS2Source()
@@ -571,7 +626,7 @@ class AutoSource:
                 self.cur = new
         return self.cur
 
-    STALE_S = 6.0      # s sans que le temps de séance avance (en piste) = données figées
+    STALE_S = 6.0  # s sans que le temps de séance avance (en piste) = données figées
 
     def read(self) -> Snapshot:
         s = self._pick().read()
@@ -630,8 +685,8 @@ class DemoSource:
     l'ingénieur annonce "box".
     """
 
-    SPEED = 10.0       # 1 seconde réelle = 10 secondes de course
-    LAP = 98.0         # temps au tour de base (s)
+    SPEED = 10.0  # 1 seconde réelle = 10 secondes de course
+    LAP = 98.0  # temps au tour de base (s)
 
     def __init__(self) -> None:
         self.t0 = time.monotonic()
@@ -692,13 +747,13 @@ class DemoSource:
         x2, z2 = demo_track(f + 0.001)
         n = math.hypot(x2 - x, z2 - z) or 1
         fx, fz = (x2 - x) / n, (z2 - z) / n
-        lx, lz = -fz, fx                     # vecteur "gauche"
+        lx, lz = -fz, fx  # vecteur "gauche"
         others = []
         cyc = et % 60
-        if 10 < cyc < 25:                    # voiture à gauche qui remonte puis repart
+        if 10 < cyc < 25:  # voiture à gauche qui remonte puis repart
             along = (cyc - 17.5) * 1.2
             others.append((x + lx * 2.8 + fx * along, z + lz * 2.8 + fz * along))
-        if 35 < cyc < 45:                    # voiture à droite
+        if 35 < cyc < 45:  # voiture à droite
             along = (cyc - 40) * 1.5
             others.append((x - lx * 2.8 + fx * along, z - lz * 2.8 + fz * along))
         return {"me": (x, z), "others": others, "t": et}
@@ -706,9 +761,26 @@ class DemoSource:
     def fast_sample(self) -> dict | None:
         et = (time.monotonic() - self.t0) * self.SPEED
         if self.pit_until is not None:
-            return {"lap": self.laps, "f": 0.0, "pits": True, "speed": 15, "lat": 0, "steer": 0, "thr": 0.2,
-                    "brk": 0, "alpha": [0.0] * 4, "ratio": [0.0] * 4, "temps": [[80] * 3] * 4, "opt": 85,
-                    "ride": [0.03, 0.05], "tc": 3, "abs": 2, "bias": 0.44, "farb": 4, "rarb": 3}
+            return {
+                "lap": self.laps,
+                "f": 0.0,
+                "pits": True,
+                "speed": 15,
+                "lat": 0,
+                "steer": 0,
+                "thr": 0.2,
+                "brk": 0,
+                "alpha": [0.0] * 4,
+                "ratio": [0.0] * 4,
+                "temps": [[80] * 3] * 4,
+                "opt": 85,
+                "ride": [0.03, 0.05],
+                "tc": 3,
+                "abs": 2,
+                "bias": 0.44,
+                "farb": 4,
+                "rarb": 3,
+            }
         f = min(0.999, (et - self.lap_start) / self.lap_time)
         # courbure du tracé de démo -> virages
         x0, z0 = demo_track(f - 0.003)
@@ -737,9 +809,26 @@ class DemoSource:
                     a[2] = a[3] = 0.13
                     ratio[2] = ratio[3] = 0.2
         hot = [[84, 90, 97], [97, 90, 84], [88, 89, 88], [88, 89, 88]]  # avant : trop de carrossage
-        return {"lap": self.laps, "f": f, "pits": False, "speed": speed, "lat": lat, "steer": 0.2 if cornering else 0,
-                "thr": thr, "brk": brk, "alpha": a, "ratio": ratio, "temps": hot, "opt": 85,
-                "ride": [0.03, 0.05], "tc": 3, "abs": 2, "bias": 0.44, "farb": 4, "rarb": 3}
+        return {
+            "lap": self.laps,
+            "f": f,
+            "pits": False,
+            "speed": speed,
+            "lat": lat,
+            "steer": 0.2 if cornering else 0,
+            "thr": thr,
+            "brk": brk,
+            "alpha": a,
+            "ratio": ratio,
+            "temps": hot,
+            "opt": 85,
+            "ride": [0.03, 0.05],
+            "tc": 3,
+            "abs": 2,
+            "bias": 0.44,
+            "farb": 4,
+            "rarb": 3,
+        }
 
     def read(self) -> Snapshot:
         et = (time.monotonic() - self.t0) * self.SPEED
@@ -804,7 +893,7 @@ class DemoSource:
         s.energy = max(0.0, self.energy)
         s.tyre_wear = [max(0.0, w) for w in self.wear]
         s.tyre_temp = [86, 88, 82, 83] if not rain else [70, 71, 68, 68]
-        warm = min(1.0, et / 90)        # démo : pneus et freins froids au départ, chauds au bout d'1 min 30
+        warm = min(1.0, et / 90)  # démo : pneus et freins froids au départ, chauds au bout d'1 min 30
         s.tyre_temp = [40 + (t - 40) * warm for t in s.tyre_temp]
         s.tyre_opt = 88.0
         s.brake_temp = [120 + 380 * warm] * 2 + [100 + 300 * warm] * 2
@@ -820,9 +909,25 @@ class DemoSource:
         s.sectors = self.my_sec
         my_total = self.laps + (0.0 if self.pit_until is not None else min(1.0, lap_frac))
         mx, mz = demo_track(my_total % 1)
-        s.cars = [{"x": mx, "z": mz, "f": my_total % 1, "s": min(2, int((my_total % 1) * 3)), "c": 0,
-                   "cls": "Hypercar", "p": self.pos, "me": True, "pits": s.in_pits, "rel": "", "id": 1, "spd": 60, "off": False,
-                   "best": self.best_lap, "name": "Toi"}]
+        s.cars = [
+            {
+                "x": mx,
+                "z": mz,
+                "f": my_total % 1,
+                "s": min(2, int((my_total % 1) * 3)),
+                "c": 0,
+                "cls": "Hypercar",
+                "p": self.pos,
+                "me": True,
+                "pits": s.in_pits,
+                "rel": "",
+                "id": 1,
+                "spd": 60,
+                "off": False,
+                "best": self.best_lap,
+                "name": "Toi",
+            }
+        ]
         hyper = sorted([o for o in self.others if o[0] == "Hypercar"], key=lambda o: -o[1])
         for i, (cls, off, spd) in enumerate(self.others):
             tot = (et / self.LAP) * spd + off
@@ -831,10 +936,25 @@ class DemoSource:
             rel = "ahead" if (cls, off, spd) == hyper[0] else "behind" if (cls, off, spd) == hyper[-1] else ""
             # démo : de temps en temps une voiture part à la faute pendant ~3 s de course
             off = int(et / 45) % len(self.others) == i and (et % 45) < 12
-            s.cars.append({"x": x, "z": z, "f": f, "s": min(2, int(f * 3)), "c": 0 if cls == "Hypercar" else 1,
-                           "cls": cls, "p": i + 1, "me": False, "pits": False, "rel": rel,
-                           "id": 100 + i, "spd": 8 if off else 60, "off": off,
-                           "best": self.LAP if cls == "Hypercar" else self.LAP * 1.1, "name": f"Pilote {i + 1}"})
+            s.cars.append(
+                {
+                    "x": x,
+                    "z": z,
+                    "f": f,
+                    "s": min(2, int(f * 3)),
+                    "c": 0 if cls == "Hypercar" else 1,
+                    "cls": cls,
+                    "p": i + 1,
+                    "me": False,
+                    "pits": False,
+                    "rel": rel,
+                    "id": 100 + i,
+                    "spd": 8 if off else 60,
+                    "off": off,
+                    "best": self.LAP if cls == "Hypercar" else self.LAP * 1.1,
+                    "name": f"Pilote {i + 1}",
+                }
+            )
         # démo : données pour les alertes
         s.session_code, s.track_len, s.driver = 10, 5200.0, "Toi"
         s.tl_per_penalty = 4
@@ -844,15 +964,24 @@ class DemoSource:
         s.gap_class_behind = max(0.4, 2.1 - et / 900)
         s.lap_invalid = self.invalid and lap_frac > 0.5
         s.lap_time = None if s.in_pits else et - self.lap_start
-        s.penalties = 1 if 900 < et < 1150 else 0     # démo : une pénalité à purger
-        if 1300 < et < 1400:                          # démo : la voiture devant rentre au stand
+        s.penalties = 1 if 900 < et < 1150 else 0  # démo : une pénalité à purger
+        if 1300 < et < 1400:  # démo : la voiture devant rentre au stand
             self.rivals["ahead"][2] = None
         for key in ("ahead", "behind"):
             name, _, sec = self.rivals[key]
-            setattr(s, key, {"name": name, "car": "Hypercar démo", "laps": self.laps,
-                             "in_pits": key == "ahead" and 1300 < et < 1400,
-                             "place": max(1, self.pos - 1) if key == "ahead" else self.pos + 1,
-                             "last_lap": sum(sec) if sec else None, "sectors": sec})
+            setattr(
+                s,
+                key,
+                {
+                    "name": name,
+                    "car": "Hypercar démo",
+                    "laps": self.laps,
+                    "in_pits": key == "ahead" and 1300 < et < 1400,
+                    "place": max(1, self.pos - 1) if key == "ahead" else self.pos + 1,
+                    "last_lap": sum(sec) if sec else None,
+                    "sectors": sec,
+                },
+            )
         if s.time_left <= 0:
             s.game_phase = 8
             s.finish_status = 1

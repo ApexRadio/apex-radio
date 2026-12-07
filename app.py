@@ -176,8 +176,8 @@ class State:
             return
         reply = phrases.dress(raw, answer=True)
         if self.eng is not None:
-            self.eng.radio.appendleft({"t": self.snap.elapsed, "text": f"Toi : {text}", "urgent": False, "me": True})
-            self.eng.radio.appendleft({"t": self.snap.elapsed, "text": reply, "urgent": False})
+            self.eng.radio.appendleft({"t": self.snap.elapsed, "text": f"Toi : {text}", "urgent": False, "me": True, "w": _t.time()})
+            self.eng.radio.appendleft({"t": self.snap.elapsed, "text": reply, "urgent": False, "w": _t.time()})
         print(f"  [ingé] {reply}")
         self.voice.say(reply, urgent=True)
 
@@ -805,6 +805,13 @@ def make_handler(state: State):
             elif self.path.startswith("/api/sd"):
                 # état résumé pour le plugin Stream Deck (léger, interrogé chaque seconde)
                 body, ctype = json.dumps(sd_state(state), default=lambda o: None).encode(), "application/json"
+            elif self.path.split("?")[0] == "/ov":  # overlays en jeu (petites fenêtres au-dessus du jeu)
+                body, ctype = (HERE / "ui" / "ov.html").read_bytes(), "text/html; charset=utf-8"
+            elif self.path.startswith("/api/overlays"):
+                ov = getattr(state, "ov", None)
+                body, ctype = json.dumps(ov.ui() if ov else {}).encode(), "application/json"
+            elif self.path.startswith("/api/ov"):
+                body, ctype = json.dumps(ov_data(state), default=lambda o: None).encode(), "application/json"
             elif self.path.startswith("/api/state"):
                 with state.lock:
                     body = state.payload
@@ -866,6 +873,20 @@ def make_handler(state: State):
                 v.say(L("Radio en français.", "Radio in English."))
             elif self.path == "/api/voice/quiet":
                 state.toggle_quiet()
+            elif self.path.startswith("/api/overlays") and getattr(state, "ov", None):
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}") if n else {}
+                ov = state.ov
+                res = (
+                    ov.toggle_move() if self.path.endswith("/move") else ov.toggle_hidden() if self.path.endswith("/hide") else ov.set(req)
+                )
+                body = json.dumps(res).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             elif self.path == "/api/relais/export":
                 import relais
 
@@ -1729,6 +1750,24 @@ def send_journal() -> dict:
     return {"ok": True, "clip": clip, "path": str(dst)}
 
 
+def ov_data(state) -> dict:
+    """Données des overlays en jeu (/api/ov), tirées du dernier état envoyé au tableau de bord."""
+    import overlays
+    from types import SimpleNamespace
+
+    with state.lock:
+        raw = state.payload
+    try:
+        d = json.loads(raw or b"{}")
+    except ValueError:
+        d = {}
+    ov = getattr(state, "ov", None)
+    cfg = ov.cfg if ov else overlays.DEFAULT
+    out = overlays.data(SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg)
+    out.update({"moving": bool(ov and ov.moving), "accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+    return out
+
+
 def main() -> None:
     global PHONE_URL, PORT
     # une 2e fenêtre lancée pendant qu'Apex tourne ne doit pas effacer le journal de celui qui tourne
@@ -1806,6 +1845,16 @@ def main() -> None:
     if tray_ok:
         state.tray = tray
         tray.run(detached=True)  # icône près de l'horloge, à côté de la fenêtre
+    import overlays
+
+    def _save_ov(c: dict) -> None:
+        state.radio.cfg["overlays"] = c
+        save_config(state.radio.cfg)
+
+    state.ov = overlays.Overlays(
+        url, state.radio.cfg.get("overlays"), _save_ov, lambda: (state.snap, list(state.eng.radio) if state.eng else [])
+    )
+    desktop.ON_SHOWN.append(state.ov.start)  # overlays : une fois la fenêtre Apex ouverte (boucle pywebview lancée)
     win = desktop.AppWindow(url, hide_on_close=tray_ok, on_hidden=tray.hint if tray_ok else None)
     if not args.no_browser and win.available():
         try:

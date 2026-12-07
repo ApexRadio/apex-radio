@@ -10,6 +10,7 @@ Moteur de stratégie : transforme les données de course en décisions d'ingéni
 from __future__ import annotations
 
 import math
+import time
 import statistics
 from collections import deque
 from dataclasses import dataclass
@@ -124,7 +125,7 @@ class Engineer:
                 return
             self._said.add(key)
         text = dress(text, urgent=urgent)
-        self.radio.appendleft({"t": elapsed, "text": text, "urgent": urgent})
+        self.radio.appendleft({"t": elapsed, "text": text, "urgent": urgent, "w": time.time()})
         if self.on_say:
             self.on_say(text, urgent)
 

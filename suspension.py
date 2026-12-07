@@ -32,7 +32,7 @@ class SuspLog:
         self.shocks = 0
         self.shocks_curb = 0
         self._in_shock = False
-        self.df = {"slow": [0.0, 0.0, 0], "fast": [0.0, 0.0, 0]}  # appui avant, arrière, nb
+        self.df = {"lent": [0.0, 0.0, 0], "rapide": [0.0, 0.0, 0]}  # appui avant, arrière, nb
 
     def feed(self, m: dict | None) -> None:
         if not m:
@@ -70,7 +70,7 @@ class SuspLog:
         self._in_shock = big
         dfa = m.get("dfa")
         if dfa and sp > 0:
-            k = "fast" if sp >= FAST else "slow" if sp <= SLOW else None
+            k = "rapide" if sp >= FAST else "lent" if sp <= SLOW else None
             if k:
                 b = self.df[k]
                 b[0] += dfa[0]
@@ -96,8 +96,7 @@ class SuspLog:
             f"{n} {lo * 1000:.0f}/{hi * 1000:.0f}" for n, (lo, hi) in zip(("AVG", "AVD", "ARG", "ARD"), self.defl) if lo is not None
         )
         share = []
-        for k, lbl in (("slow", "lent"), ("fast", "rapide")):
-            f, r, n = self.df[k]
+        for lbl, (f, r, n) in self.df.items():
             if n > 20 and f + r > 0:
                 share.append(f"{lbl} {100 * f / (f + r):.0f} %")
         self.out(

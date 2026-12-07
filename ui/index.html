@@ -531,6 +531,16 @@
 <div class="setrow"><span data-en="Show lap times">Afficher les chronos</span><div class="setctl"><input type="checkbox" id="lay_chrono" checked></div></div>
 <div class="setrow"><span data-en="Show driving notes under the map">Remarques de pilotage sous le circuit</span><div class="setctl"><input type="checkbox" id="lay_behav" checked></div></div></div>
     </section>
+    <section class="setsec" id="igsec"><h2>🖥️ <span data-en="In-game overlays">Overlays en jeu</span></h2>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.">Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.</div>
+      <div class="setrow"><label for="ig_radio" data-en="Apex radio: the last sentence as text">Radio Apex : la dernière phrase en texte</label><div class="setctl"><input type="checkbox" id="ig_radio"></div></div>
+      <div class="setrow"><label for="ig_delta" data-en="Delta to best lap and lap times">Delta au meilleur tour et chronos</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
+      <div class="setrow"><label for="ig_scale" data-en="Size">Taille</label><div class="setctl"><input type="range" id="ig_scale" min="0.7" max="1.6" step="0.1" aria-label="Taille"></div></div>
+      <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
+      <div class="setrow"><span data-en="Radio sentence stays">La phrase reste affichée</span><div class="setctl"><select id="ig_hold" aria-label="Durée" style="max-width:none;border:0;padding:2px 4px"><option value="6" data-en="6 seconds">6 secondes</option><option value="10" data-en="10 seconds">10 secondes</option><option value="20" data-en="20 seconds">20 secondes</option><option value="0" data-en="Always (last sentence)">Toujours (la dernière)</option></select></div></div>
+      <div class="setrow"><label for="ig_track" data-en="Only when I'm on track">Seulement quand je suis en piste</label><div class="setctl"><input type="checkbox" id="ig_track"></div></div>
+      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Move mode">Mode déplacer</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
+    </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="setrow"><span data-en="Pit menu (LMU)">Menu des stands (LMU)</span><div class="setctl"><select id="pitmode" aria-label="Menu des stands" style="max-width:none;border:0;padding:2px 4px"><option value="auto" data-en="Auto">Auto</option><option value="demande" data-en="On request">À la demande</option><option value="off" data-en="Off">Off</option></select></div></div>
@@ -1519,6 +1529,27 @@ $("wscreate").onclick = async () => {
 tick();
 </script>
 <script>
+// ---- overlays en jeu
+async function igLoad(post) {
+  try {
+    const r = post ? await fetch("/api/overlays" + (post.path || ""), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(post.body || {}) })
+                   : await fetch("/api/overlays");
+    const c = await r.json();
+    if (!c || c.scale == null) return;
+    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_track").checked = !!c.track_only;
+    $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha; $("ig_hold").value = String(c.hold);
+    $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Mode déplacer", "Move mode");
+    $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
+    $("ig_msg").textContent = !c.available ? T("Disponible dans la fenêtre Apex Radio (Windows).", "Available in the Apex Radio window (Windows).")
+      : c.moving ? T("Glisse chaque bloc à la souris, puis clique sur « Fini ».", "Drag each block with the mouse, then click « Done ».") : "";
+  } catch (e) { /* ancienne version */ }
+}
+const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, track_only: $("ig_track").checked,
+  scale: +$("ig_scale").value, alpha: +$("ig_alpha").value, hold: +$("ig_hold").value } });
+["ig_radio", "ig_delta", "ig_track", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
+$("ig_move").onclick = () => igLoad({ path: "/move" });
+$("ig_hide").onclick = () => igLoad({ path: "/hide" });
+igLoad();
 $("logsend").onclick = async () => {
   const m = $("logmsg"); m.textContent = "…";
   try {

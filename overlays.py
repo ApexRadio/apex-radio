@@ -1,0 +1,312 @@
+"""
+Overlays en jeu (fiche 6, étape 1) : de petites fenêtres posées au-dessus du jeu.
+
+- « radio » : la dernière phrase d'Apex en texte, quelques secondes ;
+- « delta » : l'écart au meilleur tour, avec le tour en cours, le meilleur et le dernier.
+
+Chaque bloc est une fenêtre pywebview sans bordure, toujours au-dessus, qui affiche une petite page du tableau de bord
+local (/ov?b=radio). Sous Windows, on la rend semi-transparente, « traversable » par la souris (les clics vont au jeu)
+et sans prise de focus (le jeu garde le clavier). LMU doit être en fenêtré sans bordure.
+
+Hors Windows (CI, tests) : seule la partie données (`data`) et réglages sert.
+"""
+
+from __future__ import annotations
+
+import sys
+import threading
+import time
+
+BLOCKS = {
+    # nom : (largeur, hauteur) en pixels à l'échelle 1
+    "delta": (300, 108),
+    "radio": (600, 32),
+}
+DEFAULT = {
+    "radio": False,
+    "delta": False,
+    "scale": 1.0,
+    "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
+    "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
+    "track_only": True,
+    "pos": {},
+}
+
+# Win32
+GWL_EXSTYLE = -20
+WS_EX_LAYERED = 0x00080000
+WS_EX_TRANSPARENT = 0x00000020
+WS_EX_TOOLWINDOW = 0x00000080
+WS_EX_NOACTIVATE = 0x08000000
+LWA_ALPHA = 0x2
+SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
+HWND_TOPMOST = -1
+SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE = 0x2, 0x1, 0x10
+
+
+def clean(cfg: dict | None) -> dict:
+    """Réglages valides, complétés par les valeurs par défaut."""
+    c = dict(DEFAULT)
+    c["pos"] = {}
+    if isinstance(cfg, dict):
+        for k in ("radio", "delta", "track_only"):
+            if k in cfg:
+                c[k] = bool(cfg[k])
+        try:
+            c["scale"] = min(1.6, max(0.7, float(cfg.get("scale", c["scale"]))))
+            c["alpha"] = min(1.0, max(0.4, float(cfg.get("alpha", c["alpha"]))))
+            c["hold"] = min(60, max(0, int(cfg.get("hold", c["hold"]))))
+        except (TypeError, ValueError):
+            pass
+        pos = cfg.get("pos") if isinstance(cfg.get("pos"), dict) else {}
+        for b in BLOCKS:
+            p = pos.get(b)
+            if isinstance(p, (list, tuple)) and len(p) == 2:
+                try:
+                    c["pos"][b] = [int(p[0]), int(p[1])]
+                except (TypeError, ValueError):
+                    pass
+    return c
+
+
+def last_radio(radio: list, now: float, hold: float) -> dict | None:
+    """Dernière phrase d'Apex à afficher (pas les questions du pilote), ou None si elle est trop vieille."""
+    for m in radio or []:
+        if m.get("me"):
+            continue
+        w = m.get("w")
+        age = (now - w) if w else None
+        if hold and (age is None or age > hold):
+            return None
+        return {"text": m.get("text", ""), "urgent": bool(m.get("urgent")), "age": round(age) if age is not None else None}
+    return None
+
+
+def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None) -> dict:
+    """Ce qu'affichent les petites pages des overlays (/api/ov)."""
+    now = time.time() if now is None else now
+    return {
+        "on_track": bool(getattr(snap, "on_track", False)),
+        "delta": (times or {}).get("delta"),
+        "delta_ref": (times or {}).get("delta_ref"),
+        "cur": getattr(snap, "lap_time", None),
+        "best": getattr(snap, "best_lap", None),
+        "last": getattr(snap, "last_lap", None),
+        "radio": last_radio(radio, now, cfg.get("hold", 10)),
+        "scale": cfg.get("scale", 1.0),
+    }
+
+
+class _Api:
+    """Appelé par la page de l'overlay (window.pywebview.api) pour ajuster la hauteur de sa fenêtre."""
+
+    def __init__(self, mgr, name: str) -> None:
+        self._mgr, self._name = mgr, name
+
+    def fit(self, h) -> None:
+        try:
+            self._mgr.fit(self._name, int(h))
+        except Exception:
+            pass
+
+
+class Overlays:
+    def __init__(self, base_url: str, cfg: dict, save, get_state) -> None:
+        self.base = base_url
+        self.cfg = clean(cfg)
+        self._save = save  # sauve les réglages (dict) dans config.json
+        self._state = get_state  # -> (snap, radio)
+        self.wins: dict = {}
+        self.moving = False
+        self.hidden = False  # « tout cacher » (raccourci Ctrl+Maj+O)
+        self.started = False
+        self._lock = threading.Lock()
+
+    # ------------------------------------------------------------ réglages
+    def ui(self) -> dict:
+        return {**self.cfg, "moving": self.moving, "hidden": self.hidden, "available": sys.platform == "win32" and self.started}
+
+    def set(self, new: dict) -> dict:
+        old = self.cfg
+        merged = {**old, **(new or {})}
+        merged["pos"] = old.get("pos", {})
+        self.cfg = clean(merged)
+        self._save(self.cfg)
+        if self.started:
+            threading.Thread(target=self._sync, daemon=True).start()
+        return self.ui()
+
+    def toggle_move(self) -> dict:
+        self.moving = not self.moving
+        if not self.moving:
+            self._store_positions()
+        for name in list(self.wins):
+            self._style(name)
+        return self.ui()
+
+    def toggle_hidden(self) -> dict:
+        self.hidden = not self.hidden
+        return self.ui()
+
+    # ------------------------------------------------------------ fenêtres
+    def start(self) -> None:
+        """À appeler une fois la fenêtre principale ouverte (boucle pywebview lancée)."""
+        if self.started or sys.platform != "win32":
+            return
+        self.started = True
+        threading.Thread(target=self._loop, daemon=True, name="overlays").start()
+        threading.Thread(target=self._hotkey, daemon=True, name="overlays-hotkey").start()
+
+    def _default_pos(self, name: str) -> list:
+        import ctypes
+
+        sw = ctypes.windll.user32.GetSystemMetrics(0)  # largeur de l'écran principal (triple écran « surround » = 3 écrans)
+        w, _h = self._size(name)
+        x = sw // 2 - w // 2
+        y = 30 if name == "delta" else int(170 * self.cfg["scale"])
+        return [x, y]
+
+    def _size(self, name: str) -> tuple:
+        w, h = BLOCKS[name]
+        s = self.cfg["scale"]
+        return int(w * s), int(h * s)
+
+    def _create(self, name: str) -> None:
+        import webview
+
+        w, h = self._size(name)
+        x, y = self.cfg["pos"].get(name) or self._default_pos(name)
+        win = webview.create_window(
+            f"Apex Radio overlay {name}",
+            f"{self.base}/ov?b={name}",
+            js_api=_Api(self, name),
+            width=w,
+            height=h,
+            x=x,
+            y=y,
+            frameless=True,
+            on_top=True,
+            focus=False,
+            easy_drag=True,
+            resizable=False,
+            background_color="#000000",
+            hidden=True,
+        )
+        self.wins[name] = {"win": win, "hwnd": None, "shown": False, "h": h}
+
+    def _hwnd(self, name: str) -> int | None:
+        rec = self.wins.get(name)
+        if not rec:
+            return None
+        if not rec["hwnd"]:
+            try:
+                rec["hwnd"] = int(rec["win"].native.Handle.ToInt64())
+            except Exception:
+                import ctypes
+
+                rec["hwnd"] = ctypes.windll.user32.FindWindowW(None, f"Apex Radio overlay {name}") or None
+        return rec["hwnd"]
+
+    def _style(self, name: str) -> None:
+        """Semi-transparent, sans focus, hors barre des tâches ; traversable par la souris sauf en « mode déplacer »."""
+        h = self._hwnd(name)
+        if not h:
+            return
+        import ctypes
+
+        u = ctypes.windll.user32
+        ex = u.GetWindowLongW(h, GWL_EXSTYLE) | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+        ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
+        u.SetWindowLongW(h, GWL_EXSTYLE, ex)
+        u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
+        u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+
+    def _show(self, name: str, on: bool) -> None:
+        rec = self.wins.get(name)
+        h = self._hwnd(name)
+        if not rec or not h or rec["shown"] == on:
+            return
+        import ctypes
+
+        ctypes.windll.user32.ShowWindow(h, SW_SHOWNOACTIVATE if on else SW_HIDE)  # sans voler le focus au jeu
+        rec["shown"] = on
+        if on:
+            self._style(name)
+
+    def fit(self, name: str, h: int) -> None:
+        rec = self.wins.get(name)
+        if not rec or h <= 0 or abs(h - rec["h"]) < 2:
+            return
+        rec["h"] = h
+        w, _ = self._size(name)
+        try:
+            rec["win"].resize(w, h)
+        except Exception:
+            pass
+
+    def _store_positions(self) -> None:
+        import ctypes
+        from ctypes import wintypes
+
+        for name in list(self.wins):
+            h = self._hwnd(name)
+            if not h:
+                continue
+            r = wintypes.RECT()
+            if ctypes.windll.user32.GetWindowRect(h, ctypes.byref(r)):
+                self.cfg["pos"][name] = [r.left, r.top]
+        self._save(self.cfg)
+
+    def _sync(self) -> None:
+        """Crée les fenêtres des blocs cochés, cache les autres ; applique taille et transparence."""
+        with self._lock:
+            for name in BLOCKS:
+                if self.cfg.get(name) and name not in self.wins:
+                    try:
+                        self._create(name)
+                        time.sleep(0.5)
+                        self._style(name)
+                    except Exception as e:
+                        print(f"  Overlay {name} : {e.__class__.__name__}: {e}")
+                rec = self.wins.get(name)
+                if rec:
+                    w, _ = self._size(name)
+                    try:
+                        rec["win"].resize(w, rec["h"])
+                    except Exception:
+                        pass
+                    self._style(name)
+
+    def _loop(self) -> None:
+        self._sync()
+        while True:
+            try:
+                snap, radio = self._state()
+                on_track = bool(getattr(snap, "on_track", False))
+                for name in list(self.wins):
+                    want = bool(self.cfg.get(name)) and not self.hidden
+                    if self.moving:
+                        want = bool(self.cfg.get(name))
+                    elif self.cfg["track_only"] and not on_track:
+                        want = False
+                    elif name == "radio" and want:
+                        want = last_radio(radio, time.time(), self.cfg["hold"]) is not None
+                    self._show(name, want)
+            except Exception as e:
+                print(f"  Overlays : {e.__class__.__name__}: {e}")
+                time.sleep(5)
+            time.sleep(0.3)
+
+    def _hotkey(self) -> None:
+        """Ctrl+Maj+O : tout cacher / tout montrer (raccourci Windows global, le jeu garde le focus)."""
+        import ctypes
+        from ctypes import wintypes
+
+        u = ctypes.windll.user32
+        if not u.RegisterHotKey(None, 0xA9E, 0x0002 | 0x0004 | 0x4000, ord("O")):  # Ctrl | Maj | sans répétition
+            print("  Overlays : raccourci Ctrl+Maj+O déjà pris par une autre appli")
+            return
+        msg = wintypes.MSG()
+        while u.GetMessageW(ctypes.byref(msg), None, 0, 0) != 0:
+            if msg.message == 0x0312:  # WM_HOTKEY
+                self.toggle_hidden()

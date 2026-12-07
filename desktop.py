@@ -139,6 +139,11 @@ class AppWindow:
             except Exception as e:
                 print(f"  Icône de fenêtre : {e}")
         self.ready = True
+        for fn in ON_SHOWN:
+            try:
+                fn()
+            except Exception as e:
+                print(f"  Au démarrage de la fenêtre : {e.__class__.__name__}: {e}")
 
     def _closing(self):
         if self.quitting or not self.hide_on_close:
@@ -181,6 +186,7 @@ class AppWindow:
 
 
 WINDOW: AppWindow | None = None
+ON_SHOWN: list = []  # fonctions appelées quand la fenêtre principale est ouverte (ex. overlays en jeu)
 
 
 def _post(url: str) -> None:

@@ -178,6 +178,18 @@ def dash(snap) -> dict:
     }
 
 
+def dash_fast(d: dict, m: dict) -> dict:
+    """Compteur complété par la lecture rapide (50 fois/s) : vitesse, pédales, rapport, régime."""
+    d = dict(d)
+    if m.get("speed") is not None:
+        d["kmh"] = round(m["speed"] * 3.6)
+    for k in ("thr", "brk", "gear", "rpm", "rpm_max"):
+        v = m.get(k)
+        if v is not None:
+            d[k] = round(float(v), 2) if k in {"thr", "brk"} else int(v)
+    return d
+
+
 def tyres(snap) -> dict:
     """Pneus : température (°C), usure (% restant), température idéale."""
     return {

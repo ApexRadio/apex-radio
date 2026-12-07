@@ -103,7 +103,23 @@ const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ad
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
 const fmt = t => { if (t == null || t <= 0) return "—"; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(3).padStart(6, "0")}`; };
-let lastH = 0, scale = 1, moving = false, mapPts = null, mapBox = null, mapAt = 0;
+let lastH = 0, scale = 1, moving = false, mapPts = null, mapBox = null, mapAt = 0, mapLine = "";
+let mapFrom = [], mapTo = [], mapCur = [], mapT0 = 0, mapAcc = "#22d3ee";
+function mapAnim() {   // carte : 60 images/s entre deux positions du jeu
+  const g = document.getElementById("mdots");
+  if (g && mapTo.length) {
+    const k = Math.min(1, (performance.now() - mapT0) / 200);
+    mapCur = mapTo.map((t, i) => {
+      const f = mapFrom[i] && mapFrom.length === mapTo.length ? mapFrom[i].xy : t.xy;
+      return { me: t.me, col: t.col, xy: [f[0] + (t.xy[0] - f[0]) * k, f[1] + (t.xy[1] - f[1]) * k] };
+    });
+    g.innerHTML = mapCur.slice().sort((a, b) => a.me - b.me).map(c => c.me
+      ? `<circle cx="${c.xy[0].toFixed(1)}" cy="${c.xy[1].toFixed(1)}" r="7" fill="#ffffff" stroke="${mapAcc}" stroke-width="3"/>`
+      : `<circle cx="${c.xy[0].toFixed(1)}" cy="${c.xy[1].toFixed(1)}" r="4.5" fill="${c.col}"/>`).join("");
+  }
+  requestAnimationFrame(mapAnim);
+}
+if (new URLSearchParams(location.search).get("b") === "carte") requestAnimationFrame(mapAnim);
 // « mode déplacer » : molette ou boutons − / + pour agrandir / réduire ce bloc
 const zoom = step => { if (moving && window.pywebview && window.pywebview.api) window.pywebview.api.zoom(step).then(tick); };
 addEventListener("wheel", e => { if (moving) { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
@@ -184,7 +200,7 @@ async function tick() {
     } else if (B === "carte") {
       if (!mapPts && Date.now() - mapAt > 5000) {
         mapAt = Date.now();
-        fetch("/api/map").then(r => r.json()).then(j => { if (j.points && j.points.length > 10) mapPts = j.points; }).catch(() => {});
+        fetch("/api/map").then(r => r.json()).then(j => { const pts = (j.points || []).filter(Boolean); if (pts.length > 10) mapPts = pts; }).catch(() => {});
       }
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
       if (mapPts) {
@@ -196,9 +212,13 @@ async function tick() {
         }
         const P = (x, z) => [((x - mapBox.x0) * mapBox.k + mapBox.ox).toFixed(1), ((mapBox.z1 - z) * mapBox.k + mapBox.oy).toFixed(1)];
         const line = mapPts.map(p => P(p[0], p[1]).join(",")).join(" ");
-        const dots = (d.cars || []).filter(c => !c.pits).sort((a, b) => a.me - b.me).map(c => { const [x, y] = P(c.x, c.z);
-          return c.me ? `<circle cx="${x}" cy="${y}" r="7" fill="#ffffff" stroke="${ACC[d.accent] || "#22d3ee"}" stroke-width="3"/>` : `<circle cx="${x}" cy="${y}" r="4.5" fill="${clsCol(c.cls)}"/>`; }).join("");
-        $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="#3a3a3a" stroke-width="9" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round"/>${dots}`;
+        if (line !== mapLine) {
+          mapLine = line;
+          $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="#3a3a3a" stroke-width="9" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round"/><g id="mdots"></g>`;
+        }
+        // voitures : le jeu ne donne leur position que 5 fois/s ; on les fait glisser entre deux positions
+        mapFrom = mapCur; mapTo = (d.cars || []).filter(c => !c.pits).map(c => ({ me: c.me, col: clsCol(c.cls), xy: P(c.x, c.z).map(Number) }));
+        mapAcc = ACC[d.accent] || "#22d3ee"; mapT0 = performance.now();
       } else {
         $("msvg").innerHTML = `<text x="150" y="150" fill="#8a8a8a" font-size="14" text-anchor="middle">${en ? "Map: drive one lap" : "Carte : fais un tour"}</text>`;
       }
@@ -212,7 +232,9 @@ async function tick() {
     fit();
   } catch (e) { /* Apex redémarre : on réessaie */ }
 }
-setInterval(tick, B === "delta" || B === "compteur" ? 100 : B === "relatif" || B === "carte" ? 250 : 400);
+// fréquence de mise à jour : juste ce qu'il faut pour chaque bloc (moins de travail pour le PC pendant la course)
+const EVERY = { compteur: 50, delta: 100, carte: 200, relatif: 250, radio: 400, essence: 1000, pneus: 1000, classement: 1000 };
+setInterval(tick, EVERY[B] || 500);
 tick();
 </script>
 </body>

@@ -154,6 +154,9 @@ def dynamics_sample(tel, sc, info) -> dict:
         "steer": tel.mUnfilteredSteering,
         "thr": tel.mUnfilteredThrottle,
         "brk": tel.mUnfilteredBrake,
+        "gear": tel.mGear,  # compteur des overlays, 50 fois par seconde
+        "rpm": tel.mEngineRPM,
+        "rpm_max": tel.mEngineMaxRPM,
         "alpha": alpha,
         "ratio": ratio,
         "temps": [[t - 273.15 for t in w.mTemperature] for w in tel.mWheels],

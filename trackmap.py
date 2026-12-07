@@ -108,10 +108,11 @@ class TrackMap:
 
     def points(self) -> list:
         out = []
-        for i in range(BINS):
-            if self.count[i]:
-                k = self.count[i]
-                out.append([round(self.sum[i][0] / k, 1), round(self.sum[i][1] / k, 1), self.sector[i]])
+        count, sums, sect = self.count, self.sum, self.sector  # copie : la carte peut être remise à zéro pendant la lecture
+        for i in range(min(BINS, len(count), len(sums), len(sect))):
+            if count[i]:
+                k = count[i]
+                out.append([round(sums[i][0] / k, 1), round(sums[i][1] / k, 1), sect[i]])
             else:
                 out.append(None)
         return out

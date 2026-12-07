@@ -461,6 +461,7 @@ def loop(state: State, demo: bool) -> None:
                 m = source.fast_sample()
                 if m:
                     n_ok += 1
+                    state.fast, state.fast_t = m, time.monotonic()  # compteur des overlays, à jour 50 fois/s
                 if time.monotonic() - t_rate >= 60:
                     if n_ok:  # diagnostic dans le journal : ~50/s attendu (moins = PC trop chargé)
                         print(f"  Lecture rapide : {n_ok / (time.monotonic() - t_rate):.0f}/s")
@@ -1757,14 +1758,27 @@ def ov_data(state) -> dict:
 
     with state.lock:
         raw = state.payload
-    try:
-        d = json.loads(raw or b"{}")
-    except ValueError:
-        d = {}
     ov = getattr(state, "ov", None)
     cfg = ov.cfg if ov else overlays.DEFAULT
-    out = overlays.data(SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg, plan=d.get("plan") or {})
-    out.update({"moving": bool(ov and ov.moving), "accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+    # les petites pages interrogent Apex plusieurs fois par seconde : on ne relit l'état complet (gros JSON)
+    # qu'une fois par mise à jour (5 fois/s), pas à chaque demande (perte d'images par seconde, 07/12)
+    cache = getattr(state, "_ov_cache", None)
+    key = (id(raw), json.dumps(cfg, sort_keys=True))
+    if not cache or cache[0] != key:
+        try:
+            d = json.loads(raw or b"{}")
+        except ValueError:
+            d = {}
+        out = overlays.data(
+            SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg, plan=d.get("plan") or {}
+        )
+        out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+        state._ov_cache = cache = (key, out)
+    out = dict(cache[1])
+    out["moving"] = bool(ov and ov.moving)
+    fast = getattr(state, "fast", None)
+    if out.get("dash") is not None and fast and time.monotonic() - getattr(state, "fast_t", 0) < 0.5:
+        out["dash"] = overlays.dash_fast(out["dash"], fast)  # compteur fluide (50 fois/s)
     return out
 
 

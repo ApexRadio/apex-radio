@@ -90,3 +90,8 @@ def test_compteur_et_pneus():
     assert d["gear"] == 4 and d["kmh"] == 180 and d["rpm_max"] == 9000 and d["abs"] is None
     t = overlays.tyres(snap)
     assert t["temp"][0] == 80 and t["wear"][3] == 80 and t["opt"] == 88
+
+
+def test_compteur_rapide():
+    d = overlays.dash_fast({"kmh": 100, "thr": 0.0, "tc": 3}, {"speed": 50.0, "thr": 0.734, "brk": 0.0, "gear": 5, "rpm": 7123.4})
+    assert d == {"kmh": 180, "thr": 0.73, "brk": 0.0, "gear": 5, "rpm": 7123, "tc": 3}

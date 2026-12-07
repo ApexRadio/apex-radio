@@ -52,7 +52,27 @@ def load() -> dict:
         cfg = {**DEFAULT, **json.loads(CFG.read_text(encoding="utf-8"))}
     except Exception:
         cfg = dict(DEFAULT)
-    return clean(cfg)
+    cfg = clean(cfg)
+    if expired(cfg):
+        # épreuve datée d'avant-hier ou plus : on ne garde pas le planning actif (sinon, à la course solo suivante,
+        # Apex annonçait des relais et « ton équipier prend le volant » : retour de pilotes, 07/12)
+        print(f"  Relais : épreuve du {cfg['date']} passée, planning désactivé")
+        cfg = save({**cfg, "on": False})
+    return cfg
+
+
+def expired(cfg: dict, today=None) -> bool:
+    """Planning activé pour une épreuve dont la date est passée (veille comprise pour les courses de nuit)."""
+    if not cfg.get("on") or not cfg.get("date"):
+        return False
+    import datetime as _dt
+
+    try:
+        d = _dt.date.fromisoformat(cfg["date"])
+    except ValueError:
+        return False
+    today = today or _dt.date.today()
+    return (today - d).days >= 2
 
 
 def clean(cfg: dict) -> dict:
@@ -379,6 +399,14 @@ class Relay:
         self.remaining = None
         self.stops0 = 0
 
+    def _finish(self) -> None:
+        """Fin de l'endurance (damier) : le planning se désactive tout seul, pour ne pas compter à la course suivante.
+        Les pilotes, réglages et courses gardées restent : il suffit de recocher « Activer » pour la prochaine."""
+        print("  Relais : course terminée, planning des relais désactivé")
+        self.cfg = save({**self.cfg, "on": False})
+        self._reset()
+        self.key = None
+
     # ------------------------------------------------------------------ en course
     def _tanks(self) -> str:
         k = self.cfg["tanks"]
@@ -416,6 +444,8 @@ class Relay:
         eng = getattr(self, "eng", None)
         if eng is not None:
             eng.relay_tyres = False
+        if self.cfg["on"] and s.session == "course" and s.done and self.stint_start is not None:
+            self._finish()
         if not self.cfg["on"] or s.session != "course" or not s.on_track or s.done:
             return
         key = (s.track, s.session_code)
@@ -898,7 +928,10 @@ def page() -> str:
                 "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs "
                 "longer or shorter than planned.",
             ),
-            "on": ("Activer pour la prochaine course", "Use it for the next race"),
+            "on": (
+                "Activer pour la prochaine course (se coupe tout seul à l'arrivée)",
+                "Use it for the next race (turns itself off at the finish)",
+            ),
             "race": ("Durée de la course", "Race length"),
             "h": ("h", "h"),
             "min": ("min", "min"),

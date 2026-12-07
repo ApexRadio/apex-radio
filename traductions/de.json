@@ -4744,754 +4744,754 @@
    "texte": "Im Vergleich zu deiner besten Runde: "
   },
   {
-   "fr": "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
-   "en": "Tip: write the names as in the game, Apex will recognise who is driving.",
-   "ou": "relais.py:1000",
-   "texte": "Tipp: Schreib die Namen wie im Spiel, dann erkennt Apex, wer am Steuer sitzt."
-  },
-  {
-   "fr": "Nom de la course",
-   "en": "Race name",
-   "ou": "relais.py:1004",
-   "texte": "Name des Rennens"
-  },
-  {
-   "fr": "ex. 6h de Spa",
-   "en": "e.g. Spa 6 Hours",
-   "ou": "relais.py:1005",
-   "texte": "z. B. 6h von Spa"
-  },
-  {
-   "fr": "Date",
-   "en": "Date",
-   "ou": "relais.py:1006",
-   "texte": "Datum"
-  },
-  {
-   "fr": "Heure de début de l'épreuve",
-   "en": "Event start time",
-   "ou": "relais.py:1007",
-   "texte": "Beginn der Veranstaltung"
-  },
-  {
-   "fr": "Avant la course",
-   "en": "Before the race",
-   "ou": "relais.py:1008",
-   "texte": "Vor dem Rennen"
-  },
-  {
-   "fr": "essais",
-   "en": "practice",
-   "ou": "relais.py:1009",
-   "texte": "Training"
-  },
-  {
-   "fr": "qualif",
-   "en": "qualifying",
-   "ou": "relais.py:1010",
-   "texte": "qualif"
-  },
-  {
-   "fr": "attente / grille",
-   "en": "wait / grid",
-   "ou": "relais.py:1011",
-   "texte": "Warten / Startaufstellung"
-  },
-  {
-   "fr": "Feu vert prévu vers",
-   "en": "Green light expected around",
-   "ou": "relais.py:1012",
-   "texte": "Grünes Licht voraussichtlich gegen"
-  },
-  {
-   "fr": "Pas dispo : 21:50-22:50",
-   "en": "Not free: 21:50-22:50",
-   "ou": "relais.py:1013",
-   "texte": "Nicht frei: 21:50-22:50"
-  },
-  {
-   "fr": "Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). Il faut l'heure de départ.",
-   "en": "Unavailability: times the driver can't drive (e.g. 21:50-22:50, 01:00-02:00). Needs the start time.",
-   "ou": "relais.py:1014",
-   "texte": "Nicht verfügbar: Zeiten, in denen der Fahrer nicht fahren kann (z. B. 21:50-22:50, 01:00-02:00). Dafür braucht es die Startzeit."
-  },
-  {
-   "fr": "Frise",
-   "en": "Timeline",
-   "ou": "relais.py:1018",
-   "texte": "Zeitleiste"
-  },
-  {
-   "fr": "📋 Partager le planning",
-   "en": "📋 Share the plan",
-   "ou": "relais.py:1019",
-   "texte": "📋 Planung teilen"
-  },
-  {
-   "fr": "✓ Copié ! Colle-le dans Discord (Ctrl+V)",
-   "en": "✓ Copied! Paste it in Discord (Ctrl+V)",
-   "ou": "relais.py:1020",
-   "texte": "✓ Kopiert! Füge es in Discord ein (Strg+V)"
-  },
-  {
-   "fr": "🚀 Équipe",
-   "en": "🚀 Team",
-   "ou": "relais.py:1021",
-   "texte": "🚀 Team"
-  },
-  {
-   "fr": "personne de libre",
-   "en": "nobody free",
-   "ou": "relais.py:1022",
-   "texte": "niemand frei"
-  },
-  {
-   "fr": "Relais",
-   "en": "Stints",
-   "ou": "relais.py:1242",
-   "texte": "Stints"
-  },
-  {
-   "fr": "Course sans nom",
-   "en": "Untitled race",
-   "ou": "relais.py:191",
-   "texte": "Rennen ohne Namen"
-  },
-  {
-   "fr": "Course",
-   "en": "Race",
-   "ou": "relais.py:277",
-   "texte": "Rennen"
-  },
-  {
-   "fr": "Pilote 1",
-   "en": "Driver 1",
-   "ou": "relais.py:302",
-   "texte": "Fahrer 1"
-  },
-  {
-   "fr": "Pilote 2",
-   "en": "Driver 2",
-   "ou": "relais.py:302",
-   "texte": "Fahrer 2"
-  },
-  {
-   "fr": "{0} heure{1}{2}",
-   "en": "{0} hour{1}{2}",
-   "ou": "relais.py:344",
-   "texte": "{0} {1?Stunden:Stunde}{2}"
-  },
-  {
-   "fr": "{0} minute{1}",
-   "en": "{0} minute{1}",
-   "ou": "relais.py:345",
-   "texte": "{0} {1?Minuten:Minute}"
-  },
-  {
-   "fr": "{0} plein{1}",
-   "en": "{0} tank{1}",
-   "ou": "relais.py:385",
-   "texte": "{0} {1?Tankfüllungen:Tankfüllung}"
-  },
-  {
-   "fr": ", avec 4 pneus neufs",
-   "en": ", with four new tyres",
-   "ou": "relais.py:388",
-   "texte": ", mit 4 neuen Reifen"
-  },
-  {
-   "fr": "Départ réel à {0}h{1}, je recale les relais.",
-   "en": "Actual start at {0}:{1}, I'm adjusting the stints.",
-   "ou": "relais.py:404",
-   "texte": "Tatsächlicher Start um {0}:{1}, ich passe die Stints an."
-  },
-  {
-   "fr": "Plan de relais : {0} chacun, changement de pilote à l'arrêt{1}. Ordre : {2}.",
-   "en": "Stint plan: {0} each, driver change at the stop{1}. Order: {2}.",
-   "ou": "relais.py:438",
-   "texte": "Stintplan: {0} pro Fahrer, Fahrerwechsel beim Stopp{1}. Reihenfolge: {2}."
-  },
-  {
-   "fr": "Course courte : un seul relais, {0} va jusqu'au bout.",
-   "en": "Short race: a single stint, {0} goes to the end.",
-   "ou": "relais.py:453",
-   "texte": "Kurzes Rennen: ein einziger Stint, {0} fährt bis zum Ende."
-  },
-  {
-   "fr": "Plan de relais : {0} relais d'environ {1}. Ordre : {2}.",
-   "en": "Stint plan: {0} stints of about {1}. Order: {2}.",
-   "ou": "relais.py:461",
-   "texte": "Stintplan: {0} Stints von etwa {1}. Reihenfolge: {2}."
-  },
-  {
-   "fr": "Changement de pilote à l'arrêt, dans {0} tour{1} : {2} prend le volant{3}.",
-   "en": "Driver change at the stop, in {0} lap{1}: {2} takes over{3}.",
-   "ou": "relais.py:500",
-   "texte": "Fahrerwechsel beim Stopp, in {0} {1?Runden:Runde}: {2} übernimmt das Steuer{3}."
-  },
-  {
-   "fr": "Fin de relais dans {0} tour{1}, changement pour {2}.",
-   "en": "End of stint in {0} lap{1}, change for {2}.",
-   "ou": "relais.py:539",
-   "texte": "Stintende in {0} {1?Runden:Runde}, Wechsel zu {2}."
-  },
-  {
-   "fr": "Box ce tour : changement de pilote, {0} prend le volant{1}.",
-   "en": "Box this lap: driver change, {0} takes over{1}.",
-   "ou": "relais.py:552",
-   "texte": "Box diese Runde: Fahrerwechsel, {0} übernimmt das Steuer{1}."
-  },
-  {
-   "fr": "Relais {0} : {1} au volant, pour {2}.",
-   "en": "Stint {0}: {1} driving, for {2}.",
-   "ou": "relais.py:579",
-   "texte": "Stint {0}: {1} am Steuer, für {2}."
-  },
-  {
-   "fr": "Relais {0} sur {1} : {2} au volant, pour environ {3}.",
-   "en": "Stint {0} of {1}: {2} driving, for about {3}.",
-   "ou": "relais.py:588",
-   "texte": "Stint {0} von {1}: {2} am Steuer, für etwa {3}."
-  },
-  {
-   "fr": " Le plan est recalculé.",
-   "en": " The plan has been recalculated.",
-   "ou": "relais.py:593",
-   "texte": " Der Plan wurde neu berechnet."
-  },
-  {
-   "fr": "Le planning de relais n'est pas activé. Ça se règle dans la page RELAIS du tableau de bord.",
-   "en": "The stint planner is off. You can set it up on the STINTS page of the dashboard.",
-   "ou": "relais.py:615",
-   "texte": "Die Stintplanung ist nicht aktiviert. Das stellst du auf der Seite STINTS im Dashboard ein."
-  },
-  {
-   "fr": "Relais de {0} chacun. Ordre : {1}.",
-   "en": "Stints of {0} each. Order: {1}.",
-   "ou": "relais.py:624",
-   "texte": "Stints von je {0}. Reihenfolge: {1}."
-  },
-  {
-   "fr": "{0} relais prévus, d'environ {1}. Ordre : {2}.",
-   "en": "{0} stints planned, about {1} each. Order: {2}.",
-   "ou": "relais.py:626",
-   "texte": "{0} Stints geplant, je etwa {1}. Reihenfolge: {2}."
-  },
-  {
-   "fr": "Plus de changement de pilote prévu, {0} va jusqu'au bout.",
-   "en": "No more driver changes planned, {0} goes to the end.",
-   "ou": "relais.py:632",
-   "texte": "Kein weiterer Fahrerwechsel geplant, {0} fährt bis zum Ende."
-  },
-  {
-   "fr": "au prochain arrêt",
-   "en": "at the next stop",
-   "ou": "relais.py:637",
-   "texte": "beim nächsten Stopp"
-  },
-  {
-   "fr": "dans {0} arrêts",
-   "en": "in {0} stops",
-   "ou": "relais.py:637",
-   "texte": "in {0} Stopps"
-  },
-  {
-   "fr": "Relais {0}, {1} au volant. Changement {2}, ensuite c'est {3}.",
-   "en": "Stint {0}, {1} driving. Change {2}, then it's {3}.",
-   "ou": "relais.py:638",
-   "texte": "Stint {0}, {1} am Steuer. Wechsel {2}, danach ist {3} dran."
-  },
-  {
-   "fr": "C'est le dernier relais, {0} va jusqu'au bout.",
-   "en": "Last stint, {0} goes to the end.",
-   "ou": "relais.py:643",
-   "texte": "Das ist der letzte Stint, {0} fährt bis zum Ende."
-  },
-  {
-   "fr": "Relais {0} sur {1}. Encore environ {2} pour {3}, ensuite c'est {4}.",
-   "en": "Stint {0} of {1}. About {2} more for {3}, then it's {4}.",
-   "ou": "relais.py:645",
-   "texte": "Stint {0} von {1}. Noch etwa {2} für {3}, danach ist {4} dran."
-  },
-  {
-   "fr": "jusqu'au bout",
-   "en": "to the end",
-   "ou": "relais.py:660",
-   "texte": "bis zum Ende"
-  },
-  {
-   "fr": "dans {0} min",
-   "en": "in {0} min",
-   "ou": "relais.py:669",
-   "texte": "in {0} Min."
-  },
-  {
-   "fr": "Planning des relais",
-   "en": "Stint plan",
-   "ou": "relais.py:718",
-   "texte": "Stintplanung"
-  },
-  {
-   "fr": " · départ {0}",
-   "en": " · start {0}",
-   "ou": "relais.py:723",
-   "texte": " · Start {0}"
-  },
-  {
-   "fr": "⚠️ personne n'est libre sur ce relais",
-   "en": "⚠️ nobody is free for this stint",
-   "ou": "relais.py:738",
-   "texte": "⚠️ niemand ist für diesen Stint frei"
-  },
-  {
-   "fr": "PLANNING DES RELAIS",
-   "en": "STINT PLANNER",
-   "ou": "relais.py:894",
-   "texte": "STINTPLANUNG"
-  },
-  {
-   "fr": "Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan si un relais dure plus ou moins longtemps que prévu.",
-   "en": "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs longer or shorter than planned.",
-   "ou": "relais.py:895",
-   "texte": "Für Team-Langstreckenrennen. Apex sagt die Fahrerwechsel an und berechnet den Plan neu, wenn ein Stint länger oder kürzer dauert als geplant."
-  },
-  {
-   "fr": "Activer pour la prochaine course",
-   "en": "Use it for the next race",
-   "ou": "relais.py:901",
-   "texte": "Für das nächste Rennen aktivieren"
-  },
-  {
-   "fr": "Durée de la course",
-   "en": "Race length",
-   "ou": "relais.py:902",
-   "texte": "Renndauer"
-  },
-  {
-   "fr": "Durée visée d'un relais",
-   "en": "Target stint length",
-   "ou": "relais.py:905",
-   "texte": "Angestrebte Stintlänge"
-  },
-  {
-   "fr": "Un relais, c'est",
-   "en": "A stint is",
-   "ou": "relais.py:906",
-   "texte": "Ein Stint ist"
-  },
-  {
-   "fr": "un nombre de pleins",
-   "en": "a number of tanks",
-   "ou": "relais.py:907",
-   "texte": "eine Anzahl Tankfüllungen"
-  },
-  {
-   "fr": "une durée",
-   "en": "a length of time",
-   "ou": "relais.py:908",
-   "texte": "eine Dauer"
-  },
-  {
-   "fr": "Pleins par relais",
-   "en": "Tanks per stint",
-   "ou": "relais.py:909",
-   "texte": "Tankfüllungen pro Stint"
-  },
-  {
-   "fr": "Pneus neufs au changement de pilote",
-   "en": "New tyres at each driver change",
-   "ou": "relais.py:910",
-   "texte": "Neue Reifen beim Fahrerwechsel"
-  },
-  {
-   "fr": "Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
-   "en": "Times show up once Apex knows how long a tank lasts (after a few laps on this track).",
-   "ou": "relais.py:911",
-   "texte": "Die Uhrzeiten erscheinen, sobald Apex weiß, wie lange eine Tankfüllung reicht (nach ein paar Runden auf dieser Strecke)."
-  },
-  {
-   "fr": "Pilotes, dans l'ordre",
-   "en": "Drivers, in order",
-   "ou": "relais.py:915",
-   "texte": "Fahrer, in Reihenfolge"
-  },
-  {
-   "fr": "+ Ajouter un pilote",
-   "en": "+ Add a driver",
-   "ou": "relais.py:916",
-   "texte": "+ Fahrer hinzufügen"
-  },
-  {
-   "fr": "ENREGISTRER",
-   "en": "SAVE",
-   "ou": "relais.py:917",
-   "texte": "SPEICHERN"
-  },
-  {
-   "fr": "Enregistré ✓",
-   "en": "Saved ✓",
-   "ou": "relais.py:918",
-   "texte": "Gespeichert ✓"
-  },
-  {
-   "fr": "Nouvelle course",
-   "en": "New race",
-   "ou": "relais.py:919",
-   "texte": "Neues Rennen"
-  },
-  {
-   "fr": "Mes courses",
-   "en": "My races",
-   "ou": "relais.py:920",
-   "texte": "Meine Rennen"
-  },
-  {
-   "fr": "— aucune course gardée —",
-   "en": "— no saved race —",
-   "ou": "relais.py:921",
-   "texte": "— kein gespeichertes Rennen —"
-  },
-  {
-   "fr": "— choisir une course —",
-   "en": "— pick a race —",
-   "ou": "relais.py:922",
-   "texte": "— Rennen auswählen —"
-  },
-  {
-   "fr": "📤 Envoyer la course à l'équipe",
-   "en": "📤 Send the race to the team",
-   "ou": "relais.py:923",
-   "texte": "📤 Rennen ans Team schicken"
-  },
-  {
-   "fr": "📥 Importer une course",
-   "en": "📥 Import a race",
-   "ou": "relais.py:924",
-   "texte": "📥 Rennen importieren"
-  },
-  {
-   "fr": "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
-   "en": "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
-   "ou": "relais.py:925",
-   "texte": "✓ Datei kopiert: füge sie (Strg+V) im Team-Kanal auf Discord ein. Deine Teamkollegen ziehen sie auf ihre Stint-Seite."
-  },
-  {
-   "fr": "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
-   "en": "✓ File created (folder opened): send it to your team on Discord.",
-   "ou": "relais.py:929",
-   "texte": "✓ Datei erstellt (Ordner geöffnet): schick sie deinem Team auf Discord."
-  },
-  {
-   "fr": "✓ Course importée et activée pour la prochaine course.",
-   "en": "✓ Race imported and set for the next race.",
-   "ou": "relais.py:933",
-   "texte": "✓ Rennen importiert und für das nächste Rennen aktiviert."
-  },
-  {
-   "fr": "Ce fichier n'est pas une course Apex Radio (.apexrace).",
-   "en": "This file isn't an Apex Radio race (.apexrace).",
-   "ou": "relais.py:934",
-   "texte": "Diese Datei ist kein Apex-Radio-Rennen (.apexrace)."
-  },
-  {
-   "fr": "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
-   "en": "Tip: drop a teammate's .apexrace file here.",
-   "ou": "relais.py:935",
-   "texte": "Tipp: Zieh hier die .apexrace-Datei eines Teamkollegen hinein."
-  },
-  {
-   "fr": "Garder cette course",
-   "en": "Keep this race",
-   "ou": "relais.py:939",
-   "texte": "Dieses Rennen behalten"
-  },
-  {
-   "fr": "Course gardée ✓",
-   "en": "Race kept ✓",
-   "ou": "relais.py:940",
-   "texte": "Rennen behalten ✓"
-  },
-  {
-   "fr": "Supprimer",
-   "en": "Delete",
-   "ou": "relais.py:941",
-   "texte": "Löschen"
-  },
-  {
-   "fr": "Sûr ?",
-   "en": "Sure?",
-   "ou": "relais.py:942",
-   "texte": "Sicher?"
-  },
-  {
-   "fr": "Sûr ? Re-clique pour effacer",
-   "en": "Sure? Click again to clear",
-   "ou": "relais.py:943",
-   "texte": "Sicher? Nochmal klicken zum Löschen"
-  },
-  {
-   "fr": "Le plan",
-   "en": "The plan",
-   "ou": "relais.py:944",
-   "texte": "Der Plan"
-  },
-  {
-   "fr": "Pilote",
-   "en": "Driver",
-   "ou": "relais.py:946",
-   "texte": "Fahrer"
-  },
-  {
-   "fr": "Début",
-   "en": "Start",
-   "ou": "relais.py:947",
-   "texte": "Beginn"
-  },
-  {
-   "fr": "Fin",
-   "en": "End",
-   "ou": "relais.py:948",
-   "texte": "Ende"
-  },
-  {
-   "fr": "Durée",
-   "en": "Length",
-   "ou": "relais.py:949",
-   "texte": "Dauer"
-  },
-  {
-   "fr": "En course",
-   "en": "Live",
-   "ou": "relais.py:950",
-   "texte": "Live"
-  },
-  {
-   "fr": "MUR DES STANDS",
-   "en": "PIT WALL",
-   "ou": "relais.py:951",
-   "texte": "BOXENMAUER"
-  },
-  {
-   "fr": "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
-   "en": "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
-   "ou": "relais.py:952",
-   "texte": "Warten auf das Rennen: Die Boxenmauer geht an, sobald euer Teamauto im Rennen fährt (du oder ein Teamkollege)."
-  },
-  {
-   "fr": "AU VOLANT",
-   "en": "DRIVING",
-   "ou": "relais.py:956",
-   "texte": "AM STEUER"
-  },
-  {
-   "fr": "AUX STANDS",
-   "en": "IN THE PITS",
-   "ou": "relais.py:957",
-   "texte": "AN DER BOX"
-  },
-  {
-   "fr": "PROCHAIN PILOTE",
-   "en": "NEXT DRIVER",
-   "ou": "relais.py:958",
-   "texte": "NÄCHSTER FAHRER"
-  },
-  {
-   "fr": "dans",
-   "en": "in",
-   "ou": "relais.py:959",
-   "texte": "in"
-  },
-  {
-   "fr": "vers",
-   "en": "around",
-   "ou": "relais.py:960",
-   "texte": "gegen"
-  },
-  {
-   "fr": "Restant",
-   "en": "Left",
-   "ou": "relais.py:962",
-   "texte": "Verbleibend"
-  },
-  {
-   "fr": "Arrêts",
-   "en": "Stops",
-   "ou": "relais.py:964",
-   "texte": "Stopps"
-  },
-  {
-   "fr": "Dernier tour",
-   "en": "Last lap",
-   "ou": "relais.py:965",
-   "texte": "Letzte Runde"
-  },
-  {
-   "fr": "Meilleur",
-   "en": "Best",
-   "ou": "relais.py:966",
-   "texte": "Beste"
-  },
-  {
    "fr": "DEVANT",
    "en": "AHEAD",
-   "ou": "relais.py:967",
+   "ou": "relais.py:1000",
    "texte": "VOR DIR"
   },
   {
    "fr": "DERRIÈRE",
    "en": "BEHIND",
-   "ou": "relais.py:968",
+   "ou": "relais.py:1001",
    "texte": "HINTER DIR"
   },
   {
    "fr": "en",
    "en": "in",
-   "ou": "relais.py:969",
+   "ou": "relais.py:1002",
    "texte": "in"
   },
   {
    "fr": "toi",
    "en": "you",
-   "ou": "relais.py:970",
+   "ou": "relais.py:1003",
    "texte": "du"
   },
   {
    "fr": "au volant depuis",
    "en": "driving for",
-   "ou": "relais.py:971",
+   "ou": "relais.py:1004",
    "texte": "am Steuer seit"
   },
   {
    "fr": "Énergie",
    "en": "Energy",
-   "ou": "relais.py:973",
+   "ou": "relais.py:1006",
    "texte": "Energie"
   },
   {
    "fr": "pénalité",
    "en": "penalty",
-   "ou": "relais.py:974",
+   "ou": "relais.py:1007",
    "texte": "Strafe"
   },
   {
    "fr": "CIRCUIT",
    "en": "TRACK",
-   "ou": "relais.py:975",
+   "ou": "relais.py:1008",
    "texte": "STRECKE"
   },
   {
    "fr": "TOURS DU RELAIS",
    "en": "STINT LAPS",
-   "ou": "relais.py:976",
+   "ou": "relais.py:1009",
    "texte": "RUNDEN DES STINTS"
   },
   {
    "fr": "MÉTÉO",
    "en": "WEATHER",
-   "ou": "relais.py:977",
+   "ou": "relais.py:1010",
    "texte": "WETTER"
   },
   {
    "fr": "Piste",
    "en": "Track",
-   "ou": "relais.py:979",
+   "ou": "relais.py:1012",
    "texte": "Strecke"
   },
   {
    "fr": "Pluie",
    "en": "Rain",
-   "ou": "relais.py:980",
+   "ou": "relais.py:1013",
    "texte": "Regen"
   },
   {
    "fr": "Piste mouillée",
    "en": "Wet track",
-   "ou": "relais.py:981",
+   "ou": "relais.py:1014",
    "texte": "Streckennässe"
   },
   {
    "fr": "VOITURE",
    "en": "CAR",
-   "ou": "relais.py:982",
+   "ou": "relais.py:1015",
    "texte": "AUTO"
   },
   {
    "fr": "Le tracé s'affichera après un tour.",
    "en": "The track will show after one lap.",
-   "ou": "relais.py:983",
+   "ou": "relais.py:1016",
    "texte": "Die Strecke erscheint nach einer Runde."
   },
   {
    "fr": "Les tours s'afficheront ici.",
    "en": "Laps will show here.",
-   "ou": "relais.py:984",
+   "ou": "relais.py:1017",
    "texte": "Die Runden erscheinen hier."
   },
   {
    "fr": "sèche",
    "en": "dry",
-   "ou": "relais.py:985",
+   "ou": "relais.py:1018",
    "texte": "trocken"
   },
   {
    "fr": "maintenant",
    "en": "now",
-   "ou": "relais.py:986",
+   "ou": "relais.py:1019",
    "texte": "jetzt"
   },
   {
    "fr": "Préparer la course",
    "en": "Set up the race",
-   "ou": "relais.py:987",
+   "ou": "relais.py:1020",
    "texte": "Rennen vorbereiten"
   },
   {
    "fr": "Un plein dure environ",
    "en": "A full tank lasts about",
-   "ou": "relais.py:988",
+   "ou": "relais.py:1021",
    "texte": "Eine Tankfüllung reicht etwa"
   },
   {
    "fr": "Durée d'un plein",
    "en": "One tank lasts",
-   "ou": "relais.py:989",
+   "ou": "relais.py:1022",
    "texte": "Dauer einer Tankfüllung"
   },
   {
    "fr": "auto",
    "en": "auto",
-   "ou": "relais.py:990",
+   "ou": "relais.py:1023",
    "texte": "auto"
   },
   {
    "fr": "Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
    "en": "Leave empty: Apex measures it while driving and remembers it for this track.",
-   "ou": "relais.py:991",
+   "ou": "relais.py:1024",
    "texte": "Leer lassen: Apex misst sie beim Fahren und merkt sie sich für diese Strecke."
   },
   {
    "fr": "(tapée à la main)",
    "en": "(typed by you)",
-   "ou": "relais.py:995",
+   "ou": "relais.py:1028",
    "texte": "(von Hand eingegeben)"
   },
   {
    "fr": "(mesurée en roulant)",
    "en": "(measured on track)",
-   "ou": "relais.py:996",
+   "ou": "relais.py:1029",
    "texte": "(beim Fahren gemessen)"
   },
   {
    "fr": "(retenue de ta dernière séance)",
    "en": "(remembered from your last session)",
-   "ou": "relais.py:997",
+   "ou": "relais.py:1030",
    "texte": "(aus deiner letzten Session übernommen)"
   },
   {
    "fr": "Prénom (comme dans le jeu, si possible)",
    "en": "Name (as in the game, if possible)",
-   "ou": "relais.py:999",
+   "ou": "relais.py:1032",
    "texte": "Vorname (wie im Spiel, wenn möglich)"
+  },
+  {
+   "fr": "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
+   "en": "Tip: write the names as in the game, Apex will recognise who is driving.",
+   "ou": "relais.py:1033",
+   "texte": "Tipp: Schreib die Namen wie im Spiel, dann erkennt Apex, wer am Steuer sitzt."
+  },
+  {
+   "fr": "Nom de la course",
+   "en": "Race name",
+   "ou": "relais.py:1037",
+   "texte": "Name des Rennens"
+  },
+  {
+   "fr": "ex. 6h de Spa",
+   "en": "e.g. Spa 6 Hours",
+   "ou": "relais.py:1038",
+   "texte": "z. B. 6h von Spa"
+  },
+  {
+   "fr": "Date",
+   "en": "Date",
+   "ou": "relais.py:1039",
+   "texte": "Datum"
+  },
+  {
+   "fr": "Heure de début de l'épreuve",
+   "en": "Event start time",
+   "ou": "relais.py:1040",
+   "texte": "Beginn der Veranstaltung"
+  },
+  {
+   "fr": "Avant la course",
+   "en": "Before the race",
+   "ou": "relais.py:1041",
+   "texte": "Vor dem Rennen"
+  },
+  {
+   "fr": "essais",
+   "en": "practice",
+   "ou": "relais.py:1042",
+   "texte": "Training"
+  },
+  {
+   "fr": "qualif",
+   "en": "qualifying",
+   "ou": "relais.py:1043",
+   "texte": "qualif"
+  },
+  {
+   "fr": "attente / grille",
+   "en": "wait / grid",
+   "ou": "relais.py:1044",
+   "texte": "Warten / Startaufstellung"
+  },
+  {
+   "fr": "Feu vert prévu vers",
+   "en": "Green light expected around",
+   "ou": "relais.py:1045",
+   "texte": "Grünes Licht voraussichtlich gegen"
+  },
+  {
+   "fr": "Pas dispo : 21:50-22:50",
+   "en": "Not free: 21:50-22:50",
+   "ou": "relais.py:1046",
+   "texte": "Nicht frei: 21:50-22:50"
+  },
+  {
+   "fr": "Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). Il faut l'heure de départ.",
+   "en": "Unavailability: times the driver can't drive (e.g. 21:50-22:50, 01:00-02:00). Needs the start time.",
+   "ou": "relais.py:1047",
+   "texte": "Nicht verfügbar: Zeiten, in denen der Fahrer nicht fahren kann (z. B. 21:50-22:50, 01:00-02:00). Dafür braucht es die Startzeit."
+  },
+  {
+   "fr": "Frise",
+   "en": "Timeline",
+   "ou": "relais.py:1051",
+   "texte": "Zeitleiste"
+  },
+  {
+   "fr": "📋 Partager le planning",
+   "en": "📋 Share the plan",
+   "ou": "relais.py:1052",
+   "texte": "📋 Planung teilen"
+  },
+  {
+   "fr": "✓ Copié ! Colle-le dans Discord (Ctrl+V)",
+   "en": "✓ Copied! Paste it in Discord (Ctrl+V)",
+   "ou": "relais.py:1053",
+   "texte": "✓ Kopiert! Füge es in Discord ein (Strg+V)"
+  },
+  {
+   "fr": "🚀 Équipe",
+   "en": "🚀 Team",
+   "ou": "relais.py:1054",
+   "texte": "🚀 Team"
+  },
+  {
+   "fr": "personne de libre",
+   "en": "nobody free",
+   "ou": "relais.py:1055",
+   "texte": "niemand frei"
+  },
+  {
+   "fr": "Relais",
+   "en": "Stints",
+   "ou": "relais.py:1275",
+   "texte": "Stints"
+  },
+  {
+   "fr": "Course sans nom",
+   "en": "Untitled race",
+   "ou": "relais.py:211",
+   "texte": "Rennen ohne Namen"
+  },
+  {
+   "fr": "Course",
+   "en": "Race",
+   "ou": "relais.py:297",
+   "texte": "Rennen"
+  },
+  {
+   "fr": "Pilote 1",
+   "en": "Driver 1",
+   "ou": "relais.py:322",
+   "texte": "Fahrer 1"
+  },
+  {
+   "fr": "Pilote 2",
+   "en": "Driver 2",
+   "ou": "relais.py:322",
+   "texte": "Fahrer 2"
+  },
+  {
+   "fr": "{0} heure{1}{2}",
+   "en": "{0} hour{1}{2}",
+   "ou": "relais.py:364",
+   "texte": "{0} {1?Stunden:Stunde}{2}"
+  },
+  {
+   "fr": "{0} minute{1}",
+   "en": "{0} minute{1}",
+   "ou": "relais.py:365",
+   "texte": "{0} {1?Minuten:Minute}"
+  },
+  {
+   "fr": "{0} plein{1}",
+   "en": "{0} tank{1}",
+   "ou": "relais.py:413",
+   "texte": "{0} {1?Tankfüllungen:Tankfüllung}"
+  },
+  {
+   "fr": ", avec 4 pneus neufs",
+   "en": ", with four new tyres",
+   "ou": "relais.py:416",
+   "texte": ", mit 4 neuen Reifen"
+  },
+  {
+   "fr": "Départ réel à {0}h{1}, je recale les relais.",
+   "en": "Actual start at {0}:{1}, I'm adjusting the stints.",
+   "ou": "relais.py:432",
+   "texte": "Tatsächlicher Start um {0}:{1}, ich passe die Stints an."
+  },
+  {
+   "fr": "Plan de relais : {0} chacun, changement de pilote à l'arrêt{1}. Ordre : {2}.",
+   "en": "Stint plan: {0} each, driver change at the stop{1}. Order: {2}.",
+   "ou": "relais.py:468",
+   "texte": "Stintplan: {0} pro Fahrer, Fahrerwechsel beim Stopp{1}. Reihenfolge: {2}."
+  },
+  {
+   "fr": "Course courte : un seul relais, {0} va jusqu'au bout.",
+   "en": "Short race: a single stint, {0} goes to the end.",
+   "ou": "relais.py:483",
+   "texte": "Kurzes Rennen: ein einziger Stint, {0} fährt bis zum Ende."
+  },
+  {
+   "fr": "Plan de relais : {0} relais d'environ {1}. Ordre : {2}.",
+   "en": "Stint plan: {0} stints of about {1}. Order: {2}.",
+   "ou": "relais.py:491",
+   "texte": "Stintplan: {0} Stints von etwa {1}. Reihenfolge: {2}."
+  },
+  {
+   "fr": "Changement de pilote à l'arrêt, dans {0} tour{1} : {2} prend le volant{3}.",
+   "en": "Driver change at the stop, in {0} lap{1}: {2} takes over{3}.",
+   "ou": "relais.py:530",
+   "texte": "Fahrerwechsel beim Stopp, in {0} {1?Runden:Runde}: {2} übernimmt das Steuer{3}."
+  },
+  {
+   "fr": "Fin de relais dans {0} tour{1}, changement pour {2}.",
+   "en": "End of stint in {0} lap{1}, change for {2}.",
+   "ou": "relais.py:569",
+   "texte": "Stintende in {0} {1?Runden:Runde}, Wechsel zu {2}."
+  },
+  {
+   "fr": "Box ce tour : changement de pilote, {0} prend le volant{1}.",
+   "en": "Box this lap: driver change, {0} takes over{1}.",
+   "ou": "relais.py:582",
+   "texte": "Box diese Runde: Fahrerwechsel, {0} übernimmt das Steuer{1}."
+  },
+  {
+   "fr": "Relais {0} : {1} au volant, pour {2}.",
+   "en": "Stint {0}: {1} driving, for {2}.",
+   "ou": "relais.py:609",
+   "texte": "Stint {0}: {1} am Steuer, für {2}."
+  },
+  {
+   "fr": "Relais {0} sur {1} : {2} au volant, pour environ {3}.",
+   "en": "Stint {0} of {1}: {2} driving, for about {3}.",
+   "ou": "relais.py:618",
+   "texte": "Stint {0} von {1}: {2} am Steuer, für etwa {3}."
+  },
+  {
+   "fr": " Le plan est recalculé.",
+   "en": " The plan has been recalculated.",
+   "ou": "relais.py:623",
+   "texte": " Der Plan wurde neu berechnet."
+  },
+  {
+   "fr": "Le planning de relais n'est pas activé. Ça se règle dans la page RELAIS du tableau de bord.",
+   "en": "The stint planner is off. You can set it up on the STINTS page of the dashboard.",
+   "ou": "relais.py:645",
+   "texte": "Die Stintplanung ist nicht aktiviert. Das stellst du auf der Seite STINTS im Dashboard ein."
+  },
+  {
+   "fr": "Relais de {0} chacun. Ordre : {1}.",
+   "en": "Stints of {0} each. Order: {1}.",
+   "ou": "relais.py:654",
+   "texte": "Stints von je {0}. Reihenfolge: {1}."
+  },
+  {
+   "fr": "{0} relais prévus, d'environ {1}. Ordre : {2}.",
+   "en": "{0} stints planned, about {1} each. Order: {2}.",
+   "ou": "relais.py:656",
+   "texte": "{0} Stints geplant, je etwa {1}. Reihenfolge: {2}."
+  },
+  {
+   "fr": "Plus de changement de pilote prévu, {0} va jusqu'au bout.",
+   "en": "No more driver changes planned, {0} goes to the end.",
+   "ou": "relais.py:662",
+   "texte": "Kein weiterer Fahrerwechsel geplant, {0} fährt bis zum Ende."
+  },
+  {
+   "fr": "au prochain arrêt",
+   "en": "at the next stop",
+   "ou": "relais.py:667",
+   "texte": "beim nächsten Stopp"
+  },
+  {
+   "fr": "dans {0} arrêts",
+   "en": "in {0} stops",
+   "ou": "relais.py:667",
+   "texte": "in {0} Stopps"
+  },
+  {
+   "fr": "Relais {0}, {1} au volant. Changement {2}, ensuite c'est {3}.",
+   "en": "Stint {0}, {1} driving. Change {2}, then it's {3}.",
+   "ou": "relais.py:668",
+   "texte": "Stint {0}, {1} am Steuer. Wechsel {2}, danach ist {3} dran."
+  },
+  {
+   "fr": "C'est le dernier relais, {0} va jusqu'au bout.",
+   "en": "Last stint, {0} goes to the end.",
+   "ou": "relais.py:673",
+   "texte": "Das ist der letzte Stint, {0} fährt bis zum Ende."
+  },
+  {
+   "fr": "Relais {0} sur {1}. Encore environ {2} pour {3}, ensuite c'est {4}.",
+   "en": "Stint {0} of {1}. About {2} more for {3}, then it's {4}.",
+   "ou": "relais.py:675",
+   "texte": "Stint {0} von {1}. Noch etwa {2} für {3}, danach ist {4} dran."
+  },
+  {
+   "fr": "jusqu'au bout",
+   "en": "to the end",
+   "ou": "relais.py:690",
+   "texte": "bis zum Ende"
+  },
+  {
+   "fr": "dans {0} min",
+   "en": "in {0} min",
+   "ou": "relais.py:699",
+   "texte": "in {0} Min."
+  },
+  {
+   "fr": "Planning des relais",
+   "en": "Stint plan",
+   "ou": "relais.py:748",
+   "texte": "Stintplanung"
+  },
+  {
+   "fr": " · départ {0}",
+   "en": " · start {0}",
+   "ou": "relais.py:753",
+   "texte": " · Start {0}"
+  },
+  {
+   "fr": "⚠️ personne n'est libre sur ce relais",
+   "en": "⚠️ nobody is free for this stint",
+   "ou": "relais.py:768",
+   "texte": "⚠️ niemand ist für diesen Stint frei"
+  },
+  {
+   "fr": "PLANNING DES RELAIS",
+   "en": "STINT PLANNER",
+   "ou": "relais.py:924",
+   "texte": "STINTPLANUNG"
+  },
+  {
+   "fr": "Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan si un relais dure plus ou moins longtemps que prévu.",
+   "en": "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs longer or shorter than planned.",
+   "ou": "relais.py:925",
+   "texte": "Für Team-Langstreckenrennen. Apex sagt die Fahrerwechsel an und berechnet den Plan neu, wenn ein Stint länger oder kürzer dauert als geplant."
+  },
+  {
+   "fr": "Activer pour la prochaine course (se coupe tout seul à l'arrivée)",
+   "en": "Use it for the next race (turns itself off at the finish)",
+   "ou": "relais.py:931",
+   "texte": "Für das nächste Rennen verwenden (schaltet sich im Ziel selbst ab)"
+  },
+  {
+   "fr": "Durée de la course",
+   "en": "Race length",
+   "ou": "relais.py:935",
+   "texte": "Renndauer"
+  },
+  {
+   "fr": "Durée visée d'un relais",
+   "en": "Target stint length",
+   "ou": "relais.py:938",
+   "texte": "Angestrebte Stintlänge"
+  },
+  {
+   "fr": "Un relais, c'est",
+   "en": "A stint is",
+   "ou": "relais.py:939",
+   "texte": "Ein Stint ist"
+  },
+  {
+   "fr": "un nombre de pleins",
+   "en": "a number of tanks",
+   "ou": "relais.py:940",
+   "texte": "eine Anzahl Tankfüllungen"
+  },
+  {
+   "fr": "une durée",
+   "en": "a length of time",
+   "ou": "relais.py:941",
+   "texte": "eine Dauer"
+  },
+  {
+   "fr": "Pleins par relais",
+   "en": "Tanks per stint",
+   "ou": "relais.py:942",
+   "texte": "Tankfüllungen pro Stint"
+  },
+  {
+   "fr": "Pneus neufs au changement de pilote",
+   "en": "New tyres at each driver change",
+   "ou": "relais.py:943",
+   "texte": "Neue Reifen beim Fahrerwechsel"
+  },
+  {
+   "fr": "Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
+   "en": "Times show up once Apex knows how long a tank lasts (after a few laps on this track).",
+   "ou": "relais.py:944",
+   "texte": "Die Uhrzeiten erscheinen, sobald Apex weiß, wie lange eine Tankfüllung reicht (nach ein paar Runden auf dieser Strecke)."
+  },
+  {
+   "fr": "Pilotes, dans l'ordre",
+   "en": "Drivers, in order",
+   "ou": "relais.py:948",
+   "texte": "Fahrer, in Reihenfolge"
+  },
+  {
+   "fr": "+ Ajouter un pilote",
+   "en": "+ Add a driver",
+   "ou": "relais.py:949",
+   "texte": "+ Fahrer hinzufügen"
+  },
+  {
+   "fr": "ENREGISTRER",
+   "en": "SAVE",
+   "ou": "relais.py:950",
+   "texte": "SPEICHERN"
+  },
+  {
+   "fr": "Enregistré ✓",
+   "en": "Saved ✓",
+   "ou": "relais.py:951",
+   "texte": "Gespeichert ✓"
+  },
+  {
+   "fr": "Nouvelle course",
+   "en": "New race",
+   "ou": "relais.py:952",
+   "texte": "Neues Rennen"
+  },
+  {
+   "fr": "Mes courses",
+   "en": "My races",
+   "ou": "relais.py:953",
+   "texte": "Meine Rennen"
+  },
+  {
+   "fr": "— aucune course gardée —",
+   "en": "— no saved race —",
+   "ou": "relais.py:954",
+   "texte": "— kein gespeichertes Rennen —"
+  },
+  {
+   "fr": "— choisir une course —",
+   "en": "— pick a race —",
+   "ou": "relais.py:955",
+   "texte": "— Rennen auswählen —"
+  },
+  {
+   "fr": "📤 Envoyer la course à l'équipe",
+   "en": "📤 Send the race to the team",
+   "ou": "relais.py:956",
+   "texte": "📤 Rennen ans Team schicken"
+  },
+  {
+   "fr": "📥 Importer une course",
+   "en": "📥 Import a race",
+   "ou": "relais.py:957",
+   "texte": "📥 Rennen importieren"
+  },
+  {
+   "fr": "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
+   "en": "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
+   "ou": "relais.py:958",
+   "texte": "✓ Datei kopiert: füge sie (Strg+V) im Team-Kanal auf Discord ein. Deine Teamkollegen ziehen sie auf ihre Stint-Seite."
+  },
+  {
+   "fr": "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
+   "en": "✓ File created (folder opened): send it to your team on Discord.",
+   "ou": "relais.py:962",
+   "texte": "✓ Datei erstellt (Ordner geöffnet): schick sie deinem Team auf Discord."
+  },
+  {
+   "fr": "✓ Course importée et activée pour la prochaine course.",
+   "en": "✓ Race imported and set for the next race.",
+   "ou": "relais.py:966",
+   "texte": "✓ Rennen importiert und für das nächste Rennen aktiviert."
+  },
+  {
+   "fr": "Ce fichier n'est pas une course Apex Radio (.apexrace).",
+   "en": "This file isn't an Apex Radio race (.apexrace).",
+   "ou": "relais.py:967",
+   "texte": "Diese Datei ist kein Apex-Radio-Rennen (.apexrace)."
+  },
+  {
+   "fr": "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
+   "en": "Tip: drop a teammate's .apexrace file here.",
+   "ou": "relais.py:968",
+   "texte": "Tipp: Zieh hier die .apexrace-Datei eines Teamkollegen hinein."
+  },
+  {
+   "fr": "Garder cette course",
+   "en": "Keep this race",
+   "ou": "relais.py:972",
+   "texte": "Dieses Rennen behalten"
+  },
+  {
+   "fr": "Course gardée ✓",
+   "en": "Race kept ✓",
+   "ou": "relais.py:973",
+   "texte": "Rennen behalten ✓"
+  },
+  {
+   "fr": "Supprimer",
+   "en": "Delete",
+   "ou": "relais.py:974",
+   "texte": "Löschen"
+  },
+  {
+   "fr": "Sûr ?",
+   "en": "Sure?",
+   "ou": "relais.py:975",
+   "texte": "Sicher?"
+  },
+  {
+   "fr": "Sûr ? Re-clique pour effacer",
+   "en": "Sure? Click again to clear",
+   "ou": "relais.py:976",
+   "texte": "Sicher? Nochmal klicken zum Löschen"
+  },
+  {
+   "fr": "Le plan",
+   "en": "The plan",
+   "ou": "relais.py:977",
+   "texte": "Der Plan"
+  },
+  {
+   "fr": "Pilote",
+   "en": "Driver",
+   "ou": "relais.py:979",
+   "texte": "Fahrer"
+  },
+  {
+   "fr": "Début",
+   "en": "Start",
+   "ou": "relais.py:980",
+   "texte": "Beginn"
+  },
+  {
+   "fr": "Fin",
+   "en": "End",
+   "ou": "relais.py:981",
+   "texte": "Ende"
+  },
+  {
+   "fr": "Durée",
+   "en": "Length",
+   "ou": "relais.py:982",
+   "texte": "Dauer"
+  },
+  {
+   "fr": "En course",
+   "en": "Live",
+   "ou": "relais.py:983",
+   "texte": "Live"
+  },
+  {
+   "fr": "MUR DES STANDS",
+   "en": "PIT WALL",
+   "ou": "relais.py:984",
+   "texte": "BOXENMAUER"
+  },
+  {
+   "fr": "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
+   "en": "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
+   "ou": "relais.py:985",
+   "texte": "Warten auf das Rennen: Die Boxenmauer geht an, sobald euer Teamauto im Rennen fährt (du oder ein Teamkollege)."
+  },
+  {
+   "fr": "AU VOLANT",
+   "en": "DRIVING",
+   "ou": "relais.py:989",
+   "texte": "AM STEUER"
+  },
+  {
+   "fr": "AUX STANDS",
+   "en": "IN THE PITS",
+   "ou": "relais.py:990",
+   "texte": "AN DER BOX"
+  },
+  {
+   "fr": "PROCHAIN PILOTE",
+   "en": "NEXT DRIVER",
+   "ou": "relais.py:991",
+   "texte": "NÄCHSTER FAHRER"
+  },
+  {
+   "fr": "dans",
+   "en": "in",
+   "ou": "relais.py:992",
+   "texte": "in"
+  },
+  {
+   "fr": "vers",
+   "en": "around",
+   "ou": "relais.py:993",
+   "texte": "gegen"
+  },
+  {
+   "fr": "Restant",
+   "en": "Left",
+   "ou": "relais.py:995",
+   "texte": "Verbleibend"
+  },
+  {
+   "fr": "Arrêts",
+   "en": "Stops",
+   "ou": "relais.py:997",
+   "texte": "Stopps"
+  },
+  {
+   "fr": "Dernier tour",
+   "en": "Last lap",
+   "ou": "relais.py:998",
+   "texte": "Letzte Runde"
+  },
+  {
+   "fr": "Meilleur",
+   "en": "Best",
+   "ou": "relais.py:999",
+   "texte": "Beste"
   },
   {
    "fr": "GENERAL",
@@ -9793,5 +9793,8 @@
     "hallo|hi|servus|moin|guten tag"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Activer pour la prochaine course": "Für das nächste Rennen aktivieren"
+ }
 }

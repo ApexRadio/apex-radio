@@ -36,6 +36,7 @@ DEFAULT = {
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
     "track_only": True,
     "pos": {},
+    "sizes": {},  # taille de chaque bloc (×), réglée à la molette en « mode déplacer »
 }
 
 # Win32
@@ -54,6 +55,7 @@ def clean(cfg: dict | None) -> dict:
     """Réglages valides, complétés par les valeurs par défaut."""
     c = dict(DEFAULT)
     c["pos"] = {}
+    c["sizes"] = {}
     if isinstance(cfg, dict):
         for k in (*BLOCKS, "track_only"):
             if k in cfg:
@@ -64,6 +66,13 @@ def clean(cfg: dict | None) -> dict:
             c["hold"] = min(60, max(0, int(cfg.get("hold", c["hold"]))))
         except (TypeError, ValueError):
             pass
+        sizes = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}
+        for b in BLOCKS:
+            try:
+                if b in sizes:
+                    c["sizes"][b] = round(min(2.5, max(0.5, float(sizes[b]))), 2)
+            except (TypeError, ValueError):
+                pass
         pos = cfg.get("pos") if isinstance(cfg.get("pos"), dict) else {}
         for b in BLOCKS:
             p = pos.get(b)
@@ -154,7 +163,13 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "rel": relative(snap) if cfg.get("relatif") else [],
         "fuel": fuel(snap, plan) if cfg.get("essence") else None,
         "scale": cfg.get("scale", 1.0),
+        "scales": {b: block_scale(cfg, b) for b in BLOCKS},
     }
+
+
+def block_scale(cfg: dict, name: str) -> float:
+    """Taille d'un bloc : taille générale (Réglages) × taille du bloc (molette en « mode déplacer »)."""
+    return round(cfg.get("scale", 1.0) * (cfg.get("sizes") or {}).get(name, 1.0), 3)
 
 
 class _Api:
@@ -166,6 +181,12 @@ class _Api:
     def fit(self, h) -> None:
         try:
             self._mgr.fit(self._name, int(h))
+        except Exception:
+            pass
+
+    def zoom(self, step) -> None:
+        try:
+            self._mgr.zoom(self._name, float(step))
         except Exception:
             pass
 
@@ -190,6 +211,7 @@ class Overlays:
         old = self.cfg
         merged = {**old, **(new or {})}
         merged["pos"] = old.get("pos", {})
+        merged["sizes"] = old.get("sizes", {})
         self.cfg = clean(merged)
         self._save(self.cfg)
         if self.started:
@@ -232,8 +254,27 @@ class Overlays:
 
     def _size(self, name: str) -> tuple:
         w, h = BLOCKS[name]
-        s = self.cfg["scale"]
+        s = block_scale(self.cfg, name)
         return int(w * s), int(h * s)
+
+    def zoom(self, name: str, step: float) -> None:
+        """Agrandit / réduit un bloc (molette ou boutons − / + en « mode déplacer »)."""
+        if not self.moving or name not in BLOCKS:
+            return
+        cur = (self.cfg.get("sizes") or {}).get(name, 1.0)
+        new = round(min(2.5, max(0.5, cur + (0.1 if step > 0 else -0.1))), 2)
+        if new == cur:
+            return
+        self.cfg.setdefault("sizes", {})[name] = new
+        self._save(self.cfg)
+        rec = self.wins.get(name)
+        if rec:
+            w, _ = self._size(name)
+            rec["h"] = int(rec["h"] * new / cur)
+            try:
+                rec["win"].resize(w, rec["h"])
+            except Exception:
+                pass
 
     def _create(self, name: str) -> None:
         import webview

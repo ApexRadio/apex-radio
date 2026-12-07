@@ -7636,10 +7636,10 @@
    "texte": "Disponível na janela do Apex Radio (Windows)."
   },
   {
-   "fr": "Glisse chaque bloc à la souris, puis clique sur « Fini ».",
-   "en": "Drag each block with the mouse, then click « Done ».",
+   "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
+   "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
    "ou": "ui/index.html:1543",
-   "texte": "Arraste cada bloco com o mouse e clique em “Pronto”."
+   "texte": "Arraste cada bloco com o mouse, roda (ou − / +) para o tamanho e clique em “Pronto”."
   },
   {
    "fr": "Impossible de copier le journal.",
@@ -9799,5 +9799,8 @@
     "oi|ola|bom dia|e ai"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Glisse chaque bloc à la souris, puis clique sur « Fini ».": "Arraste cada bloco com o mouse e clique em “Pronto”."
+ }
 }

@@ -1540,7 +1540,7 @@ async function igLoad(post) {
     $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
     $("ig_msg").textContent = !c.available ? T("Disponible dans la fenêtre Apex Radio (Windows).", "Available in the Apex Radio window (Windows).")
-      : c.moving ? T("Glisse chaque bloc à la souris, puis clique sur « Fini ».", "Drag each block with the mouse, then click « Done ».") : "";
+      : c.moving ? T("Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».", "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».") : "";
   } catch (e) { /* ancienne version */ }
 }
 const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked,

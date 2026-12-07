@@ -7636,10 +7636,10 @@
    "texte": "Beschikbaar in het Apex Radio-venster (Windows)."
   },
   {
-   "fr": "Glisse chaque bloc à la souris, puis clique sur « Fini ».",
-   "en": "Drag each block with the mouse, then click « Done ».",
+   "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
+   "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
    "ou": "ui/index.html:1543",
-   "texte": "Sleep elk blok met de muis en klik dan op „Klaar”."
+   "texte": "Sleep elk blok met de muis, scrollwiel (of − / +) voor de grootte en klik dan op „Klaar”."
   },
   {
    "fr": "Impossible de copier le journal.",
@@ -9799,5 +9799,8 @@
     "hallo|hoi|goedemorgen|goedendag"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Glisse chaque bloc à la souris, puis clique sur « Fini ».": "Sleep elk blok met de muis en klik dan op „Klaar”."
+ }
 }

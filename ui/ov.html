@@ -37,6 +37,10 @@
 </style>
 </head>
 <body>
+<div id="zoomui" hidden style="position:fixed;right:4px;top:4px;display:flex;gap:4px;z-index:9">
+  <button type="button" onclick="zoom(-1)" aria-label="Plus petit" style="width:26px;height:26px;border:0;border-radius:6px;background:#22d3ee;color:#000;font:700 18px/1 sans-serif;cursor:pointer">−</button>
+  <button type="button" onclick="zoom(1)" aria-label="Plus grand" style="width:26px;height:26px;border:0;border-radius:6px;background:#22d3ee;color:#000;font:700 18px/1 sans-serif;cursor:pointer">+</button>
+</div>
 <div id="wrap">
   <div id="delta" hidden>
     <div class="top"><div class="lb">DELTA</div><div id="dv">—</div></div>
@@ -66,7 +70,10 @@ const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ad
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
 const fmt = t => { if (t == null || t <= 0) return "—"; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(3).padStart(6, "0")}`; };
-let lastH = 0, scale = 1;
+let lastH = 0, scale = 1, moving = false;
+// « mode déplacer » : molette ou boutons − / + pour agrandir / réduire ce bloc
+const zoom = step => { if (moving && window.pywebview && window.pywebview.api) window.pywebview.api.zoom(step).then(tick); };
+addEventListener("wheel", e => { if (moving) { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
 document.documentElement.style.height = "auto"; document.body.style.height = "auto";
 function fit() {
   const h = Math.ceil($("wrap").getBoundingClientRect().height);  // hauteur à l'écran (zoom compris)
@@ -75,8 +82,10 @@ function fit() {
 async function tick() {
   try {
     const d = await (await fetch("/api/ov", { cache: "no-store" })).json();
-    if (d.scale && d.scale !== scale) { scale = d.scale; document.body.style.zoom = scale; }
+    const sc = (d.scales && d.scales[B]) || d.scale || 1;
+    if (sc !== scale) { scale = sc; document.body.style.zoom = scale; lastH = 0; }
     document.body.classList.toggle("moving", !!d.moving);
+    moving = !!d.moving; $("zoomui").hidden = !moving;
     const en = d.lang !== "fr";
     if (B === "delta") {
       $("l1").textContent = en ? "CURRENT" : "ACTUEL"; $("l2").textContent = en ? "BEST" : "MEILLEUR"; $("l3").textContent = en ? "LAST" : "DERNIER";

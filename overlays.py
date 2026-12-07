@@ -2,7 +2,9 @@
 Overlays en jeu (fiche 6, étape 1) : de petites fenêtres posées au-dessus du jeu.
 
 - « radio » : la dernière phrase d'Apex en texte, quelques secondes ;
-- « delta » : l'écart au meilleur tour, avec le tour en cours, le meilleur et le dernier.
+- « delta » : l'écart au meilleur tour, avec le tour en cours, le meilleur et le dernier ;
+- « relatif » : les 2 voitures devant et derrière toi sur la piste, avec l'écart en secondes ;
+- « essence » : ce qui reste, conso par tour, tours restants, tour de l'arrêt.
 
 Chaque bloc est une fenêtre pywebview sans bordure, toujours au-dessus, qui affiche une petite page du tableau de bord
 local (/ov?b=radio). Sous Windows, on la rend semi-transparente, « traversable » par la souris (les clics vont au jeu)
@@ -21,10 +23,14 @@ BLOCKS = {
     # nom : (largeur, hauteur) en pixels à l'échelle 1
     "delta": (300, 108),
     "radio": (600, 32),
+    "relatif": (380, 150),
+    "essence": (300, 108),
 }
 DEFAULT = {
     "radio": False,
     "delta": False,
+    "relatif": False,
+    "essence": False,
     "scale": 1.0,
     "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
@@ -49,7 +55,7 @@ def clean(cfg: dict | None) -> dict:
     c = dict(DEFAULT)
     c["pos"] = {}
     if isinstance(cfg, dict):
-        for k in ("radio", "delta", "track_only"):
+        for k in (*BLOCKS, "track_only"):
             if k in cfg:
                 c[k] = bool(cfg[k])
         try:
@@ -82,7 +88,59 @@ def last_radio(radio: list, now: float, hold: float) -> dict | None:
     return None
 
 
-def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None) -> dict:
+def relative(snap, n: int = 2) -> list[dict]:
+    """Les `n` voitures juste devant et juste derrière toi SUR LA PISTE (toutes classes), avec l'écart en secondes
+    estimé à partir de la distance et de ton temps au tour. Devant : écart négatif ; derrière : positif."""
+    cars = getattr(snap, "cars", None) or []
+    me = next((c for c in cars if c.get("me")), None)
+    if not me:
+        return []
+    lap = getattr(snap, "best_lap", None) or getattr(snap, "last_lap", None) or 100.0
+    my_laps = me.get("laps") or 0.0
+    rows = []
+    for c in cars:
+        if c.get("me") or c.get("pits") or c.get("dnf"):
+            continue
+        d = ((c.get("f") or 0.0) - (me.get("f") or 0.0) + 0.5) % 1.0 - 0.5  # -0,5..0,5 tour : devant si > 0
+        lapdiff = round((c.get("laps") or 0.0) - my_laps - d)  # +1 : un tour d'avance sur toi (il te prend un tour)
+        rows.append(
+            {
+                "d": d,
+                "gap": round(-d * lap, 1),
+                "p": c.get("p"),
+                "name": c.get("name") or "",
+                "cls": c.get("cls") or "",
+                "lap": lapdiff,
+            }
+        )
+    ahead = sorted((r for r in rows if r["d"] > 0), key=lambda r: r["d"])[:n][::-1]
+    behind = sorted((r for r in rows if r["d"] <= 0), key=lambda r: -r["d"])[:n]
+    meinfo = {"d": 0.0, "gap": None, "p": me.get("p"), "name": me.get("name") or "", "cls": me.get("cls") or "", "lap": 0, "me": True}
+    out = ahead + [meinfo] + behind
+    for r in out:
+        r.pop("d", None)
+    return out
+
+
+def fuel(snap, plan: dict) -> dict:
+    """Bloc essence : litres (et énergie virtuelle), conso, tours restants, tour de l'arrêt."""
+    plan = plan or {}
+    cap = getattr(snap, "fuel_capacity", 0.0) or 0.0
+    f = getattr(snap, "fuel", 0.0) or 0.0
+    return {
+        "fuel": round(f, 1),
+        "pct": round(100 * f / cap) if cap else None,
+        "energy": round(100 * snap.energy) if getattr(snap, "energy", None) is not None else None,
+        "fpl": plan.get("fuel_per_lap"),
+        "epl": plan.get("energy_per_lap"),  # énergie virtuelle par tour (0..1)
+        "range": plan.get("range_laps"),
+        "box": plan.get("box_lap"),
+        "stops": plan.get("stops_needed"),
+        "by": plan.get("limited_by") or "",
+    }
+
+
+def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, plan: dict | None = None) -> dict:
     """Ce qu'affichent les petites pages des overlays (/api/ov)."""
     now = time.time() if now is None else now
     return {
@@ -93,6 +151,8 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None) ->
         "best": getattr(snap, "best_lap", None),
         "last": getattr(snap, "last_lap", None),
         "radio": last_radio(radio, now, cfg.get("hold", 10)),
+        "rel": relative(snap) if cfg.get("relatif") else [],
+        "fuel": fuel(snap, plan) if cfg.get("essence") else None,
         "scale": cfg.get("scale", 1.0),
     }
 
@@ -162,9 +222,13 @@ class Overlays:
 
         sw = ctypes.windll.user32.GetSystemMetrics(0)  # largeur de l'écran principal (triple écran « surround » = 3 écrans)
         w, _h = self._size(name)
-        x = sw // 2 - w // 2
-        y = 30 if name == "delta" else int(170 * self.cfg["scale"])
-        return [x, y]
+        s = self.cfg["scale"]
+        dw = int(BLOCKS["delta"][0] * s)
+        if name == "relatif":  # à gauche du delta
+            return [sw // 2 - dw // 2 - int(20 * s) - w, 30]
+        if name == "essence":  # à droite du delta
+            return [sw // 2 + dw // 2 + int(20 * s), 30]
+        return [sw // 2 - w // 2, 30 if name == "delta" else int(170 * s)]
 
     def _size(self, name: str) -> tuple:
         w, h = BLOCKS[name]

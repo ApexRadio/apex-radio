@@ -1763,7 +1763,7 @@ def ov_data(state) -> dict:
         d = {}
     ov = getattr(state, "ov", None)
     cfg = ov.cfg if ov else overlays.DEFAULT
-    out = overlays.data(SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg)
+    out = overlays.data(SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg, plan=d.get("plan") or {})
     out.update({"moving": bool(ov and ov.moving), "accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
     return out
 

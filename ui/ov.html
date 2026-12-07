@@ -23,6 +23,17 @@
   #rt { flex: 1; padding: 6px 10px; line-height: 1.3; }
   #ra { width: 40px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a8a8a; }
   .moving { outline: 2px dashed #22d3ee; outline-offset: -2px; cursor: move; }
+  .hd { height: 22px; display: flex; align-items: center; padding: 0 8px; background: #282828; color: #bdbdbd; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  #relatif .r { display: grid; grid-template-columns: 34px 6px 1fr 64px; height: 24px; align-items: center; font-size: 15px; }
+  #relatif .r > span { padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #relatif .p { color: #9a9a9a; text-align: right; }
+  #relatif .g { text-align: right; font-variant-numeric: tabular-nums; }
+  #relatif .me { background: #1d3a44; font-weight: 700; }
+  #relatif .cl { width: 6px; height: 18px; padding: 0 !important; }
+  #essence .big { display: flex; height: 30px; }
+  #essence .big .lb { width: 74px; }
+  #fv { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #fbar { height: 6px; background: #111; } #fbar i { display: block; height: 6px; }
 </style>
 </head>
 <body>
@@ -33,6 +44,17 @@
     <div class="row"><div class="lb" id="l1">ACTUEL</div><div class="vl" id="cur">—</div></div>
     <div class="row"><div class="lb" id="l2">MEILLEUR</div><div class="vl" id="best" style="color:#c58bff">—</div></div>
     <div class="row"><div class="lb" id="l3">DERNIER</div><div class="vl" id="last">—</div></div>
+  </div>
+  <div id="relatif" hidden>
+    <div class="hd" id="rh">RELATIF</div>
+    <div id="rows"></div>
+  </div>
+  <div id="essence" hidden>
+    <div class="big"><div class="lb" id="fl">ESSENCE</div><div id="fv">—</div></div>
+    <div id="fbar"><i id="fbi"></i></div>
+    <div class="row"><div class="lb" id="fl1">CONSO</div><div class="vl" id="fpl">—</div></div>
+    <div class="row"><div class="lb" id="fl2">TOURS</div><div class="vl" id="frg">—</div></div>
+    <div class="row"><div class="lb" id="fl3">ARRÊT</div><div class="vl" id="fbox">—</div></div>
   </div>
   <div id="radio" hidden>
     <div class="lb" id="rl">APEX</div><div id="rt"></div><div id="ra"></div>
@@ -65,6 +87,29 @@ async function tick() {
       const w = v == null ? 0 : Math.min(150, Math.abs(v) / 2 * 150);   // ±2 s = barre pleine
       $("bi").style.cssText = `background:${col};width:${w}px;left:${v < 0 ? 151 : 150 - w}px`;
       $("cur").textContent = fmt(d.cur); $("best").textContent = fmt(d.best); $("last").textContent = fmt(d.last);
+    } else if (B === "relatif") {
+      $("rh").textContent = en ? "RELATIVE" : "RELATIF";
+      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+      $("rows").innerHTML = (d.rel || []).map(r => {
+        const nameCol = r.me ? "#ffffff" : r.lap > 0 ? "#ff8a80" : r.lap < 0 ? "#82b1ff" : "#f0f0f0";
+        const g = r.me ? "" : (r.gap > 0 ? "+" : "") + r.gap.toFixed(1);
+        return `<div class="r${r.me ? " me" : ""}"><span class="p">${r.p ?? ""}</span><span class="cl" style="background:${clsCol(r.cls)}"></span><span style="color:${nameCol}">${esc(r.name)}</span><span class="g">${g}</span></div>`;
+      }).join("");
+    } else if (B === "essence") {
+      $("fl").textContent = en ? "FUEL" : "ESSENCE"; $("fl1").textContent = en ? "PER LAP" : "CONSO";
+      $("fl2").textContent = en ? "LAPS" : "TOURS"; $("fl3").textContent = en ? "PIT" : "ARRÊT";
+      const f = d.fuel || {};
+      const ve = f.energy != null;
+      $("fv").textContent = ve ? `${f.energy} %` : (f.fuel != null ? `${f.fuel.toFixed(1)} L` : "—");
+      const pct = ve ? f.energy : f.pct;
+      const low = f.range != null && f.range < 2;
+      $("fbi").style.cssText = `width:${Math.max(0, Math.min(100, pct || 0))}%;background:${low ? "#ff5544" : (ACC[d.accent] || "#22d3ee")}`;
+      $("fpl").textContent = ve && f.epl ? `${(f.epl * 100).toFixed(1)} %` : f.fpl != null ? `${f.fpl.toFixed(2)} L` : "—";
+      $("frg").textContent = f.range != null ? f.range.toFixed(1) : "—";
+      $("frg").style.color = low ? "#ff5544" : "";
+      $("fbox").textContent = f.stops === 0 ? (en ? "none" : "aucun") : f.box != null ? (en ? `lap ${f.box}` : `tour ${f.box}`) : "—";
+      $("fbox").style.color = f.stops ? "#ffd60a" : "";
     } else {
       const r = d.radio || (d.moving ? { text: en ? "Apex Radio: move me with the mouse." : "Apex Radio : déplace-moi à la souris.", age: null } : null);
       $("rl").style.background = r && r.urgent ? "#e0341e" : (ACC[d.accent] || "#22d3ee");
@@ -75,7 +120,7 @@ async function tick() {
     fit();
   } catch (e) { /* Apex redémarre : on réessaie */ }
 }
-setInterval(tick, B === "delta" ? 100 : 400);
+setInterval(tick, B === "delta" ? 100 : B === "relatif" ? 250 : 400);
 tick();
 </script>
 </body>

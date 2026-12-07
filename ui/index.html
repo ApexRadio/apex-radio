@@ -533,6 +533,8 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.">Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.</div>
       <div class="setrow"><label for="ig_radio" data-en="Apex radio: the last sentence as text">Radio Apex : la dernière phrase en texte</label><div class="setctl"><input type="checkbox" id="ig_radio"></div></div>
       <div class="setrow"><label for="ig_delta" data-en="Delta to best lap and lap times">Delta au meilleur tour et chronos</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
+      <div class="setrow"><label for="ig_relatif" data-en="Relative: the cars just ahead and behind on track">Relatif : les voitures juste devant et derrière sur la piste</label><div class="setctl"><input type="checkbox" id="ig_relatif"></div></div>
+      <div class="setrow"><label for="ig_essence" data-en="Fuel: what's left, per lap, laps left, pit lap">Essence : ce qui reste, conso, tours restants, arrêt</label><div class="setctl"><input type="checkbox" id="ig_essence"></div></div>
       <details style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="More settings">Plus de réglages</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_scale" data-en="Size">Taille</label><div class="setctl"><input type="range" id="ig_scale" min="0.7" max="1.6" step="0.1" aria-label="Taille"></div></div>
       <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
@@ -1533,7 +1535,7 @@ async function igLoad(post) {
                    : await fetch("/api/overlays");
     const c = await r.json();
     if (!c || c.scale == null) return;
-    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta;
+    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence;
     $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha; $("ig_hold").value = String(c.hold);
     $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
@@ -1541,9 +1543,9 @@ async function igLoad(post) {
       : c.moving ? T("Glisse chaque bloc à la souris, puis clique sur « Fini ».", "Drag each block with the mouse, then click « Done ».") : "";
   } catch (e) { /* ancienne version */ }
 }
-const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked,
+const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked,
   scale: +$("ig_scale").value, alpha: +$("ig_alpha").value, hold: +$("ig_hold").value } });
-["ig_radio", "ig_delta", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
+["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();

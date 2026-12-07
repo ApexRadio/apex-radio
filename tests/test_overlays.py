@@ -28,3 +28,24 @@ def test_donnees():
     snap = NS(on_track=True, lap_time=61.2, best_lap=92.6, last_lap=93.1)
     d = overlays.data(snap, {"delta": -0.21, "delta_ref": "best"}, [], overlays.DEFAULT, now=5.0)
     assert d["delta"] == -0.21 and d["cur"] == 61.2 and d["best"] == 92.6 and d["radio"] is None
+
+
+def test_relatif():
+    cars = [
+        {"me": True, "f": 0.50, "laps": 10.50, "p": 8, "name": "Moi", "cls": "GT3"},
+        {"f": 0.52, "laps": 10.52, "p": 7, "name": "Devant", "cls": "GT3"},
+        {"f": 0.60, "laps": 10.60, "p": 6, "name": "Loin devant", "cls": "GT3"},
+        {"f": 0.45, "laps": 11.45, "p": 2, "name": "Hyper", "cls": "Hypercar"},  # juste derrière, un tour d'avance
+        {"f": 0.49, "laps": 10.49, "p": 9, "name": "Derrière", "cls": "GT3"},
+        {"f": 0.51, "laps": 10.51, "p": 5, "name": "Au stand", "cls": "GT3", "pits": True},
+    ]
+    rows = overlays.relative(NS(cars=cars, best_lap=100.0, last_lap=None))
+    assert [r["name"] for r in rows] == ["Loin devant", "Devant", "Moi", "Derrière", "Hyper"]
+    assert rows[1]["gap"] == -2.0 and rows[3]["gap"] == 1.0
+    assert rows[4]["lap"] == 1  # il va te prendre un tour
+
+
+def test_essence():
+    snap = NS(fuel=38.44, fuel_capacity=75.0, energy=None)
+    f = overlays.fuel(snap, {"fuel_per_lap": 3.1, "range_laps": 12.4, "box_lap": 24, "stops_needed": 1})
+    assert f["fuel"] == 38.4 and f["pct"] == 51 and f["box"] == 24 and f["energy"] is None

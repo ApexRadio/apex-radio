@@ -4,7 +4,11 @@ Overlays en jeu (fiche 6, étape 1) : de petites fenêtres posées au-dessus du 
 - « radio » : la dernière phrase d'Apex en texte, quelques secondes ;
 - « delta » : l'écart au meilleur tour, avec le tour en cours, le meilleur et le dernier ;
 - « relatif » : les 2 voitures devant et derrière toi sur la piste, avec l'écart en secondes ;
-- « essence » : ce qui reste, conso par tour, tours restants, tour de l'arrêt.
+- « essence » : ce qui reste, conso par tour, tours restants, tour de l'arrêt ;
+- « compteur » : rapport, vitesse, régime avec témoins de passage, pédales, TC / ABS / répartition de freinage ;
+- « pneus » : température et usure des 4 pneus ;
+- « classement » : les premiers de chaque catégorie, et toi au milieu de la tienne ;
+- « carte » : le circuit avec toutes les voitures.
 
 Chaque bloc est une fenêtre pywebview sans bordure, toujours au-dessus, qui affiche une petite page du tableau de bord
 local (/ov?b=radio). Sous Windows, on la rend semi-transparente, « traversable » par la souris (les clics vont au jeu)
@@ -25,12 +29,20 @@ BLOCKS = {
     "radio": (600, 32),
     "relatif": (380, 150),
     "essence": (300, 108),
+    "compteur": (300, 120),
+    "pneus": (220, 120),
+    "classement": (340, 300),
+    "carte": (300, 300),
 }
 DEFAULT = {
     "radio": False,
     "delta": False,
     "relatif": False,
     "essence": False,
+    "compteur": False,
+    "pneus": False,
+    "classement": False,
+    "carte": False,
     "scale": 1.0,
     "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
@@ -149,6 +161,76 @@ def fuel(snap, plan: dict) -> dict:
     }
 
 
+def dash(snap) -> dict:
+    """Compteur : rapport, vitesse (km/h), régime, pédales, TC / ABS / répartition de freinage."""
+    cs = getattr(snap, "car_state", None) or {}
+    return {
+        "gear": getattr(snap, "gear", 0),
+        "kmh": round((getattr(snap, "speed", 0.0) or 0.0) * 3.6),
+        "rpm": cs.get("rpm"),
+        "rpm_max": cs.get("rpm_max"),
+        "thr": cs.get("thr"),
+        "brk": cs.get("brk"),
+        "tc": cs.get("tc"),
+        "abs": cs.get("abs"),
+        "bias": cs.get("bias"),
+        "limiter": bool(getattr(snap, "limiter", False)),
+    }
+
+
+def tyres(snap) -> dict:
+    """Pneus : température (°C), usure (% restant), température idéale."""
+    return {
+        "temp": [round(t) for t in (getattr(snap, "tyre_temp", None) or [0] * 4)],
+        "wear": [round(100 * w) for w in (getattr(snap, "tyre_wear", None) or [1] * 4)],
+        "opt": getattr(snap, "tyre_opt", 0) or 85,
+    }
+
+
+def standings(snap, per_class: int = 3) -> list[dict]:
+    """Classement multiclasse : par catégorie (dans l'ordre de la course), les `per_class` premiers ;
+    dans TA catégorie, aussi la voiture devant toi, toi et celle derrière. Écart (s) avec toi dans ta catégorie."""
+    cars = [c for c in (getattr(snap, "cars", None) or []) if not c.get("dnf")]
+    if not cars:
+        return []
+    gaps = {r.get("name"): r.get("gap") for r in (getattr(snap, "rivals", None) or [])}
+    groups: dict = {}
+    for c in sorted(cars, key=lambda c: c.get("p") or 999):
+        groups.setdefault(c.get("cls") or "", []).append(c)
+    out = []
+    for cls, lst in groups.items():
+        mine = next((k for k, c in enumerate(lst) if c.get("me")), None)
+        keep = set(range(min(per_class, len(lst))))
+        if mine is not None:
+            keep |= {k for k in (mine - 1, mine, mine + 1) if 0 <= k < len(lst)}
+        rows = []
+        last = -1
+        for k in sorted(keep):
+            c = lst[k]
+            if last >= 0 and k > last + 1:
+                rows.append({"gapline": True})
+            g = gaps.get(c.get("name")) if mine is not None and not c.get("me") else None
+            rows.append({"cp": k + 1, "name": c.get("name") or "", "me": bool(c.get("me")), "pits": bool(c.get("pits")), "gap": g})
+            last = k
+        out.append({"cls": cls, "n": len(lst), "rows": rows})
+    return out
+
+
+def map_cars(snap) -> list[dict]:
+    """Carte : position de chaque voiture (x, z), catégorie, et toi."""
+    return [
+        {
+            "x": round(c.get("x", 0.0), 1),
+            "z": round(c.get("z", 0.0), 1),
+            "cls": c.get("cls") or "",
+            "me": bool(c.get("me")),
+            "pits": bool(c.get("pits")),
+        }
+        for c in (getattr(snap, "cars", None) or [])
+        if not c.get("dnf") and "x" in c
+    ]
+
+
 def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, plan: dict | None = None) -> dict:
     """Ce qu'affichent les petites pages des overlays (/api/ov)."""
     now = time.time() if now is None else now
@@ -162,6 +244,10 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "radio": last_radio(radio, now, cfg.get("hold", 10)),
         "rel": relative(snap) if cfg.get("relatif") else [],
         "fuel": fuel(snap, plan) if cfg.get("essence") else None,
+        "dash": dash(snap) if cfg.get("compteur") else None,
+        "tyres": tyres(snap) if cfg.get("pneus") else None,
+        "stand": standings(snap) if cfg.get("classement") else [],
+        "cars": map_cars(snap) if cfg.get("carte") else [],
         "scale": cfg.get("scale", 1.0),
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
     }
@@ -250,6 +336,15 @@ class Overlays:
             return [sw // 2 - dw // 2 - int(20 * s) - w, 30]
         if name == "essence":  # à droite du delta
             return [sw // 2 + dw // 2 + int(20 * s), 30]
+        if name in ("compteur", "pneus"):  # en bas au centre, côte à côte
+            cw = int(BLOCKS["compteur"][0] * s)
+            sh = ctypes.windll.user32.GetSystemMetrics(1)
+            y = sh - int(200 * s)
+            return [sw // 2 - cw - int(10 * s), y] if name == "compteur" else [sw // 2 + int(10 * s), y]
+        if name == "classement":  # à gauche
+            return [sw // 2 - int(900 * s), int(150 * s)]
+        if name == "carte":  # à droite
+            return [sw // 2 + int(600 * s), int(150 * s)]
         return [sw // 2 - w // 2, 30 if name == "delta" else int(170 * s)]
 
     def _size(self, name: str) -> tuple:

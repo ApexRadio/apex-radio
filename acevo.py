@@ -797,6 +797,9 @@ class ACEvoSource:
                 "abs": int(g.elec.absLevel),
                 "map": int(g.elec.engineMapLevel),
                 "rpm": int(p.rpms),
+                "rpm_max": int(p.currentMaxRpm),
+                "thr": round(float(p.gas), 2),
+                "brk": round(float(p.brake), 2),
                 "bias": round(100 * g.elec.brakeBias, 1) if 0 < g.elec.brakeBias < 1 else None,
             }
         except Exception:

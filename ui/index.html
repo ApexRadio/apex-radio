@@ -535,6 +535,10 @@
       <div class="setrow"><label for="ig_delta" data-en="Delta to best lap and lap times">Delta au meilleur tour et chronos</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
       <div class="setrow"><label for="ig_relatif" data-en="Relative: the cars just ahead and behind on track">Relatif : les voitures juste devant et derrière sur la piste</label><div class="setctl"><input type="checkbox" id="ig_relatif"></div></div>
       <div class="setrow"><label for="ig_essence" data-en="Fuel: what's left, per lap, laps left, pit lap">Essence : ce qui reste, conso, tours restants, arrêt</label><div class="setctl"><input type="checkbox" id="ig_essence"></div></div>
+      <div class="setrow"><label for="ig_compteur" data-en="Dash: gear, speed, revs, pedals, TC / ABS / brake bias">Compteur : rapport, vitesse, régime, pédales, TC / ABS / freins</label><div class="setctl"><input type="checkbox" id="ig_compteur"></div></div>
+      <div class="setrow"><label for="ig_pneus" data-en="Tyres: temperature and wear">Pneus : température et usure</label><div class="setctl"><input type="checkbox" id="ig_pneus"></div></div>
+      <div class="setrow"><label for="ig_classement" data-en="Standings: every class, and you in yours">Classement : chaque catégorie, et toi dans la tienne</label><div class="setctl"><input type="checkbox" id="ig_classement"></div></div>
+      <div class="setrow"><label for="ig_carte" data-en="Track map with every car">Carte du circuit avec toutes les voitures</label><div class="setctl"><input type="checkbox" id="ig_carte"></div></div>
       <details style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="More settings">Plus de réglages</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_scale" data-en="Size">Taille</label><div class="setctl"><input type="range" id="ig_scale" min="0.7" max="1.6" step="0.1" aria-label="Taille"></div></div>
       <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
@@ -1535,7 +1539,7 @@ async function igLoad(post) {
                    : await fetch("/api/overlays");
     const c = await r.json();
     if (!c || c.scale == null) return;
-    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence;
+    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence; $("ig_compteur").checked = !!c.compteur; $("ig_pneus").checked = !!c.pneus; $("ig_classement").checked = !!c.classement; $("ig_carte").checked = !!c.carte;
     $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha; $("ig_hold").value = String(c.hold);
     $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
@@ -1543,9 +1547,9 @@ async function igLoad(post) {
       : c.moving ? T("Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».", "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».") : "";
   } catch (e) { /* ancienne version */ }
 }
-const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked,
+const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked, compteur: $("ig_compteur").checked, pneus: $("ig_pneus").checked, classement: $("ig_classement").checked, carte: $("ig_carte").checked,
   scale: +$("ig_scale").value, alpha: +$("ig_alpha").value, hold: +$("ig_hold").value } });
-["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
+["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();

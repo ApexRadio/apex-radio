@@ -62,3 +62,31 @@ def test_taille_par_bloc():
     m.zoom("delta", 1)
     m.zoom("essence", -1)
     assert m.cfg["sizes"] == {"delta": 1.6, "radio": 2.5, "essence": 0.9}
+
+
+def test_classement_multiclasse():
+    cars = [{"p": i, "cls": "Hypercar", "name": f"H{i}"} for i in range(1, 6)]
+    cars += [{"p": 5 + i, "cls": "GT3", "name": f"G{i}", "me": i == 6} for i in range(1, 10)]
+    snap = NS(cars=cars, rivals=[{"name": "G5", "gap": 1.2}, {"name": "G7", "gap": -0.8}])
+    st = overlays.standings(snap)
+    assert [g["cls"] for g in st] == ["Hypercar", "GT3"]
+    assert [r["cp"] for r in st[0]["rows"]] == [1, 2, 3]
+    gt3 = st[1]["rows"]
+    assert [r.get("cp") for r in gt3] == [1, 2, 3, None, 5, 6, 7]  # ··· entre P3 et P5
+    assert gt3[4]["gap"] == 1.2 and gt3[5]["me"] and gt3[6]["gap"] == -0.8
+
+
+def test_compteur_et_pneus():
+    snap = NS(
+        gear=4,
+        speed=50.0,
+        limiter=False,
+        car_state={"rpm": 7000, "rpm_max": 9000, "thr": 1.0, "brk": 0.0, "tc": 3},
+        tyre_temp=[80.4, 85, 90, 95],
+        tyre_wear=[0.9, 0.9, 0.85, 0.8],
+        tyre_opt=88,
+    )
+    d = overlays.dash(snap)
+    assert d["gear"] == 4 and d["kmh"] == 180 and d["rpm_max"] == 9000 and d["abs"] is None
+    t = overlays.tyres(snap)
+    assert t["temp"][0] == 80 and t["wear"][3] == 80 and t["opt"] == 88

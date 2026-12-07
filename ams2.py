@@ -559,6 +559,9 @@ class AMS2Source:
                 "tc": int(sm.mTractionControlSetting),
                 "abs": int(sm.mAntiLockSetting),
                 "rpm": int(sm.mRpm),
+                "rpm_max": int(sm.mMaxRPM),
+                "thr": round(float(sm.mThrottle), 2),
+                "brk": round(float(sm.mBrake), 2),
                 "bias": round(100 * (1 - sm.mBrakeBias), 1) if 0 < sm.mBrakeBias < 1 else None,
             }
         except Exception:

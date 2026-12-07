@@ -558,6 +558,9 @@ class LMUSource:
                 "lights": bool(tel.mHeadlights),
                 "ign": int(tel.mIgnitionStarter),
                 "rpm": int(tel.mEngineRPM),
+                "rpm_max": int(tel.mEngineMaxRPM),
+                "thr": round(float(tel.mUnfilteredThrottle), 2),
+                "brk": round(float(tel.mUnfilteredBrake), 2),
                 "limiter": bool(tel.mSpeedLimiter),
                 "wipers": int(tel.mWiperState),
                 "tc": int(tel.mTC),
@@ -1032,4 +1035,17 @@ class DemoSource:
             s.finish_status = 1
         # démo : la voiture partie à la faute met son secteur en drapeau jaune (comme les jaunes locaux de LMU)
         s.yellow_sectors = sorted({c["s"] + 1 for c in s.cars if c.get("off")})
+        # démo : compteur (vitesse, rapport, régime, pédales) pour les overlays et le Stream Deck
+        ph = (lap_frac * 6.0) % 1.0
+        s.speed = 0.0 if s.in_pits else 30.0 + 50.0 * ph
+        s.gear = 0 if s.in_pits else min(7, 2 + int(ph * 6))
+        s.car_state = {
+            "rpm": int(4000 + 4800 * ((ph * 6) % 1.0)),
+            "rpm_max": 9000,
+            "thr": 1.0 if ph < 0.85 else 0.0,
+            "brk": 0.0 if ph < 0.85 else 0.9,
+            "tc": 3,
+            "abs": 2,
+            "bias": 54.0,
+        }
         return s

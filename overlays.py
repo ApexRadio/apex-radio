@@ -336,7 +336,7 @@ class Overlays:
             return [sw // 2 - dw // 2 - int(20 * s) - w, 30]
         if name == "essence":  # à droite du delta
             return [sw // 2 + dw // 2 + int(20 * s), 30]
-        if name in ("compteur", "pneus"):  # en bas au centre, côte à côte
+        if name in {"compteur", "pneus"}:  # en bas au centre, côte à côte
             cw = int(BLOCKS["compteur"][0] * s)
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             y = sh - int(200 * s)

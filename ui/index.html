@@ -505,7 +505,7 @@
       </details>
       <div hidden><div class="setrow"><span data-en="Test">Tester</span><div class="setctl"><button id="vtest" title="Tester la voix" data-en-title="Test the voice" data-en="Voice test">Test voix</button></div></div><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
     </section>
-    <section class="setsec"><h2>🎮 <span data-en="Radio &amp; wheel">Radio et volant</span></h2>
+    <section class="setsec"><h2>🎮 <span data-en="Wheel &amp; game">Volant et jeu</span></h2>
       <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
       <div class="setrow"><span data-en="Radio button">Bouton radio</span><div class="setctl"><span id="pttbtn2" style="color:var(--accent)">–</span></div></div>
       <button class="act" id="learn" data-en="CHOOSE THE RADIO BUTTON">CHOISIR LE BOUTON RADIO</button>
@@ -514,15 +514,13 @@
             <summary style="cursor:pointer;color:var(--muted)" data-en="Shortcuts (wheel / keyboard)">Raccourcis (volant / clavier)</summary>
             <div id="sclist" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
           </details>
-    </section>
-    <section class="setsec"><h2>🏁 <span data-en="Game">Jeu</span></h2>
-      <div class="setrow"><span data-en="My game">Mon jeu</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option></select></div></div>
+      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option></select></div></div>
       <div class="setrow"><label for="autolmu" data-en="Launch my game when Apex opens">Lancer mon jeu à l'ouverture d'Apex</label><div class="setctl"><input type="checkbox" id="autolmu"></div></div>
       <div class="setrow" id="lmumoderow"><span data-en="Launch mode">Mode de lancement</span><div class="setctl"><select id="lmumode" aria-label="Mode de lancement" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
     </section>
     <section class="setsec"><h2>🎨 <span data-en="Look">Apparence</span></h2>
       <div class="setrow"><span data-en="Colour">Couleur</span><div class="setctl"><select id="accent" aria-label="Couleur" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-      <div class="setrow"><span data-en="Language">Langue</span><div class="setctl"><select id="lang" title="Langue / Language" aria-label="Langue / Language"></select></div></div>
+      <div class="setrow"><span data-en="Language">Langue</span><div class="setctl"><select id="lang" title="Langue / Language" aria-label="Langue / Language" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="To hide a card of the dashboard, hover it and click its ✕. The − / + under the track map change its size.">Pour masquer une case du tableau de bord, passe la souris dessus et clique sur sa croix ✕. Les boutons − / + sous le circuit changent sa taille.</div>
       <div hidden><div class="setrow"><span data-en="Track map size">Taille du circuit</span><div class="setctl"><select id="lay_map" aria-label="Taille du circuit" style="max-width:none;border:0;padding:2px 4px"><option value="s" data-en="Small">Petite</option><option value="n" data-en="Normal">Normale</option><option value="l" data-en="Large">Grande</option><option value="xl" data-en="Extra large">Très grande</option></select></div></div>
 <div class="setrow"><span data-en="Show the track map">Afficher le circuit</span><div class="setctl"><input type="checkbox" id="lay_mapon" checked></div></div>
@@ -535,11 +533,12 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.">Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.</div>
       <div class="setrow"><label for="ig_radio" data-en="Apex radio: the last sentence as text">Radio Apex : la dernière phrase en texte</label><div class="setctl"><input type="checkbox" id="ig_radio"></div></div>
       <div class="setrow"><label for="ig_delta" data-en="Delta to best lap and lap times">Delta au meilleur tour et chronos</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
+      <details style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="More settings">Plus de réglages</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_scale" data-en="Size">Taille</label><div class="setctl"><input type="range" id="ig_scale" min="0.7" max="1.6" step="0.1" aria-label="Taille"></div></div>
       <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
       <div class="setrow"><span data-en="Radio sentence stays">La phrase reste affichée</span><div class="setctl"><select id="ig_hold" aria-label="Durée" style="max-width:none;border:0;padding:2px 4px"><option value="6" data-en="6 seconds">6 secondes</option><option value="10" data-en="10 seconds">10 secondes</option><option value="20" data-en="20 seconds">20 secondes</option><option value="0" data-en="Always (last sentence)">Toujours (la dernière)</option></select></div></div>
-      <div class="setrow"><label for="ig_track" data-en="Only when I'm on track">Seulement quand je suis en piste</label><div class="setctl"><input type="checkbox" id="ig_track"></div></div>
-      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Move mode">Mode déplacer</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
+      </div></details>
+      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
@@ -562,7 +561,7 @@
         </ol><span data-en="Never post this link in public: anyone who has it can write in the channel.">Ne poste jamais ce lien en public : n'importe qui qui l'a peut écrire dans le salon.</span></details>
       </div></details>
     </section>
-    <section class="setsec"><h2>🔄 <span data-en="Version">Version</span></h2>
+    <section class="setsec"><h2>🧰 <span data-en="Help">Aide</span></h2>
       <div class="setrow"><span data-en="Installed version">Version installée</span><div class="setctl"><b id="vernow">–</b></div></div>
       <div id="verstore" class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" hidden data-en="Microsoft Store version: updates are installed by the Store.">Version Microsoft Store : les mises à jour sont installées par le Store.</div>
       <div id="vergit" class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="A problem since the last update? Download the previous version and install it over this one: your settings, records and setups are kept.">Un problème depuis la dernière mise à jour ? Télécharge la version précédente et installe-la par-dessus : tes réglages, records et setups sont gardés.</div>
@@ -570,8 +569,6 @@
         <a id="verprev" class="pill" href="#" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" hidden></a>
         <a id="verall" class="pill" href="https://github.com/ApexRadio/apex-radio/releases" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="All versions">Toutes les versions</a>
       </div>
-    </section>
-    <section class="setsec"><h2>🧰 <span data-en="Troubleshooting">Dépannage</span></h2>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="A problem during your session? Click the button: your log is copied, then paste it (Ctrl+V) on Discord, in #bugs. The last 20 logs are also kept in Documents\Apex Radio\journaux.">Un souci pendant ta séance ? Clique sur le bouton : ton journal est copié, colle-le (Ctrl+V) sur Discord, dans #bugs. Les 20 derniers journaux sont aussi gardés dans Documents\Apex Radio\journaux.</div>
       <div class="row" style="gap:10px;flex-wrap:wrap;justify-content:flex-start;align-items:center">
         <button id="logsend" class="act" style="border-radius:999px" data-en="📋 Copy my log">📋 Copier mon journal</button>
@@ -1536,17 +1533,17 @@ async function igLoad(post) {
                    : await fetch("/api/overlays");
     const c = await r.json();
     if (!c || c.scale == null) return;
-    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_track").checked = !!c.track_only;
+    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta;
     $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha; $("ig_hold").value = String(c.hold);
-    $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Mode déplacer", "Move mode");
+    $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
     $("ig_msg").textContent = !c.available ? T("Disponible dans la fenêtre Apex Radio (Windows).", "Available in the Apex Radio window (Windows).")
       : c.moving ? T("Glisse chaque bloc à la souris, puis clique sur « Fini ».", "Drag each block with the mouse, then click « Done ».") : "";
   } catch (e) { /* ancienne version */ }
 }
-const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, track_only: $("ig_track").checked,
+const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked,
   scale: +$("ig_scale").value, alpha: +$("ig_alpha").value, hold: +$("ig_hold").value } });
-["ig_radio", "ig_delta", "ig_track", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
+["ig_radio", "ig_delta", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();

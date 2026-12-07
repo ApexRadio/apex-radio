@@ -13,4 +13,3 @@ def test_pas_de_conseil_essence_chrono_a_zero():
     assert said == []
     e.say(None, "Drapeau à damier !")
     assert len(said) == 1
-

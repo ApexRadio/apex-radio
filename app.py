@@ -593,7 +593,7 @@ def loop(state: State, demo: bool) -> None:
                 "plan": asdict(plan),
                 "radio": list(eng.radio),
                 "accent": state.radio.cfg.get("accent", "bleu"),
-                "encourage": state.radio.cfg.get("encourage", "normal"),
+                "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),

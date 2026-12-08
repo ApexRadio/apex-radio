@@ -1,5 +1,11 @@
 # Apex Radio — historique des versions / changelog
 
+## Prochaine version
+- 🇫🇷 **Radio comme un vrai ingé** : environ 3 fois moins de phrases en course. Plus de « reste concentré » pour meubler, trafic multiclasse toutes les 4 minutes au plus, drapeaux jaunes seulement s'il y a une voiture arrêtée devant toi, conseils de pilotage une seule fois par relais, plus de « Petite info » devant chaque phrase. Les urgences (spotter, box, dégâts, danger) passent toujours.
+- 🇬🇧 **Radio like a real engineer**: about 3 times fewer calls in races. No more filler, multiclass traffic every 4 minutes at most, yellow flags only when a car is stopped ahead of you, driving tips once per stint. Urgent calls always get through.
+- 🇫🇷 **Encouragements** : simplement Oui ou Non.
+- 🇬🇧 **Encouragement**: simply On or Off.
+
 ## 1.5.3
 - 🇫🇷 **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».
 - 🇬🇧 **Less chatty radio**: far fewer "slower car ahead" calls (one every 2 minutes at most).

@@ -14,7 +14,7 @@ import time
 from i18n import L
 
 AHEAD = 0.25  # on annonce seulement ce qui est juste devant toi (25 % de tour)
-GLOBAL_GAP = 20.0  # s : au plus une annonce d'incident toutes les 20 s
+GLOBAL_GAP = 30.0  # s : au plus une annonce d'incident toutes les 30 s (jaune compris)
 ON_TRACK = 9.0  # m : la voiture arrêtée doit être SUR la piste (près de la trajectoire) pour être dangereuse
 CONFIRM = 1.0  # s : l'incident doit durer un peu (pas un simple passage sur le vibreur)
 OFF_LINE = 14.0  # m : vraiment loin de la trajectoire (les dégagements bitumés ne comptent pas sinon)
@@ -118,13 +118,14 @@ class Incidents:
                 continue
             done.add(sec)
             if not stopped:
+                # jaune sans voiture arrêtée trouvée : le jeu l'affiche déjà, la radio se tait (08/12, stream :
+                # « le nombre de drapeaux jaunes annoncés, c'était horrible ». Seul le danger réel est dit)
                 ghost[sec] = ghost.get(sec, 0) + 1
-                if ghost[sec] > 2:
-                    if ghost[sec] == 3:
-                        print(f"  Jaune secteur {sec} : signalé à chaque tour sans voiture arrêtée, je ne l'annonce plus")
-                    continue
+                continue
+            if now - self.said.get("*", -99) < GLOBAL_GAP:
+                continue  # un incident vient d'être annoncé : pas d'enchaînement de jaunes
             ann.add(sec)
-            self.said[f"y{sec}"] = now
+            self.said[f"y{sec}"] = self.said["*"] = now
             if stopped and self.beh:
                 if me:
                     stopped.sort(key=lambda c: (c["f"] - me["f"]) % 1)
@@ -133,8 +134,7 @@ class Incidents:
                 where = L(f", voiture arrêtée {w}", f", car stopped {w}")
             mine = me.get("s") if me else None
             ahead = mine is not None and (sec - 1 - mine) % 3 in (0, 1)
-            tail = L(" C'est devant toi, pas de dépassement.", " It's ahead of you, no overtaking.") if ahead else ""
-            self.say(None, L(f"Drapeau jaune secteur {sec}{where} !{tail}", f"Yellow flag sector {sec}{where}!{tail}"), urgent=ahead)
+            self.say(None, L(f"Jaune devant{where} !", f"Yellow ahead{where}!"), urgent=ahead)
         if getattr(self, "_yann", None) and not (secs & self._yann) and now - self.said.get("yclear", -99) > 45:
             # « levés » seulement si on avait annoncé un jaune (sinon « levés » tombait de nulle part)
             self._yann = set()

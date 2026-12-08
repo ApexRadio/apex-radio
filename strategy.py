@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import math
 import time
+
+import sobriete
 import statistics
 from collections import deque
 from dataclasses import dataclass
@@ -120,9 +122,13 @@ class Engineer:
             and key != "once:finish"
         ):
             return  # course finie : plus de stratégie essence (« pas besoin de rentrer » après le damier, 20/11)
+        if key is not None and key in self._said:
+            return
+        sess = self._session_key[2] if getattr(self, "_session_key", None) else "course"
+        if not sobriete.BUDGET.allow(text, urgent=urgent, race=sess == "course"):
+            print(f"  [radio] (pas dit, trop bavard) {text}")
+            return
         if key is not None:
-            if key in self._said:
-                return
             self._said.add(key)
         text = dress(text, urgent=urgent)
         self.radio.appendleft({"t": elapsed, "text": text, "urgent": urgent, "w": time.time()})

@@ -1115,7 +1115,7 @@ $("accent").onchange = e => { applyAccent(e.target.value);
   fetch("/api/accent", { method: "POST", body: JSON.stringify({ accent: e.target.value }) }); };
 
 // ---- niveau d'encouragements
-const ENC = [["discret", "Discret", "Low-key"], ["normal", "Normal", "Normal"], ["motivant", "Motivant", "Hype"]];
+const ENC = [["normal", "Oui", "On"], ["discret", "Non", "Off"]];
 $("encourage").innerHTML = ENC.map(e => `<option value="${e[0]}">${T(e[1], e[2])}</option>`).join("");
 $("pttmode").innerHTML = [["hold", "Rester appuyé pour parler", "Hold to talk"], ["toggle", "Appuyer une fois (arrêt tout seul à la fin de la phrase)", "Press once (stops by itself when you finish)"]]
   .map(e => `<option value="${e[0]}">${T(e[1], e[2])}</option>`).join("");
@@ -1168,11 +1168,11 @@ AN_IDS.forEach(id => $(id).addEventListener("change", sendAnnonces));
 const TALK = {
   discret: { encourage: "discret", essais: false, qualif: false, course: false, ecarts: "demande", jaunes: true, trafic: false, leves: false },
   normal:  { encourage: "normal", essais: true, qualif: true, course: false, ecarts: "normal", jaunes: true, trafic: true, leves: false },
-  bavard:  { encourage: "motivant", essais: true, qualif: true, course: true, ecarts: "chaque", jaunes: true, trafic: true, leves: true }};
+  bavard:  { encourage: "normal", essais: true, qualif: true, course: true, ecarts: "chaque", jaunes: true, trafic: true, leves: true }};
 const TALK_NOTE = {
   discret: () => T("Le strict nécessaire : drapeaux jaunes, alertes, stands. Tu lui demandes le reste.", "Only the essentials: yellow flags, warnings, pits. Ask him for the rest."),
-  normal: () => T("Chrono en essais et qualif, écarts de temps en temps en course, quelques encouragements.", "Lap times in practice and quali, gaps now and then in races, some encouragement."),
-  bavard: () => T("Chrono à chaque tour, écarts à chaque tour, beaucoup d'encouragements.", "Lap time every lap, gaps every lap, lots of encouragement."),
+  normal: () => T("Comme un vrai ingé : l'utile, sans bavarder. Chrono en essais et qualif, écarts de temps en temps en course.", "Like a real engineer: what matters, no chatter. Lap times in practice and quali, gaps now and then in races."),
+  bavard: () => T("Chrono à chaque tour, écarts à chaque tour, encouragements.", "Lap time every lap, gaps every lap, encouragement."),
   perso: () => T("Réglé à ta façon (voir « Personnaliser » plus bas).", "Your own mix (see « Customise » below).")};
 function talkOptions(withPerso) {
   const o = [["discret", "Discret", "Quiet"], ["normal", "Normal", "Normal"], ["bavard", "Bavard", "Chatty"]];

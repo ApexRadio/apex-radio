@@ -82,7 +82,7 @@ def set_coach_race(on) -> None:
     COACH_RACE = bool(on)
 
 
-SAY_EVERY = 3  # au plus une annonce de comportement tous les 3 tours
+SAY_EVERY = 4  # au plus une annonce de comportement tous les 4 tours (08/12 : moins bavard)
 LOCK = -0.18  # taux de glissement : roue bloquée
 FAST_V = 42.0  # m/s (~150 km/h) : vitesse mini au-delà de laquelle un virage est « rapide » (l'aéro compte plus)
 COLD_TYRE = 55.0  # °C : pneus avant froids, un blocage ne veut rien dire

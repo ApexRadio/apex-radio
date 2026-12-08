@@ -27,13 +27,13 @@ from i18n import L, dec
 
 L_ = L
 
-# niveau d'encouragements choisi dans l'appli : "discret", "normal" ou "motivant"
+# encouragements : Oui ("normal") ou Non ("discret"). L'ancien « motivant » (trop bavard, 08/12) devient « normal »
 ENCOURAGE = "normal"
 
 
 def set_encourage(level: str) -> None:
     global ENCOURAGE
-    ENCOURAGE = level if level in ("discret", "normal", "motivant") else "normal"
+    ENCOURAGE = "discret" if level in ("discret", "non", "off") else "normal"
 
 
 # dans le trafic, « L » sert aussi à la longueur du circuit
@@ -349,7 +349,7 @@ class Traffic:
             return
         # en multiclasse, on double sans arrêt : 61 annonces en 1 h à Daytona (28/11). Normal : 1 toutes les 75 s au plus
         # Le style « motivant » ne doit pas multiplier le trafic : 45 annonces en 1 h à Fuji (06/12, motivant à 30 s)
-        gap_min = {"discret": 180.0, "normal": 120.0, "motivant": 120.0}[ENCOURAGE]
+        gap_min = 240.0  # 08/12 : encore ~35 annonces en 1 h à Fuji avec 120 s. Une toutes les 4 minutes au plus
         if now - self.last < gap_min:
             return
         # ~30 s avant sur les grands circuits ; sur un petit (tour de 50 s), 30 s c'est plus d'un demi-tour et trop
@@ -471,13 +471,13 @@ class GapTrend:
         mode = annonces.get("ecarts")
         if mode == "demande":
             return  # le pilote ne veut les écarts que s'il les demande
-        # tendance (on se rapproche, il s'échappe…) : chaque tour en « motivant », 1 sur 2 en normal, 1 sur 4 en discret
-        every = 1 if mode == "chaque" else {"discret": 4, "normal": 2, "motivant": 1}[ENCOURAGE]
+        # tendance (on se rapproche, il s'échappe…) : 1 tour sur 4, le point sur les écarts 1 tour sur 8
+        every = 1 if mode == "chaque" else 4  # « de temps en temps » : vraiment de temps en temps (08/12)
         msg = None
         if self.count % every == 0:
             msg = self._ahead_msg() or self._behind_msg()
         # sinon, un simple point sur les écarts de temps en temps
-        point_every = 1 if mode == "chaque" else {"discret": 6, "normal": 3, "motivant": 2}[ENCOURAGE]
+        point_every = 1 if mode == "chaque" else 8
         if not msg and self.count - self.last_point >= point_every:
             msg = self._point(s)
         if msg and self._same_trend(msg):
@@ -941,7 +941,7 @@ class Morale:
             return
         self.since += 1
         long_lap = last > 150  # Le Mans, Spa… : un tour dure 2 à 4 minutes, on parle plus souvent
-        every = (1 if long_lap else 2) if ENCOURAGE == "motivant" else (3 if long_lap else 5)
+        every = 4 if long_lap else 8  # rare (08/12 : un vrai ingé ne commente pas chaque tour)
         if self.since < every:
             return
         self.since = 0
@@ -1008,15 +1008,7 @@ class Morale:
             else:
                 self.podium_said = None
         if not lines:
-            lines = [
-                L("Tu fais du bon boulot, reste concentré.", "You're doing a good job, stay focused."),
-                L("Chaque tour compte, on continue à pousser.", "Every lap counts, keep pushing."),
-                L("La course est longue, tout peut encore arriver.", "It's a long race, anything can still happen."),
-                L(
-                    "Bien, propre et régulier, c'est comme ça qu'on gagne des places.",
-                    "Good, clean and consistent, that's how we gain places.",
-                ),
-            ]
+            return  # rien de vrai à dire : on se tait (plus de « reste concentré » pour meubler, 08/12)
         fresh = [l for l in lines if l != getattr(self, "last_msg", None)] or lines
         msg = random.choice(fresh)
         self.last_msg = msg

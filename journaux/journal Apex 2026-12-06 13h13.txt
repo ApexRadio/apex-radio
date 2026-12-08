@@ -1,0 +1,155 @@
+Python 3.12.3 · linux
+========================================================
+  APEX//RADIO 1.5.2 — MODE DÉMO
+  Tableau de bord : http://localhost:8765
+  Sur téléphone : http://192.0.2.2:8765/tel
+  Tes données : /home/claude/repo/src
+========================================================
+  Icône près de l'horloge indisponible (ModuleNotFoundError: No module named 'pystray')
+  Setups LMU : /home/claude/repo/src/demo_setups (trouvé)
+  Touches LMU : aucune touche clavier trouvée (Stream Deck : commandes voiture indisponibles)
+  Téléchargement de la voix : nl_BE-nathalie-medium.onnx.json …
+  Reconnaissance vocale (rapide) : chargement (la 1re fois télécharge ~480 Mo)…
+  100 %
+  Téléchargement de la voix : nl_BE-nathalie-medium.onnx …
+    0 %    0 %    0 %    0 %    0 %    0 %    0 %    0 %    0 %    1 %    1 %    1 %    1 %    1 %    1 %    1 %    1 %    1 %    1 %    2 %    2 %    2 %    2 %    2 %    2 %    2 %    2 %    2 %    3 %    3 %    3 %    3 %    3 %    3 %    3 %    3 %    3 %    3 %    4 %    4 %    4 %    4 %    4 %    4 %    4 %    4 %    4 %    4 %    5 %    5 %    5 %    5 %    5 %    5 %    5 %    5 %    5 %    6 %    6 %    6 %Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+    6 %    6 %    6 %    6 %    6 %    6 %    6 %    7 %    7 %    7 %    7 %    7 %    7 %    7 %    7 %    7 %    7 %    8 %    8 %    8 %    8 %    8 %    8 %    8 %    8 %    8 %    9 %    9 %    9 %    9 %    9 %    9 %    9 %    9 %    9 %    9 %   10 %   10 %   10 %   10 %   10 %   10 %   10 %   10 %   10 %   10 %   11 %   11 %   11 %   11 %   11 %   11 %   11 %   11 %   11 %   12 %   12 %   12 %   12 %   12 %   12 %   12 %   12 %   12 %   12 %   13 %   13 %   13 %   13 %   13 %   13 %   13 %   13 %   13 %   13 %   14 %   14 %   14 %   14 %   14 %   14 %   14 %   14 %   14 %   15 %   15 %   15 %   15 %   15 %   15 %   15 %   15 %   15 %   15 %   16 %   16 %   16 %   16 %   16 %   16 %   16 %   16 %   16 %   17 %   17 %   17 %   17 %   17 %   17 %   17 %   17 %   17 %   17 %   18 %   18 %   18 %   18 %   18 %   18 %   18 %   18 %   18 %   18 %   19 %   19 %   19 %   19 %   19 %   19 %   19 %   19 %   19 %   20 %   20 %   20 %   20 %   20 %   20 %   20 %   20 %   20 %   20 %   21 %   21 %   21 %   21 %   21 %   21 %   21 %   21 %   21 %   21 %   22 %   22 %   22 %   22 %   22 %   22 %   22 %   22 %   22 %   23 %   23 %   23 %   23 %   23 %   23 %   23 %   23 %   23 %   23 %   24 %   24 %   24 %   24 %   24 %   24 %   24 %   24 %   24 %   24 %   25 %   25 %   25 %   25 %   25 %   25 %   25 %   25 %   25 %   26 %   26 %   26 %   26 %   26 %   26 %   26 %   26 %   26 %   26 %   27 %   27 %   27 %   27 %   27 %   27 %   27 %   27 %   27 %   27 %   28 %   28 %   28 %   28 %   28 %   28 %   28 %   28 %   28 %   29 %   29 %   29 %   29 %   29 %   29 %   29 %   29 %   29 %   29 %   30 %   30 %   30 %   30 %   30 %   30 %   30 %   30 %   30 %   30 %   31 %   31 %   31 %   31 %   31 %   31 %   31 %   31 %   31 %   32 %   32 %   32 %   32 %   32 %   32 %   32 %   32 %   32 %   32 %   33 %   33 %   33 %   33 %   33 %   33 %   33 %   33 %   33 %   34 %   34 %   34 %   34 %   34 %   34 %   34 %   34 %   34 %   34 %   35 %   35 %   35 %   35 %   35 %   35 %   35 %   35 %   35 %   35 %   36 %   36 %   36 %   36 %   36 %   36 %   36 %   36 %   36 %   37 %   37 %   37 %   37 %   37 %   37 %   37 %   37 %   37 %   37 %   38 %   38 %   38 %   38 %   38 %   38 %   38 %   38 %   38 %   38 %   39 %   39 %   39 %   39 %   39 %   39 %   39 %   39 %   39 %   40 %   40 %   40 %   40 %   40 %   40 %   40 %   40 %   40 %   40 %   41 %   41 %   41 %   41 %   41 %   41 %   41 %   41 %   41 %   41 %   42 %   42 %   42 %   42 %   42 %   42 %   42 %   42 %   42 %   43 %   43 %   43 %   43 %   43 %   43 %   43 %   43 %   43 %   43 %   44 %   44 %   44 %   44 %   44 %   44 %   44 %   44 %   44 %   44 %   45 %   45 %   45 %   45 %   45 %   45 %   45 %   45 %   45 %   46 %   46 %   46 %   46 %   46 %   46 %   46 %   46 %   46 %   46 %   47 %   47 %   47 %   47 %   47 %   47 %   47 %   47 %   47 %   47 %   48 %   48 %   48 %   48 %   48 %   48 %   48 %   48 %   48 %   49 %   49 %   49 %   49 %   49 %   49 %   49 %   49 %   49 %   49 %   50 %   50 %   50 %   50 %   50 %   50 %   50 %   50 %   50 %   51 %   51 %   51 %   51 %   51 %   51 %   51 %   51 %   51 %   51 %   52 %   52 %   52 %   52 %   52 %   52 %   52 %   52 %   52 %   52 %   53 %   53 %   53 %   53 %   53 %   53 %   53 %   53 %   53 %   54 %   54 %   54 %   54 %   54 %   54 %   54 %   54 %   54 %   54 %   55 %   55 %   55 %   55 %   55 %   55 %   55 %   55 %   55 %   55 %   56 %   56 %   56 %   56 %   56 %   56 %   56 %   56 %   56 %   57 %   57 %   57 %   57 %   57 %   57 %   57 %   57 %   57 %   57 %   58 %   58 %   58 %   58 %   58 %   58 %   58 %   58 %   58 %   58 %   59 %   59 %   59 %   59 %   59 %   59 %   59 %   59 %   59 %   60 %   60 %   60 %   60 %   60 %   60 %   60 %   60 %   60 %   60 %   61 %   61 %   61 %   61 %   61 %   61 %   61 %   61 %   61 %   61 %   62 %   62 %   62 %   62 %   62 %   62 %   62 %   62 %   62 %   63 %   63 %   63 %   63 %   63 %   63 %   63 %   63 %   63 %   63 %   64 %   64 %   64 %   64 %   64 %   64 %   64 %   64 %   64 %   64 %   65 %   65 %   65 %   65 %   65 %   65 %   65 %   65 %   65 %   66 %   66 %   66 %   66 %   66 %   66 %   66 %   66 %   66 %   66 %   67 %   67 %   67 %   67 %   67 %   67 %   67 %   67 %   67 %   68 %   68 %   68 %   68 %   68 %   68 %   68 %   68 %   68 %   68 %   69 %   69 %   69 %   69 %   69 %   69 %   69 %   69 %   69 %   69 %   70 %   70 %   70 %   70 %   70 %   70 %   70 %   70 %   70 %   71 %   71 %   71 %   71 %   71 %   71 %   71 %   71 %   71 %   71 %   72 %   72 %   72 %   72 %   72 %   72 %   72 %   72 %   72 %   72 %   73 %   73 %   73 %   73 %   73 %   73 %   73 %   73 %   73 %   74 %   74 %   74 %   74 %   74 %   74 %   74 %   74 %   74 %   74 %   75 %   75 %   75 %   75 %   75 %   75 %   75 %   75 %   75 %   75 %   76 %   76 %   76 %   76 %   76 %   76 %   76 %   76 %   76 %   77 %   77 %   77 %   77 %   77 %   77 %   77 %   77 %   77 %   77 %   78 %   78 %   78 %   78 %   78 %   78 %   78 %   78 %   78 %   78 %   79 %   79 %   79 %   79 %   79 %   79 %   79 %   79 %   79 %   80 %   80 %   80 %   80 %   80 %   80 %   80 %   80 %   80 %   80 %   81 %   81 %   81 %   81 %   81 %   81 %   81 %   81 %   81 %   81 %   82 %   82 %   82 %   82 %   82 %   82 %   82 %   82 %   82 %   83 %   83 %   83 %   83 %   83 %   83 %   83 %   83 %   83 %   83 %   84 %   84 %   84 %   84 %   84 %   84 %   84 %   84 %   84 %   85 %   85 %   85 %   85 %   85 %   85 %   85 %   85 %   85 %   85 %   86 %   86 %   86 %   86 %   86 %   86 %   86 %   86 %   86 %   86 %   87 %   87 %   87 %   87 %   87 %   87 %   87 %   87 %   87 %   88 %   88 %   88 %   88 %   88 %   88 %   88 %   88 %   88 %   88 %   89 %   89 %   89 %   89 %   89 %   89 %   89 %   89 %   89 %   89 %   90 %   90 %   90 %   90 %   90 %   90 %   90 %   90 %   90 %   91 %   91 %   91 %   91 %   91 %   91 %   91 %   91 %   91 %   91 %   92 %   92 %   92 %   92 %   92 %   92 %   92 %   92 %   92 %   92 %   93 %   93 %   93 %   93 %   93 %   93 %   93 %   93 %   93 %   94 %   94 %   94 %   94 %   94 %   94 %   94 %   94 %   94 %   94 %   95 %   95 %   95 %   95 %   95 %   95 %   95 %   95 %   95 %   95 %   96 %   96 %   96 %   96 %   96 %   96 %   96 %   96 %   96 %   97 %   97 %   97 %   97 %   97 %   97 %   97 %   97 %   97 %   97 %   98 %   98 %   98 %   98 %   98 %   98 %   98 %   98 %   98 %   98 %   99 %   99 %   99 %   99 %   99 %   99 %   99 %   99 %   99 %  100 %
+  Voix : Piper · Nathalie
+  [radio] (a attendu 9 s)
+  [radio] Let op, koude banden en koude remmen. Rustig bij het eerste rempunt.
+  [radio] (a attendu 10 s)
+  [radio] Luister. Je rijdt in de Hypercar.
+  [radio] (a attendu 6 s)
+  [radio] Alles warm, banden en remmen. Aan jou!
+  [radio] Nette eerste ronde, je houdt je plek, P4. Nu gaan we aanvallen!
+  [radio] Auto links!
+  [radio] Nette eerste ronde, je houdt je plek, P4. Nu gaan we aanvallen!
+  [radio] (a attendu 4 s)
+  [radio] Banden:banden voorbinnenkant warmer (13°): iets minder camber. Dat is voor de garage, ik herinner je eraan na de race. Over.
+  [radio] Weer: regen waarschijnlijk over ongeveer 20 minuten, 80 % kans.
+  [radio] Vrij!
+  [radio] Auto rechts!
+  [radio] Weer: regen waarschijnlijk over ongeveer 20 minuten, 80 % kans.
+  Reconnaissance vocale : prête
+  [radio] Let op, stilstaande auto voor bocht 1!
+  [radio] Auto links!
+  [radio] Even ter info. Verbruik 3,6 liter per ronde. Bereik 20,0 ronden, de energie is de beperkende factor. We hebben 1 stop nodig. Ga zo door.
+  [radio] Je komt dichter bij P3 Rossi, 4 tienden per ronde. Over 5 ronden zit je op hem. Sterk tempo, ga hem halen!
+  [radio] Overstuur bij bochtuitgang van bocht 2. Tip: één klik meer tractiecontrole, en soepeler op het gas bij het uitkomen.
+  [radio] Vrij!
+  [radio] Auto rechts!
+  [radio] Overstuur bij bochtuitgang van bocht 2. Tip: één klik meer tractiecontrole, en soepeler op het gas bij het uitkomen.
+  [radio] Langzamere GT3 voor je, je haalt hem over 20 seconden in, in bocht 2.
+  [radio] Auto links!
+  [radio] Drie naast elkaar!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Je wint 3 tienden per ronde op P3 Rossi, over 4 ronden zit je erop. Hij heeft het moeilijk, zet de druk erop!
+  [radio] Auto rechts!
+  [radio] Je wint 3 tienden per ronde op P3 Rossi, over 4 ronden zit je erop. Hij heeft het moeilijk, zet de druk erop!
+  Limites de piste : 0 -> 1 (pénalité à 4)
+  [radio] Radio-info. Baanlimieten: 1 punt van 4, nog 3 punten voor de straf. Ik hou het in de gaten.
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Ronde ongeldig. Let op de baanlimieten. Over.
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Oké, info. Blokkeren voor bij het aanremmen van bocht 1. Tip: dat is rijden, geen afstelling: rem in het begin iets minder hard en laat de rem geleidelijker los.
+  [radio] Auto links!
+  [radio] Oké, info. Blokkeren voor bij het aanremmen van bocht 1. Tip: dat is rijden, geen afstelling: rem in het begin iets minder hard en laat de rem geleidelijker los.
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Je knabbelt beetje bij beetje aan P2 Rossi. Ga zo door.
+  [radio] Let op, stilstaande auto voor bocht 1!
+  [radio] Vrij!
+  [radio] Let op, stilstaande auto voor bocht 1!
+  [radio] Mooi constant, hou dit tempo vast.
+  [radio] Even snel. Gemiddeld tempo 1 minuut 37,6 over je laatste 5 ronden, zeer constant.
+  [radio] Je wint een plek, Rossi, qui était devant toi, is uitgevallen. Je bent P3.
+  [radio] Auto links!
+  Lecture rapide : 45/s
+  Pneus °C (AVG/AVD/ARG/ARD) surface 0/0/0/0 · couche 0/0/0/0 · carcasse 0/0/0/0 · idéal 88 · freins 500/500/400/400
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Contact!Niets ernstigs, we gaan door.
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] P2 Rossi zit net voor je, binnen een seconde. Val aan! Hij begint te wankelen, blijf dichtbij en wacht op zijn fout.
+  [radio] Auto links!
+  [radio] P2 Rossi zit net voor je, binnen een seconde. Val aan! Hij begint te wankelen, blijf dichtbij en wacht op zijn fout.
+  Limites de piste : 1 -> 2 (pénalité à 4)
+  [radio] Radio-info. Onderstuur bij bochtingang van bocht 1. Tip: zet de rembalans terug van 56,0 naar 55,5 % voor.
+  [radio] Even ter info. Baanlimieten: 2 punten van 4, nog 2 punten voor de straf.
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Ronde ongeldig. Let op de baanlimieten.
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  Pénalités : 0 -> 1
+  Pénalité : estimation d'arrêt LMU -> None s
+  [radio] Straf! Drive-through of stop-and-go, kijk op het scherm. Je moet hem in de pits uitzitten, normaal heb je 3 rondes.
+  [radio] Auto links!
+  [radio] Straf! Drive-through of stop-and-go, kijk op het scherm. Je moet hem in de pits uitzitten, normaal heb je 3 rondes.
+  [radio] Auto rechts!
+  [radio] Let op, stilstaande auto voor bocht 1!
+  [radio] Vrij!
+  [radio] Let op, stilstaande auto voor bocht 1!
+  [radio] Auto links!
+  [radio] Vergeet de straf niet: je hebt nog 2 ronden om hem uit te zitten. Ga zo door.
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Langzamere GT3 voor je, je haalt hem over 25 seconden in.
+  [radio] Vrij!
+  [radio] Laatste ronde om de straf uit te zitten, kom aan het einde van deze ronde de pits in, anders word je gediskwalificeerd!
+  [radio] Even snel. Gatencheck: P2 Rossi 0,3 seconde voor je, P4 Dupont 0,9 seconde achter je.
+  [radio] Auto links!
+  [radio] Even snel. Gatencheck: P2 Rossi 0,3 seconde voor je, P4 Dupont 0,9 seconde achter je.
+  [radio] P3, je staat op het podium, blijf koel!
+  [radio] Gemiddeld tempo 1 minuut 38,1 over je laatste 5 ronden, je verliest 6 tienden per ronde ten opzichte van de 5 ervoor, banden op 76 %. Begrepen?
+  [radio] Vanaf de pitmuur. Wielspin bij het uitkomen van bocht 2. Tip: één klik meer tractiecontrole, of gevoeliger met het gas.
+  [radio] Auto rechts!
+  [radio] Vanaf de pitmuur. Wielspin bij het uitkomen van bocht 2. Tip: één klik meer tractiecontrole, of gevoeliger met het gas.
+  [radio] Radio-info. Het begint te regenen, let op de grip.
+  [radio] Vrij!
+  Pénalités : 1 -> 0
+  [radio] Klaar, straf afgehandeld. Gaan.
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  Limites de piste : 2 -> 3 (pénalité à 4)
+  [radio] Baanlimieten: 3 punten van 4, de volgende is een straf!
+  [radio] Oké, info. Te nat voor slicks. Regenbanden bij de volgende stop.
+  [radio] Auto links!
+  [radio] Let op, stilstaande auto voor bocht 2!
+  Lecture rapide : 49/s
+  Pneus °C (AVG/AVD/ARG/ARD) surface 0/0/0/0 · couche 0/0/0/0 · carcasse 0/0/0/0 · idéal 88 · freins 500/500/400/400
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Nieuw persoonlijk record hier! 1 minuut 39,47, 1,2 seconde sneller.
+  Référence : nouveau meilleur tour 99.467 s (lmu | Circuit de démo | Hypercar démo | pluie)
+  [radio] Even ter info. Je wint een plek, Rossi, qui était devant toi, is uitgevallen. Je bent P2.
+  [radio] Auto rechts!
+  [radio] M. Rossi komt naar binnen. Push hard de komende 3 ronden terwijl hij op koude banden zit: je kunt hem overcutten.
+  [radio] Vrij!
+  [radio] Auto links!
+  [radio] Auto rechts!
+  [radio] Vrij!
+  [radio] Vanaf de pitmuur. Overstuur bij bochtuitgang van bocht 2. Tip: één klik meer tractiecontrole, en soepeler op het gas bij het uitkomen.
+  [radio] Auto links!
+  [radio] Vanaf de pitmuur. Overstuur bij bochtuitgang van bocht 2. Tip: één klik meer tractiecontrole, en soepeler op het gas bij het uitkomen.
+  [radio] Gaten: P1 Rossi 0,3 seconde voor je, P3 Dupont 0,6 seconde achter je. Blijf gefocust.
+  [radio] Auto rechts!

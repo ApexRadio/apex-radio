@@ -32,14 +32,14 @@ def set_driver(name: str) -> None:
 
 
 def with_name(text: str, answer: bool = False) -> str:
-    """« Laurent, 2 places de plus… » : de temps en temps, pas plus d'une fois par minute et demie."""
+    """« Laurent, 2 places de plus… » : de temps en temps, pas plus d'une fois toutes les 4 minutes."""
     global _name_t
     import time as _t
 
     if not DRIVER or not text or TONE == "sobre":
         return text
     now = _t.monotonic()
-    if now - _name_t < 90 or random.random() > (0.35 if answer else 0.2):
+    if now - _name_t < 240 or random.random() > (0.3 if answer else 0.15):
         return text
     _name_t = now
     t = text.strip()
@@ -119,7 +119,8 @@ _CLOSE = {
     ],
 }
 # chances d'ajouter une ouverture / une fin, selon le ton
-_RATE = {"radio": (0.35, 0.2), "detente": (0.4, 0.25)}
+# (08/12 : « Petite info », « Écoute bien », « À toi »… devant presque chaque phrase sur un stream : trop. Rares maintenant)
+_RATE = {"radio": (0.1, 0.04), "detente": (0.12, 0.05)}
 
 # réponses qui accusent déjà réception : on n'en rajoute pas
 _ALREADY = (

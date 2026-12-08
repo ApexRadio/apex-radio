@@ -2,6 +2,14 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 08/12/2026
+- Version 1.5.4 en préparation (pas encore publiée) : overlays en jeu (8 blocs), nouveau logo, relais auto-off, réglages simplifiés,
+  et radio moins bavarde (`sobriete.py`). Lignes de CHANGELOG à ajouter au moment du `just bump 1.5.4` :
+  - 🇫🇷 **Radio comme un vrai ingé** : environ 3 fois moins de phrases en course. Plus de « reste concentré » pour meubler, trafic multiclasse toutes les 4 minutes au plus, drapeaux jaunes seulement s'il y a une voiture arrêtée devant toi, conseils de pilotage une seule fois par relais, plus de « Petite info » devant chaque phrase. Les urgences (spotter, box, dégâts, danger) passent toujours.
+  - 🇬🇧 **Radio like a real engineer**: about 3 times fewer calls in races. No more filler, multiclass traffic every 4 minutes at most, yellow flags only when a car is stopped ahead of you, driving tips once per stint. Urgent calls always get through.
+  - 🇫🇷 **Encouragements** : simplement Oui ou Non.
+  - 🇬🇧 **Encouragement**: simply On or Off.
+
 ## 01/12/2026
 - Dernière version publiée : **1.5.2**.
 - Outils de qualité (phase 0), en deux PR empilées :

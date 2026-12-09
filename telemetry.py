@@ -67,6 +67,7 @@ class Snapshot:
     tyre_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     tyre_surface_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (surface, varie très vite)
     tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (carcasse, la plus stable)
+    tyre_zones: list | None = None  # °C par pneu : [gauche, centre, droite] (overlay pneus), si le jeu les donne
     tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     car_state: dict = field(default_factory=dict)  # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)
     tyre_opt: float = 0.0  # température idéale des pneus (°C)
@@ -601,6 +602,7 @@ class LMUSource:
         s.tyre_surface_temp = surf
         s.tyre_carcass_temp = carc
         s.tyre_inner_temp = inner
+        s.tyre_zones = [[round(t - 273.15, 1) for t in w[i].mTireInnerLayerTemperature] for i in range(4)]
         s.tyre_pressure = [w[i].mPressure for i in range(4)]
         s.tyre_opt = float(w[0].mOptimalTemp)
         s.brake_temp = [float(w[i].mBrakeTemp) - 273.15 for i in range(4)]  # LMU donne des kelvins, comme les pneus

@@ -44,9 +44,17 @@
   #ped i { flex: 1; display: block; }
   #crow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); }
   #crow div { display: flex; height: 24px; } #crow .lb { width: 40px; } #crow .vl { padding: 0 8px; }
-  #pneus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; }
-  #pneus .w { height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #161616; border-bottom: 4px solid #333; }
-  #pneus .w b { font-size: 20px; font-variant-numeric: tabular-nums; } #pneus .w span { font-size: 12px; color: #9a9a9a; }
+  #pneus { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 9px 8px; background: #0d0d0d; }
+  #pneus .t { height: 52px; }
+  #pneus .t { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #pneus .t.r { flex-direction: row-reverse; text-align: right; }
+  #pneus svg { flex: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+  #pneus .i { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  #pneus .i b { font-size: 21px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #pneus .i span { font-size: 10px; letter-spacing: -.02em; color: #9a9a9a; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #pneus .wb { height: 4px; background: #222; border-radius: 2px; overflow: hidden; }
+  #pneus .wb i { display: block; height: 100%; border-radius: 2px; }
+  #pneus .t.r .wb i { margin-left: auto; }
   #classement .ch { height: 20px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #282828; color: #bdbdbd; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
   #classement .ch i { width: 10px; height: 10px; display: inline-block; }
   #classement .cr { display: grid; grid-template-columns: 30px 1fr 60px; height: 22px; align-items: center; font-size: 14px; }
@@ -88,8 +96,26 @@
     <div id="crow"><div><div class="lb">TC</div><div class="vl" id="ctc">—</div></div><div><div class="lb">ABS</div><div class="vl" id="cabs">—</div></div><div><div class="lb">BB</div><div class="vl" id="cbb">—</div></div></div>
   </div>
   <div id="pneus" hidden>
-    <div class="w" id="w0"><b>—</b><span></span></div><div class="w" id="w1"><b>—</b><span></span></div>
-    <div class="w" id="w2"><b>—</b><span></span></div><div class="w" id="w3"><b>—</b><span></span></div>
+    <div class="t l" id="w0"><svg width="30" height="50" viewBox="0 0 30 50"><defs><clipPath id="tc0"><rect x="1" y="1" width="28" height="48" rx="9"/></clipPath></defs>
+      <g clip-path="url(#tc0)"><rect class="z" x="0" y="0" width="10" height="50"/><rect class="z" x="10" y="0" width="10" height="50"/><rect class="z" x="20" y="0" width="10" height="50"/>
+      <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
+      <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
+      <div class="i"><b>—</b><span class="pw"></span><div class="wb"><i></i></div></div></div>
+    <div class="t r" id="w1"><svg width="30" height="50" viewBox="0 0 30 50"><defs><clipPath id="tc1"><rect x="1" y="1" width="28" height="48" rx="9"/></clipPath></defs>
+      <g clip-path="url(#tc1)"><rect class="z" x="0" y="0" width="10" height="50"/><rect class="z" x="10" y="0" width="10" height="50"/><rect class="z" x="20" y="0" width="10" height="50"/>
+      <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
+      <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
+      <div class="i"><b>—</b><span class="pw"></span><div class="wb"><i></i></div></div></div>
+    <div class="t l" id="w2"><svg width="30" height="50" viewBox="0 0 30 50"><defs><clipPath id="tc2"><rect x="1" y="1" width="28" height="48" rx="9"/></clipPath></defs>
+      <g clip-path="url(#tc2)"><rect class="z" x="0" y="0" width="10" height="50"/><rect class="z" x="10" y="0" width="10" height="50"/><rect class="z" x="20" y="0" width="10" height="50"/>
+      <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
+      <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
+      <div class="i"><b>—</b><span class="pw"></span><div class="wb"><i></i></div></div></div>
+    <div class="t r" id="w3"><svg width="30" height="50" viewBox="0 0 30 50"><defs><clipPath id="tc3"><rect x="1" y="1" width="28" height="48" rx="9"/></clipPath></defs>
+      <g clip-path="url(#tc3)"><rect class="z" x="0" y="0" width="10" height="50"/><rect class="z" x="10" y="0" width="10" height="50"/><rect class="z" x="20" y="0" width="10" height="50"/>
+      <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
+      <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
+      <div class="i"><b>—</b><span class="pw"></span><div class="wb"><i></i></div></div></div>
   </div>
   <div id="classement" hidden></div>
   <div id="carte" hidden><svg id="msvg" width="300" height="300" viewBox="0 0 300 300"></svg></div>
@@ -183,13 +209,26 @@ async function tick() {
       $("ctc").textContent = c.tc ?? "—"; $("cabs").textContent = c.abs ?? "—"; $("cbb").textContent = c.bias != null ? c.bias.toFixed(1) : "—";
     } else if (B === "pneus") {
       const t = d.tyres || {}; const opt = t.opt || 85;
+      // dégradé continu : bleu (froid) → vert (idéal) → orange → rouge (trop chaud)
+      const stops = [[-25, [59, 130, 246]], [-8, [34, 197, 230]], [0, [34, 197, 94]], [10, [245, 158, 11]], [22, [239, 68, 68]]];
+      const tcol = v => {
+        if (!v) return "#3a3a3a";
+        const x = v - opt;
+        if (x <= stops[0][0]) return `rgb(${stops[0][1]})`;
+        for (let k = 1; k < stops.length; k++) if (x <= stops[k][0]) {
+          const [a, ca] = stops[k - 1], [b, cb] = stops[k], f = (x - a) / (b - a);
+          return `rgb(${ca.map((c, j) => Math.round(c + (cb[j] - c) * f))})`;
+        }
+        return `rgb(${stops[stops.length - 1][1]})`;
+      };
       for (let i = 0; i < 4; i++) {
-        const v = (t.temp || [])[i], w = (t.wear || [])[i];
-        const col = !v ? "#333" : v < opt - 15 ? "#3b82f6" : v > opt + 15 ? "#ff5544" : "#33cc66";
+        const v = (t.temp || [])[i], w = (t.wear || [])[i], p = (t.press || [])[i], z = (t.zones || [])[i] || [v, v, v];
         const el = $("w" + i);
-        el.querySelector("b").textContent = v ? `${v}°` : "—";
-        el.querySelector("span").textContent = w != null ? `${w} %` : "";
-        el.style.borderBottomColor = col;
+        el.querySelectorAll(".z").forEach((r, k) => r.setAttribute("fill", tcol(z[k])));
+        const b = el.querySelector("b"); b.textContent = v ? `${v}°` : "—"; b.style.color = v ? tcol(v) : "#f0f0f0";
+        el.querySelector(".pw").textContent = [w != null ? `${w} %` : "", p ? `${p} kPa` : ""].filter(Boolean).join(" · ");
+        const wi = el.querySelector(".wb i"); wi.style.width = `${Math.max(0, Math.min(100, w ?? 0))}%`;
+        wi.style.background = w == null ? "#333" : w > 60 ? "#33cc66" : w > 30 ? "#f59e0b" : "#ef4444";
       }
     } else if (B === "classement") {
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";

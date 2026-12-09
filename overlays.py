@@ -30,7 +30,7 @@ BLOCKS = {
     "relatif": (380, 150),
     "essence": (300, 108),
     "compteur": (300, 120),
-    "pneus": (220, 120),
+    "pneus": (280, 150),
     "classement": (340, 300),
     "carte": (300, 300),
 }
@@ -191,10 +191,17 @@ def dash_fast(d: dict, m: dict) -> dict:
 
 
 def tyres(snap) -> dict:
-    """Pneus : température (°C), usure (% restant), température idéale."""
+    """Pneus : température (°C) et ses 3 zones (gauche, centre, droite) si le jeu les donne, usure (% restant),
+    pression (kPa), température idéale."""
+    temp = [round(t) for t in (getattr(snap, "tyre_temp", None) or [0] * 4)]
+    zones = getattr(snap, "tyre_zones", None)
+    ok = isinstance(zones, list) and len(zones) == 4 and all(isinstance(z, list | tuple) and len(z) == 3 for z in zones)
+    press = getattr(snap, "tyre_pressure", None) or [0] * 4
     return {
-        "temp": [round(t) for t in (getattr(snap, "tyre_temp", None) or [0] * 4)],
+        "temp": temp,
+        "zones": [[round(v) if -30 < v < 250 else temp[i] for v in zones[i]] for i in range(4)] if ok else [[t] * 3 for t in temp],
         "wear": [round(100 * w) for w in (getattr(snap, "tyre_wear", None) or [1] * 4)],
+        "press": [round(p) if 0 < p < 1000 else None for p in press],
         "opt": getattr(snap, "tyre_opt", 0) or 85,
     }
 

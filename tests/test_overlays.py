@@ -95,3 +95,24 @@ def test_compteur_et_pneus():
 def test_compteur_rapide():
     d = overlays.dash_fast({"kmh": 100, "thr": 0.0, "tc": 3}, {"speed": 50.0, "thr": 0.734, "brk": 0.0, "gear": 5, "rpm": 7123.4})
     assert d == {"kmh": 180, "thr": 0.73, "brk": 0.0, "gear": 5, "rpm": 7123, "tc": 3}
+
+
+def test_tyres_zones_and_pressure():
+    from types import SimpleNamespace
+
+    import overlays
+
+    snap = SimpleNamespace(
+        tyre_temp=[88, 96, 79, 104],
+        tyre_zones=[[85, 88, 91], [99, 96, 92], [74, 79, 82], [101, 104, 110]],
+        tyre_wear=[0.94, 0.91, 0.63, 0.27],
+        tyre_pressure=[176.2, 178, 170, 0],
+        tyre_opt=90,
+    )
+    t = overlays.tyres(snap)
+    assert t["zones"][3] == [101, 104, 110]
+    assert t["press"] == [176, 178, 170, None]
+    assert t["wear"][3] == 27
+    # jeu sans zones (AC EVO, AMS2) : la même température sur les 3 zones
+    t = overlays.tyres(SimpleNamespace(tyre_temp=[80, 80, 80, 80]))
+    assert t["zones"][0] == [80, 80, 80]

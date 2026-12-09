@@ -43,9 +43,14 @@ _COACH = re.compile(
 # ce qui reste utile même si ça ressemble à du bavardage : stands, essence, pénalités, météo, dégâts
 _KEEP = re.compile(
     r"box|stand|pit|essence|carburant|fuel|litre|énergie|energy|pénalit|penalt|pluie|rain|dégât|damage|"
-    r"drapeau|flag|crevaison|puncture|perdue|lost|dernier tour|last lap|damier|chequered",
+    r"drapeau|flag|crevaison|puncture|perdue|lost|dernier tour|last lap|damier|chequered|"
+    r"pour le setup|for the setup|atelier setup|setup workshop",
     re.I,
 )
+
+
+# remarques « pour le garage » en pleine course : inutiles au volant, elles sont redites dans le bilan d'après-course
+_GARAGE = re.compile(r"pour le garage|corrige au garage|garage fix|for the garage", re.I)
 
 
 def _norm(text: str) -> str:
@@ -54,11 +59,10 @@ def _norm(text: str) -> str:
 
 
 def _coach_key(text: str) -> str:
-    """Le problème et le virage : « patinage virage 7 » (les chiffres du virage comptent ici)."""
-    low = text.lower()
-    kind = next((m.group(0) for m in [_COACH.search(low)] if m), "")
-    turns = re.findall(r"virages? ([\d et]+)|turns? ([\d and]+)", low)
-    return kind + "|" + "".join(a or b for a, b in turns)
+    """Le problème seulement (« blocage ») : à Indianapolis (08/12), le blocage revenait aux tours 2, 6 et 10
+    avec d'autres virages à chaque fois. Un même problème = un conseil par relais."""
+    m = _COACH.search(text.lower())
+    return m.group(0) if m else ""
 
 
 class Budget:
@@ -76,6 +80,8 @@ class Budget:
         if urgent:
             self.last_any = now
             return True
+        if race and _GARAGE.search(text):
+            return False
         chat = race and bool(_CHAT.search(text)) and not _KEEP.search(text)
         # bavardage : « même phrase » chiffres ignorés (« LMP3 plus lente, 30 s » = « LMP3 plus lente, 25 s ») ;
         # le reste (chrono du tour, essence…) seulement à l'identique : un nouveau chrono est une nouvelle info

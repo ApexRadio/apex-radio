@@ -454,14 +454,21 @@ class LMUSource:
 
         # position dans la catégorie
         cls = sc.mVehicleClass
+        if sum(1 for i in range(n) if d.scoring.vehScoringInfo[i].mVehicleClass == cls) <= 1 < n:
+            # seul dans sa catégorie (Camaro « Innovative » à Indianapolis, 08/12 : Apex disait « P1, tu es en tête »
+            # au milieu du peloton GT3) : on compte au général, comme si tout le monde était dans la même catégorie
+            cls = None
         s.class_position = 1 + sum(
-            1 for i in range(n) if d.scoring.vehScoringInfo[i].mVehicleClass == cls and d.scoring.vehScoringInfo[i].mPlace < sc.mPlace
+            1
+            for i in range(n)
+            if (cls is None or d.scoring.vehScoringInfo[i].mVehicleClass == cls) and d.scoring.vehScoringInfo[i].mPlace < sc.mPlace
         )
 
         s.lap_invalid = bool(tel.mLapInvalidated)
         s.sectors = split_sectors(sc.mLastSector1, sc.mLastSector2, sc.mLastLapTime)
         same = sorted(
-            (d.scoring.vehScoringInfo[i] for i in range(n) if d.scoring.vehScoringInfo[i].mVehicleClass == cls), key=lambda v: v.mPlace
+            (d.scoring.vehScoringInfo[i] for i in range(n) if cls is None or d.scoring.vehScoringInfo[i].mVehicleClass == cls),
+            key=lambda v: v.mPlace,
         )
         me = next((k for k, v in enumerate(same) if v.mIsPlayer), None)
 

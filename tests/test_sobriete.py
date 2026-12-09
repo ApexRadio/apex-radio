@@ -41,3 +41,21 @@ def test_lap_times_kept_in_practice():
     b = Budget()
     assert b.allow("1 minute 33,5. Gros tour !", now=0, race=False)
     assert b.allow("1 minute 33,1. Gros tour !", now=95, race=False)
+
+
+def test_coaching_same_problem_other_corners_once_per_stint():
+    b = Budget()
+    assert b.allow("Blocage avant au freinage du virage 3. Conseil : freine un peu moins fort.", now=0)
+    assert not b.allow("Blocage avant au freinage des virages 2 et 9. Conseil : freine un peu moins fort.", now=400)
+
+
+def test_garage_remarks_wait_for_the_end_of_the_race():
+    b = Budget()
+    assert not b.allow("Côté pneus : un peu moins de carrossage. C'est pour le garage, je te le rappelle après la course.", now=0)
+    assert b.allow("Côté pneus : un peu moins de carrossage. C'est pour le garage.", now=0, race=False)
+
+
+def test_post_race_setup_summary_not_throttled():
+    b = Budget()
+    assert b.allow("À gauche, GT3 plus lente devant.", now=0)
+    assert b.allow("Pour le setup, voici ce que je changerais : survirage en sortie du virage 2 : barre arrière plus souple.", now=10)

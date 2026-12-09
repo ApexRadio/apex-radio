@@ -5,6 +5,8 @@
 ## 08/12/2026
 - Version 1.5.4 en préparation (pas encore publiée) : overlays en jeu (8 blocs), nouveau logo, relais auto-off, réglages simplifiés,
   et radio moins bavarde (`sobriete.py`). Lignes de CHANGELOG à ajouter au moment du `just bump 1.5.4` :
+  - 🇫🇷 Seul dans ta catégorie (ex. Camaro « Innovative ») : positions et écarts comptés au général (plus de « P1, tu es en tête » au milieu du peloton). Phrases coupées par le spotter redites seulement si à peine commencées. Remarques « pour le garage » gardées pour le bilan d'après-course.
+  - 🇬🇧 Alone in your class: positions and gaps use the overall order. Garage remarks wait for the post-race summary.
   - 🇫🇷 **Radio comme un vrai ingé** : environ 3 fois moins de phrases en course. Plus de « reste concentré » pour meubler, trafic multiclasse toutes les 4 minutes au plus, drapeaux jaunes seulement s'il y a une voiture arrêtée devant toi, conseils de pilotage une seule fois par relais, plus de « Petite info » devant chaque phrase. Les urgences (spotter, box, dégâts, danger) passent toujours.
   - 🇬🇧 **Radio like a real engineer**: about 3 times fewer calls in races. No more filler, multiclass traffic every 4 minutes at most, yellow flags only when a car is stopped ahead of you, driving tips once per stint. Urgent calls always get through.
   - 🇫🇷 **Encouragements** : simplement Oui ou Non.

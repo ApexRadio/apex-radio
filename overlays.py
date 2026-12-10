@@ -418,12 +418,16 @@ class Overlays:
         if not rec:
             return None
         if not rec["hwnd"]:
-            try:
-                rec["hwnd"] = int(rec["win"].native.Handle.ToInt64())
-            except Exception:
-                import ctypes
+            import ctypes
 
-                rec["hwnd"] = ctypes.windll.user32.FindWindowW(None, f"Apex Radio overlay {name}") or None
+            u = ctypes.windll.user32
+            try:
+                h = int(rec["win"].native.Handle.ToInt64())
+            except Exception:
+                h = u.FindWindowW(None, f"Apex Radio overlay {name}") or 0
+            # toujours la fenêtre de premier niveau (GA_ROOT) : cacher seulement la vue web à l'intérieur laissait
+            # un rectangle noir à l'écran (Laurent, 10/12)
+            rec["hwnd"] = (u.GetAncestor(h, 2) or h) if h else None
         return rec["hwnd"]
 
     def _style(self, name: str) -> None:
@@ -443,11 +447,14 @@ class Overlays:
     def _show(self, name: str, on: bool) -> None:
         rec = self.wins.get(name)
         h = self._hwnd(name)
-        if not rec or not h or rec["shown"] == on:
+        if not rec or not h:
             return
         import ctypes
 
-        ctypes.windll.user32.ShowWindow(h, SW_SHOWNOACTIVATE if on else SW_HIDE)  # sans voler le focus au jeu
+        u = ctypes.windll.user32
+        if rec["shown"] == on and bool(u.IsWindowVisible(h)) == on:
+            return  # déjà dans le bon état (on vérifie la vraie fenêtre, pas seulement ce qu'on croit)
+        u.ShowWindow(h, SW_SHOWNOACTIVATE if on else SW_HIDE)  # sans voler le focus au jeu
         rec["shown"] = on
         if on:
             self._style(name)
@@ -480,6 +487,19 @@ class Overlays:
         """Crée les fenêtres des blocs cochés, cache les autres ; applique taille et transparence."""
         with self._lock:
             for name in BLOCKS:
+                if not self.cfg.get(name) and name in self.wins:
+                    # bloc décoché : on ferme sa fenêtre pour de bon (10/12 : des rectangles noirs restaient à l'écran)
+                    rec = self.wins.pop(name)
+                    try:
+                        h = rec["hwnd"]
+                        if h:
+                            import ctypes
+
+                            ctypes.windll.user32.ShowWindow(h, SW_HIDE)
+                        rec["win"].destroy()
+                    except Exception as e:
+                        print(f"  Overlay {name} (fermeture) : {e.__class__.__name__}: {e}")
+                    continue
                 if self.cfg.get(name) and name not in self.wins:
                     try:
                         self._create(name)

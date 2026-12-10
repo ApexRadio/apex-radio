@@ -125,7 +125,7 @@ class TrackMap:
             return self._corners
         import math
 
-        pts = [p for p in self.points()]
+        pts = despike([p for p in self.points()])
         n = len(pts)
         head, step = [], []
         for i in range(n):
@@ -168,9 +168,10 @@ class TrackMap:
             mid = g[len(g) // 2]
             p = pts[mid]
             out.append({"id": len(out) + 1, "start": g[0] / n, "end": (g[-1] + 1) / n, "mid": mid / n, "x": p[0], "z": p[1]})
-        try:  # noms des virages célèbres (le Raidillon, Mulsanne…) pour ce circuit
+        try:  # numéros officiels, puis noms des virages célèbres (le Raidillon, Mulsanne…) pour ce circuit
             import cornernames
 
+            cornernames.renumber(self.track or "", out)
             names = cornernames.names_for(self.track or "", out)
             for c in out:
                 if c["id"] in names:
@@ -200,3 +201,38 @@ class TrackMap:
 
     def info(self) -> dict:
         return {"track": self.track, "version": self.version, "ready": self.saved, "coverage": round(self.coverage() * 100)}
+
+
+def despike(pts: list) -> list:
+    """Remplace les points aberrants par l'interpolation de leurs voisins sains.
+
+    Sur la ligne d'arrivée, quelques cases de la carte reçoivent des positions d'un autre endroit (passage de ligne,
+    sortie des stands, attente sur la grille) : un saut de 80 à 110 m sur une ligne droite, ou dix cases au même point. Indianapolis (08/12) : Apex voyait un faux
+    « virage 1 » sur la ligne, et toute la numérotation était décalée d'un cran.
+    """
+    import math
+
+    n = len(pts)
+    if n < 10 or any(p is None for p in pts):
+        return pts
+    steps = sorted(math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]) for i in range(n))
+    lim = 4 * max(steps[n // 2], 0.5)
+    bad = set()
+    for i in range(n):
+        a, p, b = pts[i - 1], pts[i], pts[(i + 1) % n]
+        if math.hypot(p[0] - (a[0] + b[0]) / 2, p[1] - (a[1] + b[1]) / 2) > lim:
+            bad.add(i)
+        elif math.hypot(p[0] - a[0], p[1] - a[1]) < lim / 20:
+            bad.add(i)  # même point que le précédent (voiture arrêtée sur la grille) : pas de direction, faux virage
+    if not bad or len(bad) > n // 5:
+        return pts
+    out = [list(p) for p in pts]
+    for i in bad:
+        j = next(((i - k) % n for k in range(1, n) if (i - k) % n not in bad), None)
+        m = next(((i + k) % n for k in range(1, n) if (i + k) % n not in bad), None)
+        if j is None or m is None:
+            continue
+        dj, dm = (i - j) % n, (m - i) % n
+        f = dj / (dj + dm)
+        out[i] = [pts[j][0] + (pts[m][0] - pts[j][0]) * f, pts[j][1] + (pts[m][1] - pts[j][1]) * f, *pts[i][2:]]
+    return out

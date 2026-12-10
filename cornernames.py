@@ -112,6 +112,12 @@ TABLE = [
         ],
     ),
     (
+        r"indianapolis",
+        [
+            (0.88, "le virage relevé", "the banking"),  # virage 14 : le virage 1 de l'ovale, pris à l'envers
+        ],
+    ),
+    (
         r"laguna seca",
         [
             (0.135, "l'épingle Andretti", "the Andretti Hairpin"),
@@ -145,6 +151,47 @@ TABLE = [
         ],
     ),
 ]
+
+# Circuits où Apex ne compte pas les virages comme l'officiel (petits coups de volant non repérés) : on lui fait dire
+# les numéros officiels. (motif, [(position dans le tour, numéro officiel), ...]) mesuré sur les cartes LMU.
+NUMBERS = [
+    (
+        # Indianapolis (LMU 1.5, 08/12) : les virages 2 et 3 officiels (léger gauche, léger droite) ne sont pas repérés
+        r"indianapolis",
+        [
+            (0.182, 1),
+            (0.258, 4),
+            (0.318, 5),
+            (0.338, 6),
+            (0.535, 7),
+            (0.565, 8),
+            (0.593, 9),
+            (0.627, 10),
+            (0.695, 11),
+            (0.787, 12),
+            (0.828, 13),
+            (0.88, 14),
+        ],
+    ),
+]
+
+
+def renumber(track: str, corners: list[dict]) -> None:
+    """Donne aux virages repérés leur numéro officiel (en place), si chaque virage trouve le sien sans doublon."""
+    t = _norm(track)
+    rows = next((r for pat, r in NUMBERS if re.search(pat, t)), None)
+    if not rows or not corners:
+        return
+    new = []
+    for c in corners:
+        best = min(rows, key=lambda r: min(abs(r[0] - c["mid"]), 1 - abs(r[0] - c["mid"])))
+        if min(abs(best[0] - c["mid"]), 1 - abs(best[0] - c["mid"])) > TOL:
+            return  # carte différente de celle mesurée : on garde la numérotation d'Apex plutôt que de se tromper
+        new.append(best[1])
+    if len(set(new)) == len(new):
+        for c, n in zip(corners, new, strict=True):
+            c["id"] = n
+
 
 ACTIVE: dict[int, tuple[str, str]] = {}  # virages nommés du circuit en cours : id → (fr, en)
 

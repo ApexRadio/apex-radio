@@ -779,6 +779,8 @@ class Engineer:
                 ),
                 elapsed=s.elapsed,
             )
+        elif s.done and (line := _finish_line(s)):
+            self.say("once:finish", line, elapsed=s.elapsed)
         elif s.done:
             self.say(
                 "once:finish",
@@ -799,3 +801,13 @@ class Engineer:
                 ),
                 elapsed=s.elapsed,
             )
+
+
+def _finish_line(s) -> str | None:
+    """Mot du drapeau à damier selon la course (alerts.finish_line) ; None = phrase générique."""
+    try:
+        import alerts
+
+        return alerts.finish_line(s.class_position or s.position)
+    except Exception:
+        return None

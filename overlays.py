@@ -194,13 +194,16 @@ def dash_fast(d: dict, m: dict) -> dict:
 def tyres(snap) -> dict:
     """Pneus : température (°C) et ses 3 zones (gauche, centre, droite) si le jeu les donne, usure (% restant),
     pression (kPa), température idéale."""
-    temp = [round(t) for t in (getattr(snap, "tyre_temp", None) or [0] * 4)]
+    # LMU envoie 0 K (-273 °C) tant que la voiture n'a pas roulé : pas de valeur plutôt qu'un faux -273°
+    temp = [round(t) if t > -50 else 0 for t in (getattr(snap, "tyre_temp", None) or [0] * 4)]
     zones = getattr(snap, "tyre_zones", None)
     ok = isinstance(zones, list) and len(zones) == 4 and all(isinstance(z, list | tuple) and len(z) == 3 for z in zones)
     press = getattr(snap, "tyre_pressure", None) or [0] * 4
     return {
         "temp": temp,
-        "zones": [[round(v) if -30 < v < 250 else temp[i] for v in zones[i]] for i in range(4)] if ok else [[t] * 3 for t in temp],
+        "zones": [[round(v) if -30 < v < 250 and temp[i] else temp[i] for v in zones[i]] for i in range(4)]
+        if ok
+        else [[t] * 3 for t in temp],
         "wear": [round(100 * w) for w in (getattr(snap, "tyre_wear", None) or [1] * 4)],
         "press": [round(p) if 0 < p < 1000 else None for p in press],
         "opt": getattr(snap, "tyre_opt", 0) or 85,

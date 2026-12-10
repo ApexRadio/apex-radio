@@ -56,8 +56,20 @@ def _chemin():
     return _fichier
 
 
+INCIDENTS = ("sortie_piste", "tete_a_queue", "contact")
+_recents: list = []  # (time.monotonic(), type) : pour que l'ingé sache si un tour a été agité
+
+
+def incidents_depuis(t0: float) -> int:
+    """Nombre de sorties de piste, tête-à-queue et contacts de TA voiture depuis t0 (time.monotonic())."""
+    return sum(1 for t, k in list(_recents) if t >= t0 and k in INCIDENTS)
+
+
 def noter(type_evenement: str, decalage: float = 0.0, **infos) -> None:
     """Note un événement maintenant (ou il y a `decalage` secondes)."""
+    if type_evenement in INCIDENTS:
+        _recents.append((time.monotonic() - max(0.0, decalage), type_evenement))
+        del _recents[:-100]
     if not ACTIF:
         return
     try:

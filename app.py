@@ -455,7 +455,7 @@ def loop(state: State, demo: bool) -> None:
     def fast_loop():
         """Lecture rapide (50 fois/s) de la dynamique pour l'analyse du comportement."""
         k = 0
-        n_ok, t_rate = 0, time.monotonic()
+        n_ok, t_rate, k_rate = 0, time.monotonic(), -1
         while True:
             try:
                 m = source.fast_sample()
@@ -463,8 +463,12 @@ def loop(state: State, demo: bool) -> None:
                     n_ok += 1
                     state.fast, state.fast_t = m, time.monotonic()  # compteur des overlays, à jour 50 fois/s
                 if time.monotonic() - t_rate >= 60:
-                    if n_ok:  # diagnostic dans le journal : ~50/s attendu (moins = PC trop chargé)
-                        print(f"  Lecture rapide : {n_ok / (time.monotonic() - t_rate):.0f}/s")
+                    rate = n_ok / (time.monotonic() - t_rate)
+                    k_rate += 1
+                    # diagnostic dans le journal : ~50/s attendu (moins = PC trop chargé). Seulement au début, si ça
+                    # baisse, ou toutes les 15 min (10/12 : une ligne par minute noyait le journal, même hors course)
+                    if n_ok and (k_rate == 0 or rate < 35 or k_rate % 15 == 0):
+                        print(f"  Lecture rapide : {rate:.0f}/s")
                     sn = state.snap
                     if sn.on_track and not sn.in_pits:  # pour vérifier les températures pneus face au jeu
                         r = lambda v: "/".join(f"{x:.0f}" for x in v)

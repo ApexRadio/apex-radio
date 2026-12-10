@@ -751,6 +751,7 @@ class Places:
         if key != self.key:
             self.__init__()
             self.key = key
+            RACE.update(start=None, t0=None)  # nouvelle course : on oublie la grille de la précédente
         if s.in_pits:
             self.pit_t = s.elapsed
         if self.start is None:
@@ -758,6 +759,8 @@ class Places:
                 # AC EVO ne donne pas la place sur la grille (il dit P1 à tout le monde avant le départ) :
                 # on ne compare pas avec le départ, on donne juste la place après le 1er tour
                 self.start = 0 if getattr(s, "game", "lmu") == "acevo" else pos  # AMS2 donne bien la grille
+                self.t0 = time.monotonic()
+                RACE["start"], RACE["t0"] = self.start, self.t0
             return
         if not self.told_start:
             if s.laps_done >= 1:
@@ -898,6 +901,9 @@ class Places:
                         L("La course est longue, reste calme.", "It's a long race, stay calm."),
                     ]
                 )
+        elif evenements.incidents_depuis(getattr(self, "t0", time.monotonic())):
+            # 08/12 : « premier tour propre » juste après un tête-à-queue. Propre = sans sortie, sans contact
+            msg = L(f"Premier tour agité, mais tu gardes ta place, P{pos}.", f"Eventful first lap, but you hold your place, P{pos}.")
         else:
             msg = L(f"Premier tour propre, tu gardes ta place, P{pos}.", f"Clean first lap, you hold your place, P{pos}.")
             if not disc:
@@ -1078,6 +1084,44 @@ class TrackLimits:
 CARBON = ("HYPER", "LMH", "LMDH", "LMP2", "GTE")  # freins carbone : ils chauffent beaucoup plus
 
 
+# départ de la course en cours (place sur la grille, moment du départ) : pour le mot de fin de strategy.py
+RACE: dict = {"start": None, "t0": None}
+
+
+def finish_line(pos: int | None) -> str | None:
+    """Le mot du drapeau à damier, selon la course : places gagnées ou perdues, podium, course agitée.
+    (08/12 : « Superbe course, merci pour le boulot » après deux tête-à-queue et une 16e place.)"""
+    start = RACE.get("start")
+    if not pos:
+        return None
+    rough = evenements.incidents_depuis(RACE["t0"]) >= 2 if RACE.get("t0") else False
+    head = L(f"Drapeau à damier ! Tu finis P{pos}.", f"Chequered flag! You finish P{pos}.")
+    if pos == 1:
+        return L("Drapeau à damier ! Victoire, bravo, superbe course !", "Chequered flag! You win it, superb race!")
+    podium = L(" Sur le podium !", " On the podium!") if pos <= 3 else ""
+    if not start:
+        return head + (podium or L(" Bien joué.", " Well done."))
+    d = start - pos
+    if d >= 3:
+        tail = L(f" {d} places de gagnées, belle remontée !", f" {d} places gained, great comeback!")
+    elif d == 1:
+        tail = L(" Une place de gagnée, bien joué.", " One place gained, well done.")
+    elif d > 0:
+        tail = L(f" {d} places de gagnées, bien joué.", f" {d} places gained, well done.")
+    elif d == 0:
+        tail = L(" Place conservée", " Place held") + (
+            L(" malgré les accrochages.", " despite the incidents.") if rough else L(", course solide.", ", solid race.")
+        )
+    elif rough:
+        tail = L(
+            " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
+            " Tough race, but you brought it home. We'll go over it in the debrief.",
+        )
+    else:
+        tail = L(" Pas notre meilleure course, on regardera ça au débrief.", " Not our best race, we'll look at it in the debrief.")
+    return head + tail + podium
+
+
 class WarmUp:
     """Au départ de la course et à chaque sortie des stands : « pneus froids, freins froids »,
     puis « tout est en température, tu peux attaquer »."""
@@ -1158,6 +1202,10 @@ class WarmUp:
             return
         if not self.warned:
             self.warned = True
+            if (tc or bc) and time.monotonic() - getattr(self, "said_t", -1e9) < 300:
+                return  # déjà prévenu il y a moins de 5 min (pause du jeu, garage, reprise) : pas deux fois (08/12)
+            if tc or bc:
+                self.said_t = time.monotonic()
             if tc and bc:
                 say(
                     None,
@@ -1216,7 +1264,7 @@ def car_label(car_class: str, car: str = "") -> str:
     return L(f"{name}, version {t}", f"{name}, {t} version") if t else name
 
 
-def car_sentence(car_class: str, car: str = "") -> str:
+def car_sentence(car_class: str, car: str = "", alone: bool = False) -> str:
     if not car_class:
         return L(
             "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
@@ -1224,6 +1272,10 @@ def car_sentence(car_class: str, car: str = "") -> str:
         )
     from setups import series_tag
 
+    if alone:
+        # seul dans sa catégorie (« Innovative », Garage 56…) : « Tu es en Innovative » ne dit rien, et le nom de la
+        # voiture est celui de l'écurie (« Hendrick Motorsport 2023 #24:LM ») : on ne dit rien (08/12)
+        return ""
     out = L(f"Tu es en {car_label(car_class, car)}.", f"You're in the {car_label(car_class, car)}.")
     t = series_tag(car_class, car)
     if t:
@@ -1249,7 +1301,9 @@ class CarInfo:
         first = self.key is None or self.key[:2] != key[:2]
         self.key = key
         if first:
-            say(None, car_sentence(s.car_class, s.car))
+            msg = car_sentence(s.car_class, s.car, alone=getattr(s, "class_alone", False))
+            if msg:
+                say(None, msg)
 
 
 # ======================================================================= 8. dégâts

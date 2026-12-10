@@ -529,6 +529,12 @@ class FuelBook:
     def _no_data(self, s) -> str:
         d = self._mine(s)
         if not d.get("fpl"):
+            if s.session == "course":
+                # 08/12 : « fais 3 tours en essais » au départ d'une course de 15 min ne sert à rien
+                return L(
+                    "Je ne connais pas encore ta conso sur ce circuit : je la mesure pendant les premiers tours et je te dis.",
+                    "I don't know your consumption on this track yet: I'll measure it over the first laps and let you know.",
+                )
             return L(
                 "Je ne connais pas encore ta conso sur ce circuit. Fais au moins 3 tours propres, en essais par exemple.",
                 "I don't know your consumption on this track yet. Do at least 3 clean laps, in practice for example.",

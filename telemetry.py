@@ -68,6 +68,7 @@ class Snapshot:
     tyre_surface_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (surface, varie très vite)
     tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (carcasse, la plus stable)
     freeroam: bool = False  # AC EVO en balade (monde ouvert) : Apex se tait
+    class_alone: bool = False  # seul dans sa catégorie (positions et écarts comptés au général)
     tyre_zones: list | None = None  # °C par pneu : [gauche, centre, droite] (overlay pneus), si le jeu les donne
     tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     car_state: dict = field(default_factory=dict)  # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)
@@ -460,6 +461,7 @@ class LMUSource:
             # seul dans sa catégorie (Camaro « Innovative » à Indianapolis, 08/12 : Apex disait « P1, tu es en tête »
             # au milieu du peloton GT3) : on compte au général, comme si tout le monde était dans la même catégorie
             cls = None
+        s.class_alone = cls is None
         s.class_position = 1 + sum(
             1
             for i in range(n)

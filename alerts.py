@@ -1410,7 +1410,7 @@ class Damage:
         if time.monotonic() - getattr(self, "_light_said", -99) < 20:
             return  # déjà dit pour ce contact (deux touches rapprochées = un seul message)
         self._light_said = time.monotonic()
-        say(None, L("Contact léger, rien de grave. On continue.", "Light contact, nothing serious. Carry on."))
+        say(None, L("Contact, pas de dégâts.", "Contact, no damage."))
 
     def _apply(self, s) -> None:
         # plus aucun dégât lisible (voiture réparée ou remise à neuf) : plus rien à réparer

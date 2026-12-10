@@ -35,7 +35,8 @@ PROMPT = (
     "Radio d'ingénieur de course, Le Mans Ultimate. Questions du pilote : combien il me reste d'essence ? "
     "C'est quoi la météo ? Il va pleuvoir ? Est-ce qu'il remonte derrière ? P6 revient ? Je reprends du temps devant ? "
     "Dans quel secteur je perds du temps ? L'état de mes pneus ? Quand est-ce que je rentre au stand ? Prépare l'arrêt. "
-    "Répare la carrosserie. Dégâts, écart, position, classement, tours restants, chrono, meilleur tour, pénalité, setup, "
+    "Répare la carrosserie. Prépare le carburant. Écart avec P11. Pourcentage de dégâts. Temps restant en qualif. "
+    "Dégâts, écart, position, classement, tours restants, chrono, meilleur tour, pénalité, setup, "
     "sous-virage, survirage, répète, silence. ELMS, WEC, LMP2, Hypercar, GT3."
 )
 

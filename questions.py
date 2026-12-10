@@ -735,7 +735,7 @@ def pit_command(s: Snapshot, p: Plan) -> str:
 QUESTION_TEXT = ""
 # le pilote décrit ce qu'il ressent : on le croit, même si les mesures ne le montrent pas (encore)
 FEEL_OVER = r"glisse.{0,20}arriere|arriere.{0,15}(glisse|decroche|part|chasse|instable|lache)|chass|decroch|instable|nerveuse|survir|sur virage|tete a queue|loose|oversteer|snap|rear (is )?(sliding|stepping|unstable)"
-FEEL_UNDER = r"sous vir|sousvir|tourne pas|pousse|elargi|understeer|won t turn|doesn t turn|plows"
+FEEL_UNDER = r"sous vir|sousvir|tourne pas|pousse|elargi|train avant|l avant (glisse|part|decroche|ne tient)|understeer|won t turn|doesn t turn|plows"
 
 
 def behavior(s: Snapshot, p: Plan) -> str:
@@ -1273,7 +1273,7 @@ CHAT = [
         _here,
     ),
     (r"^(bonjour|salut|hello|coucou|hey|bonsoir|hi)\b", _hello),
-    (r"\bmerci\b|thank", _thanks),
+    (r"\bmerci\b|thank|^(bien joue|bravo|beau travail|bien vu|good job|nice|well done)\b", _thanks),
     (
         r"^(ok|okay|d accord|dac|recu|bien recu|compris|ca marche|ca roule|c est note|entendu|parfait|super|top|nickel|copy|roger|understood|got it)( (merci|ca marche|recu|compris))?$",
         _ack,
@@ -1724,6 +1724,11 @@ FIXES = [
     (r"^mes temps$", "mes temps au tour"),
     (r"^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$", "est ce que j ai assez d essence pour finir"),
     (r"\bpenalite d ete\b", "penalite"),
+    # questions enregistrées du 04 au 06/12 (en listes : l'outil de traduction prend les paires entre parenthèses
+    # pour des phrases français / anglais)
+    [r"\bech ?p ?(\d+)\b", "ecart avec p\\1"],
+    [r"\bpersonnes? de degats\b", "pourcentage de degats"],
+    [r"\btemps de qualifier\b", "temps de qualif"],
 ]
 
 

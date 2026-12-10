@@ -244,10 +244,10 @@
    "texte": "Ein Teil hat sich vom Auto gelöst."
   },
   {
-   "fr": "Contact léger, rien de grave. On continue.",
-   "en": "Light contact, nothing serious. Carry on.",
+   "fr": "Contact, pas de dégâts.",
+   "en": "Contact, no damage.",
    "ou": "alerts.py:1413",
-   "texte": "Leichter Kontakt, nichts Schlimmes. Weiter so."
+   "texte": "Kontakt, kein Schaden."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
@@ -2236,21 +2236,27 @@
    "texte": "Die Strecke trocknet: zurück zu deinen Trocken-Referenzen."
   },
   {
+   "fr": "Record perso, {0}.",
+   "en": "Personal best, {0}.",
+   "ou": "laptimes.py:342",
+   "texte": "Persönliche Bestzeit, {0}."
+  },
+  {
    "fr": "Nouveau record perso ici ! {0}, tu gagnes {1}.",
    "en": "New personal best here! {0}, {1} quicker.",
-   "ou": "laptimes.py:340",
+   "ou": "laptimes.py:344",
    "texte": "Neue persönliche Bestzeit hier! {0}, {1} schneller."
   },
   {
    "fr": "Tour invalidé, attention aux limites de piste.",
    "en": "Lap invalidated, watch the track limits.",
-   "ou": "laptimes.py:381",
+   "ou": "laptimes.py:386",
    "texte": "Runde ungültig, achte auf die Track Limits."
   },
   {
    "fr": "{0}, à {1} du record.",
    "en": "{0}, {1} off your best.",
-   "ou": "laptimes.py:388",
+   "ou": "laptimes.py:393",
    "texte": "{0}, {1} hinter deiner Bestzeit."
   },
   {
@@ -2262,103 +2268,103 @@
   {
    "fr": "{0} gagné{1} au secteur {2}",
    "en": "{0} gained in sector {2}",
-   "ou": "laptimes.py:412",
+   "ou": "laptimes.py:417",
    "texte": "{0} gewonnen in Sektor {2}"
   },
   {
    "fr": "{0} perdu{1} au secteur {2}",
    "en": "{0} lost in sector {2}",
-   "ou": "laptimes.py:414",
+   "ou": "laptimes.py:419",
    "texte": "{0} verloren in Sektor {2}"
   },
   {
    "fr": "tu perds {0} dans le secteur {1}",
    "en": "you lose {0} in sector {1}",
-   "ou": "laptimes.py:427",
+   "ou": "laptimes.py:432",
    "texte": "du verlierst {0} in Sektor {1}"
   },
   {
    "fr": "tu reprends {0} dans le {1}",
    "en": "you gain {0} in sector {1}",
-   "ou": "laptimes.py:434",
+   "ou": "laptimes.py:439",
    "texte": "du holst {0} in Sektor {1}"
   },
   {
    "fr": "Même rythme que {0}.",
    "en": "Same pace as {0}.",
-   "ou": "laptimes.py:437",
+   "ou": "laptimes.py:442",
    "texte": "Gleiches Tempo wie {0}."
   },
   {
    "fr": "Au total tu gagnes {0} au tour.",
    "en": "Overall you gain {0} a lap.",
-   "ou": "laptimes.py:439",
+   "ou": "laptimes.py:444",
    "texte": "Insgesamt gewinnst du {0} pro Runde."
   },
   {
    "fr": "Au total tu perds {0} au tour.",
    "en": "Overall you lose {0} a lap.",
-   "ou": "laptimes.py:441",
+   "ou": "laptimes.py:446",
    "texte": "Insgesamt verlierst du {0} pro Runde."
   },
   {
    "fr": "Sur {0}, ",
    "en": "Against {0}, ",
-   "ou": "laptimes.py:443",
+   "ou": "laptimes.py:448",
    "texte": "Gegenüber {0}: "
   },
   {
    "fr": " et ",
    "en": " and ",
-   "ou": "laptimes.py:443",
+   "ou": "laptimes.py:448",
    "texte": " und "
   },
   {
    "fr": "both",
    "en": "ahead",
-   "ou": "laptimes.py:450",
+   "ou": "laptimes.py:455",
    "texte": "both"
   },
   {
    "fr": "la voiture devant",
    "en": "the car ahead",
-   "ou": "laptimes.py:451",
+   "ou": "laptimes.py:456",
    "texte": "das Auto vor dir"
   },
   {
    "fr": "la voiture derrière",
    "en": "the car behind",
-   "ou": "laptimes.py:455",
+   "ou": "laptimes.py:460",
    "texte": "das Auto hinter dir"
   },
   {
    "fr": "Pas encore de record sur ce circuit dans cette catégorie.",
    "en": "No record on this track in this class yet.",
-   "ou": "laptimes.py:463",
+   "ou": "laptimes.py:468",
    "texte": "Noch kein Rekord auf dieser Strecke in dieser Klasse."
   },
   {
    "fr": "Ton record ici, c'est {0}, le {1}.",
    "en": "Your record here is {0}, set on {1}.",
-   "ou": "laptimes.py:464",
+   "ou": "laptimes.py:469",
    "texte": "Dein Rekord hier ist {0}, gefahren am {1}."
   },
   {
    "fr": " Tu es dessus aujourd'hui.",
    "en": " You matched it today.",
-   "ou": "laptimes.py:471",
+   "ou": "laptimes.py:476",
    "texte": " Heute hast du ihn eingestellt."
   },
   {
    "fr": " Aujourd'hui tu es à {0}.",
    "en": " Today you're {0} off.",
-   "ou": "laptimes.py:473",
+   "ou": "laptimes.py:478",
    "texte": " Heute fehlen dir {0}."
   },
   {
    "fr": " Avec tes meilleurs secteurs, le tour idéal serait {0}.",
    "en": " With your best sectors, the ideal lap would be {0}.",
-   "ou": "laptimes.py:477",
+   "ou": "laptimes.py:482",
    "texte": " Mit deinen besten Sektoren wäre die ideale Runde {0}."
   },
   {
@@ -3324,133 +3330,133 @@
   {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:1738",
+   "ou": "questions.py:1743",
    "texte": "comment sont mes pneus"
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:1739",
+   "ou": "questions.py:1744",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:1740",
+   "ou": "questions.py:1745",
    "texte": "usure des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:1741",
+   "ou": "questions.py:1746",
    "texte": "combien d essence"
   },
   {
    "fr": "il me reste combien d essence",
    "en": "fuel",
-   "ou": "questions.py:1742",
+   "ou": "questions.py:1747",
    "texte": "il me reste combien d essence"
   },
   {
    "fr": "assez d essence pour finir",
    "en": "to_finish",
-   "ou": "questions.py:1743",
+   "ou": "questions.py:1748",
    "texte": "assez d essence pour finir"
   },
   {
    "fr": "quand est ce que je rentre au stand",
    "en": "pit",
-   "ou": "questions.py:1744",
+   "ou": "questions.py:1749",
    "texte": "quand est ce que je rentre au stand"
   },
   {
    "fr": "a quel tour je m arrete",
    "en": "pit",
-   "ou": "questions.py:1745",
+   "ou": "questions.py:1750",
    "texte": "a quel tour je m arrete"
   },
   {
    "fr": "prepare l arret au stand",
    "en": "pit",
-   "ou": "questions.py:1746",
+   "ou": "questions.py:1751",
    "texte": "prepare l arret au stand"
   },
   {
    "fr": "les ecarts",
    "en": "gaps",
-   "ou": "questions.py:1747",
+   "ou": "questions.py:1752",
    "texte": "les ecarts"
   },
   {
    "fr": "ecart devant",
    "en": "gaps",
-   "ou": "questions.py:1748",
+   "ou": "questions.py:1753",
    "texte": "ecart devant"
   },
   {
    "fr": "ecart derriere",
    "en": "gaps",
-   "ou": "questions.py:1749",
+   "ou": "questions.py:1754",
    "texte": "ecart derriere"
   },
   {
    "fr": "ma position",
    "en": "position",
-   "ou": "questions.py:1750",
+   "ou": "questions.py:1755",
    "texte": "ma position"
   },
   {
    "fr": "je suis combien",
    "en": "position",
-   "ou": "questions.py:1751",
+   "ou": "questions.py:1756",
    "texte": "je suis combien"
   },
   {
    "fr": "est ce que j ai des degats",
    "en": "repairs",
-   "ou": "questions.py:1752",
+   "ou": "questions.py:1757",
    "texte": "est ce que j ai des degats"
   },
   {
    "fr": "les degats",
    "en": "repairs",
-   "ou": "questions.py:1753",
+   "ou": "questions.py:1758",
    "texte": "les degats"
   },
   {
    "fr": "la meteo",
    "en": "weather",
-   "ou": "questions.py:1754",
+   "ou": "questions.py:1759",
    "texte": "la meteo"
   },
   {
    "fr": "il va pleuvoir",
    "en": "weather",
-   "ou": "questions.py:1755",
+   "ou": "questions.py:1760",
    "texte": "il va pleuvoir"
   },
   {
    "fr": "mes temps au tour",
    "en": "laptimes",
-   "ou": "questions.py:1756",
+   "ou": "questions.py:1761",
    "texte": "mes temps au tour"
   },
   {
    "fr": "mon meilleur tour",
    "en": "record",
-   "ou": "questions.py:1757",
+   "ou": "questions.py:1762",
    "texte": "mon meilleur tour"
   },
   {
    "fr": "dans quel secteur je perds du temps",
    "en": "sectors",
-   "ou": "questions.py:1758",
+   "ou": "questions.py:1763",
    "texte": "dans quel secteur je perds du temps"
   },
   {
    "fr": "mes freins",
    "en": "brakes",
-   "ou": "questions.py:1759",
+   "ou": "questions.py:1764",
    "texte": "mes freins"
   },
   {
@@ -3460,16 +3466,16 @@
    "texte": "Noch {0} Runden."
   },
   {
-   "fr": "Je n'ai rien entendu, répète.",
-   "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:1835",
-   "texte": "Ich habe nichts gehört, wiederhol bitte."
-  },
-  {
    "fr": "Encore {0} tours.",
    "en": "{0} more laps.",
    "ou": "questions.py:184",
    "texte": "Noch {0} Runden."
+  },
+  {
+   "fr": "Je n'ai rien entendu, répète.",
+   "en": "I didn't hear anything, say again.",
+   "ou": "questions.py:1840",
+   "texte": "Ich habe nichts gehört, wiederhol bitte."
   },
   {
    "fr": "Plus que {0} tours avant l'arrivée.",
@@ -3480,55 +3486,55 @@
   {
    "fr": "au bout",
    "en": "at its limit",
-   "ou": "questions.py:1850",
+   "ou": "questions.py:1855",
    "texte": "am Anschlag"
   },
   {
    "fr": "au minimum",
    "en": "at minimum",
-   "ou": "questions.py:1850",
+   "ou": "questions.py:1855",
    "texte": "am Minimum"
   },
   {
    "fr": "au maximum",
    "en": "at maximum",
-   "ou": "questions.py:1850",
+   "ou": "questions.py:1855",
    "texte": "am Maximum"
   },
   {
    "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
    "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:1851",
+   "ou": "questions.py:1856",
    "texte": "Notiert, {0} ist schon {1}. Ich schlage es dir bei diesem Auto nicht mehr vor."
   },
   {
    "fr": "C'est noté, ",
    "en": "Copy, ",
-   "ou": "questions.py:1880",
+   "ou": "questions.py:1885",
    "texte": "Verstanden, "
   },
   {
    "fr": "Et ",
    "en": "And ",
-   "ou": "questions.py:1880",
+   "ou": "questions.py:1885",
    "texte": "Und "
   },
   {
    "fr": " au prochain arrêt",
    "en": " at the next stop",
-   "ou": "questions.py:1882",
+   "ou": "questions.py:1887",
    "texte": " beim nächsten Stopp"
   },
   {
    "fr": "Je n'ai pas encore de données, monte dans la voiture.",
    "en": "No data yet, get in the car.",
-   "ou": "questions.py:1901",
+   "ou": "questions.py:1906",
    "texte": "Noch keine Daten, steig ins Auto."
   },
   {
    "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
    "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:1904",
+   "ou": "questions.py:1909",
    "texte": "Ich höre dich, aber das habe ich nicht verstanden. Sobald du auf der Strecke bist, frag mich nach Sprit, Reifen, Boxenstopp, Abständen, Position oder Wetter."
   },
   {
@@ -3540,7 +3546,7 @@
   {
    "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
    "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:1953",
+   "ou": "questions.py:1958",
    "texte": "Ich habe deine Frage nicht verstanden. Stell sie mir in einem kurzen Satz."
   },
   {
@@ -3552,92 +3558,92 @@
   {
    "fr": "Les pneus ?",
    "en": "Tyres?",
-   "ou": "questions.py:1960",
+   "ou": "questions.py:1965",
    "texte": "Die Reifen?"
   },
   {
    "fr": "L'essence ?",
    "en": "Fuel?",
-   "ou": "questions.py:1961",
+   "ou": "questions.py:1966",
    "texte": "Das Benzin?"
   },
   {
    "fr": "L'essence pour finir ?",
    "en": "Fuel to the end?",
-   "ou": "questions.py:1962",
+   "ou": "questions.py:1967",
    "texte": "Benzin bis zum Ende?"
   },
   {
    "fr": "L'arrêt au stand ?",
    "en": "The pit stop?",
-   "ou": "questions.py:1963",
+   "ou": "questions.py:1968",
    "texte": "Der Boxenstopp?"
   },
   {
    "fr": "Les écarts ?",
    "en": "The gaps?",
-   "ou": "questions.py:1964",
+   "ou": "questions.py:1969",
    "texte": "Die Abstände?"
   },
   {
    "fr": "Ta position ?",
    "en": "Your position?",
-   "ou": "questions.py:1965",
+   "ou": "questions.py:1970",
    "texte": "Deine Position?"
   },
   {
    "fr": "Les dégâts ?",
    "en": "Damage?",
-   "ou": "questions.py:1966",
+   "ou": "questions.py:1971",
    "texte": "Die Schäden?"
   },
   {
    "fr": "La météo ?",
    "en": "The weather?",
-   "ou": "questions.py:1967",
+   "ou": "questions.py:1972",
    "texte": "Das Wetter?"
   },
   {
    "fr": "Tes temps ?",
    "en": "Your lap times?",
-   "ou": "questions.py:1968",
+   "ou": "questions.py:1973",
    "texte": "Deine Zeiten?"
   },
   {
    "fr": "Ton record ?",
    "en": "Your best lap?",
-   "ou": "questions.py:1969",
+   "ou": "questions.py:1974",
    "texte": "Dein Rekord?"
   },
   {
    "fr": "Les secteurs ?",
    "en": "Sectors?",
-   "ou": "questions.py:1970",
+   "ou": "questions.py:1975",
    "texte": "Die Sektoren?"
   },
   {
    "fr": "Les freins ?",
    "en": "Brakes?",
-   "ou": "questions.py:1971",
+   "ou": "questions.py:1976",
    "texte": "Die Bremsen?"
   },
   {
    "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
    "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:1974",
+   "ou": "questions.py:1979",
    "texte": "Nicht sicher, ob ich dich verstanden habe. {0} Wiederhol bitte."
-  },
-  {
-   "fr": "Pas compris, répète ?",
-   "en": "Didn't get that, say again?",
-   "ou": "questions.py:1976",
-   "texte": "Nicht verstanden, wiederholst du?"
   },
   {
    "fr": "Moins d'une minute.",
    "en": "Under a minute to go.",
    "ou": "questions.py:198",
    "texte": "Weniger als eine Minute."
+  },
+  {
+   "fr": "Pas compris, répète ?",
+   "en": "Didn't get that, say again?",
+   "ou": "questions.py:1981",
+   "texte": "Nicht verstanden, wiederholst du?"
   },
   {
    "fr": "Il reste {0} minute{1}",
@@ -4572,73 +4578,73 @@
   {
    "fr": "aucun",
    "en": "none",
-   "ou": "radio.py:156",
+   "ou": "radio.py:157",
    "texte": "keine"
   },
   {
    "fr": "clavier · {0}",
    "en": "keyboard · {0}",
-   "ou": "radio.py:158",
+   "ou": "radio.py:159",
    "texte": "Tastatur · {0}"
   },
   {
    "fr": "{0} · bouton {1}",
    "en": "{0} · button {1}",
-   "ou": "radio.py:159",
+   "ou": "radio.py:160",
    "texte": "{0} · Taste {1}"
   },
   {
    "fr": "le fichier model.bin n'arrive pas dans {0}. Souvent l'antivirus le bloque ou le met en quarantaine : autorise ce dossier dans l'antivirus, vérifie la place sur le disque, puis relance Apex.",
    "en": "model.bin never arrives in {0}. Often the antivirus blocks or quarantines it: allow this folder in your antivirus, check disk space, then restart Apex.",
-   "ou": "radio.py:264",
+   "ou": "radio.py:265",
    "texte": "die Datei model.bin kommt nicht in {0} an. Oft blockiert der Virenschutz sie oder stellt sie unter Quarantäne: erlaube diesen Ordner im Virenschutz, prüfe den freien Speicherplatz und starte Apex neu."
   },
   {
    "fr": "Reconnaissance vocale indisponible : {0}",
    "en": "Speech recognition unavailable: {0}",
-   "ou": "radio.py:279",
+   "ou": "radio.py:280",
    "texte": "Spracherkennung nicht verfügbar: {0}"
   },
   {
    "fr": "Ton micro sature, je te comprends moins bien. Baisse son volume dans Windows, Paramètres, Son, Entrée.",
    "en": "Your mic is clipping, I understand you less well. Lower its volume in Windows, Settings, Sound, Input.",
-   "ou": "radio.py:305",
+   "ou": "radio.py:306",
    "texte": "Dein Mikro übersteuert, ich verstehe dich schlechter. Senke seine Lautstärke in Windows, Einstellungen, Sound, Eingabe."
   },
   {
    "fr": "Aucun micro trouvé. Branche ton micro ou ton casque, puis choisis-le dans la liste.",
    "en": "No microphone found. Plug in your mic or headset, then pick it in the list.",
-   "ou": "radio.py:400",
+   "ou": "radio.py:401",
    "texte": "Kein Mikrofon gefunden. Schließ dein Mikrofon oder Headset an und wähle es in der Liste aus."
   },
   {
    "fr": "Le micro n'enregistre que du silence. Vérifie : 1) le bon micro dans la liste ci-dessous (essaie les autres si besoin), 2) le bouton « mute » de ton casque, 3) Paramètres Windows > Son > Entrée : parle, la barre doit bouger et le volume ne pas être à 0, 4) Confidentialité > Microphone : « Autoriser les applications de bureau ».",
    "en": "The mic is only recording silence. Check: 1) the right mic in the list below (try the others if needed), 2) your headset's mute button, 3) Windows Settings > Sound > Input: speak, the bar should move and the volume mustn't be 0, 4) Privacy > Microphone: \"Let desktop apps access\".",
-   "ou": "radio.py:453",
+   "ou": "radio.py:454",
    "texte": "Das Mikro nimmt nur Stille auf. Prüfe: 1) das richtige Mikro in der Liste unten (probiere die anderen, falls nötig), 2) die Stummtaste deines Headsets, 3) Windows-Einstellungen > Sound > Eingabe: sprich, der Balken muss sich bewegen und die Lautstärke darf nicht auf 0 stehen, 4) Datenschutz > Mikrofon: „Desktop-Apps den Zugriff erlauben“."
   },
   {
    "fr": "La reconnaissance vocale se charge encore…",
    "en": "Speech recognition is still loading…",
-   "ou": "radio.py:467",
+   "ou": "radio.py:468",
    "texte": "Die Spracherkennung lädt noch…"
   },
   {
    "fr": "Ce bouton sert déjà à la radio : choisis-en un autre.",
    "en": "That button is already your radio button: pick another one.",
-   "ou": "radio.py:612",
+   "ou": "radio.py:613",
    "texte": "Diese Taste ist schon deine Funktaste: wähle eine andere."
   },
   {
    "fr": "prêt",
    "en": "erreur",
-   "ou": "radio.py:699",
+   "ou": "radio.py:700",
    "texte": "prêt"
   },
   {
    "fr": "Micro indisponible : {0}. Choisis ton micro dans la liste ci-dessous, et vérifie Paramètres Windows > Son > Entrée (micro par défaut) et Confidentialité > Microphone.",
    "en": "Microphone unavailable: {0}. Pick your mic in the list below, and check Windows Settings > Sound > Input (default mic) and Privacy > Microphone.",
-   "ou": "radio.py:719",
+   "ou": "radio.py:720",
    "texte": "Mikrofon nicht verfügbar: {0}. Wähle dein Mikrofon in der Liste unten und prüfe Windows-Einstellungen > Sound > Eingabe (Standardmikrofon) und Datenschutz > Mikrofon."
   },
   {
@@ -6010,21 +6016,21 @@
    "texte": "Du hast genug bis ins Ziel, kein Stopp nötig."
   },
   {
-   "fr": "Bonne nouvelle : l'essence suffit jusqu'à l'arrivée, on ne s'arrête plus.",
-   "en": "Good news: fuel's fine to the end, no more stops.",
+   "fr": "Essence bonne jusqu'à l'arrivée, pas d'arrêt.",
+   "en": "Fuel's good to the end, no stop.",
    "ou": "strategy.py:331",
-   "texte": "Gute Nachricht: der Sprit reicht bis zum Ende, keine Stopps mehr."
+   "texte": "Sprit reicht bis ins Ziel, kein Stopp."
   },
   {
    "fr": "C'est bon pour l'essence, on va au bout sans rentrer.",
    "en": "Fuel is good, we go to the end without pitting.",
-   "ou": "strategy.py:335",
+   "ou": "strategy.py:332",
    "texte": "Der Sprit passt, wir fahren ohne Stopp bis zum Ende."
   },
   {
    "fr": "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
    "en": "No more stops, you've got enough to finish. Just drive.",
-   "ou": "strategy.py:336",
+   "ou": "strategy.py:333",
    "texte": "Keine Stopps mehr, du hast genug bis ins Ziel. Konzentrier dich aufs Fahren."
   },
   {
@@ -6036,86 +6042,92 @@
   {
    "fr": "Il manque un peu d'essence pour finir. Si tu économises {0} litre par tour, on évite l'arrêt.",
    "en": "We're a little short on fuel. Save {0} litres a lap and we can skip the stop.",
-   "ou": "strategy.py:369",
+   "ou": "strategy.py:366",
    "texte": "Es fehlt ein bisschen Sprit. Spar {0} Liter pro Runde, dann sparen wir uns den Stopp."
   },
   {
    "fr": "On est juste en essence. Gagne {0} litre par tour et on va au bout sans s'arrêter.",
    "en": "Fuel is tight. Find {0} litres a lap and we go to the end without stopping.",
-   "ou": "strategy.py:373",
+   "ou": "strategy.py:370",
    "texte": "Der Sprit ist knapp. Spar {0} Liter pro Runde und wir fahren ohne Stopp durch."
   },
   {
    "fr": "Si tu veux éviter l'arrêt, il faut {0} litre de moins par tour. Lift and coast, c'est jouable.",
    "en": "To skip the stop we need {0} litres less a lap. Lift and coast, it's doable.",
-   "ou": "strategy.py:381",
+   "ou": "strategy.py:378",
    "texte": "Um den Stopp zu sparen, brauchen wir {0} Liter weniger pro Runde. Lift and Coast, das ist machbar."
   },
   {
    "fr": "{0} litre{1}",
    "en": "{0} litre{1} of fuel",
-   "ou": "strategy.py:475",
+   "ou": "strategy.py:472",
    "texte": "{0} Liter"
   },
   {
    "fr": "et on répare tout",
    "en": "and full repairs",
-   "ou": "strategy.py:498",
+   "ou": "strategy.py:495",
    "texte": "und alles reparieren"
   },
   {
    "fr": "et on répare la carrosserie",
    "en": "and we fix the bodywork",
-   "ou": "strategy.py:498",
+   "ou": "strategy.py:495",
    "texte": "und die Karosserie reparieren"
   },
   {
    "fr": "et on ne répare pas",
    "en": "and no repairs",
-   "ou": "strategy.py:501",
+   "ou": "strategy.py:498",
    "texte": "und keine Reparatur"
   },
   {
    "fr": "Box, box ce tour ! Vérifie ton menu des stands : {0}.",
    "en": "Box, box this lap! Check your pit menu: {0}.",
-   "ou": "strategy.py:515",
+   "ou": "strategy.py:512",
    "texte": "Box, Box diese Runde! Prüf dein Boxenmenü: {0}."
   },
   {
    "fr": "Box, box ce tour ! On met {0}.",
    "en": "Box, box this lap! {0}.",
-   "ou": "strategy.py:525",
+   "ou": "strategy.py:522",
    "texte": "Box, Box in dieser Runde! Wir nehmen {0}."
   },
   {
    "fr": "Tu rentres à la fin de ce tour, box box ! On met {0}.",
    "en": "Pit at the end of this lap, box box! {0}.",
-   "ou": "strategy.py:526",
+   "ou": "strategy.py:523",
    "texte": "Am Ende dieser Runde rein, Box Box! Wir nehmen {0}."
   },
   {
    "fr": "Box box box ! L'équipe est prête : {0}.",
    "en": "Box box box! The crew is ready: {0}.",
-   "ou": "strategy.py:527",
+   "ou": "strategy.py:524",
    "texte": "Box Box Box! Die Crew ist bereit: {0}."
   },
   {
    "fr": "Ce tour, c'est le bon : box, box ! Au programme, {0}.",
    "en": "This is the lap: box, box! On the list, {0}.",
-   "ou": "strategy.py:528",
+   "ou": "strategy.py:525",
    "texte": "Das ist die Runde: Box, Box! Auf dem Plan: {0}."
   },
   {
    "fr": "Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {0}.",
    "en": "Box this time! Watch the pit speed limit. {0}.",
-   "ou": "strategy.py:529",
+   "ou": "strategy.py:526",
    "texte": "Diesmal Box! Achte auf das Tempolimit in der Boxengasse. Wir nehmen {0}."
   },
   {
    "fr": "Box, box !",
    "en": "Box, box!",
-   "ou": "strategy.py:546",
+   "ou": "strategy.py:543",
    "texte": "Box, Box!"
+  },
+  {
+   "fr": "Arrêt dans {0} tours. Règle le menu des stands dans le volant : {1}.",
+   "en": "Pit stop in {0} laps. Set the pit menu on your wheel: {1}.",
+   "ou": "strategy.py:549",
+   "texte": "Stopp in {0} Runden. Stell das Boxenmenü am Lenkrad ein: {1}."
   },
   {
    "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
@@ -6124,64 +6136,64 @@
    "texte": "Geh etwas früher vom Gas {0}, am Ende der langen Geraden."
   },
   {
-   "fr": "Arrêt dans {0} tours. Règle le menu des stands dans le volant : {1}.",
-   "en": "Pit stop in {0} laps. Set the pit menu on your wheel: {1}.",
-   "ou": "strategy.py:552",
-   "texte": "Stopp in {0} Runden. Stell das Boxenmenü am Lenkrad ein: {1}."
-  },
-  {
    "fr": "Arrêt dans {0} tours. Prévu : {1}.",
    "en": "Pit stop in {0} laps. Plan: {1}.",
-   "ou": "strategy.py:564",
+   "ou": "strategy.py:561",
    "texte": "Boxenstopp in {0} Runden. Geplant: {1}."
   },
   {
    "fr": "On s'arrête dans {0} tours. L'équipe prépare {1}.",
    "en": "We stop in {0} laps. The crew is getting {1} ready.",
-   "ou": "strategy.py:565",
+   "ou": "strategy.py:562",
    "texte": "Wir halten in {0} Runden an. Die Crew bereitet {1} vor."
   },
   {
    "fr": "Encore {0} tours et on rentre. Au menu : {1}.",
    "en": "{0} more laps and we pit. On the menu: {1}.",
-   "ou": "strategy.py:569",
+   "ou": "strategy.py:566",
    "texte": "Noch {0} Runden, dann kommen wir rein. Auf dem Programm: {1}."
   },
   {
    "fr": "Prépare-toi, box dans {0} tours. On met {1}.",
    "en": "Get ready, box in {0} laps. {1}.",
-   "ou": "strategy.py:570",
+   "ou": "strategy.py:567",
    "texte": "Mach dich bereit, Box in {0} Runden. Wir nehmen {1}."
   },
   {
    "fr": "l'énergie",
    "en": "energy",
-   "ou": "strategy.py:576",
+   "ou": "strategy.py:573",
    "texte": "die Energie"
   },
   {
    "fr": "l'essence",
    "en": "fuel",
-   "ou": "strategy.py:576",
+   "ou": "strategy.py:573",
    "texte": "der Sprit"
   },
   {
    "fr": "{0} arrêt{1}",
    "en": "{0} stop{1}",
-   "ou": "strategy.py:578",
+   "ou": "strategy.py:575",
    "texte": "{0} {1?Stopps:Stopp}"
   },
   {
    "fr": "Conso {0} litres par tour. Autonomie {1} tours, c'est {2} qui limite. Il faudra {3}.",
    "en": "Using {0} litres a lap. Range {1} laps, {2} is the limit. We need {3}.",
-   "ou": "strategy.py:584",
+   "ou": "strategy.py:581",
    "texte": "Verbrauch {0} Liter pro Runde. Reichweite {1} Runden, {2} ist der limitierende Faktor. Wir brauchen {3}."
   },
   {
    "fr": "Point stratégie : tu consommes {0} litres au tour, ça fait {1} tours d'autonomie. On part sur {2}, c'est {3} qui décide.",
    "en": "Strategy update: {0} litres a lap, that's {1} laps of range. We're on {2}, {3} decides.",
-   "ou": "strategy.py:588",
+   "ou": "strategy.py:585",
    "texte": "Strategie-Update: {0} Liter pro Runde, das sind {1} Runden Reichweite. Wir planen {2}, {3} entscheidet."
+  },
+  {
+   "fr": "Le plan : {0}. Tu tiens {1} tours avec ce que tu as, à {2} litres par tour. C'est {3} qui limite.",
+   "en": "The plan: {0}. You can do {1} laps on what you've got, at {2} litres a lap. {3} is the limit.",
+   "ou": "strategy.py:589",
+   "texte": "Der Plan: {0}. Mit dem, was du hast, schaffst du {1} Runden, bei {2} Litern pro Runde. {3} ist der limitierende Faktor."
   },
   {
    "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
@@ -6190,195 +6202,189 @@
    "texte": "Geh etwas früher vom Gas {0} und {1}, am Ende der Geraden."
   },
   {
-   "fr": "Le plan : {0}. Tu tiens {1} tours avec ce que tu as, à {2} litres par tour. C'est {3} qui limite.",
-   "en": "The plan: {0}. You can do {1} laps on what you've got, at {2} litres a lap. {3} is the limit.",
-   "ou": "strategy.py:592",
-   "texte": "Der Plan: {0}. Mit dem, was du hast, schaffst du {1} Runden, bei {2} Litern pro Runde. {3} ist der limitierende Faktor."
-  },
-  {
    "fr": "Il commence à pleuvoir, attention à l'adhérence.",
    "en": "It's starting to rain, watch the grip.",
-   "ou": "strategy.py:611",
+   "ou": "strategy.py:608",
    "texte": "Es fängt an zu regnen, achte auf den Grip."
   },
   {
    "fr": "Quelques gouttes sur le circuit, sois doux sur les gaz.",
    "en": "Some drops on track, be gentle on the throttle.",
-   "ou": "strategy.py:612",
+   "ou": "strategy.py:609",
    "texte": "Ein paar Tropfen auf der Strecke, geh sanft mit dem Gas um."
   },
   {
    "fr": "La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.",
    "en": "Rain's coming. Brake a bit earlier and watch the kerbs.",
-   "ou": "strategy.py:613",
+   "ou": "strategy.py:610",
    "texte": "Der Regen kommt. Brems etwas früher und pass auf die Randsteine auf."
   },
   {
    "fr": "Ça commence à mouiller, garde de la marge.",
    "en": "It's getting wet out there, keep some margin.",
-   "ou": "strategy.py:617",
+   "ou": "strategy.py:614",
    "texte": "Es wird nass da draußen, lass etwas Reserve."
   },
   {
    "fr": "Pluie {0} %",
    "en": "Rain {0} %",
-   "ou": "strategy.py:627",
+   "ou": "strategy.py:624",
    "texte": "Regen {0} %"
   },
   {
    "fr": "Sec",
    "en": "Dry",
-   "ou": "strategy.py:627",
+   "ou": "strategy.py:624",
    "texte": "Trocken"
   },
   {
    "fr": "Piste mouillée — pneus pluie conseillés",
    "en": "Wet track — wets recommended",
-   "ou": "strategy.py:631",
+   "ou": "strategy.py:628",
    "texte": "Nasse Strecke — Regenreifen empfohlen"
   },
   {
    "fr": "La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.",
    "en": "Track's properly wet, we go to wets at the next stop.",
-   "ou": "strategy.py:637",
+   "ou": "strategy.py:634",
    "texte": "Die Strecke ist richtig nass, wir gehen beim nächsten Stopp auf Regenreifen."
   },
   {
    "fr": "Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.",
    "en": "Too wet for slicks now. Wets at the next stop.",
-   "ou": "strategy.py:641",
+   "ou": "strategy.py:638",
    "texte": "Zu nass für Slicks. Regenreifen beim nächsten Stopp."
   },
   {
    "fr": "On change de plan : pneus pluie au prochain passage au stand.",
    "en": "Change of plan: wets at the next stop.",
-   "ou": "strategy.py:645",
+   "ou": "strategy.py:642",
    "texte": "Planänderung: Regenreifen beim nächsten Stopp."
   },
   {
    "fr": "Piste sèche — repasser en slicks",
    "en": "Drying track — back to slicks",
-   "ou": "strategy.py:652",
+   "ou": "strategy.py:649",
    "texte": "Strecke trocknet — zurück auf Slicks"
   },
   {
    "fr": "La piste sèche, on repasse en slicks au prochain arrêt.",
    "en": "Track is drying, back to slicks at the next stop.",
-   "ou": "strategy.py:658",
+   "ou": "strategy.py:655",
    "texte": "Die Strecke trocknet, beim nächsten Stopp zurück auf Slicks."
   },
   {
    "fr": "Une trajectoire sèche apparaît. Slicks au prochain arrêt.",
    "en": "A dry line is coming. Slicks at the next stop.",
-   "ou": "strategy.py:659",
+   "ou": "strategy.py:656",
    "texte": "Eine trockene Linie bildet sich. Slicks beim nächsten Stopp."
   },
   {
    "fr": "Ça sèche bien. On remet les slicks au prochain passage.",
    "en": "It's drying nicely. Slicks back on at the next stop.",
-   "ou": "strategy.py:660",
+   "ou": "strategy.py:657",
    "texte": "Es trocknet gut ab. Beim nächsten Stopp wieder Slicks drauf."
   },
   {
    "fr": "Pluie {0} %, piste humide à {1} %",
    "en": "Rain {0} %, track {1} % wet",
-   "ou": "strategy.py:666",
+   "ou": "strategy.py:663",
    "texte": "Regen {0} %, Strecke zu {1} % nass"
   },
   {
    "fr": "Neutralisation : tu devais t'arrêter dans {0} tour{1}. Les stands sont fermés, je te dis dès qu'ils ouvrent.",
    "en": "Neutralisation: you were due to pit in {0} lap{1}. Pits are closed, I'll tell you as soon as they open.",
-   "ou": "strategy.py:695",
+   "ou": "strategy.py:692",
    "texte": "Neutralisation: Du hättest in {0} {1?Runden:Runde} stoppen sollen. Die Box ist zu, ich sage dir, sobald sie öffnet."
   },
   {
    "fr": "Neutralisation ! Tu devais t'arrêter dans {0} tour{1} : rentre maintenant, l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
    "en": "Neutralisation! You were due to pit in {0} lap{1}: box now, the stop costs far less time while everyone is slow. Say \"I'm pitting\" and I'll set the menu.",
-   "ou": "strategy.py:709",
+   "ou": "strategy.py:706",
    "texte": "Neutralisation! Du hättest in {0} {1?Runden:Runde} stoppen sollen: komm jetzt rein, der Stopp kostet dich viel weniger Zeit, während die anderen langsam fahren. Sag „ich komme rein“ und ich bereite das Menü vor."
   },
   {
    "fr": "Drapeau jaune ! Ralentis.",
    "en": "Full course yellow! Slow down.",
-   "ou": "strategy.py:726",
+   "ou": "strategy.py:723",
    "texte": "Full Course Yellow! Langsamer."
   },
   {
    "fr": "Drapeau jaune sur tout le circuit, on ralentit !",
    "en": "Full course yellow, slow it down!",
-   "ou": "strategy.py:727",
+   "ou": "strategy.py:724",
    "texte": "Full Course Yellow, runter vom Gas!"
   },
   {
    "fr": "Drapeau jaune ! Pas de dépassement, on lève le pied.",
    "en": "Full course yellow! No overtaking, ease off.",
-   "ou": "strategy.py:728",
+   "ou": "strategy.py:725",
    "texte": "Full Course Yellow! Nicht überholen, Tempo raus."
   },
   {
    "fr": "Fin du drapeau jaune, la course reprend.",
    "en": "Yellow's over, we're racing again.",
-   "ou": "strategy.py:740",
+   "ou": "strategy.py:737",
    "texte": "Gelb ist vorbei, wir fahren wieder Rennen."
   },
   {
    "fr": "Vert, vert, vert ! On repart à l'attaque.",
    "en": "Green, green, green! Back to racing.",
-   "ou": "strategy.py:741",
+   "ou": "strategy.py:738",
    "texte": "Grün, grün, grün! Weiter geht's."
   },
   {
    "fr": "C'est reparti, la piste est libre. Remets les pneus en température.",
    "en": "We're back on, track is clear. Get the heat back in the tyres.",
-   "ou": "strategy.py:742",
+   "ou": "strategy.py:739",
    "texte": "Es geht weiter, die Strecke ist frei. Bring die Reifen wieder auf Temperatur."
   },
   {
    "fr": "Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.",
    "en": "Blue flag, faster car behind. Let it through.",
-   "ou": "strategy.py:759",
+   "ou": "strategy.py:756",
    "texte": "Blaue Flagge, schnelleres Auto hinter dir. Lass es vorbei."
   },
   {
    "fr": "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
    "en": "Blue flag! Faster car coming, hold your line and let it by.",
-   "ou": "strategy.py:760",
+   "ou": "strategy.py:757",
    "texte": "Blau! Ein schnelleres Auto kommt, halte deine Linie und lass es vorbei."
   },
   {
    "fr": "Drapeau à damier, séance terminée.",
    "en": "Chequered flag, session over.",
-   "ou": "strategy.py:776",
+   "ou": "strategy.py:773",
    "texte": "Zielflagge, Session beendet."
   },
   {
    "fr": "Damier ! Fin de la séance, rentre tranquillement.",
    "en": "Chequered flag! Session done, bring it in easy.",
-   "ou": "strategy.py:777",
+   "ou": "strategy.py:774",
    "texte": "Zielflagge! Ende der Session, komm in Ruhe rein."
   },
   {
    "fr": "Drapeau à damier ! Bien joué.",
    "en": "Chequered flag! Well done.",
-   "ou": "strategy.py:790",
+   "ou": "strategy.py:787",
    "texte": "Zielflagge! Gut gemacht."
   },
   {
    "fr": "Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.",
    "en": "And that's the chequered flag! Great race, thanks for the work.",
-   "ou": "strategy.py:791",
+   "ou": "strategy.py:788",
    "texte": "Und das ist die Zielflagge! Starkes Rennen, danke für die Arbeit."
   },
   {
    "fr": "Damier ! Course terminée, bravo. Tour de décélération tranquille.",
    "en": "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
-   "ou": "strategy.py:795",
+   "ou": "strategy.py:792",
    "texte": "Zielflagge! Rennen beendet, gut gefahren. Ganz ruhig in der Auslaufrunde."
   },
   {
    "fr": "C'est fini ! Beau travail, toute l'équipe est contente.",
    "en": "That's it! Great job, the whole team is happy.",
-   "ou": "strategy.py:799",
+   "ou": "strategy.py:796",
    "texte": "Das war's! Starke Leistung, das ganze Team ist zufrieden."
   },
   {

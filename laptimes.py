@@ -337,9 +337,14 @@ class LapTimes:
             if old:
                 say(
                     None,
-                    tr(
-                        f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
-                        f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
+                    (
+                        # en course, court comme à la radio pro : « Record perso, 1 minute 29,67. »
+                        tr(f"Record perso, {_say_lap(lap)}.", f"Personal best, {_say_lap(lap)}.")
+                        if s.session == "course"
+                        else tr(
+                            f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
+                            f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
+                        )
                     )
                     + (self._sector_bits(vs_old) if s.session != "course" and talk else ""),
                     elapsed=et,

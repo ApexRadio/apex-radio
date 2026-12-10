@@ -49,6 +49,15 @@ _KEEP = re.compile(
 )
 
 
+# conseils de TECHNIQUE de pilotage (« freine moins fort à l'attaque ») : un vrai ingé ne fait pas de cours de pilotage
+# en pleine course. Gardés pour les essais. Les réglages à changer au volant (TC, répartition) restent dits.
+_TECH = re.compile(
+    r"c'est le pilotage|freine un peu moins|relâche plus progressivement|relâche le frein|vitesse de passage|"
+    r"tu perds du temps (au|dans|à)|it's the driving|brake a bit less|release (the brake )?more progressively|"
+    r"you're losing time (in|at)",
+    re.I,
+)
+
 # remarques « pour le garage » en pleine course : inutiles au volant, elles sont redites dans le bilan d'après-course
 _GARAGE = re.compile(r"pour le garage|corrige au garage|garage fix|for the garage", re.I)
 
@@ -80,7 +89,7 @@ class Budget:
         if urgent:
             self.last_any = now
             return True
-        if race and _GARAGE.search(text):
+        if race and (_GARAGE.search(text) or _TECH.search(text)):
             return False
         chat = race and bool(_CHAT.search(text)) and not _KEEP.search(text)
         # bavardage : « même phrase » chiffres ignorés (« LMP3 plus lente, 30 s » = « LMP3 plus lente, 25 s ») ;

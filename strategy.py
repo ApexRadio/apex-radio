@@ -328,10 +328,7 @@ class Engineer:
                             "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
                             "You've got enough to make the finish, no need to pit.",
                         ),
-                        (
-                            "Bonne nouvelle : l'essence suffit jusqu'à l'arrivée, on ne s'arrête plus.",
-                            "Good news: fuel's fine to the end, no more stops.",
-                        ),
+                        ("Essence bonne jusqu'à l'arrivée, pas d'arrêt.", "Fuel's good to the end, no stop."),
                         ("C'est bon pour l'essence, on va au bout sans rentrer.", "Fuel is good, we go to the end without pitting."),
                         (
                             "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",

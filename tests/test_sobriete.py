@@ -45,8 +45,8 @@ def test_lap_times_kept_in_practice():
 
 def test_coaching_same_problem_other_corners_once_per_stint():
     b = Budget()
-    assert b.allow("Blocage avant au freinage du virage 3. Conseil : freine un peu moins fort.", now=0)
-    assert not b.allow("Blocage avant au freinage des virages 2 et 9. Conseil : freine un peu moins fort.", now=400)
+    assert b.allow("Blocage avant au freinage du virage 3. Conseil : recule la répartition d'un cran.", now=0)
+    assert not b.allow("Blocage avant au freinage des virages 2 et 9. Conseil : recule la répartition d'un cran.", now=400)
 
 
 def test_garage_remarks_wait_for_the_end_of_the_race():
@@ -66,3 +66,18 @@ def test_yellow_flag_options_gone():
 
     a = annonces.load({"jaunes": False, "jaunes_leves": True})
     assert a["jaunes"] is True and a["jaunes_leves"] is False
+
+
+def test_no_driving_lessons_during_the_race():
+    b = Budget()
+    msg = "Blocage avant au freinage du virage 3. Conseil : c'est le pilotage plutôt que le réglage, freine un peu moins fort."
+    assert not b.allow(msg, now=0)
+    assert b.allow(msg, now=0, race=False)
+    assert Budget().allow("Blocage avant aux virages 2 et 11. Conseil : passe la répartition de freinage de 50 à 49,5 %.", now=0)
+
+
+def test_recorded_mishearings():
+    import questions
+
+    assert questions.fix_mishearing("echp11") == "ecart avec p11"
+    assert "pourcentage de degats" in questions.fix_mishearing("combien de personnes de degats")

@@ -538,6 +538,14 @@ class TrackLine:
         return bf
 
 
+def freeroam(session_name: str, track: str = "", config: str = "") -> bool:
+    """Mode free roam (monde ouvert) d'AC EVO, reconnu à son nom. « Free Practice » reste des essais."""
+    n = f"{session_name} {track} {config}".lower()
+    if "roam" in n or "open world" in n or "openworld" in n or "open_world" in n:
+        return True
+    return "free" in n and "practice" not in n and "pratique" not in n
+
+
 def _session(name: str, code: int) -> tuple[str, int]:
     n = name.lower()
     if "race" in n or "course" in n or code == 1:
@@ -573,6 +581,8 @@ class ACEvoSource:
         self._pkt_t = 0.0
         self._t0 = time.monotonic()
         self._sess_key = None
+        self._raw_seen = None
+        self._roam_said = False
         self._prev = {}  # dernière position de chaque voiture (vitesse)
         self._stops = 0
         self._was_box = False
@@ -668,6 +678,20 @@ class ACEvoSource:
         s.game = "acevo"
         if g.status not in (2, 3):
             return s
+        sname0, track0, cfg0 = _txt(st.sessionName), _txt(st.track), _txt(st.trackConfig)
+        raw = (sname0, int(st.session), track0, cfg0)
+        if raw != self._raw_seen:
+            self._raw_seen = raw
+            # nom exact de la séance dans le journal : sert à reconnaître les modes d'AC EVO (free roam, 10/12)
+            print(f"  AC EVO : séance « {sname0} » (code {st.session}), lieu « {track0} » / « {cfg0} »")
+        if freeroam(sname0, track0, cfg0):
+            # balade en monde ouvert : pas de tour, pas de course, rien à dire. Apex attend comme hors piste
+            if not self._roam_said:
+                self._roam_said = True
+                print("  AC EVO : free roam (balade), Apex se met en pause")
+            s.freeroam = True
+            return s
+        self._roam_said = False
         s.on_track = True
 
         track = _txt(st.track)

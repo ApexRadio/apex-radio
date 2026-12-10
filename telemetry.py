@@ -67,6 +67,7 @@ class Snapshot:
     tyre_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     tyre_surface_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (surface, varie très vite)
     tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (carcasse, la plus stable)
+    freeroam: bool = False  # AC EVO en balade (monde ouvert) : Apex se tait
     tyre_zones: list | None = None  # °C par pneu : [gauche, centre, droite] (overlay pneus), si le jeu les donne
     tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     car_state: dict = field(default_factory=dict)  # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)

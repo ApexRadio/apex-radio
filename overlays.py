@@ -57,10 +57,11 @@ WS_EX_LAYERED = 0x00080000
 WS_EX_TRANSPARENT = 0x00000020
 WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_NOACTIVATE = 0x08000000
+WS_EX_APPWINDOW = 0x00040000  # « fenêtre d'application » : la fait apparaître dans Alt+Tab et la barre des tâches
 LWA_ALPHA = 0x2
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 HWND_TOPMOST = -1
-SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE = 0x2, 0x1, 0x10
+SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
 
 
 def clean(cfg: dict | None) -> dict:
@@ -438,11 +439,18 @@ class Overlays:
         import ctypes
 
         u = ctypes.windll.user32
-        ex = u.GetWindowLongW(h, GWL_EXSTYLE) | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+        old = u.GetWindowLongW(h, GWL_EXSTYLE)
+        # fenêtre « outil » sans drapeau « application » : ni Alt+Tab ni barre des tâches (10/12 : une entrée Alt+Tab
+        # par overlay, comme TinyPedal ou RaceLab il ne faut pas)
+        ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
         u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
-        u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+        u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
+        if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):
+            # Windows ne retire une fenêtre déjà affichée d'Alt+Tab qu'après l'avoir cachée puis remontrée
+            u.ShowWindow(h, SW_HIDE)
+            u.ShowWindow(h, SW_SHOWNOACTIVATE)
 
     def _show(self, name: str, on: bool) -> None:
         rec = self.wins.get(name)
@@ -454,10 +462,10 @@ class Overlays:
         u = ctypes.windll.user32
         if rec["shown"] == on and bool(u.IsWindowVisible(h)) == on:
             return  # déjà dans le bon état (on vérifie la vraie fenêtre, pas seulement ce qu'on croit)
+        if on:
+            self._style(name)  # le style « outil » AVANT d'afficher : sinon la fenêtre entre dans Alt+Tab
         u.ShowWindow(h, SW_SHOWNOACTIVATE if on else SW_HIDE)  # sans voler le focus au jeu
         rec["shown"] = on
-        if on:
-            self._style(name)
 
     def fit(self, name: str, h: int) -> None:
         rec = self.wins.get(name)

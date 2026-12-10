@@ -59,3 +59,10 @@ def test_post_race_setup_summary_not_throttled():
     b = Budget()
     assert b.allow("À gauche, GT3 plus lente devant.", now=0)
     assert b.allow("Pour le setup, voici ce que je changerais : survirage en sortie du virage 2 : barre arrière plus souple.", now=10)
+
+
+def test_yellow_flag_options_gone():
+    import annonces
+
+    a = annonces.load({"jaunes": False, "jaunes_leves": True})
+    assert a["jaunes"] is True and a["jaunes_leves"] is False

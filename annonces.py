@@ -35,6 +35,9 @@ def load(saved: dict | None) -> dict:
             out[k] = v
         elif isinstance(out[k], bool):
             out[k] = bool(v)
+    # drapeaux jaunes : plus d'option depuis le 10/12. Apex n'annonce que le danger réel (voiture arrêtée devant toi),
+    # ça doit toujours passer ; « jaunes levés » ne sert plus à rien
+    out["jaunes"], out["jaunes_leves"] = True, False
     CFG.clear()
     CFG.update(out)
     return out

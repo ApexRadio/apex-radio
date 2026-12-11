@@ -2,28 +2,34 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.3
+## 🆕 1.5.4
 🇫🇷
-- **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».
-- **« Box, box ! »** : en plus de l'annonce « box ce tour », un rappel court juste avant l'entrée des stands.
-- **« Donne-moi la Vmax »** : ta vitesse max du tour, comparée au début de course (pratique après un contact).
-- **Carte en plein écran** : bouton ⛶ sur la carte du circuit, idéal pour un petit 2e écran.
-- **Mode équipier** : relais, pneus, secteurs, place au général et pénalités de ton coéquipier, à l'écran et à la radio.
-- **Relais** : durée des essais, de la qualif et de l'attente, pour que les heures des relais tombent juste (« Feu vert prévu vers 13h30 »).
-- **Atelier setup** : l'essence de départ est aussi calculée pour le fichier **Qualif** (durée de la qualif ou nombre de tours lancés).
-- **Stream Deck** : nouvel « Écran Apex », avec le rapport engagé en très grand et les drapeaux sur tout le Stream Deck (plugin 0.5, à télécharger à part).
-- **Corrections** : « P3, tu es sur le podium » n'est plus répété, plus de « piste sèche » au début de la séance, menu des stands plus clair (« réservoir à 15 litres »), traductions à 100 %.
+- **Overlays en jeu** : 8 blocs à afficher par-dessus le jeu (radio, delta, relatif, essence, compteur, pneus, classement, carte). Tu les places et tu règles leur taille directement sur l'écran, même en triple écran. Ctrl+Maj+O pour tout cacher.
+- **Une radio comme un vrai ingé** : environ 3 fois moins de phrases en course. Seulement l'utile : spotter, dangers, essence et stands, records, places. Plus de phrases pour meubler, plus de cours de pilotage en pleine course (gardés pour les essais), des phrases courtes.
+- **Drapeaux jaunes** : annoncés seulement s'il y a une voiture arrêtée devant toi.
+- **Le mot de fin colle à ta course** : places gagnées, podium, ou course compliquée.
+- **Seul dans ta catégorie** (ex. Camaro « Innovative ») : positions et écarts comptés au général.
+- **Nouveaux circuits LMU** : Watkins Glen (le 90, les Esses, l'Inner Loop, le Toe, le Heel…) et Indianapolis (numéros officiels, « le virage relevé »).
+- **AC EVO** : le free roam met Apex en pause.
+- **Relais** : le plan se coupe tout seul à l'arrivée.
+- **Réglages plus simples** : moins de rubriques et d'options, encouragements Oui / Non.
+- **Nouveau logo** 🎨
+- **Stream Deck** : plugin 0.5.1 avec le nouveau logo, à télécharger à part en bas de cette page (double-clic pour mettre à jour).
+- **Corrections** : questions mieux comprises (« Écart avec P11 », « pourcentage de dégâts »…), plus de phrase dite deux fois, « dégâts légers » au lieu de « pas de dégâts » quand la voiture est touchée.
 
 🇬🇧
-- **Less chatty radio**: far fewer "slower car ahead" calls (one every 2 minutes at most).
-- **"Box, box!"**: on top of the "box this lap" call, a short reminder just before the pit entry.
-- **"What's my top speed"**: your top speed this lap, compared with the start of the race (handy after contact).
-- **Full-screen track map**: ⛶ button on the track map, perfect for a small second screen.
-- **Teammate mode**: your teammate's stint, tyres, sectors, overall position and penalties, on screen and on the radio.
-- **Stints**: practice, qualifying and waiting time, so stint times are right ("Green light expected around 13:30").
-- **Setup workshop**: starting fuel is now also worked out for the **Qualifying** file (qualifying length or number of flying laps).
-- **Stream Deck**: new "Apex screen", your gear in huge digits and the flags on the whole Stream Deck (plugin 0.5, separate download).
-- **Fixes**: "P3, you're on the podium" no longer repeated, no more "track's drying" at the start of the session, clearer pit menu ("tank to 15 litres"), translations at 100 %.
+- **In-game overlays**: 8 blocks on top of the game (radio, delta, relative, fuel, dash, tyres, standings, map). Place and resize them right on screen, triple screens included. Ctrl+Shift+O hides them all.
+- **A radio like a real engineer**: about 3 times fewer calls in races. Only what matters: spotter, danger, fuel and pits, personal bests, positions. No filler, no driving lessons mid-race (kept for practice), short calls.
+- **Yellow flags**: only called when a car is stopped ahead of you.
+- **The finish message matches your race**: places gained, podium, or a tough race.
+- **Alone in your class**: positions and gaps use the overall order.
+- **New LMU tracks**: Watkins Glen (the 90, the Esses, the Inner Loop, the Toe, the Heel…) and Indianapolis (official corner numbers, "the banking").
+- **AC EVO**: free roam pauses Apex.
+- **Stints**: the plan switches itself off at the flag.
+- **Simpler settings**: fewer sections and options, encouragement On / Off.
+- **New logo** 🎨
+- **Stream Deck**: plugin 0.5.1 with the new logo, separate download at the bottom of this page (double-click to update).
+- **Fixes**: questions better understood, no more repeated calls, "light damage" instead of "no damage" when the car is hit.
 
 ## 1.4.5
 🇫🇷

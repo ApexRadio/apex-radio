@@ -1,5 +1,19 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.4
+- 🇫🇷 **Overlays en jeu** : 8 blocs par-dessus le jeu (radio, delta, relatif, essence, compteur, pneus, classement, carte), à placer et à redimensionner directement sur l'écran, même en triple écran. Ctrl+Maj+O pour tout cacher. Hors d'Alt+Tab, un bloc décoché se ferme.
+- 🇬🇧 **In-game overlays**: 8 blocks on top of the game (radio, delta, relative, fuel, dash, tyres, standings, map), placed and resized right on screen, triple screens included. Ctrl+Shift+O hides them all.
+- 🇫🇷 **Radio comme un vrai ingé** : environ 3 fois moins de phrases en course (`sobriete.py`). Plus de remplissage ni de cours de pilotage en course (gardés pour les essais), phrases courtes (« Record perso, 1 minute 29,67 », « Contact, dégâts légers »), trafic multiclasse toutes les 4 minutes au plus, plus de redite après le spotter, remarques garage gardées pour le bilan.
+- 🇬🇧 **Radio like a real engineer**: about 3 times fewer calls in races. No filler, no driving lessons mid-race, short calls, garage remarks kept for the post-race summary.
+- 🇫🇷 **Drapeaux jaunes** seulement s'il y a une voiture arrêtée devant toi (plus d'option) ; **mot de fin** selon ta course ; « premier tour propre » seulement sans contact ni sortie ; conso inconnue en course mesurée sur les premiers tours.
+- 🇬🇧 **Yellow flags** only when a car is stopped ahead; **finish message** matches your race; "clean first lap" only without contact or off.
+- 🇫🇷 **Seul dans ta catégorie** : positions et écarts au général. **Watkins Glen** (le 90, les Esses, l'Inner Loop, l'Outer Loop, le Toe, le Heel) et **Indianapolis** (numéros officiels, « le virage relevé ») ; faux virage sur la ligne d'arrivée retiré de toutes les cartes.
+- 🇬🇧 **Alone in your class**: overall positions and gaps. **Watkins Glen** and **Indianapolis** corner names; fake corner on the start line removed from all maps.
+- 🇫🇷 **AC EVO** : le free roam met Apex en pause ; plus de rafale « la piste se refroidit » en quittant la course.
+- 🇬🇧 **AC EVO**: free roam pauses Apex; no more "track cooling" burst when leaving the race.
+- 🇫🇷 **Relais** coupé tout seul à l'arrivée ; **réglages** simplifiés (encouragements Oui / Non) ; reconnaissance (« Écart avec P11 », « pourcentage de dégâts ») ; **nouveau logo** ; plugin Stream Deck 0.5.1.
+- 🇬🇧 **Stints** switch off at the flag; simpler **settings**; better speech recognition; **new logo**; Stream Deck plugin 0.5.1.
+
 ## 1.5.3
 - 🇫🇷 **Radio moins bavarde** : beaucoup moins d'annonces « voiture plus lente devant » (une toutes les 2 minutes au plus), et elles disent maintenant « **tu es dans ses roues** dans 30 secondes ».
 - 🇬🇧 **Less chatty radio**: far fewer "slower car ahead" calls (one every 2 minutes at most).

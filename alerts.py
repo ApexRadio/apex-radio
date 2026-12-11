@@ -1364,7 +1364,9 @@ class Damage:
                             "Contact! Heavy body damage, we'll fix it at the next stop.",
                         )
                         if worst >= 2
-                        else L("Contact, pas de dégâts.", "Contact, no damage."),
+                        # AC EVO, AMS2 : le jeu dit « bosse légère », pas s'il y a vraiment des dégâts (11/12 : « pas de
+                        # dégâts » était un peu faux)
+                        else L("Contact, dégâts légers.", "Contact, light damage."),
                         urgent=worst >= 2,
                     )
                 if worst >= 2:
@@ -1411,7 +1413,12 @@ class Damage:
         if time.monotonic() - getattr(self, "_light_said", -99) < 20:
             return  # déjà dit pour ce contact (deux touches rapprochées = un seul message)
         self._light_said = time.monotonic()
-        say(None, L("Contact, pas de dégâts.", "Contact, no damage."))
+        w = self.wear or {}
+        susp = [v for v in (w.get("susp") or []) if isinstance(v, (int, float))]
+        if (w.get("aero") or 0) >= 0.01 or any(v >= 0.01 for v in susp):
+            say(None, L("Contact, dégâts légers.", "Contact, light damage."))  # sous 10 % : rien à réparer
+        else:
+            say(None, L("Contact, pas de dégâts.", "Contact, no damage."))
 
     def _apply(self, s) -> None:
         # plus aucun dégât lisible (voiture réparée ou remise à neuf) : plus rien à réparer

@@ -222,67 +222,73 @@
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1378",
+   "ou": "alerts.py:1380",
    "texte": "Lekke band {0}! Box, rustig aan."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1383",
+   "ou": "alerts.py:1385",
    "texte": "Wiel {0} verloren! Nu naar binnen."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1387",
+   "ou": "alerts.py:1389",
    "texte": "Er is een onderdeel van de auto losgekomen."
+  },
+  {
+   "fr": "Contact, dégâts légers.",
+   "en": "Contact, light damage.",
+   "ou": "alerts.py:1419",
+   "texte": "Contact, lichte schade."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1414",
+   "ou": "alerts.py:1421",
    "texte": "Contact, geen schade."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1451",
+   "ou": "alerts.py:1458",
    "texte": "Aero beschadigd, {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1452",
+   "ou": "alerts.py:1459",
    "texte": " We repareren het bij de volgende stop."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1462",
+   "ou": "alerts.py:1469",
    "texte": "Ophanging {0} beschadigd, {1} %. Let op het rijgedrag."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1559",
+   "ou": "alerts.py:1566",
    "texte": "De baan koelt af: {0} graden, {1} minder. Iets minder grip, let op bij het remmen."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1567",
+   "ou": "alerts.py:1574",
    "texte": "De baan warmt op: {0} graden, {1} meer. Let op je banden."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1655",
+   "ou": "alerts.py:1662",
    "texte": "Weer: regen waarschijnlijk over ongeveer {0} minuten, {1} % kans."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1664",
+   "ou": "alerts.py:1671",
    "texte": "Weer: het droogt op over ongeveer {0} minuten."
   },
   {
@@ -304,39 +310,39 @@
    "texte": "Auto rechts!"
   },
   {
-   "fr": "Limiteur !",
-   "en": "Pit limiter!",
-   "ou": "alerts.py:1736",
-   "texte": "Pitlimiter!"
-  },
-  {
-   "fr": "Limiteur, tu vas prendre une pénalité !",
-   "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1739",
-   "texte": "Pitlimiter, anders krijg je een straf!"
-  },
-  {
    "fr": "C'est libre !",
    "en": "Clear.",
    "ou": "alerts.py:174",
    "texte": "Vrij!"
   },
   {
+   "fr": "Limiteur !",
+   "en": "Pit limiter!",
+   "ou": "alerts.py:1743",
+   "texte": "Pitlimiter!"
+  },
+  {
+   "fr": "Limiteur, tu vas prendre une pénalité !",
+   "en": "Pit limiter, you'll get a penalty!",
+   "ou": "alerts.py:1746",
+   "texte": "Pitlimiter, anders krijg je een straf!"
+  },
+  {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1773",
+   "ou": "alerts.py:1780",
    "texte": "Let op bij de uitgang, er komt een {0} aan, hou je lijn."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1779",
+   "ou": "alerts.py:1786",
    "texte": "Let op bij de uitgang, er komen {0} auto's aan, hou je lijn."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1786",
+   "ou": "alerts.py:1793",
    "texte": "Pituitgang is vrij."
   },
   {
@@ -9817,12 +9823,5 @@
     "hallo|hoi|goedemorgen|goedendag"
    ]
   }
- ],
- "_anciennes": {
-  "Contact ! ": "Contact!",
-  "Gros dégâts à la carrosserie, on répare au prochain arrêt.": "Zware schade aan de carrosserie, we repareren bij de volgende stop.",
-  "Rien de grave, on continue.": "Niets ernstigs, we gaan door.",
-  "On reste concentrés.": "Blijf gefocust.",
-  "On continue comme ça.": "Ga zo door."
- }
+ ]
 }

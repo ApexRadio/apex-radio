@@ -222,67 +222,73 @@
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1378",
+   "ou": "alerts.py:1380",
    "texte": "Foratura {0}! Box, vai piano."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1383",
+   "ou": "alerts.py:1385",
    "texte": "Persa la ruota {0}! Box subito."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1387",
+   "ou": "alerts.py:1389",
    "texte": "Si è staccato un pezzo dalla macchina."
+  },
+  {
+   "fr": "Contact, dégâts légers.",
+   "en": "Contact, light damage.",
+   "ou": "alerts.py:1419",
+   "texte": "Contatto, danni leggeri."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1414",
+   "ou": "alerts.py:1421",
    "texte": "Contatto, nessun danno."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1451",
+   "ou": "alerts.py:1458",
    "texte": "Aerodinamica danneggiata {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1452",
+   "ou": "alerts.py:1459",
    "texte": " La sistemiamo alla prossima sosta."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1462",
+   "ou": "alerts.py:1469",
    "texte": "Sospensione {0} danneggiata {1} %. Attenzione al comportamento."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1559",
+   "ou": "alerts.py:1566",
    "texte": "La pista si raffredda: {0} gradi, {1} in meno. Un po' meno grip, attenzione in frenata."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1567",
+   "ou": "alerts.py:1574",
    "texte": "La pista si scalda: {0} gradi, {1} in più. Tieni d'occhio le gomme."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1655",
+   "ou": "alerts.py:1662",
    "texte": "Meteo: probabile pioggia tra circa {0} minuti, {1} % di probabilità."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1664",
+   "ou": "alerts.py:1671",
    "texte": "Meteo: si asciuga tra circa {0} minuti."
   },
   {
@@ -304,39 +310,39 @@
    "texte": "Macchina a destra!"
   },
   {
-   "fr": "Limiteur !",
-   "en": "Pit limiter!",
-   "ou": "alerts.py:1736",
-   "texte": "Limitatore!"
-  },
-  {
-   "fr": "Limiteur, tu vas prendre une pénalité !",
-   "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1739",
-   "texte": "Limitatore, ti becchi una penalità!"
-  },
-  {
    "fr": "C'est libre !",
    "en": "Clear.",
    "ou": "alerts.py:174",
    "texte": "Libero!"
   },
   {
+   "fr": "Limiteur !",
+   "en": "Pit limiter!",
+   "ou": "alerts.py:1743",
+   "texte": "Limitatore!"
+  },
+  {
+   "fr": "Limiteur, tu vas prendre une pénalité !",
+   "en": "Pit limiter, you'll get a penalty!",
+   "ou": "alerts.py:1746",
+   "texte": "Limitatore, ti becchi una penalità!"
+  },
+  {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1773",
+   "ou": "alerts.py:1780",
    "texte": "Attenzione in uscita, arriva una {0}, tieni la linea."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1779",
+   "ou": "alerts.py:1786",
    "texte": "Attenzione in uscita, arrivano {0} macchine, tieni la linea."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1786",
+   "ou": "alerts.py:1793",
    "texte": "Uscita dai box libera."
   },
   {
@@ -9817,12 +9823,5 @@
     "ciao|buongiorno|salve|ehi ciao"
    ]
   }
- ],
- "_anciennes": {
-  "Contact ! ": "Contatto! ",
-  "Gros dégâts à la carrosserie, on répare au prochain arrêt.": "Danni pesanti alla carrozzeria, ripariamo alla prossima sosta.",
-  "Rien de grave, on continue.": "Niente di grave, continuiamo.",
-  "On reste concentrés.": "Resta concentrato.",
-  "On continue comme ça.": "Continua così."
- }
+ ]
 }

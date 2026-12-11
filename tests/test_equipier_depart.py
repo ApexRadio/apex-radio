@@ -66,3 +66,11 @@ def test_planning_relais_nom_unique(tmp_path, monkeypatch):
     assert tm and tm["driver"] == "Guillaume"
     src2 = _src(tmp_path, monkeypatch)
     assert src2._team_watch(*_data([_veh(3, "A", "Proton #9"), _veh(4, "B", "Proton #9")])) is None
+
+
+def test_numero_repris_par_une_autre_voiture(tmp_path, monkeypatch):
+    """11/12 : Laurent quitte sa LMP2, son numéro est repris par une BMW GT3 : ce n'est pas un coéquipier."""
+    monkeypatch.setattr(telemetry, "TEAM_ON", False)
+    src = _src(tmp_path, monkeypatch)
+    src._team_id = (10, 7)
+    assert src._team_watch(*_data([_veh(7, "Samy Khames", "BMW GT3 #397")])) is None

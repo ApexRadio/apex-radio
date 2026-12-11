@@ -334,9 +334,11 @@ class LMUSource:
             car = hits[0] if hits else None
         if car is None:
             # même séance : ta voiture garde son numéro (mID) quand un coéquipier prend le volant
+            # Le numéro peut être repris par un autre joueur quand tu quittes ta voiture (11/12 : Laurent en LMP2,
+            # « Mode équipier : c'est Khames qui roule » dans une BMW GT3) : il faut aussi la même voiture.
             tid = getattr(self, "_team_id", None)
             if tid and tid[0] == int(info.mSession):
-                car = next((v for v in vs if v.mID == tid[1]), None)
+                car = next((v for v in vs if v.mID == tid[1] and (not self._team_car or _txt(v.mVehicleName) == self._team_car)), None)
         if car is None and self._team_car and TEAM_ON:
             # sinon par le nom de la voiture, seulement si le planning des relais est activé (on court en équipe)
             # et s'il n'y en a qu'une : en ligne, plusieurs joueurs prennent souvent la même voiture (même nom,

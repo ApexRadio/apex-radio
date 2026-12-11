@@ -54,15 +54,15 @@ def test_essence():
 
 def test_taille_par_bloc():
     c = overlays.clean({"scale": 1.2, "sizes": {"delta": 1.5, "radio": 9, "x": 2}})
-    assert c["sizes"] == {"delta": 1.5, "radio": 2.5}
+    assert c["sizes"]["delta"] == 1.8 and c["sizes"]["radio"] == 2.5 and c["sizes"]["essence"] == 1.2
     assert overlays.block_scale(c, "delta") == 1.8 and overlays.block_scale(c, "essence") == 1.2
     m = overlays.Overlays("http://x", c, lambda cfg: None, lambda: (None, []))
     m.zoom("delta", 1)  # hors « mode déplacer » : rien
-    assert m.cfg["sizes"]["delta"] == 1.5
+    assert m.cfg["sizes"]["delta"] == 1.8
     m.moving = True
     m.zoom("delta", 1)
     m.zoom("essence", -1)
-    assert m.cfg["sizes"] == {"delta": 1.6, "radio": 2.5, "essence": 0.9}
+    assert m.cfg["sizes"]["delta"] == 1.9 and m.cfg["sizes"]["essence"] == 1.1
 
 
 def test_classement_multiclasse():

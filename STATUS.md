@@ -7,7 +7,7 @@
   Plugin Stream Deck 0.5.1 (nouveau logo) joint à la release ; sur l'Elgato Marketplace, en attente de la vidéo de démo
   demandée par Elgato (à envoyer à maker@elgato.com, puis nouvelle soumission dans le Maker Console).
 - Fiche 7 : le relevé dit maintenant la part du tour où la garde au sol avant est à 0 et la garde au sol de chaque roue (11/12), à relire après une séance LMU.
-- À faire : fiche 7 (suite selon ce relevé), page Comparer, frise des relais, Pitwall.
+- À faire : fiche 7 (suite selon ce relevé). Page Comparer (volant, trajectoires), frise des relais (ligne « maintenant ») et mur des stands : déjà faits (vérifié le 11/12). Reste en idée : allonger / raccourcir un relais à la souris dans la frise.
 
 ## 01/12/2026
 - Dernière version publiée : **1.5.2**.

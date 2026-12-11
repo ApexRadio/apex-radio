@@ -132,3 +132,30 @@ def test_double_relais_en_course(tmp_path, monkeypatch):
     r.update(_snap(elapsed=3300.0, time_left=185 * 60.0), _plan(stops_needed=0), say)  # 5 min avant la fin du relais 1
     assert any("tu enchaînes un autre relais" in x for x in said)
     assert r._nxt(relais.names(r.cfg)) == "Paul"
+
+
+def test_trains_de_pneus_auto_et_qualif():
+    c = _cfg(
+        mode="temps", race_min=360, stint_min=45, drivers=["Cédric", "Brice"], tyre_max=3, stint_drivers=["Cédric"] * 4 + ["Brice"] * 2
+    )
+    p = relais.plan(c)
+    tr = [x["train"] for x in p[:6]]
+    assert tr == ["T1", "T1", "T1", "T2", "T3", "T3"]  # 3 relais max par train, nouveau train au changement de pilote
+    assert (p[3]["train_k"], p[3]["train_n"]) == (1, 1)
+    assert relais.new_tyres(p, 1) is None and relais.new_tyres(p, 3) == "new"
+    # train des qualifs choisi à la main pour le relais 5 : pneus déjà utilisés
+    c2 = relais.clean({**c, "stint_tyres": ["", "", "", "", "Q"]})
+    p2 = relais.plan(c2)
+    assert p2[4]["train"] == "Q" and relais.new_tyres(p2, 4) == "Q"
+    assert p2[5]["train"] == "Q"  # même pilote ensuite : il garde le train des qualifs (2 relais, comme sur la photo)
+
+
+def test_pas_de_trains_sans_plan_pneus():
+    p = relais.plan(_cfg(mode="temps", race_min=120, stint_min=60, tyres=False))
+    assert "train" not in p[0]
+
+
+def test_24h_en_relais_de_45_min():
+    """Le planning des 24 h du Mans (Cédric, Brice, Steeve) : 32 relais de 45 min, pas 30 de 48."""
+    p = relais.plan(_cfg(mode="temps", race_min=1440, stint_min=45))
+    assert len(p) == 32 and p[0]["end"] == 45

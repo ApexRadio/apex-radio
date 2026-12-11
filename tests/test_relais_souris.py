@@ -1,0 +1,93 @@
+"""Relais de longueurs différentes, réglés à la souris dans la frise : le plan et la radio en course s'y tiennent."""
+
+from types import SimpleNamespace as NS
+
+import relais
+
+
+def _cfg(**kw):
+    return relais.clean({**relais.DEFAULT, "on": True, "drivers": ["Paul", "Laurent"], **kw})
+
+
+def test_pleins_differents():
+    c = _cfg(race_min=360, tanks=2, stint_tanks=[2, 3, 1])
+    p = relais.plan(c, 50)  # un plein = 50 min
+    assert [(x["start"], x["end"], x["tanks"]) for x in p] == [(0, 100, 2), (100, 250, 3), (250, 300, 1), (300, 360, 2)]
+    assert relais.count(c, 50) == 4
+
+
+def test_pleins_tous_pareils_oublies():
+    c = _cfg(tanks=2, stint_tanks=[2, 2, 2])
+    assert c["stint_tanks"] == []
+    p = relais.plan(c, 50)
+    assert [x["end"] for x in p] == [100, 200, 300, 360]  # comme avant
+
+
+def test_duree_differente_mise_a_echelle():
+    c = _cfg(mode="temps", race_min=240, stint_mins=[60, 90, 90])  # total 240
+    p = relais.plan(c)
+    assert [(x["start"], x["end"]) for x in p] == [(0, 60), (60, 150), (150, 240)]
+    # la course passe à 480 min : les proportions restent
+    c2 = relais.clean({**c, "race_min": 480})
+    assert [x["end"] for x in relais.plan(c2)] == [120, 300, 480]
+
+
+def _snap(**kw):
+    base = dict(
+        session="course",
+        done=False,
+        on_track=True,
+        track="Spa",
+        session_code=10,
+        game_phase=5,
+        laps_done=1,
+        elapsed=0.0,
+        pit_stops=0,
+        driver="Paul",
+        time_left=240 * 60.0,
+        in_pits=False,
+        lap_frac=0.5,
+        last_lap=120.0,
+        best_lap=118.0,
+        fuel_capacity=100.0,
+    )
+    base.update(kw)
+    return NS(**base)
+
+
+def _plan(**kw):
+    base = dict(avg_lap=120.0, fuel_per_lap=4.0, ready=True, stops_needed=3, laps_until_box=10)
+    base.update(kw)
+    return NS(**base)
+
+
+def test_temps_cible_selon_la_frise(tmp_path, monkeypatch):
+    monkeypatch.setattr(relais, "CFG", tmp_path / "relais.json")
+    r = relais.Relay()
+    r.cfg = relais.save(_cfg(mode="temps", race_min=240, stint_mins=[60, 90, 90]))
+    said = []
+    say = lambda _k, txt, **kw: said.append(txt)  # noqa: E731
+    r.update(_snap(elapsed=0.0, time_left=240 * 60.0), _plan(), say)  # feu vert
+    assert r.n == 3
+    assert "le premier d'environ 1 heure" in said[0]
+    r.update(_snap(elapsed=600.0, time_left=230 * 60.0), _plan(), say)
+    assert abs(r.target - 3600) < 1  # 60 min pour le premier relais, pas 80
+    # changement de pilote : le relais suivant prend la moitié du temps qui reste (90 sur 180)
+    r.update(_snap(elapsed=3600.0, time_left=180 * 60.0, driver="Laurent"), _plan(), say)
+    assert abs(r.target - 90 * 60) < 1
+
+
+def test_pleins_changement_au_bon_arret(tmp_path, monkeypatch):
+    monkeypatch.setattr(relais, "CFG", tmp_path / "relais.json")
+    r = relais.Relay()
+    r.cfg = relais.save(_cfg(tanks=2, stint_tanks=[1, 3]))
+    say = lambda *a, **k: None  # noqa: E731
+    r.update(_snap(), _plan(), say)
+    r.update(_snap(elapsed=60.0), _plan(), say)
+    assert r.pending  # premier relais d'un seul plein : on change au premier arrêt
+    r.update(_snap(elapsed=3000.0, pit_stops=1), _plan(), say)  # arrêt fait : relais 2, 3 pleins
+    assert r.done == 1 and r._tk() == 3
+    r.update(_snap(elapsed=3100.0, pit_stops=1), _plan(), say)
+    assert not r.pending
+    r.update(_snap(elapsed=6000.0, pit_stops=3), _plan(), say)  # 2 arrêts plus tard : le 3e est le bon
+    assert r.pending

@@ -39,3 +39,21 @@ def test_overlay_tyres_no_minus_273():
 
     t = overlays.tyres(SimpleNamespace(tyre_temp=[-273.15] * 4, tyre_zones=[[-273.15] * 3] * 4))
     assert t["temp"] == [0, 0, 0, 0] and t["zones"][0] == [0, 0, 0]
+
+
+def test_track_temp_jump_when_leaving_is_silent():
+    from types import SimpleNamespace
+
+    w = alerts.Weather() if hasattr(alerts, "Weather") else None
+    if w is None:
+        return
+    said = []
+    s = SimpleNamespace(track="Brands Hatch", session_code=1, track_temp=30.0)
+    w._tt_key, w._tt_ref, w._tt_ref_t = (s.track, s.session_code), 30.0, time.monotonic() - 1000
+    s.track_temp = 25.0
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert len(said) == 1  # vrai refroidissement, lent
+    for t in (19.0, 14.0, 9.0, 3.0):  # chute rapide en quittant la course
+        s.track_temp = t
+        w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert len(said) == 1

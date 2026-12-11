@@ -103,12 +103,10 @@ _OPEN = {
         ],
     },
 }
-_CLOSE = {
+_CLOSE = {  # (11/12 : « On reste concentrés », « On continue comme ça » retirés : du remplissage)
     "radio": [
         ("À toi.", "Over."),
-        ("On reste concentrés.", "Stay focused."),
         ("Bien reçu ?", "Copy?"),
-        ("On continue comme ça.", "Keep it going."),
         ("Je surveille.", "I'm watching it."),
     ],
     "detente": [

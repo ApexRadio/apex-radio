@@ -1359,15 +1359,12 @@ class Damage:
                 elif not again:
                     say(
                         None,
-                        L("Contact ! ", "Contact! ")
-                        + (
-                            L(
-                                "Gros dégâts à la carrosserie, on répare au prochain arrêt.",
-                                "Heavy body damage, we'll fix it at the next stop.",
-                            )
-                            if worst >= 2
-                            else L("Rien de grave, on continue.", "Nothing serious, carry on.")
-                        ),
+                        L(
+                            "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
+                            "Contact! Heavy body damage, we'll fix it at the next stop.",
+                        )
+                        if worst >= 2
+                        else L("Contact, pas de dégâts.", "Contact, no damage."),
                         urgent=worst >= 2,
                     )
                 if worst >= 2:
@@ -1545,11 +1542,17 @@ class Weather:
             return
         if self._tt_ref is None:
             if time.monotonic() - self._tt_t0 > 60:  # la valeur se stabilise au début de la séance
-                self._tt_ref = tt
+                self._tt_ref, self._tt_ref_t = tt, time.monotonic()
             return
         d = tt - self._tt_ref
         if abs(d) >= 5:
-            self._tt_ref = tt
+            now = time.monotonic()
+            quick = now - getattr(self, "_tt_ref_t", 0.0) < 180
+            self._tt_ref, self._tt_ref_t = tt, now
+            if quick:
+                # 5 °C en moins de 3 min : pas la météo, une sortie de séance ou un changement de jeu
+                # (11/12, AC EVO : « la piste se refroidit » 5 fois de suite, de 25 à 3 °C, en quittant la course)
+                return
             if d < 0:
                 say(
                     None,

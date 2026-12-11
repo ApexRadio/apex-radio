@@ -214,87 +214,75 @@
    "texte": " Assicurati di caricare un setup fatto per la {1} {0}."
   },
   {
-   "fr": "Contact ! ",
-   "en": "Contact! ",
+   "fr": "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
+   "en": "Contact! Heavy body damage, we'll fix it at the next stop.",
    "ou": "alerts.py:1362",
-   "texte": "Contatto! "
-  },
-  {
-   "fr": "Gros dégâts à la carrosserie, on répare au prochain arrêt.",
-   "en": "Heavy body damage, we'll fix it at the next stop.",
-   "ou": "alerts.py:1364",
-   "texte": "Danni pesanti alla carrozzeria, ripariamo alla prossima sosta."
-  },
-  {
-   "fr": "Rien de grave, on continue.",
-   "en": "Nothing serious, carry on.",
-   "ou": "alerts.py:1369",
-   "texte": "Niente di grave, continuiamo."
+   "texte": "Contatto! Gravi danni alla carrozzeria, ripariamo alla prossima sosta."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1381",
+   "ou": "alerts.py:1378",
    "texte": "Foratura {0}! Box, vai piano."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1386",
+   "ou": "alerts.py:1383",
    "texte": "Persa la ruota {0}! Box subito."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1390",
+   "ou": "alerts.py:1387",
    "texte": "Si è staccato un pezzo dalla macchina."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1417",
+   "ou": "alerts.py:1414",
    "texte": "Contatto, nessun danno."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1454",
+   "ou": "alerts.py:1451",
    "texte": "Aerodinamica danneggiata {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1455",
+   "ou": "alerts.py:1452",
    "texte": " La sistemiamo alla prossima sosta."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1465",
+   "ou": "alerts.py:1462",
    "texte": "Sospensione {0} danneggiata {1} %. Attenzione al comportamento."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1556",
+   "ou": "alerts.py:1559",
    "texte": "La pista si raffredda: {0} gradi, {1} in meno. Un po' meno grip, attenzione in frenata."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1564",
+   "ou": "alerts.py:1567",
    "texte": "La pista si scalda: {0} gradi, {1} in più. Tieni d'occhio le gomme."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1652",
+   "ou": "alerts.py:1655",
    "texte": "Meteo: probabile pioggia tra circa {0} minuti, {1} % di probabilità."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1661",
+   "ou": "alerts.py:1664",
    "texte": "Meteo: si asciuga tra circa {0} minuti."
   },
   {
@@ -318,13 +306,13 @@
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:1733",
+   "ou": "alerts.py:1736",
    "texte": "Limitatore!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1736",
+   "ou": "alerts.py:1739",
    "texte": "Limitatore, ti becchi una penalità!"
   },
   {
@@ -336,19 +324,19 @@
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1770",
+   "ou": "alerts.py:1773",
    "texte": "Attenzione in uscita, arriva una {0}, tieni la linea."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1776",
+   "ou": "alerts.py:1779",
    "texte": "Attenzione in uscita, arrivano {0} macchine, tieni la linea."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1783",
+   "ou": "alerts.py:1786",
    "texte": "Uscita dai box libera."
   },
   {
@@ -2392,51 +2380,39 @@
    "texte": "Passo."
   },
   {
-   "fr": "On reste concentrés.",
-   "en": "Stay focused.",
-   "ou": "phrases.py:109",
-   "texte": "Resta concentrato."
-  },
-  {
    "fr": "Bien reçu ?",
    "en": "Copy?",
-   "ou": "phrases.py:110",
+   "ou": "phrases.py:109",
    "texte": "Ricevuto?"
-  },
-  {
-   "fr": "On continue comme ça.",
-   "en": "Keep it going.",
-   "ou": "phrases.py:111",
-   "texte": "Continua così."
   },
   {
    "fr": "Je surveille.",
    "en": "I'm watching it.",
-   "ou": "phrases.py:112",
+   "ou": "phrases.py:110",
    "texte": "Lo tengo d'occhio."
   },
   {
    "fr": "Tranquille.",
    "en": "Easy.",
-   "ou": "phrases.py:115",
+   "ou": "phrases.py:113",
    "texte": "Tranquillo."
   },
   {
    "fr": "On gère.",
    "en": "We've got this.",
-   "ou": "phrases.py:116",
+   "ou": "phrases.py:114",
    "texte": "Abbiamo tutto sotto controllo."
   },
   {
    "fr": "Pas de stress.",
    "en": "No stress.",
-   "ou": "phrases.py:117",
+   "ou": "phrases.py:115",
    "texte": "Niente stress."
   },
   {
    "fr": "Tu assures.",
    "en": "You're doing great.",
-   "ou": "phrases.py:118",
+   "ou": "phrases.py:116",
    "texte": "Stai andando alla grande."
   },
   {
@@ -9841,5 +9817,12 @@
     "ciao|buongiorno|salve|ehi ciao"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Contact ! ": "Contatto! ",
+  "Gros dégâts à la carrosserie, on répare au prochain arrêt.": "Danni pesanti alla carrozzeria, ripariamo alla prossima sosta.",
+  "Rien de grave, on continue.": "Niente di grave, continuiamo.",
+  "On reste concentrés.": "Resta concentrato.",
+  "On continue comme ça.": "Continua così."
+ }
 }

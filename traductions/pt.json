@@ -214,87 +214,75 @@
    "texte": " Carregue um setup feito para o {1} {0}."
   },
   {
-   "fr": "Contact ! ",
-   "en": "Contact! ",
+   "fr": "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
+   "en": "Contact! Heavy body damage, we'll fix it at the next stop.",
    "ou": "alerts.py:1362",
-   "texte": "Contato! "
-  },
-  {
-   "fr": "Gros dégâts à la carrosserie, on répare au prochain arrêt.",
-   "en": "Heavy body damage, we'll fix it at the next stop.",
-   "ou": "alerts.py:1364",
-   "texte": "Dano forte na carroceria, a gente conserta na próxima parada."
-  },
-  {
-   "fr": "Rien de grave, on continue.",
-   "en": "Nothing serious, carry on.",
-   "ou": "alerts.py:1369",
-   "texte": "Nada grave, seguimos."
+   "texte": "Contato! Danos graves na carroceria, reparamos na próxima parada."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1381",
+   "ou": "alerts.py:1378",
    "texte": "Pneu furado {0}! Box, vá com calma."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1386",
+   "ou": "alerts.py:1383",
    "texte": "Perdeu a roda {0}! Box agora."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1390",
+   "ou": "alerts.py:1387",
    "texte": "Uma peça se soltou do carro."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1417",
+   "ou": "alerts.py:1414",
    "texte": "Contato, sem danos."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1454",
+   "ou": "alerts.py:1451",
    "texte": "Aerodinâmica danificada {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1455",
+   "ou": "alerts.py:1452",
    "texte": " A gente arruma na próxima parada."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1465",
+   "ou": "alerts.py:1462",
    "texte": "Suspensão {0} danificada {1} %. Atenção ao comportamento do carro."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1556",
+   "ou": "alerts.py:1559",
    "texte": "A pista está esfriando: {0} graus, {1} a menos. Um pouco menos de aderência, cuidado nas frenagens."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1564",
+   "ou": "alerts.py:1567",
    "texte": "A pista está esquentando: {0} graus, {1} a mais. Fique de olho nos pneus."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1652",
+   "ou": "alerts.py:1655",
    "texte": "Clima: chuva provável em cerca de {0} minutos, {1} % de chance."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1661",
+   "ou": "alerts.py:1664",
    "texte": "Clima: secando em cerca de {0} minutos."
   },
   {
@@ -318,13 +306,13 @@
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:1733",
+   "ou": "alerts.py:1736",
    "texte": "Limitador!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1736",
+   "ou": "alerts.py:1739",
    "texte": "Limitador, você vai levar uma punição!"
   },
   {
@@ -336,19 +324,19 @@
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1770",
+   "ou": "alerts.py:1773",
    "texte": "Cuidado na saída, vem um {0}, mantenha sua linha."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1776",
+   "ou": "alerts.py:1779",
    "texte": "Cuidado na saída, vêm {0} carros, mantenha sua linha."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1783",
+   "ou": "alerts.py:1786",
    "texte": "Saída dos boxes livre."
   },
   {
@@ -2392,51 +2380,39 @@
    "texte": "Câmbio."
   },
   {
-   "fr": "On reste concentrés.",
-   "en": "Stay focused.",
-   "ou": "phrases.py:109",
-   "texte": "Fique concentrado."
-  },
-  {
    "fr": "Bien reçu ?",
    "en": "Copy?",
-   "ou": "phrases.py:110",
+   "ou": "phrases.py:109",
    "texte": "Entendido?"
-  },
-  {
-   "fr": "On continue comme ça.",
-   "en": "Keep it going.",
-   "ou": "phrases.py:111",
-   "texte": "Continue assim."
   },
   {
    "fr": "Je surveille.",
    "en": "I'm watching it.",
-   "ou": "phrases.py:112",
+   "ou": "phrases.py:110",
    "texte": "Estou de olho."
   },
   {
    "fr": "Tranquille.",
    "en": "Easy.",
-   "ou": "phrases.py:115",
+   "ou": "phrases.py:113",
    "texte": "Calma."
   },
   {
    "fr": "On gère.",
    "en": "We've got this.",
-   "ou": "phrases.py:116",
+   "ou": "phrases.py:114",
    "texte": "Está tudo sob controle."
   },
   {
    "fr": "Pas de stress.",
    "en": "No stress.",
-   "ou": "phrases.py:117",
+   "ou": "phrases.py:115",
    "texte": "Sem estresse."
   },
   {
    "fr": "Tu assures.",
    "en": "You're doing great.",
-   "ou": "phrases.py:118",
+   "ou": "phrases.py:116",
    "texte": "Você está indo muito bem."
   },
   {
@@ -9841,5 +9817,12 @@
     "oi|ola|bom dia|e ai"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Contact ! ": "Contato! ",
+  "Gros dégâts à la carrosserie, on répare au prochain arrêt.": "Dano forte na carroceria, a gente conserta na próxima parada.",
+  "Rien de grave, on continue.": "Nada grave, seguimos.",
+  "On reste concentrés.": "Fique concentrado.",
+  "On continue comme ça.": "Continue assim."
+ }
 }

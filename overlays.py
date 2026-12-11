@@ -80,12 +80,17 @@ def clean(cfg: dict | None) -> dict:
         except (TypeError, ValueError):
             pass
         sizes = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}
+        # plus de réglage « Taille » général (11/12) : chaque bloc se règle à la molette sur l'écran. L'ancienne taille
+        # générale est reportée sur chaque bloc, pour que rien ne change de taille à l'écran
+        old = c["scale"]
         for b in BLOCKS:
             try:
-                if b in sizes:
-                    c["sizes"][b] = round(min(2.5, max(0.5, float(sizes[b]))), 2)
+                v = float(sizes.get(b, 1.0)) * old
+                if b in sizes or abs(old - 1.0) > 1e-6:
+                    c["sizes"][b] = round(min(2.5, max(0.5, v)), 2)
             except (TypeError, ValueError):
                 pass
+        c["scale"] = 1.0
         pos = cfg.get("pos") if isinstance(cfg.get("pos"), dict) else {}
         for b in BLOCKS:
             p = pos.get(b)
@@ -277,7 +282,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
 
 
 def block_scale(cfg: dict, name: str) -> float:
-    """Taille d'un bloc : taille générale (Réglages) × taille du bloc (molette en « mode déplacer »)."""
+    """Taille d'un bloc (molette en « mode déplacer ») ; la taille générale reste à 1 depuis le 11/12."""
     return round(cfg.get("scale", 1.0) * (cfg.get("sizes") or {}).get(name, 1.0), 3)
 
 

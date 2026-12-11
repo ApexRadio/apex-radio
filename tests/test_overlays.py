@@ -8,7 +8,8 @@ import overlays
 def test_reglages_bornes():
     c = overlays.clean({"radio": 1, "scale": 9, "alpha": 0.1, "hold": -3, "pos": {"delta": [10, "20"], "x": [1, 2]}})
     assert c["radio"] is True and c["delta"] is False
-    assert c["scale"] == 1.6 and c["alpha"] == 0.4 and c["hold"] == 10
+    assert c["scale"] == 1.0 and c["alpha"] == 0.4 and c["hold"] == 10
+    assert c["sizes"]["delta"] == 1.6  # l'ancienne taille générale (bornée à 1.6) passe sur chaque bloc
     assert c["pos"] == {"delta": [10, 20]}
 
 
@@ -116,3 +117,10 @@ def test_tyres_zones_and_pressure():
     # jeu sans zones (AC EVO, AMS2) : la même température sur les 3 zones
     t = overlays.tyres(SimpleNamespace(tyre_temp=[80, 80, 80, 80]))
     assert t["zones"][0] == [80, 80, 80]
+
+
+def test_old_global_size_moves_to_each_block():
+    c = overlays.clean({"scale": 1.4, "sizes": {"compteur": 1.1}})
+    assert c["scale"] == 1.0
+    assert c["sizes"]["compteur"] == 1.54 and c["sizes"]["pneus"] == 1.4
+    assert overlays.clean(c)["sizes"] == c["sizes"]  # une fois enregistré, plus rien ne bouge

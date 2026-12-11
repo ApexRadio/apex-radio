@@ -27,6 +27,10 @@ class SuspLog:
         self.dirty = False
         self.n = 0
         self.ride_min = [None, None]  # (hauteur m, f, vitesse m/s) avant / arrière
+        self.ride_sum = [0.0, 0.0]  # pour la moyenne avant / arrière
+        self.ride_n = [0, 0]
+        self.ride_zero = [0, 0]  # échantillons à 0 (ou moins) : le jeu bloque-t-il la valeur à 0 ?
+        self.wride_min = [None] * 4  # garde au sol mini à chaque roue (m)
         self.defl = [[None, None] for _ in range(4)]  # (min, max) par roue, en m
         self.vbase = None  # accélération verticale « normale » (lissée), pour mesurer les chocs
         self.shocks = 0
@@ -54,9 +58,17 @@ class SuspLog:
         if sp < 15:
             return
         self.n += 1
-        for i, h in enumerate(m.get("ride") or []):
-            if h is not None and (self.ride_min[i] is None or h < self.ride_min[i][0]):
+        for i, h in enumerate((m.get("ride") or [])[:2]):
+            if h is None:
+                continue
+            if self.ride_min[i] is None or h < self.ride_min[i][0]:
                 self.ride_min[i] = (h, m.get("f", 0.0), sp)
+            self.ride_sum[i] += h
+            self.ride_n[i] += 1
+            self.ride_zero[i] += h <= 0.0005
+        for i, h in enumerate((m.get("wride") or [])[:4]):
+            if h is not None and (self.wride_min[i] is None or h < self.wride_min[i]):
+                self.wride_min[i] = h
         for i, d in enumerate(defl[:4]):
             lo, hi = self.defl[i]
             self.defl[i] = [d if lo is None else min(lo, d), d if hi is None else max(hi, d)]
@@ -89,9 +101,14 @@ class SuspLog:
         if self.dirty or self.n < 200:
             return
         parts = []
-        for name, r in (("AV", self.ride_min[0]), ("AR", self.ride_min[1])):
+        for i, (name, r) in enumerate((("AV", self.ride_min[0]), ("AR", self.ride_min[1]))):
             if r:
-                parts.append(f"{name} {r[0] * 1000:.0f} mm ({self._where(r[1])}, {r[2] * 3.6:.0f} km/h)")
+                n = self.ride_n[i] or 1
+                parts.append(
+                    f"{name} {r[0] * 1000:.0f} mm ({self._where(r[1])}, {r[2] * 3.6:.0f} km/h ;"
+                    f" moyenne {self.ride_sum[i] / n * 1000:.0f} mm, à 0 : {100 * self.ride_zero[i] / n:.0f} % du tour)"
+                )
+        wr = " ".join(f"{k} {h * 1000:.0f}" for k, h in zip(("AVG", "AVD", "ARG", "ARD"), self.wride_min) if h is not None)
         d = " ".join(
             f"{n} {lo * 1000:.0f}/{hi * 1000:.0f}" for n, (lo, hi) in zip(("AVG", "AVD", "ARG", "ARD"), self.defl) if lo is not None
         )
@@ -100,6 +117,8 @@ class SuspLog:
             if n > 20 and f + r > 0:
                 share.append(f"{lbl} {100 * f / (f + r):.0f} %")
         self.out(
-            f"  Suspension tour {lap} : sol mini {' · '.join(parts) or '?'} · débattement mm (min/max) {d or '?'}"
+            f"  Suspension tour {lap} : sol mini {' · '.join(parts) or '?'}"
+            + (f" · sol mini par roue mm {wr}" if wr else "")
+            + f" · débattement mm (min/max) {d or '?'}"
             f" · chocs {self.shocks} (dont vibreurs {self.shocks_curb})" + (f" · appui avant {' / '.join(share)}" if share else "")
         )

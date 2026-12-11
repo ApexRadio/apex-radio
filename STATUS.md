@@ -6,7 +6,8 @@
 - **1.5.4 publiée** : overlays en jeu, radio sobre (`sobriete.py`), Watkins Glen et Indianapolis, free roam AC EVO, nouveau logo.
   Plugin Stream Deck 0.5.1 (nouveau logo) joint à la release ; sur l'Elgato Marketplace, en attente de la vidéo de démo
   demandée par Elgato (à envoyer à maker@elgato.com, puis nouvelle soumission dans le Maker Console).
-- À faire : fiche 7 (garde au sol avant à 0 mm dans LMU), page Comparer, frise des relais, Pitwall.
+- Fiche 7 : le relevé dit maintenant la part du tour où la garde au sol avant est à 0 et la garde au sol de chaque roue (11/12), à relire après une séance LMU.
+- À faire : fiche 7 (suite selon ce relevé), page Comparer, frise des relais, Pitwall.
 
 ## 01/12/2026
 - Dernière version publiée : **1.5.2**.

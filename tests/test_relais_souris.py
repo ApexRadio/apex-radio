@@ -112,3 +112,23 @@ def test_vitesse_du_temps_mesuree_en_course(tmp_path, monkeypatch):
     assert r.cfg["time_scale_real"] == 2
     assert r.cfg["game_start_real"] == "10:00"
     assert relais.plan(r.cfg)[0]["game_start"] == "10:00"
+
+
+def test_pilote_choisi_par_relais_doubles_relais():
+    c = _cfg(mode="temps", race_min=240, stint_min=60, drivers=["Paul", "Laurent"], stint_drivers=["Paul", "Paul", "Laurent", ""])
+    p = relais.plan(c)
+    assert [x["driver"] for x in p] == ["Paul", "Paul", "Laurent", "Paul"]
+    assert p[0].get("chosen") and not p[3].get("chosen")
+    assert relais.clean({**c, "stint_drivers": ["Inconnu"]})["stint_drivers"] == []
+
+
+def test_double_relais_en_course(tmp_path, monkeypatch):
+    monkeypatch.setattr(relais, "CFG", tmp_path / "relais.json")
+    r = relais.Relay()
+    r.cfg = relais.save(_cfg(mode="temps", race_min=240, stint_min=60, stint_drivers=["Paul", "Paul", "Laurent", "Laurent"]))
+    said = []
+    say = lambda _k, txt, **kw: said.append(txt)  # noqa: E731
+    r.update(_snap(elapsed=0.0, time_left=240 * 60.0), _plan(stops_needed=0), say)
+    r.update(_snap(elapsed=3300.0, time_left=185 * 60.0), _plan(stops_needed=0), say)  # 5 min avant la fin du relais 1
+    assert any("tu enchaînes un autre relais" in x for x in said)
+    assert r._nxt(relais.names(r.cfg)) == "Paul"

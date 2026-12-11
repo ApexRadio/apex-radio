@@ -48,6 +48,7 @@ DEFAULT = {
     # Vide = tous les relais pareils.
     "stint_tanks": [],
     "stint_mins": [],
+    "stint_drivers": [],  # pilote choisi pour chaque relais dans le tableau (vide = à tour de rôle)
     "game_start": "",  # heure dans le jeu au feu vert (« 14:00 »), vide = inconnue
     "time_scale": 1,  # vitesse du temps dans le jeu (x1, x2, x4…)
 }
@@ -136,6 +137,11 @@ def clean(cfg: dict) -> dict:
         scale = max(1, min(60, int(float(cfg.get("time_scale") or 1))))
     except (TypeError, ValueError):
         scale = 1
+    sd = cfg.get("stint_drivers")
+    sd = [str(x).strip()[:24] for x in sd[:60]] if isinstance(sd, list) else []
+    sd = [x if x in drivers else "" for x in sd]
+    if not any(sd):
+        sd = []
     un = cfg.get("unavail") or {}
     un = {str(k)[:24]: str(v)[:120] for k, v in (un.items() if isinstance(un, dict) else []) if str(k).strip() and str(v).strip()}
     return {
@@ -160,6 +166,7 @@ def clean(cfg: dict) -> dict:
         "stint_mins": stint_mins,
         "game_start": game,
         "time_scale": scale,
+        "stint_drivers": sd,
     }
 
 
@@ -210,8 +217,19 @@ def _assign(cfg: dict, stints: list[dict]) -> list[dict]:
     """Répartit les pilotes à tour de rôle en sautant ceux qui ne sont pas disponibles pendant le relais."""
     d = names(cfg)
     busy = {x: windows(cfg, x) for x in d}
+    chosen = cfg.get("stint_drivers") or []
     k = 0
-    for st in stints:
+    for i, st in enumerate(stints):
+        if i < len(chosen) and chosen[i] in d:  # pilote choisi à la main dans le tableau
+            pick = d.index(chosen[i])
+            st["chosen"] = True
+            if st["start"] is not None and any(a < st["end"] and st["start"] < b for a, b in busy[chosen[i]]):
+                st["clash"] = True
+            st["driver"] = chosen[i]
+            st["clock_start"], st["clock_end"] = clock(cfg, st["start"]), clock(cfg, st["end"])
+            st["game_start"], st["game_end"] = game_clock(cfg, st["start"]), game_clock(cfg, st["end"])
+            k = pick + 1
+            continue
         pick = None
         for j in range(len(d)):
             cand = d[(k + j) % len(d)]
@@ -643,9 +661,16 @@ class Relay:
                 n = p.laps_until_box + 1
                 say(
                     None,
-                    L(
-                        f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
-                        f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                    (
+                        L(
+                            f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
+                            f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                        )
+                        if nxt != d[self.cur]
+                        else L(
+                            f"Fin du relais à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : tu repars pour un relais{self._tyres()}.",
+                            f"End of stint at the stop, in {n} lap{'s' if n > 1 else ''}: you go again for another stint{self._tyres()}.",
+                        )
                     ),
                 )
             return
@@ -671,9 +696,16 @@ class Relay:
                 n = p.laps_until_box + 1
                 say(
                     None,
-                    L(
-                        f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
-                        f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                    (
+                        L(
+                            f"Changement de pilote à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : {nxt} prend le volant{self._tyres()}.",
+                            f"Driver change at the stop, in {n} lap{'s' if n > 1 else ''}: {nxt} takes over{self._tyres()}.",
+                        )
+                        if nxt != d[self.cur]
+                        else L(
+                            f"Fin du relais à l'arrêt, dans {n} tour{'s' if n > 1 else ''} : tu repars pour un relais{self._tyres()}.",
+                            f"End of stint at the stop, in {n} lap{'s' if n > 1 else ''}: you go again for another stint{self._tyres()}.",
+                        )
                     ),
                 )
             return
@@ -684,9 +716,16 @@ class Relay:
             n = max(1, round(left / avg))
             say(
                 None,
-                L(
-                    f"Fin de relais dans {n} tour{'s' if n > 1 else ''}, changement pour {nxt}.",
-                    f"End of stint in {n} lap{'s' if n > 1 else ''}, change for {nxt}.",
+                (
+                    L(
+                        f"Fin de relais dans {n} tour{'s' if n > 1 else ''}, changement pour {nxt}.",
+                        f"End of stint in {n} lap{'s' if n > 1 else ''}, change for {nxt}.",
+                    )
+                    if nxt != d[self.cur]
+                    else L(
+                        f"Fin de relais dans {n} tour{'s' if n > 1 else ''}, tu enchaînes un autre relais.",
+                        f"End of stint in {n} lap{'s' if n > 1 else ''}, you go straight into another one.",
+                    )
                 ),
             )
         if left <= 1.2 * avg:
@@ -697,9 +736,16 @@ class Relay:
                 self.said.add("box")
                 say(
                     None,
-                    L(
-                        f"Box ce tour : changement de pilote, {nxt} prend le volant{self._tyres()}.",
-                        f"Box this lap: driver change, {nxt} takes over{self._tyres()}.",
+                    (
+                        L(
+                            f"Box ce tour : changement de pilote, {nxt} prend le volant{self._tyres()}.",
+                            f"Box this lap: driver change, {nxt} takes over{self._tyres()}.",
+                        )
+                        if nxt != d[self.cur]
+                        else L(
+                            f"Box ce tour, fin du relais{self._tyres()}.",
+                            f"Box this lap, end of stint{self._tyres()}.",
+                        )
                     ),
                     urgent=True,
                 )
@@ -767,7 +813,11 @@ class Relay:
     _fullmin = None
 
     def _planned(self, k: int) -> int | None:
-        """Pilote prévu pour le relais k (0 = premier) quand le plan tient compte des indisponibilités."""
+        """Pilote prévu pour le relais k (0 = premier) quand le plan n'est pas un simple tour de rôle :
+        indisponibilités, ou pilotes choisis à la main pour chaque relais."""
+        chosen = self.cfg.get("stint_drivers") or []
+        if k < len(chosen) and chosen[k] in self.cfg["drivers"]:
+            return self.cfg["drivers"].index(chosen[k])
         if not self.cfg.get("unavail") or not self.cfg.get("start"):
             return None
         p = plan(self.cfg, tank_minutes(self.cfg, self._fullmin)[0])
@@ -923,6 +973,10 @@ def share_text(cfg: dict, pl: list[dict]) -> str:
 
 # ---------------------------------------------------------------------- page RELAIS
 PW_CSS = """<style>
+.tot{border:1px solid var(--c);border-left:4px solid var(--c);border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;min-width:120px}
+.tot b{color:var(--c);font-size:15px} .tot span{font-family:"JetBrains Mono",monospace;font-size:14px;margin-top:2px}
+select.pick{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:2px 4px}
+select.pick option{background:#0b0f16;color:#e8f6ff}
 details#prep>summary{cursor:pointer;font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgb(0,229,255)}
 details#prep[open]>summary{margin-bottom:8px}
 #pw{--c:61,255,162}
@@ -1206,6 +1260,13 @@ def page() -> str:
             ),
             "tl_reset": ("Remettre des relais égaux", "Make all stints equal"),
             "tl_tanks": ("plein(s)", "tank(s)"),
+            "pick_tip": (
+                "Choisis le pilote de chaque relais dans le tableau (✋ = choisi à la main), par exemple pour faire des doubles ou triples relais.",
+                "Pick the driver of each stint in the table (✋ = picked by hand), for example to do double or triple stints.",
+            ),
+            "autoorder": ("Remettre l'ordre automatique", "Back to automatic order"),
+            "sets": ("Trains de pneus", "Tyre sets"),
+            "tyres_n": ("pneus", "tyres"),
             "rgame": ("Heure dans le jeu au départ", "In-game time at the start"),
             "rscale": ("vitesse du temps", "time speed"),
             "rgame_tip": (
@@ -1275,6 +1336,8 @@ th{{color:rgb(168,85,247)}}
 <h2>{t['plan']}</h2><p class="muted" id="fuel"></p>
 <div class="card scroll"><table><thead><tr><th>{t['n']}</th><th>{t['who']}</th><th>{t['from']}</th><th>{t['to']}</th><th>{t['dur']}</th><th id="thgame">{t['ingame']}</th></tr></thead>
 <tbody id="plan"></tbody></table></div>
+<div id="totals" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"></div>
+<div class="muted" style="font-size:13px">{t['pick_tip']} <button id="autoorder" hidden style="margin-left:8px">{t['autoorder']}</button></div>
 <div class="card" id="tlcard" hidden><h2 style="margin-top:0">{t['tl']}</h2><div id="tl" style="touch-action:none"></div>
  <div class="muted" style="font-size:13px;margin-top:6px">{t['tl_tip']} <button id="tlreset" hidden style="margin-left:8px">{t['tl_reset']}</button> <span id="tlmsg"></span></div></div>
 <div style="margin:12px 0"><button id="sharebtn">{t['share']}</button> <button id="teambtn" hidden>{t['team']}</button> <span id="sharemsg" class="muted"></span></div>
@@ -1286,7 +1349,7 @@ const $ = id => document.getElementById(id);
 const hm = m => Math.floor(m / 60) + "h" + String(m % 60).padStart(2, "0");
 let drivers = [], busy = {{}}, shareTxt = "", lastD = null, dragging = false;
 // longueurs réglées à la souris dans la frise (vides = relais tous pareils)
-const lens = () => lastD ? {{ stint_tanks: lastD.cfg.stint_tanks || [], stint_mins: lastD.cfg.stint_mins || [] }} : {{}};
+const lens = () => lastD ? {{ stint_tanks: lastD.cfg.stint_tanks || [], stint_mins: lastD.cfg.stint_mins || [], stint_drivers: lastD.cfg.stint_drivers || [] }} : {{}};
 function drawDrivers() {{
   $("drvs").innerHTML = "";
   drivers.forEach((d, i) => {{
@@ -1303,6 +1366,7 @@ function drawDrivers() {{
 }}
 function draw(d, form) {{
   if (dragging) return;   // on ne redessine pas la frise pendant qu'on la fait glisser
+  if (document.activeElement && document.activeElement.classList.contains("pick")) return;   // menu d'un pilote ouvert
   lastD = d;
   try {{ drawPit(d); }} catch (e) {{ console.error(e); }}
   if (form && !d.cfg.drivers.length) $("prep").open = true;
@@ -1319,9 +1383,32 @@ function draw(d, form) {{
   $("green").textContent = d.cfg.green && (d.cfg.essais || d.cfg.qualif || d.cfg.attente) ? `{t['rgreen']} ${{d.cfg.green.replace(":", "h")}}` : "";
   const known = d.plan.length && d.plan[0].start !== null;
   const order = [];
-  $("plan").innerHTML = d.plan.map(p => {{ if (!order.includes(p.driver)) order.push(p.driver); return `<tr><td>${{p.n}}</td><td class="dc${{order.indexOf(p.driver) % 4}}">${{p.driver.replace(/</g, "&lt;")}}</td><td>${{known ? (p.clock_start || hm(p.start)) : "–"}}</td><td>${{known ? (p.clock_end || hm(p.end)) : "–"}}${{p.clash ? " ⚠️" : ""}}</td><td>${{known ? (p.end - p.start) + " min" + (p.tanks ? " · " + p.tanks + " ⛽" : "") : (d.cfg.mode === "pleins" ? d.cfg.tanks + " ⛽" : "–")}}</td><td class="gcol">${{p.game_start ? (night(p.game_start) ? "🌙 " : "☀️ ") + p.game_start + " – " + p.game_end : ""}}</td></tr>`; }}).join("");
+  const roster = d.cfg.drivers.length ? d.cfg.drivers : [];
+  const sky = p => {{   // ☀️ / 🌙, ou 🌅 / 🌇 quand le relais passe le lever ou le coucher du soleil (en jeu)
+    if (!p.game_start) return "";
+    const a = night(p.game_start), b = night(p.game_end);
+    return a === b ? (a ? "🌙 " : "☀️ ") : (a ? "🌅 " : "🌇 ");
+  }};
+  $("plan").innerHTML = d.plan.map((p, k) => {{
+    if (!order.includes(p.driver)) order.push(p.driver);
+    const ci = roster.includes(p.driver) ? roster.indexOf(p.driver) : order.indexOf(p.driver);
+    const who = roster.length > 1
+      ? `<select class="pick" data-k="${{k}}" style="font-weight:700">${{roster.map(r => `<option${{r === p.driver ? " selected" : ""}}>${{r.replace(/</g, "&lt;")}}</option>`).join("")}}</select>${{p.chosen ? " ✋" : ""}}`
+      : p.driver.replace(/</g, "&lt;");
+    return `<tr><td>${{p.n}}</td><td class="dc${{ci % 4}}">${{who}}</td><td>${{known ? (p.clock_start || hm(p.start)) : "–"}}</td><td>${{known ? (p.clock_end || hm(p.end)) : "–"}}${{p.clash ? " ⚠️" : ""}}</td><td>${{known ? (p.end - p.start) + " min" + (p.tanks ? " · " + p.tanks + " ⛽" : "") : (d.cfg.mode === "pleins" ? d.cfg.tanks + " ⛽" : "–")}}</td><td class="gcol">${{p.game_start ? sky(p) + p.game_start + " – " + p.game_end : ""}}</td></tr>`;
+  }}).join("");
   const hasGame = d.plan.some(p => p.game_start);
   $("thgame").hidden = !hasGame; document.querySelectorAll(".gcol").forEach(e => e.hidden = !hasGame);
+  // temps de roulage par pilote, et trains de pneus
+  const tot = {{}};
+  d.plan.forEach(p => {{ const t = tot[p.driver] || (tot[p.driver] = {{ n: 0, m: 0 }}); t.n++; if (known) t.m += p.end - p.start; }});
+  let sum = Object.entries(tot).map(([nm, t]) => {{
+    const ci = roster.includes(nm) ? roster.indexOf(nm) : 0;
+    return `<div class="tot" style="--c:rgb(${{COLORS[ci % 4]}})"><b>${{nm.replace(/</g, "&lt;")}}</b><span>${{t.n}} ${{T.n.toLowerCase()}}${{known ? " · " + hm(t.m) : ""}}</span></div>`;
+  }}).join("");
+  if (d.cfg.tyres) sum += `<div class="tot" style="--c:#8892A6"><b>${{T.sets}}</b><span>${{d.plan.length}} · ${{d.plan.length * 4}} ${{T.tyres_n}}</span></div>`;
+  $("totals").innerHTML = sum;
+  $("autoorder").hidden = !(d.cfg.stint_drivers || []).length;
   shareTxt = d.share || ""; drawTL(d, known, order); $("teambtn").hidden = !d.webhook;
   $("fuel").textContent = d.fuel_stint_min ? `${{T.fuel}} ${{d.fuel_stint_min}} min ${{T["src_" + d.fuel_src] || ""}}.` : (known ? "" : T.notime);
   $("livecard").hidden = !d.live || !!d.team;     // le mur des stands le remplace pendant la course
@@ -1424,6 +1511,17 @@ $("tl").addEventListener("pointerdown", e => {{
   }};
   h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
 }});
+// pilote choisi à la main pour un relais
+$("plan").addEventListener("change", async e => {{
+  const sel = e.target.closest(".pick"); if (!sel || !lastD) return;
+  const k = +sel.dataset.k, sd = lastD.plan.map((p, i) => (lastD.cfg.stint_drivers || [])[i] || "");
+  sd[k] = sel.value;
+  draw(await (await fetch("/api/relais", {{ method: "POST", body: JSON.stringify(Object.assign({{}}, lastD.cfg, {{ stint_drivers: sd }})) }})).json(), false);
+}});
+$("autoorder").onclick = async () => {{
+  if (!lastD) return;
+  draw(await (await fetch("/api/relais", {{ method: "POST", body: JSON.stringify(Object.assign({{}}, lastD.cfg, {{ stint_drivers: [] }})) }})).json(), false);
+}};
 $("tlreset").onclick = async () => {{
   if (!lastD) return;
   draw(await (await fetch("/api/relais", {{ method: "POST", body: JSON.stringify(Object.assign({{}}, lastD.cfg, {{ stint_tanks: [], stint_mins: [] }})) }})).json(), false);

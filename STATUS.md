@@ -7,7 +7,7 @@
   Plugin Stream Deck 0.5.1 (nouveau logo) joint à la release ; sur l'Elgato Marketplace, en attente de la vidéo de démo
   demandée par Elgato (à envoyer à maker@elgato.com, puis nouvelle soumission dans le Maker Console).
 - Fiche 7 : le relevé dit maintenant la part du tour où la garde au sol avant est à 0 et la garde au sol de chaque roue (11/12), à relire après une séance LMU.
-- À faire : fiche 7 (suite selon ce relevé). Page Comparer (volant, trajectoires), frise des relais (ligne « maintenant ») et mur des stands : déjà faits (vérifié le 11/12). Relais à la souris dans la frise (11/12) : poignée blanche au bout de chaque relais, pleins ou minutes par relais (`stint_tanks` / `stint_mins`), la radio s'y tient en course. Pas encore testé en vraie endurance. Heure dans le jeu (LMU, mTimeOfDay) à côté de l'heure réelle : vitesse du temps mesurée en course, nuits en jeu dans la frise. À mettre dans le CHANGELOG à la prochaine version.
+- À faire : fiche 7 (suite selon ce relevé). Page Comparer (volant, trajectoires), frise des relais (ligne « maintenant ») et mur des stands : déjà faits (vérifié le 11/12). Relais à la souris dans la frise (11/12) : poignée blanche au bout de chaque relais, pleins ou minutes par relais (`stint_tanks` / `stint_mins`), la radio s'y tient en course. Pas encore testé en vraie endurance. Heure dans le jeu (LMU, mTimeOfDay) à côté de l'heure réelle : vitesse du temps mesurée en course, nuits en jeu dans la frise. Pilote choisi par relais (doubles / triples relais, `stint_drivers`), temps de roulage par pilote et trains de pneus (idée : planning 24 h du Mans de Cédric / Brice / Steeve). À mettre dans le CHANGELOG à la prochaine version.
 
 ## 01/12/2026
 - Dernière version publiée : **1.5.2**.

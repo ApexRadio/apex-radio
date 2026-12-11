@@ -52,6 +52,8 @@ _KEEP = re.compile(
 # conseils de TECHNIQUE de pilotage (« freine moins fort à l'attaque ») : un vrai ingé ne fait pas de cours de pilotage
 # en pleine course. Gardés pour les essais. Les réglages à changer au volant (TC, répartition) restent dits.
 _TECH = re.compile(
+    r"^\s*(virage|turn) \d+ ?:|va chercher le vibreur|resserre ta trajectoire|toute la largeur|retarde ton point|"
+    r"freiner plus tard|attaque plus tard|porte plus de vitesse|fais-lui confiance|use the apex kerb|tighten your line|"
     r"c'est le pilotage|freine un peu moins|relâche plus progressivement|relâche le frein|vitesse de passage|"
     r"tu perds du temps (au|dans|à)|it's the driving|brake a bit less|release (the brake )?more progressively|"
     r"you're losing time (in|at)",

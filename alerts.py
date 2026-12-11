@@ -557,6 +557,10 @@ class GapTrend:
         rate, gap, place = self._rate(self.ahead)
         if rate is None or gap > 15:
             return None
+        if abs(rate) > 3.0:
+            # plus de 3 s par tour : arrêt aux stands, dégâts ou sortie, pas une vraie tendance
+            # (11/12, Watkins Glen : « P39 prend le large, 9 secondes par tour » avec l'aéro abîmé)
+            return None
         if rate < -0.12:
             if gap < 1.0:
                 return var(
@@ -626,7 +630,7 @@ class GapTrend:
 
     def _behind_msg(self):
         rate, gap, place = self._rate(self.behind)
-        if rate is None or gap > 15:
+        if rate is None or gap > 15 or abs(rate) > 3.0:
             return None
         if rate < -0.12:
             if gap < 1.0:

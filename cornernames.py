@@ -112,6 +112,19 @@ TABLE = [
         ],
     ),
     (
+        # Watkins Glen, tracé avec la Boot (LMU 1.5, carte du 11/12)
+        r"watkins",
+        [
+            (0.065, "le 90", "the 90"),
+            (0.13, "les Esses", "the Esses"),
+            (0.365, "l'Inner Loop", "the Inner Loop"),
+            (0.4175, "l'Outer Loop", "the Outer Loop"),
+            (0.6075, "le Toe", "the Toe"),
+            (0.735, "le Heel", "the Heel"),
+            (0.925, "le dernier virage", "the final corner"),
+        ],
+    ),
+    (
         r"indianapolis",
         [
             (0.88, "le virage relevé", "the banking"),  # virage 14 : le virage 1 de l'ovale, pris à l'envers

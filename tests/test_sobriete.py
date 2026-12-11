@@ -81,3 +81,9 @@ def test_recorded_mishearings():
 
     assert questions.fix_mishearing("echp11") == "ecart avec p11"
     assert "pourcentage de degats" in questions.fix_mishearing("combien de personnes de degats")
+
+
+def test_line_coaching_held_in_race():
+    b = Budget()
+    assert not b.allow("Virage 1 : va chercher le vibreur à la corde, comme à ton meilleur tour.", now=0)
+    assert Budget().allow("Virage 1 : va chercher le vibreur à la corde, comme à ton meilleur tour.", now=0, race=False)

@@ -549,10 +549,10 @@ class Voice:
                             except Exception:
                                 heard = 0.0
                     self._busy = None
-                    # coupée par le spotter : on la redit une fois (pas en boucle), seulement si on en a entendu moins de 40 %
-                    # (08/12 : « premier tour propre », « contact léger »… redits en entier juste après : ça sonnait comme un doublon)
+                    # coupée par le spotter : on la redit une fois (pas en boucle), seulement si elle venait à peine de commencer (moins de 15 %)
+                    # (08/12 et 11/12 : « 3 places de plus, tu es P35 » redit en entier juste après : ça sonnait comme un doublon)
                     # (sinon on réentend toute la phrase qu'on venait d'écouter)
-                    if not done and not again and heard < 0.4:
+                    if not done and not again and heard < 0.15:
                         self._n += 1
                         self._q.put((min(prio, 0), self._n, text, t0, False, True))  # garde son heure d'origine
                 elif self.engine == "Windows":

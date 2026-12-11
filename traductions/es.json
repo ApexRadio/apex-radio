@@ -4,291 +4,297 @@
  "_aide": "Remplis « texte » pour chaque phrase (aide : « en »). Garde les {0}, {1}… : ce sont des valeurs.",
  "textes": [
   {
+   "fr": "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
+   "en": "Forget the incident, look ahead, you're quicker than them.",
+   "ou": "alerts.py:1000",
+   "texte": "Olvida el incidente, mira hacia delante, eres más rápido que ellos."
+  },
+  {
    "fr": "Belle réaction après le pépin, je sens que tu vas remonter.",
    "en": "Great reaction after the trouble, I can feel you climbing back.",
-   "ou": "alerts.py:1000",
+   "ou": "alerts.py:1004",
    "texte": "Gran reacción tras el problema, noto que estás remontando."
   },
   {
    "fr": "Tu es en tête, garde la tête froide !",
    "en": "You're leading, stay cool!",
-   "ou": "alerts.py:1009",
+   "ou": "alerts.py:1013",
    "texte": "¡Vas líder, mantén la cabeza fría!"
   },
   {
    "fr": "P{0}, tu es sur le podium, garde la tête froide !",
    "en": "P{0}, you're on the podium, stay cool!",
-   "ou": "alerts.py:1012",
+   "ou": "alerts.py:1016",
    "texte": "P{0}, estás en el podio, ¡tranquilo!"
   },
   {
    "fr": " au virage {0}",
    "en": " at turn {0}",
-   "ou": "alerts.py:1042",
+   "ou": "alerts.py:1046",
    "texte": " en la curva {0}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}.",
    "en": "Track limits{0}: {4} of {5} points.",
-   "ou": "alerts.py:1055",
+   "ou": "alerts.py:1059",
    "texte": "Límites de pista{0}: {1} {2?puntos:punto} de {3}."
   },
   {
    "fr": "la prochaine, c'est la pénalité !",
    "en": "next one is a penalty!",
-   "ou": "alerts.py:1062",
+   "ou": "alerts.py:1066",
    "texte": "¡la próxima es sanción!"
   },
   {
    "fr": "encore {0} point{1} avant la pénalité.",
    "en": "{2} more points before a penalty.",
-   "ou": "alerts.py:1064",
+   "ou": "alerts.py:1068",
    "texte": "quedan {0} {1?puntos:punto} antes de la sanción."
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}, {4}",
    "en": "Track limits{0}: {5} of {6} points, {4}",
-   "ou": "alerts.py:1070",
+   "ou": "alerts.py:1074",
    "texte": "Límites de pista{0}: {1} {2?puntos:punto} de {3}, {4}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2}.",
    "en": "Track limits{0}: {1} point{2}.",
-   "ou": "alerts.py:1079",
+   "ou": "alerts.py:1083",
    "texte": "Límites de pista{0}: {1} {2?puntos:punto}."
   },
   {
    "fr": "Drapeau à damier ! Tu finis P{0}.",
    "en": "Chequered flag! You finish P{0}.",
-   "ou": "alerts.py:1098",
+   "ou": "alerts.py:1102",
    "texte": "¡Bandera a cuadros! Terminas P{0}."
   },
   {
    "fr": "Drapeau à damier ! Victoire, bravo, superbe course !",
    "en": "Chequered flag! You win it, superb race!",
-   "ou": "alerts.py:1100",
+   "ou": "alerts.py:1104",
    "texte": "¡Bandera a cuadros! ¡Victoria, bravo, carrerón!"
   },
   {
    "fr": " Sur le podium !",
    "en": " On the podium!",
-   "ou": "alerts.py:1101",
+   "ou": "alerts.py:1105",
    "texte": " ¡En el podio!"
   },
   {
    "fr": " Bien joué.",
    "en": " Well done.",
-   "ou": "alerts.py:1103",
+   "ou": "alerts.py:1107",
    "texte": " Bien hecho."
   },
   {
    "fr": " {0} places de gagnées, belle remontée !",
    "en": " {0} places gained, great comeback!",
-   "ou": "alerts.py:1106",
+   "ou": "alerts.py:1110",
    "texte": " {0} posiciones ganadas, ¡gran remontada!"
   },
   {
    "fr": " Une place de gagnée, bien joué.",
    "en": " One place gained, well done.",
-   "ou": "alerts.py:1108",
+   "ou": "alerts.py:1112",
    "texte": " Una posición ganada, bien hecho."
   },
   {
    "fr": " {0} places de gagnées, bien joué.",
    "en": " {0} places gained, well done.",
-   "ou": "alerts.py:1110",
+   "ou": "alerts.py:1114",
    "texte": " {0} posiciones ganadas, bien hecho."
   },
   {
    "fr": " Place conservée",
    "en": " Place held",
-   "ou": "alerts.py:1112",
+   "ou": "alerts.py:1116",
    "texte": " Posición mantenida"
   },
   {
    "fr": " malgré les accrochages.",
    "en": " despite the incidents.",
-   "ou": "alerts.py:1113",
+   "ou": "alerts.py:1117",
    "texte": " pese a los incidentes."
   },
   {
    "fr": ", course solide.",
    "en": ", solid race.",
-   "ou": "alerts.py:1113",
+   "ou": "alerts.py:1117",
    "texte": ", carrera sólida."
   },
   {
    "fr": " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
    "en": " Tough race, but you brought it home. We'll go over it in the debrief.",
-   "ou": "alerts.py:1116",
+   "ou": "alerts.py:1120",
    "texte": " Carrera complicada, pero la terminaste. Lo vemos en el análisis."
   },
   {
    "fr": " Pas notre meilleure course, on regardera ça au débrief.",
    "en": " Not our best race, we'll look at it in the debrief.",
-   "ou": "alerts.py:1121",
+   "ou": "alerts.py:1125",
    "texte": " No fue nuestra mejor carrera, lo miramos en el análisis."
   },
   {
    "fr": "Pneus en température, tu peux attaquer. Les freins restent un peu froids, prudence aux gros freinages.",
    "en": "Tyres are up to temperature, you can push. Brakes are still a bit cold, careful in the big braking zones.",
-   "ou": "alerts.py:1186",
+   "ou": "alerts.py:1190",
    "texte": "Neumáticos en temperatura, puedes apretar. Los frenos siguen algo fríos, cuidado en las frenadas fuertes."
   },
   {
    "fr": "Les pneus ont du mal à monter en température. Fais-les travailler un peu plus, prudence.",
    "en": "The tyres are struggling to warm up. Work them a bit harder, and stay careful.",
-   "ou": "alerts.py:1197",
+   "ou": "alerts.py:1201",
    "texte": "A los neumáticos les cuesta coger temperatura. Hazlos trabajar un poco más, con cuidado."
   },
   {
    "fr": "Attention, pneus froids et freins froids. Doucement au premier freinage.",
    "en": "Careful, cold tyres and cold brakes. Easy on the first braking zone.",
-   "ou": "alerts.py:1212",
+   "ou": "alerts.py:1216",
    "texte": "Cuidado, neumáticos y frenos fríos. Suave en la primera frenada."
   },
   {
    "fr": "Attention, pneus froids. Fais-les monter en température avant d'attaquer.",
    "en": "Careful, cold tyres. Bring them up to temperature before you push.",
-   "ou": "alerts.py:1220",
+   "ou": "alerts.py:1224",
    "texte": "Cuidado, neumáticos fríos. Ponlos en temperatura antes de apretar."
   },
   {
    "fr": "Attention, freins froids. Freine plus tôt les premiers virages.",
    "en": "Careful, cold brakes. Brake earlier for the first few corners.",
-   "ou": "alerts.py:1228",
+   "ou": "alerts.py:1232",
    "texte": "Cuidado, frenos fríos. Frena antes en las primeras curvas."
   },
   {
    "fr": "Pneus en température. Tu peux attaquer !",
    "en": "Tyres are up to temperature. You can push now!",
-   "ou": "alerts.py:1239",
+   "ou": "alerts.py:1243",
    "texte": "Neumáticos en temperatura. ¡Puedes apretar!"
   },
   {
    "fr": "Pneus et freins en température. C'est le moment d'attaquer !",
    "en": "Tyres and brakes are up to temperature. Go on, you can push now!",
-   "ou": "alerts.py:1246",
+   "ou": "alerts.py:1250",
    "texte": "Neumáticos y frenos en temperatura. ¡Es el momento de apretar!"
   },
   {
    "fr": "Tout est chaud, pneus et freins. À toi de jouer !",
    "en": "Everything's warm, tyres and brakes. Over to you!",
-   "ou": "alerts.py:1250",
+   "ou": "alerts.py:1254",
    "texte": "Todo caliente, neumáticos y frenos. ¡Todo tuyo!"
   },
   {
    "fr": "C'est bon, pneus et freins sont prêts. Tu peux pousser !",
    "en": "All good, tyres and brakes are ready. You can push!",
-   "ou": "alerts.py:1251",
+   "ou": "alerts.py:1255",
    "texte": "Todo bien, neumáticos y frenos listos. ¡Puedes apretar!"
   },
   {
    "fr": "{0}, version {1}",
    "en": "{0}, {1} version",
-   "ou": "alerts.py:1264",
+   "ou": "alerts.py:1268",
    "texte": "{0}, versión {1}"
   },
   {
    "fr": "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
    "en": "I can't see your car yet. Go to the garage or get in the car.",
-   "ou": "alerts.py:1269",
+   "ou": "alerts.py:1273",
    "texte": "Aún no veo tu coche. Ve al garaje o súbete al coche."
   },
   {
    "fr": "Tu es en {0}.",
    "en": "You're in the {0}.",
-   "ou": "alerts.py:1279",
+   "ou": "alerts.py:1283",
    "texte": "Vas en el {0}."
   },
   {
    "fr": " Charge bien un setup fait pour la {0} {1}.",
    "en": " Make sure you load a setup made for the {1} {0}.",
-   "ou": "alerts.py:1282",
+   "ou": "alerts.py:1286",
    "texte": " Asegúrate de cargar un setup hecho para el {1} {0}."
   },
   {
    "fr": "Contact ! ",
    "en": "Contact! ",
-   "ou": "alerts.py:1358",
+   "ou": "alerts.py:1362",
    "texte": "¡Contacto! "
   },
   {
    "fr": "Gros dégâts à la carrosserie, on répare au prochain arrêt.",
    "en": "Heavy body damage, we'll fix it at the next stop.",
-   "ou": "alerts.py:1360",
+   "ou": "alerts.py:1364",
    "texte": "Daños fuertes en la carrocería, reparamos en la próxima parada."
   },
   {
    "fr": "Rien de grave, on continue.",
    "en": "Nothing serious, carry on.",
-   "ou": "alerts.py:1365",
+   "ou": "alerts.py:1369",
    "texte": "Nada grave, seguimos."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1377",
+   "ou": "alerts.py:1381",
    "texte": "¡Pinchazo {0}! Box, con calma."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1382",
+   "ou": "alerts.py:1386",
    "texte": "¡Has perdido la rueda {0}! Box ya."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1386",
+   "ou": "alerts.py:1390",
    "texte": "Se ha soltado una pieza del coche."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1413",
+   "ou": "alerts.py:1417",
    "texte": "Contacto, sin daños."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1450",
+   "ou": "alerts.py:1454",
    "texte": "Aerodinámica dañada {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1451",
+   "ou": "alerts.py:1455",
    "texte": " Lo arreglamos en la próxima parada."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1461",
+   "ou": "alerts.py:1465",
    "texte": "Suspensión {0} dañada {1} %. Ojo con el comportamiento."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1552",
+   "ou": "alerts.py:1556",
    "texte": "La pista se enfría: {0} grados, {1} menos. Un poco menos de agarre, cuidado en las frenadas."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1560",
+   "ou": "alerts.py:1564",
    "texte": "La pista se calienta: {0} grados, {1} más. Vigila tus neumáticos."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1648",
+   "ou": "alerts.py:1652",
    "texte": "Meteo: probable lluvia en unos {0} minutos, {1} % de probabilidad."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1657",
+   "ou": "alerts.py:1661",
    "texte": "Meteo: se seca en unos {0} minutos."
   },
   {
@@ -304,21 +310,21 @@
    "texte": "¡Coche a la izquierda!"
   },
   {
-   "fr": "Limiteur !",
-   "en": "Pit limiter!",
-   "ou": "alerts.py:1729",
-   "texte": "¡Limitador!"
-  },
-  {
    "fr": "À droite !",
    "en": "Car right!",
    "ou": "alerts.py:173",
    "texte": "¡Coche a la derecha!"
   },
   {
+   "fr": "Limiteur !",
+   "en": "Pit limiter!",
+   "ou": "alerts.py:1733",
+   "texte": "¡Limitador!"
+  },
+  {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1732",
+   "ou": "alerts.py:1736",
    "texte": "¡Limitador, te van a sancionar!"
   },
   {
@@ -330,19 +336,19 @@
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1766",
+   "ou": "alerts.py:1770",
    "texte": "Cuidado a la salida, viene un {0}, mantén tu línea."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1772",
+   "ou": "alerts.py:1776",
    "texte": "Cuidado a la salida, vienen {0} coches, mantén tu línea."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1779",
+   "ou": "alerts.py:1783",
    "texte": "Salida de boxes despejada."
   },
   {
@@ -480,44 +486,38 @@
   {
    "fr": "Tu es dans les roues de P{0}, attaque !",
    "en": "You're on P{0}'s gearbox, attack!",
-   "ou": "alerts.py:565",
+   "ou": "alerts.py:569",
    "texte": "Estás pegado a la caja de cambios de P{0}, ¡ataca!"
   },
   {
    "fr": "Tu es collé à P{0}, c'est le moment d'attaquer !",
    "en": "You're glued to P{0}, time to attack!",
-   "ou": "alerts.py:566",
+   "ou": "alerts.py:570",
    "texte": "Estás pegado a P{0}, ¡es hora de atacar!"
   },
   {
    "fr": "P{0} est juste devant, à moins d'une seconde. Attaque !",
    "en": "P{0} is just ahead, under a second. Attack!",
-   "ou": "alerts.py:567",
+   "ou": "alerts.py:571",
    "texte": "P{0} está justo delante, a menos de un segundo. ¡Ataca!"
   },
   {
    "fr": "Mets-lui la pression, montre-toi dans ses rétros.",
    "en": "Put him under pressure, show yourself in his mirrors.",
-   "ou": "alerts.py:572",
+   "ou": "alerts.py:576",
    "texte": "Ponle presión, déjate ver en sus retrovisores."
   },
   {
    "fr": "Il est à portée, cherche l'ouverture au freinage.",
    "en": "He's in range, look for a gap under braking.",
-   "ou": "alerts.py:572",
+   "ou": "alerts.py:576",
    "texte": "Está a tiro, busca un hueco en la frenada."
   },
   {
    "fr": "Il commence à craquer, reste collé et attends sa faute.",
    "en": "He's starting to crack, stay close and wait for his mistake.",
-   "ou": "alerts.py:572",
+   "ou": "alerts.py:576",
    "texte": "Empieza a flaquear, sigue cerca y espera su error."
-  },
-  {
-   "fr": "Tu reprends {0} par tour sur P{1}, dans ses roues dans {2} tour{3}.",
-   "en": "You're gaining {0} a lap on P{1}, on his gearbox in {2} lap{3}.",
-   "ou": "alerts.py:588",
-   "texte": "Le recortas {0} por vuelta a P{1}, en {2} {3?vueltas:vuelta} estarás encima."
   },
   {
    "fr": "voiture",
@@ -526,351 +526,357 @@
    "texte": "coche"
   },
   {
+   "fr": "Tu reprends {0} par tour sur P{1}, dans ses roues dans {2} tour{3}.",
+   "en": "You're gaining {0} a lap on P{1}, on his gearbox in {2} lap{3}.",
+   "ou": "alerts.py:592",
+   "texte": "Le recortas {0} por vuelta a P{1}, en {2} {3?vueltas:vuelta} estarás encima."
+  },
+  {
    "fr": "Tu reviens sur P{0}, {1} par tour. Tu seras sur lui dans {2} tour{3}.",
    "en": "You're closing on P{0}, {1} a lap. You'll be on him in {2} lap{3}.",
-   "ou": "alerts.py:592",
+   "ou": "alerts.py:596",
    "texte": "Te acercas a P{0}, {1} por vuelta. Estarás encima en {2} {3?vueltas:vuelta}."
   },
   {
    "fr": "P{0} est à portée : tu lui prends {1} par tour.",
    "en": "P{0} is in range: you're taking {1} a lap off him.",
-   "ou": "alerts.py:596",
+   "ou": "alerts.py:600",
    "texte": "P{0} está a tiro: le quitas {1} por vuelta."
   },
   {
    "fr": "Pousse, il perd du temps !",
    "en": "Push, he's losing time!",
-   "ou": "alerts.py:601",
+   "ou": "alerts.py:605",
    "texte": "¡Aprieta, está perdiendo tiempo!"
   },
   {
    "fr": "Super rythme, va le chercher !",
    "en": "Great pace, go get him!",
-   "ou": "alerts.py:601",
+   "ou": "alerts.py:605",
    "texte": "¡Gran ritmo, ve a por él!"
   },
   {
    "fr": "Il est en difficulté, mets-lui la pression !",
    "en": "He's struggling, put the pressure on!",
-   "ou": "alerts.py:601",
+   "ou": "alerts.py:605",
    "texte": "¡Le cuesta, métele presión!"
   },
   {
    "fr": "Tu grappilles sur P{0}, petit à petit.",
    "en": "You're chipping away at P{0}, bit by bit.",
-   "ou": "alerts.py:611",
+   "ou": "alerts.py:615",
    "texte": "Le vas recortando a P{0}, poco a poco."
   },
   {
    "fr": "Continue comme ça.",
    "en": "Keep it going.",
-   "ou": "alerts.py:611",
+   "ou": "alerts.py:615",
    "texte": "Sigue así."
   },
   {
    "fr": "Reste régulier, ça va payer.",
    "en": "Stay consistent, it'll pay off.",
-   "ou": "alerts.py:611",
+   "ou": "alerts.py:615",
    "texte": "Sé constante, tendrá premio."
   },
   {
    "fr": "P{0} s'échappe de {1} par tour.",
    "en": "P{0} is pulling away by {1} a lap.",
-   "ou": "alerts.py:618",
+   "ou": "alerts.py:622",
    "texte": "P{0} se escapa, {1} por vuelta."
   },
   {
    "fr": "P{0} prend le large, {1} par tour.",
    "en": "P{0} is getting away, {1} a lap.",
-   "ou": "alerts.py:619",
+   "ou": "alerts.py:623",
    "texte": "P{0} se está yendo, {1} por vuelta."
   },
   {
    "fr": "Accroche-toi, ne le laisse pas filer.",
    "en": "Hang on, don't let him go.",
-   "ou": "alerts.py:621",
+   "ou": "alerts.py:625",
    "texte": "Aguanta, no le dejes irse."
   },
   {
    "fr": "Reste concentré, fais ta course.",
    "en": "Stay focused, run your own race.",
-   "ou": "alerts.py:621",
+   "ou": "alerts.py:625",
    "texte": "Concéntrate, haz tu carrera."
   },
   {
    "fr": "Pas de panique, la course est longue.",
    "en": "No panic, it's a long race.",
-   "ou": "alerts.py:621",
+   "ou": "alerts.py:625",
    "texte": "Sin pánico, la carrera es larga."
   },
   {
    "fr": "P{0} est dans tes roues, défends !",
    "en": "P{0} is right behind you, defend!",
-   "ou": "alerts.py:636",
+   "ou": "alerts.py:640",
    "texte": "P{0} está justo detrás, ¡defiende!"
   },
   {
    "fr": "Attention, P{0} est collé derrière toi. Défends ta place !",
    "en": "Careful, P{0} is glued to you. Defend your place!",
-   "ou": "alerts.py:637",
+   "ou": "alerts.py:641",
    "texte": "Cuidado, P{0} está pegado a ti. ¡Defiende tu posición!"
   },
   {
    "fr": "P{0} est juste derrière, à moins d'une seconde !",
    "en": "P{0} is right behind, under a second!",
-   "ou": "alerts.py:641",
+   "ou": "alerts.py:645",
    "texte": "¡P{0} está justo detrás, a menos de un segundo!"
   },
   {
    "fr": "Ferme l'intérieur aux freinages.",
    "en": "Cover the inside into the braking zones.",
-   "ou": "alerts.py:643",
+   "ou": "alerts.py:647",
    "texte": "Cierra el interior en las frenadas."
   },
   {
    "fr": "Pas d'erreur, soigne tes sorties de virage.",
    "en": "No mistakes, nail your corner exits.",
-   "ou": "alerts.py:643",
+   "ou": "alerts.py:647",
    "texte": "Sin errores, clava las salidas de curva."
   },
   {
    "fr": "Ne lui laisse aucune ouverture.",
    "en": "Don't give him any gap.",
-   "ou": "alerts.py:643",
+   "ou": "alerts.py:647",
    "texte": "No le dejes ningún hueco."
   },
   {
    "fr": "P{0} revient de {1} par tour, il sera sur toi dans {2} tour{3}.",
    "en": "P{0} is closing by {1} a lap, he'll be on you in {2} lap{3}.",
-   "ou": "alerts.py:651",
+   "ou": "alerts.py:655",
    "texte": "P{0} se acerca {1} por vuelta, estará encima en {2} {3?vueltas:vuelta}."
   },
   {
    "fr": "Attention derrière : P{0} te reprend {1} par tour.",
    "en": "Watch your mirrors: P{0} is taking {1} a lap off you.",
-   "ou": "alerts.py:655",
+   "ou": "alerts.py:659",
    "texte": "Ojo a los retrovisores: P{0} te quita {1} por vuelta."
   },
   {
    "fr": "Il est plus rapide, pousse un peu plus.",
    "en": "He's quicker, push a bit harder.",
-   "ou": "alerts.py:660",
+   "ou": "alerts.py:664",
    "texte": "Es más rápido, aprieta un poco más."
   },
   {
    "fr": "Ne lâche rien, garde ton rythme.",
    "en": "Don't give up, keep your pace.",
-   "ou": "alerts.py:660",
+   "ou": "alerts.py:664",
    "texte": "No te rindas, mantén tu ritmo."
   },
   {
    "fr": "Reste propre, fais tes trajectoires et il ne passera pas.",
    "en": "Stay clean, hit your lines and he won't get by.",
-   "ou": "alerts.py:660",
+   "ou": "alerts.py:664",
    "texte": "Limpio, clava tus trazadas y no pasará."
   },
   {
    "fr": "Tu creuses l'écart sur P{0}, {1} par tour.",
    "en": "You're pulling away from P{0}, {1} a lap.",
-   "ou": "alerts.py:672",
+   "ou": "alerts.py:676",
    "texte": "Te escapas de P{0}, {1} por vuelta."
   },
   {
    "fr": "Tu prends le large sur P{0}, {1} par tour.",
    "en": "You're getting away from P{0}, {1} a lap.",
-   "ou": "alerts.py:673",
+   "ou": "alerts.py:677",
    "texte": "Te estás yendo de P{0}, {1} por vuelta."
   },
   {
    "fr": "Super boulot, continue comme ça !",
    "en": "Great job, keep it up!",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:679",
    "texte": "¡Buen trabajo, sigue así!"
   },
   {
    "fr": "Tu le décroches, garde ce rythme.",
    "en": "You're dropping him, keep this pace.",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:679",
    "texte": "Lo estás dejando atrás, mantén este ritmo."
   },
   {
    "fr": "Parfait, il ne peut pas suivre.",
    "en": "Perfect, he can't keep up.",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:679",
    "texte": "Perfecto, no puede seguirte."
   },
   {
    "fr": "pass",
    "en": "?",
-   "ou": "alerts.py:798",
+   "ou": "alerts.py:802",
    "texte": "pass"
   },
   {
    "fr": "{0} s'arrête aux stands",
    "en": "{0} is pitting",
-   "ou": "alerts.py:806",
+   "ou": "alerts.py:810",
    "texte": "{0} entra en boxes"
   },
   {
    "fr": "{0} a abandonné",
    "en": "{0} has retired",
-   "ou": "alerts.py:807",
+   "ou": "alerts.py:811",
    "texte": "{0} ha abandonado"
   },
   {
    "fr": "{0} est en difficulté",
    "en": "{0} is in trouble",
-   "ou": "alerts.py:808",
+   "ou": "alerts.py:812",
    "texte": "{0} tiene problemas"
   },
   {
    "fr": "Tu récupères une place, {0}. Tu es P{1}.",
    "en": "You pick up a place, {0}. You're P{1}.",
-   "ou": "alerts.py:810",
+   "ou": "alerts.py:814",
    "texte": "Ganas una posición, {0}. Vas P{1}."
   },
   {
    "fr": "{0} places de plus",
    "en": "{0} places gained",
-   "ou": "alerts.py:813",
+   "ou": "alerts.py:817",
    "texte": "{0} posiciones ganadas"
   },
   {
    "fr": "Une place de plus",
    "en": "One place up",
-   "ou": "alerts.py:818",
+   "ou": "alerts.py:822",
    "texte": "Una posición más"
   },
   {
    "fr": "Et une place de gagnée",
    "en": "And that's a place gained",
-   "ou": "alerts.py:819",
+   "ou": "alerts.py:823",
    "texte": "Y eso es una posición ganada"
   },
   {
    "fr": "Tu gagnes une place",
    "en": "You gain a place",
-   "ou": "alerts.py:820",
+   "ou": "alerts.py:824",
    "texte": "Ganas una posición"
   },
   {
    "fr": "Bien joué !",
    "en": "Nice one!",
-   "ou": "alerts.py:826",
+   "ou": "alerts.py:830",
    "texte": "¡Muy bien!"
   },
   {
    "fr": "Superbe dépassement !",
    "en": "Great move!",
-   "ou": "alerts.py:826",
+   "ou": "alerts.py:830",
    "texte": "¡Gran adelantamiento!"
   },
   {
    "fr": "Continue !",
    "en": "Keep going!",
-   "ou": "alerts.py:826",
+   "ou": "alerts.py:830",
    "texte": "¡Sigue así!"
   },
   {
    "fr": "C'est bien, garde ce rythme.",
    "en": "Good, keep this pace.",
-   "ou": "alerts.py:833",
+   "ou": "alerts.py:837",
    "texte": "Bien, mantén este ritmo."
   },
   {
    "fr": "{0}, tu es P{1}. ",
    "en": "{0}, you're P{1}. ",
-   "ou": "alerts.py:838",
+   "ou": "alerts.py:842",
    "texte": "{0}, vas P{1}. "
   },
   {
    "fr": "Tu perds {0} place{1}, P{2}. ",
    "en": "You lose {0} place{1}, P{2}. ",
-   "ou": "alerts.py:843",
+   "ou": "alerts.py:847",
    "texte": "Pierdes {0} {1?posiciones:posición}, P{2}. "
   },
   {
    "fr": "Accroche-toi, on va la reprendre.",
    "en": "Hang on, we'll get it back.",
-   "ou": "alerts.py:849",
+   "ou": "alerts.py:853",
    "texte": "Aguanta, la recuperaremos."
   },
   {
    "fr": "Pas grave, reste concentré.",
    "en": "No worries, stay focused.",
-   "ou": "alerts.py:850",
+   "ou": "alerts.py:854",
    "texte": "Tranquilo, concéntrate."
   },
   {
    "fr": "Respire, la course est longue.",
    "en": "Breathe, it's a long race.",
-   "ou": "alerts.py:851",
+   "ou": "alerts.py:855",
    "texte": "Respira, la carrera es larga."
   },
   {
    "fr": "Premier tour bouclé, tu es P{0}.",
    "en": "First lap done, you're P{0}.",
-   "ou": "alerts.py:875",
+   "ou": "alerts.py:879",
    "texte": "Primera vuelta completada, vas P{0}."
   },
   {
    "fr": "Bon départ, tu as gagné {0} place{1}, tu es P{2}.",
    "en": "Good start, you gained {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:880",
+   "ou": "alerts.py:884",
    "texte": "Buena salida, has ganado {0} {1?posiciones:posición}, vas P{2}."
   },
   {
    "fr": "Superbe !",
    "en": "Superb!",
-   "ou": "alerts.py:887",
+   "ou": "alerts.py:891",
    "texte": "¡Genial!"
   },
   {
    "fr": "Continue comme ça !",
    "en": "Keep it up!",
-   "ou": "alerts.py:888",
+   "ou": "alerts.py:892",
    "texte": "¡Sigue así!"
   },
   {
    "fr": "Excellent premier tour !",
    "en": "Excellent first lap!",
-   "ou": "alerts.py:889",
+   "ou": "alerts.py:893",
    "texte": "¡Excelente primera vuelta!"
   },
   {
    "fr": "Premier tour difficile, tu as perdu {0} place{1}, tu es P{2}.",
    "en": "Tough first lap, you lost {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:893",
+   "ou": "alerts.py:897",
    "texte": "Primera vuelta difícil, has perdido {0} {1?posiciones:posición}, vas P{2}."
   },
   {
    "fr": "Pas grave, on va les reprendre.",
    "en": "No worries, we'll get them back.",
-   "ou": "alerts.py:900",
+   "ou": "alerts.py:904",
    "texte": "Tranquilo, las recuperaremos."
   },
   {
    "fr": "La course est longue, reste calme.",
    "en": "It's a long race, stay calm.",
-   "ou": "alerts.py:901",
+   "ou": "alerts.py:905",
    "texte": "La carrera es larga, mantén la calma."
   },
   {
    "fr": "Premier tour agité, mais tu gardes ta place, P{0}.",
    "en": "Eventful first lap, but you hold your place, P{0}.",
-   "ou": "alerts.py:906",
+   "ou": "alerts.py:910",
    "texte": "Primera vuelta movida, pero mantienes tu posición, P{0}."
   },
   {
    "fr": "Premier tour propre, tu gardes ta place, P{0}.",
    "en": "Clean first lap, you hold your place, P{0}.",
-   "ou": "alerts.py:908",
+   "ou": "alerts.py:912",
    "texte": "Primera vuelta limpia, mantienes tu posición, P{0}."
   },
   {
    "fr": "Maintenant, on attaque !",
    "en": "Now let's attack!",
-   "ou": "alerts.py:910",
+   "ou": "alerts.py:914",
    "texte": "¡Ahora a atacar!"
   },
   {
@@ -888,50 +894,44 @@
   {
    "fr": "Super tour, {0} {1} de mieux que le précédent !",
    "en": "Great lap, {2} seconds quicker than the last one!",
-   "ou": "alerts.py:966",
+   "ou": "alerts.py:970",
    "texte": "¡Gran vuelta, {0} segundos más rápida que la anterior!"
   },
   {
    "fr": "Gros tour ! {0} {1} de mieux.",
    "en": "Big lap! {2} seconds quicker.",
-   "ou": "alerts.py:967",
+   "ou": "alerts.py:971",
    "texte": "¡Vueltón! {0} segundos más rápida."
   },
   {
    "fr": "Excellent, tu as gagné {0} {1} sur ce tour.",
    "en": "Excellent, you found {2} seconds on that lap.",
-   "ou": "alerts.py:968",
+   "ou": "alerts.py:972",
    "texte": "Excelente, has ganado {0} segundos en esta vuelta."
   },
   {
    "fr": "Belle régularité, continue sur ce rythme.",
    "en": "Nice and consistent, keep this pace.",
-   "ou": "alerts.py:977",
+   "ou": "alerts.py:981",
    "texte": "Muy regular, mantén este ritmo."
   },
   {
    "fr": "Très régulier, c'est parfait.",
    "en": "Very consistent, that's perfect.",
-   "ou": "alerts.py:978",
+   "ou": "alerts.py:982",
    "texte": "Muy constante, perfecto."
   },
   {
    "fr": "Même chrono que le tour d'avant, super régularité.",
    "en": "Same time as last lap, great consistency.",
-   "ou": "alerts.py:979",
+   "ou": "alerts.py:983",
    "texte": "Mismo tiempo que la vuelta anterior, gran regularidad."
   },
   {
    "fr": "On a eu un coup dur, mais tu remontes. Continue comme ça !",
    "en": "We had a tough moment, but you're coming back. Keep it up!",
-   "ou": "alerts.py:992",
-   "texte": "Hemos pasado un mal momento, pero estás remontando. ¡Sigue así!"
-  },
-  {
-   "fr": "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
-   "en": "Forget the incident, look ahead, you're quicker than them.",
    "ou": "alerts.py:996",
-   "texte": "Olvida el incidente, mira hacia delante, eres más rápido que ellos."
+   "texte": "Hemos pasado un mal momento, pero estás remontando. ¡Sigue así!"
   },
   {
    "fr": "/api/setup/dir",
@@ -1686,7 +1686,7 @@
   {
    "fr": "la ",
    "en": "l'",
-   "ou": "cornernames.py:234",
+   "ou": "cornernames.py:247",
    "texte": "la "
   },
   {
@@ -9841,8 +9841,5 @@
     "hola|buenas|buenos dias"
    ]
   }
- ],
- "_anciennes": {
-  "Taille": "Tamaño"
- }
+ ]
 }

@@ -50,6 +50,7 @@ def _snap(**kw):
         last_lap=120.0,
         best_lap=118.0,
         fuel_capacity=100.0,
+        tod=None,
     )
     base.update(kw)
     return NS(**base)
@@ -91,3 +92,23 @@ def test_pleins_changement_au_bon_arret(tmp_path, monkeypatch):
     assert not r.pending
     r.update(_snap(elapsed=6000.0, pit_stops=3), _plan(), say)  # 2 arrêts plus tard : le 3e est le bon
     assert r.pending
+
+
+def test_heure_en_jeu_dans_le_plan():
+    c = _cfg(mode="temps", race_min=240, stint_mins=[60, 90, 90], game_start="14:00", time_scale=4)
+    p = relais.plan(c)
+    assert (p[0]["game_start"], p[0]["game_end"]) == ("14:00", "18:00")
+    assert p[1]["game_end"] == "00:00"  # 150 min x4 = 10 h après 14h
+
+
+def test_vitesse_du_temps_mesuree_en_course(tmp_path, monkeypatch):
+    monkeypatch.setattr(relais, "CFG", tmp_path / "relais.json")
+    r = relais.Relay()
+    r.cfg = relais.save(_cfg(mode="temps", race_min=240))
+    say = lambda *a, **k: None  # noqa: E731
+    r.update(_snap(elapsed=100.0, tod=10 * 3600.0), _plan(), say)  # feu vert à 10h00 en jeu
+    r.update(_snap(elapsed=160.0, tod=10 * 3600.0 + 120), _plan(), say)
+    r.update(_snap(elapsed=760.0, tod=10 * 3600.0 + 120 + 1200), _plan(), say)  # 600 s réelles = 1200 s en jeu
+    assert r.cfg["time_scale_real"] == 2
+    assert r.cfg["game_start_real"] == "10:00"
+    assert relais.plan(r.cfg)[0]["game_start"] == "10:00"

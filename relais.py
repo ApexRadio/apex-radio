@@ -48,6 +48,8 @@ DEFAULT = {
     # Vide = tous les relais pareils.
     "stint_tanks": [],
     "stint_mins": [],
+    "game_start": "",  # heure dans le jeu au feu vert (« 14:00 »), vide = inconnue
+    "time_scale": 1,  # vitesse du temps dans le jeu (x1, x2, x4…)
 }
 
 
@@ -128,6 +130,12 @@ def clean(cfg: dict) -> dict:
     stint_mins = ints("stint_mins", 5, 6 * 60)
     if len(stint_mins) < 2 or len(set(stint_mins)) == 1:
         stint_mins = []
+    game = str(cfg.get("game_start") or "").strip()
+    game = game.replace("h", ":") if re.fullmatch(r"([01]?\d|2[0-3])[:h][0-5]\d", game) else ""
+    try:
+        scale = max(1, min(60, int(float(cfg.get("time_scale") or 1))))
+    except (TypeError, ValueError):
+        scale = 1
     un = cfg.get("unavail") or {}
     un = {str(k)[:24]: str(v)[:120] for k, v in (un.items() if isinstance(un, dict) else []) if str(k).strip() and str(v).strip()}
     return {
@@ -150,6 +158,8 @@ def clean(cfg: dict) -> dict:
         "unavail": un,
         "stint_tanks": stint_tanks,
         "stint_mins": stint_mins,
+        "game_start": game,
+        "time_scale": scale,
     }
 
 
@@ -186,6 +196,16 @@ def clock(cfg: dict, minute: float | None) -> str | None:
     return f"{m // 60:02d}:{m % 60:02d}"
 
 
+def game_clock(cfg: dict, minute: float | None) -> str | None:
+    """Minutes depuis le feu vert → heure dans le jeu (« 21:30 ») : heure en jeu au départ et vitesse du temps,
+    celles mesurées en course si Apex les a vues, sinon celles entrées dans la page."""
+    t0 = _hm(cfg.get("game_start_real") or cfg.get("game_start") or "")
+    if t0 is None or minute is None:
+        return None
+    m = int(round(t0 + minute * (cfg.get("time_scale_real") or cfg.get("time_scale") or 1))) % 1440
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
 def _assign(cfg: dict, stints: list[dict]) -> list[dict]:
     """Répartit les pilotes à tour de rôle en sautant ceux qui ne sont pas disponibles pendant le relais."""
     d = names(cfg)
@@ -203,6 +223,7 @@ def _assign(cfg: dict, stints: list[dict]) -> list[dict]:
             st["clash"] = True  # personne de libre : on garde l'ordre, et on le signale
         st["driver"] = d[pick]
         st["clock_start"], st["clock_end"] = clock(cfg, st["start"]), clock(cfg, st["end"])
+        st["game_start"], st["game_end"] = game_clock(cfg, st["start"]), game_clock(cfg, st["end"])
         k = pick + 1
     return stints
 
@@ -466,6 +487,7 @@ class Relay:
         self.driven = 0.0
         self.remaining = None
         self.stops0 = 0
+        self._tod0 = None  # (temps de séance, heure en jeu) au premier relevé : pour mesurer la vitesse du temps
 
     def _finish(self) -> None:
         """Fin de l'endurance (damier) : le planning se désactive tout seul, pour ne pas compter à la course suivante.
@@ -526,10 +548,13 @@ class Relay:
             self._reset()
         d = names(self.cfg)
         pleins = self.cfg["mode"] == "pleins"
+        if self.stint_start is not None:
+            self._game_time(s)
         if self.stint_start is None:
             if s.game_phase not in (5,) and s.laps_done == 0:
                 return  # on attend le feu vert
             self.stint_start, self.last_stops, self.last_driver = s.elapsed, s.pit_stops, s.driver
+            self.green_e = s.elapsed
             self.stops0 = s.pit_stops
             self._sync_green(s, say)
             self._match(s.driver)
@@ -678,6 +703,30 @@ class Relay:
                     ),
                     urgent=True,
                 )
+
+    def _game_time(self, s) -> None:
+        """Heure dans le jeu (LMU) : on mesure la vitesse du temps en course (x1, x2, x4…) et on en déduit l'heure en jeu
+        au feu vert. La frise affiche alors les heures en jeu de chaque relais (jour / nuit) en plus des vraies heures."""
+        tod = getattr(s, "tod", None)
+        if tod is None:
+            return
+        if self._tod0 is None:
+            self._tod0 = (s.elapsed, tod)
+            return
+        e0, t0 = self._tod0
+        de = s.elapsed - e0
+        if de < 300:
+            return  # on attend 5 minutes pour une mesure fiable
+        scale = ((tod - t0) % 86400) / de
+        if scale < 0.5:
+            return
+        k = max(1, min(60, round(scale)))
+        self.cfg["time_scale_real"] = k
+        g = (tod - (s.elapsed - self.green_e) * k) % 86400  # heure en jeu au feu vert
+        m = int(g // 60)
+        self.cfg["game_start_real"] = f"{m // 60:02d}:{m % 60:02d}"
+
+    green_e = 0.0
 
     def _match(self, driver: str) -> bool:
         for i, name in enumerate(self.cfg["drivers"]):
@@ -1157,6 +1206,15 @@ def page() -> str:
             ),
             "tl_reset": ("Remettre des relais égaux", "Make all stints equal"),
             "tl_tanks": ("plein(s)", "tank(s)"),
+            "rgame": ("Heure dans le jeu au départ", "In-game time at the start"),
+            "rscale": ("vitesse du temps", "time speed"),
+            "rgame_tip": (
+                "Facultatif. Apex la mesure tout seul en course sur LMU. Sert à voir qui roule de nuit dans la frise.",
+                "Optional. Apex measures it by itself during the race in LMU. Shows who drives at night on the timeline.",
+            ),
+            "ingame": ("En jeu", "In game"),
+            "night": ("nuit en jeu", "in-game night"),
+            "real": ("heure réelle", "real time"),
             "share": ("📋 Partager le planning", "📋 Share the plan"),
             "copied": ("✓ Copié ! Colle-le dans Discord (Ctrl+V)", "✓ Copied! Paste it in Discord (Ctrl+V)"),
             "team": ("🚀 Équipe", "🚀 Team"),
@@ -1199,6 +1257,8 @@ th{{color:rgb(168,85,247)}}
    <input type="number" id="pq" min="0" max="300" style="width:64px"> {t['min']} {t['rqual']}
    <input type="number" id="pa" min="0" max="300" style="width:64px"> {t['min']} {t['ratt']}
    <b id="green" style="margin-left:14px;color:#FFE500"></b></div>
+ <div class="f"><label>{t['rgame']}</label><input type="time" id="gs"> <label style="min-width:0;margin-left:14px">{t['rscale']} ×</label><input type="number" id="gx" min="1" max="60" style="width:64px">
+   <span class="muted" style="font-size:13px;margin-left:10px">{t['rgame_tip']}</span></div>
  <div class="f"><label>{t['race']}</label><input type="number" id="rh" min="0" max="48"> {t['h']}
    <input type="number" id="rm" min="0" max="59" step="5"> {t['min']}</div>
  <div class="f"><label>{t['mode']}</label><select id="mode"><option value="pleins">{t['mp']}</option><option value="temps">{t['mt']}</option></select></div>
@@ -1213,7 +1273,7 @@ th{{color:rgb(168,85,247)}}
 </details>
 <div class="card" id="livecard" hidden><h2 style="margin-top:0">{t['live']}</h2><div id="live"></div></div>
 <h2>{t['plan']}</h2><p class="muted" id="fuel"></p>
-<div class="card scroll"><table><thead><tr><th>{t['n']}</th><th>{t['who']}</th><th>{t['from']}</th><th>{t['to']}</th><th>{t['dur']}</th></tr></thead>
+<div class="card scroll"><table><thead><tr><th>{t['n']}</th><th>{t['who']}</th><th>{t['from']}</th><th>{t['to']}</th><th>{t['dur']}</th><th id="thgame">{t['ingame']}</th></tr></thead>
 <tbody id="plan"></tbody></table></div>
 <div class="card" id="tlcard" hidden><h2 style="margin-top:0">{t['tl']}</h2><div id="tl" style="touch-action:none"></div>
  <div class="muted" style="font-size:13px;margin-top:6px">{t['tl_tip']} <button id="tlreset" hidden style="margin-left:8px">{t['tl_reset']}</button> <span id="tlmsg"></span></div></div>
@@ -1253,18 +1313,23 @@ function draw(d, form) {{
     busy = Object.assign({{}}, d.cfg.unavail || {{}});
     $("rn").value = d.cfg.name || ""; $("rd").value = d.cfg.date || ""; $("rs").value = d.cfg.start || "";
     $("pe").value = d.cfg.essais || ""; $("pq").value = d.cfg.qualif || ""; $("pa").value = d.cfg.attente || "";
+    $("gs").value = d.cfg.game_start || ""; $("gx").value = d.cfg.time_scale || 1;
     drivers = d.cfg.drivers.length ? d.cfg.drivers.slice() : ["", ""]; drawDrivers();
   }}
   $("green").textContent = d.cfg.green && (d.cfg.essais || d.cfg.qualif || d.cfg.attente) ? `{t['rgreen']} ${{d.cfg.green.replace(":", "h")}}` : "";
   const known = d.plan.length && d.plan[0].start !== null;
   const order = [];
-  $("plan").innerHTML = d.plan.map(p => {{ if (!order.includes(p.driver)) order.push(p.driver); return `<tr><td>${{p.n}}</td><td class="dc${{order.indexOf(p.driver) % 4}}">${{p.driver.replace(/</g, "&lt;")}}</td><td>${{known ? (p.clock_start || hm(p.start)) : "–"}}</td><td>${{known ? (p.clock_end || hm(p.end)) : "–"}}${{p.clash ? " ⚠️" : ""}}</td><td>${{known ? (p.end - p.start) + " min" + (p.tanks ? " · " + p.tanks + " ⛽" : "") : (d.cfg.mode === "pleins" ? d.cfg.tanks + " ⛽" : "–")}}</td></tr>`; }}).join("");
+  $("plan").innerHTML = d.plan.map(p => {{ if (!order.includes(p.driver)) order.push(p.driver); return `<tr><td>${{p.n}}</td><td class="dc${{order.indexOf(p.driver) % 4}}">${{p.driver.replace(/</g, "&lt;")}}</td><td>${{known ? (p.clock_start || hm(p.start)) : "–"}}</td><td>${{known ? (p.clock_end || hm(p.end)) : "–"}}${{p.clash ? " ⚠️" : ""}}</td><td>${{known ? (p.end - p.start) + " min" + (p.tanks ? " · " + p.tanks + " ⛽" : "") : (d.cfg.mode === "pleins" ? d.cfg.tanks + " ⛽" : "–")}}</td><td class="gcol">${{p.game_start ? (night(p.game_start) ? "🌙 " : "☀️ ") + p.game_start + " – " + p.game_end : ""}}</td></tr>`; }}).join("");
+  const hasGame = d.plan.some(p => p.game_start);
+  $("thgame").hidden = !hasGame; document.querySelectorAll(".gcol").forEach(e => e.hidden = !hasGame);
   shareTxt = d.share || ""; drawTL(d, known, order); $("teambtn").hidden = !d.webhook;
   $("fuel").textContent = d.fuel_stint_min ? `${{T.fuel}} ${{d.fuel_stint_min}} min ${{T["src_" + d.fuel_src] || ""}}.` : (known ? "" : T.notime);
   $("livecard").hidden = !d.live || !!d.team;     // le mur des stands le remplace pendant la course
   if (d.live) $("live").innerHTML = `<span class="big">${{T.n}} ${{d.live.stint}}${{d.live.of ? " / " + d.live.of : ""}}</span> · ${{d.live.driver.replace(/</g, "&lt;")}} · ${{d.live.driven_min}}${{d.live.target_min ? " / " + d.live.target_min : ""}} min → ${{d.live.next.replace(/</g, "&lt;")}}`;
 }}
 const COLORS = ["0,229,255", "255,46,136", "255,210,63", "61,255,162"];
+// nuit dans le jeu : de 20h à 6h (« 21:30 » ou minutes depuis minuit)
+const night = v => {{ const m = typeof v === "string" ? (+v.slice(0, 2)) * 60 + (+v.slice(3, 5)) : v; return m >= 20 * 60 || m < 6 * 60; }};
 function drawTL(d, known, order) {{
   if (!known) {{ $("tlcard").hidden = true; return; }}
   $("tlcard").hidden = false;
@@ -1273,12 +1338,33 @@ function drawTL(d, known, order) {{
   const g0 = d.cfg.green || d.cfg.start;
   const t0 = g0 ? (+g0.slice(0, 2)) * 60 + (+g0.slice(3, 5)) : null;
   const x = m => left + (W - left - 10) * Math.min(1, m / total);
-  let svg = `<svg viewBox="0 0 ${{W}} ${{(names.length + 1) * rowH + 24}}" style="width:100%;height:auto">`;
+  let svg = `<svg viewBox="0 0 ${{W}} ${{(names.length + 1) * rowH + (d.cfg.game_start_real || d.cfg.game_start ? 40 : 24)}}" style="width:100%;height:auto">`;
   const step = total > 600 ? 120 : 60;
   for (let m = 0; m <= total; m += step) {{
     const lab = t0 != null ? String(Math.floor((t0 + m) % 1440 / 60)).padStart(2, "0") + ":" + String((t0 + m) % 60).padStart(2, "0") : Math.floor(m / 60) + "h";
     svg += `<line x1="${{x(m)}}" y1="16" x2="${{x(m)}}" y2="${{(names.length + 1) * rowH + 10}}" stroke="rgba(255,255,255,.08)"/>`
          + `<text x="${{x(m)}}" y="12" fill="#8892A6" font-size="11" text-anchor="${{m + step > total ? "end" : "middle"}}" font-family="JetBrains Mono,monospace">${{lab}}</text>`;
+  }}
+  // heure dans le jeu : bandes « nuit » (20h-6h en jeu) derrière les relais, et les heures en jeu sous la frise
+  const gs = d.cfg.game_start_real || d.cfg.game_start, gk = d.cfg.time_scale_real || d.cfg.time_scale || 1;
+  const H0 = (names.length + 1) * rowH + 10;
+  if (gs) {{
+    const g0 = (+gs.slice(0, 2)) * 60 + (+gs.slice(3, 5)), gAt = m => (g0 + m * gk) % 1440;
+    let inN = null;
+    for (let m = 0; m <= total; m += 1) {{
+      const n = night(gAt(m));
+      if (n && inN === null) inN = m;
+      if ((!n || m === total) && inN !== null) {{
+        svg += `<rect x="${{x(inN)}}" y="16" width="${{Math.max(1, x(m) - x(inN))}}" height="${{H0 - 16}}" fill="rgba(70,90,255,.13)"/>`;
+        inN = null;
+      }}
+    }}
+    const gstep = Math.max(30, Math.round(step * gk / 60) * 60 / gk);   // une étiquette par heure ronde du jeu, pas trop serrées
+    for (let m = 0; m <= total; m += gstep) {{
+      const g = gAt(m);
+      svg += `<text x="${{x(m)}}" y="${{H0 + 12}}" fill="#7C8CFF" font-size="11" text-anchor="${{m + gstep > total ? "end" : "middle"}}" font-family="JetBrains Mono,monospace">${{night(g) ? "🌙" : ""}}${{String(Math.floor(g / 60)).padStart(2, "0")}}:${{String(Math.floor(g % 60)).padStart(2, "0")}}</text>`;
+    }}
+    svg += `<text x="6" y="${{H0 + 12}}" fill="#7C8CFF" font-size="11">${{T.ingame}}</text><text x="6" y="12" fill="#8892A6" font-size="11">${{T.real}}</text>`;
   }}
   names.forEach((nm, i) => {{
     const y = 22 + i * rowH, c = COLORS[i % 4];
@@ -1362,7 +1448,7 @@ $("mode").onchange = modeRows;
 $("add").onclick = () => {{ if (drivers.length < 8) {{ drivers.push(""); drawDrivers(); }} }};
 $("save").onclick = async () => {{
   const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, unavail: busy }};
   // relais retouchés dans la frise : gardés, sauf si le mode ou la longueur habituelle d'un relais a changé
   const c0 = lastD ? lastD.cfg : null;
   if (c0 && c0.mode === cfg.mode && c0.tanks === cfg.tanks && c0.stint_min === cfg.stint_min) Object.assign(cfg, lens());
@@ -1398,7 +1484,7 @@ $("races").onchange = () => {{ $("dropr").disabled = !$("races").value; if ($("r
 // ---- envoyer / recevoir une course entre coéquipiers (.apexrace)
 $("sendrace").onclick = async () => {{
   const cfg = {{ race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy, ...lens() }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, unavail: busy, ...lens() }};
   $("racemsg").textContent = "…";
   try {{ const r = await (await fetch("/api/relais/export", {{ method: "POST", body: JSON.stringify(cfg) }})).json();
     $("racemsg").textContent = r.ok ? (r.clip ? T.sent : T.sent2) : "✗"; }} catch (_) {{ $("racemsg").textContent = "✗"; }}
@@ -1417,7 +1503,7 @@ addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => {{ e.preventDefault(); const f = [...e.dataTransfer.files].find(f => /\\.(apexrace|json)$/i.test(f.name)); if (f) importRace(f); }});
 $("keep").onclick = async () => {{
   const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, unavail: busy, ...lens() }};
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, unavail: busy, ...lens() }};
   await raceAction(Object.assign({{ _race: "store" }}, cfg));
   $("ok").textContent = T.kept; setTimeout(() => $("ok").textContent = "", 2500);
 }};

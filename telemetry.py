@@ -69,6 +69,7 @@ class Snapshot:
     tyre_carcass_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (carcasse, la plus stable)
     freeroam: bool = False  # AC EVO en balade (monde ouvert) : Apex se tait
     class_alone: bool = False  # seul dans sa catégorie (positions et écarts comptés au général)
+    tod: float | None = None  # heure dans le jeu (secondes depuis minuit, LMU) : frise des relais, heure en jeu
     tyre_zones: list | None = None  # °C par pneu : [gauche, centre, droite] (overlay pneus), si le jeu les donne
     tyre_inner_temp: list = field(default_factory=lambda: [0.0] * 4)  # °C (couche intérieure de la gomme)
     car_state: dict = field(default_factory=dict)  # phares, contact, limiteur, essuie-glaces, TC, ABS… (Stream Deck)
@@ -442,6 +443,8 @@ class LMUSource:
         s.session = _session_name(info.mSession)
         s.game_phase = info.mGamePhase
         s.elapsed = info.mCurrentET
+        tod = float(getattr(info, "mTimeOfDay", -1) or 0)
+        s.tod = tod if 0 <= tod <= 86400 else None
         if 0 < info.mMaxLaps < 10000:
             s.max_laps = info.mMaxLaps
         if info.mEndET > 0:

@@ -542,7 +542,6 @@
       <details style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="More settings">Plus de réglages</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_scale" data-en="Size">Taille</label><div class="setctl"><input type="range" id="ig_scale" min="0.7" max="1.6" step="0.1" aria-label="Taille"></div></div>
       <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
-      <div class="setrow"><span data-en="Radio sentence stays">La phrase reste affichée</span><div class="setctl"><select id="ig_hold" aria-label="Durée" style="max-width:none;border:0;padding:2px 4px"><option value="6" data-en="6 seconds">6 secondes</option><option value="10" data-en="10 seconds">10 secondes</option><option value="20" data-en="20 seconds">20 secondes</option><option value="0" data-en="Always (last sentence)">Toujours (la dernière)</option></select></div></div>
       </div></details>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
@@ -1540,7 +1539,7 @@ async function igLoad(post) {
     $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence; $("ig_compteur").checked = !!c.compteur; $("ig_pneus").checked = !!c.pneus; $("ig_classement").checked = !!c.classement; $("ig_carte").checked = !!c.carte;
     const nOn = ["radio", "delta", "relatif", "essence", "compteur", "pneus", "classement", "carte"].filter(k => c[k]).length;
     $("ig_count").textContent = `(${nOn} / 8)`;
-    $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha; $("ig_hold").value = String(c.hold);
+    $("ig_scale").value = c.scale; $("ig_alpha").value = c.alpha;
     $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
     $("ig_msg").textContent = !c.available ? T("Disponible dans la fenêtre Apex Radio (Windows).", "Available in the Apex Radio window (Windows).")
@@ -1548,8 +1547,8 @@ async function igLoad(post) {
   } catch (e) { /* ancienne version */ }
 }
 const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked, compteur: $("ig_compteur").checked, pneus: $("ig_pneus").checked, classement: $("ig_classement").checked, carte: $("ig_carte").checked,
-  scale: +$("ig_scale").value, alpha: +$("ig_alpha").value, hold: +$("ig_hold").value } });
-["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_scale", "ig_alpha", "ig_hold"].forEach(id => $(id).addEventListener("change", igSend));
+  scale: +$("ig_scale").value, alpha: +$("ig_alpha").value } });
+["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_scale", "ig_alpha"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();

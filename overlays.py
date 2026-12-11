@@ -76,7 +76,7 @@ def clean(cfg: dict | None) -> dict:
         try:
             c["scale"] = min(1.6, max(0.7, float(cfg.get("scale", c["scale"]))))
             c["alpha"] = min(1.0, max(0.4, float(cfg.get("alpha", c["alpha"]))))
-            c["hold"] = min(60, max(0, int(cfg.get("hold", c["hold"]))))
+            c["hold"] = 10  # plus de réglage (11/12) : 10 s, comme une phrase de radio qu'on a le temps de lire
         except (TypeError, ValueError):
             pass
         sizes = cfg.get("sizes") if isinstance(cfg.get("sizes"), dict) else {}

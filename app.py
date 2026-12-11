@@ -544,7 +544,12 @@ def loop(state: State, demo: bool) -> None:
             if snap.on_track and snap.done and session_end["key"] != key and snap.laps_done >= 3:
                 session_end["key"] = key
                 msg = (setup_summary(snap) if lmu else None) or beh.end_of_session()
+                # même résumé quelques secondes plus tard (la séance change de numéro au retour au garage) : on ne
+                # le répète pas (11/12 : « Pour le setup, je te propose… » dit deux fois à 12 s d'écart)
+                if msg and msg == session_end.get("said") and time.monotonic() - session_end.get("said_t", 0) < 600:
+                    msg = None
                 if msg:
+                    session_end["said"], session_end["said_t"] = msg, time.monotonic()
                     say(None, msg)
                     if lmu:  # l'atelier setup ne sert qu'à LMU : on ne l'ouvre pas pour AC EVO / iRacing
                         session_end["prompt"] += 1

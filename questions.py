@@ -1729,10 +1729,13 @@ FIXES = [
     [r"\bech ?p ?(\d+)\b", "ecart avec p\\1"],
     [r"\bpersonnes? de degats\b", "pourcentage de degats"],
     [r"\btemps de qualifier\b", "temps de qualif"],
+    # 11/12 : « À combien est P5 ? » entendu « À combien, EP5 ? »
+    [r"\b(a )?combien (est |e )?e ?p ?(\d+)\b", "a combien est p\\3"],
 ]
 
 
 def fix_mishearing(t: str) -> str:
+    t = re.sub(r"\s+", " ", t).strip()  # « à combien, EP5 ? » -> « a combien  ep5 » : la virgule laissait deux espaces
     for pat, rep in FIXES:
         t = re.sub(pat, rep, t)
     return re.sub(r"\s+", " ", t).strip()

@@ -215,6 +215,12 @@ def _plan_wheels(menu: list, wheels: tuple, compound: str, changes: list, repair
 
     per = [_item(menu, pmc) for pmc in WHEELS]
     allw = _item(menu, TIRES)
+    # 12/12 : en ligne, plus aucun pneu neuf proposé (« Aucun changement », « INVALID »…) : Apex annonçait « 4 pneus neufs »
+    # puis « je n'ai pas réussi à régler le menu ». On ne touche plus aux pneus et on le dit.
+    lines = [x for x in [allw, *per] if x]
+    if wheels and lines and not any(_new_tyre_index(x["settings"], compound) for x in lines):
+        changes.append(L("plus de pneus neufs disponibles, on garde les pneus", "no new tyres left, keeping the tyres"))
+        return _plan_damage(menu, changes, repair)
     if wheels and len(wheels) < 4 and not all(per):
         changes.append(
             L("pas de choix pneu par pneu sur cette voiture, je change les quatre", "no tyre-by-tyre choice on this car, changing all four")

@@ -57,3 +57,38 @@ def test_track_temp_jump_when_leaving_is_silent():
         s.track_temp = t
         w._track_temp(s, lambda k, t, **kw: said.append(t))
     assert len(said) == 1
+
+
+def test_degats_avec_pourcentages(monkeypatch):
+    """12/12 : « aéro endommagé à 10 % » puis « la voiture va bien » à la question sur les dégâts. Maintenant les chiffres."""
+    import pitmenu
+    import questions
+    from strategy import Plan
+    from telemetry import Snapshot
+
+    monkeypatch.setattr(pitmenu, "_req", lambda *a, **k: (200, {"wearables": {"body": {"aero": 0.10}, "suspension": [0, 0, 0, 0.12]}}))
+    s = Snapshot()
+    s.on_track = True
+    r = questions.repairs(s, Plan())
+    assert "aéro abîmé à 10 %" in r and "12 %" in r and "va bien" not in r
+    monkeypatch.setattr(pitmenu, "_req", lambda *a, **k: (200, {"wearables": {"body": {"aero": 0.0}, "suspension": [0, 0, 0, 0]}}))
+    assert "%" not in questions.repairs(s, Plan())
+
+
+def test_plus_de_pneus_neufs_disponibles():
+    """12/12 : le menu en ligne ne proposait plus de pneus neufs : on ne promet plus « 4 pneus neufs »."""
+    import pitmenu
+
+    def tyre(pmc, name):
+        return {
+            "PMC Value": pmc,
+            "name": name,
+            "currentSetting": 0,
+            "settings": [{"text": "Aucun changement"}, {"text": "INVALID"}, {"text": "INVALID"}],
+        }
+
+    menu = [tyre(pitmenu.TIRES, "TIRES:")] + [tyre(w, "X TIRE:") for w in pitmenu.WHEELS]
+    menu[0]["settings"].append({"text": "Pneus mixtes"})
+    new, changes = pitmenu.plan_menu(menu, None, (0, 1, 2, 3), "Medium", None)
+    assert any("plus de pneus neufs" in c for c in changes)
+    assert all(it["currentSetting"] == 0 for it in new)

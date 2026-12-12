@@ -499,7 +499,44 @@ def gaps(s: Snapshot, p: Plan) -> str:
     return L("Écart : ", "Gaps: ") + ", ".join(parts) + "."
 
 
+def _damage_report(s: Snapshot) -> str:
+    """Dégâts lus dans LMU (aéro, suspensions), en pourcentage. Vide si rien ou si le jeu ne répond pas.
+    12/12 : un pilote a demandé « mon triangle est cassé à combien de % ? » juste après « aéro endommagé à 10 % »,
+    et Apex répondait « la voiture va bien »."""
+    if getattr(s, "game", "lmu") != "lmu":
+        return ""
+    try:
+        import pitmenu
+
+        _st, j = pitmenu._req("GET", "/rest/garage/UIScreen/RepairAndRefuel")
+        w = (j or {}).get("wearables") or {}
+    except Exception:
+        return ""
+    parts = []
+    aero = (w.get("body") or {}).get("aero")
+    if isinstance(aero, (int, float)) and aero >= 0.01:
+        parts.append(L(f"aéro abîmé à {min(aero, 1) * 100:.0f} %", f"aero damaged {min(aero, 1) * 100:.0f} %"))
+    from alerts import WHEEL_NAME
+
+    for i, v in enumerate((w.get("suspension") or [])[:4]):
+        if isinstance(v, (int, float)) and v >= 0.01:
+            parts.append(L(f"suspension {WHEEL_NAME(i)} à {min(v, 1) * 100:.0f} %", f"{WHEEL_NAME(i)} suspension {min(v, 1) * 100:.0f} %"))
+    return ", ".join(parts)
+
+
 def repairs(s: Snapshot, p: Plan) -> str:
+    rep = _damage_report(s)
+    if rep and not s.no_repair and not s.repair:
+        return L(
+            f"Dégâts : {rep}. Pas assez pour réparer, mais ça peut te coûter un peu de temps au tour. "
+            "Dis « on répare » si tu veux réparer au prochain arrêt.",
+            f"Damage: {rep}. Not enough to repair, but it may cost you a bit of lap time. Say \"repair it\" if you want a fix at the next stop.",
+        )
+    if rep and s.repair:
+        return L(
+            f"Dégâts : {rep}. Je prévois les réparations au prochain arrêt. Dis « pas de réparation » si tu n'en veux pas.",
+            f"Damage: {rep}. I'm planning repairs at the next stop. Say \"no repairs\" if you don't want them.",
+        )
     if s.no_repair:
         return L(
             "Tu m'as demandé de ne pas réparer : au prochain arrêt, on ne touche pas à la voiture.",

@@ -42,6 +42,9 @@ def _tyre_names(idx: list[int]) -> str:
 
 # --------------------------------------------------------------------- sujets
 def fuel(s: Snapshot, p: Plan) -> str:
+    now = _pit_now_answer(s, p)
+    if now:
+        return now
     q = _f(s.fuel, 0)
     out = pick(
         "a_fuel",
@@ -207,7 +210,46 @@ def laps(s: Snapshot, p: Plan) -> str:
     return " ".join(parts)
 
 
+PIT_NOW = r"\bsi (je|on) (vais|va|rentre|rentrais|allais|passe|passais|m arrete|s arrete|fais|faisais)\b.*\b(stand|stands|box|pit|maintenant)\b|\bif i (pit|box|stop) now\b"
+
+
+def _pit_now_answer(s: Snapshot, p: Plan) -> str | None:
+    """« Si je vais au stand maintenant, est-ce que je peux finir ? » (12/12) : quantité pour un arrêt tout de suite.
+    Le menu des stands est réajusté tout seul à l'entrée de la voie des stands."""
+    if not re.search(PIT_NOW, LAST_TEXT) or s.session != "course" or not p.ready:
+        return None
+    fpl, laps = p.fuel_per_lap, p.laps_to_finish
+    if not fpl or laps is None:
+        return None
+    import math
+
+    full = s.fuel_capacity / fpl if s.fuel_capacity else math.inf
+    after = 0 if laps + 0.5 <= full else math.ceil((laps + 0.5 - full) / max(full - 0.5, 1.0))
+    need = (laps / (1 + after) + 0.5) * fpl
+    add = max(0.0, min(need, s.fuel_capacity or need) - s.fuel)
+    if add <= 0:
+        return L(
+            "Tu as déjà assez d'essence pour finir, pas besoin de t'arrêter.", "You already have enough fuel to finish, no need to stop."
+        )
+    end = (
+        L(" et tu finis sans autre arrêt.", " and you finish with no other stop.")
+        if after == 0
+        else L(
+            f" et il faudra encore {after} arrêt{'s' if after > 1 else ''}.",
+            f" and you'll need {after} more stop{'s' if after > 1 else ''}.",
+        )
+    )
+    return (
+        L(f"Si tu rentres maintenant, on met {add:.0f} litres", f"If you pit now, we put in {add:.0f} litres")
+        + end
+        + L(" Je règle le menu à l'entrée des stands.", " I'll set the menu at the pit entry.")
+    )
+
+
 def pit(s: Snapshot, p: Plan) -> str:
+    now = _pit_now_answer(s, p)
+    if now:
+        return now
     if s.session != "course":
         return L("On n'est pas en course, pas de stratégie d'arrêt pour l'instant.", "We're not racing, no pit strategy for now.")
     if not p.ready:
@@ -2019,4 +2061,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
             return L(f"Pas sûr d'avoir compris. {fr} Répète-moi.", f"Not sure I got that. {en} Say again.")
         # phrase courte incomprise : une demande courte (le point complet prenait 10 s de radio pour rien)
         return L("Pas compris, répète ?", "Didn't get that, say again?")
-    return " ".join(said + [r[1] for r in replies[:3]])
+    texts = []
+    for r in replies[:3]:
+        if r[1] not in texts:  # deux sujets qui donnent la même réponse (« si je rentre maintenant » : essence et stand)
+            texts.append(r[1])
+    return " ".join(said + texts)

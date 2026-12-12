@@ -268,6 +268,8 @@ class PitCrew:
         self.busy = False
         self.say = None
         self.dumped = False  # liste des lignes du menu déjà écrite dans le journal
+        self.pitlane_for = None  # n° d'arrêt pour lequel le menu a été réajusté à l'entrée de la voie des stands
+        self.quiet_same = False  # réajustement automatique : ne rien dire si le menu est déjà bon
 
     def _dump(self) -> None:
         """Écrit une fois dans le journal toutes les lignes du menu des stands (pour préparer le choix pneu par pneu)."""
@@ -288,6 +290,20 @@ class PitCrew:
         if not self.dumped and s.on_track and not self.demo and time.time() >= getattr(self, "dump_at", 0):
             self.dumped = True
             threading.Thread(target=self._dump, daemon=True).start()
+        # entrée dans la voie des stands en course : on réajuste le menu pour un arrêt MAINTENANT (essence, énergie),
+        # même si on rentre avant le tour prévu (12/12). Une fois par arrêt, en silence si rien ne change.
+        if (
+            s.in_pits
+            and self.mode != "off"
+            and s.session == "course"
+            and getattr(p, "pit_now", False)
+            and self.pitlane_for != s.pit_stops
+            and not self.busy
+        ):
+            self.pitlane_for = s.pit_stops
+            self.quiet_same = True
+            self.prepare(s, p, asked=True)
+            return
         if self.mode != "auto" or not s.on_track or s.in_pits or s.session != "course" or s.game_phase == 8:
             return
         if p.ready and p.stops_needed and p.laps_until_box is not None and p.laps_until_box <= 1:
@@ -384,7 +400,11 @@ class PitCrew:
             menu = read_menu()
             if not menu:
                 raise RuntimeError("menu des stands vide")
+            before = {it.get("PMC Value"): it.get("currentSetting") for it in menu}
             new, changes = plan_menu(menu, fuel_total, tyres, compound, repair, energy_total, energy_now)
+            if self.quiet_same and all(before.get(it.get("PMC Value")) == it.get("currentSetting") for it in new):
+                print(f"  Menu stand : déjà bon à l'entrée des stands ({', '.join(changes)})")
+                return  # réajustement à l'entrée des stands : rien ne change, on ne dit rien
             status, _ = _req("POST", "/rest/garage/PitMenu/loadPitMenu", new)
             time.sleep(0.4)
             check = read_menu()
@@ -408,7 +428,7 @@ class PitCrew:
                 self.status = L("✓ Réglé : ", "✓ Set: ") + (", ".join(changes) or L("rien à changer", "nothing to change"))
                 if changes:
                     self._say(L("Stand réglé : ", "Pit menu set: ") + ", ".join(changes) + ".")
-                else:
+                elif not self.quiet_same:
                     self._say(L("Le menu des stands est déjà bon, rien à changer.", "The pit menu is already right, nothing to change."))
                 print(f"  Menu stand réglé : {changes}")
         except Exception as e:
@@ -422,6 +442,7 @@ class PitCrew:
             )
         finally:
             self.busy = False
+            self.quiet_same = False
 
     def _say(self, text: str) -> None:
         if self.say:

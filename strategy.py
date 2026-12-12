@@ -86,6 +86,7 @@ class Plan:
     no_repair: bool = False  # le pilote a dit « pas de réparation »
     repair_all: bool = False  # « Tout réparer » (mécanique) plutôt que « Réparer la carrosserie »
     fuel_total: float | None = None  # niveau d'essence voulu après l'arrêt (menu des stands LMU)
+    pit_now: bool = False  # quantités calculées pour un arrêt maintenant (dans la voie des stands)
 
 
 @dataclass
@@ -206,6 +207,25 @@ class Engineer:
         return statistics.median(rates) if rates else None
 
     # ------------------------------------------------------------ calcul
+    def _pit_now(self, s: Snapshot, p: Plan, fpl: float, epl: float | None) -> None:
+        """Dans la voie des stands : quantités pour un arrêt MAINTENANT, même s'il arrive avant le tour prévu.
+        12/12 (Laurent) : en rentrant plus tôt que prévu, le menu restait réglé pour l'arrêt prévu, donc trop peu
+        d'essence. Le menu des stands est réajusté à l'entrée de la voie des stands (pitmenu.PitCrew.update)."""
+        laps = p.laps_to_finish
+        full = min(s.fuel_capacity / fpl if s.fuel_capacity else math.inf, (1.0 / epl) if epl else math.inf)
+        after = 0 if laps + MARGIN_LAPS <= full else math.ceil((laps + MARGIN_LAPS - full) / max(full - MARGIN_LAPS, 1.0))
+        stint = laps / (1 + after)  # arrêts encore nécessaires après celui-ci : on répartit
+        fpl_safe = self._per_lap("fuel", safe=True) or fpl
+        need = (stint + MARGIN_LAPS) * fpl_safe
+        p.fuel_total = min(s.fuel_capacity or 999, max(s.fuel, need))
+        p.fuel_to_add = max(0.0, p.fuel_total - s.fuel)
+        if epl and s.energy is not None:
+            epl_safe = self._per_lap("energy", safe=True) or epl
+            p.energy_target = min(1.0, max(s.energy, (stint + max(MARGIN_LAPS, ENERGY_MARGIN_LAPS)) * max(epl, epl_safe)))
+        if getattr(self, "relay_tyres", False):
+            p.change_tyres = True
+        p.pit_now = True
+
     def update(self, s: Snapshot) -> Plan:
         if not s.on_track:
             return self.plan
@@ -275,6 +295,8 @@ class Engineer:
             self._pit_t = s.elapsed  # dans la voie des stands / au stand : l'essence monte pendant le ravitaillement
         if s.elapsed < getattr(self, "_pit_t", -1e9):
             self._pit_t = -1e9  # nouvelle séance : le chrono est reparti de zéro
+        if s.in_pits and s.session == "course" and fpl and p.laps_to_finish is not None and s.laps_done >= 1:
+            self._pit_now(s, p, fpl, epl)
         if s.in_pits or s.elapsed - getattr(self, "_pit_t", -1e9) < 60:
             self.plan = p  # pas de conseil essence pendant l'arrêt ni juste après (« économise » puis « assez » : 21/11)
             return p

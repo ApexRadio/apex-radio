@@ -2,6 +2,15 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 12/12/2026
+- Overlay **Radar** (`radar.py`, bloc « radar » des overlays), inspiré de celui de TinyPedal, demandé par des joueurs :
+  vue de dessus des voitures à moins de 20/30/50 m, chacune tournée dans son vrai sens (LMU : `mOri` de chaque voiture),
+  couleur de la catégorie et position dans la catégorie, barre rose sur le côté quand une voiture est à ta hauteur
+  (pâle = proche, vive = collée), flèches roses derrière une voiture qui arrive vite (> 4 m/s), caché quand personne
+  n'est proche. Réglages : distance, étiquette (position / rien), couleurs (catégorie / « danger »), cacher.
+  Garde-fou : le sens lu dans le jeu est comparé à ton déplacement (normal / à l'envers / miroir).
+  AC EVO / AMS2 : positions seulement, voitures dessinées dans ton sens. Pas encore testé en jeu. À mettre dans le CHANGELOG.
+
 ## 11/12/2026
 - **1.5.4 publiée** : overlays en jeu, radio sobre (`sobriete.py`), Watkins Glen et Indianapolis, free roam AC EVO, nouveau logo.
   Plugin Stream Deck 0.5.1 (nouveau logo) joint à la release ; sur l'Elgato Marketplace, en attente de la vidéo de démo

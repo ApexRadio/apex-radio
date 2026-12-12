@@ -140,6 +140,16 @@ def split_sectors(s1: float, s12: float, lap: float) -> list | None:
     return None
 
 
+def heading(ori) -> tuple | None:
+    """Sens de la voiture sur le sol (x, z), tiré de sa matrice d'orientation : l'avant de la voiture est son -z local
+    (LMU : z vers l'arrière), et chaque ligne de la matrice donne une coordonnée du monde."""
+    try:
+        hx, hz = -ori[0].z, -ori[2].z
+    except (AttributeError, IndexError, TypeError):
+        return None
+    return (hx, hz) if hx * hx + hz * hz > 1e-6 else None
+
+
 def dynamics_sample(tel, sc, info) -> dict:
     v = tel.mLocalVel
     speed = math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z)
@@ -264,13 +274,15 @@ class LMUSource:
         if not d.generic.gameVersion or not t.playerHasVehicle:
             return None
         me = t.telemInfo[t.playerVehicleIdx]
-        others = []
+        others, cars = [], []
         for i in range(min(t.activeVehicles, len(t.telemInfo))):
             if i == t.playerVehicleIdx:
                 continue
-            p = t.telemInfo[i].mPos
+            v = t.telemInfo[i]
+            p = v.mPos
             others.append((p.x, p.z))
-        return {"me": (me.mPos.x, me.mPos.z), "others": others, "t": me.mElapsedTime}
+            cars.append({"id": v.mID, "x": p.x, "z": p.z, "h": heading(v.mOri)})  # pour le radar
+        return {"me": (me.mPos.x, me.mPos.z), "others": others, "t": me.mElapsedTime, "me_h": heading(me.mOri), "cars": cars}
 
     # ------------------------------------------------------------ mode équipier
     _team_car = None  # nom de la voiture d'équipe (tel que LMU l'écrit, avec le numéro)

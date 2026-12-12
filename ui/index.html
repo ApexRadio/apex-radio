@@ -538,9 +538,14 @@
       <div class="setrow"><label for="ig_pneus" data-en="Tyres: temperature and wear">Pneus : température et usure</label><div class="setctl"><input type="checkbox" id="ig_pneus"></div></div>
       <div class="setrow"><label for="ig_classement" data-en="Standings: every class, and you in yours">Classement : chaque catégorie, et toi dans la tienne</label><div class="setctl"><input type="checkbox" id="ig_classement"></div></div>
       <div class="setrow"><label for="ig_carte" data-en="Track map with every car">Carte du circuit avec toutes les voitures</label><div class="setctl"><input type="checkbox" id="ig_carte"></div></div>
+      <div class="setrow"><label for="ig_radar" data-en="Radar: the cars around you, seen from above">Radar : les voitures autour de toi, vues de dessus</label><div class="setctl"><input type="checkbox" id="ig_radar"></div></div>
       </div></details>
       <details style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="More settings">Plus de réglages</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_alpha" data-en="Opacity">Opacité</label><div class="setctl"><input type="range" id="ig_alpha" min="0.4" max="1" step="0.05" aria-label="Opacité"></div></div>
+      <div class="setrow"><label for="ig_rrng" data-en="Radar: viewing distance">Radar : distance de vue</label><div class="setctl"><select id="ig_rrng"><option value="20">20 m</option><option value="30">30 m</option><option value="50">50 m</option></select></div></div>
+      <div class="setrow"><label for="ig_rlab" data-en="Radar: on each car">Radar : sur chaque voiture</label><div class="setctl"><select id="ig_rlab"><option value="pos" data-en="Position in class">Position dans la catégorie</option><option value="none" data-en="Nothing">Rien</option></select></div></div>
+      <div class="setrow"><label for="ig_rcol" data-en="Radar: colours">Radar : couleurs</label><div class="setctl"><select id="ig_rcol"><option value="cls" data-en="Class colour">Couleur de la catégorie</option><option value="danger" data-en="Grey, pink only when close">Gris, rose seulement si collée</option></select></div></div>
+      <div class="setrow"><label for="ig_rhide" data-en="Radar: hide when nobody is near">Radar : caché quand personne n'est proche</label><div class="setctl"><input type="checkbox" id="ig_rhide"></div></div>
       </div></details>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
@@ -1535,9 +1540,10 @@ async function igLoad(post) {
                    : await fetch("/api/overlays");
     const c = await r.json();
     if (!c || c.scale == null) return;
-    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence; $("ig_compteur").checked = !!c.compteur; $("ig_pneus").checked = !!c.pneus; $("ig_classement").checked = !!c.classement; $("ig_carte").checked = !!c.carte;
-    const nOn = ["radio", "delta", "relatif", "essence", "compteur", "pneus", "classement", "carte"].filter(k => c[k]).length;
-    $("ig_count").textContent = `(${nOn} / 8)`;
+    $("ig_radio").checked = !!c.radio; $("ig_delta").checked = !!c.delta; $("ig_relatif").checked = !!c.relatif; $("ig_essence").checked = !!c.essence; $("ig_compteur").checked = !!c.compteur; $("ig_pneus").checked = !!c.pneus; $("ig_classement").checked = !!c.classement; $("ig_carte").checked = !!c.carte; $("ig_radar").checked = !!c.radar;
+    const nOn = ["radio", "delta", "relatif", "essence", "compteur", "pneus", "classement", "carte", "radar"].filter(k => c[k]).length;
+    $("ig_count").textContent = `(${nOn} / 9)`;
+    $("ig_rrng").value = String(c.radar_range || 30); $("ig_rlab").value = c.radar_label || "pos"; $("ig_rcol").value = c.radar_colors || "cls"; $("ig_rhide").checked = c.radar_hide !== false;
     $("ig_alpha").value = c.alpha;
     $("ig_move").textContent = c.moving ? T("✓ Fini, je fige", "✓ Done, lock them") : T("Placer les overlays", "Place the overlays");
     $("ig_hide").textContent = c.hidden ? T("Tout montrer", "Show all") : T("Tout cacher", "Hide all");
@@ -1545,9 +1551,10 @@ async function igLoad(post) {
       : c.moving ? T("Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».", "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».") : "";
   } catch (e) { /* ancienne version */ }
 }
-const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked, compteur: $("ig_compteur").checked, pneus: $("ig_pneus").checked, classement: $("ig_classement").checked, carte: $("ig_carte").checked,
+const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig_delta").checked, relatif: $("ig_relatif").checked, essence: $("ig_essence").checked, compteur: $("ig_compteur").checked, pneus: $("ig_pneus").checked, classement: $("ig_classement").checked, carte: $("ig_carte").checked, radar: $("ig_radar").checked,
+  radar_range: +$("ig_rrng").value, radar_label: $("ig_rlab").value, radar_colors: $("ig_rcol").value, radar_hide: $("ig_rhide").checked,
   alpha: +$("ig_alpha").value } });
-["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_alpha"].forEach(id => $(id).addEventListener("change", igSend));
+["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_radar", "ig_rrng", "ig_rlab", "ig_rcol", "ig_rhide", "ig_alpha"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();

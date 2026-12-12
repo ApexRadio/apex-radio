@@ -63,6 +63,7 @@
   #classement .me { background: #1d3a44; font-weight: 700; }
   #classement .dots { height: 10px; text-align: center; color: #555; font-size: 10px; line-height: 10px; }
   #carte svg { display: block; }
+  #radar svg { display: block; }
 </style>
 </head>
 <body>
@@ -119,6 +120,7 @@
   </div>
   <div id="classement" hidden></div>
   <div id="carte" hidden><svg id="msvg" width="300" height="300" viewBox="0 0 300 300"></svg></div>
+  <div id="radar" hidden><svg id="rsvg" width="260" height="260" viewBox="-130 -130 260 260"></svg></div>
   <div id="radio" hidden>
     <div class="lb" id="rl">APEX</div><div id="rt"></div><div id="ra"></div>
   </div>
@@ -261,6 +263,32 @@ async function tick() {
       } else {
         $("msvg").innerHTML = `<text x="150" y="150" fill="#8a8a8a" font-size="14" text-anchor="middle">${en ? "Map: drive one lap" : "Carte : fais un tour"}</text>`;
       }
+    } else if (B === "radar") {
+      const R = d.radar || { cars: [], live: false, rng: 30 }, rc = d.rcfg || {};
+      const acc = ACC[d.accent] || "#22d3ee", PINK = "#ff3da5", rng = R.rng || 30, k = 118 / rng;  // pixels par mètre
+      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const L = 4.8 * k, W = 2.0 * k, rx = 0.6 * k;
+      const car = (x, y, a, fill, extra) => `<g transform="translate(${(x * k).toFixed(1)} ${(-y * k).toFixed(1)}) rotate(${a})"><rect x="${(-W / 2).toFixed(1)}" y="${(-L / 2).toFixed(1)}" width="${W.toFixed(1)}" height="${L.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${fill}" stroke="#000" stroke-opacity=".6"/>${extra || ""}</g>`;
+      let h = `<circle r="126" fill="#0d1117" stroke="${acc}" stroke-opacity=".35"/>`;
+      for (let m = 10; m <= rng; m += 10) h += `<circle r="${(m * k).toFixed(1)}" fill="none" stroke="${acc}" stroke-opacity="${m === rng ? .3 : .15}"/>`;
+      h += `<line x1="0" y1="-126" x2="0" y2="126" stroke="${acc}" stroke-opacity=".1"/><line x1="-126" y1="0" x2="126" y2="0" stroke="${acc}" stroke-opacity=".1"/>`;
+      // à hauteur de ta voiture : barre rose sur le côté (pâle = proche, vive = collée)
+      for (const [side, sx] of [["left", -1], ["right", 1]]) {
+        const lv = R[side] || 0;
+        const bw = Math.max(4, 0.8 * k), bx = sx * 4.6 * k - (sx < 0 ? bw : 0);  // juste au-delà de la zone « à côté » (4 m)
+        if (lv) h += `<rect x="${bx.toFixed(1)}" y="${(-0.75 * L).toFixed(1)}" width="${bw.toFixed(1)}" height="${(1.5 * L).toFixed(1)}" rx="${(bw / 2).toFixed(1)}" fill="${PINK}" opacity="${lv > 1 ? 1 : .45}"/>`;
+      }
+      for (const c of R.cars || []) {
+        const dist = Math.hypot(c.x, c.y), op = Math.max(0, Math.min(1, (rng + 3 - dist) / (rng * 0.2 + 3)));  // fondu au bord
+        if (op <= 0) continue;
+        const fill = c.lvl > 1 ? PINK : rc.colors === "danger" ? (c.lvl ? "#c77aa0" : "#6b7280") : clsCol(c.cls);
+        const lab = rc.label !== "none" && c.cp ? `<text y="${(0.45 * k).toFixed(1)}" font-size="${Math.max(9, 1.4 * k).toFixed(0)}" font-weight="700" fill="#000" text-anchor="middle" transform="rotate(${-c.a})">${c.cp}</text>` : "";
+        const arrow = c.fast ? `<path d="M${(-0.9 * k).toFixed(1)} ${(-L / 2 - 0.9 * k).toFixed(1)} L0 ${(-L / 2 - 2 * k).toFixed(1)} L${(0.9 * k).toFixed(1)} ${(-L / 2 - 0.9 * k).toFixed(1)}" fill="none" stroke="${PINK}" stroke-width="2.5" stroke-linecap="round"/>` : "";
+        h += `<g opacity="${op.toFixed(2)}">${car(c.x, c.y, c.a, fill, lab + arrow)}</g>`;
+      }
+      h += car(0, 0, 0, acc);
+      if (!R.live) h += `<text y="${(L / 2 + 22).toFixed(0)}" fill="#8a8a8a" font-size="12" text-anchor="middle">${en ? "Radar: on track" : "Radar : en piste"}</text>`;
+      $("rsvg").innerHTML = h;
     } else {
       const r = d.radio || (d.moving ? { text: en ? "Apex Radio: move me with the mouse." : "Apex Radio : déplace-moi à la souris.", age: null } : null);
       $("rl").style.background = r && r.urgent ? "#e0341e" : (ACC[d.accent] || "#22d3ee");
@@ -272,7 +300,7 @@ async function tick() {
   } catch (e) { /* Apex redémarre : on réessaie */ }
 }
 // fréquence de mise à jour : juste ce qu'il faut pour chaque bloc (moins de travail pour le PC pendant la course)
-const EVERY = { compteur: 50, delta: 100, carte: 200, relatif: 250, radio: 400, essence: 1000, pneus: 1000, classement: 1000 };
+const EVERY = { radar: 50, compteur: 50, delta: 100, carte: 200, relatif: 250, radio: 400, essence: 1000, pneus: 1000, classement: 1000 };
 setInterval(tick, EVERY[B] || 500);
 tick();
 </script>

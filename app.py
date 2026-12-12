@@ -225,6 +225,12 @@ def loop(state: State, demo: bool) -> None:
     spotter = Spotter(state.voice)
     spotter.enabled = state.radio.cfg.get("spotter", True)
     state.spotter = spotter
+    from radar import Radar
+
+    radar = Radar()  # overlay radar : positions et sens des voitures autour de toi
+    state.radar = radar
+    if getattr(state, "ov", None):
+        state.ov.radar = radar
     traffic, trend, limits, damage = Traffic(beh), GapTrend(), TrackLimits(beh), Damage()
     pitlane = PitLane()
     warmup, carinfo, places, morale = WarmUp(), CarInfo(), Places(), Morale()
@@ -483,7 +489,11 @@ def loop(state: State, demo: bool) -> None:
                 reflap.feed(m, state.snap, say)
                 k += 1
                 if k % 2 == 0:
-                    spotter.feed(source.spot_sample())
+                    sm = source.spot_sample()
+                    spotter.feed(sm)
+                    ov = getattr(state, "ov", None)
+                    if ov and ov.cfg.get("radar"):
+                        radar.feed(sm)
             except Exception:
                 traceback.print_exc()
                 time.sleep(1)
@@ -1782,8 +1792,16 @@ def ov_data(state) -> dict:
             SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg, plan=d.get("plan") or {}
         )
         out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+        if cfg.get("radar"):
+            import radar as _radar
+
+            out["_ci"] = _radar.class_info((d.get("snap") or {}).get("cars"))
         state._ov_cache = cache = (key, out)
     out = dict(cache[1])
+    ci = out.pop("_ci", None)
+    rd = getattr(state, "radar", None)
+    if cfg.get("radar"):
+        out["radar"] = rd.view(ci, cfg.get("radar_range", 30)) if rd else {"cars": [], "live": False}
     out["moving"] = bool(ov and ov.moving)
     fast = getattr(state, "fast", None)
     if out.get("dash") is not None and fast and time.monotonic() - getattr(state, "fast_t", 0) < 0.5:
@@ -1877,6 +1895,7 @@ def main() -> None:
     state.ov = overlays.Overlays(
         url, state.radio.cfg.get("overlays"), _save_ov, lambda: (state.snap, list(state.eng.radio) if state.eng else [])
     )
+    state.ov.radar = getattr(state, "radar", None)
     desktop.ON_SHOWN.append(state.ov.start)  # overlays : une fois la fenêtre Apex ouverte (boucle pywebview lancée)
     win = desktop.AppWindow(url, hide_on_close=tray_ok, on_hidden=tray.hint if tray_ok else None)
     if not args.no_browser and win.available():

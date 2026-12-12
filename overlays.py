@@ -8,7 +8,8 @@ Overlays en jeu (fiche 6, étape 1) : de petites fenêtres posées au-dessus du 
 - « compteur » : rapport, vitesse, régime avec témoins de passage, pédales, TC / ABS / répartition de freinage ;
 - « pneus » : température et usure des 4 pneus ;
 - « classement » : les premiers de chaque catégorie, et toi au milieu de la tienne ;
-- « carte » : le circuit avec toutes les voitures.
+- « carte » : le circuit avec toutes les voitures ;
+- « radar » : vue de dessus des voitures autour de toi (radar.py), caché quand personne n'est proche.
 
 Chaque bloc est une fenêtre pywebview sans bordure, toujours au-dessus, qui affiche une petite page du tableau de bord
 local (/ov?b=radio). Sous Windows, on la rend semi-transparente, « traversable » par la souris (les clics vont au jeu)
@@ -33,7 +34,9 @@ BLOCKS = {
     "pneus": (280, 150),
     "classement": (340, 300),
     "carte": (300, 300),
+    "radar": (260, 260),
 }
+RADAR_RANGES = (20, 30, 50)
 DEFAULT = {
     "radio": False,
     "delta": False,
@@ -43,6 +46,11 @@ DEFAULT = {
     "pneus": False,
     "classement": False,
     "carte": False,
+    "radar": False,
+    "radar_range": 30,  # m : distance de vue
+    "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
+    "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
+    "radar_colors": "cls",  # « cls » : couleur de la catégorie ; « danger » : gris, rose seulement les voitures collées
     "scale": 1.0,
     "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
@@ -70,9 +78,18 @@ def clean(cfg: dict | None) -> dict:
     c["pos"] = {}
     c["sizes"] = {}
     if isinstance(cfg, dict):
-        for k in (*BLOCKS, "track_only"):
+        for k in (*BLOCKS, "track_only", "radar_hide"):
             if k in cfg:
                 c[k] = bool(cfg[k])
+        try:
+            r = int(cfg.get("radar_range", c["radar_range"]))
+            c["radar_range"] = r if r in RADAR_RANGES else 30
+        except (TypeError, ValueError):
+            pass
+        if cfg.get("radar_label") in {"pos", "none"}:
+            c["radar_label"] = cfg["radar_label"]
+        if cfg.get("radar_colors") in {"cls", "danger"}:
+            c["radar_colors"] = cfg["radar_colors"]
         try:
             c["scale"] = min(1.6, max(0.7, float(cfg.get("scale", c["scale"]))))
             c["alpha"] = min(1.0, max(0.4, float(cfg.get("alpha", c["alpha"]))))
@@ -278,6 +295,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "cars": map_cars(snap) if cfg.get("carte") else [],
         "scale": cfg.get("scale", 1.0),
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
+        "rcfg": {"label": cfg.get("radar_label", "pos"), "colors": cfg.get("radar_colors", "cls")},
     }
 
 
@@ -316,6 +334,7 @@ class Overlays:
         self.hidden = False  # « tout cacher » (raccourci Ctrl+Maj+O)
         self.started = False
         self._lock = threading.Lock()
+        self.radar = None  # radar.Radar (app.py) : pour cacher le radar quand personne n'est proche
 
     # ------------------------------------------------------------ réglages
     def ui(self) -> dict:
@@ -373,6 +392,9 @@ class Overlays:
             return [sw // 2 - int(900 * s), int(150 * s)]
         if name == "carte":  # à droite
             return [sw // 2 + int(600 * s), int(150 * s)]
+        if name == "radar":  # au centre, sous ta voiture
+            sh = ctypes.windll.user32.GetSystemMetrics(1)
+            return [sw // 2 - w // 2, sh // 2 + int(40 * s)]
         return [sw // 2 - w // 2, 30 if name == "delta" else int(170 * s)]
 
     def _size(self, name: str) -> tuple:
@@ -546,6 +568,8 @@ class Overlays:
                         want = False
                     elif name == "radio" and want:
                         want = last_radio(radio, time.time(), self.cfg["hold"]) is not None
+                    elif name == "radar" and want and self.cfg["radar_hide"]:
+                        want = self.radar is not None and self.radar.near()
                     self._show(name, want)
             except Exception as e:
                 print(f"  Overlays : {e.__class__.__name__}: {e}")

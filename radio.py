@@ -1,8 +1,8 @@
 """
 Bouton radio + micro + reconnaissance vocale (étape 3).
 
-- Bouton : n'importe quel bouton du volant / de la box (via SDL, pygame-ce),
-  ou une touche du clavier. Fonctionne même quand le jeu est au premier plan.
+- Bouton : n'importe quel bouton du volant / de la box (Raw Input partagé, `joyin.py` : le jeu garde
+  le retour de force ; SDL/pygame seulement hors Windows), ou une touche du clavier. Fonctionne même quand le jeu est au premier plan.
 - Micro : micro par défaut de Windows, enregistré tant que le bouton est appuyé.
 - Reconnaissance : Whisper (faster-whisper, modèle "small", français, sur le processeur).
   Le modèle (~480 Mo) est téléchargé une seule fois au premier lancement.
@@ -487,6 +487,22 @@ class Radio:
 
     # ------------------------------------------------------------- bouton
     def _init_pygame(self) -> bool:
+        if sys.platform == "win32":
+            # Surtout pas SDL sous Windows : il prend les volants en accès exclusif et le jeu perd le retour de force.
+            import joyin
+
+            ji = joyin.Reader()
+            ji.ready.wait(3)
+            if ji.ok:
+                for _ in range(20):  # les volants déjà branchés s'annoncent juste après
+                    if ji.devices:
+                        break
+                    time.sleep(0.1)
+                n = len(ji.devices)
+                print(f"  Boutons du volant : lecture partagée, {n} périphérique(s) (le jeu garde le retour de force).")
+                self._ji = ji
+                return True
+            print("  Boutons du volant : lecture partagée impossible, ancienne méthode (SDL).")
         try:
             os.environ["SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS"] = "1"
             os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
@@ -501,13 +517,21 @@ class Radio:
             return False
 
     def _refresh_joys(self) -> None:
+        b = self.cfg.get("ptt") or {}
+        ji = getattr(self, "_ji", None)
+        if ji is not None:
+            import joyin
+
+            for guid, btn in ji.pop_edges():
+                # appui même très bref sur le bouton radio (le mode « appuyer une fois » ne doit rien rater)
+                if b.get("type") == "joy" and btn == b.get("button") and joyin.same_device(b.get("guid"), guid):
+                    self._ptt_edge = True
+            return
         pg = self._pg
         if pg is None:
             return
-        b = self.cfg.get("ptt") or {}
         for ev in pg.event.get():
             if ev.type == pg.JOYBUTTONDOWN and b.get("type") != "key":
-                # appui même très bref sur le bouton radio (le mode « appuyer une fois » ne doit rien rater)
                 j = self._joys.get(getattr(ev, "instance_id", None))
                 try:
                     if j is not None and j.get_guid() == b.get("guid") and ev.button == b.get("button"):
@@ -522,6 +546,9 @@ class Radio:
                 self._joys.pop(ev.instance_id, None)
 
     def _joy_buttons(self) -> list[tuple]:
+        ji = getattr(self, "_ji", None)
+        if ji is not None:
+            return ji.pressed()
         out = []
         for j in self._joys.values():
             try:
@@ -588,6 +615,9 @@ class Radio:
             return bool(ctypes.windll.user32.GetAsyncKeyState(b["vk"]) & 0x8000)
         # Certains volants (ex. Fanatec) apparaissent deux fois dans Windows avec le même identifiant,
         # et un seul des deux envoie les boutons : on regarde donc tous les périphériques qui correspondent.
+        ji = getattr(self, "_ji", None)
+        if ji is not None:
+            return ji.is_pressed(b.get("guid"), b["button"])
         for j in self._joys.values():
             try:
                 if j.get_guid() == b["guid"] and b["button"] < j.get_numbuttons() and j.get_button(b["button"]):

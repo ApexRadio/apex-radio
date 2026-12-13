@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Retour de force perdu (signalé par un joueur) : SDL ouvre les volants DirectInput en DISCL_EXCLUSIVE|DISCL_BACKGROUND
+  (vérifié dans SDL 2.30). Sous Windows, les boutons sont maintenant lus par Raw Input partagé (`joyin.py`),
+  repli SDL si Raw Input échoue. Anciens réglages gardés (VID/PID du guid SDL). PAS ENCORE TESTÉ sur un vrai volant.
 - Pitwall : s'ouvre dans la fenêtre Apex (bouton « ← Tableau de bord ») ; bouton « ↗ Ouvrir à part » pour un 2e écran.
 - Stratégie à la voix (`questions.strategy_command`, `Engineer.save_mode`) : « on économise / un arrêt de moins »
   (vise l'arrêt de moins si l'économie reste ≤ 12 %), « on pousse / pas d'économie » (jamais d'économie),

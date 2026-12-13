@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Pitwall : s'ouvre dans la fenêtre Apex (bouton « ← Tableau de bord ») ; bouton « ↗ Ouvrir à part » pour un 2e écran.
 - Stratégie à la voix (`questions.strategy_command`, `Engineer.save_mode`) : « on économise / un arrêt de moins »
   (vise l'arrêt de moins si l'économie reste ≤ 12 %), « on pousse / pas d'économie » (jamais d'économie),
   « on fait N arrêts », « stratégie automatique ». Dans la page Aide. Compris en FR et EN seulement.

@@ -82,7 +82,8 @@
   <span class="chip flag" id="flag">–</span>
   <span class="chip" id="wx">–</span>
   <span class="sp"></span>
-  <a class="chip" href="/" data-en="DASHBOARD">TABLEAU DE BORD</a>
+  <a class="chip" href="/" data-en="← DASHBOARD">← TABLEAU DE BORD</a>
+  <a class="chip" href="/pitwall" target="_blank" rel="noopener" title="Ouvrir le pitwall dans une autre fenêtre, pour un 2e écran" data-en-title="Open the pitwall in another window, for a 2nd screen" data-en="↗ OPEN SEPARATELY">↗ OUVRIR À PART</a>
   <a class="chip" href="/relais" data-en="STINTS">RELAIS</a>
 </div>
 <div id="wait" data-en="Waiting for the game…">En attente du jeu…</div>
@@ -164,6 +165,7 @@ async function loadTr() {
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-en]").forEach(el => { if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML; el.innerHTML = TA(el.dataset.fr, el.dataset.en); });
+  document.querySelectorAll("[data-en-title]").forEach(el => { if (el.dataset.frTitle === undefined) el.dataset.frTitle = el.title; el.title = TA(el.dataset.frTitle, el.dataset.enTitle); });
 }
 const SESSION_EN = { course: "race", qualif: "qualifying", essais: "practice", warmup: "warm-up" };
 const ACCENT = { bleu: "#00E5FF", orange: "#FF8A00", vert: "#7CFF2E", rouge: "#FF3B3B", violet: "#B26BFF", jaune: "#FFD400", blanc: "#E8EDF5" };

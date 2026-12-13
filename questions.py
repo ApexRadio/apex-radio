@@ -1495,6 +1495,7 @@ def fuel_command(t: str) -> str | None:
     return out + (L(" Je corrige le menu des stands.", " Updating the pit menu.") if menu else "")
 
 
+RATIO_INFO = None  # fonction() -> texte : le « fuel ratio » conseillé (Hypercars, GT3)
 AMOUNT_SET = None  # fonction(litres_total|None, energie 0..1|None) : quantité voulue au prochain arrêt
 COMPOUND_SET = None  # fonction("Wet" | "dry") : type de pneus voulu au prochain arrêt
 
@@ -2040,6 +2041,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     LAST_TEXT = t
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
+    if RATIO_INFO and re.search(r"ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
+        return RATIO_INFO()  # « quel est mon ratio ? », « calcule mon ratio d'essence » (13/12)
     st = strategy_command(t, s, p)
     if st:
         return st

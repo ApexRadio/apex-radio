@@ -259,6 +259,7 @@ def loop(state: State, demo: bool) -> None:
     pen, under, pace = Penalties(), Undercut(), Pace()
     state.pace = pace
     questions.PIT_ACTION = lambda: crew.prepare(state.snap, state.plan, asked=True)
+    questions.RATIO_INFO = lambda: crew.ratio_text(state.snap, state.plan)
 
     def set_repair(want: bool, full: bool = True) -> bool:
         """Le pilote dit « répare » / « pas de réparation » : prioritaire jusqu'au prochain arrêt."""

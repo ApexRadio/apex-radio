@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Course test 13/12 soir (Peugeot 9X8, Watkins, 15 min, victoire) : bouton radio OK avec joyin. Corrigé : briefing avec la durée
+  de la course précédente (144 min) -> correction au feu vert ; « damier » écrit 30 fois ; menu des stands tenté après le
+  damier ; calibration du ratio ratée sur la grille (énergie pas encore donnée) ; « quel est mon ratio ? » (`RATIO_INFO`).
 - Plein / EV : « mets-moi le plein », « le plein en EV », « plein d'énergie », « mets 80 % d'EV » compris (vu en stream, Hypercar).
 - Joyin testé chez Laurent : « lecture partagée, 1 périphérique » (frein à main) ; la base Moza n'apparaît pas (éteinte ?).
 - Fuel ratio (Hypercars, GT3) : `PitCrew._calibrate` note essence / énergie / ratio au départ d'un relais avec le plein

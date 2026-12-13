@@ -475,6 +475,12 @@ class FuelBook:
                 d.pop("race_laps", None)
             print(f"  Course : feu vert, temps restant lu {s.time_left and round(s.time_left / 60, 1)} min, tours max {s.max_laps}")
             changed = True
+            guess, self.brief_guess = getattr(self, "brief_guess", None), None
+            real = s.time_left / 60 if s.time_left and not s.max_laps else None
+            if say and guess and real and abs(real - guess) >= max(3, 0.15 * guess):
+                # 13/12 : briefing « course de 144 minutes, 2 arrêts » (durée de la course précédente) pour une course de 15 min
+                say(None, L(f"Correction : la course dure {round(real)} minutes, je refais la stratégie.",
+                            f"Correction: the race is {round(real)} minutes long, I'm redoing the strategy."))  # fmt: skip
         if changed and time.monotonic() - self._last_save > 30:
             self._last_save = time.monotonic()
             self._save()
@@ -638,8 +644,10 @@ class FuelBook:
             if (s.session == "course" and s.time_left and s.time_left >= 300 and not s.max_laps and s.game_phase < 5)
             else None
         )
+        self.brief_guess = None
         if mins is None and not s.max_laps:
             mins = self._mine(s).get("race_min")
+            self.brief_guess = mins  # durée reprise de la dernière course ici : à vérifier au feu vert
         if n is not None:
             laps = n["laps"]
             if s.max_laps or not mins:

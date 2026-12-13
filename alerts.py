@@ -1099,7 +1099,8 @@ def finish_line(pos: int | None) -> str | None:
     if not pos:
         return None
     rough = evenements.incidents_depuis(RACE["t0"]) >= 2 if RACE.get("t0") else False
-    if RACE.get("t0"):  # durée réelle de la course (13/12 : le jeu annonçait 2 h 24, damier après ~1 h 45)
+    if RACE.get("t0") and RACE.get("logged") != RACE["t0"]:  # durée réelle (13/12 : annoncé 2 h 24, damier après ~1 h 45)
+        RACE["logged"] = RACE["t0"]  # une seule fois (13/12 : la ligne revenait 30 fois)
         print(f"  Course : damier {round((time.monotonic() - RACE['t0']) / 60, 1)} min après le départ")
     head = L(f"Drapeau à damier ! Tu finis P{pos}.", f"Chequered flag! You finish P{pos}.")
     if pos == 1:

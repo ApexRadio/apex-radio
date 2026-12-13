@@ -13,6 +13,7 @@ Après écriture on relit le menu pour vérifier que LMU a bien pris les valeurs
 from __future__ import annotations
 
 import json
+import math
 import re
 import threading
 import time
@@ -430,7 +431,7 @@ class PitCrew:
             self._cal_car, self.cal = car, None
         prev = getattr(self, "_prev_pits", None)
         energy, fuel = getattr(s, "energy", None), getattr(s, "fuel", None)
-        if prev is None and not s.in_pits and getattr(s, "laps_done", 1) == 0 and energy and fuel:
+        if prev is None and not s.in_pits and getattr(s, "laps_done", 1) == 0:
             prev = True  # départ de course sur la grille : voiture remplie au chargement, comme en sortie de garage
         if s.in_pits:
             if prev is False:
@@ -438,12 +439,19 @@ class PitCrew:
             self._prev_pits = True
             return
         self._prev_pits = False
-        if prev is not True or not energy or not fuel:
+        laps = getattr(s, "laps_done", 0)
+        if prev is True:
+            fin = getattr(self, "_fuel_in", None)
+            self._fuel_in = None
+            # arrêt sans essence : l'essence n'a pas été réglée par le ratio
+            self._pending = None if fin is not None and fuel is not None and fuel < fin + 1 else laps
+        # 13/12 : sur la grille, l'énergie n'est pas encore donnée par le jeu : on attend qu'elle arrive (même tour)
+        start = getattr(self, "_pending", None)
+        if start is None or not energy or not fuel:
             return
-        fin = getattr(self, "_fuel_in", None)
-        self._fuel_in = None
-        if fin is not None and fuel < fin + 1:
-            return  # arrêt sans essence : l'essence n'a pas été réglée par le ratio
+        self._pending = None
+        if laps > start:
+            return  # trop tard (un tour bouclé) : les niveaux ne sont plus ceux du départ
         f0, e0 = fuel, energy
 
         def read():
@@ -464,9 +472,55 @@ class PitCrew:
             return None
         return ratio_target(cal[0], cal[1], cal[2], getattr(p, "fuel_per_lap", None), getattr(p, "energy_per_lap", None))
 
+    def ratio_text(self, s, p) -> str:
+        """Réponse à « quel ratio ? » / « calcule mon ratio d'essence »."""
+
+        def fr(x: float, n: int = 2) -> str:
+            return L(f"{x:.{n}f}".replace(".", ","), f"{x:.{n}f}")
+
+        if s is None or not getattr(s, "energy", None):
+            return L(
+                "Ta voiture n'a pas d'énergie virtuelle : pas de ratio d'essence à régler.",
+                "Your car has no virtual energy: no fuel ratio to set.",
+            )
+        cal = getattr(self, "cal", None)
+        if not cal:
+            return L(
+                "Je n'ai pas encore de quoi le calculer : il me faut le départ d'un relais avec le plein, puis deux ou trois tours.",
+                "I can't work it out yet: I need a stint started with a full load, then two or three laps.",
+            )
+        t = self.ratio_for(p)
+        fpl, epl = getattr(p, "fuel_per_lap", None), getattr(p, "energy_per_lap", None)
+        if not t:
+            return L(
+                "Il me faut encore deux ou trois tours propres pour mesurer ta conso.",
+                "I need two or three more clean laps to measure your usage.",
+            )
+        lo, hi = t
+        r = math.floor(hi * 100 + 1e-6) / 100
+        if r < lo - 1e-6:
+            r = math.ceil(lo * 100 - 1e-6) / 100
+        cur = cal[0]
+        m = ratio_laps(r, cal[1], cal[2], cur, fpl, epl)
+        if abs(r - cur) < 0.005:
+            return L(
+                f"Ton ratio de {fr(cur)} est bon : sur un plein, l'essence dure {fr(m, 1)} tour de plus que l'énergie.",
+                f"Your {fr(cur)} ratio is right: on a full load, fuel lasts {fr(m, 1)} lap longer than energy.",
+            )
+        now = ratio_laps(cur, cal[1], cal[2], cur, fpl, epl)
+        auto = self.mode != "off" and not self.cfg.get("no_fuel_ratio")
+        return L(
+            f"Je te conseille un ratio de {fr(r)}, tu es à {fr(cur)}. Sur un plein, l'essence durerait {fr(m, 1)} tour de plus "
+            f"que l'énergie, contre {fr(now, 1)} maintenant." + (" Je le règle au prochain arrêt." if auto else ""),
+            f"I'd go for a {fr(r)} ratio, you're on {fr(cur)}. On a full load, fuel would last {fr(m, 1)} lap longer than energy, "
+            f"against {fr(now, 1)} now." + (" I'll set it at the next stop." if auto else ""),
+        )
+
     def prepare(self, s, p, asked: bool = False, mark_done: bool = True) -> None:
         if self.busy or s is None or getattr(s, "game", "lmu") != "lmu":
             return
+        if getattr(s, "done", False) or (getattr(s, "session", "") == "course" and getattr(s, "game_phase", 0) == 8):
+            return  # course finie : plus d'arrêt (13/12 : « je n'arrive pas à régler le menu » après le damier)
         if not p or p.fuel_to_add is None and not asked:
             return
         if mark_done:

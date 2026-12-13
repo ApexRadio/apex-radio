@@ -98,3 +98,47 @@ def test_depart_sur_la_grille_calibre(monkeypatch):
     crew = pitmenu.PitCrew({})
     crew._calibrate(_snap(laps_done=0, fuel=80.0, energy=1.0))
     assert crew.cal == (0.83, 80.0, 1.0)
+
+
+def test_grille_energie_qui_arrive_apres(monkeypatch):
+    monkeypatch.setattr(pitmenu, "read_menu", lambda: _menu(ratio_idx=75))
+
+    class T:
+        def __init__(self, target, daemon=None):
+            self.t = target
+
+        def start(self):
+            self.t()
+
+    monkeypatch.setattr(pitmenu.threading, "Thread", T)
+    crew = pitmenu.PitCrew({})
+    crew._calibrate(_snap(laps_done=0, fuel=78.0, energy=None))  # grille : pas encore d'énergie
+    assert getattr(crew, "cal", None) is None
+    crew._calibrate(_snap(laps_done=0, fuel=77.9, energy=1.0))
+    assert crew.cal == (0.80, 77.9, 1.0)
+    # Peugeot 13/12 : 2,365 l et 3,3 % par tour -> ratio conseillé vers 0,75
+    lo, hi = crew.ratio_for(SimpleNamespace(fuel_per_lap=2.365, energy_per_lap=0.033))
+    assert 0.73 < lo < hi < 0.76
+
+
+def test_question_ratio_a_la_radio(monkeypatch):
+    import questions as q
+    from strategy import Plan
+    from telemetry import Snapshot
+
+    crew = pitmenu.PitCrew({})
+    crew.cal = (0.80, 78.0, 1.0)
+    s, p = Snapshot(), Plan()
+    s.on_track, s.energy, s.fuel, s.session = True, 0.7, 60.0, "course"
+    p.fuel_per_lap, p.energy_per_lap = 2.365, 0.033
+    monkeypatch.setattr(q, "RATIO_INFO", lambda: crew.ratio_text(s, p))
+    for phrase in [
+        "Quel est mon ratio ?",
+        "Quel est le ratio du carburant ?",
+        "Calcule mon ratio d'essence.",
+        "Moratio carburant est à 0,80.",
+    ]:
+        r = q.answer(phrase, s, p)
+        assert "ratio de 0,74" in r and "tu es à 0,80" in r, (phrase, r)
+    s.energy = None
+    assert "pas d'énergie virtuelle" in q.answer("quel ratio ?", s, p)

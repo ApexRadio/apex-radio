@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Page **« Que puis-je demander ? »** (`aide.py`, `/aide`, bouton ❓ AIDE du tableau de bord et des pages) : exemples de
+  phrases par thème (tous vérifiés compris par `tests/test_aide.py`). « Aide » à la radio donne maintenant de vrais
+  exemples. « J'ai assez pour finir ? » (sans dire « essence ») compris. À mettre dans le CHANGELOG.
 - Voiture arrêtée / hors piste dite **en virages par rapport à toi** (idée d'un joueur en stream) : « au prochain virage »,
   « dans 2 virages », « juste devant toi, avant le prochain virage », « après 2 virages », + le nom du virage s'il en a un
   (« dans 2 virages, aux Esses »), plus jamais le numéro. Sans carte apprise : comme avant. À mettre dans le CHANGELOG.

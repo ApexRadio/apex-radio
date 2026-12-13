@@ -757,8 +757,12 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if self.path.startswith("/debrief") or self.path.rstrip("/") in ("/records", "/relais"):
-                if self.path.rstrip("/") == "/relais":
+            if self.path.startswith("/debrief") or self.path.rstrip("/") in ("/records", "/relais", "/aide"):
+                if self.path.rstrip("/") == "/aide":
+                    import aide
+
+                    body = aide.page().encode()
+                elif self.path.rstrip("/") == "/relais":
                     import relais
 
                     body = relais.page().encode()

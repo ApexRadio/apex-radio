@@ -1284,12 +1284,9 @@ def _who(s: Snapshot) -> str:
 
 
 def _help(s: Snapshot) -> str:
-    return L(
-        "Demande-moi l'essence, l'énergie, les pneus, le stand, les écarts, ta position, la météo, tes chronos, "
-        "tes secteurs ou le comportement de la voiture. Je peux aussi régler le menu des stands.",
-        "Ask me about fuel, energy, tyres, pit stop, gaps, position, weather, lap times, sectors "
-        "or car handling. I can also set up the pit menu.",
-    )
+    import aide
+
+    return aide.spoken()
 
 
 def _time(s: Snapshot) -> str:
@@ -1802,6 +1799,11 @@ FIXES = [
     (r"\bprepare( moi)? le (plan|plein)( au stand)?\b", "prepare l arret au stand"),
     (r"^mes temps$", "mes temps au tour"),
     (r"^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$", "est ce que j ai assez d essence pour finir"),
+    # « j'ai assez pour finir ? » sans dire « essence » (page Aide, 13/12)
+    (
+        r"^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
+        "est ce que j ai assez d essence pour finir",
+    ),
     (r"\bpenalite d ete\b", "penalite"),
     # questions enregistrées du 04 au 06/12 (en listes : l'outil de traduction prend les paires entre parenthèses
     # pour des phrases français / anglais)

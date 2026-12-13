@@ -210,6 +210,52 @@ def _new_tyre_index(settings: list, compound: str) -> int:
     return same or dry or 0
 
 
+WHEEL_NAMES = ("FL TIRE:", "FR TIRE:", "RL TIRE:", "RR TIRE:")
+
+
+def _text(it: dict | None, idx) -> str:
+    try:
+        return str(it["settings"][idx].get("text", "")).strip()
+    except (TypeError, IndexError, KeyError):
+        return ""
+
+
+def _mismatches(new: list, check: list) -> tuple[list, dict]:
+    """Lignes importantes dont la valeur relue n'est pas celle écrite. On compare le TEXTE du choix (« Neuf Medium »),
+    pas son numéro : la liste des choix peut changer après l'écriture (jeux de pneus en ligne). La ligne TIRES
+    (tous les pneus) n'est qu'un résumé quand on règle roue par roue : on ne la compte pas si les 4 roues sont bonnes.
+    Renvoie (noms, {nom: (voulu, lu, est_une_roue)})."""
+    bad, detail = [], {}
+    for it in new:
+        pmc = it["PMC Value"]
+        if not (pmc in (FUEL, TIRES, DAMAGE) + WHEELS or "ENERGY" in (it.get("name") or "").upper()):
+            continue
+        c = _item(check, pmc)
+        if not c:
+            continue
+        want, got = _text(it, it["currentSetting"]), _text(c, c["currentSetting"])
+        same = (want.lower() == got.lower()) if (want and got) else c["currentSetting"] == it["currentSetting"]
+        if not same:
+            bad.append(it["name"])
+            detail[it["name"]] = (want, got, pmc in WHEELS)
+    wheels_ok = all(n not in bad for n in WHEEL_NAMES) and any(_item(new, w) for w in WHEELS)
+    if wheels_ok and "TIRES:" in bad:
+        bad.remove("TIRES:")
+        detail.pop("TIRES:", None)
+    return bad, detail
+
+
+def _wheels_said(names: list, lang: str = "fr") -> str:
+    fr = {"FL TIRE:": "l'avant gauche", "FR TIRE:": "l'avant droit", "RL TIRE:": "l'arrière gauche", "RR TIRE:": "l'arrière droit"}
+    en = {"FL TIRE:": "the front left", "FR TIRE:": "the front right", "RL TIRE:": "the rear left", "RR TIRE:": "the rear right"}
+    if set(names) == {"RL TIRE:", "RR TIRE:"}:
+        return "l'arrière" if lang == "fr" else "the rear"
+    if set(names) == {"FL TIRE:", "FR TIRE:"}:
+        return "l'avant" if lang == "fr" else "the front"
+    w = [(fr if lang == "fr" else en)[n] for n in names if n in fr]
+    return (" et " if lang == "fr" else " and ").join(w)
+
+
 def _plan_wheels(menu: list, wheels: tuple, compound: str, changes: list, repair) -> tuple[list, list]:
     from questions import wheels_text
 
@@ -408,14 +454,22 @@ class PitCrew:
             status, _ = _req("POST", "/rest/garage/PitMenu/loadPitMenu", new)
             time.sleep(0.4)
             check = read_menu()
-            bad = [
-                it["name"]
-                for it in new
-                if (c := _item(check, it["PMC Value"]))
-                and c["currentSetting"] != it["currentSetting"]
-                and (it["PMC Value"] in (FUEL, TIRES, DAMAGE) + WHEELS or "ENERGY" in (it.get("name") or "").upper())
-            ]
-            if bad:
+            bad, detail = _mismatches(new, check)
+            wheels_bad = [n for n in bad if n in detail and detail[n][2]]
+            if bad and detail:
+                print(f"  Menu stand : voulu / lu {[(n, d[0], d[1]) for n, d in detail.items()]}")
+            if wheels_bad and len(wheels_bad) < 4 and not [n for n in bad if n not in wheels_bad]:
+                # 13/12 : en ligne, LMU a refusé les pneus neufs sur certaines roues (plus assez de pneus neufs ?)
+                got = [n for n in WHEEL_NAMES if n not in wheels_bad]
+                self.status = L("⚠ Pneus neufs refusés sur : ", "⚠ New tyres refused on: ") + ", ".join(wheels_bad)
+                self._say(
+                    L(
+                        f"Attention, le jeu refuse les pneus neufs sur {_wheels_said(wheels_bad)}. Vérifie le menu des stands.",
+                        f"Careful, the game refuses new tyres on {_wheels_said(wheels_bad, 'en')}. Check the pit menu.",
+                    )
+                )
+                print(f"  Menu stand : pneus neufs refusés sur {wheels_bad}, pris sur {got} (statut {status})")
+            elif bad:
                 self.status = L("⚠ Menu non pris en compte : ", "⚠ Menu not applied: ") + ", ".join(bad)
                 self._say(
                     L(

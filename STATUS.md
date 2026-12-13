@@ -3,6 +3,11 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Course du 13/12 (Watkins, en ligne, P8, +5 places) : briefing disait « course de 2 minutes » (compte à rebours de la
+  grille) → le temps restant n'est cru qu'à partir de 5 min, comme need(). Menu des stands : « je n'ai pas réussi à
+  régler » sur TIRES puis RL/RR TIRE → comparaison par TEXTE du choix (la liste des choix peut changer), TIRES ignorée
+  si les 4 roues sont bonnes, journal « voulu / lu », et message précis « le jeu refuse les pneus neufs sur l'arrière ».
+  À confirmer au prochain arrêt avec pneus (journal). Records par voiture : OK (« LMP2 | Oreca 07 »).
 - **Mode pitwall** (`pitwall.py`, `ui/pitwall.html`, `/pitwall`, `/api/pitwall`, bouton PITWALL du tableau de bord, de la
   vue téléphone et des pages) : écran d'ingénieur pour un 2e écran / tablette. À gauche ta voiture (appel BOX, position,
   tour, écarts avec tendance, chronos et secteurs, essence/énergie et stratégie complète, pneus temp/usure/pression/freins,

@@ -3012,103 +3012,115 @@
   {
    "fr": "plus de pneus neufs disponibles, on garde les pneus",
    "en": "no new tyres left, keeping the tyres",
-   "ou": "pitmenu.py:222",
+   "ou": "pitmenu.py:268",
    "texte": "no quedan neumáticos nuevos, mantenemos los neumáticos"
   },
   {
    "fr": "pas de choix pneu par pneu sur cette voiture, je change les quatre",
    "en": "no tyre-by-tyre choice on this car, changing all four",
-   "ou": "pitmenu.py:226",
+   "ou": "pitmenu.py:272",
    "texte": "en este coche no se eligen los neumáticos uno a uno, cambio los cuatro"
   },
   {
    "fr": "4 pneus neufs",
    "en": "four new tyres",
-   "ou": "pitmenu.py:247",
+   "ou": "pitmenu.py:293",
    "texte": "cuatro neumáticos nuevos"
   },
   {
    "fr": "pneus neufs : {0}",
    "en": "new tyres: {0}",
-   "ou": "pitmenu.py:249",
+   "ou": "pitmenu.py:295",
    "texte": "neumáticos nuevos: {0}"
   },
   {
    "fr": "pneus neufs",
    "en": "new tyres",
-   "ou": "pitmenu.py:385",
+   "ou": "pitmenu.py:431",
    "texte": "neumáticos nuevos"
   },
   {
    "fr": "pneus pluie",
    "en": "wet tyres",
-   "ou": "pitmenu.py:386",
+   "ou": "pitmenu.py:432",
    "texte": "neumáticos de lluvia"
   },
   {
    "fr": "pneus slicks",
    "en": "slick tyres",
-   "ou": "pitmenu.py:387",
+   "ou": "pitmenu.py:433",
    "texte": "slicks"
   },
   {
    "fr": "✓ Réglé (démo) : {0}",
    "en": "✓ Set (demo): {0}",
-   "ou": "pitmenu.py:397",
+   "ou": "pitmenu.py:443",
    "texte": "✓ Ajustado (demo): {0}"
   },
   {
    "fr": "Stand réglé : {0}.",
    "en": "Pit menu set: {0}.",
-   "ou": "pitmenu.py:398",
+   "ou": "pitmenu.py:444",
    "texte": "Menú de boxes ajustado: {0}."
+  },
+  {
+   "fr": "⚠ Pneus neufs refusés sur : ",
+   "en": "⚠ New tyres refused on: ",
+   "ou": "pitmenu.py:464",
+   "texte": "⚠ Neumáticos nuevos rechazados en: "
+  },
+  {
+   "fr": "Attention, le jeu refuse les pneus neufs sur {0}. Vérifie le menu des stands.",
+   "en": "Careful, the game refuses new tyres on {0}. Check the pit menu.",
+   "ou": "pitmenu.py:466",
+   "texte": "Cuidado, el juego rechaza los neumáticos nuevos en {0}. Revisa el menú de boxes."
   },
   {
    "fr": "⚠ Menu non pris en compte : ",
    "en": "⚠ Menu not applied: ",
-   "ou": "pitmenu.py:419",
+   "ou": "pitmenu.py:473",
    "texte": "⚠ Menú no aplicado: "
   },
   {
    "fr": "Attention, je n'ai pas réussi à régler tout le menu des stands, vérifie-le.",
    "en": "Careful, I couldn't set the whole pit menu, check it.",
-   "ou": "pitmenu.py:421",
+   "ou": "pitmenu.py:475",
    "texte": "Cuidado, no he podido ajustar todo el menú de boxes, revísalo."
   },
   {
    "fr": "✓ Réglé : ",
    "en": "✓ Set: ",
-   "ou": "pitmenu.py:428",
+   "ou": "pitmenu.py:482",
    "texte": "✓ Ajustado: "
   },
   {
    "fr": "rien à changer",
    "en": "nothing to change",
-   "ou": "pitmenu.py:428",
+   "ou": "pitmenu.py:482",
    "texte": "nada que cambiar"
   },
   {
    "fr": "Stand réglé : ",
    "en": "Pit menu set: ",
-   "ou": "pitmenu.py:430",
+   "ou": "pitmenu.py:484",
    "texte": "Menú de boxes ajustado: "
   },
   {
    "fr": "Le menu des stands est déjà bon, rien à changer.",
    "en": "The pit menu is already right, nothing to change.",
-   "ou": "pitmenu.py:432",
+   "ou": "pitmenu.py:486",
    "texte": "El menú de boxes ya está bien, nada que cambiar."
   },
   {
    "fr": "⚠ Impossible de régler le menu ({0})",
    "en": "⚠ Couldn't set the menu ({0})",
-   "ou": "pitmenu.py:435",
+   "ou": "pitmenu.py:489",
    "texte": "⚠ No he podido ajustar el menú ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler le menu des stands, fais-le à la main cette fois.",
    "en": "I can't set the pit menu, do it manually this time.",
-   "ou": "pitmenu.py:438",
+   "ou": "pitmenu.py:492",
    "texte": "No puedo ajustar el menú de boxes, hazlo a mano esta vez."
   },
   {
@@ -7266,97 +7278,97 @@
   {
    "fr": "Briefing : course de {0} tours.",
    "en": "Briefing: {0}-lap race.",
-   "ou": "tactics.py:622",
+   "ou": "tactics.py:624",
    "texte": "Briefing: carrera de {0} vueltas."
   },
   {
    "fr": "Briefing : course d'une heure, environ {0} tours.",
    "en": "Briefing: one-hour race, about {0} laps.",
-   "ou": "tactics.py:624",
+   "ou": "tactics.py:626",
    "texte": "Briefing: carrera de una hora, unas {0} vueltas."
   },
   {
    "fr": "Briefing : course de {0} heures, environ {1} tours.",
    "en": "Briefing: {0}-hour race, about {1} laps.",
-   "ou": "tactics.py:627",
+   "ou": "tactics.py:629",
    "texte": "Briefing: carrera de {0} horas, unas {1} vueltas."
   },
   {
    "fr": "Briefing : course de {0} minutes, environ {1} tours.",
    "en": "Briefing: {0}-minute race, about {1} laps.",
-   "ou": "tactics.py:634",
+   "ou": "tactics.py:636",
    "texte": "Briefing: carrera de {0} minutos, unas {1} vueltas."
   },
   {
    "fr": "Pas d'arrêt nécessaire pour l'essence.",
    "en": "No fuel stop needed.",
-   "ou": "tactics.py:638",
+   "ou": "tactics.py:640",
    "texte": "No hace falta parar a repostar."
   },
   {
    "fr": "Un arrêt prévu, vers le tour {0}. Pars le réservoir plein.",
    "en": "One stop planned, around lap {0}. Start with a full tank.",
-   "ou": "tactics.py:641",
+   "ou": "tactics.py:643",
    "texte": "Una parada prevista, hacia la vuelta {0}. Sal con el depósito lleno."
   },
   {
    "fr": "{0} arrêts prévus, le premier vers le tour {1}. Pars le réservoir plein.",
    "en": "{0} stops planned, the first around lap {1}. Start with a full tank.",
-   "ou": "tactics.py:648",
+   "ou": "tactics.py:650",
    "texte": "{0} paradas previstas, la primera hacia la vuelta {1}. Sal con el depósito lleno."
   },
   {
    "fr": "Il te faut {0} % d'énergie au départ.",
    "en": "You need {0} % energy at the start.",
-   "ou": "tactics.py:656",
+   "ou": "tactics.py:658",
    "texte": "Necesitas {0} % de energía en la salida."
   },
   {
    "fr": "Il te faut {0} litres au départ.",
    "en": "You need {0} litres at the start.",
-   "ou": "tactics.py:662",
+   "ou": "tactics.py:664",
    "texte": "Necesitas {0} litros en la salida."
   },
   {
    "fr": "Briefing.",
    "en": "Briefing.",
-   "ou": "tactics.py:667",
+   "ou": "tactics.py:669",
    "texte": "Briefing."
   },
   {
    "fr": "Indique la durée de la qualif (ou le nombre de tours lancés) pour calculer l'essence.",
    "en": "Enter the qualifying length (or the number of flying laps) to work out the fuel.",
-   "ou": "tactics.py:710",
+   "ou": "tactics.py:712",
    "texte": "Indica la duración de la clasificación (o el número de vueltas lanzadas) para calcular el combustible."
   },
   {
    "fr": "{0} tour{1} lancé{1} + sortie et rentrée, × {2} L + ½ tour de marge",
    "en": "{0} flying lap{1} + out and in laps, × {2} L + ½ lap margin",
-   "ou": "tactics.py:725",
+   "ou": "tactics.py:727",
    "texte": "{0} vuelta{1?s:} lanzada{1?s:} + salida y entrada, × {2} L + ½ vuelta de margen"
   },
   {
    "fr": "Fais au moins 3 tours propres sur ce circuit pour que je mesure ta conso.",
    "en": "Do at least 3 clean laps on this track so I can measure your consumption.",
-   "ou": "tactics.py:754",
+   "ou": "tactics.py:756",
    "texte": "Haz al menos 3 vueltas limpias en este circuito para que pueda medir tu consumo."
   },
   {
    "fr": "Indique la durée de la course pour calculer l'essence de départ.",
    "en": "Enter the race length to work out the starting fuel.",
-   "ou": "tactics.py:764",
+   "ou": "tactics.py:766",
    "texte": "Introduce la duración de la carrera para calcular el combustible de salida."
   },
   {
    "fr": "{0} tours × {1} L + 1 tour de marge",
    "en": "{0} laps × {1} L + 1 lap margin",
-   "ou": "tactics.py:779",
+   "ou": "tactics.py:781",
    "texte": "{0} vueltas × {1} L + 1 vuelta de margen"
   },
   {
    "fr": " — plus que le réservoir : plein, et un arrêt sera nécessaire",
    "en": " — more than the tank: full tank, and a stop will be needed",
-   "ou": "tactics.py:781",
+   "ou": "tactics.py:783",
    "texte": " — más que el depósito: depósito lleno, y hará falta una parada"
   },
   {

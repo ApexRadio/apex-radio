@@ -611,7 +611,9 @@ class FuelBook:
         parts = []
         mins = (
             round(s.time_left / 60)
-            if (s.session == "course" and s.time_left and s.time_left >= 60 and not s.max_laps and s.game_phase < 5)
+            # 13/12 : avant le départ, LMU donne parfois le compte à rebours de la grille (« course de 2 minutes ») :
+            # comme need(), on ne croit le temps restant qu'à partir de 5 minutes
+            if (s.session == "course" and s.time_left and s.time_left >= 300 and not s.max_laps and s.game_phase < 5)
             else None
         )
         if mins is None and not s.max_laps:

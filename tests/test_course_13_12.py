@@ -43,3 +43,46 @@ def test_briefing_ignore_le_compte_a_rebours():
     t.weather = None
     out = t.briefing(s)
     assert "2 minutes" not in out and "150 minutes" in out
+
+
+def test_2e_ecriture_par_le_texte():
+    want = [_line(15, "RL TIRE:", TY, 1)]
+    # après l'écriture de TIRES, la liste de la roue arrière a changé : le n° 1 est devenu « Neuf Mouillé »
+    check = [_line(15, "RL TIRE:", ["Aucun changement", "Neuf Mouillé ", "Neuf Medium ", "INVALID"], 1)]
+    assert pitmenu._fix_by_text(want, check) == ["RL TIRE:"]
+    assert check[0]["currentSetting"] == 2
+
+
+def test_scenario_complet_pneus_pluie_evites(monkeypatch):
+    """Le jeu refait la liste de l'arrière après l'écriture : Apex réécrit par le texte, jamais de pneus pluie."""
+    import copy
+
+    import i18n
+
+    i18n.set_lang("fr")
+    fuel = {"PMC Value": 7, "name": "FUEL:", "currentSetting": 40, "settings": [{"text": f"{i}l"} for i in range(80)]}
+    base = [fuel, _line(8, "TIRES:", TY + ["Pneus mixtes"], 0)] + [_line(p, n, TY, 0) for p, n in zip(pitmenu.WHEELS, pitmenu.WHEEL_NAMES)]
+    state = {"menu": copy.deepcopy(base)}
+    shifted = ["Aucun changement", "Neuf Mouillé ", "Neuf Medium ", "INVALID"]
+
+    def req(method, path, body=None):
+        if method == "POST":
+            m = copy.deepcopy(body)
+            for it in m:  # le jeu : à l'arrière, la liste change, le numéro écrit garde sa place
+                if it["name"] in ("RL TIRE:", "RR TIRE:") and it["settings"][1]["text"] != shifted[1]:
+                    it["settings"] = [{"text": t} for t in shifted]
+            state["menu"] = m
+        return 200, None
+
+    monkeypatch.setattr(pitmenu, "_req", req)
+    monkeypatch.setattr(pitmenu, "read_menu", lambda: copy.deepcopy(state["menu"]))
+    monkeypatch.setattr(pitmenu.time, "sleep", lambda x: None)
+    said = []
+    crew = pitmenu.PitCrew({})
+    crew._say = said.append
+    crew._run(55.0, None, None, (0, 1, 2, 3), "Medium", None)
+    for it in state["menu"]:
+        if it["name"] in pitmenu.WHEEL_NAMES:
+            assert "mouill" not in it["settings"][it["currentSetting"]]["text"].lower()
+            assert "neuf medium" in it["settings"][it["currentSetting"]]["text"].lower()
+    assert not any("pas réussi" in x for x in said)

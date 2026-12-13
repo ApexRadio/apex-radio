@@ -473,6 +473,7 @@ class FuelBook:
                 # et le tour de formation : avec, 30 minutes devenaient 32 et Apex prévoyait 3 tours de trop)
                 d["race_min"] = int(round(s.time_left / 60))
                 d.pop("race_laps", None)
+            print(f"  Course : feu vert, temps restant lu {s.time_left and round(s.time_left / 60, 1)} min, tours max {s.max_laps}")
             changed = True
         if changed and time.monotonic() - self._last_save > 30:
             self._last_save = time.monotonic()

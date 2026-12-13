@@ -8,6 +8,12 @@
   régler » sur TIRES puis RL/RR TIRE → comparaison par TEXTE du choix (la liste des choix peut changer), TIRES ignorée
   si les 4 roues sont bonnes, journal « voulu / lu », et message précis « le jeu refuse les pneus neufs sur l'arrière ».
   À confirmer au prochain arrêt avec pneus (journal). Records par voiture : OK (« LMP2 | Oreca 07 »).
+  Laurent : le menu avait des PNEUS PLUIE à l'arrière (corrigé à la main). Hypothèse : après l'écriture de TIRES, LMU
+  refait la liste de chaque roue et le même numéro devient « Neuf Mouillé ». → 2e écriture par le TEXTE du choix
+  (`_fix_by_text`), et filet : jamais de pluie non demandée (remis à « Aucun changement »). Test qui reproduit.
+  Stratégie : au feu vert le jeu donnait 144 min (85 tours), damier au tour 62 (~1 h 45) : Apex a planifié 3 arrêts
+  (2 faits, 3e préparé à l'arrivée). Journal : « Course : feu vert, temps restant lu… » et « damier … min après le
+  départ » pour comprendre. Demander à Laurent la durée annoncée de la course.
 - **Mode pitwall** (`pitwall.py`, `ui/pitwall.html`, `/pitwall`, `/api/pitwall`, bouton PITWALL du tableau de bord, de la
   vue téléphone et des pages) : écran d'ingénieur pour un 2e écran / tablette. À gauche ta voiture (appel BOX, position,
   tour, écarts avec tendance, chronos et secteurs, essence/énergie et stratégie complète, pneus temp/usure/pression/freins,

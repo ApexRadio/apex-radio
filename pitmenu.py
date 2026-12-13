@@ -245,6 +245,25 @@ def _mismatches(new: list, check: list) -> tuple[list, dict]:
     return bad, detail
 
 
+def _fix_by_text(new: list, check: list) -> list:
+    """Dans le menu relu `check`, remet sur chaque ligne de pneus / essence le choix voulu, retrouvé par son texte.
+    Renvoie les noms des lignes corrigées (check est modifié sur place)."""
+    fixed = []
+    for it in new:
+        pmc = it["PMC Value"]
+        if pmc not in (FUEL, TIRES) + WHEELS:
+            continue
+        c = _item(check, pmc)
+        want = _text(it, it["currentSetting"]).lower()
+        if not c or not want or _text(c, c["currentSetting"]).lower() == want:
+            continue
+        idx = next((i for i, x in enumerate(c.get("settings") or []) if str(x.get("text", "")).strip().lower() == want), None)
+        if idx is not None:
+            c["currentSetting"] = idx
+            fixed.append(it.get("name", str(pmc)))
+    return fixed
+
+
 def _wheels_said(names: list, lang: str = "fr") -> str:
     fr = {"FL TIRE:": "l'avant gauche", "FR TIRE:": "l'avant droit", "RL TIRE:": "l'arrière gauche", "RR TIRE:": "l'arrière droit"}
     en = {"FL TIRE:": "the front left", "FR TIRE:": "the front right", "RL TIRE:": "the rear left", "RR TIRE:": "the rear right"}
@@ -455,6 +474,25 @@ class PitCrew:
             time.sleep(0.4)
             check = read_menu()
             bad, detail = _mismatches(new, check)
+            if bad:
+                # 13/12 : en ligne, après l'écriture de « TIRES », LMU refait la liste des choix de chaque roue : le même
+                # numéro désignait alors « Neuf Mouillé » à l'arrière. On réécrit les lignes fautives en cherchant le
+                # choix voulu PAR SON TEXTE dans la liste relue, puis on revérifie.
+                fixed = _fix_by_text(new, check)
+                if fixed:
+                    print(f"  Menu stand : 2e écriture par le texte du choix ({', '.join(fixed)})")
+                    status, _ = _req("POST", "/rest/garage/PitMenu/loadPitMenu", check)
+                    time.sleep(0.4)
+                    check = read_menu()
+                    bad, detail = _mismatches(new, check)
+            wet = [n for n, d in detail.items() if d[2] and "mouill" in d[1].lower() and "mouill" not in d[0].lower()]
+            if wet:
+                # jamais de pneus pluie qu'on n'a pas demandés : on remet « Aucun changement » sur ces roues
+                for it in check:
+                    if it.get("name") in wet:
+                        it["currentSetting"] = 0
+                _req("POST", "/rest/garage/PitMenu/loadPitMenu", check)
+                print(f"  Menu stand : pneus pluie non demandés sur {wet}, remis à « Aucun changement »")
             wheels_bad = [n for n in bad if n in detail and detail[n][2]]
             if bad and detail:
                 print(f"  Menu stand : voulu / lu {[(n, d[0], d[1]) for n, d in detail.items()]}")

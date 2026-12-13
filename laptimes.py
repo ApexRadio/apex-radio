@@ -111,6 +111,7 @@ class LapTimes:
         return TRACES / (re.sub(r"[^A-Za-z0-9_-]+", "_", key).strip("_") + ".json")
 
     def _load_ref(self, s: Snapshot) -> None:
+        self._migrate(s)
         key = self.key(s)
         if key == self.ref_key:
             return
@@ -168,10 +169,38 @@ class LapTimes:
             self.session_best = lap
 
     def key(self, s: Snapshot) -> str:
-        # au mouillé, records et tour de référence à part : on ne compare pas un tour sous la pluie au record du sec
+        # un record par circuit, catégorie ET voiture : une Ferrari qu'on ne conduit jamais n'est pas comparée au
+        # record fait en Toyota. Au mouillé, à part : on ne compare pas un tour sous la pluie au record du sec.
+        cls = s.car_class or "Inconnue"
+        model = (getattr(s, "car_model", "") or s.car or "").replace(" | ", " ").strip()
+        return f"{s.track} | {cls}" + (f" | {model}" if model and model != cls else "") + conditions.tag(self._wet_lap)
+
+    def _old_key(self, s: Snapshot) -> str:
+        """Clé des versions d'avant (circuit + catégorie seulement)."""
         return f"{s.track} | {s.car_class or 'Inconnue'}" + conditions.tag(self._wet_lap)
 
+    def _migrate(self, s: Snapshot) -> None:
+        """Ancien record « circuit + catégorie » : on le garde pour cette voiture seulement s'il a été fait avec elle."""
+        key, old = self.key(s), self._old_key(s)
+        if key == old or key in self.records or old not in self.records:
+            return
+        rec = self.records[old]
+        if not s.car or rec.get("car") != s.car:
+            return
+        self.records[key] = self.records.pop(old)
+        try:
+            src = self._trace_file(old)
+            if src.exists():
+                src.replace(self._trace_file(key))
+        except OSError:
+            pass
+        try:
+            self._save()
+        except OSError:
+            pass
+
     def record(self, s: Snapshot) -> dict | None:
+        self._migrate(s)
         return self.records.get(self.key(s))
 
     def _save(self) -> None:
@@ -355,10 +384,10 @@ class LapTimes:
                     tr(
                         f"Premier chrono de référence sur piste mouillée : {_say_lap(lap)}."
                         if self._wet_lap
-                        else f"Premier chrono de référence sur ce circuit : {_say_lap(lap)}.",
+                        else f"Premier chrono de référence avec cette voiture sur ce circuit : {_say_lap(lap)}.",
                         f"First wet-track reference lap: {_say_lap(lap)}."
                         if self._wet_lap
-                        else f"First reference lap on this track: {_say_lap(lap)}.",
+                        else f"First reference lap with this car on this track: {_say_lap(lap)}.",
                     ),
                     elapsed=et,
                 )

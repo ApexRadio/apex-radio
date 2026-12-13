@@ -1968,55 +1968,55 @@
   {
    "fr": "Tour idéal",
    "en": "Ideal lap",
-   "ou": "debrief.py:503",
+   "ou": "debrief.py:504",
    "texte": "Giro ideale"
   },
   {
    "fr": "pluie",
    "en": "wet",
-   "ou": "debrief.py:508",
+   "ou": "debrief.py:509",
    "texte": "pioggia"
   },
   {
    "fr": "tour idéal",
    "en": "ideal lap",
-   "ou": "debrief.py:512",
+   "ou": "debrief.py:513",
    "texte": "giro ideale"
   },
   {
    "fr": "Jeu",
    "en": "Game",
-   "ou": "debrief.py:555",
+   "ou": "debrief.py:556",
    "texte": "Gioco"
   },
   {
    "fr": "Tous les jeux",
    "en": "All games",
-   "ou": "debrief.py:557",
+   "ou": "debrief.py:558",
    "texte": "Tutti i giochi"
   },
   {
    "fr": "Pas encore de record sur ce jeu.",
    "en": "No record on this game yet.",
-   "ou": "debrief.py:559",
+   "ou": "debrief.py:560",
    "texte": "Ancora nessun record in questo gioco."
   },
   {
    "fr": "<h1>MEILLEURS TOURS</h1><p class='muted'>Ton record sur chaque circuit, par catégorie (tours valides uniquement).</p>",
    "en": "<h1>BEST LAPS</h1><p class='muted'>Your record on each track, by class (valid laps only).</p>",
-   "ou": "debrief.py:563",
+   "ou": "debrief.py:564",
    "texte": "<h1>GIRI MIGLIORI</h1><p class='muted'>Il tuo record su ogni pista, per classe (solo giri validi).</p>"
   },
   {
    "fr": "Pas encore de record : fais quelques tours valides avec Apex Radio ouvert.",
    "en": "No record yet: do a few valid laps with Apex Radio running.",
-   "ou": "debrief.py:571",
+   "ou": "debrief.py:572",
    "texte": "Nessun record ancora: fai qualche giro valido con Apex Radio attivo."
   },
   {
    "fr": "Meilleurs tours",
    "en": "Best laps",
-   "ou": "debrief.py:578",
+   "ou": "debrief.py:579",
    "texte": "Giri migliori"
   },
   {
@@ -2214,44 +2214,32 @@
   {
    "fr": "Tour invalidé{0}. Attention aux limites de piste.",
    "en": "Lap invalidated{0}. Watch the track limits.",
-   "ou": "laptimes.py:214",
+   "ou": "laptimes.py:243",
    "texte": "Giro invalidato{0}. Attenzione ai limiti della pista."
   },
   {
    "fr": "Piste mouillée : je compare tes chronos avec tes tours sous la pluie, pas avec le sec.",
    "en": "Wet track: I'm comparing your laps with your wet laps, not the dry ones.",
-   "ou": "laptimes.py:241",
+   "ou": "laptimes.py:270",
    "texte": "Pista bagnata: confronto i tuoi tempi con i giri sul bagnato, non con l'asciutto."
   },
   {
    "fr": "La piste sèche : on repart sur tes références du sec.",
    "en": "Track's drying: back to your dry references.",
-   "ou": "laptimes.py:246",
+   "ou": "laptimes.py:275",
    "texte": "La pista si asciuga: torniamo ai tuoi riferimenti sull'asciutto."
   },
   {
    "fr": "Record perso, {0}.",
    "en": "Personal best, {0}.",
-   "ou": "laptimes.py:342",
+   "ou": "laptimes.py:371",
    "texte": "Record personale, {0}."
   },
   {
    "fr": "Nouveau record perso ici ! {0}, tu gagnes {1}.",
    "en": "New personal best here! {0}, {1} quicker.",
-   "ou": "laptimes.py:344",
+   "ou": "laptimes.py:373",
    "texte": "Nuovo record personale qui! {0}, {1} più veloce."
-  },
-  {
-   "fr": "Tour invalidé, attention aux limites de piste.",
-   "en": "Lap invalidated, watch the track limits.",
-   "ou": "laptimes.py:386",
-   "texte": "Giro annullato, attento ai limiti della pista."
-  },
-  {
-   "fr": "{0}, à {1} du record.",
-   "en": "{0}, {1} off your best.",
-   "ou": "laptimes.py:393",
-   "texte": "{0}, a {1} dal tuo miglior giro."
   },
   {
    "fr": "{0} secondes",
@@ -2260,105 +2248,117 @@
    "texte": "{0} secondi"
   },
   {
+   "fr": "Tour invalidé, attention aux limites de piste.",
+   "en": "Lap invalidated, watch the track limits.",
+   "ou": "laptimes.py:415",
+   "texte": "Giro annullato, attento ai limiti della pista."
+  },
+  {
+   "fr": "{0}, à {1} du record.",
+   "en": "{0}, {1} off your best.",
+   "ou": "laptimes.py:422",
+   "texte": "{0}, a {1} dal tuo miglior giro."
+  },
+  {
    "fr": "{0} gagné{1} au secteur {2}",
    "en": "{0} gained in sector {2}",
-   "ou": "laptimes.py:417",
+   "ou": "laptimes.py:446",
    "texte": "{0} guadagnato nel settore {2}"
   },
   {
    "fr": "{0} perdu{1} au secteur {2}",
    "en": "{0} lost in sector {2}",
-   "ou": "laptimes.py:419",
+   "ou": "laptimes.py:448",
    "texte": "{0} perso nel settore {2}"
   },
   {
    "fr": "tu perds {0} dans le secteur {1}",
    "en": "you lose {0} in sector {1}",
-   "ou": "laptimes.py:432",
+   "ou": "laptimes.py:461",
    "texte": "perdi {0} nel settore {1}"
   },
   {
    "fr": "tu reprends {0} dans le {1}",
    "en": "you gain {0} in sector {1}",
-   "ou": "laptimes.py:439",
+   "ou": "laptimes.py:468",
    "texte": "guadagni {0} nel settore {1}"
   },
   {
    "fr": "Même rythme que {0}.",
    "en": "Same pace as {0}.",
-   "ou": "laptimes.py:442",
+   "ou": "laptimes.py:471",
    "texte": "Stesso passo di {0}."
   },
   {
    "fr": "Au total tu gagnes {0} au tour.",
    "en": "Overall you gain {0} a lap.",
-   "ou": "laptimes.py:444",
+   "ou": "laptimes.py:473",
    "texte": "In totale guadagni {0} al giro."
   },
   {
    "fr": "Au total tu perds {0} au tour.",
    "en": "Overall you lose {0} a lap.",
-   "ou": "laptimes.py:446",
+   "ou": "laptimes.py:475",
    "texte": "In totale perdi {0} al giro."
   },
   {
    "fr": "Sur {0}, ",
    "en": "Against {0}, ",
-   "ou": "laptimes.py:448",
+   "ou": "laptimes.py:477",
    "texte": "Nel confronto con {0}, "
   },
   {
    "fr": " et ",
    "en": " and ",
-   "ou": "laptimes.py:448",
+   "ou": "laptimes.py:477",
    "texte": " e "
   },
   {
    "fr": "both",
    "en": "ahead",
-   "ou": "laptimes.py:455",
+   "ou": "laptimes.py:484",
    "texte": "both"
   },
   {
    "fr": "la voiture devant",
    "en": "the car ahead",
-   "ou": "laptimes.py:456",
+   "ou": "laptimes.py:485",
    "texte": "la macchina davanti"
   },
   {
    "fr": "la voiture derrière",
    "en": "the car behind",
-   "ou": "laptimes.py:460",
+   "ou": "laptimes.py:489",
    "texte": "la macchina dietro"
   },
   {
    "fr": "Pas encore de record sur ce circuit dans cette catégorie.",
    "en": "No record on this track in this class yet.",
-   "ou": "laptimes.py:468",
+   "ou": "laptimes.py:497",
    "texte": "Nessun record ancora su questa pista in questa classe."
   },
   {
    "fr": "Ton record ici, c'est {0}, le {1}.",
    "en": "Your record here is {0}, set on {1}.",
-   "ou": "laptimes.py:469",
+   "ou": "laptimes.py:498",
    "texte": "Il tuo record qui è {0}, fatto il {1}."
   },
   {
    "fr": " Tu es dessus aujourd'hui.",
    "en": " You matched it today.",
-   "ou": "laptimes.py:476",
+   "ou": "laptimes.py:505",
    "texte": " Oggi l'hai eguagliato."
   },
   {
    "fr": " Aujourd'hui tu es à {0}.",
    "en": " Today you're {0} off.",
-   "ou": "laptimes.py:478",
+   "ou": "laptimes.py:507",
    "texte": " Oggi sei a {0}."
   },
   {
    "fr": " Avec tes meilleurs secteurs, le tour idéal serait {0}.",
    "en": " With your best sectors, the ideal lap would be {0}.",
-   "ou": "laptimes.py:482",
+   "ou": "laptimes.py:511",
    "texte": " Con i tuoi settori migliori, il giro ideale sarebbe {0}."
   },
   {

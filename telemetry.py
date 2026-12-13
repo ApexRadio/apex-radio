@@ -43,6 +43,7 @@ class Snapshot:
     track: str = ""
     car: str = ""
     car_class: str = ""
+    car_model: str = ""  # marque et modèle (« Ferrari 499P ») : records et tour de référence par voiture
     session: str = ""  # "course", "qualif", "essais", "warmup"
     game_phase: int = 0  # 5 = vert, 6 = FCY/SC, 7 = arrêtée, 8 = terminée (le 1er a fini)
     finish_status: int = 0  # pour TA voiture : 0 = en course, 1 = arrivée, 2 = abandon, 3 = disqualifié
@@ -454,6 +455,7 @@ class LMUSource:
         s.track = _txt(info.mTrackName)
         s.car = _txt(sc.mVehicleName)
         s.car_class = _txt(sc.mVehicleClass)
+        s.car_model = _txt(getattr(tel, "mVehicleModel", b"")) or s.car
         s.session = _session_name(info.mSession)
         s.game_phase = info.mGamePhase
         s.elapsed = info.mCurrentET

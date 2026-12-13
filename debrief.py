@@ -485,9 +485,10 @@ def records_page() -> str:
             prog.setdefault((x["track"], x.get("class", "")), []).append((x["date"][:5], x["best"], i18n.session(x["session"])))
     rows = []
     for key, r in sorted(recs.items(), key=lambda kv: kv[0].lower()):
-        track, _, cls = key.partition(" | ")
-        wet = cls.endswith(" | pluie")  # record fait sur piste mouillée (gardé à part du sec)
-        cls = cls.replace(" | pluie", "")
+        # clé « circuit | catégorie [| voiture] [| pluie] » (les anciens records n'ont pas la voiture)
+        parts = key.split(" | ")
+        track, cls = parts[0], parts[1] if len(parts) > 1 else ""
+        wet = parts[-1] == "pluie" and len(parts) > 2  # record fait sur piste mouillée (gardé à part du sec)
         if "démo" in track.lower():
             continue
         sec = r.get("sectors") or []

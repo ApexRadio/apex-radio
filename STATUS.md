@@ -2,6 +2,12 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 13/12/2026
+- Records et tour de référence **par voiture** (clé « circuit | catégorie | modèle », modèle = `mVehicleModel` de LMU) :
+  une voiture jamais conduite sur ce circuit n'est plus comparée au record fait avec une autre de la même catégorie
+  (remarque d'un joueur, Ferrari au Mans). Un ancien record « circuit | catégorie » est repris seulement s'il a été fait
+  avec la même voiture (`car` identique), avec son tour de référence. À mettre dans le CHANGELOG.
+
 ## 12/12/2026
 - Overlay **Radar** (`radar.py`, bloc « radar » des overlays), inspiré de celui de TinyPedal, demandé par des joueurs :
   vue de dessus des voitures à moins de 20/30/50 m, chacune tournée dans son vrai sens (LMU : `mOri` de chaque voiture),

@@ -3,6 +3,14 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- **Mode pitwall** (`pitwall.py`, `ui/pitwall.html`, `/pitwall`, `/api/pitwall`, bouton PITWALL du tableau de bord, de la
+  vue téléphone et des pages) : écran d'ingénieur pour un 2e écran / tablette. À gauche ta voiture (appel BOX, position,
+  tour, écarts avec tendance, chronos et secteurs, essence/énergie et stratégie complète, pneus temp/usure/pression/freins,
+  relais, dégâts, limites de piste, pénalité). Au centre la carte (toutes les voitures par catégorie, jaunes, incidents),
+  la météo à venir et la radio. À droite le classement détaillé (ma catégorie / toutes) : position générale et catégorie,
+  tours, écart au leader, intervalle, écart avec toi + tendance sur 3 tours, dernier / meilleur (violet) / rythme
+  (3 tours propres), arrêts, tours depuis l'arrêt, stands, abandon, « perd du temps ». Démo complétée (écarts, arrêts).
+  PAS TESTÉ EN JEU (les écarts viennent de mTimeBehindLeader / mLapsBehindLeader). À mettre dans le CHANGELOG.
 - Atelier setup, dernière étape (`suspension.py` → `Behavior.setup_findings()` → `Workshop.propose`) : sur les 3 derniers
   tours propres, par essieu, au moins 2 fois par tour : chocs sur les vibreurs → compression rapide −1 ; roue qui décolle
   juste après un choc (charge < 300 N) → détente rapide −1 ; suspension bloquée au même maxi et chocs en butée, sans fond

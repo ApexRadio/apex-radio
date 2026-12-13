@@ -209,6 +209,10 @@ def loop(state: State, demo: bool) -> None:
     reflap = RefLap(beh)
     from suspension import SuspLog
 
+    from pitwall import Pitwall
+
+    pitwall = Pitwall()  # mode pitwall : classement détaillé de tous les concurrents
+    state.pitwall = pitwall
     susp = SuspLog(beh)  # relevé suspension / garde au sol dans le journal + conseils amortisseurs rapides / butées
     beh.susp = susp
     questions.REFLAP = reflap
@@ -504,6 +508,7 @@ def loop(state: State, demo: bool) -> None:
     while True:
         try:
             snap = source.read()
+            pitwall.feed(snap)
             damage.update(snap, say)
             plan = eng.update(snap)
             relay.update(snap, plan, say)
@@ -837,6 +842,10 @@ def make_handler(state: State):
                 body, ctype = json.dumps(ov.ui() if ov else {}).encode(), "application/json"
             elif self.path.startswith("/api/ov"):
                 body, ctype = json.dumps(ov_data(state), default=lambda o: None).encode(), "application/json"
+            elif self.path.startswith("/api/pitwall"):
+                pw = getattr(state, "pitwall", None)
+                data = pw.ui(state.snap) if pw is not None and getattr(state, "snap", None) is not None else {"classes": []}
+                body, ctype = json.dumps(data, default=lambda o: None).encode(), "application/json"
             elif self.path.startswith("/api/state"):
                 with state.lock:
                     body = state.payload
@@ -864,6 +873,8 @@ def make_handler(state: State):
                 body, ctype = json.dumps(data).encode(), "application/json"
             elif self.path.split("?")[0].rstrip("/") == "/overlay":  # overlay OBS pour les streamers (fond transparent)
                 body, ctype = (HERE / "ui" / "overlay.html").read_bytes(), "text/html; charset=utf-8"
+            elif self.path.rstrip("/") == "/pitwall":  # écran de l'ingénieur (2e écran, tablette)
+                body, ctype = (HERE / "ui" / "pitwall.html").read_bytes(), "text/html; charset=utf-8"
             elif self.path.rstrip("/") in ("/tel", "/phone"):
                 body, ctype = (HERE / "ui" / "tel.html").read_bytes(), "text/html; charset=utf-8"
             elif self.path in ("/", "/index.html"):

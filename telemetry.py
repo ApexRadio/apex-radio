@@ -563,6 +563,13 @@ class LMUSource:
                     "name": _txt(v.mDriverName),
                     "dnf": int(v.mFinishStatus) in (2, 3),  # abandon / disqualifié
                     "laps": v.mTotalLaps + ((v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0),
+                    # mode pitwall : classement détaillé
+                    "car": _txt(v.mVehicleName),
+                    "stops": int(v.mNumPitstops),
+                    "last": v.mLastLapTime if v.mLastLapTime > 0 else None,
+                    "sec": split_sectors(v.mLastSector1, v.mLastSector2, v.mLastLapTime),
+                    "tbl": float(v.mTimeBehindLeader),
+                    "lbl": int(v.mLapsBehindLeader),
                 }
             )
         s.session_code = info.mSession
@@ -1037,8 +1044,19 @@ class DemoSource:
                     "off": off,
                     "best": self.LAP if cls == "Hypercar" else self.LAP * 1.1,
                     "name": f"Pilote {i + 1}",
+                    "car": f"{cls} #{10 + i}",
+                    "laps": tot,
+                    "stops": int(tot // 14),
+                    "last": self.LAP / spd * (1.0 + 0.004 * ((int(tot) * 7 + i) % 5)),
                 }
             )
+        # démo : classement du mode pitwall (places, écarts au leader, tours de retard)
+        s.cars[0].update({"laps": my_total, "stops": self.stops, "last": s.last_lap, "car": "Hypercar #1"})
+        lead = max(c["laps"] for c in s.cars)
+        for k, c in enumerate(sorted(s.cars, key=lambda c: -c["laps"])):
+            c["p"] = k + 1
+            c["lbl"] = int(lead - c["laps"])
+            c["tbl"] = round(((lead - c["laps"]) % 1) * self.LAP, 3)
         # démo : données pour les alertes
         s.session_code, s.track_len, s.driver = 10, 5200.0, "Toi"
         s.tl_per_penalty = 4

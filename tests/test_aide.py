@@ -19,6 +19,8 @@ def _understood(text: str) -> bool:
         return True
     if any(re.search(p, t) for p in (q.STRAT_AUTO, q.STRAT_SAVE, q.STRAT_PUSH, q.STRAT_N)):
         return True
+    if re.search(r"ratio|\btrafic\b", t):  # ratio d'essence et trafic : traités en tête de answer()
+        return True
     return q._wanted_place(t) is not None  # « où est P5 ? », « à combien est P3 ? »
 
 

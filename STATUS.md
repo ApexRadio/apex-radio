@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Journal d'un joueur (Seïïf, Valkyrie, en ligne, 1.5.4) : « mets le ratio à 0,96 et 100 % de VE » (`ratio_command`,
+  `RATIO_SET`, `PitCrew.ratio_force`), EV mal entendu (« mais levé à 100 % », « mon nevet »), « mets-moi le plan » = plein,
+  « A nul » = annule, « il y a du trafic ? » (`Traffic.info`), « Pneus mixtes » n'est plus pris pour un train de pneus.
 - Course test 13/12 soir (Peugeot 9X8, Watkins, 15 min, victoire) : bouton radio OK avec joyin. Corrigé : briefing avec la durée
   de la course précédente (144 min) -> correction au feu vert ; « damier » écrit 30 fois ; menu des stands tenté après le
   damier ; calibration du ratio ratée sur la grille (énergie pas encore donnée) ; « quel est mon ratio ? » (`RATIO_INFO`).

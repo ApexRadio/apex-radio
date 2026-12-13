@@ -1451,7 +1451,7 @@ def race_fuel_command(t: str, s: Snapshot) -> str | None:
 
 CANCEL_SET = None  # fonction(quoi: "tout" | "pneus" | "essence") : on oublie les ordres du pilote ; renvoie True si le menu est re-réglé
 CANCEL = (
-    r"^(bon |non |euh |ok )?(annule|annuler|annulez|annulation|laisse tomber|laisse beton|oublie|on oublie|oublie ca|"
+    r"^(bon |non |euh |ok )?(annule|annuler|annulez|annulation|a nul|laisse tomber|laisse beton|oublie|on oublie|oublie ca|"
     r"on annule|je (veux )?annule\w*|tu peux annuler|cancel|cancel that|cancel it|forget it|never mind|nevermind|scrap that)\b"
 )
 
@@ -1496,6 +1496,8 @@ def fuel_command(t: str) -> str | None:
 
 
 RATIO_INFO = None  # fonction() -> texte : le « fuel ratio » conseillé (Hypercars, GT3)
+RATIO_SET = None  # fonction(ratio, appliquer) -> bool : « mets le ratio à 0,96 » pour le prochain arrêt
+TRAFFIC_INFO = None  # fonction() -> texte : voitures plus lentes devant
 AMOUNT_SET = None  # fonction(litres_total|None, energie 0..1|None) : quantité voulue au prochain arrêt
 COMPOUND_SET = None  # fonction("Wet" | "dry") : type de pneus voulu au prochain arrêt
 
@@ -1585,8 +1587,14 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
         return None
     energy = litres = None
     # (le « % » disparaît dans le texte nettoyé : « énergie à 100 % » devient « energie a 100 »)
-    m = re.search(rf"\b(energie|energy|ve|ev|nrg|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t) or re.search(
-        rf"\b{_NUM}\s*(pour ?cent|percent)?\s*(d |de |en |of )?(energie|energy|ve|ev|nrg)\b", t
+    m = (
+        re.search(rf"\b(energie|energy|ve|ev|nrg|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t)
+        or re.search(
+            # « mets l'EV à 100 % » entendu « mais levé à 100 % », « mais mon nevet à 100 % » (13/12, Whisper)
+            rf"\b(mets|met|mais|mettre)( moi)? (l |le |la |mon |ma )?(leve|nevet|neve|eve|l ev|l eve)\b(?: a| sur)? {_NUM}\b",
+            t,
+        )
+        or re.search(rf"\b{_NUM}\s*(pour ?cent|percent)?\s*(d |de |en |of )?(energie|energy|ve|ev|nrg)\b", t)
     )
     if m:
         v = float(next(g for g in m.groups() if g and re.match(r"^\d", g)).replace(",", "."))
@@ -1596,7 +1604,7 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
     ) and re.search(
         # « mets-moi le plein », « tu peux me mettre le plein », « le plein en EV », « plein d'énergie »… (13/12, stream)
         r"\b(fais|fait|faites|faire|mets|met|mettre|mettez|remets|remet|on fait|on met)( moi| nous| me| lui)? (le|un) plein\b|"
-        r"^(bon |ok |allez )?(le |un )?plein\b|\bplein complet\b|\ble plein (s il|stp|merci|en|d|de)\b|"
+        r"^(bon |ok |allez )?(le |un )?plein\b|\bplein complet\b|^(mets|met)( moi)? le plan\b|\ble plein (s il|stp|merci|en|d|de)\b|"
         r"\bplein (d |de |en )(energie|energy|ev|ve|nrg|essence)\b|\b(full tank|fill (it|her) up|fill up|full energy)\b|"
         r"\b(energie|energy|ev|ve|nrg) (au max|a fond|pleine|full|au maximum|a 100)\b",
         t,
@@ -1697,7 +1705,7 @@ def parse_wheels(t: str):
         r"\b(pas|aucun|sans) (de |d |les |le )?(changement de )?(pneus?|gommes?)\b|"
         r"\bne (change|changez|changer|touche|touchez) (pas|rien)\b.*\bpneu|keep (the )?tyres|no (new )?tyres|"
         # « annule le changement des pneus » = on ne change pas les pneus (et pas « reviens à ton plan »)
-        r"\b(annule\w*|annulez|annulation|enleve|enlever|retire|retirer|supprime\w*|oublie)\b.*\b(pneus?|gommes?)\b|"
+        r"\b(annule\w*|annulez|annulation|a nul|enleve|enlever|retire|retirer|supprime\w*|oublie)\b.*\b(pneus?|gommes?)\b|"
         r"\bcancel\w*\b.*\b(tyres?|tires?)\b|\bno (tyre|tire) change",
         t,
     ):
@@ -2000,6 +2008,28 @@ def _log_unclear(raw: str, t: str) -> None:
         pass
 
 
+def ratio_command(t: str, s=None, p=None) -> str | None:
+    """« mets le ratio à 0,96 » (et « … et 100 % de VE ») : ratio d'essence voulu au prochain arrêt."""
+    m = re.search(r"ratio\D{0,30}?\b([01])(?: virgule | |[.,])(\d{1,2})\b", t)
+    if not m or re.search(r"^(quel|combien|est ce|c est quoi)|\b(est|etait|il est) (a|de)\b", t):
+        return None
+    v = int(m.group(1)) + int(m.group(2)) / (10 ** len(m.group(2)))
+    if not 0.05 <= v <= 1.2:
+        return None
+    if RATIO_SET is None:
+        return L("Je ne peux pas changer le menu des stands pour l'instant.", "I can't change the pit menu right now.")
+    rest = t[: m.start()] + " " + t[m.end() :]
+    menu = RATIO_SET(v, False)  # le menu est réglé une fois, avec l'énergie si elle est demandée aussi
+    other = amount_command(rest, s) if re.search(r"\b(ve|ev|nrg|energie|energy|plein|\d+)\b", rest) else None
+    if not other:
+        menu = RATIO_SET(v, True)
+    vs = f"{v:.2f}"
+    out = L(f"C'est noté, ratio d'essence à {vs.replace('.', ',')} au prochain arrêt.", f"Copy, fuel ratio {vs} at the next stop.")
+    if other:
+        return out + " " + other.replace(L("C'est noté, ", "Copy, "), L("Et ", "And "))
+    return out + (L(" Je corrige le menu des stands.", " Updating the pit menu.") if menu else "")
+
+
 def answer(text: str, s: Snapshot, p: Plan) -> str:
     global LAST_TEXT
     text = i18n.understand(text)  # autres langues : leurs tournures deviennent la question française
@@ -2041,8 +2071,14 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     LAST_TEXT = t
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
-    if RATIO_INFO and re.search(r"ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
-        return RATIO_INFO()  # « quel est mon ratio ? », « calcule mon ratio d'essence » (13/12)
+    if TRAFFIC_INFO and re.search(r"\b(trafic|traffic|bouchon)\b", t):
+        return TRAFFIC_INFO()  # « il y a beaucoup de trafic ? » (13/12, joueur)
+    if re.search(r"ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
+        r = ratio_command(t, s, p)
+        if r:
+            return r
+        if RATIO_INFO:
+            return RATIO_INFO()  # « quel est mon ratio ? », « calcule mon ratio d'essence » (13/12)
     st = strategy_command(t, s, p)
     if st:
         return st

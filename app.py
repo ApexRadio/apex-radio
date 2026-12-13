@@ -348,6 +348,14 @@ def loop(state: State, demo: bool) -> None:
 
     questions.AMOUNT_SET = set_amount
 
+    def set_ratio(ratio: float, apply: bool = True) -> bool:
+        """« mets le ratio à 0,96 » : ratio d'essence voulu au prochain arrêt (le pilote décide)."""
+        crew.ratio_force = (state.snap.pit_stops, ratio) if state.snap is not None else None
+        return apply_now() if apply else True
+
+    questions.RATIO_SET = set_ratio
+    questions.TRAFFIC_INFO = lambda: traffic.info(state.snap)
+
     def set_compound(kind: str) -> bool:
         """« mets les pneus pluie » / « sors les slicks » : valable pour le prochain arrêt."""
         crew.compound_for = eng.compound_order = (state.snap.pit_stops, kind) if state.snap is not None else None

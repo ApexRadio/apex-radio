@@ -24,6 +24,8 @@ def sections() -> list:
                 L("Il me manque combien pour finir ?", "How much do I need to finish?"),
                 L("Mon énergie ?", "My energy?"),
                 L("Combien d'essence pour la course ?", "How much fuel for the race?"),
+                L("Quel est mon ratio ? (Hypercar, GT3)", "What's my ratio? (Hypercar, GT3)"),
+                L("Mets le ratio à 0,96", "Set the ratio to 0.96"),
             ],
         ),
         (
@@ -82,6 +84,7 @@ def sections() -> list:
                 L("Les écarts", "The gaps"),
                 L("Il remonte, derrière ?", "Is the car behind catching me?"),
                 L("Qui est devant ?", "Who's ahead?"),
+                L("Il y a du trafic ?", "Any traffic?"),
                 L("Où est P5 ?", "Where is P5?"),
                 L("À combien est P3 ?", "How far is P3?"),
                 L("Qui mène ma catégorie ?", "Who's leading my class?"),

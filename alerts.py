@@ -317,6 +317,29 @@ class Traffic:
                 return t, ps % 1
         return None
 
+    def info(self, s=None) -> str:
+        """« Il y a beaucoup de trafic ? » : les voitures plus lentes devant, dans les 20 prochaines secondes."""
+        t, slow = getattr(self, "slow_now", (None, []))
+        if t is None or time.monotonic() - t > 5:
+            return L(
+                "Je n'ai pas de trafic à te signaler pour l'instant.",
+                "Nothing to report on traffic right now.",
+            )
+        if not slow:
+            return L(
+                "Pas de voiture plus lente devant dans les 20 prochaines secondes, la piste est libre.",
+                "No slower car ahead in the next 20 seconds, clear track.",
+            )
+        g, name = slow[0]
+        secs = max(1, int(round(g)))
+        first = L(f"Prochaine voiture plus lente : une {name}, à {secs} secondes.", f"Next slower car: a {name}, {secs} seconds ahead.")
+        if len(slow) == 1:
+            return first + L(" C'est la seule dans les 20 prochaines secondes.", " The only one in the next 20 seconds.")
+        return first + L(
+            f" {len(slow)} voitures plus lentes dans les 20 prochaines secondes.",
+            f" {len(slow)} slower cars in the next 20 seconds.",
+        )
+
     def _slower_ahead(self, s, me, pace, mine, speed, now, say) -> None:
         """Catégorie plus lente devant : on prévient où tu vas la rattraper, pour anticiper le dépassement.
         Une seule annonce à la fois (la plus proche), pas plus d'une fois toutes les 2 minutes par voiture."""
@@ -343,6 +366,7 @@ class Traffic:
             if gap < 20:  # au-delà, trop loin pour estimer
                 slow.append((gap, prev, c, key))
         slow.sort(key=lambda x: x[0])
+        self.slow_now = (now, [(g, class_name(c["cls"])) for g, _, c, _ in slow])  # pour « il y a du trafic ? »
         import annonces
 
         if not annonces.get("trafic", True):

@@ -135,19 +135,19 @@ def plan_menu(
                 idx, v = min(ok, key=lambda o: o[1]) if ok else max(opts, key=lambda o: o[1])
                 changes.append(L(f"énergie à {v:.0f} %", f"energy to {v:.0f} %"))
             ve["currentSetting"] = idx
-            ri = ratio_item(menu) if ratio and fuel_total != 0 else None
-            ropts = [(i, _num(x.get("text"))) for i, x in enumerate((ri or {}).get("settings", []))]
-            ropts = [(i, v) for i, v in ropts if v is not None]
-            if ropts:
-                lo, hi = ratio
-                # le plus grand ratio qui reste sous la marge maxi, sinon le plus petit au-dessus de la marge mini
-                ok = [o for o in ropts if lo - 1e-6 <= o[1] <= hi + 1e-6]
-                up = [o for o in ropts if o[1] >= lo - 1e-6]
-                ridx, rv = max(ok, key=lambda o: o[1]) if ok else min(up, key=lambda o: o[1]) if up else max(ropts, key=lambda o: o[1])
-                if ri["currentSetting"] != ridx:
-                    ri["currentSetting"] = ridx
-                    rs = f"{rv:.2f}"
-                    changes.append(L(f"ratio d'essence à {rs.replace('.', ',')}", f"fuel ratio to {rs}"))
+    ri = ratio_item(menu) if ratio and ve and fuel_total != 0 else None
+    ropts = [(i, _num(x.get("text"))) for i, x in enumerate((ri or {}).get("settings", []))]
+    ropts = [(i, v) for i, v in ropts if v is not None]
+    if ropts:
+        lo, hi = ratio
+        # le plus grand ratio qui reste sous la marge maxi, sinon le plus petit au-dessus de la marge mini
+        ok = [o for o in ropts if lo - 1e-6 <= o[1] <= hi + 1e-6]
+        up = [o for o in ropts if o[1] >= lo - 1e-6]
+        ridx, rv = max(ok, key=lambda o: o[1]) if ok else min(up, key=lambda o: o[1]) if up else max(ropts, key=lambda o: o[1])
+        if ri["currentSetting"] != ridx:
+            ri["currentSetting"] = ridx
+            rs = f"{rv:.2f}"
+            changes.append(L(f"ratio d'essence à {rs.replace('.', ',')}", f"fuel ratio to {rs}"))
     if it and fuel_total == 0:  # le pilote a dit « pas d'essence » : niveau le plus bas = on n'ajoute rien
         opts = [(i, _liters(s.get("text"))) for i, s in enumerate(it["settings"])]
         opts = [(i, l) for i, l in opts if l is not None]
@@ -174,8 +174,8 @@ def plan_menu(
             cur = (compound or "").strip().lower()
             for i, s in enumerate(it["settings"]):
                 t, typ = s.get("text", ""), (s.get("type") or "")
-                if i == 0 or s.get("isUsed") or "INVALID" in t.upper():
-                    continue
+                if i == 0 or s.get("isUsed") or "INVALID" in t.upper() or "mixte" in t.lower():
+                    continue  # « Pneus mixtes » : simple résumé quand les roues diffèrent, pas un train de pneus
                 if want == "Wet" and typ == "Wet":
                     idx = i
                     break
@@ -190,7 +190,11 @@ def plan_menu(
                     (
                         i
                         for i, s in enumerate(it["settings"])
-                        if i and not s.get("isUsed") and s.get("type") != "Wet" and "INVALID" not in s.get("text", "").upper()
+                        if i
+                        and not s.get("isUsed")
+                        and s.get("type") != "Wet"
+                        and "INVALID" not in s.get("text", "").upper()
+                        and "mixte" not in s.get("text", "").lower()
                     ),
                     0,
                 )
@@ -373,6 +377,7 @@ class PitCrew:
         self.tyres_for = None  # (n° d'arrêt, roues) : « change juste les deux avant »
         self.amount_for = None  # (n° d'arrêt, litres|None, énergie|None) : « énergie à 100 % »
         self.compound_for = None  # (n° d'arrêt, "Wet"|"dry") : « mets les pneus pluie »
+        self.ratio_force = None  # (n° d'arrêt, ratio) : « mets le ratio à 0,96 »
         self.status = ""  # pour le tableau de bord
         self.busy = False
         self.say = None

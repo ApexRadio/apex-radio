@@ -69,7 +69,7 @@ def _energy_item(menu: list):
     )
 
 
-RATIO_MARGIN = 0.06  # l'essence doit durer 6 % de plus que l'énergie : panne sèche = voiture arrêtée
+RATIO_LAPS = (0.2, 0.5)  # marge d'essence sur un plein d'énergie, en tours : au moins 0,2, au plus 0,5 (retour joueur)
 
 
 def ratio_item(menu: list):
@@ -81,14 +81,21 @@ def _num(text) -> float | None:
     return float(m.group(1).replace(",", ".")) if m else None
 
 
-def ratio_target(cur: float | None, f0: float | None, e0: float | None, fpl: float | None, epl: float | None) -> float | None:
-    """« Fuel ratio » idéal (Hypercars, GT3). L'essence mise au stand est proportionnelle à ratio × énergie :
-    au départ du relais on avait f0 litres pour e0 d'énergie (0..1) avec le ratio `cur`. On vise un ratio pour que
-    l'essence dure RATIO_MARGIN de plus que l'énergie, avec la conso mesurée (fpl litres et epl d'énergie par tour)."""
+def ratio_target(cur, f0, e0, fpl, epl) -> tuple[float, float] | None:
+    """« Fuel ratio » visé (Hypercars, GT3), en (mini, maxi). L'essence mise au stand est proportionnelle à
+    ratio × énergie : au départ du relais on avait f0 litres pour e0 d'énergie (0..1) avec le ratio `cur`.
+    Sur un plein d'énergie (100 %), l'essence doit durer entre 0,2 et 0,5 tour de plus que l'énergie,
+    avec la conso mesurée (fpl litres et epl d'énergie par tour)."""
     if not (cur and f0 and e0 and fpl and epl) or min(cur, f0, e0, fpl, epl) <= 0:
         return None
-    r = cur * (e0 / epl) / (f0 / fpl) * (1 + RATIO_MARGIN)
-    return r if 0.05 <= r <= 1.2 else None
+    per_ratio = f0 / (cur * e0)  # litres pour un plein d'énergie avec un ratio de 1
+    lo, hi = ((1 / epl + m) * fpl / per_ratio for m in RATIO_LAPS)
+    return (lo, hi) if 0.05 <= lo <= 1.2 else None
+
+
+def ratio_laps(r: float, f0, e0, cur, fpl, epl) -> float:
+    """Marge (en tours) sur un plein d'énergie avec le ratio r."""
+    return r * f0 / (cur * e0) / fpl - 1 / epl
 
 
 def plan_menu(
@@ -99,7 +106,7 @@ def plan_menu(
     repair,
     energy_total: float | None = None,
     energy_now: float | None = None,
-    ratio: float | None = None,
+    ratio: tuple[float, float] | None = None,
 ) -> tuple[list, list]:
     """repair : None = on ne touche pas, False = « Ne pas réparer », "body" = carrosserie, "all" = tout réparer."""
     """Retourne (menu modifié, liste de ce qui change en clair). tyres : None/"keep"/"same"/"Wet"/"dry".
@@ -131,8 +138,11 @@ def plan_menu(
             ropts = [(i, _num(x.get("text"))) for i, x in enumerate((ri or {}).get("settings", []))]
             ropts = [(i, v) for i, v in ropts if v is not None]
             if ropts:
-                ok = [o for o in ropts if o[1] >= ratio - 1e-6]  # arrondi vers le haut : jamais moins d'essence
-                ridx, rv = min(ok, key=lambda o: o[1]) if ok else max(ropts, key=lambda o: o[1])
+                lo, hi = ratio
+                # le plus grand ratio qui reste sous la marge maxi, sinon le plus petit au-dessus de la marge mini
+                ok = [o for o in ropts if lo - 1e-6 <= o[1] <= hi + 1e-6]
+                up = [o for o in ropts if o[1] >= lo - 1e-6]
+                ridx, rv = max(ok, key=lambda o: o[1]) if ok else min(up, key=lambda o: o[1]) if up else max(ropts, key=lambda o: o[1])
                 if ri["currentSetting"] != ridx:
                     ri["currentSetting"] = ridx
                     rs = f"{rv:.2f}"
@@ -448,7 +458,7 @@ class PitCrew:
 
         threading.Thread(target=read, daemon=True).start()
 
-    def ratio_for(self, p) -> float | None:
+    def ratio_for(self, p) -> tuple[float, float] | None:
         cal = getattr(self, "cal", None)
         if not cal or self.cfg.get("no_fuel_ratio"):
             return None

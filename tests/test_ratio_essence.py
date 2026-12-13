@@ -18,28 +18,36 @@ def _menu(ratio_idx=78):
     ]
 
 
-def test_ratio_cible_essence_dure_un_peu_plus_que_l_energie():
-    # relais : 83 l pour 100 % avec ratio 0,83 ; 2,5 l et 3 % par tour -> essence 33,2 tours, énergie 33,3 tours
-    r = pitmenu.ratio_target(0.83, 83.0, 1.0, 2.5, 0.03)
-    assert abs(r - 0.83 * (1 / 0.03) / (83 / 2.5) * 1.06) < 1e-9
-    assert 0.87 < r < 0.89
+def test_ratio_cible_marge_en_tours():
+    # relais : 83 l pour 100 % avec ratio 0,83 ; 2,5 l et 3 % par tour -> énergie 33,3 tours
+    lo, hi = pitmenu.ratio_target(0.83, 83.0, 1.0, 2.5, 0.03)
+    assert abs(pitmenu.ratio_laps(lo, 83.0, 1.0, 0.83, 2.5, 0.03) - 0.2) < 1e-9
+    assert abs(pitmenu.ratio_laps(hi, 83.0, 1.0, 0.83, 2.5, 0.03) - 0.5) < 1e-9
     # beaucoup trop d'essence (ratio 1,0 pour une voiture qui n'en brûle que 2 l/tour) : on baisse
-    assert pitmenu.ratio_target(1.0, 100.0, 1.0, 2.0, 0.03) < 0.75
+    assert pitmenu.ratio_target(1.0, 100.0, 1.0, 2.0, 0.03)[1] < 0.7
     assert pitmenu.ratio_target(None, 83, 1, 2.5, 0.03) is None
     assert pitmenu.ratio_target(0.8, 83, 1, None, 0.03) is None
 
 
-def test_menu_arrondi_vers_le_haut_et_annonce():
-    new, changes = pitmenu.plan_menu(_menu(), 80.0, None, "Medium", None, energy_total=0.9, energy_now=0.1, ratio=0.873)
+def test_menu_reste_sous_un_demi_tour_et_annonce():
+    cible = pitmenu.ratio_target(0.83, 83.0, 1.0, 2.5, 0.03)
+    new, changes = pitmenu.plan_menu(_menu(), 80.0, None, "Medium", None, energy_total=0.9, energy_now=0.1, ratio=cible)
     ri = pitmenu.ratio_item(new)
-    assert ri["settings"][ri["currentSetting"]]["text"] == "0.88"
+    r = float(ri["settings"][ri["currentSetting"]]["text"])
+    assert r == 0.84 and 0.2 <= pitmenu.ratio_laps(r, 83.0, 1.0, 0.83, 2.5, 0.03) <= 0.5
     assert any("ratio" in c for c in changes)
 
 
+def test_cran_trop_gros_on_prend_le_plus_petit_au_dessus_du_mini():
+    new, _ = pitmenu.plan_menu(_menu(), 80.0, None, "Medium", None, energy_total=0.9, energy_now=0.1, ratio=(0.871, 0.878))
+    ri = pitmenu.ratio_item(new)
+    assert ri["settings"][ri["currentSetting"]]["text"] == "0.88"
+
+
 def test_ratio_deja_bon_rien_a_dire_et_pas_de_ratio_sans_essence():
-    _, changes = pitmenu.plan_menu(_menu(ratio_idx=83), 80.0, None, "Medium", None, energy_total=0.9, energy_now=0.1, ratio=0.88)
+    _, changes = pitmenu.plan_menu(_menu(ratio_idx=79), 80.0, None, "Medium", None, energy_total=0.9, energy_now=0.1, ratio=(0.838, 0.846))
     assert not any("ratio" in c for c in changes)
-    new, _ = pitmenu.plan_menu(_menu(), 0, None, "Medium", None, energy_total=None, energy_now=0.5, ratio=0.95)
+    new, _ = pitmenu.plan_menu(_menu(), 0, None, "Medium", None, energy_total=None, energy_now=0.5, ratio=(0.9, 0.95))
     assert pitmenu.ratio_item(new)["currentSetting"] == 78  # « pas d'essence » : on ne touche pas au ratio
 
 
@@ -71,7 +79,7 @@ def test_calibration_seulement_si_le_plein_a_ete_fait(monkeypatch):
     crew._calibrate(_snap(fuel=84.0, energy=1.0))  # repart avec le plein
     assert crew.cal == (0.85, 84.0, 1.0)
     p = SimpleNamespace(fuel_per_lap=2.5, energy_per_lap=0.03)
-    assert abs(crew.ratio_for(p) - pitmenu.ratio_target(0.85, 84.0, 1.0, 2.5, 0.03)) < 1e-9
+    assert crew.ratio_for(p) == pitmenu.ratio_target(0.85, 84.0, 1.0, 2.5, 0.03)
     crew._calibrate(_snap(car="#8"))  # autre voiture : on oublie
     assert crew.cal is None
 

@@ -1497,6 +1497,84 @@ def fuel_command(t: str) -> str | None:
 
 AMOUNT_SET = None  # fonction(litres_total|None, energie 0..1|None) : quantité voulue au prochain arrêt
 COMPOUND_SET = None  # fonction("Wet" | "dry") : type de pneus voulu au prochain arrêt
+
+# ------------------------------------------------------------ stratégie à la voix (13/12)
+_STOPS_NUM = {"zero": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "one": 1, "two": 2, "three": 3, "four": 4}
+STRAT_AUTO = r"strategie (auto|automatique)|choisis (toi|la strategie)|c est toi qui choisis|you (choose|decide)|auto strategy"
+STRAT_SAVE = (
+    r"\bon economise\b|mode economie|economie d essence|un arret de moins|lift and coast|on vise moins d arrets"
+    r"|\bsave fuel\b|fuel sav(e|ing) mode|one (stop less|less stop)"
+)
+STRAT_PUSH = (
+    r"pas d economie|plus d economie|on pousse\b|on attaque\b|a fond tout le temps|un arret de plus|arrete d economiser"
+    r"|no fuel sav|stop saving|\bpush\b|flat out|one more stop|extra stop"
+)
+STRAT_N = r"\b(on fait|on part sur|on vise|on reste sur|fais|faisons|go for|we do|let s do|make)\s+(\d|zero|une?|deux|trois|quatre|cinq|one|two|three|four)\s+(arrets?|stops?)\b"
+
+
+def strategy_command(t: str, s, p) -> str | None:
+    """« on économise », « on pousse », « on fait 2 arrêts », « stratégie automatique » : réglé sur l'ingénieur.
+    Avant, Apex choisissait seul de viser un arrêt de moins ; le pilote peut maintenant le décider à la radio."""
+    eng = ENG
+    if eng is None:
+        return None
+    mode = None
+    if re.search(STRAT_AUTO, t):
+        eng.save_mode = None
+        return L("C'est noté, je choisis la stratégie moi-même.", "Copy, I'll choose the strategy myself.")
+    m = None if re.search(STRAT_SAVE + "|" + STRAT_PUSH, t) else re.search(STRAT_N, t)
+    stops = p.stops_needed if p is not None and getattr(p, "ready", False) else None
+    if m:
+        n = int(m.group(2)) if m.group(2).isdigit() else _STOPS_NUM.get(m.group(2), None)
+        if n is None or stops is None:
+            return L("Je n'ai pas encore assez de tours pour la stratégie.", "Not enough laps yet for the strategy.")
+        if n == stops:
+            return L(f"C'est déjà le plan : {n} arrêt{'s' if n > 1 else ''}.", f"That's already the plan: {n} stop{'s' if n != 1 else ''}.")
+        mode = n < stops
+        if n < stops - 1 or (n > stops + (1 if getattr(p, "fewer_stops", False) else 0)):
+            return L(
+                f"{n} arrêt{'s' if n > 1 else ''}, ce n'est pas possible : le plan est à {stops}.",
+                f"{n} stop{'s' if n != 1 else ''} isn't possible: the plan is {stops}.",
+            )
+    elif re.search(STRAT_SAVE, t):
+        mode = True
+    elif re.search(STRAT_PUSH, t):
+        mode = False
+    else:
+        return None
+    if stops is None:
+        eng.save_mode = mode
+        return L("C'est noté, j'en tiens compte dès que j'ai la conso.", "Copy, I'll use it as soon as I have the fuel usage.")
+    import strategy as _st
+
+    if mode:
+        if getattr(p, "fewer_stops", False):
+            eng.save_mode = True
+            return L(
+                f"On vise déjà {stops} arrêt{'s' if stops > 1 else ''} : économise {_st.save_txt(p.save_per_lap or 0.1)} litre par tour.",
+                f"We're already going for {stops} stop{'s' if stops != 1 else ''}: save {_st.save_txt(p.save_per_lap or 0.1)} litres a lap.",
+            )
+        if p.save_per_lap:
+            eng.save_mode = True
+            k = stops - 1
+            return L(
+                f"C'est noté, on vise {k} arrêt{'s' if k > 1 else ''} : économise {_st.save_txt(p.save_per_lap)} litre par tour, "
+                "je fais le plein à chaque arrêt.",
+                f"Copy, we go for {k} stop{'s' if k != 1 else ''}: save {_st.save_txt(p.save_per_lap)} litres a lap, "
+                "I'll fill the tank at each stop.",
+            )
+        return L(
+            f"Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {stops} arrêt{'s' if stops > 1 else ''}.",
+            f"Can't drop a stop, it would take far too much saving. We stay on {stops} stop{'s' if stops != 1 else ''}.",
+        )
+    eng.save_mode = False
+    n = stops + (1 if getattr(p, "fewer_stops", False) else 0)
+    return L(
+        f"C'est noté, pas d'économie, tu pousses : {n} arrêt{'s' if n > 1 else ''}.",
+        f"Copy, no fuel saving, push: {n} stop{'s' if n != 1 else ''}.",
+    )
+
+
 _NUM = r"(\d+(?:[.,]\d+)?)"
 
 
@@ -1954,6 +2032,9 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     LAST_TEXT = t
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
+    st = strategy_command(t, s, p)
+    if st:
+        return st
     # ordres pour le prochain arrêt : réparations et/ou essence (« répare mais sans ravitaillement »)
     f = fuel_command(t)
     a = None if f else amount_command(t, s)

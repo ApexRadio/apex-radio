@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Stratégie à la voix (`questions.strategy_command`, `Engineer.save_mode`) : « on économise / un arrêt de moins »
+  (vise l'arrêt de moins si l'économie reste ≤ 12 %), « on pousse / pas d'économie » (jamais d'économie),
+  « on fait N arrêts », « stratégie automatique ». Dans la page Aide. Compris en FR et EN seulement.
 - Voiture arrêtée : annoncée seulement à 3 virages ou moins (`MAX_CORNERS`), ~20 annonces par course avant ; dans un
   drapeau jaune plus loin : « voiture arrêtée plus loin ».
 - Voix : « la voix fait robotique, Crew Chief est mieux » (Crew Chief = phrases enregistrées par un humain). Laurent

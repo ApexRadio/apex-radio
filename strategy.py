@@ -394,9 +394,12 @@ class Engineer:
         # et l'objectif d'économie à la radio. Le plan est recalculé à chaque tour : si l'économie n'est pas tenue,
         # l'arrêt revient tout seul.
         go = False
-        if ok and k >= 1 and not getattr(self, "no_save_strategy", False):
+        mode = getattr(self, "save_mode", None)  # à la voix : True « on économise », False « on pousse », None auto
+        if getattr(self, "no_save_strategy", False) and mode is None:
+            mode = False
+        if ok and mode is not False and (k >= 1 or mode is True):
             frac = (p.save_per_lap / fpl) if p.limited_by == "essence" else (save_e / epl)
-            go = frac <= GO_SAVE
+            go = mode is True or frac <= GO_SAVE
         p.fewer_stops = go
         if go:
             p.stops_needed = k

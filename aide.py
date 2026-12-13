@@ -63,6 +63,16 @@ def sections() -> list:
             ],
         ),
         (
+            "🧮",
+            L("Stratégie", "Strategy"),
+            [
+                L("On économise (un arrêt de moins)", "Save fuel (one stop less)"),
+                L("On pousse, pas d'économie", "Push, no fuel saving"),
+                L("On fait 2 arrêts", "We do 2 stops"),
+                L("Stratégie automatique", "Auto strategy"),
+            ],
+        ),
+        (
             "⏱️",
             L("Écarts et adversaires", "Gaps and rivals"),
             [

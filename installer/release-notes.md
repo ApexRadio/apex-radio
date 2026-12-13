@@ -2,34 +2,34 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.4
+## 🆕 1.5.5
 🇫🇷
-- **Overlays en jeu** : 8 blocs à afficher par-dessus le jeu (radio, delta, relatif, essence, compteur, pneus, classement, carte). Tu les places et tu règles leur taille directement sur l'écran, même en triple écran. Ctrl+Maj+O pour tout cacher.
-- **Une radio comme un vrai ingé** : environ 3 fois moins de phrases en course. Seulement l'utile : spotter, dangers, essence et stands, records, places. Plus de phrases pour meubler, plus de cours de pilotage en pleine course (gardés pour les essais), des phrases courtes.
-- **Drapeaux jaunes** : annoncés seulement s'il y a une voiture arrêtée devant toi.
-- **Le mot de fin colle à ta course** : places gagnées, podium, ou course compliquée.
-- **Seul dans ta catégorie** (ex. Camaro « Innovative ») : positions et écarts comptés au général.
-- **Nouveaux circuits LMU** : Watkins Glen (le 90, les Esses, l'Inner Loop, le Toe, le Heel…) et Indianapolis (numéros officiels, « le virage relevé »).
-- **AC EVO** : le free roam met Apex en pause.
-- **Relais** : le plan se coupe tout seul à l'arrivée.
-- **Réglages plus simples** : moins de rubriques et d'options, encouragements Oui / Non.
-- **Nouveau logo** 🎨
-- **Stream Deck** : plugin 0.5.1 avec le nouveau logo, à télécharger à part en bas de cette page (double-clic pour mettre à jour).
-- **Corrections** : questions mieux comprises (« Écart avec P11 », « pourcentage de dégâts »…), plus de phrase dite deux fois, « dégâts légers » au lieu de « pas de dégâts » quand la voiture est touchée.
+- **Retour de force** : Apex ne bloque plus le volant, le jeu garde tout son retour de force (merci au joueur qui l'a signalé).
+- **Fuel ratio (Hypercars, GT3)** : Apex calcule le bon ratio et le règle au stand (0,2 à 0,5 tour de marge sur un plein). Demande-lui « quel est mon ratio ? ».
+- **Ratio à la voix** : « mets le ratio à 0,96 et 100 % de VE ».
+- **Stratégie à la voix** : « on économise », « on pousse », « on fait 2 arrêts », « stratégie automatique ».
+- **Un arrêt de moins** : si une petite économie suffit, Apex vise un arrêt de moins.
+- **Trafic** : demande « il y a du trafic ? ».
+- **Mode Pitwall** : écran d'ingénieur pour un 2e écran ou une tablette (ta voiture, la carte, le classement détaillé de tous les concurrents).
+- **Overlay Radar** : les voitures autour de toi, vues de dessus.
+- **Page ❓ AIDE** : tout ce que tu peux demander à Apex, avec des exemples.
+- **Voix** : effet radio réglable, nouvelles voix anglaises Michael et Emma.
+- **Records par voiture** : la référence, c'est ton meilleur tour avec CETTE voiture.
+- **Voiture arrêtée** : « dans 2 virages devant toi », et seulement quand elle est proche.
+- **Menu des stands plus fiable** : plus de pneus pluie non demandés, « annule le changement des pneus », « mets-moi le plein en EV »…
+- **Relais** : pilote et train de pneus par relais, relais à allonger à la souris.
+- **Atelier setup** : conseils sur les amortisseurs rapides et les butées.
 
 🇬🇧
-- **In-game overlays**: 8 blocks on top of the game (radio, delta, relative, fuel, dash, tyres, standings, map). Place and resize them right on screen, triple screens included. Ctrl+Shift+O hides them all.
-- **A radio like a real engineer**: about 3 times fewer calls in races. Only what matters: spotter, danger, fuel and pits, personal bests, positions. No filler, no driving lessons mid-race (kept for practice), short calls.
-- **Yellow flags**: only called when a car is stopped ahead of you.
-- **The finish message matches your race**: places gained, podium, or a tough race.
-- **Alone in your class**: positions and gaps use the overall order.
-- **New LMU tracks**: Watkins Glen (the 90, the Esses, the Inner Loop, the Toe, the Heel…) and Indianapolis (official corner numbers, "the banking").
-- **AC EVO**: free roam pauses Apex.
-- **Stints**: the plan switches itself off at the flag.
-- **Simpler settings**: fewer sections and options, encouragement On / Off.
-- **New logo** 🎨
-- **Stream Deck**: plugin 0.5.1 with the new logo, separate download at the bottom of this page (double-click to update).
-- **Fixes**: questions better understood, no more repeated calls, "light damage" instead of "no damage" when the car is hit.
+- **Force feedback**: Apex no longer locks your wheel, the game keeps its full force feedback.
+- **Fuel ratio (Hypercars, GT3)**: Apex works out the right ratio and sets it at the stop. Ask "what's my ratio?".
+- **Ratio by voice**: "set the ratio to 0.96 and 100% energy".
+- **Strategy by voice**: "let's save fuel", "push", "two stops", "automatic strategy".
+- **One stop fewer** when a small fuel saving is enough.
+- **Traffic**: ask "any traffic?".
+- **Pitwall mode**: engineer screen for a 2nd screen or tablet, with detailed standings for every car.
+- **Radar overlay**, **❓ HELP page**, radio effect option, new English voices Michael and Emma.
+- **Records per car**, stopped cars called only when close, more reliable pit menu, stints per driver and tyre set, setup tips for fast dampers and bump stops.
 
 ## 1.4.5
 🇫🇷

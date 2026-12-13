@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- **Version 1.5.5** publiée (validée par Laurent après sa course test : retour de force OK, bouton radio OK).
 - Journal d'un joueur (Seïïf, Valkyrie, en ligne, 1.5.4) : « mets le ratio à 0,96 et 100 % de VE » (`ratio_command`,
   `RATIO_SET`, `PitCrew.ratio_force`), EV mal entendu (« mais levé à 100 % », « mon nevet »), « mets-moi le plan » = plein,
   « A nul » = annule, « il y a du trafic ? » (`Traffic.info`), « Pneus mixtes » n'est plus pris pour un train de pneus.

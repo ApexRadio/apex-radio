@@ -1,5 +1,19 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.5
+- 🇫🇷 **Retour de force** : les boutons du volant sont lus en mode partagé (Raw Input) ; avant, SDL prenait le volant en accès exclusif et le jeu pouvait perdre le retour de force.
+- 🇬🇧 **Force feedback**: wheel buttons are read in shared mode (Raw Input); SDL used to lock the wheel exclusively.
+- 🇫🇷 **Fuel ratio** (Hypercars, GT3) calculé et réglé au stand, « quel est mon ratio ? », « mets le ratio à 0,96 et 100 % de VE ».
+- 🇬🇧 **Fuel ratio** (Hypercars, GT3) worked out and set at the stop, asked or set by voice.
+- 🇫🇷 **Stratégie à la voix** (on économise / on pousse / N arrêts / automatique) et **un arrêt de moins** quand une petite économie suffit.
+- 🇬🇧 **Strategy by voice** and **one stop fewer** when a small saving is enough.
+- 🇫🇷 **Mode Pitwall**, **overlay Radar**, **page ❓ AIDE**, question **trafic**, **effet radio** réglable, voix anglaises **Michael / Emma** (Kokoro).
+- 🇬🇧 **Pitwall mode**, **Radar overlay**, **❓ HELP page**, **traffic** question, **radio effect** option, English voices **Michael / Emma** (Kokoro).
+- 🇫🇷 **Records par voiture**, voiture arrêtée « dans 2 virages » (3 virages maxi), menu des stands plus fiable (pneus pluie non demandés, « Pneus mixtes », annule les pneus, plein / EV mieux compris), briefing corrigé au feu vert, plus de menu après le damier.
+- 🇬🇧 **Records per car**, stopped cars called within 3 corners, more reliable pit menu, briefing corrected at the green flag.
+- 🇫🇷 **Relais** : pilote et train de pneus par relais, relais à la souris, heure du jeu. **Atelier setup** : amortisseurs rapides et butées.
+- 🇬🇧 **Stints**: driver and tyre set per stint, drag to resize, in-game time. **Setup workshop**: fast dampers and bump stops.
+
 ## 1.5.4
 - 🇫🇷 **Overlays en jeu** : 8 blocs par-dessus le jeu (radio, delta, relatif, essence, compteur, pneus, classement, carte), à placer et à redimensionner directement sur l'écran, même en triple écran. Ctrl+Maj+O pour tout cacher. Hors d'Alt+Tab, un bloc décoché se ferme.
 - 🇬🇧 **In-game overlays**: 8 blocks on top of the game (radio, delta, relative, fuel, dash, tyres, standings, map), placed and resized right on screen, triple screens included. Ctrl+Shift+O hides them all.

@@ -180,6 +180,7 @@ def dynamics_sample(tel, sc, info) -> dict:
         "wride": [w.mRideHeight for w in tel.mWheels],  # garde au sol à chaque roue (fiche 7 : l'avant reste à 0 ?)
         # relevé suspension (suspension.py) : débattement par roue (m), accélération verticale, appui avant / arrière
         "defl": [w.mSuspensionDeflection for w in tel.mWheels],
+        "load": [w.mTireLoad for w in tel.mWheels],  # N : roue qui décolle après une bosse (amortisseurs rapides)
         "vacc": tel.mLocalAccel.y,
         "dfa": [tel.mFrontDownforce, tel.mRearDownforce],
         "tc": tel.mTC,

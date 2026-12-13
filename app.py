@@ -209,7 +209,8 @@ def loop(state: State, demo: bool) -> None:
     reflap = RefLap(beh)
     from suspension import SuspLog
 
-    susp = SuspLog(beh)  # relevé suspension / garde au sol dans le journal (fiche 7, étape 0 : aucun conseil)
+    susp = SuspLog(beh)  # relevé suspension / garde au sol dans le journal + conseils amortisseurs rapides / butées
+    beh.susp = susp
     questions.REFLAP = reflap
     import relais
 
@@ -274,7 +275,7 @@ def loop(state: State, demo: bool) -> None:
             prop = ws.propose(
                 tr,
                 state.beh.issues,
-                state.beh.tyre_findings,
+                state.beh.setup_findings(),
                 state.beh.live_controls(tr),
                 state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course")),
                 state.beh.brake_peaks,
@@ -792,7 +793,7 @@ def make_handler(state: State):
                     tr = state.track()
                     fuel = state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course"))
                     data = {
-                        **ws.propose(tr, beh.issues, beh.tyre_findings, beh.live_controls(tr), fuel, beh.brake_peaks, beh.engine_peaks),
+                        **ws.propose(tr, beh.issues, beh.setup_findings(), beh.live_controls(tr), fuel, beh.brake_peaks, beh.engine_peaks),
                         "folders": ws.folders(),
                         "analysis_laps": beh.laps_seen,
                         "fuel": fuel,
@@ -1203,7 +1204,7 @@ def make_handler(state: State):
                     prop = ws.propose(
                         tr,
                         state.beh.issues,
-                        state.beh.tyre_findings,
+                        state.beh.setup_findings(),
                         state.beh.live_controls(tr),
                         state.fuel.suggest(tr, getattr(state.workshop, "mode", "Course")),
                         state.beh.brake_peaks,

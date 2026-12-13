@@ -3,6 +3,12 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Atelier setup, dernière étape (`suspension.py` → `Behavior.setup_findings()` → `Workshop.propose`) : sur les 3 derniers
+  tours propres, par essieu, au moins 2 fois par tour : chocs sur les vibreurs → compression rapide −1 ; roue qui décolle
+  juste après un choc (charge < 300 N) → détente rapide −1 ; suspension bloquée au même maxi et chocs en butée, sans fond
+  plat qui touche → butée (PackerSetting) −1. Journal : « vibreurs AV/AR », « décolle », « sur butée % », « conseils ».
+  Le relevé de Laurent (Oreca, Watkins) n'en déclenche aucun. Radiateurs selon la température moteur : déjà fait.
+  PAS TESTÉ EN JEU (seuils à confirmer avec des relevés). À mettre dans le CHANGELOG.
 - Page **« Que puis-je demander ? »** (`aide.py`, `/aide`, bouton ❓ AIDE du tableau de bord et des pages) : exemples de
   phrases par thème (tous vérifiés compris par `tests/test_aide.py`). « Aide » à la radio donne maintenant de vrais
   exemples. « J'ai assez pour finir ? » (sans dire « essence ») compris. À mettre dans le CHANGELOG.

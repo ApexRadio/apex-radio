@@ -1308,32 +1308,26 @@
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1092",
+   "ou": "app.py:1093",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1112",
+   "ou": "app.py:1113",
    "texte": "Entendido, {0}."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1127",
+   "ou": "app.py:1128",
    "texte": "✅ O Apex Radio está ligado a este canal: os tempos, setups e resumos compartilhados pela equipe vão chegar aqui."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1186",
+   "ou": "app.py:1187",
    "texte": "Setup restaurado para a versão {0}. Recarregue na garagem."
-  },
-  {
-   "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
-   "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1219",
-   "texte": "Setup {0} atualizado, versão {1}. Recarregue na garagem, eu refaço a análise."
   },
   {
    "fr": "Radio coupée.",
@@ -1342,21 +1336,27 @@
    "texte": "Rádio desligado."
   },
   {
+   "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
+   "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
+   "ou": "app.py:1220",
+   "texte": "Setup {0} atualizado, versão {1}. Recarregue na garagem, eu refaço a análise."
+  },
+  {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1247",
+   "ou": "app.py:1248",
    "texte": "Teste de rádio, está me ouvindo aqui?"
   },
   {
    "fr": "Je télécharge la voix de {0}, {1} prend la radio dans une minute.",
    "en": "Downloading {0}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1267",
+   "ou": "app.py:1268",
    "texte": "Baixando a voz de {0}, {1} assume o rádio em um minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1274",
+   "ou": "app.py:1275",
    "texte": "Teste de rádio. Na escuta? Estamos prontos para correr."
   },
   {
@@ -1392,97 +1392,97 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1593",
+   "ou": "app.py:1594",
    "texte": "Esta pasta não contém setups do LMU."
   },
   {
    "fr": "{0} de {1} à {2}, pour {3}",
    "en": "{0} from {1} to {2}, for {3}",
-   "ou": "app.py:290",
+   "ou": "app.py:291",
    "texte": "{0} de {1} para {2}, para {3}"
   },
   {
    "fr": "Pour le setup, je te propose : ",
    "en": "For the setup, I suggest: ",
-   "ou": "app.py:297",
+   "ou": "app.py:298",
    "texte": "Para o setup, eu sugiro: "
   },
   {
    "fr": ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
    "en": ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-   "ou": "app.py:299",
+   "ou": "app.py:300",
    "texte": ". Está marcado na oficina de setup: clique em Criar e depois recarregue o setup na garagem."
   },
   {
    "fr": "J'ai noté des choses à améliorer, mais les réglages qui les corrigent sont déjà au bout de leur plage sur ce setup. Rien de nouveau à changer pour l'instant.",
    "en": "I noted things to improve, but the settings that fix them are already at the end of their range on this setup. Nothing new to change for now.",
-   "ou": "app.py:305",
+   "ou": "app.py:306",
    "texte": "Anotei coisas para melhorar, mas os ajustes que corrigem isso já estão no limite neste setup. Nada novo para mudar por enquanto."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:354",
+   "ou": "app.py:355",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:409",
+   "ou": "app.py:410",
    "texte": "Seu setup {0} foi feito para o {1}, e você está no {2}. Sem problema: é o mesmo carro, eu converto a cópia APEX para a sua versão."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:420",
+   "ou": "app.py:421",
    "texte": "Cuidado, seu setup {0} foi feito para o {1}, mas você está no {2}. Melhor carregar um setup feito para este carro."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:584",
+   "ou": "app.py:585",
    "texte": "Cuidado, o setup de classificação está carregado para a corrida. Se quiser o de corrida, troque na garagem antes da largada."
   },
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:866",
+   "ou": "app.py:867",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:885",
+   "ou": "app.py:886",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:889",
+   "ou": "app.py:890",
    "texte": "Nada para repetir ainda."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:897",
+   "ou": "app.py:898",
    "texte": "Rádio em português."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:925",
+   "ou": "app.py:926",
    "texte": "/api/laps/export"
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:979",
+   "ou": "app.py:980",
    "texte": "Teste de rádio, nível de volume."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:984",
+   "ou": "app.py:985",
    "texte": "/api/lmu/key"
   },
   {
@@ -1680,92 +1680,80 @@
   {
    "fr": "tc",
    "en": "abs",
-   "ou": "behavior.py:292",
+   "ou": "behavior.py:293",
    "texte": "tc"
   },
   {
    "fr": "à {0} % à l'avant",
    "en": "{0} % front",
-   "ou": "behavior.py:520",
+   "ou": "behavior.py:527",
    "texte": "em {0} % na dianteira"
   },
   {
    "fr": "sur {0}",
    "en": "{0}",
-   "ou": "behavior.py:522",
+   "ou": "behavior.py:529",
    "texte": "em {0}"
   },
   {
    "fr": "{0} {1} {2}, je réévalue.",
    "en": "{3} now {2}, re-evaluating.",
-   "ou": "behavior.py:525",
+   "ou": "behavior.py:532",
    "texte": "{0}: {2}, reavaliando."
   },
   {
    "fr": "bias",
    "en": "map",
-   "ou": "behavior.py:526",
+   "ou": "behavior.py:533",
    "texte": "bias"
   },
   {
    "fr": "{0}. Conseil : {1}.",
    "en": "{0}. Tip: {1}.",
-   "ou": "behavior.py:649",
+   "ou": "behavior.py:656",
    "texte": "{0}. Dica: {1}."
   },
   {
    "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
    "en": "{0}. That's a garage fix, I'll remind you after the race.",
-   "ou": "behavior.py:658",
+   "ou": "behavior.py:665",
    "texte": "{0}. Isso se corrige na garagem, eu te lembro depois da corrida."
   },
   {
    "fr": " et {0}",
    "en": " and {0}",
-   "ou": "behavior.py:671",
+   "ou": "behavior.py:678",
    "texte": " e {0}"
   },
   {
    "fr": "blocage {0} au freinage des virages {1}",
    "en": "{0} lock-up braking into turns {1}",
-   "ou": "behavior.py:673",
+   "ou": "behavior.py:680",
    "texte": "travamento {0} na freada das curvas {1}"
   },
   {
    "fr": "patinage en sortie des virages {0}",
    "en": "wheelspin on exit of turns {0}",
-   "ou": "behavior.py:675",
+   "ou": "behavior.py:682",
    "texte": "patinagem na saída das curvas {0}"
   },
   {
    "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
    "en": "too much steering at turns {0}, the front is sliding",
-   "ou": "behavior.py:677",
+   "ou": "behavior.py:684",
    "texte": "volante demais nas curvas {0}, a dianteira está escorregando"
   },
   {
    "fr": "{0} au milieu des virages {1}",
    "en": "mid-corner {0} at turns {1}",
-   "ou": "behavior.py:679",
+   "ou": "behavior.py:686",
    "texte": "{0} no meio das curvas {1}"
   },
   {
    "fr": "{0} en {1} des virages {2}",
    "en": "{0} on {1} at turns {2}",
-   "ou": "behavior.py:680",
+   "ou": "behavior.py:687",
    "texte": "{0} na {1} das curvas {2}"
-  },
-  {
-   "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
-   "en": "hotter on the inside{d}: a bit less camber",
-   "ou": "behavior.py:718",
-   "texte": "mais quente por dentro{d}: um pouco menos de cambagem"
-  },
-  {
-   "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
-   "en": "hotter on the outside: a bit more camber",
-   "ou": "behavior.py:719",
-   "texte": "mais quente por fora: um pouco mais de cambagem"
   },
   {
    "fr": "du virage {0}",
@@ -1774,45 +1762,57 @@
    "texte": "na curva {0}"
   },
   {
+   "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
+   "en": "hotter on the inside{d}: a bit less camber",
+   "ou": "behavior.py:725",
+   "texte": "mais quente por dentro{d}: um pouco menos de cambagem"
+  },
+  {
+   "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
+   "en": "hotter on the outside: a bit more camber",
+   "ou": "behavior.py:726",
+   "texte": "mais quente por fora: um pouco mais de cambagem"
+  },
+  {
    "fr": "chaud{s} au centre : pression un peu trop haute",
    "en": "hot in the middle: pressure a bit too high",
-   "ou": "behavior.py:720",
+   "ou": "behavior.py:727",
    "texte": "quente no centro: pressão um pouco alta demais"
   },
   {
    "fr": "froid{s} au centre : pression un peu trop basse",
    "en": "cold in the middle: pressure a bit too low",
-   "ou": "behavior.py:721",
+   "ou": "behavior.py:728",
    "texte": "fria no centro: pressão um pouco baixa demais"
   },
   {
    "fr": "avant gauche|avant droit|arrière gauche|arrière droit",
    "en": "front left|front right|rear left|rear right",
-   "ou": "behavior.py:723",
+   "ou": "behavior.py:730",
    "texte": "dianteiro esquerdo|dianteiro direito|traseiro esquerdo|traseiro direito"
   },
   {
    "fr": "avant",
    "en": "front",
-   "ou": "behavior.py:727",
+   "ou": "behavior.py:734",
    "texte": "dianteiros"
   },
   {
    "fr": "arrière",
    "en": "rear",
-   "ou": "behavior.py:727",
+   "ou": "behavior.py:734",
    "texte": "traseiros"
   },
   {
    "fr": "pneus {0} ",
    "en": "{0} tyres ",
-   "ou": "behavior.py:731",
+   "ou": "behavior.py:738",
    "texte": "pneus {0} "
   },
   {
    "fr": "pneu {0} ",
    "en": "{0} tyre ",
-   "ou": "behavior.py:738",
+   "ou": "behavior.py:745",
    "texte": "pneu {0} "
   },
   {
@@ -1824,205 +1824,205 @@
   {
    "fr": "Côté pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:753",
+   "ou": "behavior.py:760",
    "texte": "Pneus: "
   },
   {
    "fr": ". C'est pour le garage, je te le rappelle après la course.",
    "en": ". That's for the garage, I'll remind you after the race.",
-   "ou": "behavior.py:755",
+   "ou": "behavior.py:762",
    "texte": ". Isso é para a garagem, eu te lembro depois da corrida."
   },
   {
    "fr": "la voiture est globalement sous-vireuse",
    "en": "the car is understeering overall",
-   "ou": "behavior.py:766",
+   "ou": "behavior.py:773",
    "texte": "o carro está saindo de frente no geral"
   },
   {
    "fr": "la voiture est globalement survireuse",
    "en": "the car is oversteering overall",
-   "ou": "behavior.py:768",
+   "ou": "behavior.py:775",
    "texte": "o carro está saindo de traseira no geral"
   },
   {
    "fr": "blocage {0} au freinage du virage {1}",
    "en": "{0} lock-up braking into turn {1}",
-   "ou": "behavior.py:771",
+   "ou": "behavior.py:778",
    "texte": "travamento {0} na freada da curva {1}"
   },
   {
    "fr": "patinage en sortie du virage {0}",
    "en": "wheelspin on exit of turn {0}",
-   "ou": "behavior.py:773",
+   "ou": "behavior.py:780",
    "texte": "patinagem na saída da curva {0}"
   },
   {
    "fr": "trop d'angle de volant au virage {0}, l'avant glisse",
    "en": "too much steering at turn {0}, the front is sliding",
-   "ou": "behavior.py:775",
+   "ou": "behavior.py:782",
    "texte": "volante demais na curva {0}, a dianteira está escorregando"
   },
   {
    "fr": "{0} au milieu du virage {1}",
    "en": "mid-corner {0} at turn {1}",
-   "ou": "behavior.py:777",
+   "ou": "behavior.py:784",
    "texte": "{0} no meio da curva {1}"
   },
   {
    "fr": "{0} en {1} du virage {2}",
    "en": "{0} on {1} of turn {2}",
-   "ou": "behavior.py:778",
+   "ou": "behavior.py:785",
    "texte": "{0} na {1} da curva {2}"
   },
   {
    "fr": "c'est le pilotage plutôt que le réglage, freine un peu moins fort à l'attaque et relâche plus progressivement",
    "en": "that's driving rather than setup, brake a little less hard at the start and release more progressively",
-   "ou": "behavior.py:792",
+   "ou": "behavior.py:799",
    "texte": "isso é pilotagem, não acerto: freie um pouco menos forte no início e solte o freio mais progressivamente"
   },
   {
    "fr": "monte l'ABS d'un cran, de {0} à {1}",
    "en": "one more click of ABS, from {0} to {1}",
-   "ou": "behavior.py:799",
+   "ou": "behavior.py:806",
    "texte": "suba o ABS um ponto, de {0} para {1}"
   },
   {
    "fr": "passe la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias from {0} to {1} % front",
-   "ou": "behavior.py:803",
+   "ou": "behavior.py:810",
    "texte": "mude o balanço de freio de {0} para {1} % na dianteira"
   },
   {
    "fr": "freine un peu moins fort à l'attaque ; au garage, baisse un peu la pression de freinage",
    "en": "brake a little less hard at the start; in the garage, lower the brake pressure a little",
-   "ou": "behavior.py:809",
+   "ou": "behavior.py:816",
    "texte": "freie um pouco menos forte no início; na garagem, baixe um pouco a pressão de freio"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied pour stabiliser l'arrière",
    "en": "in the garage, a bit more diff coast lock to settle the rear",
-   "ou": "behavior.py:813",
+   "ou": "behavior.py:820",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração para estabilizar a traseira"
   },
   {
    "fr": "au garage, barre antiroulis avant plus souple ; la répartition a déjà été réglée",
    "en": "in the garage, softer front anti-roll bar; the brake bias is already set",
-   "ou": "behavior.py:820",
+   "ou": "behavior.py:827",
    "texte": "na garagem, barra estabilizadora dianteira mais macia; a distribuição já foi ajustada"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied ; la répartition a déjà été réglée",
    "en": "in the garage, a bit more diff coast lock; the brake bias is already set",
-   "ou": "behavior.py:825",
+   "ou": "behavior.py:832",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração; a distribuição já foi ajustada"
   },
   {
    "fr": "recule la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias back from {0} to {1} % front",
-   "ou": "behavior.py:831",
+   "ou": "behavior.py:838",
    "texte": "leve o balanço de freio para trás, de {0} para {1} % na dianteira"
   },
   {
    "fr": "recule un peu la répartition de freinage",
    "en": "move the brake bias back a little",
-   "ou": "behavior.py:836",
+   "ou": "behavior.py:843",
    "texte": "leve o balanço de freio um pouco para trás"
   },
   {
    "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias forward from {0} to {1} % front",
-   "ou": "behavior.py:840",
+   "ou": "behavior.py:847",
    "texte": "leve o balanço de freio para frente, de {0} para {1} % na dianteira"
   },
   {
    "fr": "avance un peu la répartition de freinage",
    "en": "move the brake bias forward a little",
-   "ou": "behavior.py:845",
+   "ou": "behavior.py:852",
    "texte": "leve o balanço de freio um pouco para frente"
   },
   {
    "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
    "en": "one more click of traction control, and be smoother on exit",
-   "ou": "behavior.py:848",
+   "ou": "behavior.py:855",
    "texte": "um clique a mais de controle de tração, e mais suave na saída"
   },
   {
    "fr": "Pour le setup, voici ce que je changerais : ",
    "en": "For the setup, here's what I'd change: ",
-   "ou": "behavior.py:880",
+   "ou": "behavior.py:887",
    "texte": "Para o setup, eis o que eu mudaria: "
   },
   {
    "fr": ". J'ouvre l'atelier setup avec mes propositions.",
    "en": ". I'm opening the setup workshop with my suggestions.",
-   "ou": "behavior.py:883",
+   "ou": "behavior.py:890",
    "texte": ". Estou abrindo a oficina de setup com minhas sugestões."
   },
   {
    "fr": "arrière instable, signalé par toi",
    "en": "unstable rear, reported by you",
-   "ou": "behavior.py:896",
+   "ou": "behavior.py:903",
    "texte": "traseira instável, avisada por você"
   },
   {
    "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
    "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
-   "ou": "behavior.py:897",
+   "ou": "behavior.py:904",
    "texte": "um clique a mais de controle de tração, freie um pouco antes para entrar mais devagar e acelere de forma mais progressiva"
   },
   {
    "fr": "sous-virage, signalé par toi",
    "en": "understeer, reported by you",
-   "ou": "behavior.py:902",
+   "ou": "behavior.py:909",
    "texte": "subesterço, avisado por você"
   },
   {
    "fr": "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
    "en": "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
-   "ou": "behavior.py:903",
+   "ou": "behavior.py:910",
    "texte": "freie um pouco antes e em linha reta, espere a frente morder antes de acelerar"
   },
   {
    "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
    "en": "Copy, I see it in the data too{0}. ",
-   "ou": "behavior.py:917",
+   "ou": "behavior.py:924",
    "texte": "Entendido, também vejo isso nos dados{0}. "
   },
   {
    "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
    "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
-   "ou": "behavior.py:922",
+   "ou": "behavior.py:929",
    "texte": "Entendido, acredito em você: os dados ainda não mostram claramente, vou anotar e ficar de olho. "
   },
   {
    "fr": "En attendant : ",
    "en": "Meanwhile: ",
-   "ou": "behavior.py:927",
+   "ou": "behavior.py:934",
    "texte": "Enquanto isso: "
   },
   {
    "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
    "en": "I need a full lap to learn the track before analysing the car.",
-   "ou": "behavior.py:932",
+   "ou": "behavior.py:939",
    "texte": "Preciso de uma volta completa para conhecer a pista antes de analisar o carro."
   },
   {
    "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
    "en": "Still analysing, I need two or three clean laps.",
-   "ou": "behavior.py:937",
+   "ou": "behavior.py:944",
    "texte": "Ainda analisando, preciso de duas ou três voltas limpas."
   },
   {
    "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
    "en": "The car is fairly balanced, nothing recurring to report.",
-   "ou": "behavior.py:943",
+   "ou": "behavior.py:950",
    "texte": "O carro está bem equilibrado, nada recorrente para relatar."
   },
   {
    "fr": "Pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:949",
+   "ou": "behavior.py:956",
    "texte": "Pneus: "
   },
   {
@@ -6358,46 +6358,52 @@
    "texte": "motor frio demais ({0} {1} °C)"
   },
   {
+   "fr": "vibreurs mal encaissés, la voiture saute",
+   "en": "kerbs badly absorbed, the car is jumping",
+   "ou": "setups.py:1205",
+   "texte": "corretores mal absorvidos, o carro salta"
+  },
+  {
+   "fr": "la roue décolle après les bosses et les vibreurs",
+   "en": "the wheel lifts off after bumps and kerbs",
+   "ou": "setups.py:1209",
+   "texte": "a roda levanta depois das lombas e dos corretores"
+  },
+  {
+   "fr": "la suspension talonne sur sa butée",
+   "en": "the suspension is hitting its bump stop",
+   "ou": "setups.py:1213",
+   "texte": "a suspensão bate no batente"
+  },
+  {
    "fr": "températures du pneu {0}",
    "en": "{0} tyre temperatures",
-   "ou": "setups.py:1210",
+   "ou": "setups.py:1234",
    "texte": "Temperaturas dos pneus {0}"
   },
   {
    "fr": "fond plat qui touche",
    "en": "floor bottoming",
-   "ou": "setups.py:1212",
+   "ou": "setups.py:1236",
    "texte": "o assoalho está batendo no chão"
   },
   {
    "fr": "Rien à créer.",
    "en": "Nothing to create.",
-   "ou": "setups.py:1234",
+   "ou": "setups.py:1258",
    "texte": "Nada para criar."
   },
   {
    "fr": "Un fichier « {0} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "A file \"{0}\" already exists and wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1241",
+   "ou": "setups.py:1265",
    "texte": "Já existe um arquivo \"{0}\" que não foi criado pelo Apex Radio: não vou mexer nele."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups. Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
    "en": "Windows won't allow writing to the setups folder. Run Apex Radio as administrator, or move LMU out of Program Files.",
-   "ou": "setups.py:1285",
+   "ou": "setups.py:1309",
    "texte": "O Windows não permite gravar na pasta de setups. Execute o Apex Radio como administrador ou mova o LMU para fora de Arquivos de Programas."
-  },
-  {
-   "fr": "Version introuvable.",
-   "en": "Version not found.",
-   "ou": "setups.py:1334",
-   "texte": "Versão não encontrada."
-  },
-  {
-   "fr": "« {0} » n'a pas été créé par Apex Radio : je n'y touche pas.",
-   "en": "\"{0}\" wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1339",
-   "texte": "\"{0}\" não foi criado pelo Apex Radio: não vou mexer nele."
   },
   {
    "fr": "AVG",
@@ -6424,9 +6430,21 @@
    "texte": "TD"
   },
   {
+   "fr": "Version introuvable.",
+   "en": "Version not found.",
+   "ou": "setups.py:1358",
+   "texte": "Versão não encontrada."
+  },
+  {
+   "fr": "« {0} » n'a pas été créé par Apex Radio : je n'y touche pas.",
+   "en": "\"{0}\" wasn't created by Apex Radio: I won't touch it.",
+   "ou": "setups.py:1363",
+   "texte": "\"{0}\" não foi criado pelo Apex Radio: não vou mexer nele."
+  },
+  {
    "fr": "Windows refuse l'écriture dans le dossier des setups.",
    "en": "Windows won't allow writing to the setups folder.",
-   "ou": "setups.py:1349",
+   "ou": "setups.py:1373",
    "texte": "O Windows não permite gravar na pasta de setups."
   },
   {

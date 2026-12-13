@@ -253,6 +253,7 @@ class Behavior:
         self.issues: list = []  # problèmes confirmés (pour l'UI / les questions)
         self.tyre_tips: list = []
         self.tyre_findings: list = []
+        self.susp = None  # suspension.SuspLog (app.py) : conseils amortisseurs rapides / butées
         self.say = None
         self.laps_seen = 0
         self.base = None  # équilibre habituel de la voiture (médiane)
@@ -294,6 +295,10 @@ class Behavior:
                 out[k] = int(round(self.ctrl[k]))
         return out
 
+    def setup_findings(self) -> list:
+        """Constats pour l'atelier setup : pneus (températures) + suspension (vibreurs, roue qui décolle, butées)."""
+        return list(self.tyre_findings) + list(getattr(self.susp, "findings", None) or [])
+
     def reset_analysis(self) -> None:
         """Nouveau setup chargé : on repart de zéro pour juger ce setup-là."""
         with self.lock:
@@ -302,6 +307,8 @@ class Behavior:
             self.issues = []
             self.tyre_tips = []
             self.tyre_findings = []
+            if self.susp is not None:
+                self.susp.reset_history()
             self.laps_seen = 0
             self.driver_issue = None
             self.spin_corners.clear()

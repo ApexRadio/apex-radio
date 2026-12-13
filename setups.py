@@ -1198,6 +1198,30 @@ class Workshop:
                 elif 0 < t < cold:
                     add("BODYAERO", key, +1, L(f"moteur trop froid ({what} {t:.0f} °C)", f"engine too cold ({what} {t:.0f} °C)"))
 
+        # 4) amortisseurs rapides et butées (suspension.py) : un cran plus souple, les deux roues de l'essieu ensemble
+        SUSP = {
+            "fast_bump_soft": (
+                "FastBumpSetting",
+                L("vibreurs mal encaissés, la voiture saute", "kerbs badly absorbed, the car is jumping"),
+            ),
+            "fast_rebound_soft": (
+                "FastReboundSetting",
+                L("la roue décolle après les bosses et les vibreurs", "the wheel lifts off after bumps and kerbs"),
+            ),
+            "packer_less": (
+                "PackerSetting",
+                L("la suspension talonne sur sa butée", "the suspension is hitting its bump stop"),
+            ),
+        }
+        for kind, axle in findings:
+            if kind not in SUSP or axle not in {"F", "R"}:
+                continue
+            key, why = SUSP[kind]
+            ax = L("avant", "front") if axle == "F" else L("arrière", "rear")
+            sec = "FRONTLEFT" if axle == "F" else "REARLEFT"
+            add_axle(axle, key, -self._direction(s, sec, key, +1), f"{why} ({ax})")
+        findings = [f for f in findings if f[0] not in SUSP]
+
         sym = (s.get("GENERAL", "Symmetric") or (0,))[0] == 1
         names = L("avant gauche|avant droit|arrière gauche|arrière droit", "front left|front right|rear left|rear right").split("|")
         for kind, i in findings:

@@ -69,6 +69,28 @@ def _energy_item(menu: list):
     )
 
 
+RATIO_MARGIN = 0.06  # l'essence doit durer 6 % de plus que l'énergie : panne sèche = voiture arrêtée
+
+
+def ratio_item(menu: list):
+    return next((it for it in menu if "RATIO" in (it.get("name") or "").upper()), None)
+
+
+def _num(text) -> float | None:
+    m = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*$", str(text or ""))
+    return float(m.group(1).replace(",", ".")) if m else None
+
+
+def ratio_target(cur: float | None, f0: float | None, e0: float | None, fpl: float | None, epl: float | None) -> float | None:
+    """« Fuel ratio » idéal (Hypercars, GT3). L'essence mise au stand est proportionnelle à ratio × énergie :
+    au départ du relais on avait f0 litres pour e0 d'énergie (0..1) avec le ratio `cur`. On vise un ratio pour que
+    l'essence dure RATIO_MARGIN de plus que l'énergie, avec la conso mesurée (fpl litres et epl d'énergie par tour)."""
+    if not (cur and f0 and e0 and fpl and epl) or min(cur, f0, e0, fpl, epl) <= 0:
+        return None
+    r = cur * (e0 / epl) / (f0 / fpl) * (1 + RATIO_MARGIN)
+    return r if 0.05 <= r <= 1.2 else None
+
+
 def plan_menu(
     menu: list,
     fuel_total: float | None,
@@ -77,6 +99,7 @@ def plan_menu(
     repair,
     energy_total: float | None = None,
     energy_now: float | None = None,
+    ratio: float | None = None,
 ) -> tuple[list, list]:
     """repair : None = on ne touche pas, False = « Ne pas réparer », "body" = carrosserie, "all" = tout réparer."""
     """Retourne (menu modifié, liste de ce qui change en clair). tyres : None/"keep"/"same"/"Wet"/"dry".
@@ -104,6 +127,16 @@ def plan_menu(
                 idx, v = min(ok, key=lambda o: o[1]) if ok else max(opts, key=lambda o: o[1])
                 changes.append(L(f"énergie à {v:.0f} %", f"energy to {v:.0f} %"))
             ve["currentSetting"] = idx
+            ri = ratio_item(menu) if ratio and fuel_total != 0 else None
+            ropts = [(i, _num(x.get("text"))) for i, x in enumerate((ri or {}).get("settings", []))]
+            ropts = [(i, v) for i, v in ropts if v is not None]
+            if ropts:
+                ok = [o for o in ropts if o[1] >= ratio - 1e-6]  # arrondi vers le haut : jamais moins d'essence
+                ridx, rv = min(ok, key=lambda o: o[1]) if ok else max(ropts, key=lambda o: o[1])
+                if ri["currentSetting"] != ridx:
+                    ri["currentSetting"] = ridx
+                    rs = f"{rv:.2f}"
+                    changes.append(L(f"ratio d'essence à {rs.replace('.', ',')}", f"fuel ratio to {rs}"))
     if it and fuel_total == 0:  # le pilote a dit « pas d'essence » : niveau le plus bas = on n'ajoute rien
         opts = [(i, _liters(s.get("text"))) for i, s in enumerate(it["settings"])]
         opts = [(i, l) for i, l in opts if l is not None]
@@ -352,6 +385,7 @@ class PitCrew:
     def update(self, s, p) -> None:
         if getattr(s, "game", "lmu") != "lmu":  # menu des stands : seulement Le Mans Ultimate pour l'instant
             return
+        self._calibrate(s)
         if not self.dumped and s.on_track and not self.demo and time.time() >= getattr(self, "dump_at", 0):
             self.dumped = True
             threading.Thread(target=self._dump, daemon=True).start()
@@ -374,6 +408,51 @@ class PitCrew:
         if p.ready and p.stops_needed and p.laps_until_box is not None and p.laps_until_box <= 1:
             if self.done_for != s.pit_stops:
                 self.prepare(s, p)
+
+    def _calibrate(self, s) -> None:
+        """Départ d'un relais avec le plein fait (sortie du garage ou arrêt avec essence) : on note essence, énergie et
+        le ratio du menu (celui qui vient d'être appliqué), pour calculer ensuite le bon « fuel ratio »."""
+        if not s.on_track or self.demo:
+            self._prev_pits = None
+            return
+        car = (getattr(s, "car", ""), getattr(s, "track", ""))
+        if getattr(self, "_cal_car", None) != car:  # autre voiture ou autre circuit : on recalibre
+            self._cal_car, self.cal = car, None
+        prev = getattr(self, "_prev_pits", None)
+        energy, fuel = getattr(s, "energy", None), getattr(s, "fuel", None)
+        if prev is None and not s.in_pits and getattr(s, "laps_done", 1) == 0 and energy and fuel:
+            prev = True  # départ de course sur la grille : voiture remplie au chargement, comme en sortie de garage
+        if s.in_pits:
+            if prev is False:
+                self._fuel_in = fuel  # essence à l'entrée des stands
+            self._prev_pits = True
+            return
+        self._prev_pits = False
+        if prev is not True or not energy or not fuel:
+            return
+        fin = getattr(self, "_fuel_in", None)
+        self._fuel_in = None
+        if fin is not None and fuel < fin + 1:
+            return  # arrêt sans essence : l'essence n'a pas été réglée par le ratio
+        f0, e0 = fuel, energy
+
+        def read():
+            try:
+                ri = ratio_item(read_menu())
+                cur = _num(ri["settings"][ri["currentSetting"]].get("text")) if ri else None
+                if cur:
+                    self.cal = (cur, f0, e0)
+                    print(f"  Ratio d'essence : départ de relais {f0:.1f} l pour {e0 * 100:.0f} % d'énergie, ratio {cur:.2f}")
+            except Exception as e:
+                print(f"  Ratio d'essence : lecture du menu impossible ({e.__class__.__name__})")
+
+        threading.Thread(target=read, daemon=True).start()
+
+    def ratio_for(self, p) -> float | None:
+        cal = getattr(self, "cal", None)
+        if not cal or self.cfg.get("no_fuel_ratio"):
+            return None
+        return ratio_target(cal[0], cal[1], cal[2], getattr(p, "fuel_per_lap", None), getattr(p, "energy_per_lap", None))
 
     def prepare(self, s, p, asked: bool = False, mark_done: bool = True) -> None:
         if self.busy or s is None or getattr(s, "game", "lmu") != "lmu":
@@ -433,7 +512,7 @@ class PitCrew:
             daemon=True,
         ).start()
 
-    def _run(self, fuel_total, energy_total, energy_now, tyres, compound, repair) -> None:
+    def _run(self, fuel_total, energy_total, energy_now, tyres, compound, repair, ratio=None) -> None:
         try:
             if self.demo:
                 time.sleep(0.5)
@@ -466,7 +545,7 @@ class PitCrew:
             if not menu:
                 raise RuntimeError("menu des stands vide")
             before = {it.get("PMC Value"): it.get("currentSetting") for it in menu}
-            new, changes = plan_menu(menu, fuel_total, tyres, compound, repair, energy_total, energy_now)
+            new, changes = plan_menu(menu, fuel_total, tyres, compound, repair, energy_total, energy_now, ratio)
             if self.quiet_same and all(before.get(it.get("PMC Value")) == it.get("currentSetting") for it in new):
                 print(f"  Menu stand : déjà bon à l'entrée des stands ({', '.join(changes)})")
                 return  # réajustement à l'entrée des stands : rien ne change, on ne dit rien

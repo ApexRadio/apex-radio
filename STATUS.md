@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Fuel ratio (Hypercars, GT3) : `PitCrew._calibrate` note essence / énergie / ratio au départ d'un relais avec le plein
+  (garage, grille, arrêt avec essence) ; `ratio_target` vise une essence qui dure 6 % de plus que l'énergie ;
+  réglé avec l'énergie au moment de préparer les stands (arrondi vers le haut). Option `no_fuel_ratio`. NON TESTÉ en jeu.
 - « Annule le changement des pneus » / « annule les pneus » = on garde les pneus (avant : rien, ou retour au plan). Vu en stream.
 - Retour de force perdu (signalé par un joueur) : SDL ouvre les volants DirectInput en DISCL_EXCLUSIVE|DISCL_BACKGROUND
   (vérifié dans SDL 2.30). Sous Windows, les boutons sont maintenant lus par Raw Input partagé (`joyin.py`),

@@ -2994,181 +2994,187 @@
   {
    "fr": "pas d'énergie",
    "en": "no energy",
-   "ou": "pitmenu.py:100",
+   "ou": "pitmenu.py:123",
    "texte": "keine Energie"
   },
   {
    "fr": "énergie à {0} %",
    "en": "energy to {0} %",
-   "ou": "pitmenu.py:105",
+   "ou": "pitmenu.py:128",
    "texte": "Energie auf {0} %"
+  },
+  {
+   "fr": "ratio d'essence à {0}",
+   "en": "fuel ratio to {0}",
+   "ou": "pitmenu.py:139",
+   "texte": "Kraftstoffverhältnis auf {0}"
   },
   {
    "fr": "pas d'essence",
    "en": "no fuel",
-   "ou": "pitmenu.py:112",
+   "ou": "pitmenu.py:145",
    "texte": "kein Sprit"
   },
   {
    "fr": "réservoir à {0} litres",
    "en": "tank to {0} litres",
-   "ou": "pitmenu.py:122",
+   "ou": "pitmenu.py:155",
    "texte": "Tank auf {0} Liter"
   },
   {
    "fr": "same",
    "en": "dry",
-   "ou": "pitmenu.py:129",
+   "ou": "pitmenu.py:162",
    "texte": "same"
   },
   {
    "fr": "on garde les pneus",
    "en": "keep the tyres",
-   "ou": "pitmenu.py:156",
+   "ou": "pitmenu.py:189",
    "texte": "Reifen bleiben drauf"
   },
   {
    "fr": "pneus pluie neufs",
    "en": "new wet tyres",
-   "ou": "pitmenu.py:158",
+   "ou": "pitmenu.py:191",
    "texte": "neue Regenreifen"
   },
   {
    "fr": "pneus neufs {0}",
    "en": "new {0} tyres",
-   "ou": "pitmenu.py:160",
+   "ou": "pitmenu.py:193",
    "texte": "neue Reifen {0}"
   },
   {
    "fr": "on répare tout",
    "en": "full repairs",
-   "ou": "pitmenu.py:185",
+   "ou": "pitmenu.py:218",
    "texte": "alles reparieren"
   },
   {
    "fr": "réparation de la carrosserie",
    "en": "bodywork repairs",
-   "ou": "pitmenu.py:185",
+   "ou": "pitmenu.py:218",
    "texte": "Karosserie reparieren"
   },
   {
    "fr": "pas de réparation",
    "en": "no repairs",
-   "ou": "pitmenu.py:196",
+   "ou": "pitmenu.py:229",
    "texte": "keine Reparatur"
   },
   {
    "fr": "plus de pneus neufs disponibles, on garde les pneus",
    "en": "no new tyres left, keeping the tyres",
-   "ou": "pitmenu.py:287",
+   "ou": "pitmenu.py:320",
    "texte": "keine neuen Reifen mehr, wir behalten die Reifen"
   },
   {
    "fr": "pas de choix pneu par pneu sur cette voiture, je change les quatre",
    "en": "no tyre-by-tyre choice on this car, changing all four",
-   "ou": "pitmenu.py:291",
+   "ou": "pitmenu.py:324",
    "texte": "bei diesem Auto keine Wahl pro Reifen, ich wechsle alle vier"
   },
   {
    "fr": "4 pneus neufs",
    "en": "four new tyres",
-   "ou": "pitmenu.py:312",
+   "ou": "pitmenu.py:345",
    "texte": "4 neue Reifen"
   },
   {
    "fr": "pneus neufs : {0}",
    "en": "new tyres: {0}",
-   "ou": "pitmenu.py:314",
+   "ou": "pitmenu.py:347",
    "texte": "neue Reifen: {0}"
   },
   {
    "fr": "pneus neufs",
    "en": "new tyres",
-   "ou": "pitmenu.py:450",
+   "ou": "pitmenu.py:529",
    "texte": "neue Reifen"
   },
   {
    "fr": "pneus pluie",
    "en": "wet tyres",
-   "ou": "pitmenu.py:451",
+   "ou": "pitmenu.py:530",
    "texte": "Regenreifen"
   },
   {
    "fr": "pneus slicks",
    "en": "slick tyres",
-   "ou": "pitmenu.py:452",
+   "ou": "pitmenu.py:531",
    "texte": "Slicks"
   },
   {
    "fr": "✓ Réglé (démo) : {0}",
    "en": "✓ Set (demo): {0}",
-   "ou": "pitmenu.py:462",
+   "ou": "pitmenu.py:541",
    "texte": "✓ Eingestellt (Demo): {0}"
   },
   {
    "fr": "Stand réglé : {0}.",
    "en": "Pit menu set: {0}.",
-   "ou": "pitmenu.py:463",
+   "ou": "pitmenu.py:542",
    "texte": "Boxenmenü eingestellt: {0}."
   },
   {
    "fr": "⚠ Pneus neufs refusés sur : ",
    "en": "⚠ New tyres refused on: ",
-   "ou": "pitmenu.py:502",
+   "ou": "pitmenu.py:581",
    "texte": "⚠ Neue Reifen abgelehnt für: "
   },
   {
    "fr": "Attention, le jeu refuse les pneus neufs sur {0}. Vérifie le menu des stands.",
    "en": "Careful, the game refuses new tyres on {0}. Check the pit menu.",
-   "ou": "pitmenu.py:504",
+   "ou": "pitmenu.py:583",
    "texte": "Achtung, das Spiel lehnt neue Reifen ab für {0}. Prüf das Boxenmenü."
   },
   {
    "fr": "⚠ Menu non pris en compte : ",
    "en": "⚠ Menu not applied: ",
-   "ou": "pitmenu.py:511",
+   "ou": "pitmenu.py:590",
    "texte": "⚠ Menü nicht übernommen: "
   },
   {
    "fr": "Attention, je n'ai pas réussi à régler tout le menu des stands, vérifie-le.",
    "en": "Careful, I couldn't set the whole pit menu, check it.",
-   "ou": "pitmenu.py:513",
+   "ou": "pitmenu.py:592",
    "texte": "Vorsicht, ich konnte nicht das ganze Boxenmenü einstellen, prüf es."
   },
   {
    "fr": "✓ Réglé : ",
    "en": "✓ Set: ",
-   "ou": "pitmenu.py:520",
+   "ou": "pitmenu.py:599",
    "texte": "✓ Eingestellt: "
   },
   {
    "fr": "rien à changer",
    "en": "nothing to change",
-   "ou": "pitmenu.py:520",
+   "ou": "pitmenu.py:599",
    "texte": "nichts zu ändern"
   },
   {
    "fr": "Stand réglé : ",
    "en": "Pit menu set: ",
-   "ou": "pitmenu.py:522",
+   "ou": "pitmenu.py:601",
    "texte": "Boxenmenü eingestellt: "
   },
   {
    "fr": "Le menu des stands est déjà bon, rien à changer.",
    "en": "The pit menu is already right, nothing to change.",
-   "ou": "pitmenu.py:524",
+   "ou": "pitmenu.py:603",
    "texte": "Das Boxenmenü passt schon, nichts zu ändern."
   },
   {
    "fr": "⚠ Impossible de régler le menu ({0})",
    "en": "⚠ Couldn't set the menu ({0})",
-   "ou": "pitmenu.py:527",
+   "ou": "pitmenu.py:606",
    "texte": "⚠ Menü konnte nicht eingestellt werden ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler le menu des stands, fais-le à la main cette fois.",
    "en": "I can't set the pit menu, do it manually this time.",
-   "ou": "pitmenu.py:530",
+   "ou": "pitmenu.py:609",
    "texte": "Ich kann das Boxenmenü nicht einstellen, mach es diesmal von Hand."
   },
   {

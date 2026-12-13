@@ -1584,15 +1584,20 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
         return None
     energy = litres = None
     # (le « % » disparaît dans le texte nettoyé : « énergie à 100 % » devient « energie a 100 »)
-    m = re.search(rf"\b(energie|energy|ve|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t) or re.search(
-        rf"\b{_NUM} ?(pour ?cent|percent)? (d |de )?(energie|energy)\b", t
+    m = re.search(rf"\b(energie|energy|ve|ev|nrg|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t) or re.search(
+        rf"\b{_NUM}\s*(pour ?cent|percent)?\s*(d |de |en |of )?(energie|energy|ve|ev|nrg)\b", t
     )
     if m:
         v = float(next(g for g in m.groups() if g and re.match(r"^\d", g)).replace(",", "."))
         energy = max(0.0, min(1.0, v / 100))
-    elif re.search(
-        r"\b(fais|faites|faire|mets|met|mettez|on fait) (le|un) plein\b|\bplein complet\b|\b(full tank|fill (it|her) up|fill up)\b|"
-        r"\b(energie|energy) (au max|a fond|pleine|full)\b",
+    elif not re.search(
+        r"\b(pas|sans|jamais|aucun|plus) (besoin )?(de |d |du |le |un )?(faire |mettre )?(le |un )?plein\b", t
+    ) and re.search(
+        # « mets-moi le plein », « tu peux me mettre le plein », « le plein en EV », « plein d'énergie »… (13/12, stream)
+        r"\b(fais|fait|faites|faire|mets|met|mettre|mettez|remets|remet|on fait|on met)( moi| nous| me| lui)? (le|un) plein\b|"
+        r"^(bon |ok |allez )?(le |un )?plein\b|\bplein complet\b|\ble plein (s il|stp|merci|en|d|de)\b|"
+        r"\bplein (d |de |en )(energie|energy|ev|ve|nrg|essence)\b|\b(full tank|fill (it|her) up|fill up|full energy)\b|"
+        r"\b(energie|energy|ev|ve|nrg) (au max|a fond|pleine|full|au maximum|a 100)\b",
         t,
     ):
         energy = 1.0

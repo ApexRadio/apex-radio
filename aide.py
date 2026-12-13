@@ -60,6 +60,8 @@ def sections() -> list:
                 L("Mets les pneus pluie", "Put the wet tyres on"),
                 L("Mets 40 litres", "Put 40 litres"),
                 L("Pas d'essence", "No fuel"),
+                L("Mets le plein (essence ou énergie)", "Fill it up (fuel or energy)"),
+                L("Mets 80 % d'énergie", "Put 80 % energy"),
                 L("Annule", "Cancel"),
             ],
         ),

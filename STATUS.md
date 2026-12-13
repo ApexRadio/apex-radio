@@ -3,6 +3,8 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Plein / EV : « mets-moi le plein », « le plein en EV », « plein d'énergie », « mets 80 % d'EV » compris (vu en stream, Hypercar).
+- Joyin testé chez Laurent : « lecture partagée, 1 périphérique » (frein à main) ; la base Moza n'apparaît pas (éteinte ?).
 - Fuel ratio (Hypercars, GT3) : `PitCrew._calibrate` note essence / énergie / ratio au départ d'un relais avec le plein
   (garage, grille, arrêt avec essence) ; `ratio_target` : sur un plein d'énergie, l'essence dure 0,2 à 0,5 tour de plus
   que l'énergie (retour joueur : 0,5 tour maxi) ; réglé avec l'énergie au moment de préparer les stands. Option `no_fuel_ratio`. NON TESTÉ en jeu.

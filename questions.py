@@ -1689,7 +1689,10 @@ def parse_wheels(t: str):
     if re.search(
         r"\b(garde|gardez|garder|on garde|laisse|laisser)\b.*\b(pneus?|gommes?)\b|"
         r"\b(pas|aucun|sans) (de |d |les |le )?(changement de )?(pneus?|gommes?)\b|"
-        r"\bne (change|changez|changer|touche|touchez) (pas|rien)\b.*\bpneu|keep (the )?tyres|no (new )?tyres",
+        r"\bne (change|changez|changer|touche|touchez) (pas|rien)\b.*\bpneu|keep (the )?tyres|no (new )?tyres|"
+        # « annule le changement des pneus » = on ne change pas les pneus (et pas « reviens à ton plan »)
+        r"\b(annule\w*|annulez|annulation|enleve|enlever|retire|retirer|supprime\w*|oublie)\b.*\b(pneus?|gommes?)\b|"
+        r"\bcancel\w*\b.*\b(tyres?|tires?)\b|\bno (tyre|tire) change",
         t,
     ):
         return ()

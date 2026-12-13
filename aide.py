@@ -55,6 +55,7 @@ def sections() -> list:
                 L("On répare tout", "Repair everything"),
                 L("On ne répare pas", "No repairs"),
                 L("On garde les pneus", "Keep the tyres"),
+                L("Annule le changement des pneus", "Cancel the tyre change"),
                 L("Change juste les deux avant", "Change just the two fronts"),
                 L("Mets les pneus pluie", "Put the wet tyres on"),
                 L("Mets 40 litres", "Put 40 litres"),

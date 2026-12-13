@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- « Annule le changement des pneus » / « annule les pneus » = on garde les pneus (avant : rien, ou retour au plan). Vu en stream.
 - Retour de force perdu (signalé par un joueur) : SDL ouvre les volants DirectInput en DISCL_EXCLUSIVE|DISCL_BACKGROUND
   (vérifié dans SDL 2.30). Sous Windows, les boutons sont maintenant lus par Raw Input partagé (`joyin.py`),
   repli SDL si Raw Input échoue. Anciens réglages gardés (VID/PID du guid SDL). PAS ENCORE TESTÉ sur un vrai volant.

@@ -606,6 +606,27 @@ class FuelBook:
         stops = max(0, math.ceil((n["laps"] + 0.5) / max(stint - 0.5, 1.0)) - 1)
         return stops, max(1, math.floor(stint - 0.2))
 
+    def _fewer(self, s, n, stops: int) -> str | None:
+        """Un arrêt de moins en économisant un peu (comme strategy.GO_SAVE) : « 2 arrêts en économisant 0,15 litre »."""
+        import strategy
+
+        d = self._mine(s)
+        fpl, cap = self._pace(d)[0], n["cap"]
+        if stops < 2 or not fpl or not cap or n["energy"] is not None:
+            return None
+        stint = cap / fpl
+        short = n["laps"] + 0.5 - (stint + (stops - 1) * (stint - 0.5))
+        if short <= 0:
+            return None
+        save = short * fpl / n["laps"]
+        if save / fpl > strategy.GO_SAVE:
+            return None
+        q = strategy.save_txt(save)
+        return L(
+            f"On vise {stops - 1} arrêts : économise {q} litre par tour, je ferai le plein à chaque arrêt.",
+            f"We're going for {stops - 1} stops: save {q} litres a lap, I'll fill the tank at each stop.",
+        )
+
     def briefing(self, s) -> str:
         """Point avant le départ : durée, arrêts, essence, météo."""
         n = self.need(s)
@@ -646,6 +667,14 @@ class FuelBook:
                         f"One stop planned, around lap {st[1]}. Start with a full tank.",
                     )
                 )
+            elif st and (fewer := self._fewer(s, n, st[0])):
+                parts.append(
+                    L(
+                        f"Pars le réservoir plein, premier arrêt vers le tour {st[1]}.",
+                        f"Start with a full tank, first stop around lap {st[1]}.",
+                    )
+                )
+                parts.append(fewer)
             elif st:
                 parts.append(
                     L(

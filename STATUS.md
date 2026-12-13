@@ -13,7 +13,11 @@
   (`_fix_by_text`), et filet : jamais de pluie non demandée (remis à « Aucun changement »). Test qui reproduit.
   Stratégie : au feu vert le jeu donnait 144 min (85 tours), damier au tour 62 (~1 h 45) : Apex a planifié 3 arrêts
   (2 faits, 3e préparé à l'arrivée). Journal : « Course : feu vert, temps restant lu… » et « damier … min après le
-  départ » pour comprendre. Demander à Laurent la durée annoncée de la course.
+  départ » pour comprendre. Laurent : la course faisait bien 2 h 24 (85 tours), sa voiture a cassé au tour 62 ; un
+  coéquipier a fait 2 arrêts. → strategy.GO_SAVE = 6 % : si un arrêt de moins ne demande qu'une petite économie, Apex
+  VISE l'arrêt de moins (plein à chaque arrêt, « On vise 2 arrêts au lieu de 3 : économise 0,15 litre par tour »),
+  le plan se recalcule chaque tour (l'arrêt revient si l'économie n'est pas tenue). Briefing aussi. Économie dite
+  arrondie au-dessus au 0,05 (0,148 était dit « 0,1 »). Option `no_save_strategy` (pas encore dans l'interface).
 - **Mode pitwall** (`pitwall.py`, `ui/pitwall.html`, `/pitwall`, `/api/pitwall`, bouton PITWALL du tableau de bord, de la
   vue téléphone et des pages) : écran d'ingénieur pour un 2e écran / tablette. À gauche ta voiture (appel BOX, position,
   tour, écarts avec tendance, chronos et secteurs, essence/énergie et stratégie complète, pneus temp/usure/pression/freins,

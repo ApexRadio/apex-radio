@@ -6636,403 +6636,403 @@
   {
    "fr": " litre",
    "en": " litres",
-   "ou": "strategy.py:313",
+   "ou": "strategy.py:323",
    "texte": " litros"
   },
   {
    "fr": " % d'énergie",
    "en": " % energy",
-   "ou": "strategy.py:316",
+   "ou": "strategy.py:326",
    "texte": " % de energía"
   },
   {
    "fr": "C'est juste, mais on ne s'arrête pas. Économise environ {0} par tour.",
    "en": "It's tight, but we're not stopping. Save about {0} a lap.",
-   "ou": "strategy.py:325",
+   "ou": "strategy.py:335",
    "texte": "Va justo, pero no paramos. Ahorra unos {0} por vuelta."
   },
   {
    "fr": "Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {0} par tour.",
    "en": "No stop: pitting would cost too much. Just save {0} a lap.",
-   "ou": "strategy.py:333",
+   "ou": "strategy.py:343",
    "texte": "Sin parada: entrar en boxes costaría demasiado. Ahorra solo {0} por vuelta."
-  },
-  {
-   "fr": "Lève un peu plus tôt avant les freinages.",
-   "en": "Lift a bit earlier before braking.",
-   "ou": "strategy.py:34",
-   "texte": "Levanta un poco antes de las frenadas."
   },
   {
    "fr": "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
    "en": "You've got enough to make the finish, no need to pit.",
-   "ou": "strategy.py:349",
+   "ou": "strategy.py:359",
    "texte": "Tienes suficiente para llegar al final, no hace falta parar."
   },
   {
    "fr": "Essence bonne jusqu'à l'arrivée, pas d'arrêt.",
    "en": "Fuel's good to the end, no stop.",
-   "ou": "strategy.py:353",
+   "ou": "strategy.py:363",
    "texte": "Combustible suficiente hasta el final, sin parada."
   },
   {
    "fr": "C'est bon pour l'essence, on va au bout sans rentrer.",
    "en": "Fuel is good, we go to the end without pitting.",
-   "ou": "strategy.py:354",
+   "ou": "strategy.py:364",
    "texte": "El combustible está bien, vamos hasta el final sin parar."
   },
   {
    "fr": "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
    "en": "No more stops, you've got enough to finish. Just drive.",
-   "ou": "strategy.py:355",
+   "ou": "strategy.py:365",
    "texte": "No hay más paradas, tienes suficiente para terminar. Solo conduce."
   },
   {
    "fr": "Il manque un peu d'essence pour finir. Si tu économises {0} litre par tour, on évite l'arrêt.",
    "en": "We're a little short on fuel. Save {0} litres a lap and we can skip the stop.",
-   "ou": "strategy.py:388",
+   "ou": "strategy.py:427",
    "texte": "Vamos un poco cortos de combustible. Ahorra {0} litros por vuelta y nos saltamos la parada."
+  },
+  {
+   "fr": "Lève un peu plus tôt avant les freinages.",
+   "en": "Lift a bit earlier before braking.",
+   "ou": "strategy.py:43",
+   "texte": "Levanta un poco antes de las frenadas."
   },
   {
    "fr": "On est juste en essence. Gagne {0} litre par tour et on va au bout sans s'arrêter.",
    "en": "Fuel is tight. Find {0} litres a lap and we go to the end without stopping.",
-   "ou": "strategy.py:392",
+   "ou": "strategy.py:431",
    "texte": "El combustible va justo. Ahorra {0} litros por vuelta y vamos hasta el final sin parar."
   },
   {
    "fr": "Si tu veux éviter l'arrêt, il faut {0} litre de moins par tour. Lift and coast, c'est jouable.",
    "en": "To skip the stop we need {0} litres less a lap. Lift and coast, it's doable.",
-   "ou": "strategy.py:400",
+   "ou": "strategy.py:439",
    "texte": "Para saltarnos la parada necesitamos {0} litros menos por vuelta. Lift and coast, se puede."
   },
   {
    "fr": "{0} litre{1}",
    "en": "{0} litre{1} of fuel",
-   "ou": "strategy.py:494",
+   "ou": "strategy.py:533",
    "texte": "{0} {1?litros:litro} de combustible"
   },
   {
    "fr": "et on répare tout",
    "en": "and full repairs",
-   "ou": "strategy.py:517",
+   "ou": "strategy.py:556",
    "texte": "y reparamos todo"
   },
   {
    "fr": "et on répare la carrosserie",
    "en": "and we fix the bodywork",
-   "ou": "strategy.py:517",
+   "ou": "strategy.py:556",
    "texte": "y reparamos la carrocería"
   },
   {
    "fr": "et on ne répare pas",
    "en": "and no repairs",
-   "ou": "strategy.py:520",
+   "ou": "strategy.py:559",
    "texte": "y sin reparaciones"
   },
   {
    "fr": "Box, box ce tour ! Vérifie ton menu des stands : {0}.",
    "en": "Box, box this lap! Check your pit menu: {0}.",
-   "ou": "strategy.py:534",
+   "ou": "strategy.py:573",
    "texte": "¡Box, box en esta vuelta! Revisa tu menú de boxes: {0}."
   },
   {
    "fr": "Box, box ce tour ! On met {0}.",
    "en": "Box, box this lap! {0}.",
-   "ou": "strategy.py:544",
+   "ou": "strategy.py:583",
    "texte": "¡Box, box en esta vuelta! Ponemos {0}."
   },
   {
    "fr": "Tu rentres à la fin de ce tour, box box ! On met {0}.",
    "en": "Pit at the end of this lap, box box! {0}.",
-   "ou": "strategy.py:545",
+   "ou": "strategy.py:584",
    "texte": "Entras al final de esta vuelta, ¡box box! Ponemos {0}."
   },
   {
    "fr": "Box box box ! L'équipe est prête : {0}.",
    "en": "Box box box! The crew is ready: {0}.",
-   "ou": "strategy.py:546",
+   "ou": "strategy.py:585",
    "texte": "¡Box box box! El equipo está listo: {0}."
   },
   {
    "fr": "Ce tour, c'est le bon : box, box ! Au programme, {0}.",
    "en": "This is the lap: box, box! On the list, {0}.",
-   "ou": "strategy.py:547",
+   "ou": "strategy.py:586",
    "texte": "Esta es la buena: ¡box, box! En el programa, {0}."
   },
   {
    "fr": "Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {0}.",
    "en": "Box this time! Watch the pit speed limit. {0}.",
-   "ou": "strategy.py:548",
+   "ou": "strategy.py:587",
    "texte": "¡Box esta vez! Ojo al límite de velocidad en el pit lane. Ponemos {0}."
-  },
-  {
-   "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
-   "en": "Lift a bit earlier {0}, at the end of the long straight.",
-   "ou": "strategy.py:55",
-   "texte": "Levanta un poco antes {0}, al final de la recta larga."
   },
   {
    "fr": "Box, box !",
    "en": "Box, box!",
-   "ou": "strategy.py:565",
+   "ou": "strategy.py:604",
    "texte": "¡Box, box!"
   },
   {
    "fr": "Arrêt dans {0} tours. Règle le menu des stands dans le volant : {1}.",
    "en": "Pit stop in {0} laps. Set the pit menu on your wheel: {1}.",
-   "ou": "strategy.py:571",
+   "ou": "strategy.py:610",
    "texte": "Parada en {0} vueltas. Ajusta el menú de boxes en el volante: {1}."
   },
   {
    "fr": "Arrêt dans {0} tours. Prévu : {1}.",
    "en": "Pit stop in {0} laps. Plan: {1}.",
-   "ou": "strategy.py:583",
+   "ou": "strategy.py:622",
    "texte": "Parada en {0} vueltas. Plan: {1}."
   },
   {
    "fr": "On s'arrête dans {0} tours. L'équipe prépare {1}.",
    "en": "We stop in {0} laps. The crew is getting {1} ready.",
-   "ou": "strategy.py:584",
+   "ou": "strategy.py:623",
    "texte": "Paramos en {0} vueltas. El equipo prepara {1}."
   },
   {
    "fr": "Encore {0} tours et on rentre. Au menu : {1}.",
    "en": "{0} more laps and we pit. On the menu: {1}.",
-   "ou": "strategy.py:588",
+   "ou": "strategy.py:627",
    "texte": "{0} vueltas más y entramos. En el menú: {1}."
   },
   {
    "fr": "Prépare-toi, box dans {0} tours. On met {1}.",
    "en": "Get ready, box in {0} laps. {1}.",
-   "ou": "strategy.py:589",
+   "ou": "strategy.py:628",
    "texte": "Prepárate, box en {0} vueltas. Ponemos {1}."
-  },
-  {
-   "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
-   "en": "Lift a bit earlier {0} and {1}, at the end of the straights.",
-   "ou": "strategy.py:59",
-   "texte": "Levanta un poco antes {0} y {1}, al final de las rectas."
   },
   {
    "fr": "l'énergie",
    "en": "energy",
-   "ou": "strategy.py:595",
+   "ou": "strategy.py:634",
    "texte": "la energía"
   },
   {
    "fr": "l'essence",
    "en": "fuel",
-   "ou": "strategy.py:595",
+   "ou": "strategy.py:634",
    "texte": "el combustible"
   },
   {
    "fr": "{0} arrêt{1}",
    "en": "{0} stop{1}",
-   "ou": "strategy.py:597",
+   "ou": "strategy.py:636",
    "texte": "{0} {1?paradas:parada}"
+  },
+  {
+   "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
+   "en": "Lift a bit earlier {0}, at the end of the long straight.",
+   "ou": "strategy.py:64",
+   "texte": "Levanta un poco antes {0}, al final de la recta larga."
   },
   {
    "fr": "Conso {0} litres par tour. Autonomie {1} tours, c'est {2} qui limite. Il faudra {3}.",
    "en": "Using {0} litres a lap. Range {1} laps, {2} is the limit. We need {3}.",
-   "ou": "strategy.py:603",
+   "ou": "strategy.py:642",
    "texte": "Consumo {0} litros por vuelta. Autonomía {1} vueltas, lo que limita es {2}. Harán falta {3}."
   },
   {
    "fr": "Point stratégie : tu consommes {0} litres au tour, ça fait {1} tours d'autonomie. On part sur {2}, c'est {3} qui décide.",
    "en": "Strategy update: {0} litres a lap, that's {1} laps of range. We're on {2}, {3} decides.",
-   "ou": "strategy.py:607",
+   "ou": "strategy.py:646",
    "texte": "Actualización de estrategia: {0} litros por vuelta, eso son {1} vueltas de autonomía. Vamos a {2}, decide {3}."
   },
   {
    "fr": "Le plan : {0}. Tu tiens {1} tours avec ce que tu as, à {2} litres par tour. C'est {3} qui limite.",
    "en": "The plan: {0}. You can do {1} laps on what you've got, at {2} litres a lap. {3} is the limit.",
-   "ou": "strategy.py:611",
+   "ou": "strategy.py:650",
    "texte": "El plan: {0}. Puedes hacer {1} vueltas con lo que tienes, a {2} litros por vuelta. Lo que limita es {3}."
   },
   {
    "fr": "Il commence à pleuvoir, attention à l'adhérence.",
    "en": "It's starting to rain, watch the grip.",
-   "ou": "strategy.py:630",
+   "ou": "strategy.py:669",
    "texte": "Empieza a llover, cuidado con el agarre."
   },
   {
    "fr": "Quelques gouttes sur le circuit, sois doux sur les gaz.",
    "en": "Some drops on track, be gentle on the throttle.",
-   "ou": "strategy.py:631",
+   "ou": "strategy.py:670",
    "texte": "Algunas gotas en pista, suave con el acelerador."
   },
   {
    "fr": "La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.",
    "en": "Rain's coming. Brake a bit earlier and watch the kerbs.",
-   "ou": "strategy.py:632",
+   "ou": "strategy.py:671",
    "texte": "Llega la lluvia. Frena un poco antes y cuidado con los pianos."
   },
   {
    "fr": "Ça commence à mouiller, garde de la marge.",
    "en": "It's getting wet out there, keep some margin.",
-   "ou": "strategy.py:636",
+   "ou": "strategy.py:675",
    "texte": "Se está mojando ahí fuera, guarda algo de margen."
+  },
+  {
+   "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
+   "en": "Lift a bit earlier {0} and {1}, at the end of the straights.",
+   "ou": "strategy.py:68",
+   "texte": "Levanta un poco antes {0} y {1}, al final de las rectas."
   },
   {
    "fr": "Pluie {0} %",
    "en": "Rain {0} %",
-   "ou": "strategy.py:646",
+   "ou": "strategy.py:685",
    "texte": "Lluvia {0} %"
   },
   {
    "fr": "Sec",
    "en": "Dry",
-   "ou": "strategy.py:646",
+   "ou": "strategy.py:685",
    "texte": "Seco"
   },
   {
    "fr": "Piste mouillée — pneus pluie conseillés",
    "en": "Wet track — wets recommended",
-   "ou": "strategy.py:650",
+   "ou": "strategy.py:689",
    "texte": "Pista mojada — neumáticos de lluvia recomendados"
   },
   {
    "fr": "La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.",
    "en": "Track's properly wet, we go to wets at the next stop.",
-   "ou": "strategy.py:656",
+   "ou": "strategy.py:695",
    "texte": "La pista está bien mojada, ponemos neumáticos de lluvia en la próxima parada."
   },
   {
    "fr": "Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.",
    "en": "Too wet for slicks now. Wets at the next stop.",
-   "ou": "strategy.py:660",
+   "ou": "strategy.py:699",
    "texte": "Demasiado mojado para slicks. Lluvia en la próxima parada."
   },
   {
    "fr": "On change de plan : pneus pluie au prochain passage au stand.",
    "en": "Change of plan: wets at the next stop.",
-   "ou": "strategy.py:664",
+   "ou": "strategy.py:703",
    "texte": "Cambio de planes: lluvia en la próxima parada."
   },
   {
    "fr": "Piste sèche — repasser en slicks",
    "en": "Drying track — back to slicks",
-   "ou": "strategy.py:671",
+   "ou": "strategy.py:710",
    "texte": "La pista se seca — volvemos a slicks"
   },
   {
    "fr": "La piste sèche, on repasse en slicks au prochain arrêt.",
    "en": "Track is drying, back to slicks at the next stop.",
-   "ou": "strategy.py:677",
+   "ou": "strategy.py:716",
    "texte": "La pista se está secando, volvemos a slicks en la próxima parada."
   },
   {
    "fr": "Une trajectoire sèche apparaît. Slicks au prochain arrêt.",
    "en": "A dry line is coming. Slicks at the next stop.",
-   "ou": "strategy.py:678",
+   "ou": "strategy.py:717",
    "texte": "Se está formando una trazada seca. Slicks en la próxima parada."
   },
   {
    "fr": "Ça sèche bien. On remet les slicks au prochain passage.",
    "en": "It's drying nicely. Slicks back on at the next stop.",
-   "ou": "strategy.py:679",
+   "ou": "strategy.py:718",
    "texte": "Se está secando bien. Volvemos a slicks en la próxima parada."
   },
   {
    "fr": "Pluie {0} %, piste humide à {1} %",
    "en": "Rain {0} %, track {1} % wet",
-   "ou": "strategy.py:685",
+   "ou": "strategy.py:724",
    "texte": "Lluvia {0} %, pista mojada al {1} %"
   },
   {
    "fr": "Neutralisation : tu devais t'arrêter dans {0} tour{1}. Les stands sont fermés, je te dis dès qu'ils ouvrent.",
    "en": "Neutralisation: you were due to pit in {0} lap{1}. Pits are closed, I'll tell you as soon as they open.",
-   "ou": "strategy.py:714",
+   "ou": "strategy.py:753",
    "texte": "Neutralización: tenías que parar en {0} {1?vueltas:vuelta}. Los boxes están cerrados, te aviso en cuanto abran."
   },
   {
    "fr": "Neutralisation ! Tu devais t'arrêter dans {0} tour{1} : rentre maintenant, l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
    "en": "Neutralisation! You were due to pit in {0} lap{1}: box now, the stop costs far less time while everyone is slow. Say \"I'm pitting\" and I'll set the menu.",
-   "ou": "strategy.py:728",
+   "ou": "strategy.py:767",
    "texte": "¡Neutralización! Tenías que parar en {0} {1?vueltas:vuelta}: entra ahora, la parada te cuesta mucho menos tiempo mientras los demás van despacio. Di «entro» y preparo el menú."
   },
   {
    "fr": "Drapeau jaune ! Ralentis.",
    "en": "Full course yellow! Slow down.",
-   "ou": "strategy.py:745",
+   "ou": "strategy.py:784",
    "texte": "¡Full course yellow! Reduce."
   },
   {
    "fr": "Drapeau jaune sur tout le circuit, on ralentit !",
    "en": "Full course yellow, slow it down!",
-   "ou": "strategy.py:746",
+   "ou": "strategy.py:785",
    "texte": "Full course yellow, ¡levanta el pie!"
   },
   {
    "fr": "Drapeau jaune ! Pas de dépassement, on lève le pied.",
    "en": "Full course yellow! No overtaking, ease off.",
-   "ou": "strategy.py:747",
+   "ou": "strategy.py:786",
    "texte": "¡Full course yellow! Sin adelantar, levanta."
   },
   {
    "fr": "Fin du drapeau jaune, la course reprend.",
    "en": "Yellow's over, we're racing again.",
-   "ou": "strategy.py:759",
+   "ou": "strategy.py:798",
    "texte": "Se acabó la amarilla, volvemos a correr."
   },
   {
    "fr": "Vert, vert, vert ! On repart à l'attaque.",
    "en": "Green, green, green! Back to racing.",
-   "ou": "strategy.py:760",
+   "ou": "strategy.py:799",
    "texte": "¡Verde, verde, verde! A correr."
   },
   {
    "fr": "C'est reparti, la piste est libre. Remets les pneus en température.",
    "en": "We're back on, track is clear. Get the heat back in the tyres.",
-   "ou": "strategy.py:761",
+   "ou": "strategy.py:800",
    "texte": "Seguimos, pista libre. Vuelve a calentar los neumáticos."
   },
   {
    "fr": "Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.",
    "en": "Blue flag, faster car behind. Let it through.",
-   "ou": "strategy.py:778",
+   "ou": "strategy.py:817",
    "texte": "Bandera azul, coche más rápido detrás. Déjalo pasar."
   },
   {
    "fr": "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
    "en": "Blue flag! Faster car coming, hold your line and let it by.",
-   "ou": "strategy.py:779",
+   "ou": "strategy.py:818",
    "texte": "¡Azul! Llega un coche más rápido, mantén tu trazada y déjalo pasar."
   },
   {
    "fr": "Drapeau à damier, séance terminée.",
    "en": "Chequered flag, session over.",
-   "ou": "strategy.py:795",
+   "ou": "strategy.py:834",
    "texte": "Bandera a cuadros, sesión terminada."
   },
   {
    "fr": "Damier ! Fin de la séance, rentre tranquillement.",
    "en": "Chequered flag! Session done, bring it in easy.",
-   "ou": "strategy.py:796",
+   "ou": "strategy.py:835",
    "texte": "¡Bandera a cuadros! Fin de la sesión, entra tranquilo."
   },
   {
    "fr": "Drapeau à damier ! Bien joué.",
    "en": "Chequered flag! Well done.",
-   "ou": "strategy.py:809",
+   "ou": "strategy.py:848",
    "texte": "¡Bandera a cuadros! Bien hecho."
   },
   {
    "fr": "Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.",
    "en": "And that's the chequered flag! Great race, thanks for the work.",
-   "ou": "strategy.py:810",
+   "ou": "strategy.py:849",
    "texte": "¡Y ahí está la bandera a cuadros! Gran carrera, gracias por el trabajo."
   },
   {
    "fr": "Damier ! Course terminée, bravo. Tour de décélération tranquille.",
    "en": "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
-   "ou": "strategy.py:814",
+   "ou": "strategy.py:853",
    "texte": "¡Bandera a cuadros! Carrera terminada, bien pilotado. Tranquilo en la vuelta de enfriamiento."
   },
   {
    "fr": "C'est fini ! Beau travail, toute l'équipe est contente.",
    "en": "That's it! Great job, the whole team is happy.",
-   "ou": "strategy.py:818",
+   "ou": "strategy.py:857",
    "texte": "¡Ya está! Gran trabajo, todo el equipo está contento."
   },
   {
@@ -7276,99 +7276,111 @@
    "texte": "Para {0} vueltas, necesitas {1} litros."
   },
   {
+   "fr": "On vise {0} arrêts : économise {1} litre par tour, je ferai le plein à chaque arrêt.",
+   "en": "We're going for {0} stops: save {1} litres a lap, I'll fill the tank at each stop.",
+   "ou": "tactics.py:625",
+   "texte": "Vamos a {0} paradas: ahorra {1} litros por vuelta, llenaré el depósito en cada parada."
+  },
+  {
    "fr": "Briefing : course de {0} tours.",
    "en": "Briefing: {0}-lap race.",
-   "ou": "tactics.py:625",
+   "ou": "tactics.py:646",
    "texte": "Briefing: carrera de {0} vueltas."
   },
   {
    "fr": "Briefing : course d'une heure, environ {0} tours.",
    "en": "Briefing: one-hour race, about {0} laps.",
-   "ou": "tactics.py:627",
+   "ou": "tactics.py:648",
    "texte": "Briefing: carrera de una hora, unas {0} vueltas."
   },
   {
    "fr": "Briefing : course de {0} heures, environ {1} tours.",
    "en": "Briefing: {0}-hour race, about {1} laps.",
-   "ou": "tactics.py:630",
+   "ou": "tactics.py:651",
    "texte": "Briefing: carrera de {0} horas, unas {1} vueltas."
   },
   {
    "fr": "Briefing : course de {0} minutes, environ {1} tours.",
    "en": "Briefing: {0}-minute race, about {1} laps.",
-   "ou": "tactics.py:637",
+   "ou": "tactics.py:658",
    "texte": "Briefing: carrera de {0} minutos, unas {1} vueltas."
   },
   {
    "fr": "Pas d'arrêt nécessaire pour l'essence.",
    "en": "No fuel stop needed.",
-   "ou": "tactics.py:641",
+   "ou": "tactics.py:662",
    "texte": "No hace falta parar a repostar."
   },
   {
    "fr": "Un arrêt prévu, vers le tour {0}. Pars le réservoir plein.",
    "en": "One stop planned, around lap {0}. Start with a full tank.",
-   "ou": "tactics.py:644",
+   "ou": "tactics.py:665",
    "texte": "Una parada prevista, hacia la vuelta {0}. Sal con el depósito lleno."
+  },
+  {
+   "fr": "Pars le réservoir plein, premier arrêt vers le tour {0}.",
+   "en": "Start with a full tank, first stop around lap {0}.",
+   "ou": "tactics.py:672",
+   "texte": "Sal con el depósito lleno, primera parada hacia la vuelta {0}."
   },
   {
    "fr": "{0} arrêts prévus, le premier vers le tour {1}. Pars le réservoir plein.",
    "en": "{0} stops planned, the first around lap {1}. Start with a full tank.",
-   "ou": "tactics.py:651",
+   "ou": "tactics.py:680",
    "texte": "{0} paradas previstas, la primera hacia la vuelta {1}. Sal con el depósito lleno."
   },
   {
    "fr": "Il te faut {0} % d'énergie au départ.",
    "en": "You need {0} % energy at the start.",
-   "ou": "tactics.py:659",
+   "ou": "tactics.py:688",
    "texte": "Necesitas {0} % de energía en la salida."
   },
   {
    "fr": "Il te faut {0} litres au départ.",
    "en": "You need {0} litres at the start.",
-   "ou": "tactics.py:665",
+   "ou": "tactics.py:694",
    "texte": "Necesitas {0} litros en la salida."
   },
   {
    "fr": "Briefing.",
    "en": "Briefing.",
-   "ou": "tactics.py:670",
+   "ou": "tactics.py:699",
    "texte": "Briefing."
   },
   {
    "fr": "Indique la durée de la qualif (ou le nombre de tours lancés) pour calculer l'essence.",
    "en": "Enter the qualifying length (or the number of flying laps) to work out the fuel.",
-   "ou": "tactics.py:713",
+   "ou": "tactics.py:742",
    "texte": "Indica la duración de la clasificación (o el número de vueltas lanzadas) para calcular el combustible."
   },
   {
    "fr": "{0} tour{1} lancé{1} + sortie et rentrée, × {2} L + ½ tour de marge",
    "en": "{0} flying lap{1} + out and in laps, × {2} L + ½ lap margin",
-   "ou": "tactics.py:728",
+   "ou": "tactics.py:757",
    "texte": "{0} vuelta{1?s:} lanzada{1?s:} + salida y entrada, × {2} L + ½ vuelta de margen"
   },
   {
    "fr": "Fais au moins 3 tours propres sur ce circuit pour que je mesure ta conso.",
    "en": "Do at least 3 clean laps on this track so I can measure your consumption.",
-   "ou": "tactics.py:757",
+   "ou": "tactics.py:786",
    "texte": "Haz al menos 3 vueltas limpias en este circuito para que pueda medir tu consumo."
   },
   {
    "fr": "Indique la durée de la course pour calculer l'essence de départ.",
    "en": "Enter the race length to work out the starting fuel.",
-   "ou": "tactics.py:767",
+   "ou": "tactics.py:796",
    "texte": "Introduce la duración de la carrera para calcular el combustible de salida."
   },
   {
    "fr": "{0} tours × {1} L + 1 tour de marge",
    "en": "{0} laps × {1} L + 1 lap margin",
-   "ou": "tactics.py:782",
+   "ou": "tactics.py:811",
    "texte": "{0} vueltas × {1} L + 1 vuelta de margen"
   },
   {
    "fr": " — plus que le réservoir : plein, et un arrêt sera nécessaire",
    "en": " — more than the tank: full tank, and a stop will be needed",
-   "ou": "tactics.py:784",
+   "ou": "tactics.py:813",
    "texte": " — más que el depósito: depósito lleno, y hará falta una parada"
   },
   {

@@ -3,6 +3,12 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Voix : « la voix fait robotique, Crew Chief est mieux » (Crew Chief = phrases enregistrées par un humain). Laurent
+  garde Siwis. Ajouts : case **Effet radio** (⚙️ Ingénieur, `radio_fx`, cochée par défaut = comme avant) ; voix
+  anglaises **Michael / Emma (Kokoro)** : Kokoro-82M (Apache 2.0) en ONNX (`voice.KokoroEngine`), sans nouvelle
+  dépendance (onnxruntime de Piper, phonèmes par l'espeak-ng de Piper, vocabulaire `kokoro_vocab.json`), modèle
+  ~350 Mo téléchargé depuis GitHub (kokoro-onnx) au choix de la voix. PAS TESTÉ SOUS WINDOWS (vitesse sur son PC,
+  téléchargement) — testé dans le conteneur Linux (rendu OK, ~0,7 × temps réel sur 2 cœurs).
 - Course du 13/12 (Watkins, en ligne, P8, +5 places) : briefing disait « course de 2 minutes » (compte à rebours de la
   grille) → le temps restant n'est cru qu'à partir de 5 min, comme need(). Menu des stands : « je n'ai pas réussi à
   régler » sur TIRES puis RL/RR TIRE → comparaison par TEXTE du choix (la liste des choix peut changer), TIRES ignorée

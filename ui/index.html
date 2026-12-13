@@ -481,6 +481,7 @@
     <div class="row" style="align-items:center"><div class="logo" style="font-size:20px" data-en="SETTINGS">RÉGLAGES</div><button id="setclose" aria-label="Fermer">✕</button></div>
     <section class="setsec"><h2>🎙️ <span data-en="Engineer">Ingénieur</span></h2>
       <div class="setrow"><span data-en="Engineer's voice">Voix de l'ingénieur</span><div class="setctl"><select id="vchoice" aria-label="Voix" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="setrow"><label for="vfx" data-en="Radio effect (filtered sound, mic click)">Effet radio (son filtré, clic du micro)</label><div class="setctl"><input type="checkbox" id="vfx"></div></div>
       <div class="setrow"><span data-en="Volume">Volume</span><div class="setctl"><input type="range" id="vol" min="0.6" max="1.6" step="0.1" aria-label="Volume de la radio" style="width:90px;padding:0"></div></div>
       <div class="setrow" style="align-items:center"><span data-en="Sound output">Sortie du son</span><select id="outdev" aria-label="Sortie du son"></select></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Where you hear the engineer. Pick your headset if your Discord friends can hear him.">Où tu entends l'ingé. Choisis ton casque si tes amis sur Discord l'entendent.</div>
@@ -745,6 +746,7 @@ function render(d) {
   $("statustxt").textContent = s.on_track ? `${GAME_SHORT[s.game] || "LMU"} ${T("connecté", "connected")}` : (s.connected ? T("Jeu détecté", "Game detected") : T("En attente du jeu", "Waiting for the game"));
   $("session").textContent = s.on_track ? `${s.track} · ${carLabel(s.car_class, s.car)} · ${T(s.session, SESSION_EN[s.session] || s.session)}` : "";
   if (d.voice && document.activeElement !== $("vol")) $("vol").value = d.voice.volume;
+  if (d.voice && d.voice.fx !== undefined) $("vfx").checked = !!d.voice.fx;
   if (d.voice && document.activeElement !== $("outdev") && ($("outdev").dataset.cur || "") !== (d.voice.out || "")) {
     $("outdev").dataset.cur = d.voice.out || ""; loadOutputs();
   }
@@ -1249,6 +1251,7 @@ $("quityes").onclick = () => {
       <div class="byesub">${T("Apex Radio est fermé. Tu peux fermer cette fenêtre.", "Apex Radio is closed. You can close this window.")}</div></div>`;
   });
 };
+$("vfx").onchange = () => fetch("/api/voice/fx", { method: "POST", body: JSON.stringify({ on: $("vfx").checked }) });
 $("vol").onchange = () => fetch("/api/voice/volume", { method: "POST", body: JSON.stringify({ v: Number($("vol").value) }) });
 $("vtoggle").onclick = () => fetch("/api/voice/toggle", { method: "POST" });
 $("quiet").onclick = () => fetch("/api/voice/quiet", { method: "POST" });

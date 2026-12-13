@@ -11,6 +11,9 @@ Voices (Piper models, chosen in the dashboard; downloaded only when selected):
   Kristin (English)                  Public domain    en_US-kristin-medium · LibriVox recordings (https://librivox.org)
   John (English)                     Public domain    en_US-john-medium · LibriVox recordings (https://librivox.org)
   Northern (English)                 CC BY-SA 4.0     en_GB-northern_english_male-medium · OpenSLR 83 (http://www.openslr.org/83/)
+  Michael / Emma (English, Kokoro)   Apache-2.0       Kokoro-82M v1.0 (https://huggingface.co/hexgrad/Kokoro-82M), ONNX export and voice
+                                                      pack from kokoro-onnx (MIT, https://github.com/thewh1teagle/kokoro-onnx); downloaded from GitHub
+                                                      when chosen; kokoro_vocab.json (phoneme ids) comes from the same project
   Kerstin (German)                   CC0 + CC BY 4.0  de_DE-kerstin-medium · OHF-Voice voice-datasets (CC0), fine-tuned from Hi-Fi TTS 92 (CC BY 4.0, https://www.openslr.org/109/)
   Thorsten (German)                  CC0              de_DE-thorsten-medium · Thorsten-Voice (https://github.com/thorstenMueller/Thorsten-Voice)
   Sharvard (Spanish)                 CC BY 3.0 + 4.0  es_ES-sharvard-medium · Sharvard corpus, University of Edinburgh (CC BY 3.0, https://datashare.ed.ac.uk/handle/10283/574), fine-tuned from Hi-Fi TTS 92 (CC BY 4.0, https://www.openslr.org/109/)
@@ -41,5 +44,5 @@ Microsoft Edge WebView2 Runtime    Microsoft licence    Part of Windows, not bun
 Orbitron font (dashboard)          SIL OFL 1.1          Loaded from Google Fonts
 Tabler Icons (Stream Deck profile) MIT                  Drawn into key images; licence in streamdeck/profile/fonts/TABLER-LICENSE.txt
 
-Voices and speech models are downloaded on first use from Hugging Face; they are not bundled.
+Voices and speech models are downloaded on first use (Hugging Face, or GitHub for Kokoro); they are not bundled.
 Le Mans Ultimate is a trademark of its owners. Apex Radio is not affiliated with Studio 397, Motorsport Games or the ACO.

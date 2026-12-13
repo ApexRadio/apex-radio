@@ -439,6 +439,7 @@ def loop(state: State, demo: bool) -> None:
     inc = Incidents(beh)
     inc.say = lambda key, text, urgent=False: eng.say(key, text, urgent=urgent, elapsed=state.snap.elapsed)
     state.voice.volume = float(state.radio.cfg.get("volume", 1.3))
+    voices.RADIO_EFFECT = bool(state.radio.cfg.get("radio_fx", True))  # effet radio (réglable)
     state.voice.out_name = state.radio.cfg.get("out_name")
     if demo:
         demo_dir = make_demo_setups()
@@ -634,6 +635,7 @@ def loop(state: State, demo: bool) -> None:
                     "on": state.voice.enabled,
                     "engine": state.voice.engine,
                     "volume": state.voice.volume,
+                    "fx": voices.RADIO_EFFECT,
                     "out": state.voice.out_name,
                     "quiet": state.voice.quiet,
                     "choice": voices.current_id(),
@@ -982,6 +984,13 @@ def make_handler(state: State):
                 print("  Arrêt demandé depuis le tableau de bord.")
                 threading.Timer(0.3, lambda: os._exit(0)).start()
                 return
+            elif self.path == "/api/voice/fx":  # effet radio oui / non
+                n = int(self.headers.get("Content-Length") or 0)
+                voices.RADIO_EFFECT = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))
+                state.radio.cfg["radio_fx"] = voices.RADIO_EFFECT
+                save_config(state.radio.cfg)
+                v._spot_cache.clear()
+                v.say(L("Radio check, voilà le son.", "Radio check, this is the sound."))
             elif self.path == "/api/voice/volume":
                 n = int(self.headers.get("Content-Length") or 0)
                 vol = float(json.loads(self.rfile.read(n) or b"{}").get("v", 1.3))

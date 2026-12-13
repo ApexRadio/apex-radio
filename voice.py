@@ -31,6 +31,10 @@ import i18n
 
 # Voix proposées : seulement des licences libres sans restriction commerciale (vérifié sur les MODEL_CARD de Piper).
 # id -> (langue, nom du modèle, dossier sur Hugging Face, n° de voix, nom affiché, femme ?, taille en Mo)
+KOKORO = "kokoro"  # « dossier » des voix Kokoro (pas sur le dépôt des voix Piper)
+KOKORO_MODEL = "kokoro-v1.0"
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+KOKORO_RATE = 24000
 VOICES = {
     "jessica": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 0, "Jessica", True, 77),  # CC BY-SA 4.0 (MaryTTS upmc)
     "pierre": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 1, "Pierre", False, 77),  # même fichier que Jessica
@@ -59,6 +63,10 @@ VOICES = {
     "cadu": ("pt", "pt_BR-cadu-medium", "pt/pt_BR/cadu/medium/", 0, "Cadu", False, 63),
     "nathalie": ("nl", "nl_BE-nathalie-medium", "nl/nl_BE/nathalie/medium/", 0, "Nathalie", True, 63),
     "pim": ("nl", "nl_NL-pim-medium", "nl/nl_NL/pim/medium/", 0, "Pim", False, 63),
+    # anglais, moteur Kokoro (13/12 : « la voix fait robotique ») : modèle Kokoro-82M, licence Apache 2.0, local comme
+    # Piper. Le « speaker » est le nom de la voix Kokoro ; un seul modèle (~350 Mo) pour toutes les voix Kokoro.
+    "michael": ("en", KOKORO_MODEL, KOKORO, "am_michael", "Michael (Kokoro)", False, 350),
+    "emma": ("en", KOKORO_MODEL, KOKORO, "bf_emma", "Emma (Kokoro)", True, 350),
 }
 DEFAULT = {"fr": "jessica", "en": "lj", "de": "kerstin", "es": "sharvard", "it": "paola", "pt": "faber", "nl": "nathalie"}
 # prononciation des symboles, et virgule décimale (3,6) ou point (3.6), par langue de voix
@@ -111,7 +119,7 @@ def catalog(lang: str | None = None) -> list[dict]:
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 SPEAKER = 0
 SPEED = 0.92  # < 1 = plus rapide
-RADIO_EFFECT = True
+RADIO_EFFECT = True  # effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio
 
 
 def spoken(text: str) -> str:
@@ -207,6 +215,71 @@ def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     return (np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()
 
 
+class KokoroEngine:
+    """Kokoro-82M (Apache 2.0) en ONNX, sans nouvelle dépendance : onnxruntime et numpy (déjà là pour Piper), et
+    l'espeak-ng de Piper pour les phonèmes (comme kokoro-onnx). Anglais seulement (la voix française de Kokoro est la
+    même personne que Siwis, en à peine mieux)."""
+
+    def __init__(self, model: Path, voices: Path) -> None:
+        import json as _json
+
+        import numpy as np
+        import onnxruntime as ort
+
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = 2  # le jeu passe avant tout
+        self.sess = ort.InferenceSession(str(model), so, providers=["CPUExecutionProvider"])
+        self.inputs = {i.name: i.type for i in self.sess.get_inputs()}
+        self.voices = np.load(str(voices))
+        self.vocab = _json.loads((Path(__file__).parent / "kokoro_vocab.json").read_text(encoding="utf-8"))
+        from piper.phonemize_espeak import EspeakPhonemizer
+
+        self.phon = EspeakPhonemizer()
+        try:
+            from piper.phonemize_espeak import ESPEAK_LOCK as lock
+        except ImportError:
+            lock = threading.Lock()
+        self.lock = lock
+
+    def phonemes(self, text: str, lang: str) -> list[str]:
+        """Une chaîne de phonèmes par phrase (comme kokoro-onnx : espeak-ng, accents, ponctuation gardée)."""
+        import unicodedata
+
+        with self.lock:
+            sents = self.phon.phonemize(lang, text)
+        out = []
+        for s in sents:
+            p = unicodedata.normalize("NFC", "".join(s)).replace("ʲ", "")
+            p = "".join(c for c in p if c in self.vocab).strip()
+            if p:
+                out.append(p)
+        return out
+
+    def synth(self, text: str, voice: str, speed: float = 1.05) -> bytes:
+        import numpy as np
+
+        lang = "en-gb-x-rp" if voice.startswith("b") else "en-us"
+        style_all = self.voices[voice]
+        tok_name = "input_ids" if "input_ids" in self.inputs else "tokens"
+        audio = []
+        for ph in self.phonemes(text, lang):
+            toks = [self.vocab[c] for c in ph if c in self.vocab][:510]
+            if not toks:
+                continue
+            style = style_all[min(len(toks), len(style_all)) - 1]
+            sp = np.array([speed], dtype=np.int32 if "int" in self.inputs.get("speed", "") else np.float32)
+            out = self.sess.run(
+                None, {tok_name: np.array([[0, *toks, 0]], dtype=np.int64), "style": np.asarray(style, np.float32), "speed": sp}
+            )
+            audio.append(np.asarray(out[0], np.float32).reshape(-1))
+            audio.append(np.zeros(int(KOKORO_RATE * 0.12), np.float32))
+        if not audio:
+            return b""
+        a = np.concatenate(audio)
+        a = a / max(1e-6, float(np.max(np.abs(a)))) * 0.9
+        return (a * 32767).astype(np.int16).tobytes()
+
+
 def output_devices() -> list[dict]:
     """Sorties son disponibles (API MME de Windows, comme pour les micros : la plus compatible)."""
     try:
@@ -267,6 +340,20 @@ class Voice:
             vid = current_id()
             _, name, folder, speaker, shown, _, _ = VOICES[vid]
             onnx, cfg = self._files(vid)
+            if folder == KOKORO:
+                if not (cfg.exists() and onnx.exists()):
+                    if self._piper is not None and self.loaded and self.loaded[0] == voice_lang():
+                        if not self.downloading:
+                            threading.Thread(target=self._fetch, args=(vid,), daemon=True).start()
+                        return
+                    self._fetch(vid)
+                if getattr(self, "_kokoro", None) is None:
+                    self._kokoro = KokoroEngine(onnx, cfg)
+                self._model, self.speaker = name, speaker
+                self.loaded = (voice_lang(), vid)
+                self.engine = f"Kokoro · {shown.split(' (')[0]}"
+                print(f"  Voix : {self.engine}")
+                return
             if not (cfg.exists() and onnx.exists()):
                 if self._piper is not None and self.loaded and self.loaded[0] == voice_lang():
                     # même langue : on garde la voix actuelle pendant le téléchargement de la nouvelle (en arrière-plan)
@@ -295,17 +382,19 @@ class Voice:
     @staticmethod
     def _files(vid: str) -> tuple[Path, Path]:
         name = VOICES[vid][1]
+        if VOICES[vid][2] == KOKORO:
+            return MODELS / f"{name}.onnx", MODELS / "voices-v1.0.bin"
         return MODELS / f"{name}.onnx", MODELS / f"{name}.onnx.json"
 
     def _fetch(self, vid: str) -> None:
         """Télécharge les fichiers d'une voix (une seule fois)."""
         _, name, folder, _, shown, _, _ = VOICES[vid]
-        url = BASE_URL + folder + name
+        url = (KOKORO_URL + name) if folder == KOKORO else BASE_URL + folder + name
         onnx, cfg = self._files(vid)
         self.downloading = {"name": shown, "pct": 0}
         try:
             if not cfg.exists():
-                _download(url + ".onnx.json", cfg)
+                _download((KOKORO_URL + cfg.name) if folder == KOKORO else url + ".onnx.json", cfg)
             if not onnx.exists():
                 _download(url + ".onnx", onnx, lambda pct: self.downloading and self.downloading.update(pct=pct))
         except Exception as e:
@@ -383,18 +472,31 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
+    def _render_kokoro(self, text: str) -> bytes:
+        text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
+        pcm = self._kokoro.synth(text, self.speaker)
+        data = _radio(pcm, KOKORO_RATE, self.volume) if RADIO_EFFECT else pcm
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(KOKORO_RATE)
+            w.writeframes(data)
+        return buf.getvalue()
+
     def _wav(self, text: str, spot: bool) -> bytes:
-        key = (self.loaded, self.volume, text)
+        key = (self.loaded, self.volume, RADIO_EFFECT, text)
         if spot and key in self._spot_cache:
             return self._spot_cache[key]
-        wav = self._render_piper(spoken(text))
+        kok = self.loaded and VOICES.get(self.loaded[1], ("",) * 3)[2] == KOKORO and getattr(self, "_kokoro", None)
+        wav = self._render_kokoro(spoken(text)) if kok else self._render_piper(spoken(text))
         if spot:
             self._spot_cache[key] = wav
         return wav
 
     def _warm(self) -> None:
         """Prépare à l'avance les phrases du spotter : elles partent sans délai de calcul."""
-        if self._piper is None:
+        if self._piper is None and getattr(self, "_kokoro", None) is None:
             return
         fr = voice_lang() == "fr"
         for t in (

@@ -4,7 +4,7 @@ Incidents des autres pilotes : sorties de piste et voitures arrêtées.
 - Sortie de piste : la voiture est plus loin du centre que le bord de piste (+1,5 m).
 - Voiture arrêtée / très lente en piste (< 10 m/s hors des stands) : tête-à-queue, accident.
 On n'annonce que ce qui est DEVANT toi (là où tu vas passer dans le demi-tour qui vient),
-avec le numéro du virage, et une seule fois par virage toutes les 25 secondes.
+en virages par rapport à toi (« dans 2 virages »), et une seule fois par virage toutes les 25 secondes.
 """
 
 from __future__ import annotations
@@ -40,6 +40,39 @@ class Incidents:
             nxt = min(corners, key=lambda k: (k["start"] - f) % 1, default=None)
             return L(f"avant le virage {nxt['id']}", f"before turn {nxt['id']}") if nxt else L("sur la piste", "on track")
         return L(f"au virage {c}", f"at turn {c}") if c else L("sur la piste", "on track")
+
+    def _rel(self, me_f: float | None, f: float) -> str:
+        """Où est la voiture par rapport à TOI, en virages (idée d'un joueur, 13/12) : « au prochain virage »,
+        « dans 2 virages », « juste devant, avant le prochain virage », « après le prochain virage »…
+        On ajoute le nom du virage s'il en a un (« dans 2 virages, au Toe »), jamais son numéro.
+        Sans carte apprise du circuit : comme avant (« au virage 5 »)."""
+        corners = self.beh.map.corners() if self.beh else []
+        if me_f is None or not corners:
+            return self._where(f)
+        dist = (f - me_f) % 1
+        inside = self.beh.corner_at(f, ahead=0.015)
+        ahead_starts = [c for c in corners if (c["start"] - me_f) % 1 <= dist]  # virages qui commencent entre toi et elle
+        n = len(ahead_starts)
+        import cornernames
+
+        if inside is not None:
+            if all(c["id"] != inside for c in ahead_starts):
+                n += 1  # au freinage de ce virage (il commence juste après elle)
+            n = max(n, 1)
+            name = cornernames.ACTIVE.get(inside)
+            where = L("au prochain virage", "at the next corner") if n == 1 else L(f"dans {n} virages", f"in {n} corners")
+            return where + (L(f", {cornernames._a(name[0])}", f", {name[1]}") if name else "")
+        nxt = min(corners, key=lambda k: (k["start"] - f) % 1)
+        name = cornernames.ACTIVE.get(nxt["id"])
+        if n == 0:
+            if name:
+                return L(f"juste devant toi, avant {name[0]}", f"just ahead, before {name[1]}")
+            return L("juste devant toi, avant le prochain virage", "just ahead, before the next corner")
+        if n == 1:
+            where = L("après le prochain virage", "after the next corner")
+        else:
+            where = L(f"après {n} virages", f"after {n} corners")
+        return where + (L(f", avant {name[0]}", f", before {name[1]}") if name else "")
 
     def _sector_start(self, sec: int):
         """Position dans le tour (0..1) où commence le secteur sec (1, 2, 3), d'après la carte apprise."""
@@ -131,7 +164,8 @@ class Incidents:
                     stopped.sort(key=lambda c: (c["f"] - me["f"]) % 1)
                 w = self._where(stopped[0]["f"])
                 self.said[w] = now  # l'annonce « voiture arrêtée » ne se répète pas juste après
-                where = L(f", voiture arrêtée {w}", f", car stopped {w}")
+                r = self._rel(me.get("f") if me else None, stopped[0]["f"])
+                where = L(f", voiture arrêtée {r}", f", car stopped {r}")
             mine = me.get("s") if me else None
             ahead = mine is not None and (sec - 1 - mine) % 3 in (0, 1)
             self.say(None, L(f"Jaune devant{where} !", f"Yellow ahead{where}!"), urgent=ahead)
@@ -192,7 +226,8 @@ class Incidents:
         if now - self.said.get(where, -99) < COOLDOWN or now - self.said.get("*", -99) < GLOBAL_GAP:
             return
         self.said[where] = self.said["*"] = now
+        rel = self._rel(me.get("f"), c["f"])  # « dans 2 virages » plutôt que « au virage 9 »
         if kind == "arrêt":
-            self.say(None, L(f"Attention, voiture arrêtée {where} !", f"Caution, car stopped {where}!"), urgent=True)
+            self.say(None, L(f"Attention, voiture arrêtée {rel} !", f"Caution, car stopped {rel}!"), urgent=True)
         else:
-            self.say(None, L(f"Voiture hors piste {where}, attention.", f"Car off {where}, caution."), urgent=True)
+            self.say(None, L(f"Voiture hors piste {rel}, attention.", f"Car off {rel}, caution."), urgent=True)

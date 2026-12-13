@@ -2166,31 +2166,31 @@
   {
    "fr": ", voiture arrêtée {0}",
    "en": ", car stopped {0}",
-   "ou": "incidents.py:134",
+   "ou": "incidents.py:168",
    "texte": ", stehendes Auto {0}"
   },
   {
    "fr": "Jaune devant{0} !",
    "en": "Yellow ahead{0}!",
-   "ou": "incidents.py:137",
+   "ou": "incidents.py:171",
    "texte": "Gelb voraus{0}!"
   },
   {
    "fr": "Drapeaux jaunes levés, la piste est dégagée.",
    "en": "Yellows cleared, the track is clear.",
-   "ou": "incidents.py:143",
+   "ou": "incidents.py:177",
    "texte": "Gelbe Flaggen aufgehoben, die Strecke ist frei."
   },
   {
    "fr": "Attention, voiture arrêtée {0} !",
    "en": "Caution, car stopped {0}!",
-   "ou": "incidents.py:196",
+   "ou": "incidents.py:231",
    "texte": "Achtung, Auto steht {0}!"
   },
   {
    "fr": "Voiture hors piste {0}, attention.",
    "en": "Car off {0}, caution.",
-   "ou": "incidents.py:198",
+   "ou": "incidents.py:233",
    "texte": "Auto neben der Strecke {0}, Vorsicht."
   },
   {
@@ -2210,6 +2210,48 @@
    "en": "on track",
    "ou": "incidents.py:42",
    "texte": "auf der Strecke"
+  },
+  {
+   "fr": "au prochain virage",
+   "en": "at the next corner",
+   "ou": "incidents.py:63",
+   "texte": "in der nächsten Kurve"
+  },
+  {
+   "fr": "dans {0} virages",
+   "en": "in {0} corners",
+   "ou": "incidents.py:63",
+   "texte": "in {0} Kurven"
+  },
+  {
+   "fr": "juste devant toi, avant {0}",
+   "en": "just ahead, before {0}",
+   "ou": "incidents.py:69",
+   "texte": "direkt vor dir, vor {0}"
+  },
+  {
+   "fr": "juste devant toi, avant le prochain virage",
+   "en": "just ahead, before the next corner",
+   "ou": "incidents.py:70",
+   "texte": "direkt vor dir, vor der nächsten Kurve"
+  },
+  {
+   "fr": "après le prochain virage",
+   "en": "after the next corner",
+   "ou": "incidents.py:72",
+   "texte": "nach der nächsten Kurve"
+  },
+  {
+   "fr": "après {0} virages",
+   "en": "after {0} corners",
+   "ou": "incidents.py:74",
+   "texte": "nach {0} Kurven"
+  },
+  {
+   "fr": ", avant {0}",
+   "en": ", before {0}",
+   "ou": "incidents.py:75",
+   "texte": ", vor {0}"
   },
   {
    "fr": "Tour invalidé{0}. Attention aux limites de piste.",

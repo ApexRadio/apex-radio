@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Voiture arrêtée / hors piste dite **en virages par rapport à toi** (idée d'un joueur en stream) : « au prochain virage »,
+  « dans 2 virages », « juste devant toi, avant le prochain virage », « après 2 virages », + le nom du virage s'il en a un
+  (« dans 2 virages, aux Esses »), plus jamais le numéro. Sans carte apprise : comme avant. À mettre dans le CHANGELOG.
 - Records et tour de référence **par voiture** (clé « circuit | catégorie | modèle », modèle = `mVehicleModel` de LMU) :
   une voiture jamais conduite sur ce circuit n'est plus comparée au record fait avec une autre de la même catégorie
   (remarque d'un joueur, Ferrari au Mans). Un ancien record « circuit | catégorie » est repris seulement s'il a été fait

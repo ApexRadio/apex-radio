@@ -57,3 +57,9 @@ def test_sans_carte_comme_avant():
     i18n.set_lang("fr")
     inc = incidents.Incidents(None)
     assert inc._rel(0.05, 0.3) == "sur la piste"
+
+
+def test_compte_des_virages():
+    inc = _inc()
+    assert inc._count(0.05, 0.12) == 1 and inc._count(0.05, 0.52) == 3 and inc._count(0.05, 0.40) == 2
+    assert inc._count(None, 0.3) is None

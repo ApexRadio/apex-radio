@@ -13,6 +13,7 @@ import time
 
 from i18n import L
 
+MAX_CORNERS = 3  # voiture arrêtée annoncée seulement à 3 virages ou moins de toi
 AHEAD = 0.25  # on annonce seulement ce qui est juste devant toi (25 % de tour)
 GLOBAL_GAP = 30.0  # s : au plus une annonce d'incident toutes les 30 s (jaune compris)
 ON_TRACK = 9.0  # m : la voiture arrêtée doit être SUR la piste (près de la trajectoire) pour être dangereuse
@@ -40,6 +41,19 @@ class Incidents:
             nxt = min(corners, key=lambda k: (k["start"] - f) % 1, default=None)
             return L(f"avant le virage {nxt['id']}", f"before turn {nxt['id']}") if nxt else L("sur la piste", "on track")
         return L(f"au virage {c}", f"at turn {c}") if c else L("sur la piste", "on track")
+
+    def _count(self, me_f: float | None, f: float) -> int | None:
+        """Nombre de virages entre toi et la voiture (celui où elle est compris). None sans carte apprise."""
+        corners = self.beh.map.corners() if self.beh else []
+        if me_f is None or not corners:
+            return None
+        dist = (f - me_f) % 1
+        starts = [c for c in corners if (c["start"] - me_f) % 1 <= dist]
+        inside = self.beh.corner_at(f, ahead=0.015)
+        n = len(starts)
+        if inside is not None and all(c["id"] != inside for c in starts):
+            n += 1
+        return n
 
     def _rel(self, me_f: float | None, f: float) -> str:
         """Où est la voiture par rapport à TOI, en virages (idée d'un joueur, 13/12) : « au prochain virage »,
@@ -164,7 +178,10 @@ class Incidents:
                     stopped.sort(key=lambda c: (c["f"] - me["f"]) % 1)
                 w = self._where(stopped[0]["f"])
                 self.said[w] = now  # l'annonce « voiture arrêtée » ne se répète pas juste après
-                r = self._rel(me.get("f") if me else None, stopped[0]["f"])
+                n = self._count(me.get("f") if me else None, stopped[0]["f"])
+                # 13/12 : plus de « dans 4 virages » : au-delà de MAX_CORNERS, juste « plus loin »
+                far = n is not None and n > MAX_CORNERS
+                r = L("plus loin", "further ahead") if far else self._rel(me.get("f") if me else None, stopped[0]["f"])
                 where = L(f", voiture arrêtée {r}", f", car stopped {r}")
             mine = me.get("s") if me else None
             ahead = mine is not None and (sec - 1 - mine) % 3 in (0, 1)
@@ -225,6 +242,9 @@ class Incidents:
         where = self._where(c["f"])
         if now - self.said.get(where, -99) < COOLDOWN or now - self.said.get("*", -99) < GLOBAL_GAP:
             return
+        n = self._count(me.get("f"), c["f"])
+        if n is not None and n > MAX_CORNERS:
+            return  # 13/12 : trop d'annonces (une vingtaine par course) : on attend d'être à 3 virages ou moins
         self.said[where] = self.said["*"] = now
         rel = self._rel(me.get("f"), c["f"])  # « dans 2 virages » plutôt que « au virage 9 »
         if kind == "arrêt":

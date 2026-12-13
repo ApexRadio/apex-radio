@@ -3,6 +3,8 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 13/12/2026
+- Voiture arrêtée : annoncée seulement à 3 virages ou moins (`MAX_CORNERS`), ~20 annonces par course avant ; dans un
+  drapeau jaune plus loin : « voiture arrêtée plus loin ».
 - Voix : « la voix fait robotique, Crew Chief est mieux » (Crew Chief = phrases enregistrées par un humain). Laurent
   garde Siwis. Ajouts : case **Effet radio** (⚙️ Ingénieur, `radio_fx`, cochée par défaut = comme avant) ; voix
   anglaises **Michael / Emma (Kokoro)** : Kokoro-82M (Apache 2.0) en ONNX (`voice.KokoroEngine`), sans nouvelle

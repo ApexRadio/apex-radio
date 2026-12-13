@@ -162,6 +162,16 @@ class Reader:
         u32.GetRawInputData.argtypes = [w.HANDLE, w.UINT, ctypes.c_void_p, ctypes.POINTER(w.UINT), w.UINT]
         u32.GetRawInputDeviceInfoW.argtypes = [w.HANDLE, w.UINT, ctypes.c_void_p, ctypes.POINTER(w.UINT)]
         u32.CreateWindowExW.restype = w.HWND
+        u32.CreateWindowExW.argtypes = [w.DWORD, w.LPCWSTR, w.LPCWSTR, w.DWORD, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+                                        ctypes.c_int, w.HWND, w.HMENU, w.HINSTANCE, w.LPVOID]  # fmt: skip
+        u32.RegisterRawInputDevices.argtypes = [ctypes.c_void_p, w.UINT, w.UINT]
+        u32.GetMessageW.argtypes = [ctypes.POINTER(w.MSG), w.HWND, w.UINT, w.UINT]
+        k32.CreateFileW.argtypes = [w.LPCWSTR, w.DWORD, w.DWORD, ctypes.c_void_p, w.DWORD, w.DWORD, w.HANDLE]
+        k32.CloseHandle.argtypes = [w.HANDLE]
+        hid.HidD_GetProductString.argtypes = [w.HANDLE, ctypes.c_void_p, w.ULONG]
+        hid.HidP_GetCaps.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+        hid.HidP_GetButtonCaps.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.POINTER(w.USHORT), ctypes.c_void_p]
+        hid.HidP_MaxUsageListLength.argtypes = [ctypes.c_int, w.USHORT, ctypes.c_void_p]
         k32.CreateFileW.restype = w.HANDLE
         k32.GetModuleHandleW.restype = w.HMODULE
         u32.RegisterClassW.restype = w.ATOM

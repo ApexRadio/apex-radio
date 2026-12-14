@@ -116,3 +116,10 @@ def test_ams2_cap_appris_sur_le_deplacement():
     c = r.view({}, 30, now=t)["cars"][0]
     assert abs(c["y"] - 10) < 0.5 and abs(c["x"]) < 0.5  # 10 m devant
     assert abs(abs(c["a"]) - 90) < 2  # vraiment tournée de 90° (et plus dessinée dans ton sens)
+
+
+def test_carte_overlay_secteurs_jaunes():
+    s = NS(fcy_state=0, yellow=False, yellow_sectors=[2])
+    assert overlays.yellow_sectors(s) == [2]
+    assert overlays.yellow_sectors(NS(fcy_state=1, yellow=False, yellow_sectors=[])) == [1, 2, 3]
+    assert overlays.yellow_sectors(None) == []

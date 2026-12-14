@@ -261,6 +261,15 @@ def standings(snap, per_class: int = 3) -> list[dict]:
     return out
 
 
+def yellow_sectors(snap) -> list:
+    """Secteurs sous drapeau jaune pour la carte (tous en FCY / safety car)."""
+    if snap is None:
+        return []
+    if (getattr(snap, "fcy_state", 0) or 0) > 0 or getattr(snap, "yellow", False):
+        return [1, 2, 3]
+    return sorted(int(x) for x in (getattr(snap, "yellow_sectors", None) or []) if x in (1, 2, 3))
+
+
 def map_cars(snap) -> list[dict]:
     """Carte : position de chaque voiture (x, z), catégorie, et toi."""
     return [
@@ -293,6 +302,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "tyres": tyres(snap) if cfg.get("pneus") else None,
         "stand": standings(snap) if cfg.get("classement") else [],
         "cars": map_cars(snap) if cfg.get("carte") else [],
+        "ysec": yellow_sectors(snap) if cfg.get("carte") else [],
         "scale": cfg.get("scale", 1.0),
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
         "rcfg": {"label": cfg.get("radar_label", "pos"), "colors": cfg.get("radar_colors", "cls")},

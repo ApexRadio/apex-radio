@@ -133,7 +133,7 @@ const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ad
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
 const fmt = t => { if (t == null || t <= 0) return "—"; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(3).padStart(6, "0")}`; };
-let lastH = 0, scale = 1, moving = false, mapPts = null, mapBox = null, mapAt = 0, mapLine = "";
+let lastH = 0, scale = 1, moving = false, mapPts = null, mapBox = null, mapAt = 0, mapLine = "", mapSecs = [[], [], []], mapYel = null;
 let mapFrom = [], mapTo = [], mapCur = [], mapT0 = 0, mapAcc = "#22d3ee";
 function mapAnim() {   // carte : 60 images/s entre deux positions du jeu
   const g = document.getElementById("mdots");
@@ -257,7 +257,30 @@ async function tick() {
         const line = mapPts.map(p => P(p[0], p[1]).join(",")).join(" ");
         if (line !== mapLine) {
           mapLine = line;
-          $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="#3a3a3a" stroke-width="9" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round"/><g id="mdots"></g>`;
+          // les 3 secteurs (le 3e entier de chaque point) : une ligne par secteur, et un trait à chaque changement
+          mapSecs = [0, 1, 2].map(sec => {
+            const segs = []; let seg = [];
+            mapPts.forEach((p, i) => {
+              const nx = mapPts[(i + 1) % mapPts.length];
+              if (p[2] === sec) { seg.push(P(p[0], p[1]).join(",")); if (nx[2] !== sec) seg.push(P(nx[0], nx[1]).join(",")); }
+              else if (seg.length) { segs.push(seg); seg = []; }
+            });
+            if (seg.length) segs.push(seg);
+            return segs.filter(sg => sg.length > 1).map(sg => sg.join(" "));
+          });
+          let ticks = "";
+          mapPts.forEach((p, i) => {
+            const nx = mapPts[(i + 1) % mapPts.length];
+            if (p[2] != null && nx[2] != null && nx[2] !== p[2]) { const [a, b] = P(nx[0], nx[1]); ticks += `<circle cx="${a}" cy="${b}" r="4" fill="#d0d0d0" stroke="#000"/>`; }
+          });
+          mapYel = null;
+          $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="#3a3a3a" stroke-width="9" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round"/><g id="myel"></g>${ticks}<g id="mdots"></g>`;
+        }
+        // secteur sous drapeau jaune : en jaune (tout le circuit en FCY / safety car)
+        const yel = (d.ysec || []).join(",");
+        if (yel !== mapYel && $("myel")) {
+          mapYel = yel;
+          $("myel").innerHTML = (d.ysec || []).map(n => (mapSecs[n - 1] || []).map(pl => `<polyline points="${pl}" fill="none" stroke="#FFD60A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
         }
         // voitures : le jeu ne donne leur position que 5 fois/s ; on les fait glisser entre deux positions
         mapFrom = mapCur; mapTo = (d.cars || []).filter(c => !c.pits).map(c => ({ me: c.me, col: clsCol(c.cls), xy: P(c.x, c.z).map(Number) }));

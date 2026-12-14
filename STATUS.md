@@ -3,6 +3,8 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 14/12/2026
+- Overlay « carte » : les 3 secteurs (points de séparation) et le secteur sous drapeau jaune en jaune (tout en FCY),
+  comme sur le tableau de bord et le pitwall qui l'avaient déjà (`overlays.yellow_sectors`, clé `ysec`).
 - Radar AMS2 : cap de chaque voiture (mOrientations[i][1]) avec correspondance apprise sur ton déplacement (sens +
   décalage, `Radar._yaw_learn`) ; AC EVO et AMS2 : identifiants des voitures -> flèches « arrive vite ». NON TESTÉ en jeu.
 - Phrases non comprises (journaux) : « prépare mon pizzerie / hypite » = pit stop, « mets le plat » = plein (FIXES) ;

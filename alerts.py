@@ -1360,11 +1360,14 @@ class Damage:
         if key != self._session:  # nouvelle session : on repart d'une voiture neuve
             self._session = key
             self.repair, self.choice, self.wear, self.dents, self.all = False, None, None, None, False
+            self.flat_said = [False] * 4
         me = next((c for c in s.cars if c.get("me")), None)
         moving = me is not None and me.get("spd", 0) > 5 and not s.in_pits
         if self.dents is None or not moving:
             # au garage / au stand / voiture remise en piste : on prend les valeurs sans rien annoncer
             self.dents, self.flat, self.wheel_off, self.part_off = list(s.dents), list(s.flat), list(s.wheel_off), s.part_off
+            if s.in_pits:
+                self.flat_said = [False] * 4  # nouvelle roue possible : on pourra reparler de crevaison
             if s.in_pits and s.pit_state == 3:
                 self.repair, self.choice, self.all = False, None, False
             self._apply(s)
@@ -1400,8 +1403,14 @@ class Damage:
                     self.repair = True
         self.dents = [max(a, b) for a, b in zip(self.dents, s.dents)]  # pire niveau vu : pas de 2e alerte si ça oscille
         # crevaisons, roues
+        said = getattr(self, "flat_said", None)
+        if said is None:
+            said = self.flat_said = [False] * 4  # une fois par roue, jusqu'au prochain passage au stand
         for i in range(4):
-            if s.flat[i] and not self.flat[i]:
+            if s.flat[i] and not self.flat[i] and said[i]:
+                pass  # 14/12 : le jeu montre la crevaison par à-coups : « Crevaison avant droite » répété 2 fois
+            elif s.flat[i] and not self.flat[i]:
+                said[i] = True
                 say(
                     None,
                     L(f"Crevaison {WHEEL_NAME(i)} ! Rentre au stand, doucement.", f"Puncture {WHEEL_NAME(i)}! Box, take it easy."),

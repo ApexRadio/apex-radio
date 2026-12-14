@@ -38,7 +38,7 @@ def _fold(t: str) -> str:
 @dataclass
 class Snapshot:
     connected: bool = False  # le jeu est-il lancé
-    game: str = "lmu"  # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO) ou "ams2" (Automobilista 2)
+    game: str = "lmu"  # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO), "ams2" (Automobilista 2), "r3e" (RaceRoom)
     on_track: bool = False  # le joueur est-il dans une voiture
     track: str = ""
     car: str = ""
@@ -684,7 +684,7 @@ class LMUSource:
         return s
 
 
-GAME_LABELS = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2"}
+GAME_LABELS = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2", "r3e": "RaceRoom"}
 
 
 class AutoSource:
@@ -693,10 +693,12 @@ class AutoSource:
     def __init__(self) -> None:
         from acevo import ACEvoSource
         from ams2 import AMS2Source
+        from raceroom import R3ESource
 
         self.lmu = LMUSource()
         self.acevo = ACEvoSource()
         self.ams2 = AMS2Source()
+        self.r3e = R3ESource()
         self.cur = self.lmu
         self._check = 0.0
 
@@ -705,7 +707,7 @@ class AutoSource:
         if now - self._check > 2:
             self._check = now
             new = self.lmu
-            for src in (self.acevo, self.ams2):
+            for src in (self.acevo, self.ams2, self.r3e):
                 try:
                     if src.alive():
                         new = src
@@ -753,7 +755,7 @@ class AutoSource:
         return None if getattr(self, "stale", False) else self.cur.spot_sample()
 
     def close(self) -> None:
-        for src in (self.lmu, self.acevo, self.ams2):
+        for src in (self.lmu, self.acevo, self.ams2, self.r3e):
             try:
                 src.close()
             except Exception:

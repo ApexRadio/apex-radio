@@ -1560,7 +1560,8 @@ class _Tee:
 LMU_STEAM_ID = 2399420
 ACEVO_STEAM_ID = 3058630  # Assetto Corsa EVO
 AMS2_STEAM_ID = 1066890  # Automobilista 2
-GAME_NAMES = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2"}
+R3E_STEAM_ID = 211500  # RaceRoom Racing Experience
+GAME_NAMES = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2", "r3e": "RaceRoom"}
 
 
 def _steam_exe() -> str | None:
@@ -1692,6 +1693,8 @@ def launch_lmu(mode: str = "ask", game: str = "lmu") -> bool:
         return launch_steam_game(ACEVO_STEAM_ID, "Assetto Corsa EVO")
     if game == "ams2":
         return launch_steam_game(AMS2_STEAM_ID, "Automobilista 2")
+    if game == "r3e":
+        return launch_steam_game(R3E_STEAM_ID, "RaceRoom")
     url = f"steam://rungameid/{LMU_STEAM_ID}"
     try:
         if sys.platform == "win32":
@@ -1914,7 +1917,10 @@ def main() -> None:
     UPD.start()
     url = f"http://localhost:{PORT}"
     print("=" * 56)
-    print(f"  APEX//RADIO {UPD.version} — " + ("MODE DÉMO" if args.demo else "Le Mans Ultimate / Assetto Corsa EVO / Automobilista 2"))
+    print(
+        f"  APEX//RADIO {UPD.version} — "
+        + ("MODE DÉMO" if args.demo else "Le Mans Ultimate / Assetto Corsa EVO / Automobilista 2 / RaceRoom")
+    )
     print(f"  Tableau de bord : {url}")
     print(f"  Sur téléphone : {PHONE_URL}")
     print(f"  Tes données : {DATA}")

@@ -3,6 +3,10 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 14/12/2026
+- **RaceRoom** (nouveau jeu) : `raceroom.py` (R3ESource), structures générées depuis l'API officielle (`vendor/r3e/r3e.h`,
+  domaine public, `tools/r3e_gen.py`), noms des voitures / catégories (`r3e_names.json`). Choix du jeu « RaceRoom »
+  (lancement Steam 211500). Pas de menu des stands ni de météo. À vérifier au 1er essai : sens gauche/droite du spotter
+  (`_xz`), usure des pneus (1 = neuf ?), temps de secteur cumulés, dégâts (1 = intact). NON TESTÉ en jeu.
 - Essais du 14/12 (LMP2, en ligne) : « Crevaison » dite 2 fois de suite (le jeu montre la crevaison par à-coups) -> une fois par roue jusqu'au prochain passage au stand (`Damage.flat_said`).
 - Overlay « carte » : les 3 secteurs (points de séparation) et le secteur sous drapeau jaune en jaune (tout en FCY),
   comme sur le tableau de bord et le pitwall qui l'avaient déjà (`overlays.yellow_sectors`, clé `ysec`).

@@ -42,6 +42,7 @@ pythonnet, clr_loader              MIT
 bottle, proxy_tools                MIT
 Microsoft Edge WebView2 Runtime    Microsoft licence    Part of Windows, not bundled
 Orbitron font (dashboard)          SIL OFL 1.1          Loaded from Google Fonts
+RaceRoom shared memory API        Public domain        vendor/r3e (r3e.h, r3e_names.json from Sector3 Studios' r3e-api / r3e-spectator-overlay)
 Tabler Icons (Stream Deck profile) MIT                  Drawn into key images; licence in streamdeck/profile/fonts/TABLER-LICENSE.txt
 
 Voices and speech models are downloaded on first use (Hugging Face, or GitHub for Kokoro); they are not bundled.

@@ -550,6 +550,10 @@
       <div class="setrow"><label for="ig_rcol" data-en="Radar: colours">Radar : couleurs</label><div class="setctl"><select id="ig_rcol"><option value="cls" data-en="Class colour">Couleur de la catégorie</option><option value="danger" data-en="Grey, pink only when close">Gris, rose seulement si collée</option></select></div></div>
       <div class="setrow"><label for="ig_rhide" data-en="Radar: hide when nobody is near">Radar : caché quand personne n'est proche</label><div class="setctl"><input type="checkbox" id="ig_rhide"></div></div>
       </div></details>
+      <details id="ig_vr" style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)" data-en="🥽 In VR (OpenKneeboard)">🥽 En VR (OpenKneeboard)</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:14px">
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In a headset you only see the game. Free OpenKneeboard software shows web pages in VR: in OpenKneeboard, Settings → Tabs → + → « Web Dashboard », paste the address of a block and enter its size. Apex must be running.">Dans un casque, on ne voit que le jeu. Le logiciel gratuit OpenKneeboard affiche des pages web en VR : dans OpenKneeboard, Réglages → Onglets → + → « Web Dashboard », colle l'adresse d'un bloc et indique sa taille. Apex doit être lancé.</div>
+      <div id="vrlist" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div></details>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
@@ -703,6 +707,7 @@ function carLabel(cls, car) {
 }
 function applyLang() {
   document.documentElement.lang = LANG;
+  if (typeof vrList === "function" && $("vrlist")) vrList();
   document.querySelectorAll("[data-en]").forEach(el => { if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML; el.innerHTML = TA(el.dataset.fr, el.dataset.en); });
   [["enTitle", "title"], ["enPlaceholder", "placeholder"], ["enAria", "aria-label"]].forEach(([k, attr]) =>
     document.querySelectorAll(`[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}]`).forEach(el => {
@@ -1137,6 +1142,22 @@ $("tone").innerHTML = [["sobre", "Sobre (juste l'info)", "Plain (just the info)"
 $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.stringify({ tone: e.target.value }) });
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
+// Overlays en VR : une adresse par bloc, à coller dans OpenKneeboard (onglet « Web Dashboard »)
+const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 108],
+  ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 300, 120], ["pneus", "Pneus", "Tyres", 280, 150],
+  ["classement", "Classement", "Standings", 340, 300], ["carte", "Carte", "Map", 300, 300], ["radio", "Radio Apex", "Apex radio", 600, 32]];
+async function copyTxt(t) {
+  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }
+}
+function vrList() {
+  $("vrlist").innerHTML = VRB.map(b => `<div class="setrow"><span>${T(b[1], b[2])} <small style="color:var(--muted)">${b[3] * 2} × ${b[4] * 2}</small></span>`
+    + `<div class="setctl"><button data-vr="${b[0]}">${T("Copier l'adresse", "Copy the address")}</button></div></div>`).join("");
+  $("vrlist").querySelectorAll("button[data-vr]").forEach(btn => btn.onclick = async () => {
+    await copyTxt(`${location.origin}/ov?b=${btn.dataset.vr}&vr=1`);
+    btn.textContent = T("Copié ✓", "Copied ✓"); setTimeout(() => btn.textContent = T("Copier l'adresse", "Copy the address"), 2500);
+  });
+}
+vrList();
 $("ovcopy").onclick = async () => {
   const url = location.origin + "/overlay";
   try { await navigator.clipboard.writeText(url); } catch (e) { const a = document.createElement("textarea"); a.value = url; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }

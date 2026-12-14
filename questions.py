@@ -813,8 +813,8 @@ def pit_command(s: Snapshot, p: Plan) -> str:
 
 QUESTION_TEXT = ""
 # le pilote décrit ce qu'il ressent : on le croit, même si les mesures ne le montrent pas (encore)
-FEEL_OVER = r"glisse.{0,20}arriere|arriere.{0,15}(glisse|decroche|part|chasse|instable|lache)|chass|decroch|instable|nerveuse|survir|sur virage|tete a queue|loose|oversteer|snap|rear (is )?(sliding|stepping|unstable)"
-FEEL_UNDER = r"sous vir|sousvir|tourne pas|pousse|elargi|train avant|l avant (glisse|part|decroche|ne tient)|understeer|won t turn|doesn t turn|plows"
+FEEL_OVER = r"perd\w* (l |de l )?arriere|glisse.{0,20}arriere|arriere.{0,15}(glisse|decroche|part|chasse|instable|lache)|chass|decroch|instable|nerveuse|survir|sur virage|tete a queue|loose|oversteer|snap|rear (is )?(sliding|stepping|unstable)"
+FEEL_UNDER = r"perd\w* (l |de l )?avant|sous vir|sousvir|tourne pas|pousse|elargi|train avant|l avant (glisse|part|decroche|ne tient)|understeer|won t turn|doesn t turn|plows"
 
 
 def behavior(s: Snapshot, p: Plan) -> str:
@@ -823,7 +823,9 @@ def behavior(s: Snapshot, p: Plan) -> str:
     t = QUESTION_TEXT or ""
     kind = "survirage" if re.search(FEEL_OVER, t) else "sous-virage" if re.search(FEEL_UNDER, t) else None
     if kind:
-        return BEHAVIOR.driver_report(kind)
+        import behavior as _b
+
+        return BEHAVIOR.driver_report(kind, _b.feel_phase(t))
     return BEHAVIOR.summary()
 
 
@@ -898,7 +900,7 @@ TOPICS[:0] = [
         pit_command,
     ),
     (
-        r"comporte|sous vir|sousvir|survir|equilibr|reglage|setup|conseil|satope|sur virage|plus vite|ameliorer|progresser|glisse|bloqu|patin|tient pas|braqu|tourne pas|ralenti|pousse|lourde|decroche|chasse|instable|nerveuse|freinage|\bje freine\b|freine (trop|tot|tard)|balance|understeer|oversteer|handling|advice|sliding|locking|wheelspin|loose|snap|braking|won t turn",
+        r"perd\w* (l |de l )?(avant|arriere)|comporte|sous vir|sousvir|survir|equilibr|reglage|setup|conseil|satope|sur virage|plus vite|ameliorer|progresser|glisse|bloqu|patin|tient pas|braqu|tourne pas|ralenti|pousse|lourde|decroche|chasse|instable|nerveuse|freinage|\bje freine\b|freine (trop|tot|tard)|balance|understeer|oversteer|handling|advice|sliding|locking|wheelspin|loose|snap|braking|won t turn",
         behavior,
     ),
     (r"record|meilleur temps (ici|du circuit)|tour ideal|personal best|ideal lap", record),

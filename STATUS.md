@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 14/12/2026
+- Demande d'un joueur : « je perds l'avant / l'arrière au freinage / au milieu / en sortie » -> `behavior.driver_report(kind, where)`
+  avec `feel_phase` et `FEEL_TIPS` : verdict pilotage ou réglage (1-2 virages vus = pilotage, 3+ = réglage),
+  conseil de pilotage, réglage en course (répartition, TC) et au garage. Exemples dans la page Aide.
+
 ## 13/12/2026
 - **Version 1.5.5** publiée (validée par Laurent après sa course test : retour de force OK, bouton radio OK).
 - Journal d'un joueur (Seïïf, Valkyrie, en ligne, 1.5.4) : « mets le ratio à 0,96 et 100 % de VE » (`ratio_command`,

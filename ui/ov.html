@@ -127,6 +127,8 @@
 </div>
 <script>
 const B = new URLSearchParams(location.search).get("b") || "delta";
+// VR (OpenKneeboard, onglet « Web Dashboard ») : taille fixe, 2× plus de pixels pour un texte net dans le casque
+const VR = new URLSearchParams(location.search).get("vr") ? Number(new URLSearchParams(location.search).get("z")) || 2 : 0;
 const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ade80", rouge: "#ef4444", jaune: "#facc15" };
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
@@ -158,11 +160,11 @@ function fit() {
 }
 async function tick() {
   try {
-    const d = await (await fetch("/api/ov", { cache: "no-store" })).json();
-    const sc = (d.scales && d.scales[B]) || d.scale || 1;
+    const d = await (await fetch(VR ? `/api/ov?need=${B}` : "/api/ov", { cache: "no-store" })).json();
+    const sc = VR || (d.scales && d.scales[B]) || d.scale || 1;
     if (sc !== scale) { scale = sc; document.body.style.zoom = scale; lastH = 0; }
     document.body.classList.toggle("moving", !!d.moving);
-    moving = !!d.moving; $("zoomui").hidden = !moving;
+    moving = !!d.moving && !VR; $("zoomui").hidden = !moving;
     const en = d.lang !== "fr";
     if (B === "delta") {
       $("l1").textContent = en ? "CURRENT" : "ACTUEL"; $("l2").textContent = en ? "BEST" : "MEILLEUR"; $("l3").textContent = en ? "LAST" : "DERNIER";

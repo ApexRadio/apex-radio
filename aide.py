@@ -110,7 +110,12 @@ def sections() -> list:
         (
             "🚗",
             L("Comportement de la voiture (conseil de réglage)", "Car handling (setup advice)"),
-            [L("Elle sous-vire en entrée", "Understeer on entry"), L("Je bloque à l'avant", "I'm locking the fronts")],
+            [
+                L("Je perds l'avant au freinage", "I lose the front under braking"),
+                L("Je perds l'arrière en sortie de virage", "I lose the rear on corner exit"),
+                L("Je perds l'avant au milieu du virage", "I lose the front mid-corner"),
+                L("Je bloque à l'avant", "I'm locking the fronts"),
+            ],
         ),
         ("👥", L("En équipe", "Team racing"), [L("Qui roule après ?", "Who's driving next?")]),
         (

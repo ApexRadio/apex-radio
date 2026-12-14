@@ -24,6 +24,7 @@ import traceback
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 from strategy import Engineer
 from telemetry import DemoSource, Snapshot
@@ -852,7 +853,9 @@ def make_handler(state: State):
                 ov = getattr(state, "ov", None)
                 body, ctype = json.dumps(ov.ui() if ov else {}).encode(), "application/json"
             elif self.path.startswith("/api/ov"):
-                body, ctype = json.dumps(ov_data(state), default=lambda o: None).encode(), "application/json"
+                q = parse_qs(urlparse(self.path).query)  # ?need=radar : page VR (OpenKneeboard), bloc pas coché sur l'écran
+                need = (q.get("need") or [None])[0]
+                body, ctype = json.dumps(ov_data(state, need), default=lambda o: None).encode(), "application/json"
             elif self.path.startswith("/api/pitwall"):
                 pw = getattr(state, "pitwall", None)
                 data = pw.ui(state.snap) if pw is not None and getattr(state, "snap", None) is not None else {"classes": []}
@@ -1804,8 +1807,9 @@ def send_journal() -> dict:
     return {"ok": True, "clip": clip, "path": str(dst)}
 
 
-def ov_data(state) -> dict:
-    """Données des overlays en jeu (/api/ov), tirées du dernier état envoyé au tableau de bord."""
+def ov_data(state, need: str | None = None) -> dict:
+    """Données des overlays en jeu (/api/ov), tirées du dernier état envoyé au tableau de bord.
+    `need` : bloc demandé par une page VR (OpenKneeboard) ; on le calcule même s'il n'est pas coché pour l'écran."""
     import overlays
     from types import SimpleNamespace
 
@@ -1813,6 +1817,14 @@ def ov_data(state) -> dict:
         raw = state.payload
     ov = getattr(state, "ov", None)
     cfg = ov.cfg if ov else overlays.DEFAULT
+    vr = getattr(state, "_vr_need", None)
+    if vr is None:
+        vr = state._vr_need = {}
+    if need in overlays.BLOCKS:
+        vr[need] = time.monotonic()
+    live = [b for b, t in vr.items() if time.monotonic() - t < 5 and not cfg.get(b)]
+    if live:
+        cfg = {**cfg, **dict.fromkeys(live, True)}
     # les petites pages interrogent Apex plusieurs fois par seconde : on ne relit l'état complet (gros JSON)
     # qu'une fois par mise à jour (5 fois/s), pas à chaque demande (perte d'images par seconde, 07/12)
     cache = getattr(state, "_ov_cache", None)

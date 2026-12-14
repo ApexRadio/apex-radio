@@ -201,6 +201,67 @@ def _drop_blocked(text: str) -> str:
     return L(" ou ", " or ").join(keep)
 
 
+# Le pilote dit « je perds l'avant / l'arrière » au freinage, au milieu ou en sortie : causes de pilotage et réglages
+FEEL_TIPS = {
+    ("sous-virage", "entrée"): (
+        "tu tournes alors que tu freines encore fort : freine un peu plus tôt, relâche le frein plus progressivement "
+        "et tourne une fois le gros du freinage fait",
+        "you turn in while still braking hard: brake a bit earlier, release the brake more gradually and turn in "
+        "once most of the braking is done",
+        "répartition de freinage un demi-point vers l'arrière",
+        "brake bias half a point rearward",
+    ),
+    ("survirage", "entrée"): (
+        "tu relâches le frein trop d'un coup en tournant, ou tu rétrogrades trop vite : relâche le frein en douceur "
+        "et laisse le moteur redescendre avant de rétrograder",
+        "you release the brake too suddenly while turning, or downshift too fast: ease off the brake and let the revs "
+        "drop before each downshift",
+        "répartition de freinage un demi-point vers l'avant",
+        "brake bias half a point forward",
+    ),
+    ("sous-virage", "milieu"): (
+        "tu arrives trop vite ou tu braques trop : entre un peu moins vite, braque moins (trop d'angle fait glisser l'avant) "
+        "et attends la corde pour accélérer",
+        "you carry too much speed or use too much lock: enter a bit slower, use less lock (too much angle makes the front "
+        "slide) and wait for the apex to get on the throttle",
+        "",
+        "",
+    ),
+    ("survirage", "milieu"): (
+        "un mouvement brusque en appui déstabilise l'arrière : garde un filet de gaz stable au milieu du virage, "
+        "sans lever ni freiner d'un coup",
+        "a sudden input mid-corner upsets the rear: keep a steady bit of throttle through the middle, no sudden lift or brake",
+        "",
+        "",
+    ),
+    ("sous-virage", "sortie"): (
+        "tu accélères fort avec encore beaucoup d'angle : redresse le volant avant d'accélérer à fond",
+        "you get on the power with too much lock: unwind the wheel before going full throttle",
+        "",
+        "",
+    ),
+    ("survirage", "sortie"): (
+        "tu remets les gaz trop fort trop tôt : accélère plus progressivement, volant redressé",
+        "you get on the power too hard too early: be smoother on the throttle, with the wheel straighter",
+        "un cran de contrôle de traction en plus",
+        "one more click of traction control",
+    ),
+}
+PHASE_FR = {"entrée": "au freinage", "milieu": "au milieu du virage", "sortie": "en sortie de virage"}
+PHASE_EN = {"entrée": "under braking", "milieu": "mid-corner", "sortie": "on corner exit"}
+
+
+def feel_phase(t: str) -> str | None:
+    """Phase du virage dans ce que dit le pilote (texte normalisé)."""
+    if re.search(r"frein|entree|en entrant|lever de pied|au lever|braking|turn in|entry|\bbrake", t):
+        return "entrée"
+    if re.search(r"sortie|accel|remet\w* les gaz|aux gaz|traction|exit|on the (power|throttle)", t):
+        return "sortie"
+    if re.search(r"milieu|corde|apex|\bmid|en appui|dans le virage", t):
+        return "milieu"
+    return None
+
+
 def _garage(k: str, w) -> str:
     fr = GARAGE_TIPS.get((k, w)) or GARAGE_TIPS.get((k, None)) or ""
     if not fr:
@@ -893,24 +954,35 @@ class Behavior:
             )
         )
 
-    def driver_report(self, kind: str) -> str:
-        """Le pilote dit ce qu'il ressent (« l'arrière glisse », « elle ne tourne pas ») : on le note et on conseille,
-        même si les mesures ne le montrent pas encore. Repris dans les propositions de setup."""
+    def driver_report(self, kind: str, where: str | None = None) -> str:
+        """Le pilote dit ce qu'il ressent (« l'arrière glisse », « je perds l'avant au freinage ») : on le note et on
+        conseille (pilotage, réglage en course, réglage au garage), même si les mesures ne le montrent pas encore."""
+        w = where or "milieu"
+        name = L(
+            ("tu perds l'avant " if kind == "sous-virage" else "tu perds l'arrière ") + PHASE_FR[w],
+            ("you lose the front " if kind == "sous-virage" else "you lose the rear ") + PHASE_EN[w],
+        )
         with self.lock:
-            seen = [i for i in self.issues if i["kind"] == kind and not i.get("driver")]
-            w = "milieu"
-            if kind == "survirage":
+            seen = [i for i in self.issues if i["kind"] == kind and not i.get("driver") and (where is None or i.get("where") == w)]
+            if where is None and kind == "survirage":
                 txt = L("arrière instable, signalé par toi", "unstable rear, reported by you")
                 tip_now = L(
                     "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
                     "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
                 )
-            else:
+            elif where is None:
                 txt = L("sous-virage, signalé par toi", "understeer, reported by you")
                 tip_now = L(
                     "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
                     "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
                 )
+            else:
+                fr, en, car_fr, car_en = FEEL_TIPS[(kind, w)]
+                txt = L(
+                    f"{kind} {PHASE_FR[w]}, signalé par toi",
+                    f"{'understeer' if kind == 'sous-virage' else 'oversteer'} {PHASE_EN[w]}, reported by you",
+                )
+                tip_now = L(fr, en)
             garage = _garage(kind, w)
             self.driver_issue = {"kind": kind, "corner": 0, "where": w, "text": txt, "tip": tip_now, "fast": False, "n": 4, "driver": True}
             self.issues = [i for i in self.issues if not i.get("driver")]
@@ -919,19 +991,48 @@ class Behavior:
             for k in [k for k in self.garage_notes if isinstance(k, tuple) and k[0] == "pilote"]:
                 del self.garage_notes[k]
             self.garage_notes[("pilote", kind)] = f"{txt}{L(' : ', ': ')}{garage}" if garage else txt
-        if seen:
-            where = ", ".join(sorted({str(i["corner"]) for i in seen if i["corner"]}))
-            head = L(
-                f"Bien reçu, je le vois aussi dans les mesures{(' : virages ' + where) if where else ''}. ",
-                f"Copy, I see it in the data too{(' : turns ' + where) if where else ''}. ",
+        if where is None:
+            if seen:
+                corners = ", ".join(sorted({str(i["corner"]) for i in seen if i["corner"]}))
+                head = L(
+                    f"Bien reçu, je le vois aussi dans les mesures{(' : virages ' + corners) if corners else ''}. ",
+                    f"Copy, I see it in the data too{(' : turns ' + corners) if corners else ''}. ",
+                )
+            else:
+                head = L(
+                    "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
+                    "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
+                )
+            tail = L(
+                f" Au garage, je proposerai : {garage}." if garage else "", f" In the garage I'll suggest: {garage}." if garage else ""
+            )
+            return head + L("En attendant : ", "Meanwhile: ") + tip_now + "." + tail
+        # pilotage ou réglage ? Partout = plutôt la voiture ; un ou deux virages = plutôt le pilotage
+        corners = sorted({i["corner"] for i in seen if i.get("corner")})
+        if len(corners) >= 3:
+            verdict = L(
+                f"Je le vois dans {len(corners)} virages : ça vient plutôt du réglage de la voiture.",
+                f"I see it in {len(corners)} corners: it's more likely the car setup.",
+            )
+        elif corners:
+            cs = L(" et ", " and ").join(str(c) for c in corners)
+            verdict = L(
+                f"Je le vois surtout au virage {cs} : sur un ou deux virages, c'est souvent le pilotage.",
+                f"I mostly see it at turn {cs}: on one or two corners it's usually driving.",
             )
         else:
-            head = L(
-                "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
-                "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
+            verdict = L(
+                "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
+                "I don't see it in the data yet: try the driving first, I'm watching.",
             )
-        tail = L(f" Au garage, je proposerai : {garage}." if garage else "", f" In the garage I'll suggest: {garage}." if garage else "")
-        return head + L("En attendant : ", "Meanwhile: ") + tip_now + "." + tail
+        out = [L(f"Bien reçu, {name}. ", f"Copy, {name}. ") + verdict, L("Pilotage : ", "Driving: ") + tip_now + "."]
+        car = L(car_fr, car_en)
+        if car or garage:
+            parts = ([L("en course, ", "on track, ") + car] if car else []) + (
+                [L("au garage, ", "in the garage, ") + garage] if garage else []
+            )
+            out.append(L("Réglages : ", "Setup: ") + L(" ; ", "; ").join(parts) + ".")
+        return " ".join(out)
 
     def summary(self) -> str:
         with self.lock:

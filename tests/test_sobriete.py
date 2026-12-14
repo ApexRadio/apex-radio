@@ -83,6 +83,9 @@ def test_recorded_mishearings():
     assert "pourcentage de degats" in questions.fix_mishearing("combien de personnes de degats")
     # 11/12 : « À combien est P5 ? » entendu « À combien, EP5 ? », et la réponse arrive
     assert questions.fix_mishearing(questions._norm("À combien, EP5 ?")) == "a combien est p5"
+    # 13/12
+    assert questions.fix_mishearing(questions._norm("Pourrais-tu préparer mon pizzerie ?")) == "pourrais tu preparer mon pit stop"
+    assert questions.fix_mishearing(questions._norm("Mets le plat.")) == "mets le plein"
 
 
 def test_line_coaching_held_in_race():

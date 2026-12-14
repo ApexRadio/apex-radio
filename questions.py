@@ -1832,6 +1832,15 @@ def rival(t: str, s: Snapshot) -> str | None:
     g = car.get("gap")
     if car.get("in_pits"):
         parts.append(L(f"{who} est aux stands.", f"{who} is in the pits."))
+    elif g is not None and s.last_lap and abs(g) > s.last_lap:
+        # 13/12 : « P14 est 197,8 secondes devant toi » : plus d'un tour d'écart, on le dit en tours
+        k = int(abs(g) // s.last_lap)
+        parts.append(
+            L(
+                f"{who} a {k} tour{'s' if k > 1 else ''} {'d avance' if g > 0 else 'de retard'} sur toi.".replace("d avance", "d'avance"),
+                f"{who} is {k} lap{'s' if k > 1 else ''} {'ahead of' if g > 0 else 'behind'} you.",
+            )
+        )
     elif g is not None:
         parts.append(
             L(
@@ -1842,6 +1851,8 @@ def rival(t: str, s: Snapshot) -> str | None:
     else:
         parts.append(L(f"{who} n'est pas dans le même tour que toi.", f"{who} isn't on the same lap as you."))
     mine, his = s.last_lap, car.get("last_lap")
+    if mine and his and abs(his - mine) > 0.12 * mine:
+        mine = his = None  # tour avec arrêt au stand ou incident (13/12 : « 148 secondes plus vite ») : pas de comparaison
     if mine and his:
         d = his - mine
         if abs(d) < 0.1:
@@ -1909,6 +1920,9 @@ FIXES = [
     [r"\btemps de qualifier\b", "temps de qualif"],
     # 11/12 : « À combien est P5 ? » entendu « À combien, EP5 ? »
     [r"\b(a )?combien (est |e )?e ?p ?(\d+)\b", "a combien est p\\3"],
+    # 13/12 (journaux de Laurent et d'un joueur) : « prépare mon pizzerie », « mets le plat »
+    [r"\b(pizzerie|pizzeria|pizzeri|hypite|reopite|pitte|pitstop)\b", "pit stop"],
+    [r"^((bon |ok )?(mets|met)( moi)?) le (plat|plan)\b", "\\1 le plein"],
 ]
 
 

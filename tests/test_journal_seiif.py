@@ -80,3 +80,11 @@ def test_pneus_mixtes_n_est_pas_un_train_de_pneus():
     ]
     new, changes = pitmenu.plan_menu(m, None, "same", "Medium", None)
     assert new[0]["currentSetting"] == 0 and changes == ["on garde les pneus"]
+
+
+def test_ecart_de_plus_d_un_tour_et_tour_anormal():
+    s = _snap()
+    s.last_lap, s.position, s.class_position = 96.0, 15, 15
+    s.rivals = [{"place": 14, "name": "Joe Pench", "gap": 197.8, "last_lap": 244.0, "cpos": 14}]
+    r = q.answer("Écart, P14.", s, Plan())
+    assert "2 tours d'avance" in r and "plus vite" not in r and "moins vite" not in r

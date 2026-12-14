@@ -3,6 +3,8 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 14/12/2026
+- Phrases non comprises (journaux) : « prépare mon pizzerie / hypite » = pit stop, « mets le plat » = plein (FIXES) ;
+  écart de plus d'un tour dit en tours, et pas de comparaison de rythme quand un des tours est anormal (> 12 %).
 - Demande d'un joueur : « je perds l'avant / l'arrière au freinage / au milieu / en sortie » -> `behavior.driver_report(kind, where)`
   avec `feel_phase` et `FEEL_TIPS` : verdict pilotage ou réglage (1-2 virages vus = pilotage, 3+ = réglage),
   conseil de pilotage, réglage en course (répartition, TC) et au garage. Exemples dans la page Aide.

@@ -21,3 +21,10 @@ webview/
 .pytest_cache/
 .ruff_cache/
 dist/
+
+# données créées en lançant l'appli depuis le dépôt (démo) / runtime data
+journaux/
+laps/
+references/
+questions/
+tours partagés/

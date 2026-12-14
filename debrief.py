@@ -26,7 +26,17 @@ DIR = DATA / "debriefs"
 
 def game_of(track: str) -> str:
     """Le jeu d'un circuit enregistré (le nom finit par « (AC EVO) » ou « (AMS2) » hors LMU)."""
-    return "acevo" if track.endswith("(AC EVO)") else "ams2" if track.endswith("(AMS2)") else "r3e" if track.endswith("(R3E)") else "lmu"
+    return (
+        "acevo"
+        if track.endswith("(AC EVO)")
+        else "ams2"
+        if track.endswith("(AMS2)")
+        else "r3e"
+        if track.endswith("(R3E)")
+        else "iracing"
+        if track.endswith("(iRacing)")
+        else "lmu"
+    )
 
 
 def fmt(t):
@@ -556,7 +566,7 @@ document.addEventListener("click", async e => {
         f"<p><label class='muted' for='recgame'>{L('Jeu', 'Game')} </label>"
         f"<select id='recgame' style='font:inherit;padding:4px 8px;border-radius:8px;background:var(--panel);color:inherit;border:1px solid var(--line)'>"
         f"<option value='all'>{L('Tous les jeux', 'All games')}</option><option value='lmu'>Le Mans Ultimate</option>"
-        f"<option value='acevo'>Assetto Corsa EVO</option><option value='ams2'>Automobilista 2</option><option value='r3e'>RaceRoom</option></select></p>"
+        f"<option value='acevo'>Assetto Corsa EVO</option><option value='ams2'>Automobilista 2</option><option value='r3e'>RaceRoom</option><option value='iracing'>iRacing</option></select></p>"
         f"<p class='muted' id='recnone' hidden>{L('Pas encore de record sur ce jeu.', 'No record on this game yet.')}</p>"
     )
     body = (

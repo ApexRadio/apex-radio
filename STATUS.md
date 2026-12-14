@@ -3,6 +3,11 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 14/12/2026
+- **iRacing repris** (branche `iracing`, depuis main) : `iracing.py` de `test-iracing` (test v8 du 23/11, testé en course le
+  18/11, pas de retour sur la v8), spotter « à gauche / à droite » donné par le jeu (+ « deux à gauche »), Caution et
+  PaceCar (neutralisations, free pass, wave-around, relance), limite de vitesse des stands, arrêt réglé à la voix par les
+  ordres du SDK (essence, pneus), lanceur iRacingUI.exe. Pas repris : `quiet_race` / `fixed_setup` de behavior.
+  `test-iracing` (ancienne) peut être supprimée une fois `iracing` fusionnée.
 - **RaceRoom** (nouveau jeu) : `raceroom.py` (R3ESource), structures générées depuis l'API officielle (`vendor/r3e/r3e.h`,
   domaine public, `tools/r3e_gen.py`), noms des voitures / catégories (`r3e_names.json`). Choix du jeu « RaceRoom »
   (lancement Steam 211500). Pas de menu des stands ni de météo. À vérifier au 1er essai : sens gauche/droite du spotter

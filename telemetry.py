@@ -49,6 +49,13 @@ class Snapshot:
     finish_status: int = 0  # pour TA voiture : 0 = en course, 1 = arrivée, 2 = abandon, 3 = disqualifié
     time_left: float | None = None  # secondes restantes (course au temps)
     max_laps: int | None = None  # course au nombre de tours
+    fixed_setup: bool = False  # setup imposé (iRacing : ARCA, rookies…) : pas de conseils de réglages
+    oval: bool = False  # circuit ovale
+    pit_limit: float | None = None  # vitesse limite dans la voie des stands (m/s), si le jeu la donne
+    pits_open: bool | None = None  # stands ouverts (sous caution en NASCAR), si le jeu le donne
+    pace: dict | None = None  # rangement derrière la pace car (iRacing) : row, line, flags, follow
+    one_to_green: bool = False  # la pace car rentre à la fin de ce tour
+    pos_guess: bool = False  # place devinée (avant le départ, le jeu ne la donne pas encore)
     race_laps_known: int | None = None  # durée de la course du week-end donnée par le jeu dès les essais (iRacing)
     race_min_known: int | None = None
     elapsed: float = 0.0
@@ -684,7 +691,7 @@ class LMUSource:
         return s
 
 
-GAME_LABELS = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2", "r3e": "RaceRoom"}
+GAME_LABELS = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2", "r3e": "RaceRoom", "iracing": "iRacing"}
 
 
 class AutoSource:
@@ -693,12 +700,14 @@ class AutoSource:
     def __init__(self) -> None:
         from acevo import ACEvoSource
         from ams2 import AMS2Source
+        from iracing import IRacingSource
         from raceroom import R3ESource
 
         self.lmu = LMUSource()
         self.acevo = ACEvoSource()
         self.ams2 = AMS2Source()
         self.r3e = R3ESource()
+        self.iracing = IRacingSource()
         self.cur = self.lmu
         self._check = 0.0
 
@@ -707,7 +716,7 @@ class AutoSource:
         if now - self._check > 2:
             self._check = now
             new = self.lmu
-            for src in (self.acevo, self.ams2, self.r3e):
+            for src in (self.acevo, self.ams2, self.r3e, self.iracing):
                 try:
                     if src.alive():
                         new = src
@@ -755,7 +764,7 @@ class AutoSource:
         return None if getattr(self, "stale", False) else self.cur.spot_sample()
 
     def close(self) -> None:
-        for src in (self.lmu, self.acevo, self.ams2, self.r3e):
+        for src in (self.lmu, self.acevo, self.ams2, self.r3e, self.iracing):
             try:
                 src.close()
             except Exception:

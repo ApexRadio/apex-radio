@@ -97,3 +97,22 @@ def test_reglages_radar():
     assert c["radar_colors"] == "danger" and c["radar_hide"] is False
     c = overlays.clean({"radar_range": 37, "radar_label": "x"})
     assert c["radar_range"] == 30 and c["radar_label"] == "pos" and c["radar"] is False
+
+
+def test_ams2_cap_appris_sur_le_deplacement():
+    """AMS2 : le jeu donne un angle (yaw) ; le radar apprend sens et décalage, puis tourne les autres voitures."""
+    import math
+
+    r = radar.Radar()
+    # convention inconnue du jeu : direction = angle (pi/2 - yaw), c.-à-d. sens inverse et décalé
+    yaw = 0.3
+    d = (math.cos(math.pi / 2 - yaw), math.sin(math.pi / 2 - yaw))
+    t, x, z = 0.0, 0.0, 0.0
+    for _ in range(40):
+        t += 0.04
+        x, z = x + d[0] * 2, z + d[1] * 2  # 50 m/s dans la direction d
+        other = {"id": 3, "x": x + d[0] * 10, "z": z + d[1] * 10, "yaw": yaw + math.pi / 2}  # tournée de 90°
+        r.feed({"me": (x, z), "others": [], "cars": [other], "t": t, "me_yaw": yaw}, now=t)
+    c = r.view({}, 30, now=t)["cars"][0]
+    assert abs(c["y"] - 10) < 0.5 and abs(c["x"]) < 0.5  # 10 m devant
+    assert abs(abs(c["a"]) - 90) < 2  # vraiment tournée de 90° (et plus dessinée dans ton sens)

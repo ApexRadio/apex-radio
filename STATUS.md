@@ -3,6 +3,8 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 14/12/2026
+- Radar AMS2 : cap de chaque voiture (mOrientations[i][1]) avec correspondance apprise sur ton déplacement (sens +
+  décalage, `Radar._yaw_learn`) ; AC EVO et AMS2 : identifiants des voitures -> flèches « arrive vite ». NON TESTÉ en jeu.
 - Phrases non comprises (journaux) : « prépare mon pizzerie / hypite » = pit stop, « mets le plat » = plein (FIXES) ;
   écart de plus d'un tour dit en tours, et pas de comparaison de rythme quand un des tours est anormal (> 12 %).
 - Demande d'un joueur : « je perds l'avant / l'arrière au freinage / au milieu / en sortie » -> `behavior.driver_report(kind, where)`

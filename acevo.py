@@ -628,8 +628,11 @@ class ACEvoSource:
         mx, mz = _xz(g.carCoords[pi])
         if not (g.inPitLane or g.carLocation in (1, 2, 3)):
             self.line.learn(mx, mz, float(g.npos))  # apprend le tracé ~25 fois/s
-        others = [_xz(g.carCoords[i]) for i in range(min(n, 60)) if i != pi]
-        return {"me": (mx, mz), "others": others, "t": time.monotonic() - self._t0}
+        ids = [i for i in range(min(n, 60)) if i != pi]
+        others = [_xz(g.carCoords[i]) for i in ids]
+        # radar : un identifiant par voiture, pour voir celles qui arrivent vite derrière (pas de cap des autres ici)
+        cars = [{"id": i, "x": o[0], "z": o[1]} for i, o in zip(ids, others)]
+        return {"me": (mx, mz), "others": others, "t": time.monotonic() - self._t0, "cars": cars}
 
     def fast_sample(self) -> dict | None:
         """Dynamique de ta voiture (~50 fois/s) pour l'analyse du pilotage : blocages, patinage, sous/survirage.

@@ -4,7 +4,10 @@ Radar (overlay) : vue de dessus des voitures autour de toi, comme le radar de Ti
 Alimenté par la lecture rapide des positions (spot_sample, ~25 fois/s, la même que le spotter).
 - LMU donne la position ET l'orientation de chaque voiture (mOri), avec son identifiant : on dessine chaque voiture
   tournée dans son vrai sens, avec la couleur de sa catégorie et sa position dans la catégorie.
-- AC EVO / AMS2 : seulement les positions ; ton sens de marche vient de ton déplacement et les autres voitures sont
+- AMS2 : positions + un angle de cap par voiture (mOrientations, « yaw ») : on apprend tout seul, sur ton
+  déplacement, comment cet angle se traduit en direction (sens de rotation et décalage), puis chaque voiture est
+  tournée dans son vrai sens.
+- AC EVO : seulement les positions ; ton sens de marche vient de ton déplacement et les autres voitures sont
   dessinées dans ton sens.
 
 Le repère de la vue : `x` vers ta droite, `y` devant toi, en mètres. `a` : angle de la voiture par rapport à la
@@ -37,6 +40,29 @@ class Radar:
         self.closing = {}
         self.votes = [0] * len(MODES)  # quelle convention du sens donné par le jeu colle à ton déplacement
         self.near_t = 0.0  # dernière fois qu'une voiture était dans le radar
+        self.yaw_fit = {1: [0.0, 0.0, 0], -1: [0.0, 0.0, 0]}  # AMS2 : sens -> somme cos, somme sin, nombre
+
+    def _yaw_learn(self, yaw: float, move: tuple) -> None:
+        """Compare l'angle donné par le jeu à ton vrai sens de marche, pour les deux sens de rotation possibles."""
+        ang = math.atan2(move[1], move[0])
+        for sgn, acc in self.yaw_fit.items():
+            d = ang - sgn * yaw
+            acc[0] += math.cos(d)
+            acc[1] += math.sin(d)
+            acc[2] += 1
+            if acc[2] > 400:  # oublie doucement (au cas où)
+                acc[0], acc[1], acc[2] = acc[0] / 2, acc[1] / 2, acc[2] // 2
+
+    def _yaw_vec(self, yaw) -> tuple | None:
+        """Angle du jeu -> direction (x, z), une fois la correspondance apprise (au moins 20 lectures concordantes)."""
+        if yaw is None:
+            return None
+        best = max(self.yaw_fit, key=lambda k: math.hypot(*self.yaw_fit[k][:2]))
+        c, s_, n = self.yaw_fit[best]
+        if n < 20 or math.hypot(c, s_) / n < 0.9:
+            return None
+        ang = best * yaw + math.atan2(s_, c)
+        return math.cos(ang), math.sin(ang)
 
     # ------------------------------------------------------------ lecture
     def feed(self, m: dict | None, now: float | None = None) -> None:
@@ -48,6 +74,12 @@ class Radar:
         self.hist = [h for h in self.hist if now - h[0] < 0.4] + [(now, x, z)]
         t0, x0, z0 = self.hist[0]
         move = _unit(x - x0, z - z0) if now - t0 > 0.1 and math.hypot(x - x0, z - z0) / (now - t0) > 3 else None
+        if m.get("me_yaw") is not None and move:
+            self._yaw_learn(m["me_yaw"], move)
+        if m.get("me_yaw") is not None and not m.get("me_h"):
+            m = dict(m, me_h=self._yaw_vec(m["me_yaw"]))
+            if m.get("cars"):
+                m["cars"] = [dict(c, h=self._yaw_vec(c.get("yaw"))) for c in m["cars"]]
         f = _unit(*m["me_h"]) if m.get("me_h") else None
         if f and move:
             # garde-fou : on compare le sens donné par le jeu à ton déplacement réel, pour chaque convention possible

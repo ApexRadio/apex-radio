@@ -47,3 +47,15 @@ def test_lecture(monkeypatch):
     assert s.session == "course" and s.game_phase == 5 and s.time_left == 600.0
     assert s.laps_done == 3 and s.best_lap == 99.5 and s.fuel == 40.0 and s.gear == 4
     assert s.dents[0] == 2 and s.gap_behind == 1.5 and len(s.cars) == 2
+
+
+def test_champs_utilises_existent():
+    """15/12 : « Graphics has no attribute status » (le test posait l'attribut lui-même, sans erreur)."""
+    import re
+    from pathlib import Path
+
+    src = Path(acc.__file__).read_text(encoding="utf-8")
+    for var, cls in (("g", acc.Graphics), ("p", acc.Physics), ("st", acc.Static)):
+        names = {f[0] for f in cls._fields_}
+        used = set(re.findall(rf"\b{var}\.([A-Za-z_]\w*)", src))
+        assert used <= names, (var, used - names)

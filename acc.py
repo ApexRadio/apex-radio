@@ -131,8 +131,8 @@ Graphics = S(
     "Graphics",
     [
         ("packetID", i32),
-        ("acc_status", i32),
-        ("acc_session_type", i32),
+        ("status", i32),
+        ("session", i32),
         ("currentTime", A(u16, 15)),
         ("lastTime", A(u16, 15)),
         ("bestTime", A(u16, 15)),

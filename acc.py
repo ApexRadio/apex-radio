@@ -368,12 +368,31 @@ class ACCSource(ACEvoSource):
             from raceroom import game_running
 
             self._proc_t, self._proc = now, game_running(PROCESS)
+            if self._proc:
+                self._start_broadcast()
             mem = self._open()
             diag = (self._proc, mem)
             if diag != getattr(self, "_diag", None) and (self._proc or getattr(self, "_diag", None)):
                 print(f"  ACC : programme lancé={'oui' if self._proc else 'non'}, mémoire partagée={'oui' if mem else 'non'}")
             self._diag = diag
         return self._proc and self._open()
+
+    def _start_broadcast(self) -> None:
+        """Classement complet par l'API broadcasting (une seule fois par lancement d'Apex)."""
+        if getattr(self, "bc", None) is not None or getattr(self, "_bc_tried", False):
+            return
+        self._bc_tried = True
+        try:
+            from acc_broadcast import Broadcast, ensure_config
+
+            cfg = ensure_config()
+            if cfg:
+                self.bc = Broadcast(*cfg)
+                self.bc.start()
+            else:
+                print("  ACC : pas de broadcasting.json, classement calculé avec les positions sur la carte")
+        except Exception as e:
+            print(f"  ACC : classement complet indisponible ({e})")
 
     @staticmethod
     def _car_key(g, i):
@@ -476,6 +495,12 @@ class ACCSource(ACEvoSource):
             self._green = True
         done = bool(g.GlobalChequered) and s.session == "course" and g.flag == 5
         s.game_phase = 8 if done else 4 if s.session == "course" and not self._green else 5
+        bc = getattr(self, "bc", None)
+        ph = bc.session.get("phase") if bc is not None and bc.fresh() else None
+        if ph and s.session == "course":
+            # phase donnée par ACC (broadcasting) : 1-4 avant le départ, 5 course, 6 fin du temps, 7-8 après l'arrivée
+            s.game_phase = 4 if ph < 5 else 8 if ph >= 7 else 5
+            self._green = self._green or ph >= 5
 
         tl = float(g.sessionTimeLeft)
         if s.session == "course" and not st.isTimedRace and g.numberOfLaps > 0:
@@ -556,12 +581,72 @@ class ACCSource(ACEvoSource):
             s.car_state = {}
 
         self._cars(g, s)
+        bc = getattr(self, "bc", None)
+        if bc is not None and bc.fresh() and s.session == "course":
+            self._standings(bc, int(g.playerCarID), s)
         # écarts donnés par ACC (ms), plus justes que ceux calculés
         if 0 < g.gapAhead < 600_000 and s.position > 1:
             s.gap_ahead = g.gapAhead / 1000
         if 0 < g.gapBehind < 600_000:
             s.gap_behind = g.gapBehind / 1000
         return s
+
+    def _standings(self, bc, me_id: int, s) -> None:
+        """Classement complet donné par ACC (broadcasting) : remplace celui calculé avec la carte."""
+        from acc_broadcast import location_in_pits
+
+        cars = dict(bc.cars)
+        if me_id not in cars:
+            me_id = next((k for k, c in cars.items() if c["pos"] == s.position), None)
+            if me_id is None:
+                return
+        mine = cars[me_id]
+        ref = s.best_lap or s.last_lap or mine.get("best") or mine.get("last")
+        if not ref and s.lap_time and s.lap_frac > 0.15:
+            ref = s.lap_time / s.lap_frac
+        my_prog = mine["laps"] + mine["f"]
+
+        def cls(cid: int) -> str:
+            m = (bc.entries.get(cid) or {}).get("model")
+            return "GT4" if m is not None and 50 <= m <= 61 else s.car_class if cid == me_id else "GT3" if m is not None else s.car_class
+
+        my_cls = cls(me_id)
+        same = sorted((k for k, c in cars.items() if c["pos"] > 0 and cls(k) == my_cls), key=lambda k: cars[k]["pos"])
+        rivals = []
+        for k_, cid in enumerate(same, 1):
+            if cid == me_id:
+                s.class_position = k_
+                continue
+            c = cars[cid]
+            d = c["laps"] + c["f"] - my_prog
+            rivals.append(
+                {
+                    "name": bc.name(cid),
+                    "car": "",
+                    "laps": c["laps"],
+                    "place": c["pos"],
+                    "cpos": k_,
+                    "last_lap": c["last"],
+                    "best": c["best"],
+                    "sectors": None,
+                    "in_pits": location_in_pits(c["loc"]),
+                    "gap": d * ref if ref and abs(d) < 1 else None,
+                    "laps_diff": int(d) if abs(d) >= 1 else 0,
+                    "id": cid,
+                }
+            )
+        s.rivals = rivals
+        cp = s.class_position
+        s.ahead = next((dict(r) for r in rivals if r["cpos"] == cp - 1), None)
+        s.behind = next((dict(r) for r in rivals if r["cpos"] == cp + 1), None)
+        ga = s.ahead and s.ahead["gap"]
+        gb = s.behind and s.behind["gap"]
+        s.gap_class_ahead = ga if ga and ga > 0 else None
+        s.gap_class_behind = -gb if gb and gb < 0 else None
+        for c in s.cars:  # noms et places sur la carte / le relatif
+            st = cars.get(self._id_of.get(c["id"])) if hasattr(self, "_id_of") else None
+            if st:
+                c["p"], c["name"] = st["pos"], bc.name(self._id_of[c["id"]])
 
     def _cars(self, g, s) -> None:
         """Autres voitures : coordonnées -> progression grâce au tracé appris (comme AC EVO)."""
@@ -576,6 +661,7 @@ class ACCSource(ACEvoSource):
         if not ref and s.lap_time and s.lap_frac > 0.15:
             ref = s.lap_time / s.lap_frac
         ahead, behind = [], []
+        self._id_of = {i: int(g.carID[i]) for i in range(n)}
         for i in range(n):
             if not any(g.carCoordinates[i]):
                 continue

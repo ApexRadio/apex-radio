@@ -74,3 +74,65 @@ def test_essence_zero_en_quittant(monkeypatch):
     src.pages = {k: Pg() for k in ("physics", "graphics", "static")}
     monkeypatch.setattr(src, "alive", lambda: True)
     assert not src.read().on_track
+
+
+def _car_msg(cid, pos, laps, f, best_ms=100_000):
+    import struct
+
+    def lap(ms):
+        return struct.pack("<iHHB", ms, cid, 0, 0) + bytes(4)
+
+    return (
+        struct.pack("<BHHBb", 3, cid, 0, 1, 4)
+        + struct.pack("<fff", 0, 0, 0)
+        + struct.pack("<BH", 1, 200)
+        + struct.pack("<HHH", pos, pos, pos)
+        + struct.pack("<fHi", f, laps, 0)
+        + lap(best_ms)
+        + lap(best_ms + 500)
+        + lap(40_000)
+    )
+
+
+def _entry_msg(cid, last, model=20):
+    import struct
+
+    def s(t):
+        b = t.encode()
+        return struct.pack("<H", len(b)) + b
+
+    return (
+        struct.pack("<BHB", 6, cid, model) + s("Team") + struct.pack("<iBBH", 7, 0, 0, 0) + struct.pack("<B", 1)
+        + s("Jean") + s(last) + s("JEA") + struct.pack("<BH", 0, 0)
+    )  # fmt: skip
+
+
+def test_broadcast_classement_complet():
+    from acc_broadcast import Broadcast, read_config
+
+    bc = Broadcast(9000, "asd")
+    bc.conn_id = 1
+    for m in (_car_msg(3, 1, 5, 0.6), _car_msg(7, 2, 5, 0.5), _car_msg(9, 3, 5, 0.2), _entry_msg(3, "Auger"), _entry_msg(9, "Stoffels")):
+        bc.handle(m)
+    assert bc.fresh() and bc.name(3) == "Auger" and bc.cars[7]["best"] == 100.0
+    src = acc.ACCSource()
+    s = type("S", (), {})()
+    s.best_lap, s.last_lap, s.lap_time, s.lap_frac, s.position, s.car_class, s.cars = 100.0, None, 50.0, 0.5, 2, "GT3", []
+    src._standings(bc, 7, s)
+    assert s.class_position == 2 and s.ahead["name"] == "Auger" and abs(s.ahead["gap"] - 10.0) < 0.01
+    assert s.behind["name"] == "Stoffels" and abs(s.gap_class_behind - 30.0) < 0.01
+    assert [r["cpos"] for r in s.rivals] == [1, 3]
+    assert read_config(__import__("pathlib").Path("/nonexistent")) is None
+
+
+def test_broadcast_config(tmp_path):
+    import json
+
+    from acc_broadcast import ensure_config
+
+    p = tmp_path / "broadcasting.json"
+    p.write_bytes(json.dumps({"updListenerPort": 0, "connectionPassword": "", "commandPassword": ""}).encode("utf-16"))
+    assert ensure_config(p) == (9000, "asd")
+    assert ensure_config(p) == (9000, "asd")
+    p.write_bytes(json.dumps({"updListenerPort": 9232, "connectionPassword": "x"}).encode("utf-16"))
+    assert ensure_config(p) == (9232, "x")

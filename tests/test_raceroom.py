@@ -54,3 +54,16 @@ def test_lecture_d_une_course(monkeypatch):
     assert sp["me"] == (0.0, 0.0) and sp["others"] == [(10.0, 0.0)] and "me_yaw" in sp
     fs = src.fast_sample()
     assert fs["lap"] == 3 and fs["f"] == 0.5
+
+
+def test_premier_tour_ecart_estime_et_formation(monkeypatch):
+    src = raceroom.R3ESource()
+    sm = _fake()
+    sm.lap_time_previous_self = sm.lap_time_best_self = -1.0
+    sm.lap_time_current_self, sm.lap_distance_fraction = 70.0, 0.5
+    sm.session_phase, sm.current_lap_valid = 4, 0  # tour de formation
+    monkeypatch.setattr(src, "_get", lambda: sm)
+    monkeypatch.setattr(src, "alive", lambda: True)
+    s = src.read()
+    assert not s.lap_invalid
+    assert s.gap_class_ahead and abs(s.gap_class_ahead - 0.05 * 140.0) < 0.1

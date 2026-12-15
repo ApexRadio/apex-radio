@@ -301,7 +301,8 @@ class R3ESource:
         s.position = int(sm.position) if sm.position > 0 else 1
         s.class_position = int(sm.position_class) if sm.position_class > 0 else s.position
         s.num_cars = n
-        s.lap_invalid = sm.current_lap_valid == 0
+        # avant le feu vert (tour de formation), RaceRoom marque le tour invalide : on ne le compte pas (15/12)
+        s.lap_invalid = sm.current_lap_valid == 0 and ph == PHASE_GREEN
         s.sectors = sectors_from(sm.sector_time_previous_self)
         s.driver = _txt(sm.player_name)
         s.finish_status = {1: 1, 2: 2, 4: 2, 5: 3}.get(int(sm.finish_status), 0)
@@ -411,6 +412,8 @@ class R3ESource:
         same = sorted((r for r in rows if r["cls"] == my_cls and r["p"] > 0), key=lambda r: r["p"])
         me_k = next((k for k, r in enumerate(same) if r["me"]), None)
         ref = s.best_lap or s.last_lap
+        if not ref and s.lap_time and s.lap_frac > 0.15:
+            ref = s.lap_time / s.lap_frac  # 1er tour : temps estimé d'après le tour en cours (15/12 : « pas dans le même tour »)
         my_prog = s.laps_done + s.lap_frac
 
         def gap(r) -> float | None:

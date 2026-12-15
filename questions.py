@@ -1848,6 +1848,13 @@ def rival(t: str, s: Snapshot) -> str | None:
                 f"{who} is {_sec(abs(g))} {'ahead of' if g > 0 else 'behind'} you.",
             )
         )
+    elif not car.get("laps_diff"):
+        parts.append(
+            L(
+                f"Je n'ai pas encore l'écart avec {who.rstrip(',')}, il me faut un tour complet.",
+                f"I don't have the gap to {who.rstrip(',')} yet, I need a full lap.",
+            )
+        )
     else:
         parts.append(L(f"{who} n'est pas dans le même tour que toi.", f"{who} isn't on the same lap as you."))
     mine, his = s.last_lap, car.get("last_lap")

@@ -130,7 +130,7 @@ def game_running() -> bool:
         e = PE(dwSize=C.sizeof(PE))
         ok = k32.Process32FirstW(snap, C.byref(e))
         while ok:
-            if e.szExeFile.lower() in ("rrre64.exe", "rrre.exe"):
+            if e.szExeFile.lower() in {"rrre64.exe", "rrre.exe"}:
                 return True
             ok = k32.Process32NextW(snap, C.byref(e))
         return False

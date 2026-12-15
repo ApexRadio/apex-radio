@@ -59,3 +59,18 @@ def test_champs_utilises_existent():
         names = {f[0] for f in cls._fields_}
         used = set(re.findall(rf"\b{var}\.([A-Za-z_]\w*)", src))
         assert used <= names, (var, used - names)
+
+
+def test_essence_zero_en_quittant(monkeypatch):
+    src = acc.ACCSource()
+    g, p, st = acc.Graphics(), acc.Physics(), acc.Static()
+    g.status, st.maxFuel = 2, 120.0
+    pages = {acc.Graphics: g, acc.Physics: p, acc.Static: st}
+
+    class Pg:
+        def read(self, cls):
+            return pages[cls]
+
+    src.pages = {k: Pg() for k in ("physics", "graphics", "static")}
+    monkeypatch.setattr(src, "alive", lambda: True)
+    assert not src.read().on_track

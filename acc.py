@@ -295,7 +295,9 @@ def _txt(a) -> str:
 
 def _pretty(code: str) -> str:
     """« porsche_991ii_gt3_r » -> « Porsche 991ii Gt3 R » (ACC ne donne que le nom de code)."""
-    return " ".join(w.upper() if w in {"gt3", "gt4", "gt2", "amg", "bmw", "evo", "rs"} else w.capitalize() for w in code.split("_") if w)
+    return " ".join(
+        w.upper() if w in {"gt", "gt3", "gt4", "gt2", "amg", "bmw", "evo", "rs"} else w.capitalize() for w in code.split("_") if w
+    )
 
 
 def car_class(code: str) -> str:
@@ -347,6 +349,9 @@ class ACCSource(ACEvoSource):
     """Lecture en direct d'Assetto Corsa Competizione."""
 
     game = "acc"
+    # 15/12 : « je ne vois que la voiture devant et derrière » toute la course : le classement calculé n'était jamais
+    # exactement celui d'ACC (voitures au garage, départ). On recale sur la place donnée par le jeu.
+    PLACE_TOL = 3
 
     def __init__(self) -> None:
         super().__init__()
@@ -441,6 +446,9 @@ class ACCSource(ACEvoSource):
         s.connected = True
         s.game = "acc"
         if g.status not in (2, 3):
+            return s
+        if p.fuel <= 0 and p.rpm <= 0 and st.maxFuel > 0:
+            # 15/12 : en quittant la course, ACC remet l'essence à 0 un instant (« box box, 0,0 tour d'autonomie »)
             return s
         s.on_track = True
         code = _txt(st.track)

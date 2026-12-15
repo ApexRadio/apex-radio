@@ -573,6 +573,7 @@ class ACEvoSource:
     """Lecture en direct d'Assetto Corsa EVO."""
 
     game = "acevo"
+    PLACE_TOL = 0  # écart toléré entre notre classement calculé et la place donnée par le jeu
 
     def __init__(self) -> None:
         self.pages = {k: _Page("acevo_pmf_" + k) for k in ("physics", "graphics", "static")}
@@ -931,9 +932,12 @@ class ACEvoSource:
         order = sorted(cars, key=lambda c: -c["prog"])
         my_place = order.index(me) + 1
         # on ne s'en sert que si notre classement colle à celui du jeu (sinon un départ raté fausse tout)
-        if my_place != s.position:
+        shift = s.position - my_place
+        if abs(shift) > self.PLACE_TOL:
             return
-        for place, c in enumerate(order, 1):
+        for place, c in enumerate(order, 1 + shift):
+            if place < 1:
+                continue
             c["p"] = place
             if c["me"]:
                 continue

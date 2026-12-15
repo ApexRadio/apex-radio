@@ -816,12 +816,17 @@ QUESTION_TEXT = ""
 FEEL_OVER = r"perd\w* (l |de l )?arriere|glisse.{0,20}arriere|arriere.{0,15}(glisse|decroche|part|chasse|instable|lache)|chass|decroch|instable|nerveuse|survir|sur virage|tete a queue|loose|oversteer|snap|rear (is )?(sliding|stepping|unstable)"
 FEEL_UNDER = r"perd\w* (l |de l )?avant|sous vir|sousvir|tourne pas|pousse|elargi|train avant|l avant (glisse|part|decroche|ne tient)|understeer|won t turn|doesn t turn|plows"
 
+FEEL_ASK = r"\b(tu vois|vois tu|est ce que tu|tu as vu|as tu vu|tu remarques|tu constates|tu detectes|d apres toi|selon toi|do you see|can you see|have you seen)\b"
+
 
 def behavior(s: Snapshot, p: Plan) -> str:
     if not BEHAVIOR:
         return L("Analyse du comportement indisponible.", "Handling analysis unavailable.")
     t = QUESTION_TEXT or ""
     kind = "survirage" if re.search(FEEL_OVER, t) else "sous-virage" if re.search(FEEL_UNDER, t) else None
+    # 15/12 : « est-ce que tu vois du sous-virage ou du survirage ? » est une question, pas un ressenti du pilote
+    if kind and (re.search(FEEL_OVER, t) and re.search(FEEL_UNDER, t) or re.search(FEEL_ASK, t)):
+        kind = None
     if kind:
         import behavior as _b
 

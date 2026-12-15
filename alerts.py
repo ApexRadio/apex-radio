@@ -109,6 +109,8 @@ class Spotter:
     SAME_SIDE_GAP = 4.0  # s : on ne répète pas le même côté trop vite
     CLEAR_SAY = 1.0  # s : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
     #                    chaque voiture quand plusieurs voitures te doublent à la suite, c'était trop)
+    CLEAR_MIN_BUSY = 2.5  # s : après un dépassement rapide, pas de « libre » (15/12 : encore trop de « libre »).
+    #                       On le dit après une voiture restée à côté longtemps, ou après « des deux côtés ».
 
     def __init__(self, voice) -> None:
         self.voice = voice
@@ -177,8 +179,15 @@ class Spotter:
                 if now - self.last_said.get("clear", -99) >= self.SAME_SIDE_GAP:
                     self.last_said["clear"] = now
                     self.voice.say(L("C'est libre !", "Clear."), spot=True)
+        if state != "clear" and self.state == "clear" and now - getattr(self, "clear_since", -99) > 1.5:
+            self.busy_since, self.was_both = now, False  # (une voiture qui suit la précédente : même « groupe »)
+        if state == "both":
+            self.was_both = True
         if state == "clear" and self.state != "clear" and not quiet:
-            self.clear_at = now  # « libre » un peu plus tard, si personne n'arrive entre-temps
+            self.clear_since = now
+            busy = now - getattr(self, "busy_since", now)
+            if busy >= self.CLEAR_MIN_BUSY or getattr(self, "was_both", False):
+                self.clear_at = now  # « libre » un peu plus tard, si personne n'arrive entre-temps
             self.state, self.left, self.right = state, left, right
             return
         if state != self.state and not quiet:

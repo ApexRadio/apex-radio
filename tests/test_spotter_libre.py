@@ -34,8 +34,23 @@ def test_libre_quand_plus_personne():
     v = V()
     sp = alerts.Spotter(v)
     sp._set(False, True, 0.0)
-    sp._set(False, False, 1.0)
-    sp._set(False, False, 1.5)
+    sp._set(False, False, 3.0)
+    sp._set(False, False, 3.5)
     assert v.dit == ["À droite !"]
-    sp._set(False, False, 2.1)
+    sp._set(False, False, 4.1)
     assert v.dit == ["À droite !", "C'est libre !"]
+
+
+def test_pas_de_libre_apres_depassement_rapide():
+    """15/12 (Laurent) : encore trop de « libre ». Une voiture à côté 1 s (dépassement rapide) : pas de « libre »."""
+    v = V()
+    sp = alerts.Spotter(v)
+    sp._set(True, False, 0.0)
+    for k in range(1, 40):
+        sp._set(False, False, 1.0 + k * 0.1)
+    assert v.dit == ["À gauche !"]
+    v.dit.clear()
+    sp._set(True, True, 20.0)  # des deux côtés, même court : « libre » à la fin
+    for k in range(1, 40):
+        sp._set(False, False, 21.0 + k * 0.1)
+    assert v.dit == ["Des deux côtés !", "C'est libre !"]

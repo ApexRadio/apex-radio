@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 15/12/2026
+- Spotter : « c'est libre » seulement après une voiture restée à côté 2,5 s ou après « des deux côtés » (Laurent : encore trop de « libre » après chaque dépassement rapide).
 - ACC broadcasting testé chez Laurent : OK (« P1, Stolz, 0,2 s devant », P3 Vanthoor, noms, gagné 16 places). ACC prêt pour la 1.5.6. Corrigé : « est-ce que tu vois du sous-virage ou du survirage ? » pris pour un ressenti du pilote -> résumé des mesures.
 - ACC : classement complet par l'API broadcasting (`acc_broadcast.py`, UDP local, broadcasting.json ; si port 0 Apex le règle à 9000/« asd », relancer ACC). Donne place, nom, tours, chronos de chaque voiture et la phase de la séance. À tester chez Laurent.
 - 1er essai ACC (Watkins Glen, Nissan GT-R GT3, course 30 min IA) : détecté, essence/conso, records, positions, drapeaux jaunes, carte, spotter OK. Corrigé : classement des autres (écart P1) recalé sur la place du jeu (tolérance 3), essence à 0 en quittant la course (« box box »). Confirmé par Laurent : spotter du bon côté, départ en fond de grille (« gagné 16 places » juste). Reste à vérifier : « écart P1 » après la correction.

@@ -462,445 +462,445 @@
   {
    "fr": "Super tour, {0} {1} de mieux que le précédent !",
    "en": "Great lap, {2} seconds quicker than the last one!",
-   "ou": "alerts.py:1009",
+   "ou": "alerts.py:1018",
    "texte": "Super ronde, {0} seconden sneller dan de vorige!"
   },
   {
    "fr": "Gros tour ! {0} {1} de mieux.",
    "en": "Big lap! {2} seconds quicker.",
-   "ou": "alerts.py:1010",
+   "ou": "alerts.py:1019",
    "texte": "Sterke ronde! {0} seconden sneller."
   },
   {
    "fr": "Excellent, tu as gagné {0} {1} sur ce tour.",
    "en": "Excellent, you found {2} seconds on that lap.",
-   "ou": "alerts.py:1011",
+   "ou": "alerts.py:1020",
    "texte": "Uitstekend, je hebt {0} seconden gewonnen in deze ronde."
   },
   {
    "fr": "Belle régularité, continue sur ce rythme.",
    "en": "Nice and consistent, keep this pace.",
-   "ou": "alerts.py:1020",
+   "ou": "alerts.py:1029",
    "texte": "Mooi constant, hou dit tempo vast."
   },
   {
    "fr": "Très régulier, c'est parfait.",
    "en": "Very consistent, that's perfect.",
-   "ou": "alerts.py:1021",
+   "ou": "alerts.py:1030",
    "texte": "Heel constant, perfect."
   },
   {
    "fr": "Même chrono que le tour d'avant, super régularité.",
    "en": "Same time as last lap, great consistency.",
-   "ou": "alerts.py:1022",
+   "ou": "alerts.py:1031",
    "texte": "Zelfde tijd als vorige ronde, sterke constantheid."
   },
   {
    "fr": "On a eu un coup dur, mais tu remontes. Continue comme ça !",
    "en": "We had a tough moment, but you're coming back. Keep it up!",
-   "ou": "alerts.py:1035",
+   "ou": "alerts.py:1044",
    "texte": "We hadden een lastig moment, maar je komt terug. Ga zo door!"
   },
   {
    "fr": "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
    "en": "Forget the incident, look ahead, you're quicker than them.",
-   "ou": "alerts.py:1039",
+   "ou": "alerts.py:1048",
    "texte": "Vergeet het incident, kijk vooruit, je bent sneller dan zij."
   },
   {
    "fr": "Belle réaction après le pépin, je sens que tu vas remonter.",
    "en": "Great reaction after the trouble, I can feel you climbing back.",
-   "ou": "alerts.py:1043",
+   "ou": "alerts.py:1052",
    "texte": "Sterke reactie na het probleem, ik voel dat je terugkomt."
   },
   {
    "fr": "Tu es en tête, garde la tête froide !",
    "en": "You're leading, stay cool!",
-   "ou": "alerts.py:1052",
+   "ou": "alerts.py:1061",
    "texte": "Je ligt aan de leiding, blijf koel!"
   },
   {
    "fr": "P{0}, tu es sur le podium, garde la tête froide !",
    "en": "P{0}, you're on the podium, stay cool!",
-   "ou": "alerts.py:1055",
+   "ou": "alerts.py:1064",
    "texte": "P{0}, je staat op het podium, blijf koel!"
   },
   {
    "fr": " au virage {0}",
    "en": " at turn {0}",
-   "ou": "alerts.py:1085",
+   "ou": "alerts.py:1094",
    "texte": " in bocht {0}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}.",
    "en": "Track limits{0}: {4} of {5} points.",
-   "ou": "alerts.py:1098",
+   "ou": "alerts.py:1107",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt} van {3}."
   },
   {
    "fr": "la prochaine, c'est la pénalité !",
    "en": "next one is a penalty!",
-   "ou": "alerts.py:1105",
+   "ou": "alerts.py:1114",
    "texte": "de volgende is een straf!"
   },
   {
    "fr": "encore {0} point{1} avant la pénalité.",
    "en": "{2} more points before a penalty.",
-   "ou": "alerts.py:1107",
+   "ou": "alerts.py:1116",
    "texte": "nog {0} {1?punten:punt} voor de straf."
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}, {4}",
    "en": "Track limits{0}: {5} of {6} points, {4}",
-   "ou": "alerts.py:1113",
+   "ou": "alerts.py:1122",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt} van {3}, {4}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2}.",
    "en": "Track limits{0}: {1} point{2}.",
-   "ou": "alerts.py:1122",
+   "ou": "alerts.py:1131",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt}."
   },
   {
    "fr": "Drapeau à damier ! Tu finis P{0}.",
    "en": "Chequered flag! You finish P{0}.",
-   "ou": "alerts.py:1144",
+   "ou": "alerts.py:1153",
    "texte": "Geblokte vlag! Je finisht P{0}."
   },
   {
    "fr": "Drapeau à damier ! Victoire, bravo, superbe course !",
    "en": "Chequered flag! You win it, superb race!",
-   "ou": "alerts.py:1146",
+   "ou": "alerts.py:1155",
    "texte": "Geblokte vlag! Gewonnen, bravo, super race!"
   },
   {
    "fr": " Sur le podium !",
    "en": " On the podium!",
-   "ou": "alerts.py:1147",
+   "ou": "alerts.py:1156",
    "texte": " Op het podium!"
   },
   {
    "fr": " Bien joué.",
    "en": " Well done.",
-   "ou": "alerts.py:1149",
+   "ou": "alerts.py:1158",
    "texte": " Goed gedaan."
   },
   {
    "fr": " {0} places de gagnées, belle remontée !",
    "en": " {0} places gained, great comeback!",
-   "ou": "alerts.py:1152",
+   "ou": "alerts.py:1161",
    "texte": " {0} plaatsen gewonnen, mooie inhaalrace!"
   },
   {
    "fr": " Une place de gagnée, bien joué.",
    "en": " One place gained, well done.",
-   "ou": "alerts.py:1154",
+   "ou": "alerts.py:1163",
    "texte": " Eén plaats gewonnen, goed gedaan."
   },
   {
    "fr": " {0} places de gagnées, bien joué.",
    "en": " {0} places gained, well done.",
-   "ou": "alerts.py:1156",
+   "ou": "alerts.py:1165",
    "texte": " {0} plaatsen gewonnen, goed gedaan."
   },
   {
    "fr": " Place conservée",
    "en": " Place held",
-   "ou": "alerts.py:1158",
+   "ou": "alerts.py:1167",
    "texte": " Plaats behouden"
   },
   {
    "fr": " malgré les accrochages.",
    "en": " despite the incidents.",
-   "ou": "alerts.py:1159",
+   "ou": "alerts.py:1168",
    "texte": " ondanks de incidenten."
   },
   {
    "fr": ", course solide.",
    "en": ", solid race.",
-   "ou": "alerts.py:1159",
+   "ou": "alerts.py:1168",
    "texte": ", solide race."
   },
   {
    "fr": " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
    "en": " Tough race, but you brought it home. We'll go over it in the debrief.",
-   "ou": "alerts.py:1162",
+   "ou": "alerts.py:1171",
    "texte": " Lastige race, maar je hebt hem uitgereden. We bespreken het bij de debriefing."
   },
   {
    "fr": " Pas notre meilleure course, on regardera ça au débrief.",
    "en": " Not our best race, we'll look at it in the debrief.",
-   "ou": "alerts.py:1167",
+   "ou": "alerts.py:1176",
    "texte": " Niet onze beste race, we bekijken het bij de debriefing."
   },
   {
    "fr": "Pneus en température, tu peux attaquer. Les freins restent un peu froids, prudence aux gros freinages.",
    "en": "Tyres are up to temperature, you can push. Brakes are still a bit cold, careful in the big braking zones.",
-   "ou": "alerts.py:1232",
+   "ou": "alerts.py:1241",
    "texte": "Banden op temperatuur, je kunt pushen. De remmen zijn nog wat koud, voorzichtig in de zware remzones."
   },
   {
    "fr": "Les pneus ont du mal à monter en température. Fais-les travailler un peu plus, prudence.",
    "en": "The tyres are struggling to warm up. Work them a bit harder, and stay careful.",
-   "ou": "alerts.py:1243",
+   "ou": "alerts.py:1252",
    "texte": "De banden komen moeilijk op temperatuur. Laat ze wat harder werken, voorzichtig."
   },
   {
    "fr": "Attention, pneus froids et freins froids. Doucement au premier freinage.",
    "en": "Careful, cold tyres and cold brakes. Easy on the first braking zone.",
-   "ou": "alerts.py:1258",
+   "ou": "alerts.py:1267",
    "texte": "Let op, koude banden en koude remmen. Rustig bij het eerste rempunt."
   },
   {
    "fr": "Attention, pneus froids. Fais-les monter en température avant d'attaquer.",
    "en": "Careful, cold tyres. Bring them up to temperature before you push.",
-   "ou": "alerts.py:1266",
+   "ou": "alerts.py:1275",
    "texte": "Let op, koude banden. Breng ze op temperatuur voor je pusht."
   },
   {
    "fr": "Attention, freins froids. Freine plus tôt les premiers virages.",
    "en": "Careful, cold brakes. Brake earlier for the first few corners.",
-   "ou": "alerts.py:1274",
+   "ou": "alerts.py:1283",
    "texte": "Let op, koude remmen. Rem eerder in de eerste bochten."
   },
   {
    "fr": "Pneus en température. Tu peux attaquer !",
    "en": "Tyres are up to temperature. You can push now!",
-   "ou": "alerts.py:1285",
+   "ou": "alerts.py:1294",
    "texte": "Banden op temperatuur. Je kunt pushen!"
   },
   {
    "fr": "Pneus et freins en température. C'est le moment d'attaquer !",
    "en": "Tyres and brakes are up to temperature. Go on, you can push now!",
-   "ou": "alerts.py:1292",
+   "ou": "alerts.py:1301",
    "texte": "Banden en remmen op temperatuur. Nu kun je pushen!"
   },
   {
    "fr": "Tout est chaud, pneus et freins. À toi de jouer !",
    "en": "Everything's warm, tyres and brakes. Over to you!",
-   "ou": "alerts.py:1296",
+   "ou": "alerts.py:1305",
    "texte": "Alles warm, banden en remmen. Aan jou!"
   },
   {
    "fr": "C'est bon, pneus et freins sont prêts. Tu peux pousser !",
    "en": "All good, tyres and brakes are ready. You can push!",
-   "ou": "alerts.py:1297",
+   "ou": "alerts.py:1306",
    "texte": "Alles goed, banden en remmen zijn klaar. Je kunt pushen!"
   },
   {
    "fr": "{0}, version {1}",
    "en": "{0}, {1} version",
-   "ou": "alerts.py:1310",
+   "ou": "alerts.py:1319",
    "texte": "{0}, versie {1}"
   },
   {
    "fr": "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
    "en": "I can't see your car yet. Go to the garage or get in the car.",
-   "ou": "alerts.py:1315",
+   "ou": "alerts.py:1324",
    "texte": "Ik zie je auto nog niet. Ga naar de garage of stap in de auto."
   },
   {
    "fr": "Tu es en catégorie {0}, sur la {1}.",
    "en": "You're in the {0} class, in the {1}.",
-   "ou": "alerts.py:1330",
+   "ou": "alerts.py:1339",
    "texte": "Je zit in de klasse {0}, in de {1}."
   },
   {
    "fr": "Tu es en {0}.",
    "en": "You're in the {0}.",
-   "ou": "alerts.py:1334",
+   "ou": "alerts.py:1343",
    "texte": "Je rijdt in de {0}."
   },
   {
    "fr": " Charge bien un setup fait pour la {0} {1}.",
    "en": " Make sure you load a setup made for the {1} {0}.",
-   "ou": "alerts.py:1337",
+   "ou": "alerts.py:1346",
    "texte": " Laad een setup die gemaakt is voor de {1} {0}."
   },
   {
    "fr": "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
    "en": "Contact! Heavy body damage, we'll fix it at the next stop.",
-   "ou": "alerts.py:1416",
+   "ou": "alerts.py:1425",
    "texte": "Contact! Zware carrosserieschade, we repareren bij de volgende stop."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1440",
+   "ou": "alerts.py:1449",
    "texte": "Lekke band {0}! Box, rustig aan."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1445",
+   "ou": "alerts.py:1454",
    "texte": "Wiel {0} verloren! Nu naar binnen."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1449",
+   "ou": "alerts.py:1458",
    "texte": "Er is een onderdeel van de auto losgekomen."
   },
   {
    "fr": "Contact, dégâts légers.",
    "en": "Contact, light damage.",
-   "ou": "alerts.py:1479",
+   "ou": "alerts.py:1488",
    "texte": "Contact, lichte schade."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1481",
+   "ou": "alerts.py:1490",
    "texte": "Contact, geen schade."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1518",
+   "ou": "alerts.py:1527",
    "texte": "Aero beschadigd, {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1519",
+   "ou": "alerts.py:1528",
    "texte": " We repareren het bij de volgende stop."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1529",
+   "ou": "alerts.py:1538",
    "texte": "Ophanging {0} beschadigd, {1} %. Let op het rijgedrag."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1626",
+   "ou": "alerts.py:1635",
    "texte": "De baan koelt af: {0} graden, {1} minder. Iets minder grip, let op bij het remmen."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1634",
+   "ou": "alerts.py:1643",
    "texte": "De baan warmt op: {0} graden, {1} meer. Let op je banden."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1722",
+   "ou": "alerts.py:1731",
    "texte": "Weer: regen waarschijnlijk over ongeveer {0} minuten, {1} % kans."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1731",
+   "ou": "alerts.py:1740",
    "texte": "Weer: het droogt op over ongeveer {0} minuten."
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:1803",
+   "ou": "alerts.py:1812",
    "texte": "Pitlimiter!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1806",
+   "ou": "alerts.py:1815",
    "texte": "Pitlimiter, anders krijg je een straf!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1840",
+   "ou": "alerts.py:1849",
    "texte": "Let op bij de uitgang, er komt een {0} aan, hou je lijn."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1846",
+   "ou": "alerts.py:1855",
    "texte": "Let op bij de uitgang, er komen {0} auto's aan, hou je lijn."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1853",
+   "ou": "alerts.py:1862",
    "texte": "Pituitgang is vrij."
   },
   {
    "fr": "Des deux côtés !",
    "en": "Three wide!",
-   "ou": "alerts.py:186",
+   "ou": "alerts.py:195",
    "texte": "Drie naast elkaar!"
   },
   {
    "fr": "À gauche !",
    "en": "Car left!",
-   "ou": "alerts.py:187",
+   "ou": "alerts.py:196",
    "texte": "Auto links!"
   },
   {
    "fr": "À droite !",
    "en": "Car right!",
-   "ou": "alerts.py:188",
+   "ou": "alerts.py:197",
    "texte": "Auto rechts!"
   },
   {
    "fr": "C'est libre !",
    "en": "Clear.",
-   "ou": "alerts.py:189",
+   "ou": "alerts.py:198",
    "texte": "Vrij!"
   },
   {
    "fr": "GT3",
    "en": "GTE",
-   "ou": "alerts.py:243",
+   "ou": "alerts.py:252",
    "texte": "GT3"
   },
   {
    "fr": "Le leader de ta catégorie arrive pour te prendre un tour, {0} secondes derrière.",
    "en": "Class leader coming to lap you, {0} seconds behind.",
-   "ou": "alerts.py:287",
+   "ou": "alerts.py:296",
    "texte": "De klasseleider komt je op een ronde zetten, {0} seconden achter je."
   },
   {
    "fr": "{0} {1} arrivent derrière, {2} secondes. Laisse-les passer proprement.",
    "en": "{0} {1} cars coming up behind, {2} seconds. Let them by cleanly.",
-   "ou": "alerts.py:297",
+   "ou": "alerts.py:306",
    "texte": "{0} {1} komen van achteren, {2} seconden. Laat ze netjes passeren."
   },
   {
    "fr": "{0} qui arrive derrière, {1} secondes.",
    "en": "{0} coming up behind, {1} seconds.",
-   "ou": "alerts.py:302",
+   "ou": "alerts.py:311",
    "texte": "{0} komt van achteren, {1} seconden."
   },
   {
    "fr": "Je n'ai pas de trafic à te signaler pour l'instant.",
    "en": "Nothing to report on traffic right now.",
-   "ou": "alerts.py:339",
+   "ou": "alerts.py:348",
    "texte": "Op dit moment geen verkeer te melden."
   },
   {
    "fr": "Pas de voiture plus lente devant dans les 20 prochaines secondes, la piste est libre.",
    "en": "No slower car ahead in the next 20 seconds, clear track.",
-   "ou": "alerts.py:344",
+   "ou": "alerts.py:353",
    "texte": "Geen langzamere auto voor je in de komende 20 seconden, de baan is vrij."
   },
   {
    "fr": "Prochaine voiture plus lente : une {0}, à {1} secondes.",
    "en": "Next slower car: a {0}, {1} seconds ahead.",
-   "ou": "alerts.py:350",
+   "ou": "alerts.py:359",
    "texte": "Volgende langzamere auto: een {0}, op {1} seconden."
   },
   {
    "fr": " C'est la seule dans les 20 prochaines secondes.",
    "en": " The only one in the next 20 seconds.",
-   "ou": "alerts.py:352",
+   "ou": "alerts.py:361",
    "texte": " De enige in de komende 20 seconden."
   },
   {
    "fr": " {0} voitures plus lentes dans les 20 prochaines secondes.",
    "en": " {0} slower cars in the next 20 seconds.",
-   "ou": "alerts.py:353",
+   "ou": "alerts.py:362",
    "texte": " {0} langzamere auto's in de komende 20 seconden."
   },
   {
@@ -912,37 +912,37 @@
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes, avant le virage {3}.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds, before turn {3}.",
-   "ou": "alerts.py:439",
+   "ou": "alerts.py:448",
    "texte": "{0} langzamere {1} voor je, je haalt ze over {2} seconden in, voor bocht {3}."
   },
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes, au virage {3}.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds, at turn {3}.",
-   "ou": "alerts.py:444",
+   "ou": "alerts.py:453",
    "texte": "{0} langzamere {1} voor je, je haalt ze over {2} seconden in, in bocht {3}."
   },
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds.",
-   "ou": "alerts.py:449",
+   "ou": "alerts.py:458",
    "texte": "{0} langzamere {1} voor je, je haalt ze over {2} seconden in."
   },
   {
    "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes, avant le virage {2}.",
    "en": "Slower {0} ahead, you'll catch it in {1} seconds, before turn {2}.",
-   "ou": "alerts.py:455",
+   "ou": "alerts.py:464",
    "texte": "Langzamere {0} voor je, je haalt hem over {1} seconden in, voor bocht {2}."
   },
   {
    "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes, au virage {2}.",
    "en": "Slower {0} ahead, you'll catch it in {1} seconds, at turn {2}.",
-   "ou": "alerts.py:460",
+   "ou": "alerts.py:469",
    "texte": "Langzamere {0} voor je, je haalt hem over {1} seconden in, in bocht {2}."
   },
   {
    "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes.",
    "en": "Slower {0} ahead, you'll catch it in {1} seconds.",
-   "ou": "alerts.py:465",
+   "ou": "alerts.py:474",
    "texte": "Langzamere {0} voor je, je haalt hem over {1} seconden in."
   },
   {
@@ -966,7 +966,7 @@
   {
    "fr": "la voiture",
    "en": "the car",
-   "ou": "alerts.py:526",
+   "ou": "alerts.py:535",
    "texte": "de auto"
   },
   {
@@ -984,32 +984,14 @@
   {
    "fr": "P{0} à {1} devant",
    "en": "P{0} {1} ahead",
-   "ou": "alerts.py:576",
+   "ou": "alerts.py:585",
    "texte": "P{0} {1} voor je"
   },
   {
    "fr": "P{0} à {1} derrière",
    "en": "P{0} {1} behind",
-   "ou": "alerts.py:578",
+   "ou": "alerts.py:587",
    "texte": "P{0} {1} achter je"
-  },
-  {
-   "fr": "Point écarts :",
-   "en": "Gaps:",
-   "ou": "alerts.py:581",
-   "texte": "Gaten:"
-  },
-  {
-   "fr": "Les écarts :",
-   "en": "Gap check:",
-   "ou": "alerts.py:581",
-   "texte": "Gatencheck:"
-  },
-  {
-   "fr": "Côté écarts,",
-   "en": "On the gaps,",
-   "ou": "alerts.py:581",
-   "texte": "Over de gaten:"
   },
   {
    "fr": "voiture",
@@ -1018,382 +1000,382 @@
    "texte": "auto"
   },
   {
+   "fr": "Point écarts :",
+   "en": "Gaps:",
+   "ou": "alerts.py:590",
+   "texte": "Gaten:"
+  },
+  {
+   "fr": "Les écarts :",
+   "en": "Gap check:",
+   "ou": "alerts.py:590",
+   "texte": "Gatencheck:"
+  },
+  {
+   "fr": "Côté écarts,",
+   "en": "On the gaps,",
+   "ou": "alerts.py:590",
+   "texte": "Over de gaten:"
+  },
+  {
    "fr": "Tu es dans les roues de P{0}, attaque !",
    "en": "You're on P{0}'s gearbox, attack!",
-   "ou": "alerts.py:608",
+   "ou": "alerts.py:617",
    "texte": "Je zit op de versnellingsbak van P{0}, val aan!"
   },
   {
    "fr": "Tu es collé à P{0}, c'est le moment d'attaquer !",
    "en": "You're glued to P{0}, time to attack!",
-   "ou": "alerts.py:609",
+   "ou": "alerts.py:618",
    "texte": "Je zit vlak achter P{0}, tijd om aan te vallen!"
   },
   {
    "fr": "P{0} est juste devant, à moins d'une seconde. Attaque !",
    "en": "P{0} is just ahead, under a second. Attack!",
-   "ou": "alerts.py:610",
+   "ou": "alerts.py:619",
    "texte": "P{0} zit net voor je, binnen een seconde. Val aan!"
   },
   {
    "fr": "Mets-lui la pression, montre-toi dans ses rétros.",
    "en": "Put him under pressure, show yourself in his mirrors.",
-   "ou": "alerts.py:615",
+   "ou": "alerts.py:624",
    "texte": "Zet hem onder druk, laat je zien in zijn spiegels."
   },
   {
    "fr": "Il est à portée, cherche l'ouverture au freinage.",
    "en": "He's in range, look for a gap under braking.",
-   "ou": "alerts.py:615",
+   "ou": "alerts.py:624",
    "texte": "Hij is binnen bereik, zoek een gat bij het remmen."
   },
   {
    "fr": "Il commence à craquer, reste collé et attends sa faute.",
    "en": "He's starting to crack, stay close and wait for his mistake.",
-   "ou": "alerts.py:615",
+   "ou": "alerts.py:624",
    "texte": "Hij begint te wankelen, blijf dichtbij en wacht op zijn fout."
   },
   {
    "fr": "Tu reprends {0} par tour sur P{1}, dans ses roues dans {2} tour{3}.",
    "en": "You're gaining {0} a lap on P{1}, on his gearbox in {2} lap{3}.",
-   "ou": "alerts.py:631",
+   "ou": "alerts.py:640",
    "texte": "Je wint {0} per ronde op P{1}, over {2} {3?ronden:ronde} zit je erop."
   },
   {
    "fr": "Tu reviens sur P{0}, {1} par tour. Tu seras sur lui dans {2} tour{3}.",
    "en": "You're closing on P{0}, {1} a lap. You'll be on him in {2} lap{3}.",
-   "ou": "alerts.py:635",
+   "ou": "alerts.py:644",
    "texte": "Je komt dichter bij P{0}, {1} per ronde. Over {2} {3?ronden:ronde} zit je op hem."
   },
   {
    "fr": "P{0} est à portée : tu lui prends {1} par tour.",
    "en": "P{0} is in range: you're taking {1} a lap off him.",
-   "ou": "alerts.py:639",
+   "ou": "alerts.py:648",
    "texte": "P{0} is binnen bereik: je pakt {1} per ronde op hem."
   },
   {
    "fr": "Pousse, il perd du temps !",
    "en": "Push, he's losing time!",
-   "ou": "alerts.py:644",
+   "ou": "alerts.py:653",
    "texte": "Push, hij verliest tijd!"
   },
   {
    "fr": "Super rythme, va le chercher !",
    "en": "Great pace, go get him!",
-   "ou": "alerts.py:644",
+   "ou": "alerts.py:653",
    "texte": "Sterk tempo, ga hem halen!"
   },
   {
    "fr": "Il est en difficulté, mets-lui la pression !",
    "en": "He's struggling, put the pressure on!",
-   "ou": "alerts.py:644",
+   "ou": "alerts.py:653",
    "texte": "Hij heeft het moeilijk, zet de druk erop!"
   },
   {
    "fr": "Tu grappilles sur P{0}, petit à petit.",
    "en": "You're chipping away at P{0}, bit by bit.",
-   "ou": "alerts.py:654",
+   "ou": "alerts.py:663",
    "texte": "Je knabbelt beetje bij beetje aan P{0}."
   },
   {
    "fr": "Continue comme ça.",
    "en": "Keep it going.",
-   "ou": "alerts.py:654",
+   "ou": "alerts.py:663",
    "texte": "Ga zo door."
   },
   {
    "fr": "Reste régulier, ça va payer.",
    "en": "Stay consistent, it'll pay off.",
-   "ou": "alerts.py:654",
+   "ou": "alerts.py:663",
    "texte": "Blijf constant, dat betaalt zich uit."
   },
   {
    "fr": "P{0} s'échappe de {1} par tour.",
    "en": "P{0} is pulling away by {1} a lap.",
-   "ou": "alerts.py:661",
+   "ou": "alerts.py:670",
    "texte": "P{0} loopt weg, {1} per ronde."
   },
   {
    "fr": "P{0} prend le large, {1} par tour.",
    "en": "P{0} is getting away, {1} a lap.",
-   "ou": "alerts.py:662",
+   "ou": "alerts.py:671",
    "texte": "P{0} rijdt weg, {1} per ronde."
   },
   {
    "fr": "Accroche-toi, ne le laisse pas filer.",
    "en": "Hang on, don't let him go.",
-   "ou": "alerts.py:664",
+   "ou": "alerts.py:673",
    "texte": "Volhouden, laat hem niet gaan."
   },
   {
    "fr": "Reste concentré, fais ta course.",
    "en": "Stay focused, run your own race.",
-   "ou": "alerts.py:664",
+   "ou": "alerts.py:673",
    "texte": "Blijf gefocust, rij je eigen race."
   },
   {
    "fr": "Pas de panique, la course est longue.",
    "en": "No panic, it's a long race.",
-   "ou": "alerts.py:664",
+   "ou": "alerts.py:673",
    "texte": "Geen paniek, het is een lange race."
   },
   {
    "fr": "P{0} est dans tes roues, défends !",
    "en": "P{0} is right behind you, defend!",
-   "ou": "alerts.py:679",
+   "ou": "alerts.py:688",
    "texte": "P{0} zit vlak achter je, verdedig!"
   },
   {
    "fr": "Attention, P{0} est collé derrière toi. Défends ta place !",
    "en": "Careful, P{0} is glued to you. Defend your place!",
-   "ou": "alerts.py:680",
+   "ou": "alerts.py:689",
    "texte": "Let op, P{0} zit aan je vast. Verdedig je plek!"
   },
   {
    "fr": "P{0} est juste derrière, à moins d'une seconde !",
    "en": "P{0} is right behind, under a second!",
-   "ou": "alerts.py:684",
+   "ou": "alerts.py:693",
    "texte": "P{0} zit vlak achter je, binnen een seconde!"
   },
   {
    "fr": "Ferme l'intérieur aux freinages.",
    "en": "Cover the inside into the braking zones.",
-   "ou": "alerts.py:686",
+   "ou": "alerts.py:695",
    "texte": "Dek de binnenkant af bij het remmen."
   },
   {
    "fr": "Pas d'erreur, soigne tes sorties de virage.",
    "en": "No mistakes, nail your corner exits.",
-   "ou": "alerts.py:686",
+   "ou": "alerts.py:695",
    "texte": "Geen fouten, zorg voor strakke bochtuitgangen."
   },
   {
    "fr": "Ne lui laisse aucune ouverture.",
    "en": "Don't give him any gap.",
-   "ou": "alerts.py:686",
+   "ou": "alerts.py:695",
    "texte": "Geef hem geen enkele opening."
   },
   {
    "fr": "P{0} revient de {1} par tour, il sera sur toi dans {2} tour{3}.",
    "en": "P{0} is closing by {1} a lap, he'll be on you in {2} lap{3}.",
-   "ou": "alerts.py:694",
+   "ou": "alerts.py:703",
    "texte": "P{0} komt {1} per ronde dichterbij, over {2} {3?ronden:ronde} zit hij op je."
   },
   {
    "fr": "Attention derrière : P{0} te reprend {1} par tour.",
    "en": "Watch your mirrors: P{0} is taking {1} a lap off you.",
-   "ou": "alerts.py:698",
+   "ou": "alerts.py:707",
    "texte": "Let op je spiegels: P{0} pakt {1} per ronde op je."
   },
   {
    "fr": "Il est plus rapide, pousse un peu plus.",
    "en": "He's quicker, push a bit harder.",
-   "ou": "alerts.py:703",
+   "ou": "alerts.py:712",
    "texte": "Hij is sneller, push iets harder."
   },
   {
    "fr": "Ne lâche rien, garde ton rythme.",
    "en": "Don't give up, keep your pace.",
-   "ou": "alerts.py:703",
+   "ou": "alerts.py:712",
    "texte": "Niet opgeven, hou je tempo vast."
   },
   {
    "fr": "Reste propre, fais tes trajectoires et il ne passera pas.",
    "en": "Stay clean, hit your lines and he won't get by.",
-   "ou": "alerts.py:703",
+   "ou": "alerts.py:712",
    "texte": "Blijf netjes, raak je lijnen en hij komt er niet langs."
   },
   {
    "fr": "Tu creuses l'écart sur P{0}, {1} par tour.",
    "en": "You're pulling away from P{0}, {1} a lap.",
-   "ou": "alerts.py:715",
+   "ou": "alerts.py:724",
    "texte": "Je loopt weg van P{0}, {1} per ronde."
   },
   {
    "fr": "Tu prends le large sur P{0}, {1} par tour.",
    "en": "You're getting away from P{0}, {1} a lap.",
-   "ou": "alerts.py:716",
+   "ou": "alerts.py:725",
    "texte": "Je rijdt weg van P{0}, {1} per ronde."
   },
   {
    "fr": "Super boulot, continue comme ça !",
    "en": "Great job, keep it up!",
-   "ou": "alerts.py:718",
+   "ou": "alerts.py:727",
    "texte": "Goed werk, ga zo door!"
   },
   {
    "fr": "Tu le décroches, garde ce rythme.",
    "en": "You're dropping him, keep this pace.",
-   "ou": "alerts.py:718",
+   "ou": "alerts.py:727",
    "texte": "Je rijdt bij hem weg, hou dit tempo vast."
   },
   {
    "fr": "Parfait, il ne peut pas suivre.",
    "en": "Perfect, he can't keep up.",
-   "ou": "alerts.py:718",
+   "ou": "alerts.py:727",
    "texte": "Perfect, hij kan je niet bijhouden."
   },
   {
    "fr": "pass",
    "en": "?",
-   "ou": "alerts.py:841",
+   "ou": "alerts.py:850",
    "texte": "pass"
   },
   {
    "fr": "{0} s'arrête aux stands",
    "en": "{0} is pitting",
-   "ou": "alerts.py:849",
+   "ou": "alerts.py:858",
    "texte": "{0} gaat de pits in"
   },
   {
    "fr": "{0} a abandonné",
    "en": "{0} has retired",
-   "ou": "alerts.py:850",
+   "ou": "alerts.py:859",
    "texte": "{0} is uitgevallen"
   },
   {
    "fr": "{0} est en difficulté",
    "en": "{0} is in trouble",
-   "ou": "alerts.py:851",
+   "ou": "alerts.py:860",
    "texte": "{0} heeft problemen"
   },
   {
    "fr": "Tu récupères une place, {0}. Tu es P{1}.",
    "en": "You pick up a place, {0}. You're P{1}.",
-   "ou": "alerts.py:853",
+   "ou": "alerts.py:862",
    "texte": "Je wint een plek, {0}. Je bent P{1}."
   },
   {
    "fr": "{0} places de plus",
    "en": "{0} places gained",
-   "ou": "alerts.py:856",
+   "ou": "alerts.py:865",
    "texte": "{0} plaatsen gewonnen"
   },
   {
    "fr": "Une place de plus",
    "en": "One place up",
-   "ou": "alerts.py:861",
+   "ou": "alerts.py:870",
    "texte": "Eén plek omhoog"
   },
   {
    "fr": "Et une place de gagnée",
    "en": "And that's a place gained",
-   "ou": "alerts.py:862",
+   "ou": "alerts.py:871",
    "texte": "En dat is een plek gewonnen"
   },
   {
    "fr": "Tu gagnes une place",
    "en": "You gain a place",
-   "ou": "alerts.py:863",
+   "ou": "alerts.py:872",
    "texte": "Je wint een plek"
   },
   {
    "fr": "Bien joué !",
    "en": "Nice one!",
-   "ou": "alerts.py:869",
+   "ou": "alerts.py:878",
    "texte": "Mooi zo!"
   },
   {
    "fr": "Superbe dépassement !",
    "en": "Great move!",
-   "ou": "alerts.py:869",
+   "ou": "alerts.py:878",
    "texte": "Mooie inhaalactie!"
   },
   {
    "fr": "Continue !",
    "en": "Keep going!",
-   "ou": "alerts.py:869",
+   "ou": "alerts.py:878",
    "texte": "Ga zo door!"
   },
   {
    "fr": "C'est bien, garde ce rythme.",
    "en": "Good, keep this pace.",
-   "ou": "alerts.py:876",
+   "ou": "alerts.py:885",
    "texte": "Goed, houd dit tempo vast."
   },
   {
    "fr": "{0}, tu es P{1}. ",
    "en": "{0}, you're P{1}. ",
-   "ou": "alerts.py:881",
+   "ou": "alerts.py:890",
    "texte": "{0}, je ligt P{1}."
   },
   {
    "fr": "Tu perds {0} place{1}, P{2}. ",
    "en": "You lose {0} place{1}, P{2}. ",
-   "ou": "alerts.py:886",
+   "ou": "alerts.py:895",
    "texte": "Je verliest {0} {1?plaatsen:plaats}, P{2}."
   },
   {
    "fr": "Accroche-toi, on va la reprendre.",
    "en": "Hang on, we'll get it back.",
-   "ou": "alerts.py:892",
+   "ou": "alerts.py:901",
    "texte": "Volhouden, die halen we terug."
   },
   {
    "fr": "Pas grave, reste concentré.",
    "en": "No worries, stay focused.",
-   "ou": "alerts.py:893",
+   "ou": "alerts.py:902",
    "texte": "Geen zorgen, blijf gefocust."
   },
   {
    "fr": "Respire, la course est longue.",
    "en": "Breathe, it's a long race.",
-   "ou": "alerts.py:894",
+   "ou": "alerts.py:903",
    "texte": "Adem in, het is een lange race."
   },
   {
    "fr": "Premier tour bouclé, tu es P{0}.",
    "en": "First lap done, you're P{0}.",
-   "ou": "alerts.py:918",
+   "ou": "alerts.py:927",
    "texte": "Eerste ronde voltooid, je bent P{0}."
   },
   {
    "fr": "Bon départ, tu as gagné {0} place{1}, tu es P{2}.",
    "en": "Good start, you gained {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:923",
+   "ou": "alerts.py:932",
    "texte": "Goede start, je hebt {0} {1?plaatsen:plaats} gewonnen, je ligt P{2}."
   },
   {
    "fr": "Superbe !",
    "en": "Superb!",
-   "ou": "alerts.py:930",
+   "ou": "alerts.py:939",
    "texte": "Super!"
   },
   {
    "fr": "Continue comme ça !",
    "en": "Keep it up!",
-   "ou": "alerts.py:931",
+   "ou": "alerts.py:940",
    "texte": "Ga zo door!"
   },
   {
    "fr": "Excellent premier tour !",
    "en": "Excellent first lap!",
-   "ou": "alerts.py:932",
+   "ou": "alerts.py:941",
    "texte": "Uitstekende eerste ronde!"
   },
   {
    "fr": "Premier tour difficile, tu as perdu {0} place{1}, tu es P{2}.",
    "en": "Tough first lap, you lost {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:936",
+   "ou": "alerts.py:945",
    "texte": "Lastige eerste ronde, je hebt {0} {1?plaatsen:plaats} verloren, je ligt P{2}."
-  },
-  {
-   "fr": "Pas grave, on va les reprendre.",
-   "en": "No worries, we'll get them back.",
-   "ou": "alerts.py:943",
-   "texte": "Geen zorgen, die halen we terug."
-  },
-  {
-   "fr": "La course est longue, reste calme.",
-   "en": "It's a long race, stay calm.",
-   "ou": "alerts.py:944",
-   "texte": "Het is een lange race, blijf rustig."
-  },
-  {
-   "fr": "Premier tour agité, mais tu gardes ta place, P{0}.",
-   "en": "Eventful first lap, but you hold your place, P{0}.",
-   "ou": "alerts.py:949",
-   "texte": "Onrustige eerste ronde, maar je houdt je plaats, P{0}."
   },
   {
    "fr": "{0} seconde{1}",
@@ -1402,22 +1384,40 @@
    "texte": "{0} {1?seconden:seconde}"
   },
   {
-   "fr": "Premier tour propre, tu gardes ta place, P{0}.",
-   "en": "Clean first lap, you hold your place, P{0}.",
-   "ou": "alerts.py:951",
-   "texte": "Nette eerste ronde, je houdt je plek, P{0}."
+   "fr": "Pas grave, on va les reprendre.",
+   "en": "No worries, we'll get them back.",
+   "ou": "alerts.py:952",
+   "texte": "Geen zorgen, die halen we terug."
   },
   {
-   "fr": "Maintenant, on attaque !",
-   "en": "Now let's attack!",
+   "fr": "La course est longue, reste calme.",
+   "en": "It's a long race, stay calm.",
    "ou": "alerts.py:953",
-   "texte": "Nu gaan we aanvallen!"
+   "texte": "Het is een lange race, blijf rustig."
+  },
+  {
+   "fr": "Premier tour agité, mais tu gardes ta place, P{0}.",
+   "en": "Eventful first lap, but you hold your place, P{0}.",
+   "ou": "alerts.py:958",
+   "texte": "Onrustige eerste ronde, maar je houdt je plaats, P{0}."
   },
   {
    "fr": "{0} dixième{1}",
    "en": "{0} tenth{1}",
    "ou": "alerts.py:96",
    "texte": "{0} {1?tienden:tiende}"
+  },
+  {
+   "fr": "Premier tour propre, tu gardes ta place, P{0}.",
+   "en": "Clean first lap, you hold your place, P{0}.",
+   "ou": "alerts.py:960",
+   "texte": "Nette eerste ronde, je houdt je plek, P{0}."
+  },
+  {
+   "fr": "Maintenant, on attaque !",
+   "en": "Now let's attack!",
+   "ou": "alerts.py:962",
+   "texte": "Nu gaan we aanvallen!"
   },
   {
    "fr": "Radio check, voilà le son.",
@@ -1524,7 +1524,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1634",
+   "ou": "app.py:1636",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -2232,343 +2232,343 @@
   {
    "fr": "tours",
    "en": "laps",
-   "ou": "debrief.py:166",
+   "ou": "debrief.py:168",
    "texte": "ronden"
   },
   {
    "fr": "Pas encore de session enregistrée. Fais quelques tours avec Apex Radio ouvert.",
    "en": "No session recorded yet. Do a few laps with Apex Radio running.",
-   "ou": "debrief.py:171",
+   "ou": "debrief.py:173",
    "texte": "Nog geen sessie opgenomen. Rij een paar ronden terwijl Apex Radio draait."
   },
   {
    "fr": "Débriefs",
    "en": "Debriefs",
-   "ou": "debrief.py:177",
+   "ou": "debrief.py:179",
    "texte": "Debriefings"
   },
   {
    "fr": "{0} valides",
    "en": "{0} valid",
-   "ou": "debrief.py:198",
+   "ou": "debrief.py:200",
    "texte": "{0} geldig"
   },
   {
    "fr": "Meilleur tour",
    "en": "Best lap",
-   "ou": "debrief.py:200",
+   "ou": "debrief.py:202",
    "texte": "Beste ronde"
   },
   {
    "fr": "record circuit {0}",
    "en": "track record {0}",
-   "ou": "debrief.py:202",
+   "ou": "debrief.py:204",
    "texte": "circuitrecord {0}"
   },
   {
    "fr": "Moyenne (tours propres)",
    "en": "Average (clean laps)",
-   "ou": "debrief.py:205",
+   "ou": "debrief.py:207",
    "texte": "Gemiddelde (nette ronden)"
   },
   {
    "fr": "régularité ± {0} s",
    "en": "consistency ± {0} s",
-   "ou": "debrief.py:207",
+   "ou": "debrief.py:209",
    "texte": "constantheid ± {0} s"
   },
   {
    "fr": "Essence / tour",
    "en": "Fuel / lap",
-   "ou": "debrief.py:210",
+   "ou": "debrief.py:212",
    "texte": "Brandstof / ronde"
   },
   {
    "fr": "{0} passage(s) au stand",
    "en": "{0} pit visit(s)",
-   "ou": "debrief.py:212",
+   "ou": "debrief.py:214",
    "texte": "{0} pitstop(s)"
   },
   {
    "fr": "même place",
    "en": "same place",
-   "ou": "debrief.py:217",
+   "ou": "debrief.py:219",
    "texte": "zelfde plaats"
   },
   {
    "fr": "place(s)",
    "en": "place(s)",
-   "ou": "debrief.py:217",
+   "ou": "debrief.py:219",
    "texte": "plaats(en)"
   },
   {
    "fr": "Temps au tour",
    "en": "Lap times",
-   "ou": "debrief.py:244",
+   "ou": "debrief.py:246",
    "texte": "Rondetijden"
   },
   {
    "fr": "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides non affichés.",
    "en": "Yellow: best lap · pink dashes: pit visit · invalid laps not shown.",
-   "ou": "debrief.py:249",
+   "ou": "debrief.py:251",
    "texte": "Geel: beste ronde · roze streepjes: pitstop · ongeldige ronden niet getoond."
   },
   {
    "fr": "stand",
    "en": "pit",
-   "ou": "debrief.py:259",
+   "ou": "debrief.py:261",
    "texte": "pit"
   },
   {
    "fr": "invalide",
    "en": "invalid",
-   "ou": "debrief.py:259",
+   "ou": "debrief.py:261",
    "texte": "ongeldig"
   },
   {
    "fr": "très régulier",
    "en": "very consistent",
-   "ou": "debrief.py:282",
+   "ou": "debrief.py:284",
    "texte": "zeer constant"
   },
   {
    "fr": "irrégulier",
    "en": "inconsistent",
-   "ou": "debrief.py:282",
+   "ou": "debrief.py:284",
    "texte": "wisselvallig"
   },
   {
    "fr": "correct",
    "en": "ok",
-   "ou": "debrief.py:282",
+   "ou": "debrief.py:284",
    "texte": "oké"
   },
   {
    "fr": "<h2>Rythme par tranche de 5 tours</h2><table><tr><th>Tours</th><th>Rythme médian</th><th>Évolution</th><th>Régularité</th><th></th></tr>",
    "en": "<h2>Pace per 5-lap block</h2><table><tr><th>Laps</th><th>Median pace</th><th>Trend</th><th>Consistency</th><th></th></tr>",
-   "ou": "debrief.py:289",
+   "ou": "debrief.py:291",
    "texte": "<h2>Tempo per blok van 5 ronden</h2><table><tr><th>Ronden</th><th>Mediaan tempo</th><th>Trend</th><th>Constantheid</th><th></th></tr>"
   },
   {
    "fr": "Évolution rose = plus lent que la tranche d'avant (usure, essence, trafic).",
    "en": "Pink trend = slower than the previous block (wear, fuel, traffic).",
-   "ou": "debrief.py:295",
+   "ou": "debrief.py:297",
    "texte": "Roze trend = langzamer dan het vorige blok (slijtage, brandstof, verkeer)."
   },
   {
    "fr": "tous les débriefs",
    "en": "all debriefs",
-   "ou": "debrief.py:304",
+   "ou": "debrief.py:306",
    "texte": "alle debriefings"
   },
   {
    "fr": "DÉBRIEF",
    "en": "DEBRIEF",
-   "ou": "debrief.py:305",
+   "ou": "debrief.py:307",
    "texte": "DEBRIEFING"
   },
   {
    "fr": "Comportement de la voiture",
    "en": "Car behaviour",
-   "ou": "debrief.py:310",
+   "ou": "debrief.py:312",
    "texte": "Rijgedrag"
   },
   {
    "fr": "Rien de répétitif signalé.",
    "en": "Nothing recurring reported.",
-   "ou": "debrief.py:310",
+   "ou": "debrief.py:312",
    "texte": "Niets terugkerends gemeld."
   },
   {
    "fr": "Tours",
    "en": "Laps",
-   "ou": "debrief.py:311",
+   "ou": "debrief.py:313",
    "texte": "Ronden"
   },
   {
    "fr": "Tour",
    "en": "Lap",
-   "ou": "debrief.py:311",
+   "ou": "debrief.py:313",
    "texte": "Ronde"
   },
   {
    "fr": "Temps",
    "en": "Time",
-   "ou": "debrief.py:311",
+   "ou": "debrief.py:313",
    "texte": "Tijd"
   },
   {
    "fr": "Essence",
    "en": "Fuel",
-   "ou": "debrief.py:311",
+   "ou": "debrief.py:313",
    "texte": "Brandstof"
   },
   {
    "fr": "Partager sur Discord",
    "en": "Share on Discord",
-   "ou": "debrief.py:316",
+   "ou": "debrief.py:318",
    "texte": "Delen op Discord"
   },
   {
    "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
    "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
-   "ou": "debrief.py:329",
+   "ou": "debrief.py:331",
    "texte": "Gekopieerd! Discord opent het rondetijdenforum: open het bericht van je circuit (of maak het aan) en plak (Ctrl+V)"
   },
   {
    "fr": "Débrief {0}",
    "en": "Debrief {0}",
-   "ou": "debrief.py:340",
+   "ou": "debrief.py:342",
    "texte": "Debriefing {0}"
   },
   {
    "fr": "Débrief",
    "en": "Debrief",
-   "ou": "debrief.py:355",
+   "ou": "debrief.py:357",
    "texte": "Debrief"
   },
   {
    "fr": "moyenne",
    "en": "average",
-   "ou": "debrief.py:359",
+   "ou": "debrief.py:361",
    "texte": "gemiddelde"
   },
   {
    "fr": "arrêt(s)",
    "en": "stop(s)",
-   "ou": "debrief.py:360",
+   "ou": "debrief.py:362",
    "texte": "stop(s)"
   },
   {
    "fr": "Équipe",
    "en": "Team",
-   "ou": "debrief.py:374",
+   "ou": "debrief.py:376",
    "texte": "Team"
   },
   {
    "fr": "TABLEAU DE BORD",
    "en": "DASHBOARD",
-   "ou": "debrief.py:423",
+   "ou": "debrief.py:425",
    "texte": "DASHBOARD"
   },
   {
    "fr": "DÉBRIEFS",
    "en": "DEBRIEFS",
-   "ou": "debrief.py:423",
+   "ou": "debrief.py:425",
    "texte": "DEBRIEFINGS"
   },
   {
    "fr": "RELAIS",
    "en": "STINTS",
-   "ou": "debrief.py:423",
+   "ou": "debrief.py:425",
    "texte": "STINTS"
   },
   {
    "fr": "❓ AIDE",
    "en": "❓ HELP",
-   "ou": "debrief.py:423",
+   "ou": "debrief.py:425",
    "texte": "❓ HELP"
   },
   {
    "fr": "pas de carte",
    "en": "no map",
-   "ou": "debrief.py:435",
+   "ou": "debrief.py:437",
    "texte": "geen kaart"
   },
   {
    "fr": "Tracé de",
    "en": "Layout of",
-   "ou": "debrief.py:443",
+   "ou": "debrief.py:445",
    "texte": "Layout van"
   },
   {
    "fr": "Progression : il faut au moins 2 sessions.",
    "en": "Progress: needs at least 2 sessions.",
-   "ou": "debrief.py:453",
+   "ou": "debrief.py:455",
    "texte": "Voortgang: minstens 2 sessies nodig."
   },
   {
    "fr": "{0} s gagnées depuis le {1}",
    "en": "{0} s gained since {1}",
-   "ou": "debrief.py:471",
+   "ou": "debrief.py:473",
    "texte": "{0} s gewonnen sinds {1}"
   },
   {
    "fr": "{0} s de plus que le {1}",
    "en": "{0} s slower than on {1}",
-   "ou": "debrief.py:473",
+   "ou": "debrief.py:475",
    "texte": "{0} s langzamer dan op {1}"
   },
   {
    "fr": "stable",
    "en": "steady",
-   "ou": "debrief.py:475",
+   "ou": "debrief.py:477",
    "texte": "stabiel"
   },
   {
    "fr": "Progression des meilleurs tours",
    "en": "Best lap progress",
-   "ou": "debrief.py:478",
+   "ou": "debrief.py:480",
    "texte": "Voortgang van de beste ronden"
   },
   {
    "fr": "Progression",
    "en": "Progress",
-   "ou": "debrief.py:480",
+   "ou": "debrief.py:482",
    "texte": "Voortgang"
   },
   {
    "fr": "Tour idéal",
    "en": "Ideal lap",
-   "ou": "debrief.py:514",
+   "ou": "debrief.py:516",
    "texte": "Ideale ronde"
   },
   {
    "fr": "pluie",
    "en": "wet",
-   "ou": "debrief.py:519",
+   "ou": "debrief.py:521",
    "texte": "regen"
   },
   {
    "fr": "tour idéal",
    "en": "ideal lap",
-   "ou": "debrief.py:523",
+   "ou": "debrief.py:525",
    "texte": "ideale ronde"
   },
   {
    "fr": "Jeu",
    "en": "Game",
-   "ou": "debrief.py:566",
+   "ou": "debrief.py:568",
    "texte": "Spel"
   },
   {
    "fr": "Tous les jeux",
    "en": "All games",
-   "ou": "debrief.py:568",
+   "ou": "debrief.py:570",
    "texte": "Alle games"
   },
   {
    "fr": "Pas encore de record sur ce jeu.",
    "en": "No record on this game yet.",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:572",
    "texte": "Nog geen record in deze game."
   },
   {
    "fr": "<h1>MEILLEURS TOURS</h1><p class='muted'>Ton record sur chaque circuit, par catégorie (tours valides uniquement).</p>",
    "en": "<h1>BEST LAPS</h1><p class='muted'>Your record on each track, by class (valid laps only).</p>",
-   "ou": "debrief.py:574",
+   "ou": "debrief.py:576",
    "texte": "<h1>BESTE RONDEN</h1><p class='muted'>Je record op elk circuit, per klasse (alleen geldige ronden).</p>"
   },
   {
    "fr": "Pas encore de record : fais quelques tours valides avec Apex Radio ouvert.",
    "en": "No record yet: do a few valid laps with Apex Radio running.",
-   "ou": "debrief.py:582",
+   "ou": "debrief.py:584",
    "texte": "Nog geen record: rij een paar geldige ronden terwijl Apex Radio draait."
   },
   {
    "fr": "Meilleurs tours",
    "en": "Best laps",
-   "ou": "debrief.py:589",
+   "ou": "debrief.py:591",
    "texte": "Beste ronden"
   },
   {
@@ -3334,34 +3334,34 @@
    "texte": "Ik kan het pitmenu niet instellen, doe het deze keer zelf."
   },
   {
+   "fr": "Ce tour est invalidé, il ne comptera pas.",
+   "en": "This lap is invalidated, it won't count.",
+   "ou": "questions.py:1003",
+   "texte": "Deze ronde is ongeldig, hij telt niet."
+  },
+  {
+   "fr": "Pour l'instant ton tour est valide.",
+   "en": "Your lap is valid so far.",
+   "ou": "questions.py:1004",
+   "texte": "Je ronde is tot nu toe geldig."
+  },
+  {
    "fr": " {0} est à {1}.",
    "en": " {0} is {1} back.",
-   "ou": "questions.py:1007",
+   "ou": "questions.py:1012",
    "texte": " {0} zit {1} achter je."
   },
   {
    "fr": "C'est toi qui mènes ta catégorie !",
    "en": "You're leading your class!",
-   "ou": "questions.py:1011",
+   "ou": "questions.py:1016",
    "texte": "Je leidt je klasse!"
   },
   {
    "fr": "Je ne vois pas encore le leader de ta catégorie.",
    "en": "I can't see your class leader yet.",
-   "ou": "questions.py:1014",
+   "ou": "questions.py:1019",
    "texte": "Ik zie de leider van je klasse nog niet."
-  },
-  {
-   "fr": "le leader",
-   "en": "the leader",
-   "ou": "questions.py:1015",
-   "texte": "de leider"
-  },
-  {
-   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
-   "en": "The leader, {0}, is in the pits. You're P{1}.",
-   "ou": "questions.py:1018",
-   "texte": "De leider, {0}, staat in de pits. Je ligt P{1}."
   },
   {
    "fr": "Rien, tu as assez d'énergie pour finir, avec {0} tour de marge.",
@@ -3370,88 +3370,94 @@
    "texte": "Niets, je hebt genoeg energie om te finishen, met {0} ronde marge."
   },
   {
+   "fr": "le leader",
+   "en": "the leader",
+   "ou": "questions.py:1020",
+   "texte": "de leider"
+  },
+  {
+   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
+   "en": "The leader, {0}, is in the pits. You're P{1}.",
+   "ou": "questions.py:1023",
+   "texte": "De leider, {0}, staat in de pits. Je ligt P{1}."
+  },
+  {
    "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
    "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
-   "ou": "questions.py:1020",
+   "ou": "questions.py:1025",
    "texte": "De leider van je klasse is {0}, minstens een ronde voor. Je ligt P{1}."
   },
   {
    "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
    "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
-   "ou": "questions.py:1024",
+   "ou": "questions.py:1029",
    "texte": "De leider van je klasse is {0}, {1} voor je. Je ligt P{2}."
   },
   {
    "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
    "en": "Nobody ahead in your class, you're leading!",
-   "ou": "questions.py:1033",
+   "ou": "questions.py:1038",
    "texte": "Niemand voor je in je klasse, je ligt aan de leiding!"
   },
   {
    "fr": "Personne derrière toi dans ta catégorie.",
    "en": "Nobody behind you in your class.",
-   "ou": "questions.py:1035",
+   "ou": "questions.py:1040",
    "texte": "Niemand achter je in je klasse."
   },
   {
    "fr": "un pilote",
    "en": "a driver",
-   "ou": "questions.py:1037",
+   "ou": "questions.py:1042",
    "texte": "een rijder"
   },
   {
    "fr": "devant",
    "en": "ahead",
-   "ou": "questions.py:1038",
+   "ou": "questions.py:1043",
    "texte": "voor je"
   },
   {
    "fr": "derrière",
    "en": "behind",
-   "ou": "questions.py:1038",
+   "ou": "questions.py:1043",
    "texte": "achter je"
   },
   {
    "fr": "{0}, c'est {1}",
    "en": "{0} is {1}",
-   "ou": "questions.py:1039",
+   "ou": "questions.py:1044",
    "texte": "{0} rijdt {1}"
   },
   {
    "fr": ", en {0}",
    "en": ", in the {0}",
-   "ou": "questions.py:1041",
+   "ou": "questions.py:1046",
    "texte": ", in de {0}"
   },
   {
    "fr": ", il est aux stands.",
    "en": ", he's in the pits.",
-   "ou": "questions.py:1043",
+   "ou": "questions.py:1048",
    "texte": ", hij staat in de pits."
   },
   {
    "fr": ", à {0}",
    "en": ", {0} away",
-   "ou": "questions.py:1045",
+   "ou": "questions.py:1050",
    "texte": ", op {0}"
   },
   {
    "fr": "Tu n'as pas encore fait d'arrêt.",
    "en": "You haven't pitted yet.",
-   "ou": "questions.py:1060",
+   "ou": "questions.py:1065",
    "texte": "Je bent nog niet in de pits geweest."
   },
   {
    "fr": "Tu as fait {0} arrêt{1}.",
    "en": "You've made {0} stop{1}.",
-   "ou": "questions.py:1061",
-   "texte": "Je hebt {0} {1?stops:stop} gemaakt."
-  },
-  {
-   "fr": "Neutralisation en cours, safety car ou full course yellow. Pas de dépassement, respecte la vitesse.",
-   "en": "Neutralisation, safety car or full course yellow. No overtaking, watch your speed.",
    "ou": "questions.py:1066",
-   "texte": "Neutralisatie, safety car of full course yellow. Niet inhalen, let op je snelheid."
+   "texte": "Je hebt {0} {1?stops:stop} gemaakt."
   },
   {
    "fr": "C'est l'énergie virtuelle qui limite, pas l'essence. ",
@@ -3460,63 +3466,69 @@
    "texte": "Het is de virtuele energie die beperkt, niet de brandstof. "
   },
   {
+   "fr": "Neutralisation en cours, safety car ou full course yellow. Pas de dépassement, respecte la vitesse.",
+   "en": "Neutralisation, safety car or full course yellow. No overtaking, watch your speed.",
+   "ou": "questions.py:1071",
+   "texte": "Neutralisatie, safety car of full course yellow. Niet inhalen, let op je snelheid."
+  },
+  {
    "fr": "La course est arrêtée, drapeau rouge.",
    "en": "The race is stopped, red flag.",
-   "ou": "questions.py:1071",
+   "ou": "questions.py:1076",
    "texte": "De race is stilgelegd, rode vlag."
   },
   {
    "fr": "Drapeau à damier, c'est le dernier tour pour toi.",
    "en": "Chequered flag is out, last lap for you.",
-   "ou": "questions.py:1073",
+   "ou": "questions.py:1078",
    "texte": "De geblokte vlag is uit, laatste ronde voor jou."
   },
   {
    "fr": "Drapeau jaune sur la piste, prudence et pas de dépassement dans la zone.",
    "en": "Yellow flag on track, careful and no overtaking in the zone.",
-   "ou": "questions.py:1075",
+   "ou": "questions.py:1080",
    "texte": "Gele vlag op de baan, voorzichtig en niet inhalen in die zone."
   },
   {
    "fr": "Piste libre, drapeau vert.",
    "en": "Track is clear, green flag.",
-   "ou": "questions.py:1079",
+   "ou": "questions.py:1084",
    "texte": "Baan vrij, groene vlag."
   },
   {
    "fr": "{0} voitures dans ta catégorie, {1} en tout.",
    "en": "{0} cars in your class, {1} overall.",
-   "ou": "questions.py:1085",
+   "ou": "questions.py:1090",
    "texte": "{0} auto's in je klasse, {1} in totaal."
   },
   {
    "fr": "{0} voitures en piste.",
    "en": "{0} cars on track.",
-   "ou": "questions.py:1087",
+   "ou": "questions.py:1092",
    "texte": "{0} auto's op de baan."
   },
   {
    "fr": "Je ne vois pas encore les autres voitures.",
    "en": "I can't see the other cars yet.",
-   "ou": "questions.py:1088",
+   "ou": "questions.py:1093",
    "texte": "Ik zie de andere auto's nog niet."
   },
   {
    "fr": "Il me faut un tour chrono de toi et des autres pour comparer.",
    "en": "I need lap times from you and the others to compare.",
-   "ou": "questions.py:1095",
+   "ou": "questions.py:1100",
    "texte": "Ik heb rondetijden van jou en de anderen nodig om te vergelijken."
   },
   {
    "fr": "Tu as le meilleur tour de ta catégorie, {0}. Le plus proche est à {1} seconde.",
    "en": "You have the fastest lap in your class, {0}. Next best is {1} s slower.",
-   "ou": "questions.py:1100",
+   "ou": "questions.py:1105",
    "texte": "Je hebt de snelste ronde van je klasse, {0}. De volgende is {1} s langzamer."
   },
   {
    "fr": "Ton meilleur tour est le {0}e sur {1} de ta catégorie. Le plus rapide, c'est {2} en {3}, {4} seconde devant toi.",
    "en": "Your best lap ranks {0} of {1} in class. Fastest is {2} with {3}, {4} s quicker.",
-   "ou": "questions.py:1104",
+   "ou": "questions.py:1109",
    "texte": "Je beste ronde staat {0} van {1} in je klasse. De snelste is {2} met {3}, {4} s sneller."
   },
   {
@@ -3528,43 +3540,43 @@
   {
    "fr": "Le planning de relais n'est pas disponible.",
    "en": "The stint planner isn't available.",
-   "ou": "questions.py:1118",
+   "ou": "questions.py:1123",
    "texte": "De stintplanning is niet beschikbaar."
   },
   {
    "fr": "Pas encore de Vmax, finis un tour d'abord.",
    "en": "No top speed yet, finish a lap first.",
-   "ou": "questions.py:1127",
+   "ou": "questions.py:1132",
    "texte": "Nog geen topsnelheid, rijd eerst een ronde af."
   },
   {
    "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
    "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
-   "ou": "questions.py:1130",
+   "ou": "questions.py:1135",
    "texte": "Topsnelheid {0} deze ronde. Nog geen referentie, geef me twee of drie schone rondes."
   },
   {
    "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
    "en": "Top speed {0}, {1} up on the start, you had a tow.",
-   "ou": "questions.py:1136",
+   "ou": "questions.py:1141",
    "texte": "Topsnelheid {0}, {1} meer dan aan het begin, je zat in de slipstream."
   },
   {
    "fr": "Vmax {0} sur ce tour, comme au départ.",
    "en": "Top speed {0} this lap, same as at the start.",
-   "ou": "questions.py:1138",
+   "ou": "questions.py:1143",
    "texte": "Topsnelheid {0} deze ronde, zoals aan het begin."
   },
   {
    "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
    "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
-   "ou": "questions.py:1140",
+   "ou": "questions.py:1145",
    "texte": "Topsnelheid {0}, {1} minder dan aan het begin. Misschien is de aero beschadigd."
   },
   {
    "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
    "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
-   "ou": "questions.py:1144",
+   "ou": "questions.py:1149",
    "texte": "Topsnelheid {0}, {1} minder dan aan het begin. Vraag me de reparatietijd als je twijfelt om binnen te komen."
   },
   {
@@ -3576,26 +3588,20 @@
   {
    "fr": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
    "en": "quiet",
-   "ou": "questions.py:1196",
+   "ou": "questions.py:1201",
    "texte": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent"
   },
   {
    "fr": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
    "en": "talk",
-   "ou": "questions.py:1200",
+   "ou": "questions.py:1205",
    "texte": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
   },
   {
    "fr": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say",
    "en": "repeat",
-   "ou": "questions.py:1204",
+   "ou": "questions.py:1209",
    "texte": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say"
-  },
-  {
-   "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
-   "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
-   "ou": "questions.py:1219",
-   "texte": "Begrepen, vanaf nu alleen dringende meldingen. Zeg „praat weer\" om alles te horen."
   },
   {
    "fr": "Il te manque environ {0} litres pour aller au bout.",
@@ -3604,21 +3610,27 @@
    "texte": "Je komt ongeveer {0} liter tekort tot de finish."
   },
   {
+   "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
+   "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
+   "ou": "questions.py:1224",
+   "texte": "Begrepen, vanaf nu alleen dringende meldingen. Zeg „praat weer\" om alles te horen."
+  },
+  {
    "fr": "C'est noté, je te redonne toutes les infos.",
    "en": "Copy, back to full info.",
-   "ou": "questions.py:1225",
+   "ou": "questions.py:1230",
    "texte": "Begrepen, weer alle info."
   },
   {
    "fr": "Je répète : {0}",
    "en": "I repeat: {0}",
-   "ou": "questions.py:1230",
+   "ou": "questions.py:1235",
    "texte": "Ik herhaal: {0}"
   },
   {
    "fr": "Je n'ai encore rien dit.",
    "en": "I haven't said anything yet.",
-   "ou": "questions.py:1230",
+   "ou": "questions.py:1235",
    "texte": "Ik heb nog niets gezegd."
   },
   {
@@ -3630,103 +3642,103 @@
   {
    "fr": "Oui, je t'entends, cinq sur cinq.",
    "en": "Yes, I hear you loud and clear.",
-   "ou": "questions.py:1240",
+   "ou": "questions.py:1245",
    "texte": "Ja, ik hoor je luid en duidelijk."
   },
   {
    "fr": "Cinq sur cinq, je te reçois parfaitement.",
    "en": "Five by five, reading you perfectly.",
-   "ou": "questions.py:1241",
+   "ou": "questions.py:1246",
    "texte": "Vijf uit vijf, ik ontvang je perfect."
   },
   {
    "fr": "Reçu fort et clair.",
    "en": "Loud and clear.",
-   "ou": "questions.py:1242",
+   "ou": "questions.py:1247",
    "texte": "Luid en duidelijk."
   },
   {
    "fr": "Je suis là, je t'écoute.",
    "en": "I'm here, go ahead.",
-   "ou": "questions.py:1251",
+   "ou": "questions.py:1256",
    "texte": "Ik ben er, zeg het maar."
   },
   {
    "fr": "Toujours là, vas-y.",
    "en": "Still here, go ahead.",
-   "ou": "questions.py:1252",
+   "ou": "questions.py:1257",
    "texte": "Nog steeds hier, zeg het maar."
   },
   {
    "fr": "Présent, je t'écoute.",
    "en": "Here, listening.",
-   "ou": "questions.py:1253",
+   "ou": "questions.py:1258",
    "texte": "Hier, ik luister."
   },
   {
    "fr": "Salut ! Je suis là, {0} quand tu veux.",
    "en": "Hi! I'm here, ready when you are.",
-   "ou": "questions.py:1261",
+   "ou": "questions.py:1266",
    "texte": "Hoi! Ik ben er, klaar wanneer jij dat bent."
   },
   {
    "fr": "Avec plaisir.",
    "en": "You're welcome.",
-   "ou": "questions.py:1268",
+   "ou": "questions.py:1273",
    "texte": "Graag gedaan."
   },
   {
    "fr": "De rien, c'est mon boulot.",
    "en": "No problem, that's my job.",
-   "ou": "questions.py:1269",
+   "ou": "questions.py:1274",
    "texte": "Geen probleem, dat is mijn werk."
   },
   {
    "fr": "Pas de quoi, on fait équipe.",
    "en": "Anytime, we're a team.",
-   "ou": "questions.py:1270",
+   "ou": "questions.py:1275",
    "texte": "Altijd, we zijn een team."
   },
   {
    "fr": "C'est noté.",
    "en": "Noted.",
-   "ou": "questions.py:1276",
+   "ou": "questions.py:1281",
    "texte": "Genoteerd."
   },
   {
    "fr": "Je suis {0}, ton {1} de course.",
    "en": "I'm {0}, your race engineer.",
-   "ou": "questions.py:1283",
+   "ou": "questions.py:1288",
    "texte": "Ik ben {0}, je race-engineer."
   },
   {
    "fr": "Ça va très bien, merci ! {0} pour la course.",
    "en": "All good, thanks! Ready for the race.",
-   "ou": "questions.py:1307",
+   "ou": "questions.py:1312",
    "texte": "Alles goed, bedankt! Klaar voor de race."
   },
   {
    "fr": "Une journée d'IA bien remplie : j'ai compté des tours et surveillé ta conso. Le meilleur moment, c'est maintenant.",
    "en": "A busy AI day: counting laps and watching your fuel. Best part is right now.",
-   "ou": "questions.py:1323",
+   "ou": "questions.py:1328",
    "texte": "Een drukke AI-dag: rondes geteld en je verbruik in de gaten gehouden. Het beste moment is nu."
   },
   {
    "fr": "Très bonne, merci ! Je n'ai pas de week-end, mais j'ai des courses. Et toi, prêt à attaquer ?",
    "en": "Great, thanks! No weekends for me, but plenty of races. You ready to push?",
-   "ou": "questions.py:1327",
+   "ou": "questions.py:1332",
    "texte": "Heel goed, dank je! Ik heb geen weekend, maar wel races. En jij, klaar om te pushen?"
   },
   {
    "fr": "Tranquille, j'ai fait le plein de données. On se concentre sur la tienne de journée !",
    "en": "Easy, I've filled up on data. Let's focus on your day!",
-   "ou": "questions.py:1331",
+   "ou": "questions.py:1336",
    "texte": "Rustig, ik heb vol getankt met data. Laten we ons op jouw dag richten!"
   },
   {
    "fr": "Les blagues, c'est après le drapeau à damier. Reste concentré !",
    "en": "Jokes are for after the chequered flag. Stay focused!",
-   "ou": "questions.py:1340",
+   "ou": "questions.py:1345",
    "texte": "Grapjes zijn voor na de geblokte vlag. Blijf gefocust!"
   },
   {
@@ -3744,26 +3756,14 @@
   {
    "fr": "Je ne peux pas changer les réparations pour l'instant.",
    "en": "I can't change the repairs right now.",
-   "ou": "questions.py:1420",
+   "ou": "questions.py:1425",
    "texte": "Ik kan de reparaties nu niet aanpassen."
   },
   {
    "fr": "C'est noté, on ne répare pas au prochain arrêt.",
    "en": "Copy, no repairs at the next stop.",
-   "ou": "questions.py:1424",
+   "ou": "questions.py:1429",
    "texte": "Begrepen, geen reparatie bij de volgende stop."
-  },
-  {
-   "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
-   "en": "Copy, bodywork only at the next stop.",
-   "ou": "questions.py:1426",
-   "texte": "Begrepen, alleen de carrosserie bij de volgende stop."
-  },
-  {
-   "fr": "C'est noté, on répare tout au prochain arrêt.",
-   "en": "Copy, full repairs at the next stop.",
-   "ou": "questions.py:1428",
-   "texte": "Begrepen, alles repareren bij de volgende stop."
   },
   {
    "fr": "Parce qu'avec {0} arrêts, chaque ravitaillement est court et la voiture reste légère. Le plein complet, c'est un arrêt plus long et une voiture plus lourde, pour rien : il faudra s'arrêter quand même.",
@@ -3772,52 +3772,58 @@
    "texte": "Omdat bij {0} stops elke tankbeurt kort is en de auto licht blijft. Voltanken betekent een langere stop en een zwaardere auto, voor niets: je moet toch nog stoppen."
   },
   {
+   "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
+   "en": "Copy, bodywork only at the next stop.",
+   "ou": "questions.py:1431",
+   "texte": "Begrepen, alleen de carrosserie bij de volgende stop."
+  },
+  {
+   "fr": "C'est noté, on répare tout au prochain arrêt.",
+   "en": "Copy, full repairs at the next stop.",
+   "ou": "questions.py:1433",
+   "texte": "Begrepen, alles repareren bij de volgende stop."
+  },
+  {
    "fr": " Je corrige le menu des stands.",
    "en": " Updating the pit menu.",
-   "ou": "questions.py:1430",
+   "ou": "questions.py:1435",
    "texte": " Ik pas het pitmenu aan."
   },
   {
    "fr": "Je ne peux pas changer le menu des stands pour l'instant.",
    "en": "I can't change the pit menu right now.",
-   "ou": "questions.py:1466",
+   "ou": "questions.py:1471",
    "texte": "Ik kan het pitmenu nu niet aanpassen."
   },
   {
    "fr": "C'est annulé pour les pneus, je reviens à mon plan.",
    "en": "Tyre change cancelled, back to my plan.",
-   "ou": "questions.py:1468",
+   "ou": "questions.py:1473",
    "texte": "Bandenwissel geannuleerd, terug naar mijn plan."
   },
   {
    "fr": "C'est annulé pour l'essence, je reviens à mon plan.",
    "en": "Fuel order cancelled, back to my plan.",
-   "ou": "questions.py:1470",
+   "ou": "questions.py:1475",
    "texte": "Brandstoforder geannuleerd, terug naar mijn plan."
   },
   {
    "fr": "C'est annulé, je reviens à mon plan pour le prochain arrêt.",
    "en": "Cancelled, back to my plan for the next stop.",
-   "ou": "questions.py:1474",
+   "ou": "questions.py:1479",
    "texte": "Geannuleerd, terug naar mijn plan voor de volgende stop."
   },
   {
    "fr": "Je ne peux pas changer l'essence pour l'instant.",
    "en": "I can't change the fuel right now.",
-   "ou": "questions.py:1494",
+   "ou": "questions.py:1499",
    "texte": "Ik kan de brandstof nu niet aanpassen."
   },
   {
    "fr": "C'est noté, pas d'essence au prochain arrêt.",
    "en": "Copy, no fuel at the next stop.",
-   "ou": "questions.py:1496",
+   "ou": "questions.py:1501",
    "texte": "Begrepen, geen brandstof bij de volgende stop."
-  },
-  {
-   "fr": "C'est noté, je choisis la stratégie moi-même.",
-   "en": "Copy, I'll choose the strategy myself.",
-   "ou": "questions.py:1529",
-   "texte": "Begrepen, ik kies de strategie zelf."
   },
   {
    "fr": "Parce qu'on met juste ce qu'il faut pour finir, avec une marge. Plus, ce serait du temps perdu au stand et des kilos en trop dans la voiture.",
@@ -3826,51 +3832,57 @@
    "texte": "Omdat we alleen tanken wat nodig is om te finishen, met marge. Meer is tijdverlies in de pits en extra kilo's in de auto."
   },
   {
+   "fr": "C'est noté, je choisis la stratégie moi-même.",
+   "en": "Copy, I'll choose the strategy myself.",
+   "ou": "questions.py:1534",
+   "texte": "Begrepen, ik kies de strategie zelf."
+  },
+  {
    "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
    "en": "Not enough laps yet for the strategy.",
-   "ou": "questions.py:1535",
+   "ou": "questions.py:1540",
    "texte": "Ik heb nog niet genoeg ronden voor de strategie."
   },
   {
    "fr": "C'est déjà le plan : {0} arrêt{1}.",
    "en": "That's already the plan: {0} stop{1}.",
-   "ou": "questions.py:1537",
+   "ou": "questions.py:1542",
    "texte": "Dat is al het plan: {0} {1?stops:stop}."
   },
   {
    "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
    "en": "{0} stop{1} isn't possible: the plan is {2}.",
-   "ou": "questions.py:1540",
+   "ou": "questions.py:1545",
    "texte": "{0} {1?stops:stop} kan niet: het plan is {2}."
   },
   {
    "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
    "en": "Copy, I'll use it as soon as I have the fuel usage.",
-   "ou": "questions.py:1552",
+   "ou": "questions.py:1557",
    "texte": "Begrepen, ik houd er rekening mee zodra ik het verbruik heb."
   },
   {
    "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
    "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
-   "ou": "questions.py:1558",
+   "ou": "questions.py:1563",
    "texte": "We gaan al voor {0} {1?stops:stop}: bespaar {2} liter per ronde."
   },
   {
    "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
    "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
-   "ou": "questions.py:1565",
+   "ou": "questions.py:1570",
    "texte": "Begrepen, we gaan voor {0} {1?stops:stop}: bespaar {2} liter per ronde, ik tank bij elke stop vol."
   },
   {
    "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
    "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
-   "ou": "questions.py:1571",
+   "ou": "questions.py:1576",
    "texte": "Een stop minder kan niet, dan moet je veel te veel besparen. We blijven op {0} {1?stops:stop}."
   },
   {
    "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
    "en": "Copy, no fuel saving, push: {0} stop{1}.",
-   "ou": "questions.py:1577",
+   "ou": "questions.py:1582",
    "texte": "Begrepen, niet besparen, push maar: {0} {1?stops:stop}."
   },
   {
@@ -3882,26 +3894,20 @@
   {
    "fr": "C'est noté, on fait le plein au prochain arrêt.",
    "en": "Copy, full tank at the next stop.",
-   "ou": "questions.py:1632",
+   "ou": "questions.py:1637",
    "texte": "Genoteerd, voltanken bij de volgende stop."
   },
   {
    "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
    "en": "Copy, energy to {0} % at the next stop.",
-   "ou": "questions.py:1634",
+   "ou": "questions.py:1639",
    "texte": "Genoteerd, energie naar {0} % bij de volgende stop."
   },
   {
    "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
    "en": "Copy, we fill up to {0} litres at the next stop.",
-   "ou": "questions.py:1636",
+   "ou": "questions.py:1641",
    "texte": "Genoteerd, we tanken tot {0} liter bij de volgende stop."
-  },
-  {
-   "fr": "Je ne peux pas changer les pneus pour l'instant.",
-   "en": "I can't change the tyres right now.",
-   "ou": "questions.py:1659",
-   "texte": "Ik kan de banden nu niet aanpassen."
   },
   {
    "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
@@ -3910,52 +3916,52 @@
    "texte": "Geen virtuele energie op deze auto, brandstof is wat telt."
   },
   {
+   "fr": "Je ne peux pas changer les pneus pour l'instant.",
+   "en": "I can't change the tyres right now.",
+   "ou": "questions.py:1664",
+   "texte": "Ik kan de banden nu niet aanpassen."
+  },
+  {
    "fr": "C'est noté, pneus pluie au prochain arrêt.",
    "en": "Copy, wet tyres at the next stop.",
-   "ou": "questions.py:1662",
+   "ou": "questions.py:1667",
    "texte": "Genoteerd, regenbanden bij de volgende stop."
   },
   {
    "fr": "C'est noté, slicks au prochain arrêt.",
    "en": "Copy, slicks at the next stop.",
-   "ou": "questions.py:1664",
+   "ou": "questions.py:1669",
    "texte": "Genoteerd, slicks bij de volgende stop."
   },
   {
    "fr": "les quatre pneus",
    "en": "all four tyres",
-   "ou": "questions.py:1679",
+   "ou": "questions.py:1684",
    "texte": "alle vier banden"
   },
   {
    "fr": "les deux pneus avant",
    "en": "the two fronts",
-   "ou": "questions.py:1680",
+   "ou": "questions.py:1685",
    "texte": "de twee voorbanden"
   },
   {
    "fr": "les deux pneus arrière",
    "en": "the two rears",
-   "ou": "questions.py:1681",
+   "ou": "questions.py:1686",
    "texte": "de twee achterbanden"
   },
   {
    "fr": "les deux pneus gauches",
    "en": "the two left tyres",
-   "ou": "questions.py:1682",
+   "ou": "questions.py:1687",
    "texte": "de twee linkerbanden"
   },
   {
    "fr": "les deux pneus droits",
    "en": "the two right tyres",
-   "ou": "questions.py:1683",
-   "texte": "de twee rechterbanden"
-  },
-  {
-   "fr": "le pneu {0}",
-   "en": "the {0} tyre",
    "ou": "questions.py:1688",
-   "texte": "de band {0}"
+   "texte": "de twee rechterbanden"
   },
   {
    "fr": "Énergie à {0} %.",
@@ -3964,9 +3970,15 @@
    "texte": "Energie op {0} %."
   },
   {
+   "fr": "le pneu {0}",
+   "en": "the {0} tyre",
+   "ou": "questions.py:1693",
+   "texte": "de band {0}"
+  },
+  {
    "fr": "les pneus ",
    "en": "the ",
-   "ou": "questions.py:1690",
+   "ou": "questions.py:1695",
    "texte": "de banden"
   },
   {
@@ -3978,74 +3990,68 @@
   {
    "fr": "C'est noté, on garde les pneus au prochain arrêt.",
    "en": "Copy, we keep the tyres at the next stop.",
-   "ou": "questions.py:1756",
+   "ou": "questions.py:1761",
    "texte": "Begrepen, de banden blijven erop bij de volgende stop."
   },
   {
    "fr": "C'est noté, on change {0} au prochain arrêt.",
    "en": "Copy, we change {0} at the next stop.",
-   "ou": "questions.py:1759",
+   "ou": "questions.py:1764",
    "texte": "Begrepen, we wisselen {0} bij de volgende stop."
   },
   {
    "fr": "un",
    "en": "premier",
-   "ou": "questions.py:1791",
+   "ou": "questions.py:1796",
    "texte": "un"
   },
   {
    "fr": "P{0} est {1} devant toi.",
    "en": "P{0} is {1} ahead of you.",
-   "ou": "questions.py:1816",
+   "ou": "questions.py:1821",
    "texte": "P{0} ligt {1} voor je."
   },
   {
    "fr": "P{0} est {1} derrière toi.",
    "en": "P{0} is {1} behind you.",
-   "ou": "questions.py:1818",
+   "ou": "questions.py:1823",
    "texte": "P{0} ligt {1} achter je."
   },
   {
    "fr": "Dans ce jeu, je ne vois que la voiture juste devant et juste derrière toi, pas P{0}.",
    "en": "In this game I can only see the car just ahead and just behind you, not P{0}.",
-   "ou": "questions.py:1819",
+   "ou": "questions.py:1824",
    "texte": "In deze game zie ik alleen de auto direct voor en achter je, niet P{0}."
   },
   {
    "fr": "P{0}, c'est toi !",
    "en": "P{0}, that's you!",
-   "ou": "questions.py:1824",
+   "ou": "questions.py:1829",
    "texte": "P{0}, dat ben jij!"
   },
   {
    "fr": "Je ne vois pas de P{0} dans ta catégorie.",
    "en": "I can't see a P{0} in your class.",
-   "ou": "questions.py:1828",
+   "ou": "questions.py:1833",
    "texte": "Ik zie geen P{0} in je klasse."
   },
   {
    "fr": "{0} est aux stands.",
    "en": "{0} is in the pits.",
-   "ou": "questions.py:1834",
+   "ou": "questions.py:1839",
    "texte": "{0} staat in de pits."
   },
   {
    "fr": "{0} est {1} {2} toi.",
    "en": "{0} is {1} {2} you.",
-   "ou": "questions.py:1846",
+   "ou": "questions.py:1851",
    "texte": "{0} zit {1} {2}."
   },
   {
    "fr": "Je n'ai pas encore l'écart avec {0}, il me faut un tour complet.",
    "en": "I don't have the gap to {0} yet, I need a full lap.",
-   "ou": "questions.py:1853",
+   "ou": "questions.py:1858",
    "texte": "Ik heb het gat met {0} nog niet, ik heb een volle ronde nodig."
-  },
-  {
-   "fr": "{0} n'est pas dans le même tour que toi.",
-   "en": "{0} isn't on the same lap as you.",
-   "ou": "questions.py:1859",
-   "texte": "{0} zit niet in dezelfde ronde als jij."
   },
   {
    "fr": "Il reste {0} tours.",
@@ -4054,10 +4060,10 @@
    "texte": "Nog {0} ronden te gaan."
   },
   {
-   "fr": "Vous tournez dans le même rythme.",
-   "en": "You're lapping at the same pace.",
-   "ou": "questions.py:1866",
-   "texte": "Jullie rijden hetzelfde tempo."
+   "fr": "{0} n'est pas dans le même tour que toi.",
+   "en": "{0} isn't on the same lap as you.",
+   "ou": "questions.py:1864",
+   "texte": "{0} zit niet in dezelfde ronde als jij."
   },
   {
    "fr": "Encore {0} tours.",
@@ -4066,16 +4072,16 @@
    "texte": "Nog {0} ronden."
   },
   {
-   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
-   "en": "He was {0} s quicker than you last lap.",
+   "fr": "Vous tournez dans le même rythme.",
+   "en": "You're lapping at the same pace.",
    "ou": "questions.py:1871",
-   "texte": "Hij was vorige ronde {0} s sneller dan jij."
+   "texte": "Jullie rijden hetzelfde tempo."
   },
   {
-   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
-   "en": "He was {0} s slower than you last lap.",
-   "ou": "questions.py:1878",
-   "texte": "Hij was vorige ronde {0} s langzamer dan jij."
+   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
+   "en": "He was {0} s quicker than you last lap.",
+   "ou": "questions.py:1876",
+   "texte": "Hij was vorige ronde {0} s sneller dan jij."
   },
   {
    "fr": "Plus que {0} tours avant l'arrivée.",
@@ -4084,178 +4090,130 @@
    "texte": "Nog maar {0} ronden tot de finish."
   },
   {
+   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
+   "en": "He was {0} s slower than you last lap.",
+   "ou": "questions.py:1883",
+   "texte": "Hij was vorige ronde {0} s langzamer dan jij."
+  },
+  {
    "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
    "en": "He's quickest against you in sector {0}, {1} s.",
-   "ou": "questions.py:1890",
+   "ou": "questions.py:1895",
    "texte": "Hij pakt de meeste tijd op je in sector {0}, {1} s."
   },
   {
    "fr": "Tu es plus rapide que lui dans les trois secteurs.",
    "en": "You're quicker than him in all three sectors.",
-   "ou": "questions.py:1896",
+   "ou": "questions.py:1901",
    "texte": "Je bent sneller dan hij in alle drie de sectoren."
   },
   {
    "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
    "en": "comment sont mes pneus",
-   "ou": "questions.py:1903",
+   "ou": "questions.py:1908",
    "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
   },
   {
    "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
    "en": "etat des pneus",
-   "ou": "questions.py:1904",
+   "ou": "questions.py:1909",
    "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
   },
   {
    "fr": "\\bon (ne )?repart pas\\b",
    "en": "on ne repare pas",
-   "ou": "questions.py:1905",
+   "ou": "questions.py:1910",
    "texte": "\\bon (ne )?repart pas\\b"
   },
   {
    "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
    "en": "arret au stand",
-   "ou": "questions.py:1906",
+   "ou": "questions.py:1911",
    "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
   },
   {
    "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
    "en": "assez d essence",
-   "ou": "questions.py:1907",
+   "ou": "questions.py:1912",
    "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
   },
   {
    "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
    "en": "\\1 p1",
-   "ou": "questions.py:1908",
+   "ou": "questions.py:1913",
    "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
   },
   {
    "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
    "en": "prepare\\2 \\3\\4",
-   "ou": "questions.py:1910",
+   "ou": "questions.py:1915",
    "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
   },
   {
    "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
    "en": "prepare l arret au stand",
-   "ou": "questions.py:1914",
+   "ou": "questions.py:1919",
    "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
   },
   {
    "fr": "^mes temps$",
    "en": "mes temps au tour",
-   "ou": "questions.py:1915",
+   "ou": "questions.py:1920",
    "texte": "^mes temps$"
   },
   {
    "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
    "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:1916",
+   "ou": "questions.py:1921",
    "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
   },
   {
    "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
    "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:1918",
+   "ou": "questions.py:1923",
    "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
   },
   {
    "fr": "\\bpenalite d ete\\b",
    "en": "penalite",
-   "ou": "questions.py:1922",
+   "ou": "questions.py:1927",
    "texte": "\\bpenalite d ete\\b"
   },
   {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:1945",
+   "ou": "questions.py:1954",
    "texte": "comment sont mes pneus"
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:1946",
+   "ou": "questions.py:1955",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:1947",
+   "ou": "questions.py:1956",
    "texte": "usure des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:1948",
+   "ou": "questions.py:1957",
    "texte": "combien d essence"
   },
   {
    "fr": "il me reste combien d essence",
    "en": "fuel",
-   "ou": "questions.py:1949",
+   "ou": "questions.py:1958",
    "texte": "il me reste combien d essence"
   },
   {
    "fr": "assez d essence pour finir",
    "en": "to_finish",
-   "ou": "questions.py:1950",
-   "texte": "assez d essence pour finir"
-  },
-  {
-   "fr": "quand est ce que je rentre au stand",
-   "en": "pit",
-   "ou": "questions.py:1951",
-   "texte": "quand est ce que je rentre au stand"
-  },
-  {
-   "fr": "a quel tour je m arrete",
-   "en": "pit",
-   "ou": "questions.py:1952",
-   "texte": "a quel tour je m arrete"
-  },
-  {
-   "fr": "prepare l arret au stand",
-   "en": "pit",
-   "ou": "questions.py:1953",
-   "texte": "prepare l arret au stand"
-  },
-  {
-   "fr": "les ecarts",
-   "en": "gaps",
-   "ou": "questions.py:1954",
-   "texte": "les ecarts"
-  },
-  {
-   "fr": "ecart devant",
-   "en": "gaps",
-   "ou": "questions.py:1955",
-   "texte": "ecart devant"
-  },
-  {
-   "fr": "ecart derriere",
-   "en": "gaps",
-   "ou": "questions.py:1956",
-   "texte": "ecart derriere"
-  },
-  {
-   "fr": "ma position",
-   "en": "position",
-   "ou": "questions.py:1957",
-   "texte": "ma position"
-  },
-  {
-   "fr": "je suis combien",
-   "en": "position",
-   "ou": "questions.py:1958",
-   "texte": "je suis combien"
-  },
-  {
-   "fr": "est ce que j ai des degats",
-   "en": "repairs",
    "ou": "questions.py:1959",
-   "texte": "est ce que j ai des degats"
+   "texte": "assez d essence pour finir"
   },
   {
    "fr": "C'est le dernier tour, donne tout !",
@@ -4264,45 +4222,99 @@
    "texte": "Dit is de laatste ronde, geef alles!"
   },
   {
+   "fr": "quand est ce que je rentre au stand",
+   "en": "pit",
+   "ou": "questions.py:1960",
+   "texte": "quand est ce que je rentre au stand"
+  },
+  {
+   "fr": "a quel tour je m arrete",
+   "en": "pit",
+   "ou": "questions.py:1961",
+   "texte": "a quel tour je m arrete"
+  },
+  {
+   "fr": "prepare l arret au stand",
+   "en": "pit",
+   "ou": "questions.py:1962",
+   "texte": "prepare l arret au stand"
+  },
+  {
+   "fr": "les ecarts",
+   "en": "gaps",
+   "ou": "questions.py:1963",
+   "texte": "les ecarts"
+  },
+  {
+   "fr": "ecart devant",
+   "en": "gaps",
+   "ou": "questions.py:1964",
+   "texte": "ecart devant"
+  },
+  {
+   "fr": "ecart derriere",
+   "en": "gaps",
+   "ou": "questions.py:1965",
+   "texte": "ecart derriere"
+  },
+  {
+   "fr": "ma position",
+   "en": "position",
+   "ou": "questions.py:1966",
+   "texte": "ma position"
+  },
+  {
+   "fr": "je suis combien",
+   "en": "position",
+   "ou": "questions.py:1967",
+   "texte": "je suis combien"
+  },
+  {
+   "fr": "est ce que j ai des degats",
+   "en": "repairs",
+   "ou": "questions.py:1968",
+   "texte": "est ce que j ai des degats"
+  },
+  {
    "fr": "les degats",
    "en": "repairs",
-   "ou": "questions.py:1960",
+   "ou": "questions.py:1969",
    "texte": "les degats"
   },
   {
    "fr": "la meteo",
    "en": "weather",
-   "ou": "questions.py:1961",
+   "ou": "questions.py:1970",
    "texte": "la meteo"
   },
   {
    "fr": "il va pleuvoir",
    "en": "weather",
-   "ou": "questions.py:1962",
+   "ou": "questions.py:1971",
    "texte": "il va pleuvoir"
   },
   {
    "fr": "mes temps au tour",
    "en": "laptimes",
-   "ou": "questions.py:1963",
+   "ou": "questions.py:1972",
    "texte": "mes temps au tour"
   },
   {
    "fr": "mon meilleur tour",
    "en": "record",
-   "ou": "questions.py:1964",
+   "ou": "questions.py:1973",
    "texte": "mon meilleur tour"
   },
   {
    "fr": "dans quel secteur je perds du temps",
    "en": "sectors",
-   "ou": "questions.py:1965",
+   "ou": "questions.py:1974",
    "texte": "dans quel secteur je perds du temps"
   },
   {
    "fr": "mes freins",
    "en": "brakes",
-   "ou": "questions.py:1966",
+   "ou": "questions.py:1975",
    "texte": "mes freins"
   },
   {
@@ -4326,7 +4338,7 @@
   {
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
-   "ou": "questions.py:2050",
+   "ou": "questions.py:2059",
    "texte": "Begrepen, brandstofratio op {0} bij de volgende stop."
   },
   {
@@ -4338,31 +4350,31 @@
   {
    "fr": "Je n'ai rien entendu, répète.",
    "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:2064",
+   "ou": "questions.py:2073",
    "texte": "Ik heb niets gehoord, herhaal."
   },
   {
    "fr": "au bout",
    "en": "at its limit",
-   "ou": "questions.py:2079",
+   "ou": "questions.py:2088",
    "texte": "op de limiet"
   },
   {
    "fr": "au minimum",
    "en": "at minimum",
-   "ou": "questions.py:2079",
+   "ou": "questions.py:2088",
    "texte": "op het minimum"
   },
   {
    "fr": "au maximum",
    "en": "at maximum",
-   "ou": "questions.py:2079",
+   "ou": "questions.py:2088",
    "texte": "op het maximum"
   },
   {
    "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
    "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:2080",
+   "ou": "questions.py:2089",
    "texte": "Genoteerd, {0} staat al {1}. Ik stel het niet meer voor op deze auto."
   },
   {
@@ -4374,115 +4386,115 @@
   {
    "fr": "C'est noté, ",
    "en": "Copy, ",
-   "ou": "questions.py:2120",
+   "ou": "questions.py:2129",
    "texte": "Begrepen,"
   },
   {
    "fr": "Et ",
    "en": "And ",
-   "ou": "questions.py:2120",
+   "ou": "questions.py:2129",
    "texte": "En"
   },
   {
    "fr": " au prochain arrêt",
    "en": " at the next stop",
-   "ou": "questions.py:2122",
+   "ou": "questions.py:2131",
    "texte": " bij de volgende stop"
   },
   {
    "fr": "Je n'ai pas encore de données, monte dans la voiture.",
    "en": "No data yet, get in the car.",
-   "ou": "questions.py:2141",
+   "ou": "questions.py:2150",
    "texte": "Nog geen gegevens, stap in de auto."
   },
   {
    "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
    "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:2144",
+   "ou": "questions.py:2153",
    "texte": "Ik hoor je, maar dat begreep ik niet. Zodra je op de baan bent, vraag me naar brandstof, banden, pitstop, gaten, positie of weer."
   },
   {
    "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
    "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:2193",
+   "ou": "questions.py:2202",
    "texte": "Ik begreep je vraag niet. Stel hem in een korte zin."
   },
   {
    "fr": "Les pneus ?",
    "en": "Tyres?",
-   "ou": "questions.py:2200",
+   "ou": "questions.py:2209",
    "texte": "De banden?"
   },
   {
    "fr": "L'essence ?",
    "en": "Fuel?",
-   "ou": "questions.py:2201",
+   "ou": "questions.py:2210",
    "texte": "De brandstof?"
   },
   {
    "fr": "L'essence pour finir ?",
    "en": "Fuel to the end?",
-   "ou": "questions.py:2202",
+   "ou": "questions.py:2211",
    "texte": "Brandstof tot het einde?"
   },
   {
    "fr": "L'arrêt au stand ?",
    "en": "The pit stop?",
-   "ou": "questions.py:2203",
+   "ou": "questions.py:2212",
    "texte": "De pitstop?"
   },
   {
    "fr": "Les écarts ?",
    "en": "The gaps?",
-   "ou": "questions.py:2204",
+   "ou": "questions.py:2213",
    "texte": "De gaten?"
   },
   {
    "fr": "Ta position ?",
    "en": "Your position?",
-   "ou": "questions.py:2205",
+   "ou": "questions.py:2214",
    "texte": "Je positie?"
   },
   {
    "fr": "Les dégâts ?",
    "en": "Damage?",
-   "ou": "questions.py:2206",
+   "ou": "questions.py:2215",
    "texte": "De schade?"
   },
   {
    "fr": "Tes temps ?",
    "en": "Your lap times?",
-   "ou": "questions.py:2208",
+   "ou": "questions.py:2217",
    "texte": "Je tijden?"
   },
   {
    "fr": "Ton record ?",
    "en": "Your best lap?",
-   "ou": "questions.py:2209",
+   "ou": "questions.py:2218",
    "texte": "Je record?"
   },
   {
    "fr": "Les secteurs ?",
    "en": "Sectors?",
-   "ou": "questions.py:2210",
+   "ou": "questions.py:2219",
    "texte": "De sectoren?"
   },
   {
    "fr": "Les freins ?",
    "en": "Brakes?",
-   "ou": "questions.py:2211",
+   "ou": "questions.py:2220",
    "texte": "De remmen?"
   },
   {
    "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
    "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:2214",
+   "ou": "questions.py:2223",
    "texte": "Niet zeker of ik je begrepen heb. {0} Herhaal maar."
   },
   {
    "fr": "Pas compris, répète ?",
    "en": "Didn't get that, say again?",
-   "ou": "questions.py:2216",
+   "ou": "questions.py:2225",
    "texte": "Niet begrepen, herhaal je?"
   },
   {
@@ -5124,50 +5136,44 @@
   {
    "fr": "Analyse du comportement indisponible.",
    "en": "Handling analysis unavailable.",
-   "ou": "questions.py:822",
+   "ou": "questions.py:824",
    "texte": "Analyse van het rijgedrag niet beschikbaar."
   },
   {
    "fr": "Pas de chronos enregistrés.",
    "en": "No lap times recorded.",
-   "ou": "questions.py:833",
+   "ou": "questions.py:838",
    "texte": "Geen rondetijden opgenomen."
   },
   {
    "fr": "Fais quelques tours propres, je te dirai ensuite où tu peux gagner du temps.",
    "en": "Do a few clean laps, then I'll tell you where you can gain time.",
-   "ou": "questions.py:843",
+   "ou": "questions.py:848",
    "texte": "Rij een paar schone rondes, dan zeg ik je waar je tijd kunt winnen."
   },
   {
    "fr": "Pas de tour de référence.",
    "en": "No reference lap.",
-   "ou": "questions.py:850",
+   "ou": "questions.py:855",
    "texte": "Geen referentieronde."
   },
   {
    "fr": "Il me faut un tour complet et valide pour comparer les secteurs.",
    "en": "I need a full valid lap to compare sectors.",
-   "ou": "questions.py:857",
+   "ou": "questions.py:862",
    "texte": "Ik heb een volledige geldige ronde nodig om sectoren te vergelijken."
   },
   {
    "fr": "Pas de voiture à comparer autour de toi pour l'instant.",
    "en": "No car to compare with around you yet.",
-   "ou": "questions.py:859",
+   "ou": "questions.py:864",
    "texte": "Nog geen auto in de buurt om mee te vergelijken."
   },
   {
    "fr": "Pas de comparaison possible avec la voiture devant pour l'instant.",
    "en": "Can't compare with the car ahead yet.",
-   "ou": "questions.py:864",
-   "texte": "Nog geen vergelijking met de auto voor je mogelijk."
-  },
-  {
-   "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
-   "en": "Can't compare with the car behind yet.",
    "ou": "questions.py:869",
-   "texte": "Nog geen vergelijking met de auto achter je mogelijk."
+   "texte": "Nog geen vergelijking met de auto voor je mogelijk."
   },
   {
    "fr": " Si tu économises {0} litre par tour, on évite l'arrêt.",
@@ -5176,88 +5182,88 @@
    "texte": " Spaar {0} liter per ronde en we slaan de stop over."
   },
   {
+   "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
+   "en": "Can't compare with the car behind yet.",
+   "ou": "questions.py:874",
+   "texte": "Nog geen vergelijking met de auto achter je mogelijk."
+  },
+  {
    "fr": "Aucune pénalité en cours.",
    "en": "No penalty pending.",
-   "ou": "questions.py:874",
+   "ou": "questions.py:879",
    "texte": "Geen openstaande straf."
   },
   {
    "fr": "Tu as {0} pénalité{1} à purger. {2}",
    "en": "You have {0} penalt{1} to serve. {2}",
-   "ou": "questions.py:882",
+   "ou": "questions.py:887",
    "texte": "Je hebt {0} {1?straffen:straf} uit te zitten. {2}"
   },
   {
    "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
    "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
-   "ou": "questions.py:886",
+   "ou": "questions.py:891",
    "texte": "Je hebt {0} {1?straffen:straf} uit te zitten in de pits. Kijk op het scherm voor het soort."
   },
   {
    "fr": "Je n'ai pas la température des freins.",
    "en": "No brake temperature data.",
-   "ou": "questions.py:927",
+   "ou": "questions.py:932",
    "texte": "Ik heb geen remtemperatuur."
   },
   {
    "fr": "Freins à {0} degrés devant et {1} derrière.",
    "en": "Brakes at {0} degrees front and {1} rear.",
-   "ou": "questions.py:931",
+   "ou": "questions.py:936",
    "texte": "Remmen op {0} graden voor en {1} achter."
   },
   {
    "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
    "en": "The {0} is very hot, ease the big stops or open the ducts.",
-   "ou": "questions.py:935",
+   "ou": "questions.py:940",
    "texte": "{0} wordt erg heet, spaar de zware rempunten of zet de koeling open."
   },
   {
    "fr": "Ils sont froids, appuie fort sur les premiers freinages.",
    "en": "They're cold, brake hard to warm them.",
-   "ou": "questions.py:940",
+   "ou": "questions.py:945",
    "texte": "Ze zijn koud, rem stevig om ze op te warmen."
   },
   {
    "fr": "C'est dans la bonne fenêtre.",
    "en": "That's in the window.",
-   "ou": "questions.py:942",
+   "ou": "questions.py:947",
    "texte": "Dat zit in het juiste venster."
   },
   {
    "fr": "Répartition à {0} % sur l'avant.",
    "en": "Brake bias at {0}% front.",
-   "ou": "questions.py:949",
+   "ou": "questions.py:954",
    "texte": "Rembalans op {0} % voor."
   },
   {
    "fr": "Il me faut encore deux ou trois tours propres pour juger.",
    "en": "I need two or three more clean laps to judge.",
-   "ou": "questions.py:953",
+   "ou": "questions.py:958",
    "texte": "Ik heb nog twee of drie schone rondes nodig om te oordelen."
   },
   {
    "fr": "Tu bloques l'avant au freinage : recule-la d'un demi-point.",
    "en": "You're locking the fronts: move it back half a point.",
-   "ou": "questions.py:960",
+   "ou": "questions.py:965",
    "texte": "Je blokkeert voor bij het remmen: zet hem een halve punt naar achteren."
   },
   {
    "fr": "Tu bloques l'arrière au freinage : avance-la d'un demi-point.",
    "en": "You're locking the rears: move it forward half a point.",
-   "ou": "questions.py:962",
+   "ou": "questions.py:967",
    "texte": "Je blokkeert achter bij het remmen: zet hem een halve punt naar voren."
   },
   {
    "fr": "L'arrière bouge à l'entrée des virages : un demi-point vers l'avant le calmera.",
    "en": "The rear moves on corner entry: half a point forward will settle it.",
-   "ou": "questions.py:964",
-   "texte": "De achterkant beweegt bij het insturen: een halve punt naar voren maakt hem rustiger."
-  },
-  {
-   "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
-   "en": "Understeer on entry: half a point back will help it turn in.",
    "ou": "questions.py:969",
-   "texte": "Onderstuur bij het insturen: een halve punt naar achteren helpt de auto te draaien."
+   "texte": "De achterkant beweegt bij het insturen: een halve punt naar voren maakt hem rustiger."
   },
   {
    "fr": "Je calcule encore, donne-moi un ou deux tours propres.",
@@ -5266,34 +5272,28 @@
    "texte": "Ik reken nog, geef me een of twee nette ronden."
   },
   {
+   "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
+   "en": "Understeer on entry: half a point back will help it turn in.",
+   "ou": "questions.py:974",
+   "texte": "Onderstuur bij het insturen: een halve punt naar achteren helpt de auto te draaien."
+  },
+  {
    "fr": "Elle me paraît bonne : pas de blocage qui se répète.",
    "en": "Looks good to me: no repeated lock-ups.",
-   "ou": "questions.py:974",
+   "ou": "questions.py:979",
    "texte": "Lijkt me goed: geen herhaald blokkeren."
   },
   {
    "fr": "Limites de piste : {0} point{1} sur {2}.",
    "en": "Track limits: {3} of {4} points.",
-   "ou": "questions.py:988",
+   "ou": "questions.py:993",
    "texte": "Baanlimieten: {0} {1?punten:punt} van {2}."
   },
   {
    "fr": "Encore une sortie et c'est la pénalité, reste bien dans les lignes.",
    "en": "One more and it's a penalty, stay inside the lines.",
-   "ou": "questions.py:990",
+   "ou": "questions.py:995",
    "texte": "Nog één keer eraf en het is een straf, blijf binnen de lijnen."
-  },
-  {
-   "fr": "Ce tour est invalidé, il ne comptera pas.",
-   "en": "This lap is invalidated, it won't count.",
-   "ou": "questions.py:998",
-   "texte": "Deze ronde is ongeldig, hij telt niet."
-  },
-  {
-   "fr": "Pour l'instant ton tour est valide.",
-   "en": "Your lap is valid so far.",
-   "ou": "questions.py:999",
-   "texte": "Je ronde is tot nu toe geldig."
   },
   {
    "fr": "vosk-model-small-fr-0.22",
@@ -7956,715 +7956,715 @@
   {
    "fr": "V",
    "en": "T",
-   "ou": "ui/index.html:1066",
+   "ou": "ui/index.html:1067",
    "texte": "B"
   },
   {
    "fr": "PNEUS",
    "en": "TYRES",
-   "ou": "ui/index.html:1067",
+   "ou": "ui/index.html:1068",
    "texte": "BANDEN"
   },
   {
    "fr": "Voiture équilibrée, rien de répétitif.",
    "en": "Car balanced, nothing recurring.",
-   "ou": "ui/index.html:1068",
+   "ou": "ui/index.html:1069",
    "texte": "Auto in balans, niets terugkerends."
   },
   {
    "fr": "devant / derrière",
    "en": "ahead / behind",
-   "ou": "ui/index.html:1070",
+   "ou": "ui/index.html:1071",
    "texte": "voor / achter"
   },
   {
    "fr": "· secteurs : <span class=\"good\">vert</span> tu gagnes, <span class=\"bad\">rose</span> tu perds",
    "en": "· sectors: <span class=\"good\">green</span> you gain, <span class=\"bad\">pink</span> you lose",
-   "ou": "ui/index.html:1072",
+   "ou": "ui/index.html:1073",
    "texte": "· sectoren: <span class=\"good\">groen</span> je wint, <span class=\"bad\">roze</span> je verliest"
   },
   {
    "fr": "Appli arrêtée",
    "en": "App stopped",
-   "ou": "ui/index.html:1077",
+   "ou": "ui/index.html:1078",
    "texte": "App gestopt"
   },
   {
    "fr": "Micro par défaut de Windows",
    "en": "Windows default mic",
-   "ou": "ui/index.html:1083",
+   "ou": "ui/index.html:1084",
    "texte": "Standaardmicrofoon van Windows"
   },
   {
    "fr": "(défaut)",
    "en": "(default)",
-   "ou": "ui/index.html:1084",
+   "ou": "ui/index.html:1085",
    "texte": "(standaard)"
   },
   {
    "fr": "Sortie par défaut de Windows",
    "en": "Windows default output",
-   "ou": "ui/index.html:1092",
+   "ou": "ui/index.html:1093",
    "texte": "Standaarduitvoer van Windows"
   },
   {
    "fr": "(débranchée)",
    "en": "(unplugged)",
-   "ou": "ui/index.html:1095",
+   "ou": "ui/index.html:1096",
    "texte": "(losgekoppeld)"
   },
   {
    "fr": "Oui",
    "en": "On",
-   "ou": "ui/index.html:1130",
+   "ou": "ui/index.html:1131",
    "texte": "Ja"
   },
   {
    "fr": "Non",
    "en": "Off",
-   "ou": "ui/index.html:1130",
+   "ou": "ui/index.html:1131",
    "texte": "Uit"
   },
   {
    "fr": "Rester appuyé pour parler",
    "en": "Hold to talk",
-   "ou": "ui/index.html:1132",
+   "ou": "ui/index.html:1133",
    "texte": "Ingedrukt houden om te praten"
   },
   {
    "fr": "Appuyer une fois (arrêt tout seul à la fin de la phrase)",
    "en": "Press once (stops by itself when you finish)",
-   "ou": "ui/index.html:1132",
+   "ou": "ui/index.html:1133",
    "texte": "Eén keer drukken (stopt vanzelf als je klaar bent)"
   },
   {
    "fr": "Rapide",
    "en": "Fast",
-   "ou": "ui/index.html:1134",
+   "ou": "ui/index.html:1135",
    "texte": "Snel"
   },
   {
    "fr": "Précise (plus lente)",
    "en": "Precise (slower)",
-   "ou": "ui/index.html:1134",
+   "ou": "ui/index.html:1135",
    "texte": "Nauwkeurig (trager)"
   },
   {
    "fr": "Demander (fenêtre de Steam)",
    "en": "Ask (Steam window)",
-   "ou": "ui/index.html:1137",
+   "ou": "ui/index.html:1138",
    "texte": "Vragen (Steam-venster)"
   },
   {
    "fr": "Normal (écran)",
    "en": "Normal (screen)",
-   "ou": "ui/index.html:1137",
+   "ou": "ui/index.html:1138",
    "texte": "Normaal (scherm)"
   },
   {
    "fr": "VR – SteamVR",
    "en": "VR – SteamVR",
-   "ou": "ui/index.html:1138",
+   "ou": "ui/index.html:1139",
    "texte": "VR – SteamVR"
   },
   {
    "fr": "VR – OpenXR",
    "en": "VR – OpenXR",
-   "ou": "ui/index.html:1138",
+   "ou": "ui/index.html:1139",
    "texte": "VR – OpenXR"
   },
   {
    "fr": "Sobre (juste l'info)",
    "en": "Plain (just the info)",
-   "ou": "ui/index.html:1142",
+   "ou": "ui/index.html:1143",
    "texte": "Zakelijk (alleen de info)"
   },
   {
    "fr": "Radio d'équipe",
    "en": "Team radio",
-   "ou": "ui/index.html:1142",
+   "ou": "ui/index.html:1143",
    "texte": "Teamradio"
   },
   {
    "fr": "Détendu",
    "en": "Laid-back",
-   "ou": "ui/index.html:1143",
+   "ou": "ui/index.html:1144",
    "texte": "Relaxed"
   },
   {
    "fr": "Copier l'adresse",
    "en": "Copy the address",
-   "ou": "ui/index.html:1156",
+   "ou": "ui/index.html:1157",
    "texte": "Adres kopiëren"
   },
   {
    "fr": "Copié ✓",
    "en": "Copied ✓",
-   "ou": "ui/index.html:1159",
+   "ou": "ui/index.html:1160",
    "texte": "Gekopieerd ✓"
   },
   {
    "fr": "Copier le lien",
    "en": "Copy the link",
-   "ou": "ui/index.html:1166",
+   "ou": "ui/index.html:1167",
    "texte": "Link kopiëren"
   },
   {
    "fr": "À chaque tour",
    "en": "Every lap",
-   "ou": "ui/index.html:1174",
+   "ou": "ui/index.html:1175",
    "texte": "Elke ronde"
   },
   {
    "fr": "De temps en temps",
    "en": "Now and then",
-   "ou": "ui/index.html:1174",
+   "ou": "ui/index.html:1175",
    "texte": "Af en toe"
   },
   {
    "fr": "Seulement si je demande",
    "en": "Only when I ask",
-   "ou": "ui/index.html:1175",
+   "ou": "ui/index.html:1176",
    "texte": "Alleen als ik het vraag"
   },
   {
    "fr": "Le strict nécessaire : drapeaux jaunes, alertes, stands. Tu lui demandes le reste.",
    "en": "Only the essentials: yellow flags, warnings, pits. Ask him for the rest.",
-   "ou": "ui/index.html:1199",
+   "ou": "ui/index.html:1200",
    "texte": "Alleen het nodige: gele vlaggen, waarschuwingen, pits. De rest vraag je hem."
   },
   {
    "fr": "Comme un vrai ingé : l'utile, sans bavarder. Chrono en essais et qualif, écarts de temps en temps en course.",
    "en": "Like a real engineer: what matters, no chatter. Lap times in practice and quali, gaps now and then in races.",
-   "ou": "ui/index.html:1200",
+   "ou": "ui/index.html:1201",
    "texte": "Zoals een echte engineer: alleen het nuttige, geen gepraat. Rondetijd in training en kwalificatie, gaten af en toe in de race."
   },
   {
    "fr": "Chrono à chaque tour, écarts à chaque tour, encouragements.",
    "en": "Lap time every lap, gaps every lap, encouragement.",
-   "ou": "ui/index.html:1201",
+   "ou": "ui/index.html:1202",
    "texte": "Rondetijd elke ronde, gaten elke ronde, aanmoediging."
   },
   {
    "fr": "Réglé à ta façon (voir « Personnaliser » plus bas).",
    "en": "Your own mix (see « Customise » below).",
-   "ou": "ui/index.html:1202",
+   "ou": "ui/index.html:1203",
    "texte": "Op jouw manier (zie „Aanpassen” hieronder)."
   },
   {
    "fr": "Discret",
    "en": "Quiet",
-   "ou": "ui/index.html:1204",
+   "ou": "ui/index.html:1205",
    "texte": "Ingetogen"
   },
   {
    "fr": "Normal",
    "en": "Normal",
-   "ou": "ui/index.html:1204",
+   "ou": "ui/index.html:1205",
    "texte": "Normaal"
   },
   {
    "fr": "Bavard",
    "en": "Chatty",
-   "ou": "ui/index.html:1204",
+   "ou": "ui/index.html:1205",
    "texte": "Spraakzaam"
   },
   {
    "fr": "Personnalisé",
    "en": "Custom",
-   "ou": "ui/index.html:1205",
+   "ou": "ui/index.html:1206",
    "texte": "Aangepast"
   },
   {
    "fr": "En essais et qualif",
    "en": "In practice and quali",
-   "ou": "ui/index.html:1231",
+   "ou": "ui/index.html:1232",
    "texte": "In training en kwalificatie"
   },
   {
    "fr": "Toujours (aussi en course)",
    "en": "Always (races too)",
-   "ou": "ui/index.html:1232",
+   "ou": "ui/index.html:1233",
    "texte": "Altijd (ook in de race)"
   },
   {
    "fr": "Spotter on / off",
    "en": "Spotter on / off",
-   "ou": "ui/index.html:1245",
+   "ou": "ui/index.html:1246",
    "texte": "Spotter aan / uit"
   },
   {
    "fr": "Radio on / off",
    "en": "Radio on / off",
-   "ou": "ui/index.html:1245",
+   "ou": "ui/index.html:1246",
    "texte": "Radio aan / uit"
   },
   {
    "fr": "Mode silence",
    "en": "Quiet mode",
-   "ou": "ui/index.html:1246",
+   "ou": "ui/index.html:1247",
    "texte": "Stille modus"
   },
   {
    "fr": "Choisir",
    "en": "Set",
-   "ou": "ui/index.html:1252",
+   "ou": "ui/index.html:1253",
    "texte": "Kiezen"
   },
   {
    "fr": "Retirer",
    "en": "Remove",
-   "ou": "ui/index.html:1253",
+   "ou": "ui/index.html:1254",
    "texte": "Verwijderen"
   },
   {
    "fr": "À bientôt sur la piste ! 🏁",
    "en": "See you on track! 🏁",
-   "ou": "ui/index.html:1273",
+   "ou": "ui/index.html:1274",
    "texte": "Tot snel op de baan! 🏁"
   },
   {
    "fr": "Apex Radio est fermé. Tu peux fermer cette fenêtre.",
    "en": "Apex Radio is closed. You can close this window.",
-   "ou": "ui/index.html:1274",
+   "ou": "ui/index.html:1275",
    "texte": "Apex Radio is gesloten. Je kunt dit venster sluiten."
   },
   {
    "fr": "Recherche…",
    "en": "Searching…",
-   "ou": "ui/index.html:1286",
+   "ou": "ui/index.html:1287",
    "texte": "Zoeken…"
   },
   {
    "fr": "Dossier trouvé : {0}",
    "en": "Folder found: {0}",
-   "ou": "ui/index.html:1288",
+   "ou": "ui/index.html:1289",
    "texte": "Map gevonden: {0}"
   },
   {
    "fr": "Aucun dossier choisi.",
    "en": "No folder chosen.",
-   "ou": "ui/index.html:1289",
+   "ou": "ui/index.html:1290",
    "texte": "Geen map gekozen."
   },
   {
    "fr": "Circuit détecté : {0}",
    "en": "Track detected: {0}",
-   "ou": "ui/index.html:1298",
+   "ou": "ui/index.html:1299",
    "texte": "Circuit gevonden: {0}"
   },
   {
    "fr": "Aucun circuit détecté pour l'instant (lance le jeu, ou choisis le dossier).",
    "en": "No track detected yet (start the game, or choose the folder).",
-   "ou": "ui/index.html:1298",
+   "ou": "ui/index.html:1299",
    "texte": "Nog geen circuit gevonden (start het spel of kies de map)."
   },
   {
    "fr": "Dossier des setups LMU introuvable : {0}",
    "en": "LMU setups folder not found: {0}",
-   "ou": "ui/index.html:1299",
+   "ou": "ui/index.html:1300",
    "texte": "LMU-setupmap niet gevonden: {0}"
   },
   {
    "fr": "Setup en cours : setup d'usine (pas encore enregistré)",
    "en": "Current setup: default setup (not saved yet)",
-   "ou": "ui/index.html:1313",
+   "ou": "ui/index.html:1314",
    "texte": "Huidige setup: standaardsetup (nog niet opgeslagen)"
   },
   {
    "fr": "Setup en cours : {0}",
    "en": "Current setup: {0}",
-   "ou": "ui/index.html:1313",
+   "ou": "ui/index.html:1314",
    "texte": "Huidige setup: {0}"
   },
   {
    "fr": "Aucun setup choisi pour ce circuit.",
    "en": "No setup chosen for this track.",
-   "ou": "ui/index.html:1313",
+   "ou": "ui/index.html:1314",
    "texte": "Geen setup gekozen voor dit circuit."
   },
   {
    "fr": "Ce setup a été fait pour la {0}, mais tu es en {1}.",
    "en": "This setup was made for the {0}, but you're in the {1}.",
-   "ou": "ui/index.html:1316",
+   "ou": "ui/index.html:1317",
    "texte": "Deze setup is gemaakt voor de {0}, maar je rijdt in de {1}."
   },
   {
    "fr": "Même voiture : la copie APEX sera convertie pour ta version.",
    "en": "Same car: the APEX copy will be converted for your version.",
-   "ou": "ui/index.html:1317",
+   "ou": "ui/index.html:1318",
    "texte": "Zelfde auto: de APEX-kopie wordt omgezet voor jouw versie."
   },
   {
    "fr": "Choisis d'abord le setup chargé dans le jeu (étape 1).",
    "en": "First choose the setup loaded in the game (step 1).",
-   "ou": "ui/index.html:1321",
+   "ou": "ui/index.html:1322",
    "texte": "Kies eerst de setup die in het spel geladen is (stap 1)."
   },
   {
    "fr": "Fais quelques tours propres : l'analyse en a {0}, il en faut au moins 3.",
    "en": "Do a few clean laps: the analysis has {0}, it needs at least 3.",
-   "ou": "ui/index.html:1324",
+   "ou": "ui/index.html:1325",
    "texte": "Rij een paar nette ronden: de analyse heeft er {0}, hij heeft er minstens 3 nodig."
   },
   {
    "fr": "Coche les réglages à appliquer :",
    "en": "Tick the changes to apply:",
-   "ou": "ui/index.html:1325",
+   "ou": "ui/index.html:1326",
    "texte": "Vink de wijzigingen aan die je wilt toepassen:"
   },
   {
    "fr": "Rien à changer pour l'instant : la voiture est équilibrée.",
    "en": "Nothing to change for now: the car is balanced.",
-   "ou": "ui/index.html:1325",
+   "ou": "ui/index.html:1326",
    "texte": "Voorlopig niets te veranderen: de auto is in balans."
   },
   {
    "fr": "Réglage",
    "en": "Setting",
-   "ou": "ui/index.html:1326",
+   "ou": "ui/index.html:1327",
    "texte": "Instelling"
   },
   {
    "fr": "Actuel",
    "en": "Current",
-   "ou": "ui/index.html:1326",
+   "ou": "ui/index.html:1327",
    "texte": "Huidig"
   },
   {
    "fr": "Proposé",
    "en": "Suggested",
-   "ou": "ui/index.html:1326",
+   "ou": "ui/index.html:1327",
    "texte": "Voorgesteld"
   },
   {
    "fr": "FAIT EN PISTE",
    "en": "SET ON TRACK",
-   "ou": "ui/index.html:1328",
+   "ou": "ui/index.html:1329",
    "texte": "INGESTELD OP DE BAAN"
   },
   {
    "fr": "ESSENCE",
    "en": "FUEL",
-   "ou": "ui/index.html:1328",
+   "ou": "ui/index.html:1329",
    "texte": "BRANDSTOF"
   },
   {
    "fr": "v1 · ton setup de départ ({0})",
    "en": "v1 · your starting setup ({0})",
-   "ou": "ui/index.html:1339",
+   "ou": "ui/index.html:1340",
    "texte": "v1 · je startsetup ({0})"
   },
   {
    "fr": "depuis",
    "en": "from",
-   "ou": "ui/index.html:1339",
+   "ou": "ui/index.html:1340",
    "texte": "vanaf"
   },
   {
    "fr": "la plus rapide",
    "en": "fastest",
-   "ou": "ui/index.html:1340",
+   "ou": "ui/index.html:1341",
    "texte": "de snelste"
   },
   {
    "fr": "dans le fichier APEX",
    "en": "in the APEX file",
-   "ou": "ui/index.html:1341",
+   "ou": "ui/index.html:1342",
    "texte": "in het APEX-bestand"
   },
   {
    "fr": "Remettre cette version",
    "en": "Restore this version",
-   "ou": "ui/index.html:1344",
+   "ou": "ui/index.html:1345",
    "texte": "Deze versie terugzetten"
   },
   {
    "fr": "setup de départ",
    "en": "starting setup",
-   "ou": "ui/index.html:1346",
+   "ou": "ui/index.html:1347",
    "texte": "startsetup"
   },
   {
    "fr": "Fichier dans LMU : <b>{0}</b> (un seul fichier {1}, mis à jour à chaque version)",
    "en": "File in LMU: <b>{0}</b> (one {1} file, updated with each version)",
-   "ou": "ui/index.html:1347",
+   "ou": "ui/index.html:1348",
    "texte": "Bestand in LMU: <b>{0}</b> (één enkel {1}-bestand, bijgewerkt bij elke versie)"
   },
   {
    "fr": "Bilan",
    "en": "Review",
-   "ou": "ui/index.html:1349",
+   "ou": "ui/index.html:1350",
    "texte": "Balans"
   },
   {
    "fr": "Revenir à",
    "en": "Go back to",
-   "ou": "ui/index.html:1350",
+   "ou": "ui/index.html:1351",
    "texte": "Terug naar"
   },
   {
    "fr": "<br>Pas encore de version créée par Apex Radio sur ce circuit.",
    "en": "<br>No version created by Apex Radio on this track yet.",
-   "ou": "ui/index.html:1352",
+   "ou": "ui/index.html:1353",
    "texte": "<br>Apex Radio heeft op dit circuit nog geen versie gemaakt."
   },
   {
    "fr": "<span class=\"good\">{0} remis en {1}</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} restored to {1}</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1355",
+   "ou": "ui/index.html:1356",
    "texte": "<span class=\"good\">{0} teruggezet naar {1}</span> — laad het opnieuw in de LMU-garage."
   },
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1376",
+   "ou": "ui/index.html:1377",
    "texte": "gemeten verbruik {0} L/ronde"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1376",
+   "ou": "ui/index.html:1377",
    "texte": "verbruik nog niet gemeten"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1377",
+   "ou": "ui/index.html:1378",
    "texte": "bij de start"
   },
   {
    "fr": "Durée de la qualif",
    "en": "Qualifying length",
-   "ou": "ui/index.html:1378",
+   "ou": "ui/index.html:1379",
    "texte": "Duur van de kwalificatie"
   },
   {
    "fr": "Durée de la qualif en minutes",
    "en": "Qualifying length in minutes",
-   "ou": "ui/index.html:1378",
+   "ou": "ui/index.html:1379",
    "texte": "Duur van de kwalificatie in minuten"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1378",
+   "ou": "ui/index.html:1379",
    "texte": "Raceduur in minuten"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1380",
    "texte": "of"
   },
   {
    "fr": "Nombre de tours lancés",
    "en": "Number of flying laps",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1380",
    "texte": "Aantal vliegende rondes"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1380",
    "texte": "Aantal ronden"
   },
   {
    "fr": "tours lancés",
    "en": "flying laps",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1380",
    "texte": "vliegende rondes"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1406",
+   "ou": "ui/index.html:1407",
    "texte": "Kies je radioknop (stuur of toetsenbord)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1407",
+   "ou": "ui/index.html:1408",
    "texte": "Test de stem van de engineer"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1408",
+   "ou": "ui/index.html:1409",
    "texte": "Hou je radioknop ingedrukt en zeg „hoor je me?\""
   },
   {
    "fr": "Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO ou Automobilista 2)",
    "en": "Start your game (Le Mans Ultimate, Assetto Corsa EVO or Automobilista 2)",
-   "ou": "ui/index.html:1409",
+   "ou": "ui/index.html:1410",
    "texte": "Start je game (Le Mans Ultimate, Assetto Corsa EVO of Automobilista 2)"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1415",
+   "ou": "ui/index.html:1416",
    "texte": "▶ Starten"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1415",
+   "ou": "ui/index.html:1416",
    "texte": "Instellen"
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1445",
+   "ou": "ui/index.html:1446",
    "texte": "⏳ Wordt gestart…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1462",
+   "ou": "ui/index.html:1463",
    "texte": "Weer tonen"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1491",
+   "ou": "ui/index.html:1492",
    "texte": "Plak eerst de webhook-link."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1492",
+   "ou": "ui/index.html:1493",
    "texte": "Bezig met testen…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1494",
+   "ou": "ui/index.html:1495",
    "texte": "✓ Gekoppeld! Er is een testbericht in het kanaal aangekomen."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1495",
+   "ou": "ui/index.html:1496",
    "texte": "Deze link is geen Discord-webhook."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1499",
+   "ou": "ui/index.html:1500",
    "texte": "Webhook verwijderd."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1502",
+   "ou": "ui/index.html:1503",
    "texte": "✓ '{0}' gekopieerd, Discord opent het LMU-setupkanaal: druk op Ctrl+V."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1503",
+   "ou": "ui/index.html:1504",
    "texte": "Nog geen setup voor dit circuit: kies hem in stap 1 of maak het APEX-bestand."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1504",
+   "ou": "ui/index.html:1505",
    "texte": "Kan het bestand niet kopiëren."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1507",
+   "ou": "ui/index.html:1508",
    "texte": "Versturen…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1509",
+   "ou": "ui/index.html:1510",
    "texte": "✓ '{0}' verstuurd naar het teamkanaal."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1510",
+   "ou": "ui/index.html:1511",
    "texte": "Nog geen setup voor dit circuit."
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:1515",
+   "ou": "ui/index.html:1516",
    "texte": "Update wordt geïnstalleerd… Apex sluit en opent daarna vanzelf weer."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:1521",
+   "ou": "ui/index.html:1522",
    "texte": "Installeren lukt niet, gebruik de knop DOWNLOADEN."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:1557",
+   "ou": "ui/index.html:1558",
    "texte": "<span class=\"good\">{0} bijgewerkt ({1})</span> — laad het opnieuw in de LMU-garage en rij dan een paar ronden om te vergelijken."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:1558",
+   "ou": "ui/index.html:1559",
    "texte": "Je basissetup was {0}: ik heb de APEX-kopie omgezet voor de LMP2 {1} (zelfde auto, Oreca 07). Controleer de instellingen in de garage voor je gaat rijden."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:1576",
+   "ou": "ui/index.html:1577",
    "texte": "✓ Klaar, vastzetten"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:1576",
+   "ou": "ui/index.html:1577",
    "texte": "Overlays plaatsen"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:1577",
+   "ou": "ui/index.html:1578",
    "texte": "Alles tonen"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:1577",
+   "ou": "ui/index.html:1578",
    "texte": "Alles verbergen"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:1578",
+   "ou": "ui/index.html:1579",
    "texte": "Beschikbaar in het Apex Radio-venster (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:1579",
+   "ou": "ui/index.html:1580",
    "texte": "Sleep elk blok met de muis, scrollwiel (of − / +) voor de grootte en klik dan op „Klaar”."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:1593",
+   "ou": "ui/index.html:1594",
    "texte": "Kan het logboek niet kopiëren."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:1594",
+   "ou": "ui/index.html:1595",
    "texte": "Logboek gekopieerd! Plak het (Ctrl+V) op Discord, kanaal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:1595",
+   "ou": "ui/index.html:1596",
    "texte": "Logboek opgeslagen: sleep het bestand dat in de Verkenner is geopend naar Discord."
   },
   {
@@ -8694,1501 +8694,1501 @@
   {
    "fr": "Radio : l'ingénieur parle ou se tait",
    "en": "Radio: the engineer talks or stays silent",
-   "ou": "ui/index.html:302",
+   "ou": "ui/index.html:303",
    "texte": "Radio: de engineer praat of zwijgt"
   },
   {
    "fr": "Silence",
    "en": "Quiet",
-   "ou": "ui/index.html:303",
+   "ou": "ui/index.html:304",
    "texte": "Stil"
   },
   {
    "fr": "Mode silence : l'ingénieur ne dit plus que l'urgent (box, drapeau jaune, spotter, réponses). Tu peux aussi dire « silence » ou « reparle » à la radio.",
    "en": "Quiet mode: urgent calls only (box, yellow flag, spotter, answers). You can also say \"be quiet\" or \"talk again\" on the radio.",
-   "ou": "ui/index.html:303",
+   "ou": "ui/index.html:304",
    "texte": "Stille modus: alleen het dringende (box, gele vlag, spotter, antwoorden). Je kunt op de radio ook „stil\" of „praat weer\" zeggen."
   },
   {
    "fr": "Spotter gauche / droite",
    "en": "Left / right spotter",
-   "ou": "ui/index.html:304",
+   "ou": "ui/index.html:305",
    "texte": "Spotter links / rechts"
   },
   {
    "fr": "ATELIER SETUP",
    "en": "SETUP WORKSHOP",
-   "ou": "ui/index.html:306",
+   "ou": "ui/index.html:307",
    "texte": "SETUP-WERKPLAATS"
   },
   {
    "fr": "Écran de l'ingénieur : ta voiture, la carte et le classement détaillé (2e écran, tablette)",
    "en": "Engineer screen: your car, the map and the detailed standings (2nd screen, tablet)",
-   "ou": "ui/index.html:309",
+   "ou": "ui/index.html:310",
    "texte": "Scherm van de engineer: je auto, de kaart en het gedetailleerde klassement (2e scherm, tablet)"
   },
   {
    "fr": "Ce que tu peux demander à Apex à la radio",
    "en": "What you can ask Apex on the radio",
-   "ou": "ui/index.html:310",
+   "ou": "ui/index.html:311",
    "texte": "Wat je Apex via de radio kunt vragen"
   },
   {
    "fr": "COMPARER",
    "en": "COMPARE",
-   "ou": "ui/index.html:312",
+   "ou": "ui/index.html:313",
    "texte": "VERGELIJKEN"
   },
   {
    "fr": "Comparer deux tours : vitesse, gaz, frein, écart et carte",
    "en": "Compare two laps: speed, throttle, brake, gap and map",
-   "ou": "ui/index.html:312",
+   "ou": "ui/index.html:313",
    "texte": "Twee rondes vergelijken: snelheid, gas, rem, gat en kaart"
   },
   {
    "fr": "Réglages",
    "en": "Settings",
-   "ou": "ui/index.html:313",
+   "ou": "ui/index.html:314",
    "texte": "Instellingen"
   },
   {
    "fr": "Afficher Apex sur ton téléphone",
    "en": "Show Apex on your phone",
-   "ou": "ui/index.html:314",
+   "ou": "ui/index.html:315",
    "texte": "Apex op je telefoon tonen"
   },
   {
    "fr": "Fermer Apex Radio",
    "en": "Close Apex Radio",
-   "ou": "ui/index.html:315",
+   "ou": "ui/index.html:316",
    "texte": "Apex Radio sluiten"
   },
   {
    "fr": "Premiers pas",
    "en": "Getting started",
-   "ou": "ui/index.html:324",
+   "ou": "ui/index.html:325",
    "texte": "Aan de slag"
   },
   {
    "fr": "Masquer",
    "en": "Hide",
-   "ou": "ui/index.html:324",
+   "ou": "ui/index.html:325",
    "texte": "Verbergen"
   },
   {
    "fr": "Consigne",
    "en": "Call",
-   "ou": "ui/index.html:328",
+   "ou": "ui/index.html:329",
    "texte": "Melding"
   },
   {
    "fr": "Poser une question au clavier…",
    "en": "Type a question…",
-   "ou": "ui/index.html:342",
+   "ou": "ui/index.html:343",
    "texte": "Typ een vraag…"
   },
   {
    "fr": "Lance Le Mans Ultimate, Assetto Corsa EVO ou Automobilista 2 et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small>",
    "en": "Start Le Mans Ultimate, Assetto Corsa EVO or Automobilista 2 and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → « Project CARS 2 ».</small>",
-   "ou": "ui/index.html:348",
+   "ou": "ui/index.html:349",
    "texte": "Start Le Mans Ultimate, Assetto Corsa EVO of Automobilista 2 en stap in je auto: het dashboard verschijnt vanzelf.<br><small>Automobilista 2: in de game, Opties → Systeem → Gedeeld geheugen → 'Project CARS 2'.</small>"
   },
   {
    "fr": "MODE ÉQUIPIER",
    "en": "TEAMMATE MODE",
-   "ou": "ui/index.html:350",
+   "ou": "ui/index.html:351",
    "texte": "TEAMGENOOT-MODUS"
   },
   {
    "fr": "Position",
    "en": "Position",
-   "ou": "ui/index.html:353",
+   "ou": "ui/index.html:354",
    "texte": "Positie"
   },
   {
    "fr": "Devant",
    "en": "Ahead",
-   "ou": "ui/index.html:357",
+   "ou": "ui/index.html:358",
    "texte": "Voor je"
   },
   {
    "fr": "Derrière",
    "en": "Behind",
-   "ou": "ui/index.html:358",
+   "ou": "ui/index.html:359",
    "texte": "Achter je"
   },
   {
    "fr": "Temps restant",
    "en": "Time left",
-   "ou": "ui/index.html:360",
+   "ou": "ui/index.html:361",
    "texte": "Resterende tijd"
   },
   {
    "fr": "Pneus",
    "en": "Tyres",
-   "ou": "ui/index.html:362",
+   "ou": "ui/index.html:363",
    "texte": "Banden"
   },
   {
    "fr": "Secteurs du dernier tour",
    "en": "Last lap sectors",
-   "ou": "ui/index.html:363",
+   "ou": "ui/index.html:364",
    "texte": "Sectoren laatste ronde"
   },
   {
    "fr": "Général / pénalités",
    "en": "Overall / penalties",
-   "ou": "ui/index.html:364",
+   "ou": "ui/index.html:365",
    "texte": "Algemeen / straffen"
   },
   {
    "fr": "Quand un coéquipier roule, le jeu ne donne ni l'essence ni l'usure des pneus de la voiture. Demande à la radio : position, écart, temps au tour, arrêts, relais, pneus.",
    "en": "When a teammate drives, the game gives neither the fuel nor the tyre wear of the car. Ask the radio: position, gap, lap times, stops, stint, tyres.",
-   "ou": "ui/index.html:366",
+   "ou": "ui/index.html:367",
    "texte": "Als een teamgenoot rijdt, geeft het spel geen brandstof en geen bandenslijtage. Vraag het de radio: positie, gat, rondetijden, stops, stint, banden."
   },
   {
    "fr": "Carburant",
    "en": "Fuel",
-   "ou": "ui/index.html:383",
+   "ou": "ui/index.html:384",
    "texte": "Brandstof"
   },
   {
    "fr": "Stand :",
    "en": "Pit:",
-   "ou": "ui/index.html:396",
+   "ou": "ui/index.html:397",
    "texte": "Pit:"
   },
   {
    "fr": "À LA DEMANDE",
    "en": "ON REQUEST",
-   "ou": "ui/index.html:397",
+   "ou": "ui/index.html:398",
    "texte": "OP VERZOEK"
   },
   {
    "fr": "RÉGLER",
    "en": "SET",
-   "ou": "ui/index.html:398",
+   "ou": "ui/index.html:399",
    "texte": "INSTELLEN"
   },
   {
    "fr": "Régler le menu des stands maintenant",
    "en": "Set the pit menu now",
-   "ou": "ui/index.html:398",
+   "ou": "ui/index.html:399",
    "texte": "Pitmenu nu instellen"
   },
   {
    "fr": "Masqué :",
    "en": "Hidden:",
-   "ou": "ui/index.html:403",
+   "ou": "ui/index.html:404",
    "texte": "Verborgen:"
   },
   {
    "fr": "Avant usure critique",
    "en": "Before critical wear",
-   "ou": "ui/index.html:409",
+   "ou": "ui/index.html:410",
    "texte": "Tot kritieke slijtage"
   },
   {
    "fr": "Air / piste",
    "en": "Air / track",
-   "ou": "ui/index.html:414",
+   "ou": "ui/index.html:415",
    "texte": "Lucht / baan"
   },
   {
    "fr": "Masquer le circuit",
    "en": "Hide the track",
-   "ou": "ui/index.html:419",
+   "ou": "ui/index.html:420",
    "texte": "Circuit verbergen"
   },
   {
    "fr": "Circuit",
    "en": "Track",
-   "ou": "ui/index.html:420",
+   "ou": "ui/index.html:421",
    "texte": "Circuit"
   },
   {
    "fr": "Circuit plus petit",
    "en": "Smaller track",
-   "ou": "ui/index.html:421",
+   "ou": "ui/index.html:422",
    "texte": "Circuit kleiner"
   },
   {
    "fr": "Circuit plus grand",
    "en": "Bigger track",
-   "ou": "ui/index.html:421",
+   "ou": "ui/index.html:422",
    "texte": "Circuit groter"
   },
   {
    "fr": "Circuit en plein écran (Échap pour revenir)",
    "en": "Full-screen track (Esc to go back)",
-   "ou": "ui/index.html:421",
+   "ou": "ui/index.html:422",
    "texte": "Circuit op volledig scherm (Esc om terug te gaan)"
   },
   {
    "fr": "Carte du circuit avec les voitures en direct",
    "en": "Live track map with all cars",
-   "ou": "ui/index.html:423",
+   "ou": "ui/index.html:424",
    "texte": "Live circuitkaart met alle auto's"
   },
   {
    "fr": "Chronos · secteurs",
    "en": "Lap times · sectors",
-   "ou": "ui/index.html:430",
+   "ou": "ui/index.html:431",
    "texte": "Rondetijden · sectoren"
   },
   {
    "fr": "Dernier / meilleur",
    "en": "Last / best",
-   "ou": "ui/index.html:430",
+   "ou": "ui/index.html:431",
    "texte": "Laatste / beste"
   },
   {
    "fr": "idéal",
    "en": "ideal",
-   "ou": "ui/index.html:430",
+   "ou": "ui/index.html:431",
    "texte": "ideaal"
   },
   {
    "fr": "Fermer Apex Radio ?",
    "en": "Close Apex Radio?",
-   "ou": "ui/index.html:448",
+   "ou": "ui/index.html:449",
    "texte": "Apex Radio sluiten?"
   },
   {
    "fr": "L'ingénieur ne te parlera plus jusqu'au prochain lancement d'Apex.",
    "en": "The engineer will stop talking until you start Apex again.",
-   "ou": "ui/index.html:449",
+   "ou": "ui/index.html:450",
    "texte": "De engineer praat niet meer met je tot je Apex opnieuw start."
   },
   {
    "fr": "Annuler",
    "en": "Cancel",
-   "ou": "ui/index.html:451",
+   "ou": "ui/index.html:452",
    "texte": "Annuleren"
   },
   {
    "fr": "Fermer",
    "en": "Close",
-   "ou": "ui/index.html:452",
+   "ou": "ui/index.html:453",
    "texte": "Sluiten"
   },
   {
    "fr": "Apex sur ton téléphone",
    "en": "Apex on your phone",
-   "ou": "ui/index.html:459",
+   "ou": "ui/index.html:460",
    "texte": "Apex op je telefoon"
   },
   {
    "fr": "Connecte ton téléphone au même Wi-Fi que ce PC.",
    "en": "Connect your phone to the same Wi-Fi as this PC.",
-   "ou": "ui/index.html:463",
+   "ou": "ui/index.html:464",
    "texte": "Verbind je telefoon met dezelfde wifi als deze pc."
   },
   {
    "fr": "Scanne le QR code avec l'appareil photo (ou tape l'adresse dans le navigateur).",
    "en": "Scan the QR code with the camera (or type the address in the browser).",
-   "ou": "ui/index.html:464",
+   "ou": "ui/index.html:465",
    "texte": "Scan de QR-code met de camera (of typ het adres in de browser)."
   },
   {
    "fr": "Astuce : dans le menu du navigateur, « Ajouter à l'écran d'accueil » en fait une icône comme une appli.",
    "en": "Tip: in the browser menu, « Add to home screen » makes it an app icon.",
-   "ou": "ui/index.html:465",
+   "ou": "ui/index.html:466",
    "texte": "Tip: in het browsermenu maakt 'Toevoegen aan startscherm' er een pictogram van, net als een app."
   },
   {
    "fr": "Ça ne s'ouvre pas sur le téléphone ?",
    "en": "Doesn't open on the phone?",
-   "ou": "ui/index.html:468",
+   "ou": "ui/index.html:469",
    "texte": "Opent het niet op de telefoon?"
   },
   {
    "fr": "Vérifie que le téléphone est sur le même Wi-Fi que le PC (pas en 4G/5G, pas sur un Wi-Fi invité) et qu'aucun VPN n'est allumé.",
    "en": "Check the phone is on the same Wi-Fi as the PC (not 4G/5G, not a guest Wi-Fi), and that no VPN is on.",
-   "ou": "ui/index.html:470",
+   "ou": "ui/index.html:471",
    "texte": "Controleer of de telefoon op dezelfde wifi zit als de pc (niet 4G/5G, geen gastnetwerk) en dat er geen vpn aanstaat."
   },
   {
    "fr": "Sur le PC : menu Démarrer, tape « Autoriser une application via le Pare-feu Windows » et ouvre-le.",
    "en": "On the PC: Start menu, type « Allow an app through Windows Firewall » and open it.",
-   "ou": "ui/index.html:471",
+   "ou": "ui/index.html:472",
    "texte": "Op de pc: Startmenu, typ 'Een app toestaan via Windows Firewall' en open het."
   },
   {
    "fr": "Clique sur « Modifier les paramètres », cherche « apexradio » ou « Python » dans la liste, coche Privé et Public, puis OK.",
    "en": "Click « Change settings », find « apexradio » or « Python » in the list and tick Private and Public, then OK.",
-   "ou": "ui/index.html:472",
+   "ou": "ui/index.html:473",
    "texte": "Klik op 'Instellingen wijzigen', zoek 'apexradio' of 'Python' in de lijst, vink Privé en Openbaar aan en dan OK."
   },
   {
    "fr": "Pas dans la liste ? « Autoriser une autre application » → « Parcourir », choisis ApexRadio.exe dans le dossier ci-dessous, puis coche Privé et Public.",
    "en": "Not in the list? « Allow another app » → « Browse », pick ApexRadio.exe in the folder below, then tick Private and Public.",
-   "ou": "ui/index.html:473",
+   "ou": "ui/index.html:474",
    "texte": "Staat het niet in de lijst? 'Een andere app toestaan' → 'Bladeren', kies ApexRadio.exe in de map hieronder en vink Privé en Openbaar aan."
   },
   {
    "fr": "Puis rescanne le QR code. Toujours bloqué ? Demande sur notre Discord.",
    "en": "Then scan the QR code again. Still stuck? Ask on our Discord.",
-   "ou": "ui/index.html:476",
+   "ou": "ui/index.html:477",
    "texte": "Scan daarna de QR-code opnieuw. Nog steeds geblokkeerd? Vraag het op onze Discord."
   },
   {
    "fr": "Ouvrir la vue téléphone sur ce PC",
    "en": "Open the phone view on this PC",
-   "ou": "ui/index.html:478",
+   "ou": "ui/index.html:479",
    "texte": "Telefoonweergave op deze pc openen"
   },
   {
    "fr": "RÉGLAGES",
    "en": "SETTINGS",
-   "ou": "ui/index.html:483",
+   "ou": "ui/index.html:484",
    "texte": "INSTELLINGEN"
   },
   {
    "fr": "Ingénieur",
    "en": "Engineer",
-   "ou": "ui/index.html:484",
+   "ou": "ui/index.html:485",
    "texte": "Engineer"
   },
   {
    "fr": "Voix de l'ingénieur",
    "en": "Engineer's voice",
-   "ou": "ui/index.html:485",
+   "ou": "ui/index.html:486",
    "texte": "Stem van de engineer"
   },
   {
    "fr": "Effet radio (son filtré, clic du micro)",
    "en": "Radio effect (filtered sound, mic click)",
-   "ou": "ui/index.html:486",
+   "ou": "ui/index.html:487",
    "texte": "Radio-effect (gefilterd geluid, microfoonklik)"
   },
   {
    "fr": "Volume",
    "en": "Volume",
-   "ou": "ui/index.html:487",
+   "ou": "ui/index.html:488",
    "texte": "Volume"
   },
   {
    "fr": "Sortie du son",
    "en": "Sound output",
-   "ou": "ui/index.html:488",
+   "ou": "ui/index.html:489",
    "texte": "Geluidsuitvoer"
   },
   {
    "fr": "Où tu entends l'ingé. Choisis ton casque si tes amis sur Discord l'entendent.",
    "en": "Where you hear the engineer. Pick your headset if your Discord friends can hear him.",
-   "ou": "ui/index.html:489",
+   "ou": "ui/index.html:490",
    "texte": "Waar je de engineer hoort. Kies je headset als je Discord-vrienden hem horen."
   },
   {
    "fr": "Ce qu'il dit de lui-même",
    "en": "How much he talks",
-   "ou": "ui/index.html:490",
+   "ou": "ui/index.html:491",
    "texte": "Wat hij uit zichzelf zegt"
   },
   {
    "fr": "Coach de pilotage",
    "en": "Driving coach",
-   "ou": "ui/index.html:492",
+   "ou": "ui/index.html:493",
    "texte": "Rijcoach"
   },
   {
    "fr": "Conseils virage par virage (freinage, entrée, sortie) et temps perdu par rapport à ton meilleur tour.",
    "en": "Corner-by-corner tips (braking, entry, exit) and the time lost compared to your best lap.",
-   "ou": "ui/index.html:493",
+   "ou": "ui/index.html:494",
    "texte": "Tips per bocht (remmen, insturen, uitkomen) en de tijd die je verliest op je beste ronde."
   },
   {
    "fr": "Ton prénom",
    "en": "Your first name",
-   "ou": "ui/index.html:494",
+   "ou": "ui/index.html:495",
    "texte": "Je voornaam"
   },
   {
    "fr": "ex. Laurent",
    "en": "e.g. Laurent",
-   "ou": "ui/index.html:494",
+   "ou": "ui/index.html:495",
    "texte": "bijv. Laurent"
   },
   {
    "fr": "Personnaliser annonce par annonce",
    "en": "Customise call by call",
-   "ou": "ui/index.html:496",
+   "ou": "ui/index.html:497",
    "texte": "Per melding aanpassen"
   },
   {
    "fr": "Encouragements",
    "en": "Encouragement",
-   "ou": "ui/index.html:498",
+   "ou": "ui/index.html:499",
    "texte": "Aanmoediging"
   },
   {
    "fr": "Chrono et secteurs à chaque tour",
    "en": "Lap time and sectors",
-   "ou": "ui/index.html:499",
+   "ou": "ui/index.html:500",
    "texte": "Rondetijd en sectoren"
   },
   {
    "fr": "Essais",
    "en": "Practice",
-   "ou": "ui/index.html:500",
+   "ou": "ui/index.html:501",
    "texte": "Training"
   },
   {
    "fr": "Écarts devant / derrière (course)",
    "en": "Gaps ahead / behind (race)",
-   "ou": "ui/index.html:503",
+   "ou": "ui/index.html:504",
    "texte": "Gaten voor / achter (race)"
   },
   {
    "fr": "Voitures plus lentes devant (multiclasse)",
    "en": "Slower cars ahead (multiclass)",
-   "ou": "ui/index.html:504",
+   "ou": "ui/index.html:505",
    "texte": "Langzamere auto's voor me (multiklasse)"
   },
   {
    "fr": "Bip quand j'appuie sur le bouton radio",
    "en": "Beep when I press the radio button",
-   "ou": "ui/index.html:505",
+   "ou": "ui/index.html:506",
    "texte": "Piep als ik op de radioknop druk"
   },
   {
    "fr": "Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.",
    "en": "Only what the engineer says on his own. If you ask (\"what's my gap?\", \"my sectors?\"), he always answers.",
-   "ou": "ui/index.html:506",
+   "ou": "ui/index.html:507",
    "texte": "Alleen wat de engineer uit zichzelf zegt. Als je het vraagt („mijn gat?”, „mijn sectoren?”), antwoordt hij altijd."
   },
   {
    "fr": "Tester",
    "en": "Test",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "Testen"
   },
   {
    "fr": "Test voix",
    "en": "Voice test",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "Stemtest"
   },
   {
    "fr": "▶ LANCER LE MANS ULTIMATE",
    "en": "▶ LAUNCH LE MANS ULTIMATE",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "▶ LE MANS ULTIMATE STARTEN"
   },
   {
    "fr": "Conseils de pilotage en piste",
    "en": "Driving tips on track",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "Rijtips op de baan"
   },
   {
    "fr": "Temps perdu par virage aussi en course",
    "en": "Corner time loss also in races",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "Tijdverlies per bocht ook in de race"
   },
   {
    "fr": "Tester la voix",
    "en": "Test the voice",
-   "ou": "ui/index.html:509",
+   "ou": "ui/index.html:510",
    "texte": "Stem testen"
   },
   {
    "fr": "Volant et jeu",
    "en": "Wheel & game",
-   "ou": "ui/index.html:511",
+   "ou": "ui/index.html:512",
    "texte": "Stuur en spel"
   },
   {
    "fr": "Micro",
    "en": "Mic",
-   "ou": "ui/index.html:512",
+   "ou": "ui/index.html:513",
    "texte": "Microfoon"
   },
   {
    "fr": "Bouton radio",
    "en": "Radio button",
-   "ou": "ui/index.html:513",
+   "ou": "ui/index.html:514",
    "texte": "Radioknop"
   },
   {
    "fr": "CHOISIR LE BOUTON RADIO",
    "en": "CHOOSE THE RADIO BUTTON",
-   "ou": "ui/index.html:514",
+   "ou": "ui/index.html:515",
    "texte": "KIES DE RADIOKNOP"
   },
   {
    "fr": "Utilisation du bouton",
    "en": "Button use",
-   "ou": "ui/index.html:515",
+   "ou": "ui/index.html:516",
    "texte": "Knopgebruik"
   },
   {
    "fr": "Raccourcis (volant / clavier)",
    "en": "Shortcuts (wheel / keyboard)",
-   "ou": "ui/index.html:517",
+   "ou": "ui/index.html:518",
    "texte": "Sneltoetsen (stuur / toetsenbord)"
   },
   {
    "fr": "Jeu à lancer",
    "en": "Game to launch",
-   "ou": "ui/index.html:520",
+   "ou": "ui/index.html:521",
    "texte": "Spel om te starten"
   },
   {
    "fr": "Lancer mon jeu à l'ouverture d'Apex",
    "en": "Launch my game when Apex opens",
-   "ou": "ui/index.html:521",
+   "ou": "ui/index.html:522",
    "texte": "Mijn spel starten als Apex opent"
   },
   {
    "fr": "Mode de lancement",
    "en": "Launch mode",
-   "ou": "ui/index.html:522",
+   "ou": "ui/index.html:523",
    "texte": "Startmodus"
   },
   {
    "fr": "Apparence",
    "en": "Look",
-   "ou": "ui/index.html:524",
+   "ou": "ui/index.html:525",
    "texte": "Uiterlijk"
   },
   {
    "fr": "Couleur",
    "en": "Colour",
-   "ou": "ui/index.html:525",
+   "ou": "ui/index.html:526",
    "texte": "Kleur"
   },
   {
    "fr": "Langue",
    "en": "Language",
-   "ou": "ui/index.html:526",
+   "ou": "ui/index.html:527",
    "texte": "Taal"
   },
   {
    "fr": "Pour masquer une case du tableau de bord, passe la souris dessus et clique sur sa croix ✕. Les boutons − / + sous le circuit changent sa taille.",
    "en": "To hide a card of the dashboard, hover it and click its ✕. The − / + under the track map change its size.",
-   "ou": "ui/index.html:527",
+   "ou": "ui/index.html:528",
    "texte": "Om een kaart te verbergen: ga er met de muis over en klik op het ✕. De knoppen − / + onder het circuit veranderen de grootte."
   },
   {
    "fr": "Taille du circuit",
    "en": "Track map size",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:529",
    "texte": "Grootte van het circuit"
   },
   {
    "fr": "Petite",
    "en": "Small",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:529",
    "texte": "Klein"
   },
   {
    "fr": "Normale",
    "en": "Normal",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:529",
    "texte": "Normaal"
   },
   {
    "fr": "Grande",
    "en": "Large",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:529",
    "texte": "Groot"
   },
   {
    "fr": "Très grande",
    "en": "Extra large",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:529",
    "texte": "Extra groot"
   },
   {
    "fr": "Afficher le circuit",
    "en": "Show the track map",
-   "ou": "ui/index.html:529",
+   "ou": "ui/index.html:530",
    "texte": "Circuit tonen"
   },
   {
    "fr": "Afficher les pneus",
    "en": "Show tyres",
-   "ou": "ui/index.html:530",
+   "ou": "ui/index.html:531",
    "texte": "Banden tonen"
   },
   {
    "fr": "Afficher la météo",
    "en": "Show weather",
-   "ou": "ui/index.html:531",
+   "ou": "ui/index.html:532",
    "texte": "Weer tonen"
   },
   {
    "fr": "Afficher les chronos",
    "en": "Show lap times",
-   "ou": "ui/index.html:532",
+   "ou": "ui/index.html:533",
    "texte": "Rondetijden tonen"
   },
   {
    "fr": "Remarques de pilotage sous le circuit",
    "en": "Show driving notes under the map",
-   "ou": "ui/index.html:533",
+   "ou": "ui/index.html:534",
    "texte": "Rijopmerkingen onder het circuit"
   },
   {
    "fr": "Overlays en jeu",
    "en": "In-game overlays",
-   "ou": "ui/index.html:535",
+   "ou": "ui/index.html:536",
    "texte": "Overlays in het spel"
   },
   {
    "fr": "Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.",
    "en": "Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.",
-   "ou": "ui/index.html:536",
+   "ou": "ui/index.html:537",
    "texte": "Kleine vensters boven op het spel. Je spel moet in randloos venster draaien. Ctrl+Shift+O verbergt / toont ze allemaal."
   },
   {
    "fr": "Choisir les blocs",
    "en": "Choose the blocks",
-   "ou": "ui/index.html:537",
+   "ou": "ui/index.html:538",
    "texte": "Blokken kiezen"
   },
   {
    "fr": "Radio Apex : la dernière phrase en texte",
    "en": "Apex radio: the last sentence as text",
-   "ou": "ui/index.html:538",
+   "ou": "ui/index.html:539",
    "texte": "Apex-radio: de laatste zin als tekst"
   },
   {
    "fr": "Delta au meilleur tour et chronos",
    "en": "Delta to best lap and lap times",
-   "ou": "ui/index.html:539",
+   "ou": "ui/index.html:540",
    "texte": "Delta op beste ronde en rondetijden"
   },
   {
    "fr": "Relatif : les voitures juste devant et derrière sur la piste",
    "en": "Relative: the cars just ahead and behind on track",
-   "ou": "ui/index.html:540",
+   "ou": "ui/index.html:541",
    "texte": "Relatief: de auto’s vlak voor en achter je op de baan"
   },
   {
    "fr": "Essence : ce qui reste, conso, tours restants, arrêt",
    "en": "Fuel: what's left, per lap, laps left, pit lap",
-   "ou": "ui/index.html:541",
+   "ou": "ui/index.html:542",
    "texte": "Brandstof: wat er over is, verbruik, ronden over, pitstop"
   },
   {
    "fr": "Compteur : rapport, vitesse, régime, pédales, TC / ABS / freins",
    "en": "Dash: gear, speed, revs, pedals, TC / ABS / brake bias",
-   "ou": "ui/index.html:542",
+   "ou": "ui/index.html:543",
    "texte": "Dashboard: versnelling, snelheid, toerental, pedalen, TC / ABS / remmen"
   },
   {
    "fr": "Pneus : température et usure",
    "en": "Tyres: temperature and wear",
-   "ou": "ui/index.html:543",
+   "ou": "ui/index.html:544",
    "texte": "Banden: temperatuur en slijtage"
   },
   {
    "fr": "Classement : chaque catégorie, et toi dans la tienne",
    "en": "Standings: every class, and you in yours",
-   "ou": "ui/index.html:544",
+   "ou": "ui/index.html:545",
    "texte": "Klassement: elke klasse, en jij in de jouwe"
   },
   {
    "fr": "Carte du circuit avec toutes les voitures",
    "en": "Track map with every car",
-   "ou": "ui/index.html:545",
+   "ou": "ui/index.html:546",
    "texte": "Circuitkaart met alle auto’s"
   },
   {
    "fr": "Radar : les voitures autour de toi, vues de dessus",
    "en": "Radar: the cars around you, seen from above",
-   "ou": "ui/index.html:546",
+   "ou": "ui/index.html:547",
    "texte": "Radar: de auto's om je heen, van bovenaf gezien"
   },
   {
    "fr": "Plus de réglages",
    "en": "More settings",
-   "ou": "ui/index.html:548",
+   "ou": "ui/index.html:549",
    "texte": "Meer instellingen"
   },
   {
    "fr": "Opacité",
    "en": "Opacity",
-   "ou": "ui/index.html:549",
+   "ou": "ui/index.html:550",
    "texte": "Dekking"
   },
   {
    "fr": "Radar : distance de vue",
    "en": "Radar: viewing distance",
-   "ou": "ui/index.html:550",
+   "ou": "ui/index.html:551",
    "texte": "Radar: zichtafstand"
   },
   {
    "fr": "Radar : sur chaque voiture",
    "en": "Radar: on each car",
-   "ou": "ui/index.html:551",
+   "ou": "ui/index.html:552",
    "texte": "Radar: op elke auto"
   },
   {
    "fr": "Position dans la catégorie",
    "en": "Position in class",
-   "ou": "ui/index.html:551",
+   "ou": "ui/index.html:552",
    "texte": "Positie in de klasse"
   },
   {
    "fr": "Rien",
    "en": "Nothing",
-   "ou": "ui/index.html:551",
+   "ou": "ui/index.html:552",
    "texte": "Niets"
   },
   {
    "fr": "Radar : couleurs",
    "en": "Radar: colours",
-   "ou": "ui/index.html:552",
+   "ou": "ui/index.html:553",
    "texte": "Radar: kleuren"
   },
   {
    "fr": "Couleur de la catégorie",
    "en": "Class colour",
-   "ou": "ui/index.html:552",
+   "ou": "ui/index.html:553",
    "texte": "Kleur van de klasse"
   },
   {
    "fr": "Gris, rose seulement si collée",
    "en": "Grey, pink only when close",
-   "ou": "ui/index.html:552",
+   "ou": "ui/index.html:553",
    "texte": "Grijs, roze alleen als hij vlak naast je zit"
   },
   {
    "fr": "Radar : caché quand personne n'est proche",
    "en": "Radar: hide when nobody is near",
-   "ou": "ui/index.html:553",
+   "ou": "ui/index.html:554",
    "texte": "Radar: verborgen als er niemand in de buurt is"
   },
   {
    "fr": "🥽 En VR (OpenKneeboard)",
    "en": "🥽 In VR (OpenKneeboard)",
-   "ou": "ui/index.html:555",
+   "ou": "ui/index.html:556",
    "texte": "🥽 In VR (OpenKneeboard)"
   },
   {
    "fr": "Dans un casque, on ne voit que le jeu. Le logiciel gratuit OpenKneeboard affiche des pages web en VR : dans OpenKneeboard, Réglages → Onglets → + → « Web Dashboard », colle l'adresse d'un bloc et indique sa taille. Apex doit être lancé.",
    "en": "In a headset you only see the game. Free OpenKneeboard software shows web pages in VR: in OpenKneeboard, Settings → Tabs → + → « Web Dashboard », paste the address of a block and enter its size. Apex must be running.",
-   "ou": "ui/index.html:556",
+   "ou": "ui/index.html:557",
    "texte": "In een headset zie je alleen het spel. Het gratis programma OpenKneeboard toont webpagina's in VR: in OpenKneeboard Instellingen → Tabs → + → « Web Dashboard », plak het adres van een blok en geef de grootte op. Apex moet draaien."
   },
   {
    "fr": "Avancé",
    "en": "Advanced",
-   "ou": "ui/index.html:561",
+   "ou": "ui/index.html:562",
    "texte": "Geavanceerd"
   },
   {
    "fr": "(à régler une fois)",
    "en": "(set once and forget)",
-   "ou": "ui/index.html:561",
+   "ou": "ui/index.html:562",
    "texte": "(één keer instellen)"
   },
   {
    "fr": "Menu des stands (LMU)",
    "en": "Pit menu (LMU)",
-   "ou": "ui/index.html:563",
+   "ou": "ui/index.html:564",
    "texte": "Pitmenu (LMU)"
   },
   {
    "fr": "Auto",
    "en": "Auto",
-   "ou": "ui/index.html:563",
+   "ou": "ui/index.html:564",
    "texte": "Auto"
   },
   {
    "fr": "À la demande",
    "en": "On request",
-   "ou": "ui/index.html:563",
+   "ou": "ui/index.html:564",
    "texte": "Op verzoek"
   },
   {
    "fr": "Auto : Apex règle l'essence / l'énergie, les pneus et les réparations dans le menu des stands de LMU environ un tour avant ton arrêt. À la demande : seulement quand tu dis « prépare l'arrêt ».",
    "en": "Auto: Apex sets fuel / energy, tyres and repairs in the LMU pit menu about a lap before your stop. On request: only when you say \"prepare the stop\".",
-   "ou": "ui/index.html:564",
+   "ou": "ui/index.html:565",
    "texte": "Auto: Apex zet brandstof / energie, banden en reparaties in het pitmenu van LMU zo'n ronde voor je stop. Op verzoek: alleen als je „bereid de stop voor” zegt."
   },
   {
    "fr": "Ton de la radio",
    "en": "Radio tone",
-   "ou": "ui/index.html:565",
+   "ou": "ui/index.html:566",
    "texte": "Toon van de radio"
   },
   {
    "fr": "Reconnaissance vocale",
    "en": "Voice recognition",
-   "ou": "ui/index.html:566",
+   "ou": "ui/index.html:567",
    "texte": "Spraakherkenning"
   },
   {
    "fr": "Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).",
    "en": "Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).",
-   "ou": "ui/index.html:567",
+   "ou": "ui/index.html:568",
    "texte": "Nauwkeurig: begrijpt je beter, maar antwoordt ~2× trager (1,5 GB downloaden de eerste keer)."
   },
   {
    "fr": "Overlay pour les streams (OBS)",
    "en": "Stream overlay (OBS)",
-   "ou": "ui/index.html:568",
+   "ou": "ui/index.html:569",
    "texte": "Stream-overlay (OBS)"
   },
   {
    "fr": "Dans OBS : ajoute une source « Navigateur », colle le lien, taille 1920 × 1080. Fond transparent : seuls les messages radio de l'ingénieur s'affichent. Ajoute ?info=1 à la fin pour une petite barre position / écarts.",
    "en": "In OBS: add a « Browser » source, paste the link, size 1920 × 1080. Transparent background: only the engineer's radio messages show up. Add ?info=1 at the end for a small position / gaps bar.",
-   "ou": "ui/index.html:569",
+   "ou": "ui/index.html:570",
    "texte": "In OBS: voeg een bron „Browser” toe, plak de link, grootte 1920 × 1080. Transparante achtergrond: alleen de radioberichten van de engineer verschijnen. Zet ?info=1 erachter voor een balkje met positie / gaten."
   },
   {
    "fr": "Discord (équipe)",
    "en": "Discord (team)",
-   "ou": "ui/index.html:570",
+   "ou": "ui/index.html:571",
    "texte": "Discord (team)"
   },
   {
    "fr": "Facultatif. Colle le webhook du salon de TON ÉQUIPE : Apex y postera tout seul tes chronos, setups et débriefs de course. Le lien reste sur ce PC. Pour le serveur public Apex Radio, les boutons de partage copient le message et ouvrent Discord.",
    "en": "Optional. Paste the webhook of your TEAM channel: Apex will post your lap times, setups and race debriefs there by itself. The link stays on this PC. For the public Apex Radio server, the share buttons copy the message and open Discord.",
-   "ou": "ui/index.html:571",
+   "ou": "ui/index.html:572",
    "texte": "Optioneel. Plak de webhook van het kanaal van JE TEAM: Apex post daar vanzelf je rondetijden, setups en race-debriefs. De link blijft op deze pc. Voor de openbare Apex Radio-server kopiëren de deelknoppen het bericht en openen ze Discord."
   },
   {
    "fr": "Enregistrer et tester",
    "en": "Save and test",
-   "ou": "ui/index.html:573",
+   "ou": "ui/index.html:574",
    "texte": "Opslaan en testen"
   },
   {
    "fr": "Comment avoir un webhook ?",
    "en": "How do I get a webhook?",
-   "ou": "ui/index.html:574",
+   "ou": "ui/index.html:575",
    "texte": "Hoe krijg ik een webhook?"
   },
   {
    "fr": "Dans Discord, passe la souris sur le salon de l'équipe et clique sur la roue ⚙️ (Modifier le salon).",
    "en": "In Discord, hover the team channel and click the gear ⚙️ (Edit channel).",
-   "ou": "ui/index.html:576",
+   "ou": "ui/index.html:577",
    "texte": "Ga in Discord met de muis over het teamkanaal en klik op het tandwiel ⚙️ (Kanaal bewerken)."
   },
   {
    "fr": "Intégrations → Webhooks → Nouveau webhook.",
    "en": "Integrations → Webhooks → New webhook.",
-   "ou": "ui/index.html:577",
+   "ou": "ui/index.html:578",
    "texte": "Integraties → Webhooks → Nieuwe webhook."
   },
   {
    "fr": "Clique sur le webhook, puis Copier l'URL du webhook, et colle-la ici.",
    "en": "Click the webhook, then Copy webhook URL, and paste it here.",
-   "ou": "ui/index.html:578",
+   "ou": "ui/index.html:579",
    "texte": "Klik op de webhook, dan op Webhook-URL kopiëren, en plak hem hier."
   },
   {
    "fr": "Ne poste jamais ce lien en public : n'importe qui qui l'a peut écrire dans le salon.",
    "en": "Never post this link in public: anyone who has it can write in the channel.",
-   "ou": "ui/index.html:579",
+   "ou": "ui/index.html:580",
    "texte": "Post deze link nooit openbaar: iedereen die hem heeft kan in het kanaal schrijven."
   },
   {
    "fr": "Aide",
    "en": "Help",
-   "ou": "ui/index.html:582",
+   "ou": "ui/index.html:583",
    "texte": "Hulp"
   },
   {
    "fr": "Version installée",
    "en": "Installed version",
-   "ou": "ui/index.html:583",
+   "ou": "ui/index.html:584",
    "texte": "Geïnstalleerde versie"
   },
   {
    "fr": "Version Microsoft Store : les mises à jour sont installées par le Store.",
    "en": "Microsoft Store version: updates are installed by the Store.",
-   "ou": "ui/index.html:584",
+   "ou": "ui/index.html:585",
    "texte": "Microsoft Store-versie: updates worden door de Store geïnstalleerd."
   },
   {
    "fr": "Un problème depuis la dernière mise à jour ? Télécharge la version précédente et installe-la par-dessus : tes réglages, records et setups sont gardés.",
    "en": "A problem since the last update? Download the previous version and install it over this one: your settings, records and setups are kept.",
-   "ou": "ui/index.html:585",
+   "ou": "ui/index.html:586",
    "texte": "Een probleem sinds de laatste update? Download de vorige versie en installeer die eroverheen: je instellingen, records en setups blijven bewaard."
   },
   {
    "fr": "Toutes les versions",
    "en": "All versions",
-   "ou": "ui/index.html:588",
+   "ou": "ui/index.html:589",
    "texte": "Alle versies"
   },
   {
    "fr": "Un souci pendant ta séance ? Clique sur le bouton : ton journal est copié, colle-le (Ctrl+V) sur Discord, dans #bugs. Les 20 derniers journaux sont aussi gardés dans Documents\\Apex Radio\\journaux.",
    "en": "A problem during your session? Click the button: your log is copied, then paste it (Ctrl+V) on Discord, in #bugs. The last 20 logs are also kept in Documents\\Apex Radio\\journaux.",
-   "ou": "ui/index.html:590",
+   "ou": "ui/index.html:591",
    "texte": "Een probleem tijdens je sessie? Klik op de knop: je logboek wordt gekopieerd, plak het (Ctrl+V) op Discord, in #bugs. De laatste 20 logboeken worden ook bewaard in Documents\\Apex Radio\\journaux."
   },
   {
    "fr": "📋 Copier mon journal",
    "en": "📋 Copy my log",
-   "ou": "ui/index.html:592",
+   "ou": "ui/index.html:593",
    "texte": "📋 Mijn logboek kopiëren"
   },
   {
    "fr": "Soutenir Apex Radio",
    "en": "Support Apex Radio",
-   "ou": "ui/index.html:596",
+   "ou": "ui/index.html:597",
    "texte": "Steun Apex Radio"
   },
   {
    "fr": "Apex Radio est gratuit et le restera. S'il t'aide, tu peux m'offrir un café ou le soutenir chaque mois.",
    "en": "Apex Radio is free and will stay free. If it helps you, you can buy me a coffee or support it every month.",
-   "ou": "ui/index.html:597",
+   "ou": "ui/index.html:598",
    "texte": "Apex Radio is gratis en blijft gratis. Als het je helpt, kun je me een koffie trakteren of het maandelijks steunen."
   },
   {
    "fr": "☕ M'offrir un café (Ko-fi)",
    "en": "☕ Buy me a coffee (Ko-fi)",
-   "ou": "ui/index.html:599",
+   "ou": "ui/index.html:600",
    "texte": "☕ Trakteer me op een koffie (Ko-fi)"
   },
   {
    "fr": "Fichier travaillé",
    "en": "Working file",
-   "ou": "ui/index.html:609",
+   "ou": "ui/index.html:610",
    "texte": "Werkbestand"
   },
   {
    "fr": "QUALIF",
    "en": "QUALI",
-   "ou": "ui/index.html:610",
+   "ou": "ui/index.html:611",
    "texte": "KWALI"
   },
   {
    "fr": "COURSE",
    "en": "RACE",
-   "ou": "ui/index.html:610",
+   "ou": "ui/index.html:611",
    "texte": "RACE"
   },
   {
    "fr": "📁 Choisir le dossier de LMU",
    "en": "📁 Choose the LMU folder",
-   "ou": "ui/index.html:613",
+   "ou": "ui/index.html:614",
    "texte": "📁 LMU-map kiezen"
   },
   {
    "fr": "LMU est installé ailleurs ? Choisis le dossier du jeu (Le Mans Ultimate), Apex trouve les setups dedans.",
    "en": "LMU is installed elsewhere? Pick the game folder (Le Mans Ultimate), Apex finds the setups inside.",
-   "ou": "ui/index.html:616",
+   "ou": "ui/index.html:617",
    "texte": "Staat LMU ergens anders? Kies de spelmap (Le Mans Ultimate), Apex vindt de setups erin."
   },
   {
    "fr": "1 · Le setup que tu utilises",
    "en": "1 · The setup you're using",
-   "ou": "ui/index.html:619",
+   "ou": "ui/index.html:620",
    "texte": "1 · De setup die je gebruikt"
   },
   {
    "fr": "C'EST CE SETUP QUI EST CHARGÉ DANS LE JEU",
    "en": "THIS IS THE SETUP LOADED IN THE GAME",
-   "ou": "ui/index.html:622",
+   "ou": "ui/index.html:623",
    "texte": "DIT IS DE SETUP DIE IN HET SPEL GELADEN IS"
   },
   {
    "fr": "2 · Réglages proposés",
    "en": "2 · Suggested changes",
-   "ou": "ui/index.html:626",
+   "ou": "ui/index.html:627",
    "texte": "2 · Voorgestelde wijzigingen"
   },
   {
    "fr": "APPLIQUER DANS LE FICHIER APEX",
    "en": "APPLY TO THE APEX FILE",
-   "ou": "ui/index.html:630",
+   "ou": "ui/index.html:631",
    "texte": "TOEPASSEN OP HET APEX-BESTAND"
   },
   {
    "fr": "3 · Historique sur ce circuit",
    "en": "3 · History on this track",
-   "ou": "ui/index.html:634",
+   "ou": "ui/index.html:635",
    "texte": "3 · Geschiedenis op dit circuit"
   },
   {
    "fr": "4 · Partager ce setup",
    "en": "4 · Share this setup",
-   "ou": "ui/index.html:638",
+   "ou": "ui/index.html:639",
    "texte": "4 · Deze setup delen"
   },
   {
    "fr": "Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:639",
+   "ou": "ui/index.html:640",
    "texte": "Kopieert het setupbestand en opent het LMU-setupkanaal op Discord: je hoeft alleen nog Ctrl+V te doen."
   },
   {
    "fr": "📤 PARTAGER SUR DISCORD",
    "en": "📤 SHARE ON DISCORD",
-   "ou": "ui/index.html:640",
+   "ou": "ui/index.html:641",
    "texte": "📤 DELEN OP DISCORD"
   },
   {
    "fr": "🚀 Envoyer à mon équipe",
    "en": "🚀 Send to my team",
-   "ou": "ui/index.html:641",
+   "ou": "ui/index.html:642",
    "texte": "🚀 Naar mijn team sturen"
   },
   {
    "fr": "EN ATTENTE",
    "en": "WAITING",
-   "ou": "ui/index.html:728",
+   "ou": "ui/index.html:729",
    "texte": "WACHTEN"
   },
   {
    "fr": "Jeu détecté, monte dans ta voiture.",
    "en": "Game detected, get in your car.",
-   "ou": "ui/index.html:728",
+   "ou": "ui/index.html:729",
    "texte": "Spel gevonden, stap in je auto."
   },
   {
    "fr": "Lance ton jeu et monte dans ta voiture.",
    "en": "Start your game and get in your car.",
-   "ou": "ui/index.html:728",
+   "ou": "ui/index.html:729",
    "texte": "Start je game en stap in je auto."
   },
   {
    "fr": "DRAPEAU JAUNE",
    "en": "FULL COURSE YELLOW",
-   "ou": "ui/index.html:729",
+   "ou": "ui/index.html:730",
    "texte": "FULL COURSE YELLOW"
   },
   {
    "fr": "Drapeau jaune, ralentis.",
    "en": "Yellow flag, slow down.",
-   "ou": "ui/index.html:729",
+   "ou": "ui/index.html:730",
    "texte": "Gele vlag, rustig aan."
   },
   {
    "fr": "Rentre ce tour.",
    "en": "Pit this lap.",
-   "ou": "ui/index.html:730",
+   "ou": "ui/index.html:731",
    "texte": "Box deze ronde."
   },
   {
    "fr": "BOX DANS {0}",
    "en": "BOX IN {0}",
-   "ou": "ui/index.html:731",
+   "ou": "ui/index.html:732",
    "texte": "BOX OVER {0}"
   },
   {
    "fr": "Arrêt à la fin du tour {0}.",
    "en": "Stop at the end of lap {0}.",
-   "ou": "ui/index.html:731",
+   "ou": "ui/index.html:732",
    "texte": "Stop aan het einde van ronde {0}."
   },
   {
    "fr": "DAMIER",
    "en": "CHEQUERED",
-   "ou": "ui/index.html:732",
+   "ou": "ui/index.html:733",
    "texte": "GEBLOKTE VLAG"
   },
   {
    "fr": "Course terminée.",
    "en": "Race over.",
-   "ou": "ui/index.html:732",
+   "ou": "ui/index.html:733",
    "texte": "Race voorbij."
   },
   {
    "fr": "EN PISTE",
    "en": "ON TRACK",
-   "ou": "ui/index.html:733",
+   "ou": "ui/index.html:734",
    "texte": "OP DE BAAN"
   },
   {
    "fr": "RAS, on roule.",
    "en": "All good, keep going.",
-   "ou": "ui/index.html:733",
+   "ou": "ui/index.html:734",
    "texte": "Alles goed, rij door."
   },
   {
    "fr": "DÉMO",
    "en": "DEMO",
-   "ou": "ui/index.html:740",
+   "ou": "ui/index.html:741",
    "texte": "DEMO"
   },
   {
    "fr": "Lancer",
    "en": "Launch",
-   "ou": "ui/index.html:747",
+   "ou": "ui/index.html:748",
    "texte": "Starten"
   },
   {
    "fr": "LANCER",
    "en": "LAUNCH",
-   "ou": "ui/index.html:751",
+   "ou": "ui/index.html:752",
    "texte": "STARTEN"
   },
   {
    "fr": "connecté",
    "en": "connected",
-   "ou": "ui/index.html:753",
+   "ou": "ui/index.html:754",
    "texte": "verbonden"
   },
   {
    "fr": "Jeu détecté",
    "en": "Game detected",
-   "ou": "ui/index.html:753",
+   "ou": "ui/index.html:754",
    "texte": "Spel gevonden"
   },
   {
    "fr": "En attente du jeu",
    "en": "Waiting for the game",
-   "ou": "ui/index.html:753",
+   "ou": "ui/index.html:754",
    "texte": "Wachten op het spel"
   },
   {
    "fr": "femme",
    "en": "female",
-   "ou": "ui/index.html:765",
+   "ou": "ui/index.html:766",
    "texte": "vrouwelijk"
   },
   {
    "fr": "homme",
    "en": "male",
-   "ou": "ui/index.html:765",
+   "ou": "ui/index.html:766",
    "texte": "mannelijk"
   },
   {
    "fr": "Affichage téléphone : {0} (même Wi-Fi que le PC)",
    "en": "Phone view: {0} (same Wi-Fi as the PC)",
-   "ou": "ui/index.html:775",
+   "ou": "ui/index.html:776",
    "texte": "Telefoonweergave: {0} (zelfde wifi als de pc)"
   },
   {
    "fr": "meilleur tour",
    "en": "best lap",
-   "ou": "ui/index.html:780",
+   "ou": "ui/index.html:781",
    "texte": "beste ronde"
   },
   {
    "fr": "✓ Webhook enregistré (colle un autre lien pour le changer)",
    "en": "✓ Webhook saved (paste another link to change it)",
-   "ou": "ui/index.html:783",
+   "ou": "ui/index.html:784",
    "texte": "✓ Webhook opgeslagen (plak een andere link om hem te wijzigen)"
   },
   {
    "fr": "↩ Revenir à la {0}",
    "en": "↩ Go back to {0}",
-   "ou": "ui/index.html:790",
+   "ou": "ui/index.html:791",
    "texte": "↩ Terug naar {0}"
   },
   {
    "fr": "Nouvelle version {0} téléchargée, prête à installer (tu as la {1})",
    "en": "New version {0} downloaded, ready to install (you have {1})",
-   "ou": "ui/index.html:799",
+   "ou": "ui/index.html:800",
    "texte": "Nieuwe versie {0} gedownload, klaar om te installeren (je hebt {1})"
   },
   {
    "fr": "Nouvelle version {0} : téléchargement… {1} %",
    "en": "New version {0}: downloading… {1}%",
-   "ou": "ui/index.html:801",
+   "ou": "ui/index.html:802",
    "texte": "Nieuwe versie {0}: downloaden… {1} %"
   },
   {
    "fr": "Nouvelle version {0} disponible (tu as la {1})",
    "en": "New version {0} available (you have {1})",
-   "ou": "ui/index.html:803",
+   "ou": "ui/index.html:804",
    "texte": "Nieuwe versie {0} beschikbaar (je hebt {1})"
   },
   {
    "fr": "INSTALLER",
    "en": "INSTALL",
-   "ou": "ui/index.html:806",
+   "ou": "ui/index.html:807",
    "texte": "INSTALLEREN"
   },
   {
    "fr": "TÉLÉCHARGER",
    "en": "DOWNLOAD",
-   "ou": "ui/index.html:809",
+   "ou": "ui/index.html:810",
    "texte": "DOWNLOADEN"
   },
   {
    "fr": "PÉNALITÉ À PURGER",
    "en": "PENALTY TO SERVE",
-   "ou": "ui/index.html:814",
+   "ou": "ui/index.html:815",
    "texte": "STRAF UIT TE ZITTEN"
   },
   {
    "fr": "TOUR",
    "en": "LAP",
-   "ou": "ui/index.html:814",
+   "ou": "ui/index.html:815",
    "texte": "RONDE"
   },
   {
    "fr": "TOI",
    "en": "YOU",
-   "ou": "ui/index.html:824",
+   "ou": "ui/index.html:825",
    "texte": "JIJ"
   },
   {
    "fr": "INGÉ",
    "en": "ENGINEER",
-   "ou": "ui/index.html:824",
+   "ou": "ui/index.html:825",
    "texte": "ENGINEER"
   },
   {
    "fr": "PRÊT",
    "en": "READY",
-   "ou": "ui/index.html:829",
+   "ou": "ui/index.html:830",
    "texte": "KLAAR"
   },
   {
    "fr": "● J'ÉCOUTE…",
    "en": "● LISTENING…",
-   "ou": "ui/index.html:829",
+   "ou": "ui/index.html:830",
    "texte": "● IK LUISTER…"
   },
   {
    "fr": "JE RÉFLÉCHIS…",
    "en": "THINKING…",
-   "ou": "ui/index.html:829",
+   "ou": "ui/index.html:830",
    "texte": "NADENKEN…"
   },
   {
    "fr": "APPUIE SUR LE BOUTON VOULU…",
    "en": "PRESS THE BUTTON YOU WANT…",
-   "ou": "ui/index.html:830",
+   "ou": "ui/index.html:831",
    "texte": "DRUK OP DE KNOP DIE JE WILT…"
   },
   {
    "fr": "PROBLÈME",
    "en": "PROBLEM",
-   "ou": "ui/index.html:830",
+   "ou": "ui/index.html:831",
    "texte": "PROBLEEM"
   },
   {
    "fr": "DÉMARRAGE…",
    "en": "STARTING…",
-   "ou": "ui/index.html:830",
+   "ou": "ui/index.html:831",
    "texte": "STARTEN…"
   },
   {
    "fr": "J'ÉCOUTE…",
    "en": "LISTENING…",
-   "ou": "ui/index.html:835",
+   "ou": "ui/index.html:836",
    "texte": "IK LUISTER…"
   },
   {
    "fr": "appuie sur le bouton…",
    "en": "press the button…",
-   "ou": "ui/index.html:837",
+   "ou": "ui/index.html:838",
    "texte": "druk op de knop…"
   },
   {
    "fr": "Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)",
    "en": "Loading speech recognition… (the previous one stays active meanwhile)",
-   "ou": "ui/index.html:850",
+   "ou": "ui/index.html:851",
    "texte": "Spraakherkenning wordt geladen… (de vorige blijft zolang actief)"
   },
   {
    "fr": "Reconnaissance vocale prête.",
    "en": "Speech recognition ready.",
-   "ou": "ui/index.html:851",
+   "ou": "ui/index.html:852",
    "texte": "Spraakherkenning klaar."
   },
   {
    "fr": "Reconnaissance vocale en cours de chargement…",
    "en": "Speech recognition loading…",
-   "ou": "ui/index.html:856",
+   "ou": "ui/index.html:857",
    "texte": "Spraakherkenning wordt geladen…"
   },
   {
    "fr": "{0} roule",
    "en": "{0} is driving",
-   "ou": "ui/index.html:866",
+   "ou": "ui/index.html:867",
    "texte": "{0} rijdt"
   },
   {
    "fr": "· aux stands",
    "en": "· in the pits",
-   "ou": "ui/index.html:866",
+   "ou": "ui/index.html:867",
    "texte": "· in de pits"
   },
   {
    "fr": "{0} tour{1}",
    "en": "{0} lap{1}",
-   "ou": "ui/index.html:874",
+   "ou": "ui/index.html:875",
    "texte": "{0} ronde{1?s:}"
   },
   {
    "fr": "· drapeau bleu",
    "en": "· blue flag",
-   "ou": "ui/index.html:878",
+   "ou": "ui/index.html:879",
    "texte": "· blauwe vlag"
   },
   {
    "fr": "<b>{0}</b> tour{1} restant{1}",
    "en": "<b>{0}</b> lap{2} to go",
-   "ou": "ui/index.html:888",
+   "ou": "ui/index.html:889",
    "texte": "Nog <b>{0}</b> {1?ronden:ronde}"
   },
   {
    "fr": "P{0} au général · {1} voitures",
    "en": "P{0} overall · {1} cars",
-   "ou": "ui/index.html:889",
+   "ou": "ui/index.html:890",
    "texte": "P{0} overall · {1} auto's"
   },
   {
    "fr": "{0} voitures",
    "en": "{0} cars",
-   "ou": "ui/index.html:889",
+   "ou": "ui/index.html:890",
    "texte": "{0} auto's"
   },
   {
    "fr": "calcul…",
    "en": "calculating…",
-   "ou": "ui/index.html:894",
+   "ou": "ui/index.html:895",
    "texte": "berekenen…"
   },
   {
    "fr": "tour",
    "en": "lap",
-   "ou": "ui/index.html:898",
+   "ou": "ui/index.html:899",
    "texte": "ronde"
   },
   {
    "fr": "Stratégie en course uniquement",
    "en": "Strategy in races only",
-   "ou": "ui/index.html:902",
+   "ou": "ui/index.html:903",
    "texte": "Strategie alleen in de race"
   },
   {
    "fr": "CALCUL…",
    "en": "CALC…",
-   "ou": "ui/index.html:903",
+   "ou": "ui/index.html:904",
    "texte": "BEREKENEN…"
   },
   {
    "fr": "Après 2 tours propres",
    "en": "After 2 clean laps",
-   "ou": "ui/index.html:903",
+   "ou": "ui/index.html:904",
    "texte": "Na 2 nette ronden"
   },
   {
    "fr": "AU BOUT",
    "en": "TO THE END",
-   "ou": "ui/index.html:904",
+   "ou": "ui/index.html:905",
    "texte": "TOT HET EINDE"
   },
   {
    "fr": "Pas d'arrêt nécessaire",
    "en": "No stop needed",
-   "ou": "ui/index.html:904",
+   "ou": "ui/index.html:905",
    "texte": "Geen stop nodig"
   },
   {
    "fr": "CE TOUR",
    "en": "THIS LAP",
-   "ou": "ui/index.html:906",
+   "ou": "ui/index.html:907",
    "texte": "DEZE RONDE"
   },
   {
    "fr": "4 pneus",
    "en": "4 tyres",
-   "ou": "ui/index.html:907",
+   "ou": "ui/index.html:908",
    "texte": "4 banden"
   },
   {
    "fr": "én.",
    "en": "en.",
-   "ou": "ui/index.html:908",
+   "ou": "ui/index.html:909",
    "texte": "en."
   },
   {
    "fr": "Je règle le menu des stands au moment du box.",
    "en": "I'll set the pit menu when you box.",
-   "ou": "ui/index.html:923",
+   "ou": "ui/index.html:924",
    "texte": "Ik stel het pitmenu in als je binnenkomt."
   },
   {
    "fr": "Écarts",
    "en": "Gaps",
-   "ou": "ui/index.html:949",
+   "ou": "ui/index.html:950",
    "texte": "Gaten"
   },
   {
    "fr": "Mon rythme",
    "en": "My pace",
-   "ou": "ui/index.html:949",
+   "ou": "ui/index.html:950",
    "texte": "Mijn tempo"
   },
   {
    "fr": "Arrêt",
    "en": "Pit stop",
-   "ou": "ui/index.html:950",
+   "ou": "ui/index.html:951",
    "texte": "Pitstop"
   },
   {
    "fr": "Potentiel",
    "en": "Potential",
-   "ou": "ui/index.html:950",
+   "ou": "ui/index.html:951",
    "texte": "Potentieel"
   },
   {
    "fr": "meilleur",
    "en": "best",
-   "ou": "ui/index.html:954",
+   "ou": "ui/index.html:955",
    "texte": "beste"
   },
   {
    "fr": "pas encore de record ici",
    "en": "no record here yet",
-   "ou": "ui/index.html:955",
+   "ou": "ui/index.html:956",
    "texte": "hier nog geen record"
   },
   {
    "fr": "Tour idéal (tes meilleurs secteurs) : {0} s à gagner",
    "en": "Ideal lap (your best sectors): {0} s to gain",
-   "ou": "ui/index.html:959",
+   "ou": "ui/index.html:960",
    "texte": "Ideale ronde (je beste sectoren): {0} s te winnen"
   },
   {
    "fr": "Tour idéal : tes meilleurs secteurs mis bout à bout",
    "en": "Ideal lap: your best sectors put together",
-   "ou": "ui/index.html:960",
+   "ou": "ui/index.html:961",
    "texte": "Ideale ronde: je beste sectoren samengevoegd"
   },
   {
    "fr": "(invalide)",
    "en": "(invalid)",
-   "ou": "ui/index.html:966",
+   "ou": "ui/index.html:967",
    "texte": "(ongeldig)"
   },
   {
    "fr": "Derniers tours",
    "en": "Last laps",
-   "ou": "ui/index.html:975",
+   "ou": "ui/index.html:976",
    "texte": "Laatste ronden"
   },
   {
    "fr": "Après le premier tour complet…",
    "en": "After the first full lap…",
-   "ou": "ui/index.html:977",
+   "ou": "ui/index.html:978",
    "texte": "Na de eerste volledige ronde…"
   },
   {
    "fr": "SAFETY CAR / FCY",
    "en": "SAFETY CAR / FCY",
-   "ou": "ui/index.html:988",
+   "ou": "ui/index.html:989",
    "texte": "SAFETY CAR / FCY"
   },
   {
    "fr": "DRAPEAU BLEU",
    "en": "BLUE FLAG",
-   "ou": "ui/index.html:989",
+   "ou": "ui/index.html:990",
    "texte": "BLAUWE VLAG"
   },
   {
    "fr": "Tracé en cours d'apprentissage : {0} % — il sera enregistré pour la prochaine fois.",
    "en": "Learning the track layout: {0} % — it will be saved for next time.",
-   "ou": "ui/index.html:998",
+   "ou": "ui/index.html:999",
    "texte": "Circuitlayout leren: {0} % — wordt bewaard voor de volgende keer."
   },
   {

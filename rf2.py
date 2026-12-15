@@ -47,7 +47,7 @@ def _rf2():
 class _P:
     """Présente une structure rF2 comme celle de LMU : un champ absent vaut sa valeur par défaut (0)."""
 
-    __slots__ = ("_o", "_kind")
+    __slots__ = ["_o", "_kind"]
 
     def __init__(self, o, kind: str = "") -> None:
         self._o, self._kind = o, kind
@@ -211,7 +211,7 @@ def _steam_libraries() -> list[str]:
     from pathlib import Path
 
     out = []
-    for base in (r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam"):
+    for base in [r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam"]:
         f = Path(base) / "steamapps" / "libraryfolders.vdf"
         if f.exists():
             out.append(base)

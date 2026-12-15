@@ -1322,6 +1322,15 @@ def car_sentence(car_class: str, car: str = "", alone: bool = False) -> str:
         # seul dans sa catégorie (« Innovative », Garage 56…) : « Tu es en Innovative » ne dit rien, et le nom de la
         # voiture est celui de l'écurie (« Hendrick Motorsport 2023 #24:LM ») : on ne dit rien (08/12)
         return ""
+    import re
+
+    if re.fullmatch(r"P\d+", class_name(car_class) or ""):
+        # RaceRoom : catégorie « P1 » -> « Tu es en P1 » sonne comme une position (15/12) : on dit la voiture
+        return (
+            L(f"Tu es en catégorie {class_name(car_class)}, sur la {car}.", f"You're in the {class_name(car_class)} class, in the {car}.")
+            if car
+            else ""
+        )
     out = L(f"Tu es en {car_label(car_class, car)}.", f"You're in the {car_label(car_class, car)}.")
     t = series_tag(car_class, car)
     if t:

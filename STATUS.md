@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 15/12/2026
+- 3e essai RaceRoom (course 10 min, DMD P20, Algarve) : chrono enregistré (records + laps r3e_…), conso et « essence bonne jusqu'à l'arrivée », écarts justes, positions, tours invalidés justes. Corrigé : « Tu es en P1 » (catégorie RaceRoom « P1 », pas la position) -> « Tu es en catégorie P1, sur la DMD P20 ». RaceRoom OK pour la 1.5.6.
 - 2e essai RaceRoom (course de 6 min) : usure des pneus dans le bon sens (98 % = presque neufs), essence OK. Corrigé : tour « invalidé » annoncé pendant le tour de formation ; « P5 n'est pas dans le même tour » au 1er tour (pas encore de chrono de référence -> estimé sur le tour en cours ; message « il me faut un tour complet »).
 - Spotter : « c'est libre » dit 1 s plus tard et seulement si personne n'arrive entre-temps (`CLEAR_SAY`) : plus de « libre » entre chaque voiture d'un train qui double (retour de Laurent, LMU et RaceRoom).
 - 1er essai RaceRoom (Algarve) : lecture OK (version 3.6), carte enregistrée, même sens que la carte LMU (vérifié : juste

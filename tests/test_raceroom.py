@@ -67,3 +67,10 @@ def test_premier_tour_ecart_estime_et_formation(monkeypatch):
     s = src.read()
     assert not s.lap_invalid
     assert s.gap_class_ahead and abs(s.gap_class_ahead - 0.05 * 140.0) < 0.1
+
+
+def test_categorie_p1_pas_une_position():
+    from alerts import car_sentence
+
+    t = car_sentence("P1", "DMD P20")
+    assert "catégorie P1" in t and "DMD P20" in t

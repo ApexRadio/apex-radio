@@ -105,8 +105,8 @@ class _Page:
         return R.r3e_shared.from_buffer_copy(C.string_at(self.ptr, C.sizeof(R.r3e_shared)))
 
 
-def game_running() -> bool:
-    """RaceRoom est-il lancé (processus RRRE64.exe / RRRE.exe) ? Windows seulement."""
+def game_running(names=frozenset({"rrre64.exe", "rrre.exe"})) -> bool:
+    """Un de ces programmes tourne-t-il (par défaut RaceRoom : RRRE64.exe / RRRE.exe) ? Windows seulement."""
     if sys.platform != "win32":
         return False
     import ctypes.wintypes as W
@@ -130,7 +130,7 @@ def game_running() -> bool:
         e = PE(dwSize=C.sizeof(PE))
         ok = k32.Process32FirstW(snap, C.byref(e))
         while ok:
-            if e.szExeFile.lower() in {"rrre64.exe", "rrre.exe"}:
+            if e.szExeFile.lower() in names:
                 return True
             ok = k32.Process32NextW(snap, C.byref(e))
         return False

@@ -608,6 +608,10 @@ class ACEvoSource:
     def close(self) -> None:
         pass
 
+    @staticmethod
+    def _car_key(g, i):
+        return (g.carIds[i][0], g.carIds[i][1]) if i < 60 else i
+
     def _player_index(self, g) -> int | None:
         me = (g.playerCarIdA, g.playerCarIdB)
         for i in range(60):
@@ -893,7 +897,7 @@ class ACEvoSource:
         seen = set()
         for c in s.cars:
             i = c["id"]
-            key = (g.carIds[i][0], g.carIds[i][1]) if i < 60 else i
+            key = self._car_key(g, i)
             seen.add(key)
             f = s.lap_frac if c["me"] else (None if c["pits"] else c["f"])
             st = self._prog.get(key)
@@ -934,7 +938,7 @@ class ACEvoSource:
             if c["me"]:
                 continue
             d = c["prog"] - me["prog"]
-            st = self._prog.get((g.carIds[c["id"]][0], g.carIds[c["id"]][1]))
+            st = self._prog.get(self._car_key(g, c["id"]))
             s.rivals.append(
                 {
                     "place": place,

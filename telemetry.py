@@ -38,7 +38,9 @@ def _fold(t: str) -> str:
 @dataclass
 class Snapshot:
     connected: bool = False  # le jeu est-il lancé
-    game: str = "lmu"  # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO), "ams2" (Automobilista 2), "r3e" (RaceRoom)
+    game: str = (
+        "lmu"  # jeu lu : "lmu" (Le Mans Ultimate), "acevo" (Assetto Corsa EVO), "ams2" (Automobilista 2), "r3e" (RaceRoom), "acc" (ACC)
+    )
     on_track: bool = False  # le joueur est-il dans une voiture
     track: str = ""
     car: str = ""
@@ -684,13 +686,20 @@ class LMUSource:
         return s
 
 
-GAME_LABELS = {"lmu": "Le Mans Ultimate", "acevo": "Assetto Corsa EVO", "ams2": "Automobilista 2", "r3e": "RaceRoom"}
+GAME_LABELS = {
+    "lmu": "Le Mans Ultimate",
+    "acevo": "Assetto Corsa EVO",
+    "ams2": "Automobilista 2",
+    "r3e": "RaceRoom",
+    "acc": "Assetto Corsa Competizione",
+}
 
 
 class AutoSource:
     """Choisit tout seul le jeu lancé : Assetto Corsa EVO ou Automobilista 2 s'il tourne, sinon Le Mans Ultimate."""
 
     def __init__(self) -> None:
+        from acc import ACCSource
         from acevo import ACEvoSource
         from ams2 import AMS2Source
         from raceroom import R3ESource
@@ -699,6 +708,7 @@ class AutoSource:
         self.acevo = ACEvoSource()
         self.ams2 = AMS2Source()
         self.r3e = R3ESource()
+        self.acc = ACCSource()
         self.cur = self.lmu
         self._check = 0.0
 
@@ -707,7 +717,7 @@ class AutoSource:
         if now - self._check > 2:
             self._check = now
             new = self.lmu
-            for src in (self.acevo, self.ams2, self.r3e):
+            for src in (self.acevo, self.ams2, self.r3e, self.acc):
                 try:
                     if src.alive():
                         new = src
@@ -755,7 +765,7 @@ class AutoSource:
         return None if getattr(self, "stale", False) else self.cur.spot_sample()
 
     def close(self) -> None:
-        for src in (self.lmu, self.acevo, self.ams2, self.r3e):
+        for src in (self.lmu, self.acevo, self.ams2, self.r3e, self.acc):
             try:
                 src.close()
             except Exception:

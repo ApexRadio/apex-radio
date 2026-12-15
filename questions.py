@@ -1934,7 +1934,11 @@ FIXES = [
     [r"\b(a )?combien (est |e )?e ?p ?(\d+)\b", "a combien est p\\3"],
     # 13/12 (journaux de Laurent et d'un joueur) : « prépare mon pizzerie », « mets le plat »
     [r"\b(pizzerie|pizzeria|pizzeri|hypite|reopite|pitte|pitstop)\b", "pit stop"],
-    [r"^((bon |ok )?(mets|met)( moi)?) le (plat|plan)\b", "\\1 le plein"],
+    [
+        r"^((bon |ok )?(mets|met)( moi)?) le (plat|plan)\b",
+        "\\1 le plein",
+    ],  # 15/12 (ACC) : « essence » entendu « Défense » (seul : en course, « défense » n'est pas une question)
+    [r"^(la |ma )?(defense|des sens|de sens)$", "essence"],
 ]
 
 

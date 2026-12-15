@@ -29,3 +29,8 @@ def test_question_ou_ressenti(monkeypatch):
     assert _ask(monkeypatch, "tu vois du survirage") == ["summary"]
     assert _ask(monkeypatch, "je perds l'arrière en sortie") == ["survirage"]
     assert _ask(monkeypatch, "la voiture sous-vire") == ["sous-virage"]
+
+
+def test_defense_entendu_pour_essence():
+    assert questions.fix_mishearing(questions._norm("Défense.")) == "essence"
+    assert questions.fix_mishearing(questions._norm("défense de position")) != "essence"

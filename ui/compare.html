@@ -266,7 +266,7 @@ async function load(id) {
   if (D.best) laps.push({ k: "best", g: 0, l: D.best, who: T("Toi · meilleur tour", "You · best lap"), t: `★ ${fmt(D.best.lap)} — ${quand(D.best.date)}` });
   (D.recent || []).forEach((l, i) => laps.push({ k: "r" + i, g: 1, l, who: T("Toi", "You") + (i === 0 ? T(" · dernier tour", " · last lap") : ""),
     t: `${i === 0 ? T("Dernier · ", "Last · ") : ""}${fmt(l.lap)}${ecart(l)}${D.best && l.lap === D.best.lap ? " ★" : ""} — ${quand(l.date)}` }));
-  (D.shared || []).forEach((l, i) => laps.push({ k: "s" + i, g: 2, l, who: "👤 " + (l.driver || "?"), t: `👤 ${esc(l.driver)} · ${fmt(l.lap)}${ecart(l)}` }));
+  (D.shared || []).forEach((l, i) => laps.push({ k: "s" + i, g: 2, l, who: "👤 " + (l.driver || "?"), t: `👤 ${esc(l.driver)} · ${fmt(l.lap)}${l.car && l.car !== D.car ? " · " + esc(l.car) : ""}${ecart(l)}` }));
   LAPS = laps;
   const groupes = [T("Ton meilleur tour (record)", "Your best lap (record)"), T("Tes derniers tours (récent en haut)", "Your latest laps (newest first)"),
                    T("Tours d'autres pilotes", "Other drivers' laps")];

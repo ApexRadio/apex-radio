@@ -180,7 +180,9 @@ class R3ESource:
         now = time.time()
         tick = sm.player.game_simulation_ticks
         if tick != self._tick:
-            self._tick, self._tick_t = tick, now
+            # 1re lecture : la mémoire peut rester d'une partie fermée (15/12 : « RaceRoom » détecté au lancement d'Apex)
+            self._tick_t = now if self._tick is not None else 0.0
+            self._tick = tick
         if now - self._tick_t < 10:
             return True
         if now - getattr(self, "_proc_t", 0) > 5:

@@ -280,7 +280,7 @@ Static = S(
 )
 
 
-PROCESS = {"ac2-win64-shipping.exe"}
+PROCESS = {"ac2-win64-shipping.exe", "acc.exe"}
 
 
 def _txt(a) -> str:
@@ -356,21 +356,19 @@ class ACCSource(ACEvoSource):
         self._proc, self._proc_t = False, 0.0
 
     def alive(self) -> bool:
-        """ACC tourne (même mémoire partagée qu'Assetto Corsa 1 : on vérifie le programme) et une séance est chargée."""
-        if not self._open():
-            return False
+        """ACC est lancé (même mémoire partagée qu'Assetto Corsa 1 : on vérifie le programme). Dans les menus aussi,
+        comme RaceRoom (15/12 : ACC lancé mais Apex restait sur LMU) : read() dit seulement « pas en piste »."""
         now = time.time()
         if now - self._proc_t > 5:
             from raceroom import game_running
 
             self._proc_t, self._proc = now, game_running(PROCESS)
-        if not self._proc:
-            return False
-        try:
-            g = self.pages["graphics"].read(Graphics)
-        except Exception:
-            return False
-        return g.status != 0
+            mem = self._open()
+            diag = (self._proc, mem)
+            if diag != getattr(self, "_diag", None) and (self._proc or getattr(self, "_diag", None)):
+                print(f"  ACC : programme lancé={'oui' if self._proc else 'non'}, mémoire partagée={'oui' if mem else 'non'}")
+            self._diag = diag
+        return self._proc and self._open()
 
     @staticmethod
     def _car_key(g, i):

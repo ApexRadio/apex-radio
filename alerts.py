@@ -107,6 +107,8 @@ class Spotter:
     CLEAR_DELAY = 1.2  # s : voie libre depuis 1,2 s avant de dire « dégagé »
     CONFIRM = 0.2  # s : la voiture doit rester à côté un instant (0,35 s : annonces trop tardives)
     SAME_SIDE_GAP = 4.0  # s : on ne répète pas le même côté trop vite
+    CLEAR_SAY = 1.0  # s : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
+    #                    chaque voiture quand plusieurs voitures te doublent à la suite, c'était trop)
 
     def __init__(self, voice) -> None:
         self.voice = voice
@@ -166,6 +168,19 @@ class Spotter:
 
     def _set(self, left: bool, right: bool, now: float, quiet: bool = False) -> None:
         state = "both" if left and right else "left" if left else "right" if right else "clear"
+        pend = getattr(self, "clear_at", None)
+        if pend is not None:
+            if quiet or state != "clear":
+                self.clear_at = None  # une autre voiture arrive (ou tu ralentis) : pas de « libre »
+            elif now - pend >= self.CLEAR_SAY:
+                self.clear_at = None
+                if now - self.last_said.get("clear", -99) >= self.SAME_SIDE_GAP:
+                    self.last_said["clear"] = now
+                    self.voice.say(L("C'est libre !", "Clear."), spot=True)
+        if state == "clear" and self.state != "clear" and not quiet:
+            self.clear_at = now  # « libre » un peu plus tard, si personne n'arrive entre-temps
+            self.state, self.left, self.right = state, left, right
+            return
         if state != self.state and not quiet:
             msg = {
                 "both": L("Des deux côtés !", "Three wide!"),

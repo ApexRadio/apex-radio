@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 15/12/2026
+- Spotter : « c'est libre » dit 1 s plus tard et seulement si personne n'arrive entre-temps (`CLEAR_SAY`) : plus de « libre » entre chaque voiture d'un train qui double (retour de Laurent, LMU et RaceRoom).
 - 1er essai RaceRoom (Algarve) : lecture OK (version 3.6), carte enregistrée, même sens que la carte LMU (vérifié : juste
   tournée, pas inversée) -> `_xz` bon. Corrigé : Apex passait de RaceRoom à LMU dans les menus (le temps de simulation
   ne bouge plus) -> `alive()` regarde aussi si RRRE64.exe tourne. Aucun tour enregistré (séance courte ?).

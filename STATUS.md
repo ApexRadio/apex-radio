@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 15/12/2026
+- 1er essai RaceRoom (Algarve) : lecture OK (version 3.6), carte enregistrée, même sens que la carte LMU (vérifié : juste
+  tournée, pas inversée) -> `_xz` bon. Corrigé : Apex passait de RaceRoom à LMU dans les menus (le temps de simulation
+  ne bouge plus) -> `alive()` regarde aussi si RRRE64.exe tourne. Aucun tour enregistré (séance courte ?).
+
 ## 14/12/2026
 - **RaceRoom** (nouveau jeu) : `raceroom.py` (R3ESource), structures générées depuis l'API officielle (`vendor/r3e/r3e.h`,
   domaine public, `tools/r3e_gen.py`), noms des voitures / catégories (`r3e_names.json`). Choix du jeu « RaceRoom »

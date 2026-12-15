@@ -105,6 +105,39 @@ class _Page:
         return R.r3e_shared.from_buffer_copy(C.string_at(self.ptr, C.sizeof(R.r3e_shared)))
 
 
+def game_running() -> bool:
+    """RaceRoom est-il lancé (processus RRRE64.exe / RRRE.exe) ? Windows seulement."""
+    if sys.platform != "win32":
+        return False
+    import ctypes.wintypes as W
+
+    class PE(C.Structure):
+        _fields_ = [
+            ("dwSize", W.DWORD), ("cntUsage", W.DWORD), ("th32ProcessID", W.DWORD), ("th32DefaultHeapID", C.c_void_p),
+            ("th32ModuleID", W.DWORD), ("cntThreads", W.DWORD), ("th32ParentProcessID", W.DWORD),
+            ("pcPriClassBase", C.c_long), ("dwFlags", W.DWORD), ("szExeFile", C.c_wchar * 260),
+        ]  # fmt: skip
+
+    k32 = C.WinDLL("kernel32")
+    k32.CreateToolhelp32Snapshot.restype = W.HANDLE
+    k32.CreateToolhelp32Snapshot.argtypes = [W.DWORD, W.DWORD]
+    k32.Process32FirstW.argtypes = k32.Process32NextW.argtypes = [W.HANDLE, C.POINTER(PE)]
+    k32.CloseHandle.argtypes = [W.HANDLE]
+    snap = k32.CreateToolhelp32Snapshot(2, 0)  # TH32CS_SNAPPROCESS
+    if not snap or snap == W.HANDLE(-1).value:
+        return False
+    try:
+        e = PE(dwSize=C.sizeof(PE))
+        ok = k32.Process32FirstW(snap, C.byref(e))
+        while ok:
+            if e.szExeFile.lower() in ("rrre64.exe", "rrre.exe"):
+                return True
+            ok = k32.Process32NextW(snap, C.byref(e))
+        return False
+    finally:
+        k32.CloseHandle(snap)
+
+
 class R3ESource:
     """Lecture en direct de RaceRoom."""
 
@@ -139,7 +172,8 @@ class R3ESource:
         return sm
 
     def alive(self) -> bool:
-        """Le jeu tourne (la mémoire reste après la fermeture : on vérifie que le temps de simulation avance)."""
+        """Le jeu tourne. Le temps de simulation avance en piste, mais pas dans les menus ni en pause : là, on regarde
+        si le jeu est lancé (15/12 : Apex passait de RaceRoom à LMU et retour à chaque passage dans les menus)."""
         sm = self._get()
         if sm is None or sm.version_major <= 0:
             return False
@@ -147,7 +181,11 @@ class R3ESource:
         tick = sm.player.game_simulation_ticks
         if tick != self._tick:
             self._tick, self._tick_t = tick, now
-        return now - self._tick_t < 10
+        if now - self._tick_t < 10:
+            return True
+        if now - getattr(self, "_proc_t", 0) > 5:
+            self._proc_t, self._proc = now, game_running()
+        return self._proc
 
     def close(self) -> None:
         pass

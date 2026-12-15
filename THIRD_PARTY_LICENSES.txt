@@ -43,6 +43,7 @@ bottle, proxy_tools                MIT
 Microsoft Edge WebView2 Runtime    Microsoft licence    Part of Windows, not bundled
 Orbitron font (dashboard)          SIL OFL 1.1          Loaded from Google Fonts
 RaceRoom shared memory API        Public domain        vendor/r3e (r3e.h, r3e_names.json from Sector3 Studios' r3e-api / r3e-spectator-overlay)
+rF2 shared memory layout          MIT                  vendor/pyRfactor2SharedMemory (Tony Whitley), reads The Iron Wolf's rF2SharedMemoryMapPlugin
 ACC shared memory layout          MIT                  acc.py, field order from PyAccSharedMemory (R. Rennoir) and Kunos' ACC documentation
 Tabler Icons (Stream Deck profile) MIT                  Drawn into key images; licence in streamdeck/profile/fonts/TABLER-LICENSE.txt
 

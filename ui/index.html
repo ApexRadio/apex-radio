@@ -296,6 +296,7 @@
           <div class="fsel-opt gm" data-game="ams2">Automobilista 2</div>
           <div class="fsel-opt gm" data-game="r3e">RaceRoom</div>
           <div class="fsel-opt gm" data-game="acc">ACC</div>
+          <div class="fsel-opt gm" data-game="rf2">rFactor 2</div>
         </div>
       </span>
       <div class="racebtns" role="group" aria-label="En course">
@@ -517,7 +518,7 @@
             <summary style="cursor:pointer;color:var(--muted)" data-en="Shortcuts (wheel / keyboard)">Raccourcis (volant / clavier)</summary>
             <div id="sclist" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
           </details>
-      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option></select></div></div>
+      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option><option value="rf2">rFactor 2</option></select></div></div>
       <div class="setrow"><label for="autolmu" data-en="Launch my game when Apex opens">Lancer mon jeu à l'ouverture d'Apex</label><div class="setctl"><input type="checkbox" id="autolmu"></div></div>
       <div class="setrow" id="lmumoderow"><span data-en="Launch mode">Mode de lancement</span><div class="setctl"><select id="lmumode" aria-label="Mode de lancement" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
     </section>
@@ -1421,7 +1422,7 @@ const obVoice = () => { OB.voiceTested = true; try { localStorage.setItem("apex_
 ["vtest", "vchoice", "vol", "outdev"].forEach(id => $(id) && $(id).addEventListener(id === "vtest" ? "click" : "change", obVoice));
 // ---- lancer Le Mans Ultimate (par Steam)
 let lmuClicked = 0, GAME = "lmu";
-const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione" };
+const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC", rf2: "rF2" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione", rf2: "rFactor 2" };
 function setGame(g) {
   GAME = g; $("gamesel").value = g; paintGames();
   fetch("/api/game", { method: "POST", body: JSON.stringify({ game: GAME }) });

@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 15/12/2026
+- **rFactor 2** ajouté (`rf2.py`) : réutilise LMUSource sur les données du module rFactor2SharedMemoryMapPlugin64.dll (The Iron Wolf), structures vendor/pyRfactor2SharedMemory (MIT). Le module n'est PAS fourni : Apex dit dans le journal s'il manque. Décision en attente (Laurent) : l'inclure dans Apex et l'installer automatiquement. Pas encore testé en jeu.
 - Spotter : « c'est libre » seulement après une voiture restée à côté 2,5 s ou après « des deux côtés » (Laurent : encore trop de « libre » après chaque dépassement rapide).
 - ACC broadcasting testé chez Laurent : OK (« P1, Stolz, 0,2 s devant », P3 Vanthoor, noms, gagné 16 places). ACC prêt pour la 1.5.6. Corrigé : « est-ce que tu vois du sous-virage ou du survirage ? » pris pour un ressenti du pilote -> résumé des mesures.
 - ACC : classement complet par l'API broadcasting (`acc_broadcast.py`, UDP local, broadcasting.json ; si port 0 Apex le règle à 9000/« asd », relancer ACC). Donne place, nom, tours, chronos de chaque voiture et la phase de la séance. À tester chez Laurent.

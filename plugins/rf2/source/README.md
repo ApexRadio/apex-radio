@@ -20,9 +20,6 @@ Vytautas Leonavičius
 - Morten Roslev: parts of DMR implementation and teaching me various memory reading techniques and helping me to stay sane
 - Tony Whitley: pit info/HWControl prototyping/bug fixes/proofreading
 
-## Download:
-https://www.mediafire.com/file/s6ojcr9zrs6q9ls/rf2_sm_tools_3.7.15.1.zip/file
-
 ## Features
 Plugin offers optional weak synchronization by using version variables on each of the output buffers.
 

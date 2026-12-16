@@ -1328,7 +1328,9 @@ async function wsLoad(keepChecks) {
     const k = `${c.section}|${c.key}`, on = checks && wsSeen.has(k) ? checks.has(k) : true;
     return `<tr><td><input type="checkbox" class="wschk" value="${esc(k)}" ${on ? "checked" : ""} aria-label="${esc(c.label)}"></td><td>${esc(c.label)}${c.live ? ` <span class="livetag">${T("FAIT EN PISTE", "SET ON TRACK")}</span>` : ""}${c.fuel ? ` <span class="fueltag">${T("ESSENCE", "FUEL")}</span>` : ""}<div class="why">${esc(c.why)}</div></td><td>${esc(c.from_disp)}</td><td style="color:var(--accent)">${esc(c.to_disp)}</td></tr>`;
   }).join("") : "";
-  ch.forEach(c => wsSeen.add(`${c.section}|${c.key}`));
+  // seulement ce qui est affiché maintenant (16/12 : une proposition qui disparaissait puis revenait
+  // revenait DÉCOCHÉE toute seule, chez un joueur, comme si on l'avait refusée)
+  wsSeen = new Set(ch.map(c => `${c.section}|${c.key}`));
   $("wscreate").disabled = !ch.length;
   const res = WS.results || {};
   const vers = (WS.versions || []).slice().reverse();

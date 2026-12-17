@@ -985,6 +985,20 @@ def make_handler(state: State):
                     crew.prepare(state.snap, state.plan, asked=True)
             elif self.path == "/api/spotter/toggle":
                 state.toggle_spotter()
+            elif self.path == "/api/spotter/test":  # « Écouter » dans les réglages : à gauche, puis à droite
+                n = int(self.headers.get("Content-Length") or 0)
+                mode = json.loads(self.rfile.read(n) or b"{}").get("mode")
+
+                def _demo(mode=mode):
+                    if mode == "bips":
+                        for side in ["left", "right", "clear"]:
+                            state.voice.spot_beep(side)
+                            time.sleep(0.9)
+                    else:
+                        for t in (L("À gauche !", "Car left!"), L("À droite !", "Car right!")):
+                            state.voice.say(t, spot=True)
+
+                threading.Thread(target=_demo, daemon=True).start()
             elif self.path == "/api/show":
                 desktop.open_window(f"http://localhost:{PORT}")
             elif self.path == "/api/update/install":

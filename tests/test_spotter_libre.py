@@ -54,3 +54,30 @@ def test_pas_de_libre_apres_depassement_rapide():
     for k in range(1, 40):
         sp._set(False, False, 21.0 + k * 0.1)
     assert v.dit == ["Des deux côtés !", "C'est libre !"]
+
+
+def test_spotter_en_bips():
+    """17/12 : au choix, des bips du côté de la voiture au lieu de la voix."""
+    import annonces
+    import voice
+
+    class VB(V):
+        def __init__(self):
+            super().__init__()
+            self.bips = []
+
+        def spot_beep(self, side):
+            self.bips.append(side)
+
+    annonces.load({"spotter_son": "bips"})
+    try:
+        v = VB()
+        sp = alerts.Spotter(v)
+        sp._set(True, False, 0.0)
+        sp._set(True, True, 1.0)
+        assert v.bips == ["left", "both"] and v.dit == []
+    finally:
+        annonces.load(None)
+    pcm = voice.beep_pcm("left", 8000)
+    assert pcm.shape[1] == 2 and abs(pcm[:, 0]).max() > 0.1 and abs(pcm[:, 1]).max() == 0
+    assert abs(voice.beep_pcm("right", 8000)[:, 0]).max() == 0

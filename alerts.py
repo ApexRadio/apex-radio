@@ -178,7 +178,7 @@ class Spotter:
                 self.clear_at = None
                 if now - self.last_said.get("clear", -99) >= self.SAME_SIDE_GAP:
                     self.last_said["clear"] = now
-                    self.voice.say(L("C'est libre !", "Clear."), spot=True)
+                    self._announce("clear", L("C'est libre !", "Clear."))
         if state != "clear" and self.state == "clear" and now - getattr(self, "clear_since", -99) > 1.5:
             self.busy_since, self.was_both = now, False  # (une voiture qui suit la précédente : même « groupe »)
         if state == "both":
@@ -200,8 +200,18 @@ class Spotter:
             # pas deux fois la même annonce en quelques secondes ; « dégagé » seulement après une vraie annonce
             if now - self.last_said.get(state, -99) >= self.SAME_SIDE_GAP and (state != "clear" or self.state != "clear"):
                 self.last_said[state] = now
-                self.voice.say(msg, spot=True)
+                self._announce(state, msg)
         self.state, self.left, self.right = state, left, right
+
+    def _announce(self, state: str, msg: str) -> None:
+        """La voix (« à gauche ! ») ou des bips du côté de la voiture, au choix du pilote (17/12)."""
+        import annonces
+
+        if annonces.get("spotter_son") == "bips" and hasattr(self.voice, "spot_beep"):
+            self.voice.spot_beep(state)
+            print(f"  [spotter] bip {state}")
+        else:
+            self.voice.say(msg, spot=True)
 
 
 # ======================================================================= 2. trafic

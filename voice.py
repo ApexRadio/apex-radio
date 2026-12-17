@@ -296,6 +296,27 @@ def output_devices() -> list[dict]:
         return []
 
 
+def beep_pcm(side: str, sr: int = 44100, vol: float = 0.35):
+    """Bips du spotter en stéréo (colonnes : gauche, droite)."""
+    import numpy as np
+
+    def tone(f, d):
+        t = np.arange(int(sr * d)) / sr
+        env = np.minimum(1, np.minimum(t, t[::-1]) / 0.006)  # attaque / fin douces : pas de clic
+        return (vol * np.sin(2 * np.pi * f * t) * env).astype("float32")
+
+    gap = np.zeros(int(sr * 0.05), dtype="float32")
+    if side == "clear":
+        mono = np.concatenate([tone(660, 0.09), np.zeros(int(sr * 0.02), dtype="float32"), tone(520, 0.12)]) * 0.6
+        return np.stack([mono, mono], axis=1)
+    n = 3 if side == "both" else 2
+    mono = np.concatenate([x for _ in range(n) for x in (tone(1000 if side != "both" else 1250, 0.07), gap)])
+    zero = np.zeros_like(mono)
+    left = mono if side in {"left", "both"} else zero
+    right = mono if side in {"right", "both"} else zero
+    return np.stack([left, right], axis=1)
+
+
 def output_index(name: str | None):
     """Numéro sounddevice de la sortie choisie (par son nom, car les numéros changent quand on branche un casque).
     None = sortie par défaut de Windows, ou sortie débranchée."""
@@ -436,6 +457,28 @@ class Voice:
             self.cut_at = _t.monotonic()  # le pilote a appuyé pour la faire taire (pas forcément pour parler)
         self.flush()
         self._hush.set()
+
+    def spot_beep(self, side: str) -> None:
+        """Spotter en bips (17/12) : deux bips dans l'oreille gauche (voiture à gauche), droite, les deux (des deux
+        côtés), un bip grave et doux dans les deux oreilles quand c'est libre. Joué à part, sans couper la voix."""
+        if not self.enabled:
+            return
+        import threading
+
+        threading.Thread(target=self._beep, args=(side,), daemon=True).start()
+
+    def _beep(self, side: str) -> None:
+        try:
+            import numpy as np
+            import sounddevice as sd
+
+            sr = 44100
+            data = beep_pcm(side, sr, min(1.0, 0.35 * self.volume))
+            dev = output_index(self.out_name)
+            with sd.OutputStream(samplerate=sr, channels=2, dtype="float32", device=dev) as st:
+                st.write(np.ascontiguousarray(data))
+        except Exception as e:
+            print(f"  [bip spotter] {e!r}")
 
     def say(self, text: str, urgent: bool = False, spot: bool = False) -> None:
         """spot=True : message du spotter (« à gauche »), passe devant tout et est jeté s'il arrive trop tard."""

@@ -164,6 +164,19 @@ def _wheel_en(w: str) -> str:
     return WHEEL_EN[WHEEL.index(w)] if w in WHEEL else {"avant": "front", "arrière": "rear"}.get(w, w)
 
 
+_LAST_VAR: dict[str, int] = {}
+
+
+def _var(key: str, opts: list) -> str:
+    """Une formulation (fr, en) au hasard, jamais deux fois la même d'affilée."""
+    import random
+
+    idx = [i for i in range(len(opts)) if i != _LAST_VAR.get(key)] or [0]
+    i = random.choice(idx)
+    _LAST_VAR[key] = i
+    return L(*opts[i])
+
+
 def _tip(k: str, w: str) -> str:
     return L(TIPS[(k, w)], TIPS_EN[(k, w)])
 
@@ -714,7 +727,18 @@ class Behavior:
                     self.garage_notes[(k, w)] = f"{self.describe_group(k, w, corners)}{L(' : ', ': ')}{garage}"
                 if _in_car(k, w):
                     tip = self.tip((k, corners[0], w), corners)
-                    self.say(None, L(f"{d}. Conseil : {tip}.", f"{d}. Tip: {tip}."))
+                    # le mot « conseil » / « tip » reste dans chaque version : sobriete le reconnaît comme conseil
+                    self.say(
+                        None,
+                        _var(
+                            "behavior_tip",
+                            [
+                                (f"{d}. Conseil : {tip}.", f"{d}. Tip: {tip}."),
+                                (f"{d}. Mon conseil : {tip}.", f"{d}. My tip: {tip}."),
+                                (f"{d}. Petit conseil : {tip}.", f"{d}. Quick tip: {tip}."),
+                            ],
+                        ),
+                    )
                 else:
                     if self.repeats[(k, corners[0], w)] > 1:
                         continue  # problème de garage : dit une seule fois en piste

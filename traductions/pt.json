@@ -1618,52 +1618,22 @@
    "texte": "sobre-esterço"
   },
   {
+   "fr": "{0} {1}, signalé par toi",
+   "en": "{0} {1}, reported by you",
+   "ou": "behavior.py:1005",
+   "texte": "{0} {1}, indicado por ti"
+  },
+  {
+   "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
+   "en": "Copy, I see it in the data too{0}. ",
+   "ou": "behavior.py:1021",
+   "texte": "Entendido, também vejo isso nos dados{0}. "
+  },
+  {
    "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
    "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
-   "ou": "behavior.py:1002",
+   "ou": "behavior.py:1026",
    "texte": "Entendido, acredito em você: os dados ainda não mostram claramente, vou anotar e ficar de olho. "
-  },
-  {
-   "fr": "En attendant : ",
-   "en": "Meanwhile: ",
-   "ou": "behavior.py:1009",
-   "texte": "Enquanto isso: "
-  },
-  {
-   "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
-   "en": "I see it in {0} corners: it's more likely the car setup.",
-   "ou": "behavior.py:1013",
-   "texte": "Vejo-o em {0} curvas: vem mais da afinação."
-  },
-  {
-   "fr": " et ",
-   "en": " and ",
-   "ou": "behavior.py:1018",
-   "texte": " e "
-  },
-  {
-   "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
-   "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
-   "ou": "behavior.py:1019",
-   "texte": "Vejo-o sobretudo na curva {0}: em uma ou duas curvas é muitas vezes a condução."
-  },
-  {
-   "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
-   "en": "I don't see it in the data yet: try the driving first, I'm watching.",
-   "ou": "behavior.py:1024",
-   "texte": "Ainda não o vejo nos dados: experimenta primeiro a condução, eu vigio."
-  },
-  {
-   "fr": "Bien reçu, {0}. ",
-   "en": "Copy, {0}. ",
-   "ou": "behavior.py:1028",
-   "texte": "Recebido, {0}. "
-  },
-  {
-   "fr": "Pilotage : ",
-   "en": "Driving: ",
-   "ou": "behavior.py:1028",
-   "texte": "Condução: "
   },
   {
    "fr": "blocage",
@@ -1672,34 +1642,34 @@
    "texte": "travamento"
   },
   {
-   "fr": "en course, ",
-   "en": "on track, ",
-   "ou": "behavior.py:1031",
-   "texte": "em pista, "
+   "fr": "En attendant : ",
+   "en": "Meanwhile: ",
+   "ou": "behavior.py:1033",
+   "texte": "Enquanto isso: "
   },
   {
-   "fr": "au garage, ",
-   "en": "in the garage, ",
-   "ou": "behavior.py:1032",
-   "texte": "na garagem, "
+   "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
+   "en": "I see it in {0} corners: it's more likely the car setup.",
+   "ou": "behavior.py:1037",
+   "texte": "Vejo-o em {0} curvas: vem mais da afinação."
   },
   {
-   "fr": "Réglages : ",
-   "en": "Setup: ",
-   "ou": "behavior.py:1034",
-   "texte": "Afinação: "
+   "fr": " et ",
+   "en": " and ",
+   "ou": "behavior.py:1042",
+   "texte": " e "
   },
   {
-   "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
-   "en": "I need a full lap to learn the track before analysing the car.",
-   "ou": "behavior.py:1040",
-   "texte": "Preciso de uma volta completa para conhecer a pista antes de analisar o carro."
+   "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
+   "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
+   "ou": "behavior.py:1043",
+   "texte": "Vejo-o sobretudo na curva {0}: em uma ou duas curvas é muitas vezes a condução."
   },
   {
-   "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
-   "en": "Still analysing, I need two or three clean laps.",
-   "ou": "behavior.py:1045",
-   "texte": "Ainda analisando, preciso de duas ou três voltas limpas."
+   "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
+   "en": "I don't see it in the data yet: try the driving first, I'm watching.",
+   "ou": "behavior.py:1048",
+   "texte": "Ainda não o vejo nos dados: experimenta primeiro a condução, eu vigio."
   },
   {
    "fr": "patinage",
@@ -1708,22 +1678,64 @@
    "texte": "patinagem"
   },
   {
-   "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
-   "en": "The car is fairly balanced, nothing recurring to report.",
-   "ou": "behavior.py:1051",
-   "texte": "O carro está bem equilibrado, nada recorrente para relatar."
+   "fr": "Bien reçu, {0}. ",
+   "en": "Copy, {0}. ",
+   "ou": "behavior.py:1052",
+   "texte": "Recebido, {0}. "
   },
   {
-   "fr": "Pneus : ",
-   "en": "Tyres: ",
-   "ou": "behavior.py:1057",
-   "texte": "Pneus: "
+   "fr": "Pilotage : ",
+   "en": "Driving: ",
+   "ou": "behavior.py:1052",
+   "texte": "Condução: "
+  },
+  {
+   "fr": "en course, ",
+   "en": "on track, ",
+   "ou": "behavior.py:1055",
+   "texte": "em pista, "
+  },
+  {
+   "fr": "au garage, ",
+   "en": "in the garage, ",
+   "ou": "behavior.py:1056",
+   "texte": "na garagem, "
+  },
+  {
+   "fr": "Réglages : ",
+   "en": "Setup: ",
+   "ou": "behavior.py:1058",
+   "texte": "Afinação: "
   },
   {
    "fr": "surbraquage",
    "en": "",
    "ou": "behavior.py:106",
    "texte": "volante demais"
+  },
+  {
+   "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
+   "en": "I need a full lap to learn the track before analysing the car.",
+   "ou": "behavior.py:1064",
+   "texte": "Preciso de uma volta completa para conhecer a pista antes de analisar o carro."
+  },
+  {
+   "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
+   "en": "Still analysing, I need two or three clean laps.",
+   "ou": "behavior.py:1069",
+   "texte": "Ainda analisando, preciso de duas ou três voltas limpas."
+  },
+  {
+   "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
+   "en": "The car is fairly balanced, nothing recurring to report.",
+   "ou": "behavior.py:1075",
+   "texte": "O carro está bem equilibrado, nada recorrente para relatar."
+  },
+  {
+   "fr": "Pneus : ",
+   "en": "Tyres: ",
+   "ou": "behavior.py:1081",
+   "texte": "Pneus: "
   },
   {
    "fr": "recule un peu la répartition de freinage, ou assouplis la barre antiroulis avant",
@@ -1818,116 +1830,110 @@
   {
    "fr": "min",
    "en": "bout",
-   "ou": "behavior.py:177",
+   "ou": "behavior.py:190",
    "texte": "min"
   },
   {
    "fr": "max",
    "en": "bout",
-   "ou": "behavior.py:179",
+   "ou": "behavior.py:192",
    "texte": "max"
   },
   {
    "fr": " ou ",
    "en": " or ",
-   "ou": "behavior.py:201",
+   "ou": "behavior.py:214",
    "texte": " ou "
   },
   {
    "fr": "au freinage",
    "en": "under braking",
-   "ou": "behavior.py:251",
+   "ou": "behavior.py:264",
    "texte": "na travagem"
   },
   {
    "fr": "au milieu du virage",
    "en": "mid-corner",
-   "ou": "behavior.py:251",
+   "ou": "behavior.py:264",
    "texte": "a meio da curva"
   },
   {
    "fr": "en sortie de virage",
    "en": "on corner exit",
-   "ou": "behavior.py:251",
+   "ou": "behavior.py:264",
    "texte": "à saída da curva"
   },
   {
    "fr": "Répartition de freinage",
    "en": "Brake bias",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "Balanço de freio"
   },
   {
    "fr": "Contrôle de traction",
    "en": "Traction control",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "Controle de tração"
   },
   {
    "fr": "TC Slip",
    "en": "TC slip",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "TC Slip"
   },
   {
    "fr": "TC Cut",
    "en": "TC cut",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "TC Cut"
   },
   {
    "fr": "Cartographie moteur",
    "en": "Motor map",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "Mapa do motor"
   },
   {
    "fr": "Barre antiroulis avant",
    "en": "Front anti-roll bar",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "Barra estabilizadora dianteira"
   },
   {
    "fr": "Barre antiroulis arrière",
    "en": "Rear anti-roll bar",
-   "ou": "behavior.py:294",
+   "ou": "behavior.py:307",
    "texte": "Barra estabilizadora traseira"
   },
   {
    "fr": "tc",
    "en": "abs",
-   "ou": "behavior.py:354",
+   "ou": "behavior.py:367",
    "texte": "tc"
   },
   {
    "fr": "à {0} % à l'avant",
    "en": "{0} % front",
-   "ou": "behavior.py:588",
+   "ou": "behavior.py:601",
    "texte": "em {0} % na dianteira"
   },
   {
    "fr": "sur {0}",
    "en": "{0}",
-   "ou": "behavior.py:590",
+   "ou": "behavior.py:603",
    "texte": "em {0}"
   },
   {
    "fr": "{0} {1} {2}, je réévalue.",
    "en": "{3} now {2}, re-evaluating.",
-   "ou": "behavior.py:593",
+   "ou": "behavior.py:606",
    "texte": "{0}: {2}, reavaliando."
   },
   {
    "fr": "bias",
    "en": "map",
-   "ou": "behavior.py:594",
+   "ou": "behavior.py:607",
    "texte": "bias"
-  },
-  {
-   "fr": "{0}. Conseil : {1}.",
-   "en": "{0}. Tip: {1}.",
-   "ou": "behavior.py:717",
-   "texte": "{0}. Dica: {1}."
   },
   {
    "fr": "du virage {0}",
@@ -1936,46 +1942,22 @@
    "texte": "na curva {0}"
   },
   {
-   "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
-   "en": "{0}. That's a garage fix, I'll remind you after the race.",
-   "ou": "behavior.py:726",
-   "texte": "{0}. Isso se corrige na garagem, eu te lembro depois da corrida."
+   "fr": "{0}. Conseil : {1}.",
+   "en": "{0}. Tip: {1}.",
+   "ou": "behavior.py:736",
+   "texte": "{0}. Dica: {1}."
   },
   {
-   "fr": " et {0}",
-   "en": " and {0}",
-   "ou": "behavior.py:739",
-   "texte": " e {0}"
+   "fr": "{0}. Mon conseil : {1}.",
+   "en": "{0}. My tip: {1}.",
+   "ou": "behavior.py:737",
+   "texte": "{0}. Minha dica: {1}."
   },
   {
-   "fr": "blocage {0} au freinage des virages {1}",
-   "en": "{0} lock-up braking into turns {1}",
-   "ou": "behavior.py:741",
-   "texte": "travamento {0} na freada das curvas {1}"
-  },
-  {
-   "fr": "patinage en sortie des virages {0}",
-   "en": "wheelspin on exit of turns {0}",
-   "ou": "behavior.py:743",
-   "texte": "patinagem na saída das curvas {0}"
-  },
-  {
-   "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
-   "en": "too much steering at turns {0}, the front is sliding",
-   "ou": "behavior.py:745",
-   "texte": "volante demais nas curvas {0}, a dianteira está escorregando"
-  },
-  {
-   "fr": "{0} au milieu des virages {1}",
-   "en": "mid-corner {0} at turns {1}",
-   "ou": "behavior.py:747",
-   "texte": "{0} no meio das curvas {1}"
-  },
-  {
-   "fr": "{0} en {1} des virages {2}",
-   "en": "{0} on {1} at turns {2}",
-   "ou": "behavior.py:748",
-   "texte": "{0} na {1} das curvas {2}"
+   "fr": "{0}. Petit conseil : {1}.",
+   "en": "{0}. Quick tip: {1}.",
+   "ou": "behavior.py:738",
+   "texte": "{0}. Uma dica: {1}."
   },
   {
    "fr": "des virages {0} et {1}",
@@ -1984,208 +1966,226 @@
    "texte": "nas curvas {0} e {1}"
   },
   {
+   "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
+   "en": "{0}. That's a garage fix, I'll remind you after the race.",
+   "ou": "behavior.py:750",
+   "texte": "{0}. Isso se corrige na garagem, eu te lembro depois da corrida."
+  },
+  {
+   "fr": " et {0}",
+   "en": " and {0}",
+   "ou": "behavior.py:763",
+   "texte": " e {0}"
+  },
+  {
+   "fr": "blocage {0} au freinage des virages {1}",
+   "en": "{0} lock-up braking into turns {1}",
+   "ou": "behavior.py:765",
+   "texte": "travamento {0} na freada das curvas {1}"
+  },
+  {
+   "fr": "patinage en sortie des virages {0}",
+   "en": "wheelspin on exit of turns {0}",
+   "ou": "behavior.py:767",
+   "texte": "patinagem na saída das curvas {0}"
+  },
+  {
+   "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
+   "en": "too much steering at turns {0}, the front is sliding",
+   "ou": "behavior.py:769",
+   "texte": "volante demais nas curvas {0}, a dianteira está escorregando"
+  },
+  {
+   "fr": "{0} au milieu des virages {1}",
+   "en": "mid-corner {0} at turns {1}",
+   "ou": "behavior.py:771",
+   "texte": "{0} no meio das curvas {1}"
+  },
+  {
+   "fr": "{0} en {1} des virages {2}",
+   "en": "{0} on {1} at turns {2}",
+   "ou": "behavior.py:772",
+   "texte": "{0} na {1} das curvas {2}"
+  },
+  {
    "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
    "en": "hotter on the inside{d}: a bit less camber",
-   "ou": "behavior.py:786",
+   "ou": "behavior.py:810",
    "texte": "mais quente por dentro{d}: um pouco menos de cambagem"
   },
   {
    "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
    "en": "hotter on the outside: a bit more camber",
-   "ou": "behavior.py:787",
+   "ou": "behavior.py:811",
    "texte": "mais quente por fora: um pouco mais de cambagem"
   },
   {
    "fr": "chaud{s} au centre : pression un peu trop haute",
    "en": "hot in the middle: pressure a bit too high",
-   "ou": "behavior.py:788",
+   "ou": "behavior.py:812",
    "texte": "quente no centro: pressão um pouco alta demais"
   },
   {
    "fr": "froid{s} au centre : pression un peu trop basse",
    "en": "cold in the middle: pressure a bit too low",
-   "ou": "behavior.py:789",
+   "ou": "behavior.py:813",
    "texte": "fria no centro: pressão um pouco baixa demais"
   },
   {
    "fr": "avant gauche|avant droit|arrière gauche|arrière droit",
    "en": "front left|front right|rear left|rear right",
-   "ou": "behavior.py:791",
+   "ou": "behavior.py:815",
    "texte": "dianteiro esquerdo|dianteiro direito|traseiro esquerdo|traseiro direito"
   },
   {
    "fr": "avant",
    "en": "front",
-   "ou": "behavior.py:795",
+   "ou": "behavior.py:819",
    "texte": "dianteiros"
   },
   {
    "fr": "arrière",
    "en": "rear",
-   "ou": "behavior.py:795",
+   "ou": "behavior.py:819",
    "texte": "traseiros"
   },
   {
    "fr": "pneus {0} ",
    "en": "{0} tyres ",
-   "ou": "behavior.py:799",
+   "ou": "behavior.py:823",
    "texte": "pneus {0} "
   },
   {
    "fr": "pneu {0} ",
    "en": "{0} tyre ",
-   "ou": "behavior.py:806",
+   "ou": "behavior.py:830",
    "texte": "pneu {0} "
   },
   {
    "fr": "Côté pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:821",
+   "ou": "behavior.py:845",
    "texte": "Pneus: "
   },
   {
    "fr": ". C'est pour le garage, je te le rappelle après la course.",
    "en": ". That's for the garage, I'll remind you after the race.",
-   "ou": "behavior.py:823",
+   "ou": "behavior.py:847",
    "texte": ". Isso é para a garagem, eu te lembro depois da corrida."
   },
   {
    "fr": "la voiture est globalement sous-vireuse",
    "en": "the car is understeering overall",
-   "ou": "behavior.py:834",
+   "ou": "behavior.py:858",
    "texte": "o carro está saindo de frente no geral"
   },
   {
    "fr": "la voiture est globalement survireuse",
    "en": "the car is oversteering overall",
-   "ou": "behavior.py:836",
+   "ou": "behavior.py:860",
    "texte": "o carro está saindo de traseira no geral"
   },
   {
    "fr": "blocage {0} au freinage du virage {1}",
    "en": "{0} lock-up braking into turn {1}",
-   "ou": "behavior.py:839",
+   "ou": "behavior.py:863",
    "texte": "travamento {0} na freada da curva {1}"
   },
   {
    "fr": "patinage en sortie du virage {0}",
    "en": "wheelspin on exit of turn {0}",
-   "ou": "behavior.py:841",
+   "ou": "behavior.py:865",
    "texte": "patinagem na saída da curva {0}"
   },
   {
    "fr": "trop d'angle de volant au virage {0}, l'avant glisse",
    "en": "too much steering at turn {0}, the front is sliding",
-   "ou": "behavior.py:843",
+   "ou": "behavior.py:867",
    "texte": "volante demais na curva {0}, a dianteira está escorregando"
   },
   {
    "fr": "{0} au milieu du virage {1}",
    "en": "mid-corner {0} at turn {1}",
-   "ou": "behavior.py:845",
+   "ou": "behavior.py:869",
    "texte": "{0} no meio da curva {1}"
   },
   {
    "fr": "{0} en {1} du virage {2}",
    "en": "{0} on {1} of turn {2}",
-   "ou": "behavior.py:846",
+   "ou": "behavior.py:870",
    "texte": "{0} na {1} da curva {2}"
   },
   {
    "fr": "c'est le pilotage plutôt que le réglage, freine un peu moins fort à l'attaque et relâche plus progressivement",
    "en": "that's driving rather than setup, brake a little less hard at the start and release more progressively",
-   "ou": "behavior.py:860",
+   "ou": "behavior.py:884",
    "texte": "isso é pilotagem, não acerto: freie um pouco menos forte no início e solte o freio mais progressivamente"
   },
   {
    "fr": "monte l'ABS d'un cran, de {0} à {1}",
    "en": "one more click of ABS, from {0} to {1}",
-   "ou": "behavior.py:867",
+   "ou": "behavior.py:891",
    "texte": "suba o ABS um ponto, de {0} para {1}"
   },
   {
    "fr": "passe la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias from {0} to {1} % front",
-   "ou": "behavior.py:871",
+   "ou": "behavior.py:895",
    "texte": "mude o balanço de freio de {0} para {1} % na dianteira"
   },
   {
    "fr": "freine un peu moins fort à l'attaque ; au garage, baisse un peu la pression de freinage",
    "en": "brake a little less hard at the start; in the garage, lower the brake pressure a little",
-   "ou": "behavior.py:877",
+   "ou": "behavior.py:901",
    "texte": "freie um pouco menos forte no início; na garagem, baixe um pouco a pressão de freio"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied pour stabiliser l'arrière",
    "en": "in the garage, a bit more diff coast lock to settle the rear",
-   "ou": "behavior.py:881",
+   "ou": "behavior.py:905",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração para estabilizar a traseira"
   },
   {
    "fr": "au garage, barre antiroulis avant plus souple ; la répartition a déjà été réglée",
    "en": "in the garage, softer front anti-roll bar; the brake bias is already set",
-   "ou": "behavior.py:888",
+   "ou": "behavior.py:912",
    "texte": "na garagem, barra estabilizadora dianteira mais macia; a distribuição já foi ajustada"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied ; la répartition a déjà été réglée",
    "en": "in the garage, a bit more diff coast lock; the brake bias is already set",
-   "ou": "behavior.py:893",
+   "ou": "behavior.py:917",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração; a distribuição já foi ajustada"
   },
   {
    "fr": "recule la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias back from {0} to {1} % front",
-   "ou": "behavior.py:899",
+   "ou": "behavior.py:923",
    "texte": "leve o balanço de freio para trás, de {0} para {1} % na dianteira"
   },
   {
    "fr": "recule un peu la répartition de freinage",
    "en": "move the brake bias back a little",
-   "ou": "behavior.py:904",
+   "ou": "behavior.py:928",
    "texte": "leve o balanço de freio um pouco para trás"
   },
   {
    "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias forward from {0} to {1} % front",
-   "ou": "behavior.py:908",
+   "ou": "behavior.py:932",
    "texte": "leve o balanço de freio para frente, de {0} para {1} % na dianteira"
   },
   {
    "fr": "avance un peu la répartition de freinage",
    "en": "move the brake bias forward a little",
-   "ou": "behavior.py:913",
+   "ou": "behavior.py:937",
    "texte": "leve o balanço de freio um pouco para frente"
   },
   {
    "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
    "en": "one more click of traction control, and be smoother on exit",
-   "ou": "behavior.py:916",
+   "ou": "behavior.py:940",
    "texte": "um clique a mais de controle de tração, e mais suave na saída"
-  },
-  {
-   "fr": "Pour le setup, voici ce que je changerais : ",
-   "en": "For the setup, here's what I'd change: ",
-   "ou": "behavior.py:948",
-   "texte": "Para o setup, eis o que eu mudaria: "
-  },
-  {
-   "fr": ". J'ouvre l'atelier setup avec mes propositions.",
-   "en": ". I'm opening the setup workshop with my suggestions.",
-   "ou": "behavior.py:951",
-   "texte": ". Estou abrindo a oficina de setup com minhas sugestões."
-  },
-  {
-   "fr": "arrière instable, signalé par toi",
-   "en": "unstable rear, reported by you",
-   "ou": "behavior.py:968",
-   "texte": "traseira instável, avisada por você"
-  },
-  {
-   "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
-   "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
-   "ou": "behavior.py:969",
-   "texte": "um clique a mais de controle de tração, freie um pouco antes para entrar mais devagar e acelere de forma mais progressiva"
   },
   {
    "fr": "sous-virage",
@@ -2194,28 +2194,40 @@
    "texte": "subesterço"
   },
   {
+   "fr": "Pour le setup, voici ce que je changerais : ",
+   "en": "For the setup, here's what I'd change: ",
+   "ou": "behavior.py:972",
+   "texte": "Para o setup, eis o que eu mudaria: "
+  },
+  {
+   "fr": ". J'ouvre l'atelier setup avec mes propositions.",
+   "en": ". I'm opening the setup workshop with my suggestions.",
+   "ou": "behavior.py:975",
+   "texte": ". Estou abrindo a oficina de setup com minhas sugestões."
+  },
+  {
+   "fr": "arrière instable, signalé par toi",
+   "en": "unstable rear, reported by you",
+   "ou": "behavior.py:992",
+   "texte": "traseira instável, avisada por você"
+  },
+  {
+   "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
+   "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
+   "ou": "behavior.py:993",
+   "texte": "um clique a mais de controle de tração, freie um pouco antes para entrar mais devagar e acelere de forma mais progressiva"
+  },
+  {
    "fr": "sous-virage, signalé par toi",
    "en": "understeer, reported by you",
-   "ou": "behavior.py:974",
+   "ou": "behavior.py:998",
    "texte": "subesterço, avisado por você"
   },
   {
    "fr": "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
    "en": "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
-   "ou": "behavior.py:975",
+   "ou": "behavior.py:999",
    "texte": "freie um pouco antes e em linha reta, espere a frente morder antes de acelerar"
-  },
-  {
-   "fr": "{0} {1}, signalé par toi",
-   "en": "{0} {1}, reported by you",
-   "ou": "behavior.py:981",
-   "texte": "{0} {1}, indicado por ti"
-  },
-  {
-   "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
-   "en": "Copy, I see it in the data too{0}. ",
-   "ou": "behavior.py:997",
-   "texte": "Entendido, também vejo isso nos dados{0}. "
   },
   {
    "fr": " 🌧️ (pluie)",
@@ -5388,151 +5400,247 @@
   {
    "fr": "Virage {0} : tu sors trop large, tu mets les roues dehors en sortie. Patiente un peu avant de remettre les gaz.",
    "en": "Turn {0}: you're running wide on exit, wheels off. Wait a touch before getting on the power.",
-   "ou": "reflap.py:352",
+   "ou": "reflap.py:370",
    "texte": "Curva {0}: você sai muito aberto, põe as rodas para fora na saída. Espere um pouco antes de acelerar."
+  },
+  {
+   "fr": "Virage {0} : les roues sortent de la piste en sortie. Attends d'avoir redressé pour accélérer fort.",
+   "en": "Turn {0}: wheels off on the exit. Wait until the wheel is straighter before full throttle.",
+   "ou": "reflap.py:374",
+   "texte": "Curva {0}: as rodas saem da pista na saída. Espera endireitar antes de acelerar forte."
+  },
+  {
+   "fr": "Virage {0} : trop large à la sortie, garde la voiture sur la piste, une demi-seconde de patience aux gaz.",
+   "en": "Turn {0}: too wide on exit, keep it on track, a little more patience on the throttle.",
+   "ou": "reflap.py:378",
+   "texte": "Curva {0}: muito aberto na saída, mantém o carro na pista, meio segundo de paciência no acelerador."
   },
   {
    "fr": "Virage {0} : va chercher le vibreur à la corde, comme à ton meilleur tour.",
    "en": "Turn {0}: use the apex kerb, like on your best lap.",
-   "ou": "reflap.py:358",
+   "ou": "reflap.py:389",
    "texte": "Curva {0}: pegue a zebra na tangência, como na sua melhor volta."
+  },
+  {
+   "fr": "Virage {0} : à ton meilleur tour tu mordais le vibreur intérieur, reprends-le.",
+   "en": "Turn {0}: on your best lap you clipped the inside kerb, use it again.",
+   "ou": "reflap.py:393",
+   "texte": "Curva {0}: na tua melhor volta pisavas a zebra interior, volta a usá-la."
+  },
+  {
+   "fr": "Virage {0} : tu peux couper un peu plus, le vibreur à la corde passe bien.",
+   "en": "Turn {0}: you can cut a bit more, the apex kerb is fine to use.",
+   "ou": "reflap.py:397",
+   "texte": "Curva {0}: podes cortar um pouco mais, a zebra do ápice passa bem."
   },
   {
    "fr": "Virage {0} : tu es loin de la corde, resserre ta trajectoire.",
    "en": "Turn {0}: you're missing the apex, tighten your line.",
-   "ou": "reflap.py:363",
+   "ou": "reflap.py:407",
    "texte": "Curva {0}: você está longe da tangência, feche a trajetória."
+  },
+  {
+   "fr": "Virage {0} : tu passes trop loin de l'intérieur, rapproche-toi de la corde.",
+   "en": "Turn {0}: too far from the inside, get closer to the apex.",
+   "ou": "reflap.py:411",
+   "texte": "Curva {0}: passas muito longe do interior, aproxima-te do ápice."
+  },
+  {
+   "fr": "Virage {0} : corde manquée, vise plus près de l'intérieur.",
+   "en": "Turn {0}: apex missed, aim closer to the inside.",
+   "ou": "reflap.py:415",
+   "texte": "Curva {0}: ápice falhado, aponta mais perto do interior."
   },
   {
    "fr": "Virage {0} : utilise toute la largeur en sortie, tu pourras remettre les gaz plus tôt.",
    "en": "Turn {0}: use all the track on exit, you'll get on the power earlier.",
-   "ou": "reflap.py:368",
+   "ou": "reflap.py:425",
    "texte": "Curva {0}: use toda a largura na saída, vai poder acelerar antes."
+  },
+  {
+   "fr": "Virage {0} : laisse la voiture aller jusqu'au bord en sortie, tu accéléreras plus tôt.",
+   "en": "Turn {0}: let the car run out to the edge on exit, you'll be on the power sooner.",
+   "ou": "reflap.py:429",
+   "texte": "Curva {0}: deixa o carro ir até ao limite na saída, vais acelerar mais cedo."
+  },
+  {
+   "fr": "Virage {0} : il reste de la piste en sortie, sers-t'en pour ouvrir plus tôt.",
+   "en": "Turn {0}: there's track left on exit, use it to open up earlier.",
+   "ou": "reflap.py:433",
+   "texte": "Curva {0}: sobra pista na saída, usa-a para abrir mais cedo."
   },
   {
    "fr": "Virage {0} : tu freines {1}trop tôt, il y a du temps à prendre. Retarde ton point de freinage.",
    "en": "Turn {0}: you're braking {1}too early, there's time there. Push your braking point later.",
-   "ou": "reflap.py:377",
+   "ou": "reflap.py:445",
    "texte": "Curva {0}: você freia {1?muito cedo:cedo demais}, tem tempo aí. Atrase seu ponto de frenagem."
   },
   {
    "fr": "Virage {0} : tu peux freiner plus tard, tu laisses du temps à l'entrée.",
    "en": "Turn {0}: you can brake later, you're leaving time on entry.",
-   "ou": "reflap.py:381",
+   "ou": "reflap.py:449",
    "texte": "Curva {0}: dá para frear mais tarde, você deixa tempo na entrada."
   },
   {
    "fr": "Virage {0} : freinage {1}en avance sur ta référence, attaque plus tard.",
    "en": "Turn {0}: braking {1}ahead of your reference, go in deeper.",
-   "ou": "reflap.py:385",
+   "ou": "reflap.py:453",
    "texte": "Curva {0}: frenagem {1?bem :}antes da sua referência, entre mais tarde."
+  },
+  {
+   "fr": "Virage {0} : décale ton freinage {1}plus loin, la voiture le supporte.",
+   "en": "Turn {0}: move your braking point {1}later, the car can take it.",
+   "ou": "reflap.py:457",
+   "texte": "Curva {0}: atrasa {1?bastante :}a travagem, o carro aguenta."
+  },
+  {
+   "fr": "Virage {0} : tu es sur les freins avant ton repère habituel, garde le pied droit un peu plus longtemps.",
+   "en": "Turn {0}: you're on the brakes before your usual marker, stay flat a little longer.",
+   "ou": "reflap.py:461",
+   "texte": "Curva {0}: travas antes da tua referência habitual, mantém o pé no acelerador um pouco mais."
   },
   {
    "fr": "Virage {0} : tu freines trop tard et tu perds de la vitesse au point de corde. Freine un peu plus tôt, tu sortiras plus vite.",
    "en": "Turn {0}: you're braking too late and losing apex speed. Brake a touch earlier, you'll exit faster.",
-   "ou": "reflap.py:394",
+   "ou": "reflap.py:471",
    "texte": "Curva {0}: você freia tarde demais e perde velocidade na tangência. Freie um pouco antes, vai sair mais rápido."
   },
   {
    "fr": "Virage {0} : tu en mets trop à l'entrée, la vitesse de passage chute. Reviens à ton point de freinage habituel.",
    "en": "Turn {0}: you're overdoing the entry, the minimum speed drops. Go back to your usual braking point.",
-   "ou": "reflap.py:398",
+   "ou": "reflap.py:475",
    "texte": "Curva {0}: você exagera na entrada e a velocidade de contorno cai. Volte ao seu ponto de frenagem habitual."
+  },
+  {
+   "fr": "Virage {0} : freinage trop tardif, tu arrives trop vite et tu ressors lentement. Un peu plus tôt, ce sera plus rapide.",
+   "en": "Turn {0}: braking too late, you arrive too fast and exit slow. A bit earlier will be quicker.",
+   "ou": "reflap.py:479",
+   "texte": "Curva {0}: travagem tardia demais, chegas muito rápido e sais lento. Um pouco antes será mais rápido."
+  },
+  {
+   "fr": "Virage {0} : tu plonges trop tard, la voiture ne tourne plus. Anticipe ton freinage.",
+   "en": "Turn {0}: you're diving in too late, the car won't turn. Brake a little sooner.",
+   "ou": "reflap.py:483",
+   "texte": "Curva {0}: entras tarde demais, o carro já não vira. Antecipa a travagem."
   },
   {
    "fr": "Virage {0} : tu passes {1}moins vite qu'à ton meilleur tour. Porte plus de vitesse au point de corde.",
    "en": "Turn {0}: you're {1}slower than your best lap through there. Carry more speed to the apex.",
-   "ou": "reflap.py:408",
+   "ou": "reflap.py:494",
    "texte": "Curva {0}: você passa {1?bem :}mais devagar que na sua melhor volta. Leve mais velocidade para a tangência."
   },
   {
    "fr": "Virage {0} : vitesse de passage en dessous de ta référence. Relâche le frein plus tôt et laisse rouler la voiture.",
    "en": "Turn {0}: minimum speed below your reference. Release the brake earlier and let the car roll.",
-   "ou": "reflap.py:412",
+   "ou": "reflap.py:498",
    "texte": "Curva {0}: velocidade de contorno abaixo da referência. Solte o freio antes e deixe o carro rolar."
   },
   {
    "fr": "Virage {0} : tu es trop lent au milieu du virage, fais-lui confiance, la voiture peut en prendre plus.",
    "en": "Turn {0}: too slow mid-corner, trust it, the car can take more.",
-   "ou": "reflap.py:416",
+   "ou": "reflap.py:502",
    "texte": "Curva {0}: você está lento demais no meio da curva, confie, o carro aguenta mais."
+  },
+  {
+   "fr": "Virage {0} : tu freines trop fort, tu arrives à la corde au ralenti. Garde plus d'élan.",
+   "en": "Turn {0}: you're over-braking, you reach the apex crawling. Keep more momentum.",
+   "ou": "reflap.py:506",
+   "texte": "Curva {0}: travas demais, chegas ao ápice a passo de caracol. Mantém mais embalo."
+  },
+  {
+   "fr": "Virage {0} : il manque de la vitesse au point de corde, lâche les freins un peu plus tôt.",
+   "en": "Turn {0}: missing speed at the apex, come off the brakes a bit earlier.",
+   "ou": "reflap.py:510",
+   "texte": "Curva {0}: falta velocidade no ápice, larga os travões um pouco mais cedo."
   },
   {
    "fr": "Virage {0} : tu remets les gaz trop tard. Ouvre plus tôt pour mieux sortir.",
    "en": "Turn {0}: you're late on the throttle. Get on it earlier for a better exit.",
-   "ou": "reflap.py:425",
+   "ou": "reflap.py:520",
    "texte": "Curva {0}: você acelera tarde demais. Abra antes para sair melhor."
   },
   {
    "fr": "Virage {0} : sortie timide, tu peux accélérer plus tôt qu'en ce moment.",
    "en": "Turn {0}: hesitant exit, you can get on the power sooner.",
-   "ou": "reflap.py:429",
+   "ou": "reflap.py:524",
    "texte": "Curva {0}: saída tímida, dá para acelerar mais cedo do que agora."
+  },
+  {
+   "fr": "Virage {0} : dès que tu vois la sortie, remets les gaz, tu attends trop.",
+   "en": "Turn {0}: as soon as you see the exit, get on the throttle, you're waiting too long.",
+   "ou": "reflap.py:528",
+   "texte": "Curva {0}: assim que vires a saída, acelera, estás a esperar demais."
+  },
+  {
+   "fr": "Virage {0} : la corde est passée, tu peux déjà accélérer, progressivement.",
+   "en": "Turn {0}: once past the apex you can already get on the power, smoothly.",
+   "ou": "reflap.py:532",
+   "texte": "Curva {0}: passado o ápice já podes acelerar, progressivamente."
   },
   {
    "fr": "Je n'ai pas encore de tour de référence pour cette voiture ici : fais un tour propre et valide.",
    "en": "I don't have a reference lap for this car here yet: do a clean, valid lap.",
-   "ou": "reflap.py:441",
+   "ou": "reflap.py:544",
    "texte": "Ainda não tenho volta de referência para este carro aqui: faça uma volta limpa e válida."
   },
   {
    "fr": "Par rapport à ton meilleur tour, rien de net à signaler, tu es dans tes marques.",
    "en": "Compared to your best lap, nothing clear to report, you're on your marks.",
-   "ou": "reflap.py:448",
+   "ou": "reflap.py:551",
    "texte": "Comparado com sua melhor volta, nada claro para apontar, você está no seu ritmo."
   },
   {
    "fr": "loin de la corde",
    "en": "missing the apex",
-   "ou": "reflap.py:455",
+   "ou": "reflap.py:558",
    "texte": "longe da tangência"
   },
   {
    "fr": "tu ne prends pas le vibreur à la corde",
    "en": "not using the apex kerb",
-   "ou": "reflap.py:456",
+   "ou": "reflap.py:559",
    "texte": "você não pega a zebra na tangência"
   },
   {
    "fr": "tu sors trop large",
    "en": "running wide on exit",
-   "ou": "reflap.py:457",
+   "ou": "reflap.py:560",
    "texte": "você sai muito aberto"
   },
   {
    "fr": "tu n'utilises pas toute la largeur en sortie",
    "en": "not using all the track on exit",
-   "ou": "reflap.py:458",
+   "ou": "reflap.py:561",
    "texte": "você não usa toda a largura na saída"
   },
   {
    "fr": "virage {0}, {1}",
    "en": "turn {0}, {1}",
-   "ou": "reflap.py:461",
+   "ou": "reflap.py:564",
    "texte": "curva {0}, {1}"
   },
   {
    "fr": "virage {0}, tu freines trop tôt",
    "en": "turn {0}, braking too early",
-   "ou": "reflap.py:463",
+   "ou": "reflap.py:566",
    "texte": "curva {0}, você freia cedo demais"
   },
   {
    "fr": "virage {0}, pas assez de vitesse au point de corde",
    "en": "turn {0}, not enough apex speed",
-   "ou": "reflap.py:465",
+   "ou": "reflap.py:568",
    "texte": "curva {0}, falta velocidade na tangência"
   },
   {
    "fr": "virage {0}, tu remets les gaz trop tard",
    "en": "turn {0}, late on the throttle",
-   "ou": "reflap.py:467",
+   "ou": "reflap.py:570",
    "texte": "curva {0}, você acelera tarde demais"
   },
   {
    "fr": "Par rapport à ton meilleur tour : ",
    "en": "Compared to your best lap: ",
-   "ou": "reflap.py:468",
+   "ou": "reflap.py:571",
    "texte": "Comparado com sua melhor volta: "
   },
   {

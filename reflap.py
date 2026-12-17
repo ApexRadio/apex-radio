@@ -98,6 +98,9 @@ def _rel(f: float, start: float) -> float:
     return (f - start + 0.5) % 1 - 0.5
 
 
+_SAID: dict[str, list[int]] = {}  # formulations dites récemment, par type de conseil (RefLap._pick)
+
+
 class RefLap:
     def __init__(self, behavior) -> None:
         self.beh = behavior
@@ -345,34 +348,99 @@ class RefLap:
         return None
 
     @staticmethod
+    def _pick(kind: str, opts: list[str]) -> str:
+        """Une des formulations, jamais une des deux dernières dites pour ce type de conseil (retour de Laurent, 17/12 :
+        « on entend toujours la même chose »)."""
+        last = _SAID.get(kind, [])
+        idx = [i for i in range(len(opts)) if i not in last] or list(range(len(opts)))
+        i = random.choice(idx)
+        _SAID[kind] = ([i] + last)[:2]
+        return opts[i]
+
+    @staticmethod
     def _advice(cid: str, d: dict) -> str | None:
+        # Toutes les phrases commencent par « Virage N : » : sobriete._TECH les garde pour les essais (pas en course).
         e, dv, late = round(d["early"]), round(d["dv"]), round(d["late"])
         line = d.get("line")
+        pick = RefLap._pick
         if line == "large":
-            return L(
-                f"Virage {cid} : tu sors trop large, tu mets les roues dehors en sortie. Patiente un peu avant de remettre les gaz.",
-                f"Turn {cid}: you're running wide on exit, wheels off. Wait a touch before getting on the power.",
+            return pick(
+                "large",
+                [
+                    L(
+                        f"Virage {cid} : tu sors trop large, tu mets les roues dehors en sortie. Patiente un peu avant de remettre les gaz.",
+                        f"Turn {cid}: you're running wide on exit, wheels off. Wait a touch before getting on the power.",
+                    ),
+                    L(
+                        f"Virage {cid} : les roues sortent de la piste en sortie. Attends d'avoir redressé pour accélérer fort.",
+                        f"Turn {cid}: wheels off on the exit. Wait until the wheel is straighter before full throttle.",
+                    ),
+                    L(
+                        f"Virage {cid} : trop large à la sortie, garde la voiture sur la piste, une demi-seconde de patience aux gaz.",
+                        f"Turn {cid}: too wide on exit, keep it on track, a little more patience on the throttle.",
+                    ),
+                ],
             )
         if line and (dv <= -2 or late >= 10):
             if line == "vibreur":
-                return L(
-                    f"Virage {cid} : va chercher le vibreur à la corde, comme à ton meilleur tour.",
-                    f"Turn {cid}: use the apex kerb, like on your best lap.",
+                return pick(
+                    "vibreur",
+                    [
+                        L(
+                            f"Virage {cid} : va chercher le vibreur à la corde, comme à ton meilleur tour.",
+                            f"Turn {cid}: use the apex kerb, like on your best lap.",
+                        ),
+                        L(
+                            f"Virage {cid} : à ton meilleur tour tu mordais le vibreur intérieur, reprends-le.",
+                            f"Turn {cid}: on your best lap you clipped the inside kerb, use it again.",
+                        ),
+                        L(
+                            f"Virage {cid} : tu peux couper un peu plus, le vibreur à la corde passe bien.",
+                            f"Turn {cid}: you can cut a bit more, the apex kerb is fine to use.",
+                        ),
+                    ],
                 )
             if line == "corde":
-                return L(
-                    f"Virage {cid} : tu es loin de la corde, resserre ta trajectoire.",
-                    f"Turn {cid}: you're missing the apex, tighten your line.",
+                return pick(
+                    "corde",
+                    [
+                        L(
+                            f"Virage {cid} : tu es loin de la corde, resserre ta trajectoire.",
+                            f"Turn {cid}: you're missing the apex, tighten your line.",
+                        ),
+                        L(
+                            f"Virage {cid} : tu passes trop loin de l'intérieur, rapproche-toi de la corde.",
+                            f"Turn {cid}: too far from the inside, get closer to the apex.",
+                        ),
+                        L(
+                            f"Virage {cid} : corde manquée, vise plus près de l'intérieur.",
+                            f"Turn {cid}: apex missed, aim closer to the inside.",
+                        ),
+                    ],
                 )
             if line == "largeur":
-                return L(
-                    f"Virage {cid} : utilise toute la largeur en sortie, tu pourras remettre les gaz plus tôt.",
-                    f"Turn {cid}: use all the track on exit, you'll get on the power earlier.",
+                return pick(
+                    "largeur",
+                    [
+                        L(
+                            f"Virage {cid} : utilise toute la largeur en sortie, tu pourras remettre les gaz plus tôt.",
+                            f"Turn {cid}: use all the track on exit, you'll get on the power earlier.",
+                        ),
+                        L(
+                            f"Virage {cid} : laisse la voiture aller jusqu'au bord en sortie, tu accéléreras plus tôt.",
+                            f"Turn {cid}: let the car run out to the edge on exit, you'll be on the power sooner.",
+                        ),
+                        L(
+                            f"Virage {cid} : il reste de la piste en sortie, sers-t'en pour ouvrir plus tôt.",
+                            f"Turn {cid}: there's track left on exit, use it to open up earlier.",
+                        ),
+                    ],
                 )
         # en mots d'ingénieur, jamais en mètres ni en km/h (« tu freines 26 m plus tôt » ne sonne pas pro)
         if e >= 15 and dv < 3:
             big = e >= 30
-            return random.choice(
+            return pick(
+                "tot",
                 [
                     L(
                         f"Virage {cid} : tu freines {'beaucoup ' if big else ''}trop tôt, il y a du temps à prendre. Retarde ton point de freinage.",
@@ -386,10 +454,19 @@ class RefLap:
                         f"Virage {cid} : freinage {'nettement ' if big else ''}en avance sur ta référence, attaque plus tard.",
                         f"Turn {cid}: braking {'well ' if big else ''}ahead of your reference, go in deeper.",
                     ),
-                ]
+                    L(
+                        f"Virage {cid} : décale ton freinage {'bien ' if big else ''}plus loin, la voiture le supporte.",
+                        f"Turn {cid}: move your braking point {'well ' if big else ''}later, the car can take it.",
+                    ),
+                    L(
+                        f"Virage {cid} : tu es sur les freins avant ton repère habituel, garde le pied droit un peu plus longtemps.",
+                        f"Turn {cid}: you're on the brakes before your usual marker, stay flat a little longer.",
+                    ),
+                ],
             )
         if e <= -15 and dv <= -4:
-            return random.choice(
+            return pick(
+                "tard",
                 [
                     L(
                         f"Virage {cid} : tu freines trop tard et tu perds de la vitesse au point de corde. Freine un peu plus tôt, tu sortiras plus vite.",
@@ -399,11 +476,20 @@ class RefLap:
                         f"Virage {cid} : tu en mets trop à l'entrée, la vitesse de passage chute. Reviens à ton point de freinage habituel.",
                         f"Turn {cid}: you're overdoing the entry, the minimum speed drops. Go back to your usual braking point.",
                     ),
-                ]
+                    L(
+                        f"Virage {cid} : freinage trop tardif, tu arrives trop vite et tu ressors lentement. Un peu plus tôt, ce sera plus rapide.",
+                        f"Turn {cid}: braking too late, you arrive too fast and exit slow. A bit earlier will be quicker.",
+                    ),
+                    L(
+                        f"Virage {cid} : tu plonges trop tard, la voiture ne tourne plus. Anticipe ton freinage.",
+                        f"Turn {cid}: you're diving in too late, the car won't turn. Brake a little sooner.",
+                    ),
+                ],
             )
         if dv <= -6:
             big = dv <= -12
-            return random.choice(
+            return pick(
+                "passage",
                 [
                     L(
                         f"Virage {cid} : tu passes {'nettement ' if big else ''}moins vite qu'à ton meilleur tour. Porte plus de vitesse au point de corde.",
@@ -417,10 +503,19 @@ class RefLap:
                         f"Virage {cid} : tu es trop lent au milieu du virage, fais-lui confiance, la voiture peut en prendre plus.",
                         f"Turn {cid}: too slow mid-corner, trust it, the car can take more.",
                     ),
-                ]
+                    L(
+                        f"Virage {cid} : tu freines trop fort, tu arrives à la corde au ralenti. Garde plus d'élan.",
+                        f"Turn {cid}: you're over-braking, you reach the apex crawling. Keep more momentum.",
+                    ),
+                    L(
+                        f"Virage {cid} : il manque de la vitesse au point de corde, lâche les freins un peu plus tôt.",
+                        f"Turn {cid}: missing speed at the apex, come off the brakes a bit earlier.",
+                    ),
+                ],
             )
         if late >= 20:
-            return random.choice(
+            return pick(
+                "gaz",
                 [
                     L(
                         f"Virage {cid} : tu remets les gaz trop tard. Ouvre plus tôt pour mieux sortir.",
@@ -430,7 +525,15 @@ class RefLap:
                         f"Virage {cid} : sortie timide, tu peux accélérer plus tôt qu'en ce moment.",
                         f"Turn {cid}: hesitant exit, you can get on the power sooner.",
                     ),
-                ]
+                    L(
+                        f"Virage {cid} : dès que tu vois la sortie, remets les gaz, tu attends trop.",
+                        f"Turn {cid}: as soon as you see the exit, get on the throttle, you're waiting too long.",
+                    ),
+                    L(
+                        f"Virage {cid} : la corde est passée, tu peux déjà accélérer, progressivement.",
+                        f"Turn {cid}: once past the apex you can already get on the power, smoothly.",
+                    ),
+                ],
             )
         return None
 

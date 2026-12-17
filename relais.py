@@ -108,6 +108,9 @@ def clean(cfg: dict) -> dict:
     start = start if re.fullmatch(r"([01]?\d|2[0-3])[:h][0-5]\d", start) else ""
     date = str(cfg.get("date") or "").strip()
     date = date if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) else ""
+    if cfg.get("start_utc") and start:
+        # heure tapée telle qu'affichée sur Race Control (UTC) : on garde l'heure de chez le joueur
+        date, start = from_utc(date, start.replace("h", ":"))
 
     def mins(k):
         try:
@@ -187,6 +190,22 @@ def clean(cfg: dict) -> dict:
         "tyre_max": tmax,
         "spare_tyres": spare,
     }
+
+
+def from_utc(date: str, start: str, tz=None) -> tuple[str, str]:
+    """Heure lue sur un site de courses en UTC (Race Control, GridFinder…) → date et heure chez le joueur.
+    « 2026-12-20 », « 09:00 » → (« 2026-12-20 », « 10:00 ») en hiver à Paris. La date peut changer (23:30 UTC)."""
+    import datetime as _dt
+
+    m = _hm(start)
+    if m is None:
+        return date, start
+    try:
+        day = _dt.date.fromisoformat(date) if date else _dt.date.today()
+    except ValueError:
+        return date, start
+    at = _dt.datetime(day.year, day.month, day.day, m // 60, m % 60, tzinfo=_dt.timezone.utc).astimezone(tz)
+    return (at.date().isoformat() if date else date), f"{at.hour:02d}:{at.minute:02d}"
 
 
 def _hm(txt: str) -> int | None:
@@ -1352,11 +1371,6 @@ def page() -> str:
             "rqual": ("qualif", "qualifying"),
             "ratt": ("attente / grille", "wait / grid"),
             "rgreen": ("Feu vert prévu vers", "Green light expected around"),
-            "busy_ph": ("Pas dispo : 21:50-22:50", "Not free: 21:50-22:50"),
-            "busy_tip": (
-                "Indisponibilités : heures où le pilote ne peut pas rouler (ex. 21:50-22:50, 01:00-02:00). Il faut l'heure de départ.",
-                "Unavailability: times the driver can't drive (e.g. 21:50-22:50, 01:00-02:00). Needs the start time.",
-            ),
             "tl": ("Frise", "Timeline"),
             "tl_tip": (
                 "Fais glisser la fin d'un relais (la poignée blanche) pour l'allonger ou le raccourcir : Apex s'y tiendra en course.",
@@ -1384,6 +1398,28 @@ def page() -> str:
             "copied": ("✓ Copié ! Colle-le dans Discord (Ctrl+V)", "✓ Copied! Paste it in Discord (Ctrl+V)"),
             "team": ("🚀 Équipe", "🚀 Team"),
             "clash": ("personne de libre", "nobody free"),
+            "s1": ("La course", "The race"),
+            "s2": ("Les pilotes et leurs indispos", "Drivers and when they can't drive"),
+            "s3": ("Les relais", "The stints"),
+            "adv": ("Réglages avancés (pneus, heure dans le jeu)", "Advanced settings (tyres, in-game time)"),
+            "tz_local": ("heure de chez moi", "my local time"),
+            "tz_utc": ("heure UTC (Race Control…)", "UTC time (Race Control…)"),
+            "tz_is": ("= chez toi", "= your time"),
+            "grid_tip": (
+                "Clique (ou fais glisser) sur les cases où un pilote n'est PAS disponible : elles deviennent grises. "
+                "Une case = 30 min. Apex ne lui donnera pas de relais à ces heures-là.",
+                "Click (or drag) the boxes when a driver is NOT available: they turn grey. "
+                "One box = 30 min. Apex won't give them a stint at those times.",
+            ),
+            "grid_need": (
+                "Entre l'heure de début pour pouvoir cocher les indisponibilités des pilotes.",
+                "Enter the start time to mark when drivers aren't available.",
+            ),
+            "sum_n": ("relais", "stints"),
+            "sum_wait": (
+                "La durée des relais s'affichera quand Apex connaîtra la durée d'un plein (quelques tours sur ce circuit, ou tape-la).",
+                "Stint lengths will show once Apex knows how long a tank lasts (a few laps on this track, or type it).",
+            ),
         }.items()
     }
     body = f"""
@@ -1409,33 +1445,52 @@ button.main{{box-shadow:0 0 16px rgba(0,229,255,.45)}} button.main:hover{{box-sh
 th{{color:rgb(168,85,247)}}
 .dc0{{color:rgb(0,229,255)}} .dc1{{color:rgb(255,46,136)}} .dc2{{color:rgb(255,210,63)}} .dc3{{color:rgb(61,255,162)}}
 #plan td:nth-child(2){{font-weight:700}}
+h3.step{{display:flex;align-items:center;gap:10px;margin:22px 0 8px;color:rgb(0,229,255);letter-spacing:.08em;text-transform:uppercase;font-size:15px}}
+h3.step span{{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgb(0,229,255);color:#06070B;font-weight:800}}
+details.adv{{margin:8px 0;border:1px dashed var(--line);border-radius:10px;padding:6px 12px}} details.adv summary{{cursor:pointer;color:var(--muted)}}
+#grid{{overflow-x:auto;padding-bottom:6px;user-select:none}} .grow{{display:flex;align-items:center;gap:0;margin:3px 0}}
+.grow b{{min-width:130px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}}
+.gc{{width:22px;height:24px;flex:none;border:1px solid rgba(255,255,255,.08);background:rgba(61,255,162,.28);cursor:pointer}}
+.gc.off{{background:repeating-linear-gradient(45deg,#444a58,#444a58 4px,#2b303b 4px,#2b303b 8px)}}
+.gc.h{{border-left:2px solid rgba(255,255,255,.35)}} .gc.race{{border-top:2px solid #FFE500}}
+.ghead{{display:flex;margin-left:130px;font:11px "JetBrains Mono",monospace;color:#8892A6}} .ghead i{{width:22px;flex:none;font-style:normal;overflow:visible;white-space:nowrap}}
+.gtxt{{font-size:12px;color:#8892A6;margin-left:10px;white-space:nowrap}}
 </style>{PW_CSS}
 <h1>{t['title']}</h1><p class="muted">{t['intro']}</p>
 {PW_HTML}
 <details id="prep" class="card"><summary>{t['prep']}</summary>
- <div class="f"><label for="on">{t['on']}</label><input type="checkbox" id="on"></div>
  <div class="f"><label>{t['races']}</label><select id="races" style="min-width:260px"></select>
    <button id="keep" style="margin-left:10px">{t['keep']}</button> <button id="dropr">{t['drop']}</button></div>
+ <h3 class="step"><span>1</span>{t['s1']}</h3>
  <div class="f"><label>{t['rname']}</label><input id="rn" maxlength="60" style="width:260px" placeholder="{t['rname_ph']}"></div>
- <div class="f"><label>{t['rdate']}</label><input type="date" id="rd"> <label style="min-width:0;margin-left:14px">{t['rstart']}</label><input type="time" id="rs"></div>
+ <div class="f"><label>{t['rdate']}</label><input type="date" id="rd"> <label style="min-width:0;margin-left:14px">{t['rstart']}</label><input type="time" id="rs">
+   <select id="tz" style="margin-left:6px"><option value="local">{t['tz_local']}</option><option value="utc">{t['tz_utc']}</option></select>
+   <b id="tzinfo" style="margin-left:8px;color:#FFE500"></b></div>
+ <div class="f"><label>{t['race']}</label><input type="number" id="rh" min="0" max="48"> {t['h']}
+   <input type="number" id="rm" min="0" max="59" step="5"> {t['min']}</div>
  <div class="f"><label>{t['rpre']}</label><input type="number" id="pe" min="0" max="300" style="width:64px"> {t['min']} {t['ress']}
    <input type="number" id="pq" min="0" max="300" style="width:64px"> {t['min']} {t['rqual']}
    <input type="number" id="pa" min="0" max="300" style="width:64px"> {t['min']} {t['ratt']}
    <b id="green" style="margin-left:14px;color:#FFE500"></b></div>
- <div class="f"><label>{t['rgame']}</label><input type="time" id="gs"> <label style="min-width:0;margin-left:14px">{t['rscale']} ×</label><input type="number" id="gx" min="1" max="60" style="width:64px">
-   <span class="muted" style="font-size:13px;margin-left:10px">{t['rgame_tip']}</span></div>
- <div class="f"><label>{t['race']}</label><input type="number" id="rh" min="0" max="48"> {t['h']}
-   <input type="number" id="rm" min="0" max="59" step="5"> {t['min']}</div>
+ <h3 class="step"><span>2</span>{t['s2']}</h3>
+ <div class="f" style="align-items:flex-start"><label>{t['drivers']}</label><div><div id="drvs"></div>
+   <button id="add">{t['add']}</button><div class="muted" style="font-size:13px;margin-top:6px">{t['tip']}</div></div></div>
+ <div id="gridwrap"><div class="muted" style="font-size:13px;margin:4px 0 6px" id="gridtip"></div><div id="grid"></div></div>
+ <h3 class="step"><span>3</span>{t['s3']}</h3>
  <div class="f"><label>{t['mode']}</label><select id="mode"><option value="pleins">{t['mp']}</option><option value="temps">{t['mt']}</option></select></div>
  <div class="f" id="rowtanks"><label>{t['tanks']}</label><input type="number" id="tk" min="1" max="10"></div>
  <div class="f" id="rowtm"><label>{t['tankmin']}</label><input type="number" id="tm" min="0" max="300" step="1" placeholder="{t['tank_auto']}"> {t['min']}
    <span class="muted" style="font-size:13px;margin-left:10px">{t['tank_tip']}</span></div>
  <div class="f" id="rowst"><label>{t['stint']}</label><input type="number" id="st" min="10" max="360" step="5"> {t['min']}</div>
- <div class="f"><label for="ty">{t['tyres']}</label><input type="checkbox" id="ty">
-   <input type="number" id="tx" min="1" max="6" style="width:56px;margin-left:14px"> {t['tmax']}
-   <input type="number" id="sp" min="0" max="8" style="width:56px;margin-left:14px"> {t['spare']}</div>
- <div class="f" style="align-items:flex-start"><label>{t['drivers']}</label><div><div id="drvs"></div>
-   <button id="add">{t['add']}</button><div class="muted" style="font-size:13px;margin-top:6px">{t['tip']}<br>{t['busy_tip']}</div></div></div>
+ <div id="sum" style="margin:10px 0;color:#3DFFA2;font-weight:700"></div>
+ <details class="adv"><summary>{t['adv']}</summary>
+  <div class="f"><label for="ty">{t['tyres']}</label><input type="checkbox" id="ty">
+    <input type="number" id="tx" min="1" max="6" style="width:56px;margin-left:14px"> {t['tmax']}
+    <input type="number" id="sp" min="0" max="8" style="width:56px;margin-left:14px"> {t['spare']}</div>
+  <div class="f"><label>{t['rgame']}</label><input type="time" id="gs"> <label style="min-width:0;margin-left:14px">{t['rscale']} ×</label><input type="number" id="gx" min="1" max="60" style="width:64px">
+    <span class="muted" style="font-size:13px;margin-left:10px">{t['rgame_tip']}</span></div>
+ </details>
+ <div class="f" style="margin-top:16px"><input type="checkbox" id="on"><label for="on" style="min-width:0">{t['on']}</label></div>
  <div class="f"><button class="main" id="save">{t['save']}</button> <button id="newrace" style="margin-left:10px">{t['new']}</button><span id="ok"></span></div>
 </details>
 <div class="card" id="livecard" hidden><h2 style="margin-top:0">{t['live']}</h2><div id="live"></div></div>
@@ -1463,14 +1518,89 @@ function drawDrivers() {{
   drivers.forEach((d, i) => {{
     const row = document.createElement("div"); row.className = "drv";
     const inp = document.createElement("input"); inp.value = d; inp.placeholder = T.name; inp.maxLength = 24;
-    const old = d;
-    inp.oninput = () => {{ const v = busy[drivers[i]]; delete busy[drivers[i]]; drivers[i] = inp.value; if (v) busy[inp.value] = v; }};
-    const bz = document.createElement("input"); bz.className = "busy"; bz.placeholder = T.busy_ph; bz.maxLength = 120;
-    bz.value = busy[d] || ""; bz.oninput = () => {{ busy[drivers[i]] = bz.value; }};
+    inp.oninput = () => {{ const v = busy[drivers[i]]; delete busy[drivers[i]]; drivers[i] = inp.value; if (v) busy[inp.value] = v; drawGrid(); }};
     const del = document.createElement("button"); del.textContent = "✕";
-    del.onclick = () => {{ drivers.splice(i, 1); drawDrivers(); }};
-    row.append(inp, bz, del); $("drvs").append(row);
+    del.onclick = () => {{ delete busy[drivers[i]]; drivers.splice(i, 1); drawDrivers(); }};
+    row.append(inp, del); $("drvs").append(row);
   }});
+  drawGrid();
+}}
+// ---- heure de départ : tapée en heure locale ou en UTC (comme sur Race Control)
+const pad = n => String(n).padStart(2, "0");
+function localStart() {{   // → {{ date, start }} chez le joueur
+  const t = $("rs").value, dt = $("rd").value;
+  if (!t || $("tz").value !== "utc") return {{ date: dt, start: t }};
+  const day = dt || new Date().toISOString().slice(0, 10);
+  const x = new Date(`${{day}}T${{t}}:00Z`);
+  return {{ date: dt ? `${{x.getFullYear()}}-${{pad(x.getMonth() + 1)}}-${{pad(x.getDate())}}` : dt, start: `${{pad(x.getHours())}}:${{pad(x.getMinutes())}}` }};
+}}
+function tzInfo() {{
+  const ls = localStart();
+  $("tzinfo").textContent = $("tz").value === "utc" && ls.start ? `${{T.tz_is}} : ${{ls.start.replace(":", "h")}}` : "";
+  drawGrid();
+}}
+["rs", "rd", "tz", "rh", "rm", "pe", "pq", "pa"].forEach(id => $(id).addEventListener("input", tzInfo));
+$("tz").addEventListener("change", tzInfo);
+// ---- grille des indisponibilités : une case = 30 min, de l'heure de début jusqu'à l'arrivée
+const toM = v => {{ const m = /^\\s*(\\d{{1,2}})[:h](\\d{{2}})\\s*$/.exec(v || ""); return m ? (+m[1]) * 60 + (+m[2]) : null; }};
+const toHM = m => pad(Math.floor(((m % 1440) + 1440) % 1440 / 60)) + ":" + pad(((m % 60) + 60) % 60);
+function slots() {{
+  const s0 = toM(localStart().start); if (s0 === null) return null;
+  const pre = (+$("pe").value || 0) + (+$("pq").value || 0) + (+$("pa").value || 0);
+  const race = (+$("rh").value || 0) * 60 + (+$("rm").value || 0);
+  const a = Math.floor(s0 / 30) * 30, n = Math.min(120, Math.ceil((s0 + pre + race - a) / 30));
+  return {{ a, n, green: s0 + pre }};
+}}
+function busyCells(nm, sl) {{   // cases occupées d'après le texte « 21:50-22:50, 01:00-02:00 »
+  const out = new Array(sl.n).fill(false);
+  (busy[nm] || "").split(/[,;]/).forEach(part => {{
+    const [x, y] = part.split("-"), ma = toM(x), mb = toM(y); if (ma === null || mb === null) return;
+    let ra = ((ma - sl.a) % 1440 + 1440) % 1440, rb = ((mb - sl.a) % 1440 + 1440) % 1440; if (rb <= ra) rb += 1440;
+    for (let i = 0; i < sl.n; i++) if (i * 30 < rb && ra < i * 30 + 30) out[i] = true;
+  }});
+  return out;
+}}
+function cellsText(cells, sl) {{   // cases → « 21:30-22:30, 01:00-02:00 »
+  const parts = []; let i = 0;
+  while (i < cells.length) {{ if (!cells[i]) {{ i++; continue; }} let j = i; while (j < cells.length && cells[j]) j++;
+    parts.push(toHM(sl.a + i * 30) + "-" + toHM(sl.a + j * 30)); i = j; }}
+  return parts.join(", ");
+}}
+let paint = null;
+function drawGrid() {{
+  const sl = slots(), names = drivers.filter(x => x.trim());
+  $("gridtip").textContent = sl ? T.grid_tip : T.grid_need;
+  if (!sl || !names.length) {{ $("grid").innerHTML = ""; return; }}
+  let h = `<div class="ghead">`;
+  for (let i = 0; i < sl.n; i++) h += `<i>${{(sl.a + i * 30) % 60 === 0 && i % (sl.n > 32 ? 2 : 1) === 0 ? toHM(sl.a + i * 30).slice(0, 2) + "h" : ""}}</i>`;
+  h += `</div>`;
+  names.forEach(nm => {{
+    const c = busyCells(nm, sl), ci = drivers.indexOf(nm);
+    h += `<div class="grow"><b class="dc${{ci % 4}}">${{nm.replace(/</g, "&lt;")}}</b>` + c.map((off, i) => {{
+      const m = sl.a + i * 30;
+      return `<div class="gc${{off ? " off" : ""}}${{m % 60 === 0 ? " h" : ""}}${{m + 30 > sl.green ? " race" : ""}}" data-n="${{encodeURIComponent(nm)}}" data-i="${{i}}" title="${{toHM(m)}}-${{toHM(m + 30)}}"></div>`;
+    }}).join("") + `<span class="gtxt">${{(busy[nm] || "").replace(/</g, "&lt;")}}</span></div>`;
+  }});
+  $("grid").innerHTML = h;
+}}
+function setCell(el) {{
+  const sl = slots(); if (!sl) return;
+  const nm = decodeURIComponent(el.dataset.n), c = busyCells(nm, sl);
+  c[+el.dataset.i] = paint; busy[nm] = cellsText(c, sl);
+  if (!busy[nm]) delete busy[nm];
+  el.classList.toggle("off", paint);
+  el.parentElement.querySelector(".gtxt").textContent = busy[nm] || "";
+}}
+$("grid").addEventListener("pointerdown", e => {{
+  const el = e.target.closest(".gc"); if (!el) return;
+  e.preventDefault(); paint = !el.classList.contains("off"); setCell(el);
+}});
+$("grid").addEventListener("pointerover", e => {{ const el = e.target.closest(".gc"); if (el && paint !== null && e.buttons) setCell(el); }});
+addEventListener("pointerup", () => {{ paint = null; }});
+// ---- tout le formulaire, pour enregistrer, garder ou envoyer la course
+function formCfg() {{
+  return {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
+    name: $("rn").value, date: $("rd").value, start: $("rs").value, start_utc: $("tz").value === "utc", essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, tyre_max: +$("tx").value || 3, spare_tyres: +$("sp").value || 0, unavail: Object.fromEntries(Object.entries(busy).filter(([k]) => drivers.includes(k))) }};
 }}
 function draw(d, form) {{
   if (dragging) return;   // on ne redessine pas la frise pendant qu'on la fait glisser
@@ -1483,11 +1613,21 @@ function draw(d, form) {{
     $("on").checked = d.cfg.on; $("rh").value = Math.floor(d.cfg.race_min / 60); $("rm").value = d.cfg.race_min % 60;
     $("st").value = d.cfg.stint_min; $("tk").value = d.cfg.tanks; $("tm").value = d.cfg.tank_min || ""; $("ty").checked = d.cfg.tyres; $("mode").value = d.cfg.mode; modeRows();
     busy = Object.assign({{}}, d.cfg.unavail || {{}});
-    $("rn").value = d.cfg.name || ""; $("rd").value = d.cfg.date || ""; $("rs").value = d.cfg.start || "";
+    $("rn").value = d.cfg.name || ""; $("rd").value = d.cfg.date || ""; $("rs").value = d.cfg.start || ""; $("tz").value = "local"; $("tzinfo").textContent = "";
     $("pe").value = d.cfg.essais || ""; $("pq").value = d.cfg.qualif || ""; $("pa").value = d.cfg.attente || "";
     $("gs").value = d.cfg.game_start || ""; $("gx").value = d.cfg.time_scale || 1;
     $("tx").value = d.cfg.tyre_max || 3; $("sp").value = d.cfg.spare_tyres || 0;
     drivers = d.cfg.drivers.length ? d.cfg.drivers.slice() : ["", ""]; drawDrivers();
+  }}
+  // résumé de l'étape 3 : combien de relais, de quelle durée
+  {{
+    const kn = d.plan.length && d.plan[0].start !== null;
+    const ls = kn ? d.plan.map(p => p.end - p.start) : [];
+    const grp = [];   // relais de même durée (à 3 min près) regroupés : « 6 × 55 min + 1 × 30 min »
+    ls.forEach(m => {{ const g = grp.find(x => Math.abs(x.m - m) <= 3); if (g) g.n++; else grp.push({{ m, n: 1 }}); }});
+    $("sum").textContent = !d.plan.length ? "" : kn
+      ? `→ ${{d.plan.length}} ${{T.sum_n}} : ` + grp.map(g => `${{g.n}} × ${{g.m}} min`).join(" + ")
+      : `→ ${{d.plan.length}} ${{T.sum_n}}. ${{d.cfg.mode === "pleins" ? T.sum_wait : ""}}`;
   }}
   $("green").textContent = d.cfg.green && (d.cfg.essais || d.cfg.qualif || d.cfg.attente) ? `{t['rgreen']} ${{d.cfg.green.replace(":", "h")}}` : "";
   const known = d.plan.length && d.plan[0].start !== null;
@@ -1680,8 +1820,7 @@ function modeRows() {{ const p = $("mode").value === "pleins"; $("rowtanks").hid
 $("mode").onchange = modeRows;
 $("add").onclick = () => {{ if (drivers.length < 8) {{ drivers.push(""); drawDrivers(); }} }};
 $("save").onclick = async () => {{
-  const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, tyre_max: +$("tx").value || 3, spare_tyres: +$("sp").value || 0, unavail: busy }};
+  const cfg = Object.assign(formCfg());
   // relais retouchés dans la frise : gardés, sauf si le mode ou la longueur habituelle d'un relais a changé
   const c0 = lastD ? lastD.cfg : null;
   if (c0 && c0.mode === cfg.mode && c0.tanks === cfg.tanks && c0.stint_min === cfg.stint_min) Object.assign(cfg, lens());
@@ -1716,8 +1855,7 @@ async function raceAction(body) {{ draw(await (await fetch("/api/relais", {{ met
 $("races").onchange = () => {{ $("dropr").disabled = !$("races").value; if ($("races").value) raceAction({{ _race: "load", key: $("races").value }}); }};
 // ---- envoyer / recevoir une course entre coéquipiers (.apexrace)
 $("sendrace").onclick = async () => {{
-  const cfg = {{ race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, tyre_max: +$("tx").value || 3, spare_tyres: +$("sp").value || 0, unavail: busy, ...lens() }};
+  const cfg = Object.assign(formCfg(), lens());
   $("racemsg").textContent = "…";
   try {{ const r = await (await fetch("/api/relais/export", {{ method: "POST", body: JSON.stringify(cfg) }})).json();
     $("racemsg").textContent = r.ok ? (r.clip ? T.sent : T.sent2) : "✗"; }} catch (_) {{ $("racemsg").textContent = "✗"; }}
@@ -1735,8 +1873,7 @@ $("racefile").onchange = e => {{ if (e.target.files[0]) importRace(e.target.file
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", e => {{ e.preventDefault(); const f = [...e.dataTransfer.files].find(f => /\\.(apexrace|json)$/i.test(f.name)); if (f) importRace(f); }});
 $("keep").onclick = async () => {{
-  const cfg = {{ on: $("on").checked, race_min: (+$("rh").value || 0) * 60 + (+$("rm").value || 0), stint_min: +$("st").value, tanks: +$("tk").value, tank_min: +$("tm").value || 0, tyres: $("ty").checked, mode: $("mode").value, drivers,
-    name: $("rn").value, date: $("rd").value, start: $("rs").value, essais: +$("pe").value || 0, qualif: +$("pq").value || 0, attente: +$("pa").value || 0, game_start: $("gs").value, time_scale: +$("gx").value || 1, tyre_max: +$("tx").value || 3, spare_tyres: +$("sp").value || 0, unavail: busy, ...lens() }};
+  const cfg = Object.assign(formCfg(), lens());
   await raceAction(Object.assign({{ _race: "store" }}, cfg));
   $("ok").textContent = T.kept; setTimeout(() => $("ok").textContent = "", 2500);
 }};

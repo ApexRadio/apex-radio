@@ -2,6 +2,17 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 17/12/2026 (soir) — branche `relais-v2`
+- Page Relais, « Préparer la course » en 3 étapes : ① la course (nom, date, heure de début, durée, essais / qualif / attente),
+  ② les pilotes et une **grille d'indisponibilités** (une case = 30 min de l'heure de début à l'arrivée, clic ou glisser :
+  grise = pas dispo ; écrit le même texte « 12:00-13:00 » qu'avant dans `unavail`), ③ les relais + résumé
+  « 7 relais : 6 × 55 min + 1 × 30 min ». Pneus et heure dans le jeu repliés dans « Réglages avancés ». Case « Activer » à côté d'Enregistrer.
+- Heure de début tapée « heure de chez moi » ou « heure UTC (Race Control…) » : convertie à l'enregistrement
+  (`relais.from_utc`, `start_utc` dans `clean()`, une seule fois). Race Control n'a pas d'API publique et LMU interdit
+  les outils qui s'y connectent à la place du joueur (annonce du 04/11/2026, bannissements d'IP) : pas d'import automatique.
+- PAS sur main ni installé : Laurent a une endurance le 20/12 avec la version actuelle. À fusionner et installer après.
+  À mettre dans le CHANGELOG à la prochaine version.
+
 ## 16-17/12/2026
 - Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, rien quand c'est libre (le silence = libre) ; joué sur un flux à part (ne coupe pas la voix).
 - Atelier setup : « ou dans un autre fichier » (APEX <nom>.svm, nom proposé « … Essai N », le fichier APEX habituel et ses versions ne bougent pas) ; « Conseils mis de côté » : les propositions pas cochées sont gardées (sens du changement + raison), recalculées sur le setup en cours, à appliquer plus tard ou oublier.

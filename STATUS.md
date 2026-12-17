@@ -16,6 +16,10 @@
   (`RefLap._pick` : jamais une des 2 dernières) ; `behavior` « Conseil / Mon conseil / Petit conseil ».
   Toutes gardent « Virage N : » ou « conseil » pour que `sobriete` les coupe toujours en course
   (`tests/test_conseils_varies.py`).
+- Conseils virage dits AVANT le virage, au tour suivant (retour d'un joueur : dit juste après, il arrivait 2 virages
+  plus loin, et « virage 5 » ne parle à personne) : `RefLap.cue`, `_say_cue` → « Prochain virage : … » à la sortie
+  du virage d'avant ou 12 s avant (`CUE_LEAD`), abandonné à moins de 3 s (`CUE_MIN`) ; chicane : « Au virage d'après : ».
+  `sobriete._TECH` reconnaît ces débuts dans les 7 langues. PAS TESTÉ EN JEU (`tests/test_conseil_avant_virage.py`).
 
 ## 16-17/12/2026
 - Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, rien quand c'est libre (le silence = libre) ; joué sur un flux à part (ne coupe pas la voix).

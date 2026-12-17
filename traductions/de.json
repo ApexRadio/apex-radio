@@ -5398,249 +5398,261 @@
    "texte": "Mikrofon nicht verfügbar: {0}. Wähle dein Mikrofon in der Liste unten und prüfe Windows-Einstellungen > Sound > Eingabe (Standardmikrofon) und Datenschutz > Mikrofon."
   },
   {
+   "fr": "Au virage d'après : ",
+   "en": "The corner after next: ",
+   "ou": "reflap.py:107",
+   "texte": "Übernächste Kurve: "
+  },
+  {
+   "fr": "Prochain virage : ",
+   "en": "Next corner: ",
+   "ou": "reflap.py:107",
+   "texte": "Nächste Kurve: "
+  },
+  {
    "fr": "Virage {0} : tu sors trop large, tu mets les roues dehors en sortie. Patiente un peu avant de remettre les gaz.",
    "en": "Turn {0}: you're running wide on exit, wheels off. Wait a touch before getting on the power.",
-   "ou": "reflap.py:370",
+   "ou": "reflap.py:418",
    "texte": "Kurve {0}: Du kommst zu weit raus, mit den Rädern neben der Strecke am Ausgang. Warte etwas, bevor du Gas gibst."
   },
   {
    "fr": "Virage {0} : les roues sortent de la piste en sortie. Attends d'avoir redressé pour accélérer fort.",
    "en": "Turn {0}: wheels off on the exit. Wait until the wheel is straighter before full throttle.",
-   "ou": "reflap.py:374",
+   "ou": "reflap.py:422",
    "texte": "Kurve {0}: Die Räder verlassen am Ausgang die Strecke. Warte, bis die Lenkung gerade ist, bevor du voll beschleunigst."
   },
   {
    "fr": "Virage {0} : trop large à la sortie, garde la voiture sur la piste, une demi-seconde de patience aux gaz.",
    "en": "Turn {0}: too wide on exit, keep it on track, a little more patience on the throttle.",
-   "ou": "reflap.py:378",
+   "ou": "reflap.py:426",
    "texte": "Kurve {0}: Zu weit am Ausgang, bleib auf der Strecke, eine halbe Sekunde mehr Geduld am Gas."
   },
   {
    "fr": "Virage {0} : va chercher le vibreur à la corde, comme à ton meilleur tour.",
    "en": "Turn {0}: use the apex kerb, like on your best lap.",
-   "ou": "reflap.py:389",
+   "ou": "reflap.py:437",
    "texte": "Kurve {0}: Nimm den Kerb am Scheitelpunkt, wie in deiner besten Runde."
   },
   {
    "fr": "Virage {0} : à ton meilleur tour tu mordais le vibreur intérieur, reprends-le.",
    "en": "Turn {0}: on your best lap you clipped the inside kerb, use it again.",
-   "ou": "reflap.py:393",
+   "ou": "reflap.py:441",
    "texte": "Kurve {0}: In deiner besten Runde hast du den inneren Randstein mitgenommen, nimm ihn wieder."
   },
   {
    "fr": "Virage {0} : tu peux couper un peu plus, le vibreur à la corde passe bien.",
    "en": "Turn {0}: you can cut a bit more, the apex kerb is fine to use.",
-   "ou": "reflap.py:397",
+   "ou": "reflap.py:445",
    "texte": "Kurve {0}: Du kannst etwas mehr abkürzen, der Randstein am Scheitelpunkt geht gut."
   },
   {
    "fr": "Virage {0} : tu es loin de la corde, resserre ta trajectoire.",
    "en": "Turn {0}: you're missing the apex, tighten your line.",
-   "ou": "reflap.py:407",
+   "ou": "reflap.py:455",
    "texte": "Kurve {0}: Du bist weit weg vom Scheitelpunkt, zieh deine Linie enger."
   },
   {
    "fr": "Virage {0} : tu passes trop loin de l'intérieur, rapproche-toi de la corde.",
    "en": "Turn {0}: too far from the inside, get closer to the apex.",
-   "ou": "reflap.py:411",
+   "ou": "reflap.py:459",
    "texte": "Kurve {0}: Du bist zu weit von innen weg, geh näher an den Scheitelpunkt."
   },
   {
    "fr": "Virage {0} : corde manquée, vise plus près de l'intérieur.",
    "en": "Turn {0}: apex missed, aim closer to the inside.",
-   "ou": "reflap.py:415",
+   "ou": "reflap.py:463",
    "texte": "Kurve {0}: Scheitelpunkt verpasst, ziele näher nach innen."
   },
   {
    "fr": "Virage {0} : utilise toute la largeur en sortie, tu pourras remettre les gaz plus tôt.",
    "en": "Turn {0}: use all the track on exit, you'll get on the power earlier.",
-   "ou": "reflap.py:425",
+   "ou": "reflap.py:473",
    "texte": "Kurve {0}: Nutze am Ausgang die ganze Breite, dann kannst du früher Gas geben."
   },
   {
    "fr": "Virage {0} : laisse la voiture aller jusqu'au bord en sortie, tu accéléreras plus tôt.",
    "en": "Turn {0}: let the car run out to the edge on exit, you'll be on the power sooner.",
-   "ou": "reflap.py:429",
+   "ou": "reflap.py:477",
    "texte": "Kurve {0}: Lass das Auto am Ausgang bis an den Rand laufen, dann kannst du früher beschleunigen."
   },
   {
    "fr": "Virage {0} : il reste de la piste en sortie, sers-t'en pour ouvrir plus tôt.",
    "en": "Turn {0}: there's track left on exit, use it to open up earlier.",
-   "ou": "reflap.py:433",
+   "ou": "reflap.py:481",
    "texte": "Kurve {0}: Am Ausgang ist noch Strecke übrig, nutz sie, um früher aufzumachen."
   },
   {
    "fr": "Virage {0} : tu freines {1}trop tôt, il y a du temps à prendre. Retarde ton point de freinage.",
    "en": "Turn {0}: you're braking {1}too early, there's time there. Push your braking point later.",
-   "ou": "reflap.py:445",
+   "ou": "reflap.py:493",
    "texte": "Kurve {0}: Du bremst {1?viel :}zu früh, da liegt Zeit. Verschiebe deinen Bremspunkt nach hinten."
   },
   {
    "fr": "Virage {0} : tu peux freiner plus tard, tu laisses du temps à l'entrée.",
    "en": "Turn {0}: you can brake later, you're leaving time on entry.",
-   "ou": "reflap.py:449",
+   "ou": "reflap.py:497",
    "texte": "Kurve {0}: Du kannst später bremsen, du verschenkst Zeit beim Einlenken."
   },
   {
    "fr": "Virage {0} : freinage {1}en avance sur ta référence, attaque plus tard.",
    "en": "Turn {0}: braking {1}ahead of your reference, go in deeper.",
-   "ou": "reflap.py:453",
+   "ou": "reflap.py:501",
    "texte": "Kurve {0}: Bremsung {1?deutlich :}vor deiner Referenz, geh später rein."
   },
   {
    "fr": "Virage {0} : décale ton freinage {1}plus loin, la voiture le supporte.",
    "en": "Turn {0}: move your braking point {1}later, the car can take it.",
-   "ou": "reflap.py:457",
+   "ou": "reflap.py:505",
    "texte": "Kurve {0}: Verschieb dein Bremsen {1?deutlich :}nach hinten, das Auto verträgt das."
   },
   {
    "fr": "Virage {0} : tu es sur les freins avant ton repère habituel, garde le pied droit un peu plus longtemps.",
    "en": "Turn {0}: you're on the brakes before your usual marker, stay flat a little longer.",
-   "ou": "reflap.py:461",
+   "ou": "reflap.py:509",
    "texte": "Kurve {0}: Du bist vor deinem üblichen Bremspunkt auf der Bremse, bleib etwas länger voll drauf."
   },
   {
    "fr": "Virage {0} : tu freines trop tard et tu perds de la vitesse au point de corde. Freine un peu plus tôt, tu sortiras plus vite.",
    "en": "Turn {0}: you're braking too late and losing apex speed. Brake a touch earlier, you'll exit faster.",
-   "ou": "reflap.py:471",
+   "ou": "reflap.py:519",
    "texte": "Kurve {0}: Du bremst zu spät und verlierst Speed am Scheitelpunkt. Brems etwas früher, dann kommst du schneller raus."
   },
   {
    "fr": "Virage {0} : tu en mets trop à l'entrée, la vitesse de passage chute. Reviens à ton point de freinage habituel.",
    "en": "Turn {0}: you're overdoing the entry, the minimum speed drops. Go back to your usual braking point.",
-   "ou": "reflap.py:475",
+   "ou": "reflap.py:523",
    "texte": "Kurve {0}: Du übertreibst es beim Einlenken, die Kurvengeschwindigkeit fällt ab. Geh zurück zu deinem üblichen Bremspunkt."
   },
   {
    "fr": "Virage {0} : freinage trop tardif, tu arrives trop vite et tu ressors lentement. Un peu plus tôt, ce sera plus rapide.",
    "en": "Turn {0}: braking too late, you arrive too fast and exit slow. A bit earlier will be quicker.",
-   "ou": "reflap.py:479",
+   "ou": "reflap.py:527",
    "texte": "Kurve {0}: Zu spät gebremst, du kommst zu schnell rein und langsam raus. Etwas früher ist schneller."
   },
   {
    "fr": "Virage {0} : tu plonges trop tard, la voiture ne tourne plus. Anticipe ton freinage.",
    "en": "Turn {0}: you're diving in too late, the car won't turn. Brake a little sooner.",
-   "ou": "reflap.py:483",
+   "ou": "reflap.py:531",
    "texte": "Kurve {0}: Du stichst zu spät rein, das Auto lenkt nicht mehr ein. Brems etwas früher."
   },
   {
    "fr": "Virage {0} : tu passes {1}moins vite qu'à ton meilleur tour. Porte plus de vitesse au point de corde.",
    "en": "Turn {0}: you're {1}slower than your best lap through there. Carry more speed to the apex.",
-   "ou": "reflap.py:494",
+   "ou": "reflap.py:542",
    "texte": "Kurve {0}: Du fährst {1?deutlich :}langsamer durch als in deiner besten Runde. Nimm mehr Speed zum Scheitelpunkt mit."
   },
   {
    "fr": "Virage {0} : vitesse de passage en dessous de ta référence. Relâche le frein plus tôt et laisse rouler la voiture.",
    "en": "Turn {0}: minimum speed below your reference. Release the brake earlier and let the car roll.",
-   "ou": "reflap.py:498",
+   "ou": "reflap.py:546",
    "texte": "Kurve {0}: Kurvengeschwindigkeit unter deiner Referenz. Lös die Bremse früher und lass das Auto rollen."
   },
   {
    "fr": "Virage {0} : tu es trop lent au milieu du virage, fais-lui confiance, la voiture peut en prendre plus.",
    "en": "Turn {0}: too slow mid-corner, trust it, the car can take more.",
-   "ou": "reflap.py:502",
+   "ou": "reflap.py:550",
    "texte": "Kurve {0}: Du bist in der Kurvenmitte zu langsam, vertrau ihm, das Auto kann mehr."
   },
   {
    "fr": "Virage {0} : tu freines trop fort, tu arrives à la corde au ralenti. Garde plus d'élan.",
    "en": "Turn {0}: you're over-braking, you reach the apex crawling. Keep more momentum.",
-   "ou": "reflap.py:506",
+   "ou": "reflap.py:554",
    "texte": "Kurve {0}: Du bremst zu stark, du kommst im Schritttempo am Scheitelpunkt an. Behalte mehr Schwung."
   },
   {
    "fr": "Virage {0} : il manque de la vitesse au point de corde, lâche les freins un peu plus tôt.",
    "en": "Turn {0}: missing speed at the apex, come off the brakes a bit earlier.",
-   "ou": "reflap.py:510",
+   "ou": "reflap.py:558",
    "texte": "Kurve {0}: Am Scheitelpunkt fehlt Tempo, geh etwas früher von der Bremse."
   },
   {
    "fr": "Virage {0} : tu remets les gaz trop tard. Ouvre plus tôt pour mieux sortir.",
    "en": "Turn {0}: you're late on the throttle. Get on it earlier for a better exit.",
-   "ou": "reflap.py:520",
+   "ou": "reflap.py:568",
    "texte": "Kurve {0}: Du gibst zu spät Gas. Geh früher drauf für einen besseren Ausgang."
   },
   {
    "fr": "Virage {0} : sortie timide, tu peux accélérer plus tôt qu'en ce moment.",
    "en": "Turn {0}: hesitant exit, you can get on the power sooner.",
-   "ou": "reflap.py:524",
+   "ou": "reflap.py:572",
    "texte": "Kurve {0}: zaghafter Ausgang, du kannst früher Gas geben als jetzt."
   },
   {
    "fr": "Virage {0} : dès que tu vois la sortie, remets les gaz, tu attends trop.",
    "en": "Turn {0}: as soon as you see the exit, get on the throttle, you're waiting too long.",
-   "ou": "reflap.py:528",
+   "ou": "reflap.py:576",
    "texte": "Kurve {0}: Sobald du den Ausgang siehst, gib Gas, du wartest zu lange."
   },
   {
    "fr": "Virage {0} : la corde est passée, tu peux déjà accélérer, progressivement.",
    "en": "Turn {0}: once past the apex you can already get on the power, smoothly.",
-   "ou": "reflap.py:532",
+   "ou": "reflap.py:580",
    "texte": "Kurve {0}: Nach dem Scheitelpunkt kannst du schon beschleunigen, gefühlvoll."
   },
   {
    "fr": "Je n'ai pas encore de tour de référence pour cette voiture ici : fais un tour propre et valide.",
    "en": "I don't have a reference lap for this car here yet: do a clean, valid lap.",
-   "ou": "reflap.py:544",
+   "ou": "reflap.py:592",
    "texte": "Ich habe hier noch keine Referenzrunde für dieses Auto: Fahr eine saubere, gültige Runde."
   },
   {
    "fr": "Par rapport à ton meilleur tour, rien de net à signaler, tu es dans tes marques.",
    "en": "Compared to your best lap, nothing clear to report, you're on your marks.",
-   "ou": "reflap.py:551",
+   "ou": "reflap.py:599",
    "texte": "Im Vergleich zu deiner besten Runde nichts Deutliches zu melden, du bist im Rhythmus."
   },
   {
    "fr": "loin de la corde",
    "en": "missing the apex",
-   "ou": "reflap.py:558",
+   "ou": "reflap.py:606",
    "texte": "weit weg vom Scheitelpunkt"
   },
   {
    "fr": "tu ne prends pas le vibreur à la corde",
    "en": "not using the apex kerb",
-   "ou": "reflap.py:559",
+   "ou": "reflap.py:607",
    "texte": "du nimmst den Kerb am Scheitelpunkt nicht"
   },
   {
    "fr": "tu sors trop large",
    "en": "running wide on exit",
-   "ou": "reflap.py:560",
+   "ou": "reflap.py:608",
    "texte": "du kommst zu weit raus"
   },
   {
    "fr": "tu n'utilises pas toute la largeur en sortie",
    "en": "not using all the track on exit",
-   "ou": "reflap.py:561",
+   "ou": "reflap.py:609",
    "texte": "du nutzt am Ausgang nicht die ganze Breite"
   },
   {
    "fr": "virage {0}, {1}",
    "en": "turn {0}, {1}",
-   "ou": "reflap.py:564",
+   "ou": "reflap.py:612",
    "texte": "Kurve {0}, {1}"
   },
   {
    "fr": "virage {0}, tu freines trop tôt",
    "en": "turn {0}, braking too early",
-   "ou": "reflap.py:566",
+   "ou": "reflap.py:614",
    "texte": "Kurve {0}, du bremst zu früh"
   },
   {
    "fr": "virage {0}, pas assez de vitesse au point de corde",
    "en": "turn {0}, not enough apex speed",
-   "ou": "reflap.py:568",
+   "ou": "reflap.py:616",
    "texte": "Kurve {0}, nicht genug Speed am Scheitelpunkt"
   },
   {
    "fr": "virage {0}, tu remets les gaz trop tard",
    "en": "turn {0}, late on the throttle",
-   "ou": "reflap.py:570",
+   "ou": "reflap.py:618",
    "texte": "Kurve {0}, du gibst zu spät Gas"
   },
   {
    "fr": "Par rapport à ton meilleur tour : ",
    "en": "Compared to your best lap: ",
-   "ou": "reflap.py:571",
+   "ou": "reflap.py:619",
    "texte": "Im Vergleich zu deiner besten Runde: "
   },
   {

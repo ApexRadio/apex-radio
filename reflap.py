@@ -91,11 +91,21 @@ APPROACH = 0.06  # on cherche le freinage jusqu'à 6 % de tour avant le virage
 EXIT = 0.04  # et la remise des gaz jusqu'à 4 % après
 GAP = {"course": 240.0}  # s entre deux conseils (en course on parle moins : ~1 tous les 2 tours)
 GAP_DEFAULT = 40.0
+CUE_LEAD = 12.0  # s : le conseil est dit au plus tôt 12 s avant le virage (au tour suivant)
+CUE_MIN = 3.0  # s : à moins de 3 s du virage, trop tard pour le dire
 
 
 def _rel(f: float, start: float) -> float:
     """Distance (en fraction de tour, avec signe) entre la position f et le début du virage."""
     return (f - start + 0.5) % 1 - 0.5
+
+
+def cue_text(msg: str, between: int = 0) -> str:
+    """« Virage 5 : tu freines trop tôt… » → « Prochain virage : tu freines trop tôt… » (toutes les langues :
+    on enlève ce qui précède le premier deux-points). Un virage à passer avant (chicane) : « Au virage d'après : »."""
+    body = re.sub(r"^[^:]{1,30}?\s?:\s*", "", msg, count=1)
+    head = L("Au virage d'après : ", "The corner after next: ") if between else L("Prochain virage : ", "Next corner: ")
+    return head + body
 
 
 _SAID: dict[str, list[int]] = {}  # formulations dites récemment, par type de conseil (RefLap._pick)
@@ -116,6 +126,7 @@ class RefLap:
         self.last_cmp = {}  # virage -> écarts du dernier tour (pour « où je perds du temps »)
         self.said_at = -999.0
         self.said_corner = {}  # virage -> tour du dernier conseil
+        self.cue = None  # conseil en attente : dit au tour suivant, juste avant le virage
 
     # ------------------------------------------------------------- fichiers
     @staticmethod
@@ -272,6 +283,8 @@ class RefLap:
 
             if self.ref and self.clean and calm and behavior.COACH:
                 self._compare(m["f"], s, say)
+            if self.cue and calm:
+                self._say_cue(m["f"], m["speed"], s, say)
 
     def _resolve(self, s) -> None:
         """Le chrono du tour arrive un peu après le passage de la ligne : on attend qu'il change."""
@@ -291,6 +304,37 @@ class RefLap:
                     print(f"  Référence : nouveau meilleur tour {lap:.3f} s ({self.key})")
         elif time.monotonic() - t0 > 12:
             self.pending = None
+
+    def _say_cue(self, f: float, speed: float, s, say) -> None:
+        """Le conseil gardé est dit au tour suivant, en arrivant sur le virage : à la sortie du virage d'avant, ou
+        CUE_LEAD secondes avant s'il y a une longue ligne droite. Trop tard (moins de CUE_MIN s) : on laisse tomber."""
+        q = self.cue
+        if self.lap is None or self.lap == q["lap"]:
+            return  # même tour : on attend le prochain passage
+        corners = self.beh.map.corners()
+        c = next((x for x in corners if str(x["id"]) == q["cid"]), None)
+        if c is None or self.lap - q["lap"] > 1:
+            self.cue = None
+            return
+        r = _rel(f, c["start"])
+        if r >= 0:
+            self.cue = None  # déjà dans le virage (ou passé)
+            return
+        t = -r * s.track_len / max(speed or 0.0, 10.0)
+        if t > CUE_LEAD:
+            return
+        if t < CUE_MIN:
+            self.cue = None
+            return
+        if any(x is not c and 0 <= _rel(f, x["start"]) <= (x["end"] - x["start"]) % 1 for x in corners):
+            return  # encore dans le virage d'avant : on attend d'en sortir
+        # virages à passer avant celui-là (chicane, enchaînement) : « au virage d'après », au-delà on ne dit rien
+        between = sum(1 for x in corners if x is not c and r < _rel(f, x["start"]) < 0)
+        if between > 1:
+            return
+        self.cue = None
+        self.said_at = time.monotonic()
+        say(None, cue_text(q["msg"], between))
 
     def _compare(self, f: float, s, say) -> None:
         L_m = s.track_len
@@ -327,12 +371,16 @@ class RefLap:
             if s.session == "course" and not behavior.COACH_RACE:
                 continue  # réglage : pas de conseils virage en course (toujours dispo si tu demandes)
             now = time.monotonic()
+            if self.cue:
+                continue  # un conseil attend déjà d'être dit
             if not msg or now - self.said_at < GAP.get(s.session, GAP_DEFAULT):
                 continue
             if self.lap - self.said_corner.get(cid, -99) < 3:
                 continue
-            self.said_at, self.said_corner[cid] = now, self.lap
-            say(None, msg)
+            # dit au tour suivant, juste avant ce virage (retour d'un joueur, 17/12 : dit tout de suite, il arrivait
+            # 2 virages plus loin, et « virage 5 » ne parle à personne)
+            self.said_corner[cid] = self.lap
+            self.cue = {"cid": cid, "msg": msg, "lap": self.lap}
 
     @staticmethod
     def _line_diff(ref: dict, cur: dict) -> str | None:

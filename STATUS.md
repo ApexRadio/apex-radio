@@ -30,6 +30,14 @@
   fin de séance), « essaie : dis … » puis confirmation, rien de dit si le pilote l'utilise déjà, rien en course sauf
   l'indispensable avant le départ, « qu'est-ce que tu sais faire ? » / « arrête le tuto », liste « Découvertes N / 20 »
   sur le tableau de bord, activé d'office pour les nouveaux. D'abord : liste des étapes et des phrases à faire valider par Laurent.
+- Semaine prochaine, avec Laurent : **feuille de route publique** (ROADMAP.md sur GitHub + message épinglé
+  #annonces-news), sans dates (En cours / Bientôt / Plus tard), rien de non décidé (pas le service payant), avec une
+  vraie partie exclusive Patreon. Premier jet fait le 17/12 (nouveautés 1.5.6 : RaceRoom, ACC, rF2 si son test passe,
+  bips, overlay inputs + référence, relais, conseils avant le virage). À valider par Laurent avant publication.
+- Idées de Laurent (17/12) : **dialogues plus naturels** (« salut », « ça va ? », « merci », bravo après une victoire,
+  plusieurs réponses, selon le moment) ; **intonation** (débit selon l'urgence, pauses ; voix plus expressive à
+  chercher : français, légère, licence sans restriction commerciale) ; **exclusivités Patreon** possibles sans aller
+  contre la GPL : personnalités d'ingé, voix en plus (si licence OK), pseudo du pilote, avant-premières.
 - APRÈS le mode découverte (demandé par Laurent le 17/12) : étude d'un **service payant d'analyse de pilotage**.
   Un site où le pilote envoie sa course (fichier Apex) ou une vidéo, analysé par une IA, rapport de conseils.
   À chiffrer : coût par mois (hébergement, IA par analyse, stockage, vidéo, paiement, RGPD) selon le nombre

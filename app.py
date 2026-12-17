@@ -991,7 +991,7 @@ def make_handler(state: State):
 
                 def _demo(mode=mode):
                     if mode == "bips":
-                        for side in ["left", "right", "clear"]:
+                        for side in ["left", "right", "both"]:
                             state.voice.spot_beep(side)
                             time.sleep(0.9)
                     else:

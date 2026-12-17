@@ -208,6 +208,8 @@ class Spotter:
         import annonces
 
         if annonces.get("spotter_son") == "bips" and hasattr(self.voice, "spot_beep"):
+            if state == "clear":
+                return  # en bips, le silence veut dire « libre » (17/12, Laurent : le bip « libre » en trop)
             self.voice.spot_beep(state)
             print(f"  [spotter] bip {state}")
         else:

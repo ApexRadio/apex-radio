@@ -3,7 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 16-17/12/2026
-- Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, bip grave doux quand c'est libre ; joué sur un flux à part (ne coupe pas la voix).
+- Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, rien quand c'est libre (le silence = libre) ; joué sur un flux à part (ne coupe pas la voix).
 - Atelier setup : « ou dans un autre fichier » (APEX <nom>.svm, nom proposé « … Essai N », le fichier APEX habituel et ses versions ne bougent pas) ; « Conseils mis de côté » : les propositions pas cochées sont gardées (sens du changement + raison), recalculées sur le setup en cours, à appliquer plus tard ou oublier.
 - Overlays : nouveau look de Laurent (fond bleu nuit, compteur, barres GAZ/FREIN, température des freins) fusionné avec ce qu'il avait effacé (secteurs jaunes de la carte, mode VR) ; compteur TC / ABS / CUT / BB ; usure cachée en ACC / AC EVO. Nouveau bloc « inputs » (courbes gaz / frein / volant 5 s). Overlays dans OBS : /ov?b=<bloc>&obs=1 (source Navigateur, fond transparent), adresses à copier dans Réglages.
 - rF2 : l'installateur compile le module (plugins/rf2/source) dans plugins\\rf2 de l'appli ; au démarrage, Apex le copie dans rFactor 2\\Bin64\\Plugins s'il est absent (jamais remplacé) et l'active dans CustomPluginVariables.JSON (sauvegarde .avant_apex). Pas encore passé par une vraie fabrication de l'installateur ni testé en jeu (Laurent doit installer rF2).

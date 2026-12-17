@@ -20,6 +20,11 @@
   plus loin, et « virage 5 » ne parle à personne) : `RefLap.cue`, `_say_cue` → « Prochain virage : … » à la sortie
   du virage d'avant ou 12 s avant (`CUE_LEAD`), abandonné à moins de 3 s (`CUE_MIN`) ; chicane : « Au virage d'après : ».
   `sobriete._TECH` reconnaît ces débuts dans les 7 langues. PAS TESTÉ EN JEU (`tests/test_conseil_avant_virage.py`).
+- À FAIRE (validé par Laurent le 17/12, semaine prochaine, pas dans la 1.5.6, prendre le temps de bien faire) :
+  **mode découverte / tuto vocal**. Chaque fonction présentée une fois au bon moment (garage, essais, avant course,
+  fin de séance), « essaie : dis … » puis confirmation, rien de dit si le pilote l'utilise déjà, rien en course sauf
+  l'indispensable avant le départ, « qu'est-ce que tu sais faire ? » / « arrête le tuto », liste « Découvertes N / 20 »
+  sur le tableau de bord, activé d'office pour les nouveaux. D'abord : liste des étapes et des phrases à faire valider par Laurent.
 
 ## 16-17/12/2026
 - Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, rien quand c'est libre (le silence = libre) ; joué sur un flux à part (ne coupe pas la voix).

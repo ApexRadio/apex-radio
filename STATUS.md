@@ -25,6 +25,11 @@
   fin de séance), « essaie : dis … » puis confirmation, rien de dit si le pilote l'utilise déjà, rien en course sauf
   l'indispensable avant le départ, « qu'est-ce que tu sais faire ? » / « arrête le tuto », liste « Découvertes N / 20 »
   sur le tableau de bord, activé d'office pour les nouveaux. D'abord : liste des étapes et des phrases à faire valider par Laurent.
+- APRÈS le mode découverte (demandé par Laurent le 17/12) : étude d'un **service payant d'analyse de pilotage**.
+  Un site où le pilote envoie sa course (fichier Apex) ou une vidéo, analysé par une IA, rapport de conseils.
+  À chiffrer : coût par mois (hébergement, IA par analyse, stockage, vidéo, paiement, RGPD) selon le nombre
+  d'abonnés, puis tarif. Le code d'Apex reste GPL et gratuit, le service peut être payant. Concurrence : Coach Dave
+  Delta, Track Titan, Trophi.
 
 ## 16-17/12/2026
 - Spotter en bips (réglage Annonces → « Spotter : la voix ou des bips », bouton Écouter) : 2 bips dans l'oreille du côté de la voiture, 3 bips aigus des deux côtés, rien quand c'est libre (le silence = libre) ; joué sur un flux à part (ne coupe pas la voix).

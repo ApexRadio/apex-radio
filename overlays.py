@@ -20,6 +20,8 @@ Hors Windows (CI, tests) : seule la partie données (`data`) et réglages sert.
 
 from __future__ import annotations
 
+import json
+
 import sys
 import threading
 import time
@@ -252,7 +254,46 @@ def inputs_fast(d: dict, m: dict) -> dict:
             d[k] = round(max(-1.0, min(1.0, float(v))), 3)
     if m.get("gear") is not None:
         d["gear"] = int(m["gear"])
+    if m.get("f") is not None:
+        d["f"] = round(float(m["f"]), 4)  # position sur le tour : pour les courbes du tour de référence
     return d
+
+
+_REF: dict = {}
+
+
+def ref_inputs(key: str | None) -> dict:
+    """Tour de référence de l'overlay « inputs » (17/12, demande de Laurent) : le même que la page Comparer
+    propose d'office, le plus rapide des tours importés d'autres pilotes, sinon ton meilleur tour.
+    Frein / gaz (0-100) et volant (-100..100) sur NBIN cases le long du tour."""
+    if not key:
+        return {}
+    from reflap import LAPS, RefLap
+
+    f = LAPS / RefLap._file(key).name
+    try:
+        mt = f.stat().st_mtime
+    except OSError:
+        return {}
+    if _REF.get("k") == (key, mt):
+        return _REF["v"]
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    shared = sorted(d.get("shared") or [], key=lambda x: x.get("lap") or 9e9)
+    lap = shared[0] if shared else d.get("best")
+    out = {}
+    if lap and lap.get("b") and lap.get("t"):
+        out = {
+            "who": (lap.get("driver") or "?") if shared else "",  # vide = ton meilleur tour
+            "lap": lap.get("lap"),
+            "b": lap["b"],
+            "t": lap["t"],
+            "s": lap.get("s"),
+        }
+    _REF.update(k=(key, mt), v=out)
+    return out
 
 
 def standings(snap, per_class: int = 3) -> list[dict]:

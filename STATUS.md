@@ -20,6 +20,11 @@
   plus loin, et « virage 5 » ne parle à personne) : `RefLap.cue`, `_say_cue` → « Prochain virage : … » à la sortie
   du virage d'avant ou 12 s avant (`CUE_LEAD`), abandonné à moins de 3 s (`CUE_MIN`) ; chicane : « Au virage d'après : ».
   `sobriete._TECH` reconnaît ces débuts dans les 7 langues. PAS TESTÉ EN JEU (`tests/test_conseil_avant_virage.py`).
+- Overlay « inputs » + tour de référence (demande de Laurent) : en pointillés, gaz / frein / volant du tour avec qui
+  on se compare, pris au même endroit du circuit (position `f` de la lecture rapide). Référence = celle que la page
+  Comparer propose d'office : le plus rapide des tours importés (pilote + chrono affichés), sinon ton record.
+  `/api/ovref` → `overlays.ref_inputs` (relu toutes les 5 s), `&ref=0` dans l'adresse OBS pour le cacher.
+  PAS TESTÉ EN JEU (`tests/test_overlay_reference.py`).
 - À FAIRE (validé par Laurent le 17/12, semaine prochaine, pas dans la 1.5.6, prendre le temps de bien faire) :
   **mode découverte / tuto vocal**. Chaque fonction présentée une fois au bon moment (garage, essais, avant course,
   fin de séance), « essaie : dis … » puis confirmation, rien de dit si le pilote l'utilise déjà, rien en course sauf

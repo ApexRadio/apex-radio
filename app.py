@@ -208,6 +208,7 @@ def loop(state: State, demo: bool) -> None:
     beh.say = lambda key, text, **kw: eng.say(key, text, elapsed=state.snap.elapsed)
     questions.BEHAVIOR = beh
     reflap = RefLap(beh)
+    state.reflap = reflap  # overlay « inputs » : courbes du tour de référence
     from suspension import SuspLog
 
     from pitwall import Pitwall
@@ -854,6 +855,11 @@ def make_handler(state: State):
             elif self.path.startswith("/api/overlays"):
                 ov = getattr(state, "ov", None)
                 body, ctype = json.dumps(ov.ui() if ov else {}).encode(), "application/json"
+            elif self.path.startswith("/api/ovref"):  # overlay « inputs » : le tour avec qui on se compare
+                import overlays
+
+                rl = getattr(state, "reflap", None)
+                body, ctype = json.dumps(overlays.ref_inputs(getattr(rl, "key", None))).encode(), "application/json"
             elif self.path.startswith("/api/ov"):
                 q = parse_qs(urlparse(self.path).query)  # ?need=radar : page VR (OpenKneeboard), bloc pas coché sur l'écran
                 need = (q.get("need") or [None])[0]

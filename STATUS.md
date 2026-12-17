@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 16-17/12/2026
+- Compte GitHub ApexRadio bloqué du 15/12 14h45 au 17/12 : un README ajouté (module rF2, The Iron Wolf) contenait un lien .zip MediaFire. Lien retiré par Laurent sur le site, compte débloqué par le support. README du module remplacé par une courte notice. Nouveau test `tests/test_liens_externes.py` : refuse tout lien de téléchargement hors de GitHub (sites de partage, .zip/.exe/.msi/.msix/.7z/.rar), sauf une petite liste officielle.
+- Pendant le blocage (installés chez Laurent par copie directe) : Comparer range un tour importé avec MES tours du même circuit (autre livrée) ; atelier setup : une proposition qui revient n'est plus décochée toute seule.
+- Mot de passe GitHub changé, passkey ajoutée. À faire : passer ApexRadio en organisation GitHub, 2e source de mises à jour.
+
 ## 15/12/2026
 - **rFactor 2** ajouté (`rf2.py`) : réutilise LMUSource sur les données du module rFactor2SharedMemoryMapPlugin64.dll (The Iron Wolf), structures vendor/pyRfactor2SharedMemory (MIT). Le module n'est PAS fourni : Apex dit dans le journal s'il manque. Décision en attente (Laurent) : l'inclure dans Apex et l'installer automatiquement. Pas encore testé en jeu.
 - Spotter : « c'est libre » seulement après une voiture restée à côté 2,5 s ou après « des deux côtés » (Laurent : encore trop de « libre » après chaque dépassement rapide).

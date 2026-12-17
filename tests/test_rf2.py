@@ -63,3 +63,35 @@ def test_lecture_rf2(monkeypatch):
     assert abs(snap.brake_temp[0] - 400.0) < 0.01 and abs(snap.tyre_temp[0] - 85.0) < 0.01 and snap.tyre_opt == 85.0
     assert snap.ahead and snap.ahead["name"] == "Lui" and abs(snap.gap_class_ahead - 2.5) < 0.01
     assert src.spot_sample()["me"] is not None
+
+
+def test_installation_du_module(tmp_path):
+    import json
+
+    game = tmp_path / "rFactor 2"
+    (game / "Bin64").mkdir(parents=True)
+    dll = tmp_path / rf2.DLL
+    dll.write_bytes(b"MZ module")
+    assert rf2.install_plugin(game, dll) == "module copié, module activé"
+    assert (game / "Bin64" / "Plugins" / rf2.DLL).read_bytes() == b"MZ module"
+    cfg = json.loads((game / "UserData" / "player" / "CustomPluginVariables.JSON").read_text(encoding="utf-8"))
+    assert cfg[rf2.DLL][" Enabled"] == 1
+    assert rf2.install_plugin(game, dll) == ""  # déjà fait : rien
+
+
+def test_module_deja_la_et_reglages_gardes(tmp_path):
+    import json
+
+    game = tmp_path / "rFactor 2"
+    (game / "Bin64" / "Plugins").mkdir(parents=True)
+    (game / "Bin64" / "Plugins" / rf2.DLL).write_bytes(b"version de Crew Chief")
+    p = game / "UserData" / "player"
+    p.mkdir(parents=True)
+    (p / "CustomPluginVariables.JSON").write_text(
+        json.dumps({rf2.DLL: {" Enabled": 0, "EnableDirectMemoryAccess": 1}, "Autre.dll": {" Enabled": 1}}), encoding="utf-8"
+    )
+    assert rf2.install_plugin(game, tmp_path / "absent.dll") == "module activé"
+    assert (game / "Bin64" / "Plugins" / rf2.DLL).read_bytes() == b"version de Crew Chief"  # jamais remplacé
+    cfg = json.loads((p / "CustomPluginVariables.JSON").read_text(encoding="utf-8"))
+    assert cfg[rf2.DLL][" Enabled"] == 1 and cfg[rf2.DLL]["EnableDirectMemoryAccess"] == 1 and cfg["Autre.dll"] == {" Enabled": 1}
+    assert (p / "CustomPluginVariables.JSON.avant_apex").exists()

@@ -143,6 +143,7 @@ class RF2Source(_base()):
         self._probe_t = 0.0
         self._last_et = None
         self._proc, self._proc_t = False, 0.0
+        self._installed = False
 
     def _remember_team_car(self, vehicle: str, track: str) -> None:
         pass  # mode équipier : LMU seulement (ne pas écraser la voiture d'équipe LMU)
@@ -156,6 +157,14 @@ class RF2Source(_base()):
             from raceroom import game_running
 
             self._proc_t, self._proc = now, game_running(PROCESS)
+            if not self._installed:
+                self._installed = True
+                try:
+                    msg = install_plugin()
+                except Exception as e:
+                    msg = f"installation du module impossible ({e.__class__.__name__})"
+                if msg:
+                    print(f"  rFactor 2 : {msg}" + (" : relance rFactor 2 pour qu'il le charge" if self._proc and "copié" in msg else ""))
             mem = self._mm.opened() if self._proc else False
             diag = (self._proc, mem)
             if diag != getattr(self, "_diag", None) and (self._proc or getattr(self, "_diag", None)):
@@ -190,6 +199,81 @@ class RF2Source(_base()):
         return s
 
 
+DLL = "rFactor2SharedMemoryMapPlugin64.dll"
+# réglages du module dans UserData\player\CustomPluginVariables.JSON (ceux que mettent Crew Chief / SimHub) ;
+# « Enabled » commence par une espace dans rFactor 2
+PLUGIN_VARS = {
+    " Enabled": 1,
+    "DebugISIInternals": 0,
+    "DebugOutputLevel": 0,
+    "DebugOutputSource": 1,
+    "DedicatedServerMapGlobally": 0,
+    "EnableDirectMemoryAccess": 0,
+    "EnableHWControlInput": 1,
+    "EnableRulesControlInput": 0,
+    "EnableWeatherControlInput": 0,
+    "UnsubscribedBuffersMask": 160,
+}
+
+
+def bundled_dll():
+    """Le module fourni avec Apex (compilé par l'installateur dans plugins\rf2)."""
+    from pathlib import Path
+
+    f = Path(__file__).resolve().parent / "plugins" / "rf2" / DLL
+    return f if f.exists() else None
+
+
+def game_dirs() -> list:
+    from pathlib import Path
+
+    return [d for d in (Path(lib) / "steamapps" / "common" / "rFactor 2" for lib in _steam_libraries()) if (d / "Bin64").is_dir()]
+
+
+def install_plugin(game_dir=None, dll=None) -> str:
+    """Met le module dans rFactor 2 et l'active, s'il n'y est pas. Ne remplace jamais un module déjà là
+    (Crew Chief ou SimHub en mettent parfois une autre version). Renvoie ce qui a été fait (pour le journal)."""
+    import json
+    import shutil
+
+    dll = dll or bundled_dll()
+    dirs = [game_dir] if game_dir else game_dirs()
+    if not dirs:
+        return ""
+    d = dirs[0]
+    done = []
+    target = d / "Bin64" / "Plugins" / DLL
+    if not target.exists():
+        if not dll:
+            return "module absent et pas fourni avec cette version d'Apex"
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dll, target)
+            done.append("module copié")
+        except OSError as e:
+            return f"impossible de copier le module dans {target.parent} ({e.__class__.__name__})"
+    cfg = d / "UserData" / "player" / "CustomPluginVariables.JSON"
+    try:
+        data = json.loads(cfg.read_text(encoding="utf-8")) if cfg.exists() else {}
+    except Exception:
+        return ", ".join(done) or "CustomPluginVariables.JSON illisible : module à activer dans rFactor 2"
+    cur = data.get(DLL)
+    if not isinstance(cur, dict) or not cur.get(" Enabled"):
+        new = dict(PLUGIN_VARS)
+        if isinstance(cur, dict):
+            new.update({k: v for k, v in cur.items() if k != " Enabled"})
+        data[DLL] = new
+        try:
+            if cfg.exists():
+                shutil.copy2(cfg, cfg.with_name(cfg.name + ".avant_apex"))  # sauvegarde, une fois de plus
+            cfg.parent.mkdir(parents=True, exist_ok=True)
+            cfg.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            done.append("module activé")
+        except OSError as e:
+            done.append(f"activation impossible ({e.__class__.__name__})")
+    return ", ".join(done)
+
+
 def plugin_status() -> str:
     """Où en est le module dans le dossier de rF2 (pour le journal)."""
     try:
@@ -211,7 +295,15 @@ def _steam_libraries() -> list[str]:
     from pathlib import Path
 
     out = []
-    for base in [r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam"]:
+    bases = [r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam"]
+    try:  # où Steam est vraiment installé
+        import winreg
+
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as k:
+            bases.insert(0, str(winreg.QueryValueEx(k, "SteamPath")[0]).replace("/", "\\"))
+    except Exception:
+        pass
+    for base in bases:
         f = Path(base) / "steamapps" / "libraryfolders.vdf"
         if f.exists():
             out.append(base)

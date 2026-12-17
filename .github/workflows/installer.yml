@@ -52,6 +52,8 @@ jobs:
 
       - name: Module de données rFactor 2 (compilé depuis plugins/rf2/source, GPL v3)
         shell: cmd
+        # si la compilation échoue, l'installateur sort quand même (seul rFactor 2 n'aura pas son module)
+        continue-on-error: true
         run: |
           for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VS=%%i
           call "%VS%\VC\Auxiliary\Build\vcvars64.bat"

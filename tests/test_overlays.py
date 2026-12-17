@@ -124,3 +124,17 @@ def test_old_global_size_moves_to_each_block():
     assert c["scale"] == 1.0
     assert c["sizes"]["compteur"] == 1.54 and c["sizes"]["pneus"] == 1.4
     assert overlays.clean(c)["sizes"] == c["sizes"]  # une fois enregistré, plus rien ne bouge
+
+
+def test_inputs_et_usure_absente():
+    from types import SimpleNamespace
+
+    snap = SimpleNamespace(car_state={"thr": 0.5, "brk": 0.0}, gear=3)
+    d = overlays.inputs(snap)
+    assert d["thr"] == 0.5 and d["steer"] == 0.0
+    f = overlays.inputs_fast(d, {"thr": 1.0, "brk": 0.2, "steer": -2.0, "gear": 4})
+    assert f["thr"] == 1.0 and f["brk"] == 0.2 and f["steer"] == -1.0 and f["gear"] == 4
+    acc = SimpleNamespace(game="acc", tyre_temp=[80] * 4, tyre_wear=[1.0] * 4, tyre_pressure=[180] * 4, brake_temp=[400, 410, 300, None])
+    t = overlays.tyres(acc)
+    assert t["wear"] == [None] * 4 and t["brake"] == [400, 410, 300, None]
+    assert overlays.tyres(SimpleNamespace(game="lmu", tyre_wear=[0.9] * 4))["wear"] == [90] * 4

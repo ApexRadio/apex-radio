@@ -1868,6 +1868,8 @@ def ov_data(state, need: str | None = None) -> dict:
     fast = getattr(state, "fast", None)
     if out.get("dash") is not None and fast and time.monotonic() - getattr(state, "fast_t", 0) < 0.5:
         out["dash"] = overlays.dash_fast(out["dash"], fast)  # compteur fluide (50 fois/s)
+    if out.get("inp") is not None and fast and time.monotonic() - getattr(state, "fast_t", 0) < 0.5:
+        out["inp"] = overlays.inputs_fast(out["inp"], fast)
     return out
 
 

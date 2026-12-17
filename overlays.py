@@ -30,11 +30,12 @@ BLOCKS = {
     "radio": (600, 32),
     "relatif": (380, 150),
     "essence": (300, 108),
-    "compteur": (300, 120),
+    "compteur": (340, 130),
     "pneus": (280, 150),
     "classement": (340, 300),
     "carte": (300, 300),
     "radar": (260, 260),
+    "inputs": (320, 116),  # courbes gaz / frein / volant des dernières secondes (17/12, demande de Laurent)
 }
 RADAR_RANGES = (20, 30, 50)
 DEFAULT = {
@@ -47,6 +48,7 @@ DEFAULT = {
     "classement": False,
     "carte": False,
     "radar": False,
+    "inputs": False,
     "radar_range": 30,  # m : distance de vue
     "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
     "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
@@ -195,6 +197,7 @@ def dash(snap) -> dict:
         "thr": cs.get("thr"),
         "brk": cs.get("brk"),
         "tc": cs.get("tc"),
+        "tccut": cs.get("tccut"),
         "abs": cs.get("abs"),
         "bias": cs.get("bias"),
         "limiter": bool(getattr(snap, "limiter", False)),
@@ -221,15 +224,35 @@ def tyres(snap) -> dict:
     zones = getattr(snap, "tyre_zones", None)
     ok = isinstance(zones, list) and len(zones) == 4 and all(isinstance(z, list | tuple) and len(z) == 3 for z in zones)
     press = getattr(snap, "tyre_pressure", None) or [0] * 4
+    # ACC et AC EVO ne donnent pas l'usure (toujours 100 %) : on ne l'affiche pas plutôt qu'un faux « 100 % »
+    no_wear = getattr(snap, "game", "lmu") in {"acc", "acevo"}
     return {
         "temp": temp,
         "zones": [[round(v) if -30 < v < 250 and temp[i] else temp[i] for v in zones[i]] for i in range(4)]
         if ok
         else [[t] * 3 for t in temp],
-        "wear": [round(100 * w) for w in (getattr(snap, "tyre_wear", None) or [1] * 4)],
+        "wear": [None] * 4 if no_wear else [round(100 * w) for w in (getattr(snap, "tyre_wear", None) or [1] * 4)],
+        "brake": [round(v) if v is not None and -50 < v < 1500 else None for v in (getattr(snap, "brake_temp", None) or [None] * 4)],
         "press": [round(p) if 0 < p < 1000 else None for p in press],
         "opt": getattr(snap, "tyre_opt", 0) or 85,
     }
+
+
+def inputs(snap) -> dict:
+    """Pédales et volant (le tableau de bord les complète 50 fois par seconde avec la lecture rapide)."""
+    cs = getattr(snap, "car_state", None) or {}
+    return {"thr": cs.get("thr") or 0.0, "brk": cs.get("brk") or 0.0, "steer": 0.0, "gear": getattr(snap, "gear", 0)}
+
+
+def inputs_fast(d: dict, m: dict) -> dict:
+    d = dict(d)
+    for k in ("thr", "brk", "steer"):
+        v = m.get(k)
+        if v is not None:
+            d[k] = round(max(-1.0, min(1.0, float(v))), 3)
+    if m.get("gear") is not None:
+        d["gear"] = int(m["gear"])
+    return d
 
 
 def standings(snap, per_class: int = 3) -> list[dict]:
@@ -299,6 +322,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "rel": relative(snap) if cfg.get("relatif") else [],
         "fuel": fuel(snap, plan) if cfg.get("essence") else None,
         "dash": dash(snap) if cfg.get("compteur") else None,
+        "inp": inputs(snap) if cfg.get("inputs") else None,
         "tyres": tyres(snap) if cfg.get("pneus") else None,
         "stand": standings(snap) if cfg.get("classement") else [],
         "cars": map_cars(snap) if cfg.get("carte") else [],
@@ -402,6 +426,10 @@ class Overlays:
             return [sw // 2 - int(900 * s), int(150 * s)]
         if name == "carte":  # à droite
             return [sw // 2 + int(600 * s), int(150 * s)]
+        if name == "inputs":  # en bas, à gauche du compteur
+            sh = ctypes.windll.user32.GetSystemMetrics(1)
+            cw = int(BLOCKS["compteur"][0] * s)
+            return [sw // 2 - cw - int(30 * s) - w, sh - int(200 * s)]
         if name == "radar":  # au centre, sous ta voiture
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             return [sw // 2 - w // 2, sh // 2 + int(40 * s)]

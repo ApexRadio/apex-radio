@@ -1250,14 +1250,98 @@ class Workshop:
         return {**st, "vehicle": s.vehicle, "changes": changes, "error": None}
 
     # ----------------------------------------------------------- création
-    def create(self, track: str, changes: list[dict]) -> dict:
+    # ---------------------------------------------------------------- variantes et conseils mis de côté (17/12)
+    @staticmethod
+    def _clean_variant(name: str) -> str | None:
+        """Nom choisi pour une variante -> « APEX <nom>.svm » (toujours APEX : on ne touche jamais aux setups du pilote)."""
+        n = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', " ", str(name or "")).strip().removesuffix(".svm").strip()
+        n = re.sub(r"^APEX\s+", "", n, flags=re.I).strip()
+        n = re.sub(r"\s+", " ", n)[:80].strip(" .")
+        return f"APEX {n}.svm" if n else None
+
+    def variant_name(self, track: str) -> str:
+        """Nom proposé pour « enregistrer dans un autre fichier » : « Oreca 07 Interlagos WEC Essai 1 »."""
+        st = self.state(track)
+        if not st.get("folder"):
+            return ""
+        try:
+            base = Setup(self.dir / st["folder"] / st["current"]) if st.get("current") else None
+        except Exception:
+            base = None
+        stem = self.apex_name(st["folder"], base).removesuffix(".svm").removeprefix("APEX ")
+        stem = re.sub(rf"\s+{re.escape(self.mode)}$", "", stem) if self.mode else stem
+        k = 1
+        while (self.dir / st["folder"] / f"APEX {stem} Essai {k}.svm").exists():
+            k += 1
+        return f"{stem} Essai {k}"
+
+    def park(self, track: str, changes: list[dict]) -> None:
+        """Conseils proposés mais pas appliqués : gardés pour plus tard (on retient le sens du changement)."""
+        st = self.state(track)
+        if not st.get("folder"):
+            return
+        h = self.history.setdefault(self._hkey(st["folder"]), {"versions": [], "results": {}})
+        pk = h.setdefault("parked", {})
+        for c in changes:
+            if c.get("live") or c.get("fuel") or c.get("from") is None or c.get("to") is None or c["to"] == c["from"]:
+                continue  # réglage déjà fait en piste, ou essence : rien à garder
+            pk[f"{c['section']}|{c['key']}"] = {
+                "section": c["section"],
+                "key": c["key"],
+                "label": c.get("label") or label(c["section"], c["key"]),
+                "delta": int(c["to"]) - int(c["from"]),
+                "why": c.get("why", ""),
+                "date": time.strftime("%d/%m/%Y %H:%M"),
+            }
+        self._save()
+
+    def _unpark(self, h: dict, changes: list[dict]) -> None:
+        pk = h.get("parked") or {}
+        for c in changes:
+            pk.pop(f"{c['section']}|{c['key']}", None)
+
+    def parked(self, track: str) -> list[dict]:
+        """Conseils mis de côté, recalculés sur le setup en cours (sa valeur a pu changer depuis)."""
+        st = self.state(track)
+        if not st.get("folder") or not st.get("current"):
+            return []
+        h = self.history.get(self._hkey(st["folder"]), {})
+        try:
+            base = Setup(self.dir / st["folder"] / st["current"])
+        except Exception:
+            return []
+        out = []
+        for k, p in (h.get("parked") or {}).items():
+            c = self._step(base, p["section"], p["key"], p["delta"])
+            if c:
+                out.append({**c, "why": p.get("why", ""), "date": p.get("date", ""), "pkey": k})
+        return out
+
+    def drop_parked(self, track: str, keys: list[str]) -> None:
+        st = self.state(track)
+        h = self.history.get(self._hkey(st.get("folder")), {})
+        for k in keys or []:
+            (h.get("parked") or {}).pop(k, None)
+        self._save()
+
+    def apply_parked(self, track: str, keys: list[str], as_name: str | None = None) -> dict:
+        chosen = [c for c in self.parked(track) if c["pkey"] in set(keys or [])]
+        if not chosen:
+            return {"error": L("Coche d'abord un conseil.", "Tick a suggestion first.")}
+        return self.create(track, chosen, as_name=as_name)
+
+    def create(self, track: str, changes: list[dict], as_name: str | None = None) -> dict:
         """Met à jour LE fichier "APEX <circuit>.svm" (un seul par circuit).
-        Chaque version est aussi copiée dans setup_backups/ pour pouvoir revenir en arrière."""
+        Chaque version est aussi copiée dans setup_backups/ pour pouvoir revenir en arrière.
+        `as_name` : enregistrer plutôt dans un autre fichier (« APEX <nom>.svm »), sans toucher au fichier APEX
+        habituel ni à ses versions (17/12, demande de Laurent : garder le setup de base et essayer une variante)."""
         st = self.state(track)
         if not st["folder"] or not st["current"] or not changes:
             return {"error": L("Rien à créer.", "Nothing to create.")}
         folder = self.dir / st["folder"]
         base = Setup(folder / st["current"])
+        if as_name is not None:
+            return self._create_variant(st, base, changes, as_name)
         name = self.apex_name(st["folder"], base)
         apex = folder / name
         if apex.exists() and not Setup(apex).is_apex():
@@ -1326,6 +1410,7 @@ class Workshop:
             }
         )
         h["current"], h["apex_file"], h["apex_label"] = name, name, f"v{n}"
+        self._unpark(h, changes)
         self._prune(h)
         self._save()
         self.scan(force=True)
@@ -1335,6 +1420,39 @@ class Workshop:
             "error": None,
             "converted": (series_tag(setup_class(base.vehicle)), self.tag()) if conv else None,
         }
+
+    def _create_variant(self, st: dict, base: "Setup", changes: list[dict], as_name: str) -> dict:
+        name = self._clean_variant(as_name)
+        if not name:
+            return {"error": L("Donne un nom au fichier.", "Give the file a name.")}
+        folder = self.dir / st["folder"]
+        dest = folder / name
+        if dest.exists() and not Setup(dest).is_apex():
+            return {
+                "error": L(
+                    f"Un fichier « {name} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
+                    f"A file \"{name}\" already exists and wasn't created by Apex Radio: I won't touch it.",
+                )
+            }
+        note = "Apex Radio variante (depuis %s) : %s" % (
+            st["current"],
+            "; ".join(f"{c['label']} {c['from_disp']} -> {c['to_disp']}" for c in changes),
+        )
+        try:
+            base.write_copy(dest, changes, note[:500], overwrite=dest.exists(), vehicle=self.target_vehicle(base))
+        except PermissionError:
+            return {
+                "error": L("Windows refuse l'écriture dans le dossier des setups.", "Windows won't allow writing to the setups folder.")
+            }
+        h = self.history.setdefault(self._hkey(st["folder"]), {"versions": [], "results": {}})
+        h.setdefault("variants", []).append(
+            {"file": name, "base": st["current"], "date": time.strftime("%d/%m/%Y %H:%M"), "changes": [c.get("label") for c in changes]}
+        )
+        h["variants"] = h["variants"][-20:]
+        self._unpark(h, changes)
+        self._save()
+        self.scan(force=True)
+        return {"file": name, "version": L("autre fichier", "separate file"), "error": None, "variant": True, "converted": None}
 
     KEEP = 3  # versions APEX gardées en plus de la v1 (ton setup de départ, jamais effacé)
 

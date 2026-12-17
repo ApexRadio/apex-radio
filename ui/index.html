@@ -634,7 +634,23 @@
       <div class="sub" id="wsstatus"></div>
       <div class="scroll"><table id="wstable"></table></div>
       <button class="act" id="wscreate" style="margin-top:10px;width:100%" disabled data-en="APPLY TO THE APEX FILE">APPLIQUER DANS LE FICHIER APEX</button>
+      <div class="row" style="margin-top:8px;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="sub" style="font-family:inherit;letter-spacing:0;margin:0" data-en="or in another file:">ou dans un autre fichier :</span>
+        <span style="color:var(--muted)">APEX</span><input id="wsasname" type="text" style="flex:1;min-width:200px" aria-label="Nom du fichier">
+        <button class="pill" id="wsas" disabled data-en="Save to this file">Enregistrer dans ce fichier</button>
+      </div>
       <div class="sub" id="wsresult"></div>
+    </section>
+    <section class="card" id="wsparkcard" hidden>
+      <h2 data-en="Suggestions set aside">Conseils mis de côté</h2>
+      <div class="sub" style="font-family:inherit;letter-spacing:0" data-en="What Apex suggested and you didn't apply. Tick the ones you want to try.">Ce qu'Apex t'a conseillé et que tu n'as pas appliqué. Coche ceux que tu veux essayer.</div>
+      <div class="scroll"><table id="wspark"></table></div>
+      <div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">
+        <button class="pill" id="wsparkapply" data-en="Apply to the APEX file">Appliquer dans le fichier APEX</button>
+        <button class="pill" id="wsparkas" data-en="Into the other file">Dans l'autre fichier</button>
+        <button class="pill" id="wsparkdrop" data-en="Forget them">Les oublier</button>
+      </div>
+      <div class="sub" id="wsparkres"></div>
     </section>
     <section class="card">
       <h2 data-en="3 · History on this track">3 · Historique sur ce circuit</h2>
@@ -1347,6 +1363,13 @@ async function wsLoad(keepChecks) {
   // revenait DÉCOCHÉE toute seule, chez un joueur, comme si on l'avait refusée)
   wsSeen = new Set(ch.map(c => `${c.section}|${c.key}`));
   $("wscreate").disabled = !ch.length;
+  $("wsas").disabled = !ch.length;
+  if (document.activeElement !== $("wsasname") && !$("wsasname").dataset.typed) $("wsasname").value = WS.variant_name || "";
+  const pk = WS.parked || [];
+  $("wsparkcard").hidden = !pk.length;
+  const pkeep = new Set([...document.querySelectorAll(".wspk:checked")].map(c => c.value));
+  $("wspark").innerHTML = pk.length ? `<tr><th></th><th>${T("Réglage", "Setting")}</th><th>${T("Actuel", "Current")}</th><th>${T("Conseillé", "Suggested")}</th></tr>` + pk.map(c =>
+    `<tr><td><input type="checkbox" class="wspk" value="${esc(c.pkey)}" ${pkeep.has(c.pkey) ? "checked" : ""} aria-label="${esc(c.label)}"></td><td>${esc(c.label)}<div class="why">${esc(c.why)}${c.date ? ` · ${esc(c.date)}` : ""}</div></td><td>${esc(c.from_disp)}</td><td style="color:var(--accent)">${esc(c.to_disp)}</td></tr>`).join("") : "";
   const res = WS.results || {};
   const vers = (WS.versions || []).slice().reverse();
   const onApex = WS.current && WS.current === WS.apex_file;
@@ -1567,6 +1590,32 @@ $("wsuse").onclick = async () => {
   } finally { $("wsuse").disabled = false; }
   wsPick = null;
   wsLoad(false);
+};
+$("wsasname").oninput = () => { $("wsasname").dataset.typed = "1"; };
+async function wsSaveAs(path, body, out) {
+  const name = $("wsasname").value.trim();
+  if (!name) { $(out).innerHTML = `<span class="bad">${T("Donne un nom au fichier.", "Give the file a name.")}</span>`; return; }
+  const r = await (await fetch(path, { method: "POST", body: JSON.stringify({ ...body, as_name: name }) })).json();
+  $(out).innerHTML = r.error ? `<span class="bad">${esc(r.error)}</span>` : T(`<span class="good">${esc(r.file)} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.`, `<span class="good">${esc(r.file)} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.`);
+  if (!r.error) delete $("wsasname").dataset.typed;
+  wsLoad(false);
+}
+$("wsas").onclick = () => {
+  const keys = [...document.querySelectorAll(".wschk:checked")].map(c => c.value);
+  if (keys.length) wsSaveAs("/api/setup/create", { keys }, "wsresult");
+};
+const pkKeys = () => [...document.querySelectorAll(".wspk:checked")].map(c => c.value);
+$("wsparkapply").onclick = async () => {
+  const keys = pkKeys(); if (!keys.length) return;
+  const r = await (await fetch("/api/setup/parked", { method: "POST", body: JSON.stringify({ keys }) })).json();
+  $("wsparkres").innerHTML = r.error ? `<span class="bad">${esc(r.error)}</span>` : T(`<span class="good">${esc(r.file)} mis à jour (${esc(r.version)})</span> — recharge-le au garage dans LMU.`, `<span class="good">${esc(r.file)} updated (${esc(r.version)})</span> — reload it in the LMU garage.`);
+  wsLoad(false);
+};
+$("wsparkas").onclick = () => { const keys = pkKeys(); if (keys.length) wsSaveAs("/api/setup/parked", { keys }, "wsparkres"); };
+$("wsparkdrop").onclick = async () => {
+  const keys = pkKeys(); if (!keys.length) return;
+  await fetch("/api/setup/parked", { method: "POST", body: JSON.stringify({ keys, drop: true }) });
+  $("wsparkres").textContent = ""; wsLoad(false);
 };
 $("wscreate").onclick = async () => {
   const keys = [...document.querySelectorAll(".wschk:checked")].map(c => c.value);

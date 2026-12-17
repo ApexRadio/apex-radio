@@ -814,6 +814,8 @@ def make_handler(state: State):
                         "folders": ws.folders(),
                         "analysis_laps": beh.laps_seen,
                         "fuel": fuel,
+                        "parked": ws.parked(tr),
+                        "variant_name": ws.variant_name(tr),
                     }
                 body = json.dumps(data, default=lambda o: None).encode()
                 self.send_response(200)
@@ -1202,7 +1204,7 @@ def make_handler(state: State):
             elif self.path == "/api/shortcut/clear":
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.clear_shortcut(json.loads(self.rfile.read(n) or b"{}").get("target", ""))
-            elif self.path in ("/api/setup/select", "/api/setup/create", "/api/setup/restore", "/api/setup/mode"):
+            elif self.path in ("/api/setup/select", "/api/setup/create", "/api/setup/restore", "/api/setup/mode", "/api/setup/parked"):
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
                 ws, tr = state.workshop, state.track()
@@ -1210,6 +1212,14 @@ def make_handler(state: State):
                     ws.set_mode(req["mode"])
                 if self.path.endswith("mode"):
                     out = {"error": None}
+                elif self.path.endswith("parked"):  # conseils mis de côté : appliquer ou oublier
+                    if req.get("drop"):
+                        ws.drop_parked(tr, req.get("keys") or [])
+                        out = {"error": None}
+                    else:
+                        out = ws.apply_parked(tr, req.get("keys") or [], req.get("as_name"))
+                        if not out.get("error"):
+                            state.beh.reset_analysis()
                 elif self.path.endswith("restore"):
                     out = ws.restore(tr, int(req.get("version") or 0))
                     if not out.get("error"):
@@ -1244,8 +1254,17 @@ def make_handler(state: State):
                     )
                     keep = set(req.get("keys") or [])
                     chosen = [c for c in prop["changes"] if f"{c['section']}|{c['key']}" in keep]
-                    out = ws.create(tr, chosen)
-                    if not out.get("error"):
+                    out = ws.create(tr, chosen, as_name=req.get("as_name"))
+                    if not out.get("error"):  # les conseils pas cochés : mis de côté pour plus tard
+                        ws.park(tr, [c for c in prop["changes"] if f"{c['section']}|{c['key']}" not in keep])
+                    if not out.get("error") and out.get("variant"):
+                        state.beh.reset_analysis()
+                        state.eng.say(
+                            None,
+                            L(f"C'est enregistré dans {out['file'][:-4]}.", f"Saved as {out['file'][:-4]}."),
+                            elapsed=state.snap.elapsed,
+                        )
+                    elif not out.get("error"):
                         state.beh.reset_analysis()
                         state.eng.say(
                             None,

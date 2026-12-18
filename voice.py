@@ -197,6 +197,25 @@ def speakable_fr(text: str) -> str:
     return t
 
 
+VOL_MIN, VOL_QUIET, VOL_MAX = 0.1, 0.6, 1.6  # réglage du volume (barre des Réglages)
+
+
+def quiet_gain(volume: float) -> float:
+    """Sous 0,6 le son baisse en proportion (0,1 = environ 6 fois moins fort) ; au-dessus, inchangé."""
+    return max(VOL_MIN, min(1.0, volume / VOL_QUIET))
+
+
+def _quieter(pcm16: bytes, volume: float) -> bytes:
+    """Sans effet radio : même réglage de volume pour les oreilles sensibles (au-dessus de 0,6, rien ne change)."""
+    g = quiet_gain(volume)
+    if g >= 1.0:
+        return pcm16
+    import numpy as np
+
+    x = np.frombuffer(pcm16, dtype=np.int16).astype(np.float32) * g
+    return x.astype(np.int16).tobytes()
+
+
 def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     """Effet radio : bande 300–3400 Hz, saturation douce, petit clic de micro."""
     import numpy as np
@@ -206,10 +225,12 @@ def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     f = np.fft.rfftfreq(len(x), 1 / rate)
     gain = np.clip((f - 200) / 150, 0, 1) * np.clip((3800 - f) / 600, 0, 1)
     x = np.fft.irfft(spec * gain, n=len(x))
-    # volume : plus de "compression" radio + niveau plus haut (1.0 = ancien niveau, 1.6 = max)
-    x = np.tanh(2.2 * volume * x / (np.max(np.abs(x)) or 1.0)) * min(0.99, 0.6 + 0.25 * volume)
+    # volume : plus de "compression" radio + niveau plus haut (1.0 = ancien niveau, 1.6 = max). Sous 0,6
+    # (oreilles sensibles, 18/12) : même son de radio, juste plus bas, clics de micro compris
+    comp = max(volume, VOL_QUIET)
+    x = np.tanh(2.2 * comp * x / (np.max(np.abs(x)) or 1.0)) * min(0.99, 0.6 + 0.25 * comp) * quiet_gain(volume)
     i = np.arange(int(rate * 0.012))
-    click = 0.5 * np.sin(i * 0.9) * np.exp(-i / 40)
+    click = 0.5 * quiet_gain(volume) * np.sin(i * 0.9) * np.exp(-i / 40)
     gap = np.zeros(int(rate * 0.04))
     y = np.concatenate([click, gap, x, gap, click])
     return (np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()
@@ -506,7 +527,7 @@ class Voice:
         for chunk in self._piper.synthesize(text, syn_config=cfg):
             pcm += chunk.audio_int16_bytes
             rate = chunk.sample_rate
-        data = _radio(bytes(pcm), rate, self.volume) if RADIO_EFFECT else bytes(pcm)
+        data = _radio(bytes(pcm), rate, self.volume) if RADIO_EFFECT else _quieter(bytes(pcm), self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
             w.setnchannels(1)
@@ -518,7 +539,7 @@ class Voice:
     def _render_kokoro(self, text: str) -> bytes:
         text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
         pcm = self._kokoro.synth(text, self.speaker)
-        data = _radio(pcm, KOKORO_RATE, self.volume) if RADIO_EFFECT else pcm
+        data = _radio(pcm, KOKORO_RATE, self.volume) if RADIO_EFFECT else _quieter(pcm, self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
             w.setnchannels(1)

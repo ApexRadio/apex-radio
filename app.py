@@ -1028,7 +1028,7 @@ def make_handler(state: State):
             elif self.path == "/api/voice/volume":
                 n = int(self.headers.get("Content-Length") or 0)
                 vol = float(json.loads(self.rfile.read(n) or b"{}").get("v", 1.3))
-                v.volume = max(0.6, min(1.6, vol))
+                v.volume = max(voices.VOL_MIN, min(voices.VOL_MAX, vol))
                 state.radio.cfg["volume"] = v.volume
                 save_config(state.radio.cfg)
                 v.say(L("Radio check, niveau du son.", "Radio check, volume level."))

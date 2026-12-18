@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 18/12/2026
+- Volume de la radio : la barre descend à 0,1 (avant 0,6) pour un joueur aux oreilles sensibles. Sous 0,6 le son
+  de radio reste le même, juste plus bas, clics de micro compris (`voice.quiet_gain`) ; aussi sans effet radio
+  (`_quieter`, avant le volume ne jouait pas du tout sans l'effet). Au-dessus de 0,6 rien ne change. `tests/test_volume_bas.py`.
+
 ## 17/12/2026 (soir)
 - Page Relais, « Préparer la course » en 3 étapes : ① la course (nom, date, heure de début, durée, essais / qualif / attente),
   ② les pilotes et une **grille d'indisponibilités** (une case = 30 min de l'heure de début à l'arrivée, clic ou glisser :

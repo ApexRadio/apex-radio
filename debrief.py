@@ -56,6 +56,46 @@ class Recorder:
         self._lap_fuel = None
         self._lap_pit = False
         self._lap_invalid = False
+        self._ty = None  # pneus pendant le tour en cours (moyennes, maxima)
+
+    # --------------------------------------------------------------- pneus
+    def _tyre_sample(self, s) -> None:
+        """Pneus et freins mesurés pendant le tour (en piste, hors stand) : moyenne et maximum par roue.
+        Demande d'un pilote d'endurance (18/12) : garder l'usure et les températures de toute la session."""
+        if s.in_pits:
+            return
+        t, p, b = list(s.tyre_temp or []), list(s.tyre_pressure or []), list(s.brake_temp or [])
+        if len(t) != 4 or not any(x > 0 for x in t):
+            return
+        a = self._ty
+        if a is None:
+            a = self._ty = {"n": 0, "t": [0.0] * 4, "tmax": [0.0] * 4, "p": [0.0] * 4, "bmax": [0.0] * 4}
+        a["n"] += 1
+        for i in range(4):
+            a["t"][i] += t[i]
+            a["tmax"][i] = max(a["tmax"][i], t[i])
+            if len(p) == 4:
+                a["p"][i] += p[i]
+            if len(b) == 4:
+                a["bmax"][i] = max(a["bmax"][i], b[i])
+
+    def _tyre_lap(self, s) -> dict | None:
+        a, self._ty = self._ty, None
+        wear = list(s.tyre_wear or [])
+        out = {}
+        if len(wear) == 4:
+            out["wear"] = [round(100 * w, 1) for w in wear]  # % restant (100 = neuf)
+        if a and a["n"]:
+            n = a["n"]
+            out["t"] = [round(x / n) for x in a["t"]]
+            out["tmax"] = [round(x) for x in a["tmax"]]
+            if any(a["p"]):
+                out["p"] = [round(x / n, 1) for x in a["p"]]
+            if any(a["bmax"]):
+                out["bmax"] = [round(x) for x in a["bmax"]]
+        if getattr(s, "tyre_opt", 0):
+            out["opt"] = round(s.tyre_opt)
+        return out or None
 
     # --------------------------------------------------------------- session
     def _start(self, s) -> None:
@@ -80,6 +120,7 @@ class Recorder:
         }
         self._laps_seen = s.laps_done
         self._lap_fuel = s.fuel
+        self._ty = None
 
     def update(self, s, lt, beh, eng, setup_label=None) -> None:
         if not s.on_track or not s.track:
@@ -89,6 +130,10 @@ class Recorder:
             self._start(s)
         self._lap_pit |= s.in_pits
         self._lap_invalid |= s.lap_invalid
+        try:
+            self._tyre_sample(s)
+        except (TypeError, ValueError, AttributeError):
+            pass
         if s.done and s.session == "course" and self.data and self.data["laps"] and not self.data.get("posted"):
             self.data["posted"] = True  # fin de course : débrief envoyé tout seul au salon de l'équipe (si webhook)
             try:
@@ -117,8 +162,11 @@ class Recorder:
                     "fuel": s.fuel,
                     "compound": s.compound,
                     "rain": round(s.raining, 2),
+                    "ty": self._tyre_lap(s),
                 }
             )
+        else:
+            self._ty = None
         self._lap_fuel, self._lap_pit, self._lap_invalid = s.fuel, s.in_pits, s.lap_invalid
         self.data["end_pos"] = s.class_position or s.position
         self.data["issues"] = [i["text"] + " — " + i["tip"] for i in beh.issues[:6]] if beh else []
@@ -180,6 +228,102 @@ def index_page() -> str:
 
 
 # ------------------------------------------------------------------- rendu
+def _quad(v, fmt_one="{:.0f}", hot=None) -> str:
+    """4 valeurs (AVG, AVD, ARG, ARD) en carré : « avant g · d / arrière g · d »."""
+    if not v or len(v) != 4:
+        return ""
+
+    def one(x):
+        txt = fmt_one.format(x)
+        return f"<span style='color:#FF2E88'>{txt}</span>" if hot and hot(x) else txt
+
+    return f"{one(v[0])} · {one(v[1])}<br>{one(v[2])} · {one(v[3])}"
+
+
+def tyres_html(d: dict) -> str:
+    """Section « Pneus » : usure, températures, pressions et freins tour par tour, et résumé par relais
+    (entre deux passages au stand). Vide pour les anciens débriefs (pas de mesures pneus)."""
+    laps = [l for l in d.get("laps", []) if l.get("ty")]
+    if not laps:
+        return ""
+    has_wear = any(l["ty"].get("wear") and min(l["ty"]["wear"]) < 99.95 for l in laps)
+    has_p = any(l["ty"].get("p") for l in laps)
+    has_b = any(l["ty"].get("bmax") for l in laps)
+    opt = next((l["ty"].get("opt") for l in reversed(laps) if l["ty"].get("opt")), None)
+    hot = (lambda x: x > opt + 15) if opt else None
+    # relais : nouveaux pneus = l'usure remonte ; sans usure (ACC, AC EVO) : coupé après le tour d'entrée au stand
+    stints, cur, prev = [], [], None
+    for l in laps:
+        w, pw = l["ty"].get("wear"), prev["ty"].get("wear") if prev else None
+        if cur and has_wear and w and pw and max(w) > max(pw) + 0.5:
+            stints.append(cur)
+            cur = []
+        elif cur and not has_wear and prev and prev.get("pit") and not l.get("pit"):
+            stints.append(cur)
+            cur = []
+        cur.append(l)
+        prev = l
+    if cur:
+        stints.append(cur)
+    srows = []
+    for k, st in enumerate(stints, 1):
+        w = [l["ty"].get("wear") for l in st if l["ty"].get("wear")]
+        rate = None
+        if has_wear and len(w) >= 2:
+            rate = [round((w[0][i] - w[-1][i]) / (len(w) - 1), 2) for i in range(4)]
+        temps = [l["ty"]["t"] for l in st if l["ty"].get("t")]
+        tavg = [round(sum(x[i] for x in temps) / len(temps)) for i in range(4)] if temps else None
+        comp = next((l.get("compound") for l in st if l.get("compound")), "") or ""
+        srows.append(
+            f"<tr><td>{k}</td><td>{st[0]['n']}–{st[-1]['n']}</td><td>{html.escape(str(comp))}</td>"
+            + (f"<td class='mono'>{_quad(w[-1], '{:.0f} %') if w else ''}</td>" if has_wear else "")
+            + (f"<td class='mono'>{_quad(rate, '{:.2f}') if rate else ''}</td>" if has_wear else "")
+            + f"<td class='mono'>{_quad(tavg, '{:.0f}°', hot)}</td></tr>"
+        )
+    shead = (
+        f"<tr><th>{L('Relais', 'Stint')}</th><th>{L('Tours', 'Laps')}</th><th>{L('Gomme', 'Compound')}</th>"
+        + (
+            f"<th>{L('Usure à la fin (% restant)', 'Wear at the end (% left)')}</th><th>{L('Usure par tour (%)', 'Wear per lap (%)')}</th>"
+            if has_wear
+            else ""
+        )
+        + f"<th>{L('Température moyenne', 'Average temperature')}</th></tr>"
+    )
+    rows = "".join(
+        f"<tr class='{'' if l['valid'] else 'inv'}'><td>{l['n']}{' 🔧' if l.get('pit') else ''}</td>"
+        + (f"<td class='mono'>{_quad(l['ty'].get('wear'), '{:.1f}')}</td>" if has_wear else "")
+        + f"<td class='mono'>{_quad(l['ty'].get('t'), '{:.0f}°', hot)}</td>"
+        + f"<td class='mono'>{_quad(l['ty'].get('tmax'), '{:.0f}°', hot)}</td>"
+        + (f"<td class='mono'>{_quad(l['ty'].get('p'), '{:.0f}')}</td>" if has_p else "")
+        + (f"<td class='mono'>{_quad(l['ty'].get('bmax'), '{:.0f}°')}</td>" if has_b else "")
+        + "</tr>"
+        for l in laps
+    )
+    head = (
+        f"<tr><th>{L('Tour', 'Lap')}</th>"
+        + (f"<th>{L('Usure (% restant)', 'Wear (% left)')}</th>" if has_wear else "")
+        + f"<th>{L('Temp. moyenne', 'Avg temp.')}</th><th>{L('Temp. max', 'Max temp.')}</th>"
+        + (f"<th>{L('Pression (kPa)', 'Pressure (kPa)')}</th>" if has_p else "")
+        + (f"<th>{L('Freins max', 'Brakes max')}</th>" if has_b else "")
+        + "</tr>"
+    )
+    note = L(
+        "Chaque case : avant gauche · avant droit, puis arrière gauche · arrière droit. "
+        "Moyennes et maxima mesurés en piste (hors stand) pendant le tour. 🔧 = passage au stand.",
+        "Each cell: front left · front right, then rear left · rear right. "
+        "Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
+    )
+    if opt:
+        note += " " + L(f"En rose : plus de {opt + 15}° (idéal ≈ {opt}°).", f"In pink: above {opt + 15}° (ideal ≈ {opt}°).")
+    if not has_wear:
+        note += " " + L("Ce jeu ne donne pas l'usure des pneus.", "This game doesn't give tyre wear.")
+    return (
+        f"<h2>{L('Pneus', 'Tyres')}</h2>"
+        + (f"<div class='scroll'><table>{shead}{''.join(srows)}</table></div>" if len(stints) > 1 or has_wear else "")
+        + f"<div class='scroll' style='margin-top:18px'><table>{head}{rows}</table></div><p class='muted'>{note}</p>"
+    )
+
+
 def render(d: dict) -> str:
     laps = d["laps"]
     valid = [l for l in laps if l["valid"]]
@@ -310,6 +454,7 @@ def render(d: dict) -> str:
 {chart}
 {pace}
 <h2>{L('Comportement de la voiture', 'Car behaviour')}</h2><ul>{issues or '<li class="muted">' + L('Rien de répétitif signalé.', 'Nothing recurring reported.') + '</li>'}</ul>
+{tyres_html(d)}
 <h2>{L('Tours', 'Laps')}</h2><div class="scroll"><table><tr><th>{L('Tour', 'Lap')}</th><th>{L('Temps', 'Time')}</th><th>S1</th><th>S2</th><th>S3</th><th>Pos.</th><th>{L('Essence', 'Fuel')}</th><th></th></tr>{rows}</table></div>
 <h2>Radio</h2><ul class="radio">{radio}</ul>"""
     summary = summary_text(d)

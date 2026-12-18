@@ -6,6 +6,11 @@
 - Volume de la radio : la barre descend à 0,1 (avant 0,6) pour un joueur aux oreilles sensibles. Sous 0,6 le son
   de radio reste le même, juste plus bas, clics de micro compris (`voice.quiet_gain`) ; aussi sans effet radio
   (`_quieter`, avant le volume ne jouait pas du tout sans l'effet). Au-dessus de 0,6 rien ne change. `tests/test_volume_bas.py`.
+- Débrief : section « Pneus » (demande d'un pilote d'endurance qui pousse les pneus au max). Par tour : usure
+  (% restant), température moyenne et max, pression, freins max, par roue (mesurés en piste hors stand,
+  `Recorder._tyre_sample`, clé `ty` du tour). Résumé par relais (nouveau relais = l'usure remonte ; sans usure,
+  après le tour d'entrée au stand) : usure à la fin et par tour, température moyenne. Rose au-dessus de idéal + 15°.
+  Les débriefs sont réécrits à chaque tour : consultables pendant la session. `tests/test_debrief_pneus.py`.
 
 ## 17/12/2026 (soir)
 - Page Relais, « Préparer la course » en 3 étapes : ① la course (nom, date, heure de début, durée, essais / qualif / attente),

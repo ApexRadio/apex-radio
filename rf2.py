@@ -47,6 +47,7 @@ def _rf2():
 class _P:
     """Présente une structure rF2 comme celle de LMU : un champ absent vaut sa valeur par défaut (0)."""
 
+    # freins : rF2 donne des kelvins comme LMU (vérifié en jeu le 18/12 : 299 au stand = 26 °C), rien à convertir
     __slots__ = ["_o", "_kind"]
 
     def __init__(self, o, kind: str = "") -> None:
@@ -57,8 +58,6 @@ class _P:
             v = getattr(self._o, name)
         except AttributeError:
             return DEFAULTS.get(name, 0)
-        if name == "mBrakeTemp" and self._kind == "wheel":
-            return float(v) + 273.15  # rF2 : °C ; LMU : kelvins (la lecture LMU retire 273,15)
         if name == "mWheels":
             return [_P(w, "wheel") for w in v]
         if isinstance(v, C.Structure):

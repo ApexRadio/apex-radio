@@ -11,6 +11,11 @@
   `Recorder._tyre_sample`, clé `ty` du tour). Résumé par relais (nouveau relais = l'usure remonte ; sans usure,
   après le tour d'entrée au stand) : usure à la fin et par tour, température moyenne. Rose au-dessus de idéal + 15°.
   Les débriefs sont réécrits à chaque tour : consultables pendant la session. `tests/test_debrief_pneus.py`.
+- **rFactor 2 TESTÉ EN JEU par Laurent le 18/12** (Indianapolis, Nissan GT500) : détection, module auto, lecture
+  rapide 30-45/s, voiture, piste, pneus, spotter, drapeau bleu, carte, tours et débrief (avec pneus) OK.
+  Corrigé : freins en kelvins dans rF2 aussi (on ajoutait 273 : 1 000 °C affichés). Volant Moza : à configurer
+  dans rF2 (Settings → Controls), rien à voir avec Apex. À surveiller : hauteurs de caisse négatives dans le journal
+  (« sol mini AVG -28 mm ») : rF2 ne les compte peut-être pas comme LMU, ne pas en tirer de conseil suspension.
 
 ## 17/12/2026 (soir)
 - Page Relais, « Préparer la course » en 3 étapes : ① la course (nom, date, heure de début, durée, essais / qualif / attente),

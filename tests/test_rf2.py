@@ -43,7 +43,7 @@ def _buffers():
         tv.mID = 11 - i  # ordre différent du classement
         tv.mFuel, tv.mFuelCapacity = 60.0, 110.0
         for w in tv.mWheels:
-            w.mBrakeTemp = 400.0  # °C dans rF2
+            w.mBrakeTemp = 673.15  # kelvins dans rF2, comme LMU (vérifié en jeu le 18/12)
             w.mTemperature[0] = w.mTemperature[1] = w.mTemperature[2] = 358.15
             w.mTireInnerLayerTemperature[0] = w.mTireInnerLayerTemperature[1] = w.mTireInnerLayerTemperature[2] = 358.15
             w.mWear = 0.9

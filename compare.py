@@ -135,7 +135,9 @@ def export(name: str, k: str, driver: str) -> dict:
     # le temps en premier : Discord coupe les noms de fichier trop longs
     fn = f"{chrono} - {_safe(out['driver'])} - {_safe(out['track'])} - {_safe(out['car'])}.apexlap"
     pluie = L(" 🌧️ (pluie)", " 🌧️ (wet)") if out["wet"] else ""
-    jeu = {"acevo": "AC EVO", "ams2": "AMS2", "r3e": "RaceRoom", "acc": "ACC", "rf2": "rFactor 2"}.get(out["game"] or "lmu", "LMU")
+    jeu = {"acevo": "AC EVO", "ams2": "AMS2", "r3e": "RaceRoom", "acc": "ACC", "rf2": "rFactor 2", "iracing": "iRacing"}.get(
+        out["game"] or "lmu", "LMU"
+    )
     texte = L(
         f"🏁 **{chrono.replace(chr(39), ':')}** · {out['track']}{pluie} · {out['car']} ({jeu}) · par {out['driver']}\n"
         f"Pour comparer : glisse le fichier dans la page « Comparer mes tours » d'Apex Radio.",

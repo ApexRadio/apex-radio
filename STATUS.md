@@ -2,6 +2,15 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 18/12/2026 (soir) — branche `iracing-v2`
+- iRacing remis sur la 1.5.6 : fusion de `iracing` dans main (conflits résolus en gardant tout : ACC, rF2 ET iRacing
+  dans les listes de jeux, spotter « libre » de main + « deux à gauche / à droite » d'iRacing). Corrigé au passage :
+  en mode bips, « left2 » / « right2 » ne sonnaient d'aucun côté (3 bips du bon côté maintenant). Traductions
+  reprises de la branche. Tests OK. PAS TESTÉ EN JEU : à sortir en version de test Patreon (branche → `v<VERSION>-test`,
+  annonce #accès-anticipé) quand Laurent donne le feu vert. `iracing` (ancienne) peut être supprimée après.
+- Document à faire valider par Laurent : « Apex Radio — Mode découverte et dialogues (à valider) »
+  (https://claude.ai/artifact/GyrEGd8WGXESAoyRfELyMz) : 20 étapes, commandes, dialogues, questions.
+
 ## 18/12/2026
 - **1.5.6 PUBLIÉE le 18/12 vers 16h15** (release v1.5.6, ApexRadio-Setup-1.5.6.exe, annonce Discord partie). Le module
   rF2 a été compilé dans l'installateur (256 512 octets dans build/app/plugins/rf2). Reste : mise à jour OverTake.gg
@@ -88,6 +97,11 @@
   ne bouge plus) -> `alive()` regarde aussi si RRRE64.exe tourne. Aucun tour enregistré (séance courte ?).
 
 ## 14/12/2026
+- **iRacing repris** (branche `iracing`, depuis main) : `iracing.py` de `test-iracing` (test v8 du 23/11, testé en course le
+  18/11, pas de retour sur la v8), spotter « à gauche / à droite » donné par le jeu (+ « deux à gauche »), Caution et
+  PaceCar (neutralisations, free pass, wave-around, relance), limite de vitesse des stands, arrêt réglé à la voix par les
+  ordres du SDK (essence, pneus), lanceur iRacingUI.exe. Pas repris : `quiet_race` / `fixed_setup` de behavior.
+  `test-iracing` (ancienne) peut être supprimée une fois `iracing` fusionnée.
 - **RaceRoom** (nouveau jeu) : `raceroom.py` (R3ESource), structures générées depuis l'API officielle (`vendor/r3e/r3e.h`,
   domaine public, `tools/r3e_gen.py`), noms des voitures / catégories (`r3e_names.json`). Choix du jeu « RaceRoom »
   (lancement Steam 211500). Pas de menu des stands ni de météo. À vérifier au 1er essai : sens gauche/droite du spotter

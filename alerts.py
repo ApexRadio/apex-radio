@@ -126,6 +126,15 @@ class Spotter:
         if not m or not self.enabled or getattr(self, "session", "") == "qualif":
             return  # en qualif tu es seul en piste : pas de spotter
         now = time.monotonic()
+        if "lr" in m:  # iRacing dit directement s'il y a une voiture à gauche / à droite
+            lr = m["lr"]
+            if m.get("speed", 99) < 8:
+                self._set(False, False, now, quiet=True)
+                return
+            left, right = lr in (2, 4, 5), lr in (3, 4, 6)
+            self.two = "left" if lr == 5 else "right" if lr == 6 else None
+            self._sides(left, right, now)
+            return
         x, z = m["me"]
         self.hist.append((now, x, z))
         # 0,35 s d'historique pour connaître ta direction ; si les lectures arrivent espacées (PC chargé),
@@ -155,6 +164,9 @@ class Spotter:
                     left = True
                 else:
                     right = True
+        self._sides(left, right, now)
+
+    def _sides(self, left: bool, right: bool, now: float) -> None:
         for side, here in (("left", left), ("right", right)):
             if here:
                 self.last_seen[side] = now
@@ -170,6 +182,9 @@ class Spotter:
 
     def _set(self, left: bool, right: bool, now: float, quiet: bool = False) -> None:
         state = "both" if left and right else "left" if left else "right" if right else "clear"
+        two = getattr(self, "two", None)
+        if two and state == two:
+            state += "2"  # iRacing : deux voitures du même côté
         pend = getattr(self, "clear_at", None)
         if pend is not None:
             if quiet or state != "clear":
@@ -196,6 +211,8 @@ class Spotter:
                 "left": L("À gauche !", "Car left!"),
                 "right": L("À droite !", "Car right!"),
                 "clear": L("C'est libre !", "Clear."),
+                "left2": L("Deux à gauche !", "Two cars left!"),
+                "right2": L("Deux à droite !", "Two cars right!"),
             }[state]
             # pas deux fois la même annonce en quelques secondes ; « dégagé » seulement après une vraie annonce
             if now - self.last_said.get(state, -99) >= self.SAME_SIDE_GAP and (state != "clear" or self.state != "clear"):
@@ -1770,6 +1787,159 @@ class Weather:
         return out[:4]
 
 
+# ======================================================================= neutralisations (iRacing)
+class Caution:
+    """Neutralisation (caution NASCAR, FCY) en course : un point stratégie automatique.
+    Stands ouverts ou non (si le jeu le dit), essence jusqu'à l'arrivée, tours restants, puis combien rentrent."""
+
+    def __init__(self) -> None:
+        self.on = False
+
+    def update(self, s, plan, say) -> None:
+        if s.session != "course" or not s.on_track or s.done:
+            self.on = False
+            return
+        now = time.monotonic()
+        if s.pit_state == 3:  # arrêt au stand : nouveaux pneus
+            self.stint_lap = s.laps_done
+        if s.game_phase != 6:
+            if self.on and now - getattr(self, "green_t", now) > 20:  # vraie fin (pas un battement du drapeau)
+                self.on = False
+            self.green_t = getattr(self, "green_t", now) if self.on else now
+            if not self.on:
+                return
+            return
+        self.green_t = now
+        if not self.on:
+            self.on, self.t, self.said, self.open_t, self.counted = True, now, False, None, False
+            self.open_said = False
+        if not self.said and now - self.t > 4:
+            self.said = True
+            parts = [L("Caution, on fait le point.", "Caution, here's the picture.")]
+            if s.pits_open is not None:
+                parts.append(
+                    L("Stands ouverts.", "Pits are open.") if s.pits_open else L("Stands fermés pour l'instant.", "Pits closed for now.")
+                )
+                self.open_said = bool(s.pits_open)
+            parts.append(self._fuel(s, plan))
+            parts.append(self._tyres(s, plan))
+            if plan.laps_to_finish:
+                n = math.ceil(plan.laps_to_finish)
+                parts.append(L(f"Il reste environ {n} tour{'s' if n > 1 else ''}.", f"About {n} lap{'s' if n > 1 else ''} to go."))
+            say(None, " ".join(x for x in parts if x))
+            return
+        if self.said and s.pits_open and self.open_t is None:
+            self.open_t = now
+            if not self.open_said:
+                say(None, L("Les stands sont ouverts. ", "Pits are open. ") + self._fuel(s, plan))
+        if self.open_t and not self.counted and now - self.open_t > 25:
+            self.counted = True
+            n = sum(1 for c in s.cars if c.get("pits") and not c.get("me"))
+            if n:
+                say(
+                    None,
+                    L(
+                        f"{n} voiture{'s' if n > 1 else ''} au stand pendant la caution.",
+                        f"{n} car{'s' if n > 1 else ''} pitting under the caution.",
+                    ),
+                )
+
+    def _tyres(self, s, plan) -> str:
+        """Âge des pneus (tours depuis le dernier arrêt) et règle simple : essence OK + pneus de plus de 10 tours
+        + encore de la course = pneus neufs possibles."""
+        age = s.laps_done - getattr(self, "stint_lap", 0)
+        if age < 3:
+            return ""
+        txt = L(f"Tes pneus ont {age} tours.", f"Your tyres have {age} laps.")
+        fuel_ok = plan.ready and plan.stops_needed == 0
+        if fuel_ok and age >= 10 and (plan.laps_to_finish or 0) > 10:
+            txt += L(
+                " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
+                " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
+            )
+        elif fuel_ok:
+            txt += L(" Reste dehors.", " Stay out.")
+        return txt
+
+    @staticmethod
+    def _fuel(s, plan) -> str:
+        if not plan.ready:
+            return ""
+        if plan.stops_needed == 0:
+            return L("L'essence suffit jusqu'à l'arrivée.", "Fuel is good to the end.")
+        if plan.fuel_to_add:
+            litres = math.ceil(plan.fuel_to_add)
+            if s.pits_open:
+                return L(
+                    f"Il te faut {litres} litres pour finir : c'est le moment de rentrer.",
+                    f"You need {litres} litres to finish: this is the time to pit.",
+                )
+            return L(
+                f"Il te faudra {litres} litres pour finir, prépare-toi à rentrer.",
+                f"You'll need {litres} litres to finish, get ready to pit.",
+            )
+        return ""
+
+
+class PaceCar:
+    """Départ et cautions derrière la pace car (iRacing) : file et voiture à suivre, free pass, wave-around,
+    pace car qui rentre, vert."""
+
+    def __init__(self) -> None:
+        self.last = None
+        self.cand = None
+        self.flags = 0
+        self.otg = False
+        self.phase = None
+
+    def update(self, s, say) -> None:
+        if s.session != "course" or not s.on_track or s.done:
+            self.last, self.phase = None, s.game_phase
+            return
+        now = time.monotonic()
+        p = s.pace if s.game_phase in (4, 6) else None
+        if p:
+            key = (p["line"], p["follow"])
+            if key != self.last:
+                if self.cand != key:
+                    self.cand, self.cand_t = key, now
+                elif now - self.cand_t > 2.0:  # stable 2 s : on annonce
+                    self.last = key
+                    print(f"  Pace car : rang {p['row']} file {p['line']} derrière {p['follow']} (drapeaux {p['flags']})")
+                    side = L("intérieure", "inside") if p["line"] == 0 else L("extérieure", "outside")
+                    who = L("la pace car", "the pace car") if p["follow"] == "pace" else L(f"la {p['follow']}", f"the number {p['follow']}")
+                    say(None, L(f"File {side}, derrière {who}.", f"{side.capitalize()} line, behind {who}."))
+            new = p["flags"] & ~self.flags
+            if new & 0x02:
+                say(None, L("Tu as le free pass : tu récupères ton tour.", "You got the free pass: you get your lap back."), urgent=True)
+            if new & 0x04:
+                say(
+                    None,
+                    L(
+                        "Wave around : tu passes la pace car et tu repars en fin de file.",
+                        "Wave around: go past the pace car and join the end of the line.",
+                    ),
+                    urgent=True,
+                )
+            if new & 0x01:
+                say(None, L("Tu pars en fin de file.", "You start at the end of the line."))
+            self.flags = p["flags"]
+        else:
+            self.flags = 0
+        if s.one_to_green and not self.otg and s.game_phase in (4, 6):
+            say(
+                None,
+                L("La pace car rentre à la fin de ce tour, prépare la relance.", "Pace car is in this lap, get ready for the restart."),
+            )
+        self.otg = s.one_to_green
+        if self.phase == 4 and s.game_phase == 5:  # départ donné
+            say(None, L("Vert, vert, vert ! C'est parti !", "Green, green, green! Go!"), urgent=True)
+            self.last = None
+        if s.game_phase == 5:
+            self.last = None
+        self.phase = s.game_phase
+
+
 # ======================================================================= 13. voie des stands
 class PitLane:
     """Limiteur oublié à l'entrée des stands, et trafic qui arrive quand tu ressors.
@@ -1816,8 +1986,25 @@ class PitLane:
             return
         if s.speed < 1.0:
             self.stopped = True
-        # 1) limiteur
-        if not self.stopped and s.limiter is False and s.speed > self.LIMIT:
+        # 1) vitesse : limite réelle du circuit si le jeu la donne (iRacing), sinon le limiteur
+        lim = getattr(s, "pit_limit", None)
+        if lim:
+            dt = now - self.t_in
+            if s.speed > lim + 0.8 and dt > 1.5:  # ~3 km/h de marge, et le temps de finir de freiner
+                if not self.lim1:
+                    self.lim1 = True
+                    say(
+                        None,
+                        L(
+                            f"Trop vite dans les stands ! Limite {round(lim * 3.6)} kilomètres heure.",
+                            f"Too fast in the pit lane! Limit {round(lim * 3.6)} k p h.",
+                        ),
+                        urgent=True,
+                    )
+                elif dt > 5.0 and not self.lim2 and s.speed > lim + 1.5:
+                    self.lim2 = True
+                    say(None, L("Toujours trop vite, tu vas prendre une pénalité !", "Still too fast, you'll get a penalty!"), urgent=True)
+        elif not self.stopped and s.limiter is False and s.speed > self.LIMIT:
             dt = now - self.t_in
             if dt > 1.0 and not self.lim1:
                 self.lim1 = True

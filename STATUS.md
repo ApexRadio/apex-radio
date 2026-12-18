@@ -3,6 +3,9 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 18/12/2026
+- **1.5.6 PUBLIÉE le 18/12 vers 16h15** (release v1.5.6, ApexRadio-Setup-1.5.6.exe, annonce Discord partie). Le module
+  rF2 a été compilé dans l'installateur (256 512 octets dans build/app/plugins/rf2). Reste : mise à jour OverTake.gg
+  (texte à valider par Laurent), paquet Microsoft Store si Laurent le veut.
 - Volume de la radio : la barre descend à 0,1 (avant 0,6) pour un joueur aux oreilles sensibles. Sous 0,6 le son
   de radio reste le même, juste plus bas, clics de micro compris (`voice.quiet_gain`) ; aussi sans effet radio
   (`_quieter`, avant le volume ne jouait pas du tout sans l'effet). Au-dessus de 0,6 rien ne change. `tests/test_volume_bas.py`.

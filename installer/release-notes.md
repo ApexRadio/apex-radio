@@ -2,34 +2,34 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.5
+## 🆕 1.5.6
 🇫🇷
-- **Retour de force** : Apex ne bloque plus le volant, le jeu garde tout son retour de force (merci au joueur qui l'a signalé).
-- **Fuel ratio (Hypercars, GT3)** : Apex calcule le bon ratio et le règle au stand (0,2 à 0,5 tour de marge sur un plein). Demande-lui « quel est mon ratio ? ».
-- **Ratio à la voix** : « mets le ratio à 0,96 et 100 % de VE ».
-- **Stratégie à la voix** : « on économise », « on pousse », « on fait 2 arrêts », « stratégie automatique ».
-- **Un arrêt de moins** : si une petite économie suffit, Apex vise un arrêt de moins.
-- **Trafic** : demande « il y a du trafic ? ».
-- **Mode Pitwall** : écran d'ingénieur pour un 2e écran ou une tablette (ta voiture, la carte, le classement détaillé de tous les concurrents).
-- **Overlay Radar** : les voitures autour de toi, vues de dessus.
-- **Page ❓ AIDE** : tout ce que tu peux demander à Apex, avec des exemples.
-- **Voix** : effet radio réglable, nouvelles voix anglaises Michael et Emma.
-- **Records par voiture** : la référence, c'est ton meilleur tour avec CETTE voiture.
-- **Voiture arrêtée** : « dans 2 virages devant toi », et seulement quand elle est proche.
-- **Menu des stands plus fiable** : plus de pneus pluie non demandés, « annule le changement des pneus », « mets-moi le plein en EV »…
-- **Relais** : pilote et train de pneus par relais, relais à allonger à la souris.
-- **Atelier setup** : conseils sur les amortisseurs rapides et les butées.
+- **3 nouveaux jeux** : RaceRoom, Assetto Corsa Competizione (classement complet avec les noms des pilotes) et rFactor 2 (Apex installe tout seul ce qu'il faut dans le jeu).
+- **Spotter** : au choix la voix ou des bips (Réglages → Annonces). Il dit aussi « libre » une seule fois quand plusieurs voitures passent, et plus après un dépassement rapide.
+- **Overlays** : nouveau look, nouveau bloc Inputs avec, en pointillés, les courbes du pilote avec qui tu te compares. Carte avec les secteurs et le secteur sous drapeau jaune. Radar avec le sens des voitures sur AMS2 et des flèches sur AC EVO. Adresses prêtes à coller dans OBS.
+- **Débrief : section Pneus** : usure, températures, pressions et freins de chaque roue, tour par tour, et l'usure par tour de chaque relais.
+- **Conseils de pilotage** dits juste avant le virage concerné (« Prochain virage : … »), en essais, avec des phrases plus variées.
+- **« Je perds l'avant / l'arrière », « tu vois du sous-virage ? »** : Apex te dit si ça vient du pilotage ou du réglage, avec ce qu'il a mesuré, et quoi faire.
+- **Relais** : préparation en 3 étapes, indisponibilités des pilotes en cliquant sur une grille, heure de départ en UTC (Race Control) convertie toute seule.
+- **Atelier setup** : enregistre les conseils dans un autre fichier, et garde de côté ceux que tu n'appliques pas pour les tester plus tard.
+- **Volume** : la radio peut descendre beaucoup plus bas (oreilles sensibles).
+- **Mieux compris à la voix** (par exemple « essence » n'est plus pris pour « défense »). Crevaison annoncée une seule fois par roue. Comparer : un tour importé s'affiche bien à côté du tien.
+- 🗺️ **Et ensuite ?** Un mode découverte où Apex te fait découvrir ses fonctions à la voix, iRacing, des dialogues plus naturels… La feuille de route complète arrive bientôt.
+- 💜 Les membres **Patreon** (Pit Wall et Écurie) testent les nouveautés en avant-première, et d'autres avantages arrivent pour eux : nouvelles personnalités d'ingé, voix en plus, analyse de leurs courses… → https://www.patreon.com/lolotuner
 
 🇬🇧
-- **Force feedback**: Apex no longer locks your wheel, the game keeps its full force feedback.
-- **Fuel ratio (Hypercars, GT3)**: Apex works out the right ratio and sets it at the stop. Ask "what's my ratio?".
-- **Ratio by voice**: "set the ratio to 0.96 and 100% energy".
-- **Strategy by voice**: "let's save fuel", "push", "two stops", "automatic strategy".
-- **One stop fewer** when a small fuel saving is enough.
-- **Traffic**: ask "any traffic?".
-- **Pitwall mode**: engineer screen for a 2nd screen or tablet, with detailed standings for every car.
-- **Radar overlay**, **❓ HELP page**, radio effect option, new English voices Michael and Emma.
-- **Records per car**, stopped cars called only when close, more reliable pit menu, stints per driver and tyre set, setup tips for fast dampers and bump stops.
+- **3 new games**: RaceRoom, Assetto Corsa Competizione (full standings with driver names) and rFactor 2 (Apex sets up the game by itself).
+- **Spotter**: voice or beeps (Settings → Calls). "Clear" said only once when several cars pass, and no longer after a quick overtake.
+- **Overlays**: new look, new Inputs block with the compared driver's traces dotted. Map with sectors and the yellow-flag sector. Radar with car direction on AMS2 and arrows on AC EVO. Addresses ready for OBS.
+- **Debrief: Tyres section**: wear, temperatures, pressures and brakes per wheel, lap by lap, plus wear per lap for each stint.
+- **Driving tips** given just before the corner ("Next corner: …"), in practice, with more varied wording.
+- **"I'm losing the front / rear", "do you see understeer?"**: Apex tells you whether it's driving or setup, with what it measured, and what to do.
+- **Stints**: 3-step planning, driver availability on a clickable grid, UTC start time (Race Control) converted for you.
+- **Setup workshop**: save the tips to another file, and keep the ones you skip to try later.
+- **Volume**: the radio can go much quieter.
+- **Better voice understanding.** Puncture called once per wheel. Compare: an imported lap now shows next to yours.
+- 🗺️ **What's next?** A discovery mode where Apex shows you its features by voice, iRacing, more natural conversations… The full roadmap is coming soon.
+- 💜 **Patreon** members (Pit Wall and Écurie) test new features first, and more perks are coming for them: new engineer personalities, extra voices, race analysis… → https://www.patreon.com/lolotuner
 
 ## 1.4.5
 🇫🇷

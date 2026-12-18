@@ -1,5 +1,15 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.6
+- 🇫🇷 **3 nouveaux jeux** : RaceRoom (`raceroom.py`), ACC (`acc.py`, classement par l'API broadcasting) et rFactor 2 (`rf2.py`, module de The Iron Wolf compilé dans l'installateur et installé tout seul).
+- 🇬🇧 **3 new games**: RaceRoom, ACC (standings through the broadcasting API) and rFactor 2 (The Iron Wolf's plugin, built by the installer and set up automatically).
+- 🇫🇷 **Spotter en bips** au choix, « libre » une seule fois et plus après un dépassement rapide. **Overlays** : nouveau look, bloc Inputs + tour de référence en pointillés, carte avec secteurs jaunes, radar AMS2 / AC EVO, adresses OBS.
+- 🇬🇧 **Beep spotter** option, fewer "clear" calls. **Overlays**: new look, Inputs block with dotted reference lap, yellow sectors on the map, AMS2 / AC EVO radar, OBS addresses.
+- 🇫🇷 **Débrief : section Pneus** (usure, températures, pressions, freins par tour et par relais). **Conseils de pilotage** dits juste avant le virage, plus variés. « Je perds l'avant / l'arrière ».
+- 🇬🇧 **Debrief: Tyres section** (wear, temperatures, pressures, brakes per lap and stint). **Driving tips** just before the corner, more varied. "I'm losing the front / rear".
+- 🇫🇷 **Relais** en 3 étapes, grille d'indisponibilités, heure UTC. **Atelier setup** : autre fichier, conseils mis de côté. **Volume** jusqu'à 0,1. Phrases mal entendues, crevaison une fois par roue, Comparer corrigé.
+- 🇬🇧 **Stints** in 3 steps, availability grid, UTC time. **Setup workshop**: another file, parked tips. **Volume** down to 0.1. Misheard phrases, puncture once per wheel, Compare fixed.
+
 ## 1.5.5
 - 🇫🇷 **Retour de force** : les boutons du volant sont lus en mode partagé (Raw Input) ; avant, SDL prenait le volant en accès exclusif et le jeu pouvait perdre le retour de force.
 - 🇬🇧 **Force feedback**: wheel buttons are read in shared mode (Raw Input); SDL used to lock the wheel exclusively.

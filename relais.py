@@ -1277,6 +1277,14 @@ def page() -> str:
             "add": ("+ Ajouter un pilote", "+ Add a driver"),
             "save": ("ENREGISTRER", "SAVE"),
             "saved": ("Enregistré ✓", "Saved ✓"),
+            "saved_plan": (
+                "Enregistré ✓ Le plan des relais plus bas est à jour.",
+                "Saved ✓ The stint plan below is up to date.",
+            ),
+            "saved_off": (
+                "Pas encore activé : coche « Activer » ci-dessus pour qu'Apex suive ce plan pendant la course.",
+                "Not active yet: tick the box above so Apex follows this plan during the race.",
+            ),
             "new": ("Nouvelle course", "New race"),
             "races": ("Mes courses", "My races"),
             "races_none": ("— aucune course gardée —", "— no saved race —"),
@@ -1825,7 +1833,10 @@ $("save").onclick = async () => {{
   const c0 = lastD ? lastD.cfg : null;
   if (c0 && c0.mode === cfg.mode && c0.tanks === cfg.tanks && c0.stint_min === cfg.stint_min) Object.assign(cfg, lens());
   draw(await (await fetch("/api/relais", {{ method: "POST", body: JSON.stringify(cfg) }})).json(), true);
-  $("ok").textContent = T.saved; setTimeout(() => $("ok").textContent = "", 2500);
+  // retour clair (18/12, Laurent : « ça marque enregistré mais rien ne se passe ») : où voir le résultat,
+  // et rappel si le mode relais n'est pas activé pour la course
+  $("ok").innerHTML = T.saved_plan + (cfg.on ? "" : `<br><span style="color:#FFB020">⚠ ${{T.saved_off}}</span>`);
+  clearTimeout(window._okT); window._okT = setTimeout(() => $("ok").textContent = "", cfg.on ? 4000 : 12000);
 }};
 // Nouvelle course : on efface nom, date, heure et indisponibilités (on garde les pilotes et les réglages de relais)
 let armNew = null;

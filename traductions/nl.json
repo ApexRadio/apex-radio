@@ -5902,597 +5902,609 @@
    "texte": "Opgeslagen ✓"
   },
   {
+   "fr": "Enregistré ✓ Le plan des relais plus bas est à jour.",
+   "en": "Saved ✓ The stint plan below is up to date.",
+   "ou": "relais.py:1280",
+   "texte": "Opgeslagen ✓ Het stintplan hieronder is bijgewerkt."
+  },
+  {
+   "fr": "Pas encore activé : coche « Activer » ci-dessus pour qu'Apex suive ce plan pendant la course.",
+   "en": "Not active yet: tick the box above so Apex follows this plan during the race.",
+   "ou": "relais.py:1284",
+   "texte": "Nog niet actief: vink hierboven „Activeren” aan zodat Apex dit plan in de race volgt."
+  },
+  {
    "fr": "Nouvelle course",
    "en": "New race",
-   "ou": "relais.py:1280",
+   "ou": "relais.py:1288",
    "texte": "Nieuwe race"
   },
   {
    "fr": "Mes courses",
    "en": "My races",
-   "ou": "relais.py:1281",
+   "ou": "relais.py:1289",
    "texte": "Mijn races"
   },
   {
    "fr": "— aucune course gardée —",
    "en": "— no saved race —",
-   "ou": "relais.py:1282",
+   "ou": "relais.py:1290",
    "texte": "— geen opgeslagen race —"
   },
   {
    "fr": "— choisir une course —",
    "en": "— pick a race —",
-   "ou": "relais.py:1283",
+   "ou": "relais.py:1291",
    "texte": "— kies een race —"
   },
   {
    "fr": "📤 Envoyer la course à l'équipe",
    "en": "📤 Send the race to the team",
-   "ou": "relais.py:1284",
+   "ou": "relais.py:1292",
    "texte": "📤 Race naar het team sturen"
   },
   {
    "fr": "📥 Importer une course",
    "en": "📥 Import a race",
-   "ou": "relais.py:1285",
+   "ou": "relais.py:1293",
    "texte": "📥 Race importeren"
   },
   {
    "fr": "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
    "en": "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
-   "ou": "relais.py:1286",
+   "ou": "relais.py:1294",
    "texte": "✓ Bestand gekopieerd: plak het (Ctrl+V) in het teamkanaal op Discord. Je teamgenoten slepen het naar hun Stints-pagina."
   },
   {
    "fr": "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
    "en": "✓ File created (folder opened): send it to your team on Discord.",
-   "ou": "relais.py:1290",
+   "ou": "relais.py:1298",
    "texte": "✓ Bestand gemaakt (map geopend): stuur het naar je team op Discord."
   },
   {
    "fr": "✓ Course importée et activée pour la prochaine course.",
    "en": "✓ Race imported and set for the next race.",
-   "ou": "relais.py:1294",
+   "ou": "relais.py:1302",
    "texte": "✓ Race geïmporteerd en geactiveerd voor de volgende race."
   },
   {
    "fr": "Ce fichier n'est pas une course Apex Radio (.apexrace).",
    "en": "This file isn't an Apex Radio race (.apexrace).",
-   "ou": "relais.py:1295",
+   "ou": "relais.py:1303",
    "texte": "Dit bestand is geen Apex Radio-race (.apexrace)."
   },
   {
    "fr": "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
    "en": "Tip: drop a teammate's .apexrace file here.",
-   "ou": "relais.py:1296",
+   "ou": "relais.py:1304",
    "texte": "Tip: sleep hier het .apexrace-bestand van een teamgenoot naartoe."
   },
   {
    "fr": "Garder cette course",
    "en": "Keep this race",
-   "ou": "relais.py:1300",
+   "ou": "relais.py:1308",
    "texte": "Deze race bewaren"
   },
   {
    "fr": "Course gardée ✓",
    "en": "Race kept ✓",
-   "ou": "relais.py:1301",
+   "ou": "relais.py:1309",
    "texte": "Race bewaard ✓"
   },
   {
    "fr": "Supprimer",
    "en": "Delete",
-   "ou": "relais.py:1302",
+   "ou": "relais.py:1310",
    "texte": "Verwijderen"
   },
   {
    "fr": "Sûr ?",
    "en": "Sure?",
-   "ou": "relais.py:1303",
+   "ou": "relais.py:1311",
    "texte": "Zeker?"
   },
   {
    "fr": "Sûr ? Re-clique pour effacer",
    "en": "Sure? Click again to clear",
-   "ou": "relais.py:1304",
+   "ou": "relais.py:1312",
    "texte": "Zeker? Klik nog eens om te wissen"
   },
   {
    "fr": "Le plan",
    "en": "The plan",
-   "ou": "relais.py:1305",
+   "ou": "relais.py:1313",
    "texte": "Het plan"
   },
   {
    "fr": "Pilote",
    "en": "Driver",
-   "ou": "relais.py:1307",
+   "ou": "relais.py:1315",
    "texte": "Coureur"
   },
   {
    "fr": "Début",
    "en": "Start",
-   "ou": "relais.py:1308",
+   "ou": "relais.py:1316",
    "texte": "Begin"
   },
   {
    "fr": "Fin",
    "en": "End",
-   "ou": "relais.py:1309",
+   "ou": "relais.py:1317",
    "texte": "Einde"
   },
   {
    "fr": "Durée",
    "en": "Length",
-   "ou": "relais.py:1310",
+   "ou": "relais.py:1318",
    "texte": "Duur"
   },
   {
    "fr": "En course",
    "en": "Live",
-   "ou": "relais.py:1311",
+   "ou": "relais.py:1319",
    "texte": "Live"
   },
   {
    "fr": "MUR DES STANDS",
    "en": "PIT WALL",
-   "ou": "relais.py:1312",
+   "ou": "relais.py:1320",
    "texte": "PITMUUR"
   },
   {
    "fr": "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
    "en": "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
-   "ou": "relais.py:1313",
+   "ou": "relais.py:1321",
    "texte": "Wachten op de race: de pitmuur gaat aan zodra jullie teamauto in de race rijdt (jij of een teamgenoot)."
   },
   {
    "fr": "AU VOLANT",
    "en": "DRIVING",
-   "ou": "relais.py:1317",
+   "ou": "relais.py:1325",
    "texte": "AAN HET STUUR"
   },
   {
    "fr": "AUX STANDS",
    "en": "IN THE PITS",
-   "ou": "relais.py:1318",
+   "ou": "relais.py:1326",
    "texte": "IN DE PITS"
   },
   {
    "fr": "PROCHAIN PILOTE",
    "en": "NEXT DRIVER",
-   "ou": "relais.py:1319",
+   "ou": "relais.py:1327",
    "texte": "VOLGENDE COUREUR"
   },
   {
    "fr": "dans",
    "en": "in",
-   "ou": "relais.py:1320",
+   "ou": "relais.py:1328",
    "texte": "over"
   },
   {
    "fr": "vers",
    "en": "around",
-   "ou": "relais.py:1321",
+   "ou": "relais.py:1329",
    "texte": "rond"
   },
   {
    "fr": "Restant",
    "en": "Left",
-   "ou": "relais.py:1323",
+   "ou": "relais.py:1331",
    "texte": "Resterend"
   },
   {
    "fr": "Arrêts",
    "en": "Stops",
-   "ou": "relais.py:1325",
+   "ou": "relais.py:1333",
    "texte": "Stops"
   },
   {
    "fr": "Dernier tour",
    "en": "Last lap",
-   "ou": "relais.py:1326",
+   "ou": "relais.py:1334",
    "texte": "Laatste ronde"
   },
   {
    "fr": "Meilleur",
    "en": "Best",
-   "ou": "relais.py:1327",
+   "ou": "relais.py:1335",
    "texte": "Beste"
   },
   {
    "fr": "DEVANT",
    "en": "AHEAD",
-   "ou": "relais.py:1328",
+   "ou": "relais.py:1336",
    "texte": "VOOR JE"
   },
   {
    "fr": "DERRIÈRE",
    "en": "BEHIND",
-   "ou": "relais.py:1329",
+   "ou": "relais.py:1337",
    "texte": "ACHTER JE"
   },
   {
    "fr": "en",
    "en": "in",
-   "ou": "relais.py:1330",
+   "ou": "relais.py:1338",
    "texte": "in"
   },
   {
    "fr": "toi",
    "en": "you",
-   "ou": "relais.py:1331",
+   "ou": "relais.py:1339",
    "texte": "jij"
   },
   {
    "fr": "au volant depuis",
    "en": "driving for",
-   "ou": "relais.py:1332",
+   "ou": "relais.py:1340",
    "texte": "aan het stuur sinds"
   },
   {
    "fr": "Énergie",
    "en": "Energy",
-   "ou": "relais.py:1334",
+   "ou": "relais.py:1342",
    "texte": "Energie"
   },
   {
    "fr": "pénalité",
    "en": "penalty",
-   "ou": "relais.py:1335",
+   "ou": "relais.py:1343",
    "texte": "straf"
   },
   {
    "fr": "CIRCUIT",
    "en": "TRACK",
-   "ou": "relais.py:1336",
+   "ou": "relais.py:1344",
    "texte": "CIRCUIT"
   },
   {
    "fr": "TOURS DU RELAIS",
    "en": "STINT LAPS",
-   "ou": "relais.py:1337",
+   "ou": "relais.py:1345",
    "texte": "RONDES VAN DE STINT"
   },
   {
    "fr": "MÉTÉO",
    "en": "WEATHER",
-   "ou": "relais.py:1338",
+   "ou": "relais.py:1346",
    "texte": "WEER"
   },
   {
    "fr": "Piste",
    "en": "Track",
-   "ou": "relais.py:1340",
+   "ou": "relais.py:1348",
    "texte": "Baan"
   },
   {
    "fr": "Pluie",
    "en": "Rain",
-   "ou": "relais.py:1341",
+   "ou": "relais.py:1349",
    "texte": "Regen"
   },
   {
    "fr": "Piste mouillée",
    "en": "Wet track",
-   "ou": "relais.py:1342",
+   "ou": "relais.py:1350",
    "texte": "Natheid van de baan"
   },
   {
    "fr": "VOITURE",
    "en": "CAR",
-   "ou": "relais.py:1343",
+   "ou": "relais.py:1351",
    "texte": "AUTO"
   },
   {
    "fr": "Le tracé s'affichera après un tour.",
    "en": "The track will show after one lap.",
-   "ou": "relais.py:1344",
+   "ou": "relais.py:1352",
    "texte": "Het circuit verschijnt na een ronde."
   },
   {
    "fr": "Les tours s'afficheront ici.",
    "en": "Laps will show here.",
-   "ou": "relais.py:1345",
+   "ou": "relais.py:1353",
    "texte": "De rondes verschijnen hier."
   },
   {
    "fr": "sèche",
    "en": "dry",
-   "ou": "relais.py:1346",
+   "ou": "relais.py:1354",
    "texte": "droog"
   },
   {
    "fr": "maintenant",
    "en": "now",
-   "ou": "relais.py:1347",
+   "ou": "relais.py:1355",
    "texte": "nu"
   },
   {
    "fr": "Préparer la course",
    "en": "Set up the race",
-   "ou": "relais.py:1348",
+   "ou": "relais.py:1356",
    "texte": "Race voorbereiden"
   },
   {
    "fr": "Un plein dure environ",
    "en": "A full tank lasts about",
-   "ou": "relais.py:1349",
+   "ou": "relais.py:1357",
    "texte": "Een tank gaat ongeveer mee"
   },
   {
    "fr": "Durée d'un plein",
    "en": "One tank lasts",
-   "ou": "relais.py:1350",
+   "ou": "relais.py:1358",
    "texte": "Duur van een tank"
   },
   {
    "fr": "auto",
    "en": "auto",
-   "ou": "relais.py:1351",
+   "ou": "relais.py:1359",
    "texte": "auto"
   },
   {
    "fr": "Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
    "en": "Leave empty: Apex measures it while driving and remembers it for this track.",
-   "ou": "relais.py:1352",
+   "ou": "relais.py:1360",
    "texte": "Leeg laten: Apex meet het tijdens het rijden en onthoudt het voor dit circuit."
   },
   {
    "fr": "(tapée à la main)",
    "en": "(typed by you)",
-   "ou": "relais.py:1356",
+   "ou": "relais.py:1364",
    "texte": "(handmatig ingevuld)"
   },
   {
    "fr": "(mesurée en roulant)",
    "en": "(measured on track)",
-   "ou": "relais.py:1357",
+   "ou": "relais.py:1365",
    "texte": "(gemeten tijdens het rijden)"
   },
   {
    "fr": "(retenue de ta dernière séance)",
    "en": "(remembered from your last session)",
-   "ou": "relais.py:1358",
+   "ou": "relais.py:1366",
    "texte": "(onthouden van je laatste sessie)"
   },
   {
    "fr": "Prénom (comme dans le jeu, si possible)",
    "en": "Name (as in the game, if possible)",
-   "ou": "relais.py:1360",
+   "ou": "relais.py:1368",
    "texte": "Voornaam (zoals in de game, als het kan)"
   },
   {
    "fr": "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
    "en": "Tip: write the names as in the game, Apex will recognise who is driving.",
-   "ou": "relais.py:1361",
+   "ou": "relais.py:1369",
    "texte": "Tip: schrijf de namen zoals in de game, dan herkent Apex wie er rijdt."
   },
   {
    "fr": "Nom de la course",
    "en": "Race name",
-   "ou": "relais.py:1365",
+   "ou": "relais.py:1373",
    "texte": "Naam van de race"
   },
   {
    "fr": "ex. 6h de Spa",
    "en": "e.g. Spa 6 Hours",
-   "ou": "relais.py:1366",
+   "ou": "relais.py:1374",
    "texte": "bv. 6 uur van Spa"
   },
   {
    "fr": "Date",
    "en": "Date",
-   "ou": "relais.py:1367",
+   "ou": "relais.py:1375",
    "texte": "Datum"
   },
   {
    "fr": "Heure de début de l'épreuve",
    "en": "Event start time",
-   "ou": "relais.py:1368",
+   "ou": "relais.py:1376",
    "texte": "Begintijd van het evenement"
   },
   {
    "fr": "Avant la course",
    "en": "Before the race",
-   "ou": "relais.py:1369",
+   "ou": "relais.py:1377",
    "texte": "Voor de race"
   },
   {
    "fr": "essais",
    "en": "practice",
-   "ou": "relais.py:1370",
+   "ou": "relais.py:1378",
    "texte": "training"
   },
   {
    "fr": "qualif",
    "en": "qualifying",
-   "ou": "relais.py:1371",
+   "ou": "relais.py:1379",
    "texte": "qualif"
   },
   {
    "fr": "attente / grille",
    "en": "wait / grid",
-   "ou": "relais.py:1372",
+   "ou": "relais.py:1380",
    "texte": "wachten / grid"
   },
   {
    "fr": "Feu vert prévu vers",
    "en": "Green light expected around",
-   "ou": "relais.py:1373",
+   "ou": "relais.py:1381",
    "texte": "Groen licht verwacht rond"
   },
   {
    "fr": "Frise",
    "en": "Timeline",
-   "ou": "relais.py:1374",
+   "ou": "relais.py:1382",
    "texte": "Tijdlijn"
   },
   {
    "fr": "Fais glisser la fin d'un relais (la poignée blanche) pour l'allonger ou le raccourcir : Apex s'y tiendra en course.",
    "en": "Drag the end of a stint (the white handle) to make it longer or shorter: Apex will stick to it in the race.",
-   "ou": "relais.py:1375",
+   "ou": "relais.py:1383",
    "texte": "Sleep het einde van een stint (het witte handvat) om hem langer of korter te maken: Apex houdt zich eraan in de race."
   },
   {
    "fr": "Remettre des relais égaux",
    "en": "Make all stints equal",
-   "ou": "relais.py:1379",
+   "ou": "relais.py:1387",
    "texte": "Alle stints even lang maken"
   },
   {
    "fr": "plein(s)",
    "en": "tank(s)",
-   "ou": "relais.py:1380",
+   "ou": "relais.py:1388",
    "texte": "tank(s)"
   },
   {
    "fr": "Choisis le pilote de chaque relais dans le tableau (✋ = choisi à la main), par exemple pour faire des doubles ou triples relais.",
    "en": "Pick the driver of each stint in the table (✋ = picked by hand), for example to do double or triple stints.",
-   "ou": "relais.py:1381",
+   "ou": "relais.py:1389",
    "texte": "Kies de rijder van elke stint in de tabel (✋ = met de hand gekozen), bijvoorbeeld voor dubbele of driedubbele stints."
   },
   {
    "fr": "Remettre pilotes et pneus en automatique",
    "en": "Back to automatic drivers and tyres",
-   "ou": "relais.py:1385",
+   "ou": "relais.py:1393",
    "texte": "Terug naar automatische rijders en banden"
   },
   {
    "fr": "Trains de pneus",
    "en": "Tyre sets",
-   "ou": "relais.py:1386",
+   "ou": "relais.py:1394",
    "texte": "Bandensets"
   },
   {
    "fr": "pneus",
    "en": "tyres",
-   "ou": "relais.py:1387",
+   "ou": "relais.py:1395",
    "texte": "banden"
   },
   {
    "fr": "Heure dans le jeu au départ",
    "en": "In-game time at the start",
-   "ou": "relais.py:1388",
+   "ou": "relais.py:1396",
    "texte": "Tijd in de game bij de start"
   },
   {
    "fr": "vitesse du temps",
    "en": "time speed",
-   "ou": "relais.py:1389",
+   "ou": "relais.py:1397",
    "texte": "tijdsnelheid"
   },
   {
    "fr": "Facultatif. Apex la mesure tout seul en course sur LMU. Sert à voir qui roule de nuit dans la frise.",
    "en": "Optional. Apex measures it by itself during the race in LMU. Shows who drives at night on the timeline.",
-   "ou": "relais.py:1390",
+   "ou": "relais.py:1398",
    "texte": "Optioneel. Apex meet het zelf tijdens de race in LMU. Laat in de tijdlijn zien wie 's nachts rijdt."
   },
   {
    "fr": "En jeu",
    "en": "In game",
-   "ou": "relais.py:1394",
+   "ou": "relais.py:1402",
    "texte": "In de game"
   },
   {
    "fr": "nuit en jeu",
    "en": "in-game night",
-   "ou": "relais.py:1395",
+   "ou": "relais.py:1403",
    "texte": "nacht in de game"
   },
   {
    "fr": "heure réelle",
    "en": "real time",
-   "ou": "relais.py:1396",
+   "ou": "relais.py:1404",
    "texte": "echte tijd"
   },
   {
    "fr": "📋 Partager le planning",
    "en": "📋 Share the plan",
-   "ou": "relais.py:1397",
+   "ou": "relais.py:1405",
    "texte": "📋 Planning delen"
   },
   {
    "fr": "✓ Copié ! Colle-le dans Discord (Ctrl+V)",
    "en": "✓ Copied! Paste it in Discord (Ctrl+V)",
-   "ou": "relais.py:1398",
+   "ou": "relais.py:1406",
    "texte": "✓ Gekopieerd! Plak het in Discord (Ctrl+V)"
   },
   {
    "fr": "🚀 Équipe",
    "en": "🚀 Team",
-   "ou": "relais.py:1399",
+   "ou": "relais.py:1407",
    "texte": "🚀 Team"
   },
   {
    "fr": "personne de libre",
    "en": "nobody free",
-   "ou": "relais.py:1400",
+   "ou": "relais.py:1408",
    "texte": "niemand vrij"
   },
   {
    "fr": "La course",
    "en": "The race",
-   "ou": "relais.py:1401",
+   "ou": "relais.py:1409",
    "texte": "De race"
   },
   {
    "fr": "Les pilotes et leurs indispos",
    "en": "Drivers and when they can't drive",
-   "ou": "relais.py:1402",
+   "ou": "relais.py:1410",
    "texte": "Coureurs en wanneer ze niet kunnen rijden"
   },
   {
    "fr": "Les relais",
    "en": "The stints",
-   "ou": "relais.py:1403",
+   "ou": "relais.py:1411",
    "texte": "De stints"
   },
   {
    "fr": "Réglages avancés (pneus, heure dans le jeu)",
    "en": "Advanced settings (tyres, in-game time)",
-   "ou": "relais.py:1404",
+   "ou": "relais.py:1412",
    "texte": "Geavanceerde instellingen (banden, tijd in de game)"
   },
   {
    "fr": "heure de chez moi",
    "en": "my local time",
-   "ou": "relais.py:1405",
+   "ou": "relais.py:1413",
    "texte": "mijn lokale tijd"
   },
   {
    "fr": "heure UTC (Race Control…)",
    "en": "UTC time (Race Control…)",
-   "ou": "relais.py:1406",
+   "ou": "relais.py:1414",
    "texte": "UTC-tijd (Race Control…)"
   },
   {
    "fr": "= chez toi",
    "en": "= your time",
-   "ou": "relais.py:1407",
+   "ou": "relais.py:1415",
    "texte": "= jouw tijd"
   },
   {
    "fr": "Clique (ou fais glisser) sur les cases où un pilote n'est PAS disponible : elles deviennent grises. Une case = 30 min. Apex ne lui donnera pas de relais à ces heures-là.",
    "en": "Click (or drag) the boxes when a driver is NOT available: they turn grey. One box = 30 min. Apex won't give them a stint at those times.",
-   "ou": "relais.py:1408",
+   "ou": "relais.py:1416",
    "texte": "Klik (of sleep) op de vakjes waarin een coureur NIET beschikbaar is: ze worden grijs. Eén vakje = 30 min. Apex geeft hem op die tijden geen stint."
   },
   {
    "fr": "Entre l'heure de début pour pouvoir cocher les indisponibilités des pilotes.",
    "en": "Enter the start time to mark when drivers aren't available.",
-   "ou": "relais.py:1414",
+   "ou": "relais.py:1422",
    "texte": "Vul de starttijd in om aan te geven wanneer coureurs niet beschikbaar zijn."
   },
   {
    "fr": "relais",
    "en": "stints",
-   "ou": "relais.py:1418",
+   "ou": "relais.py:1426",
    "texte": "stints"
   },
   {
    "fr": "La durée des relais s'affichera quand Apex connaîtra la durée d'un plein (quelques tours sur ce circuit, ou tape-la).",
    "en": "Stint lengths will show once Apex knows how long a tank lasts (a few laps on this track, or type it).",
-   "ou": "relais.py:1419",
+   "ou": "relais.py:1427",
    "texte": "De stintlengtes verschijnen zodra Apex weet hoe lang een volle tank meegaat (een paar ronden op dit circuit, of typ hem in)."
   },
   {
@@ -8230,172 +8242,178 @@
    "texte": "je wint {0} {1?tienden:tiende}"
   },
   {
-   "fr": "Derniers tours",
-   "en": "Last laps",
-   "ou": "ui/index.html:1008",
-   "texte": "Laatste ronden"
-  },
-  {
    "fr": "Après le premier tour complet…",
    "en": "After the first full lap…",
-   "ou": "ui/index.html:1010",
+   "ou": "ui/index.html:1001",
    "texte": "Na de eerste volledige ronde…"
   },
   {
    "fr": "SAFETY CAR / FCY",
    "en": "SAFETY CAR / FCY",
-   "ou": "ui/index.html:1021",
+   "ou": "ui/index.html:1012",
    "texte": "SAFETY CAR / FCY"
   },
   {
    "fr": "DRAPEAU BLEU",
    "en": "BLUE FLAG",
-   "ou": "ui/index.html:1022",
+   "ou": "ui/index.html:1013",
    "texte": "BLAUWE VLAG"
   },
   {
    "fr": "Tracé en cours d'apprentissage : {0} % — il sera enregistré pour la prochaine fois.",
    "en": "Learning the track layout: {0} % — it will be saved for next time.",
-   "ou": "ui/index.html:1031",
+   "ou": "ui/index.html:1022",
    "texte": "Circuitlayout leren: {0} % — wordt bewaard voor de volgende keer."
   },
   {
    "fr": "V",
    "en": "T",
-   "ou": "ui/index.html:1099",
+   "ou": "ui/index.html:1090",
    "texte": "B"
   },
   {
    "fr": "PNEUS",
    "en": "TYRES",
-   "ou": "ui/index.html:1100",
+   "ou": "ui/index.html:1091",
    "texte": "BANDEN"
   },
   {
    "fr": "Voiture équilibrée, rien de répétitif.",
    "en": "Car balanced, nothing recurring.",
-   "ou": "ui/index.html:1101",
+   "ou": "ui/index.html:1092",
    "texte": "Auto in balans, niets terugkerends."
   },
   {
    "fr": "devant / derrière",
    "en": "ahead / behind",
-   "ou": "ui/index.html:1103",
+   "ou": "ui/index.html:1094",
    "texte": "voor / achter"
   },
   {
    "fr": "· secteurs : <span class=\"good\">vert</span> tu gagnes, <span class=\"bad\">rose</span> tu perds",
    "en": "· sectors: <span class=\"good\">green</span> you gain, <span class=\"bad\">pink</span> you lose",
-   "ou": "ui/index.html:1105",
+   "ou": "ui/index.html:1096",
    "texte": "· sectoren: <span class=\"good\">groen</span> je wint, <span class=\"bad\">roze</span> je verliest"
   },
   {
    "fr": "Appli arrêtée",
    "en": "App stopped",
-   "ou": "ui/index.html:1110",
+   "ou": "ui/index.html:1101",
    "texte": "App gestopt"
   },
   {
    "fr": "Micro par défaut de Windows",
    "en": "Windows default mic",
-   "ou": "ui/index.html:1116",
+   "ou": "ui/index.html:1107",
    "texte": "Standaardmicrofoon van Windows"
   },
   {
    "fr": "(défaut)",
    "en": "(default)",
-   "ou": "ui/index.html:1117",
+   "ou": "ui/index.html:1108",
    "texte": "(standaard)"
   },
   {
    "fr": "Sortie par défaut de Windows",
    "en": "Windows default output",
-   "ou": "ui/index.html:1125",
+   "ou": "ui/index.html:1116",
    "texte": "Standaarduitvoer van Windows"
   },
   {
    "fr": "(débranchée)",
    "en": "(unplugged)",
-   "ou": "ui/index.html:1128",
+   "ou": "ui/index.html:1119",
    "texte": "(losgekoppeld)"
   },
   {
    "fr": "Oui",
    "en": "On",
-   "ou": "ui/index.html:1163",
+   "ou": "ui/index.html:1154",
    "texte": "Ja"
   },
   {
    "fr": "Non",
    "en": "Off",
-   "ou": "ui/index.html:1163",
+   "ou": "ui/index.html:1154",
    "texte": "Uit"
   },
   {
    "fr": "Rester appuyé pour parler",
    "en": "Hold to talk",
-   "ou": "ui/index.html:1165",
+   "ou": "ui/index.html:1156",
    "texte": "Ingedrukt houden om te praten"
   },
   {
    "fr": "Appuyer une fois (arrêt tout seul à la fin de la phrase)",
    "en": "Press once (stops by itself when you finish)",
-   "ou": "ui/index.html:1165",
+   "ou": "ui/index.html:1156",
    "texte": "Eén keer drukken (stopt vanzelf als je klaar bent)"
   },
   {
    "fr": "Rapide",
    "en": "Fast",
-   "ou": "ui/index.html:1167",
+   "ou": "ui/index.html:1158",
    "texte": "Snel"
   },
   {
    "fr": "Précise (plus lente)",
    "en": "Precise (slower)",
-   "ou": "ui/index.html:1167",
+   "ou": "ui/index.html:1158",
    "texte": "Nauwkeurig (trager)"
   },
   {
    "fr": "Demander (fenêtre de Steam)",
    "en": "Ask (Steam window)",
-   "ou": "ui/index.html:1170",
+   "ou": "ui/index.html:1161",
    "texte": "Vragen (Steam-venster)"
   },
   {
    "fr": "Normal (écran)",
    "en": "Normal (screen)",
-   "ou": "ui/index.html:1170",
+   "ou": "ui/index.html:1161",
    "texte": "Normaal (scherm)"
   },
   {
    "fr": "VR – SteamVR",
    "en": "VR – SteamVR",
-   "ou": "ui/index.html:1171",
+   "ou": "ui/index.html:1162",
    "texte": "VR – SteamVR"
   },
   {
    "fr": "VR – OpenXR",
    "en": "VR – OpenXR",
-   "ou": "ui/index.html:1171",
+   "ou": "ui/index.html:1162",
    "texte": "VR – OpenXR"
   },
   {
    "fr": "Sobre (juste l'info)",
    "en": "Plain (just the info)",
-   "ou": "ui/index.html:1175",
+   "ou": "ui/index.html:1166",
    "texte": "Zakelijk (alleen de info)"
   },
   {
    "fr": "Radio d'équipe",
    "en": "Team radio",
-   "ou": "ui/index.html:1175",
+   "ou": "ui/index.html:1166",
    "texte": "Teamradio"
   },
   {
    "fr": "Détendu",
    "en": "Laid-back",
-   "ou": "ui/index.html:1176",
+   "ou": "ui/index.html:1167",
    "texte": "Relaxed"
+  },
+  {
+   "fr": "Copier l'adresse",
+   "en": "Copy the address",
+   "ou": "ui/index.html:1180",
+   "texte": "Adres kopiëren"
+  },
+  {
+   "fr": "Copié ✓",
+   "en": "Copied ✓",
+   "ou": "ui/index.html:1183",
+   "texte": "Gekopieerd ✓"
   },
   {
    "fr": "Copier le lien",
@@ -10126,442 +10144,436 @@
    "texte": "🚀 Naar mijn team sturen"
   },
   {
-   "fr": "Copier l'adresse",
-   "en": "Copy the address",
-   "ou": "ui/index.html:739",
-   "texte": "Adres kopiëren"
-  },
-  {
-   "fr": "Copié ✓",
-   "en": "Copied ✓",
-   "ou": "ui/index.html:742",
-   "texte": "Gekopieerd ✓"
-  },
-  {
    "fr": "EN ATTENTE",
    "en": "WAITING",
-   "ou": "ui/index.html:761",
+   "ou": "ui/index.html:752",
    "texte": "WACHTEN"
   },
   {
    "fr": "Jeu détecté, monte dans ta voiture.",
    "en": "Game detected, get in your car.",
-   "ou": "ui/index.html:761",
+   "ou": "ui/index.html:752",
    "texte": "Spel gevonden, stap in je auto."
   },
   {
    "fr": "Lance ton jeu et monte dans ta voiture.",
    "en": "Start your game and get in your car.",
-   "ou": "ui/index.html:761",
+   "ou": "ui/index.html:752",
    "texte": "Start je game en stap in je auto."
   },
   {
    "fr": "DRAPEAU JAUNE",
    "en": "FULL COURSE YELLOW",
-   "ou": "ui/index.html:762",
+   "ou": "ui/index.html:753",
    "texte": "FULL COURSE YELLOW"
   },
   {
    "fr": "Drapeau jaune, ralentis.",
    "en": "Yellow flag, slow down.",
-   "ou": "ui/index.html:762",
+   "ou": "ui/index.html:753",
    "texte": "Gele vlag, rustig aan."
   },
   {
    "fr": "Rentre ce tour.",
    "en": "Pit this lap.",
-   "ou": "ui/index.html:763",
+   "ou": "ui/index.html:754",
    "texte": "Box deze ronde."
   },
   {
    "fr": "BOX DANS {0}",
    "en": "BOX IN {0}",
-   "ou": "ui/index.html:764",
+   "ou": "ui/index.html:755",
    "texte": "BOX OVER {0}"
   },
   {
    "fr": "Arrêt à la fin du tour {0}.",
    "en": "Stop at the end of lap {0}.",
-   "ou": "ui/index.html:764",
+   "ou": "ui/index.html:755",
    "texte": "Stop aan het einde van ronde {0}."
   },
   {
    "fr": "DAMIER",
    "en": "CHEQUERED",
-   "ou": "ui/index.html:765",
+   "ou": "ui/index.html:756",
    "texte": "GEBLOKTE VLAG"
   },
   {
    "fr": "Course terminée.",
    "en": "Race over.",
-   "ou": "ui/index.html:765",
+   "ou": "ui/index.html:756",
    "texte": "Race voorbij."
   },
   {
    "fr": "EN PISTE",
    "en": "ON TRACK",
-   "ou": "ui/index.html:766",
+   "ou": "ui/index.html:757",
    "texte": "OP DE BAAN"
   },
   {
    "fr": "RAS, on roule.",
    "en": "All good, keep going.",
-   "ou": "ui/index.html:766",
+   "ou": "ui/index.html:757",
    "texte": "Alles goed, rij door."
   },
   {
    "fr": "DÉMO",
    "en": "DEMO",
-   "ou": "ui/index.html:773",
+   "ou": "ui/index.html:764",
    "texte": "DEMO"
   },
   {
    "fr": "Lancer",
    "en": "Launch",
-   "ou": "ui/index.html:780",
+   "ou": "ui/index.html:771",
    "texte": "Starten"
   },
   {
    "fr": "LANCER",
    "en": "LAUNCH",
-   "ou": "ui/index.html:784",
+   "ou": "ui/index.html:775",
    "texte": "STARTEN"
   },
   {
    "fr": "connecté",
    "en": "connected",
-   "ou": "ui/index.html:786",
+   "ou": "ui/index.html:777",
    "texte": "verbonden"
   },
   {
    "fr": "Jeu détecté",
    "en": "Game detected",
-   "ou": "ui/index.html:786",
+   "ou": "ui/index.html:777",
    "texte": "Spel gevonden"
   },
   {
    "fr": "En attente du jeu",
    "en": "Waiting for the game",
-   "ou": "ui/index.html:786",
+   "ou": "ui/index.html:777",
    "texte": "Wachten op het spel"
   },
   {
    "fr": "femme",
    "en": "female",
-   "ou": "ui/index.html:798",
+   "ou": "ui/index.html:789",
    "texte": "vrouwelijk"
   },
   {
    "fr": "homme",
    "en": "male",
-   "ou": "ui/index.html:798",
+   "ou": "ui/index.html:789",
    "texte": "mannelijk"
   },
   {
    "fr": "Affichage téléphone : {0} (même Wi-Fi que le PC)",
    "en": "Phone view: {0} (same Wi-Fi as the PC)",
-   "ou": "ui/index.html:808",
+   "ou": "ui/index.html:799",
    "texte": "Telefoonweergave: {0} (zelfde wifi als de pc)"
   },
   {
    "fr": "meilleur tour",
    "en": "best lap",
-   "ou": "ui/index.html:813",
+   "ou": "ui/index.html:804",
    "texte": "beste ronde"
   },
   {
    "fr": "✓ Webhook enregistré (colle un autre lien pour le changer)",
    "en": "✓ Webhook saved (paste another link to change it)",
-   "ou": "ui/index.html:816",
+   "ou": "ui/index.html:807",
    "texte": "✓ Webhook opgeslagen (plak een andere link om hem te wijzigen)"
   },
   {
    "fr": "↩ Revenir à la {0}",
    "en": "↩ Go back to {0}",
-   "ou": "ui/index.html:823",
+   "ou": "ui/index.html:814",
    "texte": "↩ Terug naar {0}"
   },
   {
    "fr": "Nouvelle version {0} téléchargée, prête à installer (tu as la {1})",
    "en": "New version {0} downloaded, ready to install (you have {1})",
-   "ou": "ui/index.html:832",
+   "ou": "ui/index.html:823",
    "texte": "Nieuwe versie {0} gedownload, klaar om te installeren (je hebt {1})"
   },
   {
    "fr": "Nouvelle version {0} : téléchargement… {1} %",
    "en": "New version {0}: downloading… {1}%",
-   "ou": "ui/index.html:834",
+   "ou": "ui/index.html:825",
    "texte": "Nieuwe versie {0}: downloaden… {1} %"
   },
   {
    "fr": "Nouvelle version {0} disponible (tu as la {1})",
    "en": "New version {0} available (you have {1})",
-   "ou": "ui/index.html:836",
+   "ou": "ui/index.html:827",
    "texte": "Nieuwe versie {0} beschikbaar (je hebt {1})"
   },
   {
    "fr": "INSTALLER",
    "en": "INSTALL",
-   "ou": "ui/index.html:839",
+   "ou": "ui/index.html:830",
    "texte": "INSTALLEREN"
   },
   {
    "fr": "TÉLÉCHARGER",
    "en": "DOWNLOAD",
-   "ou": "ui/index.html:842",
+   "ou": "ui/index.html:833",
    "texte": "DOWNLOADEN"
   },
   {
    "fr": "PÉNALITÉ À PURGER",
    "en": "PENALTY TO SERVE",
-   "ou": "ui/index.html:847",
+   "ou": "ui/index.html:838",
    "texte": "STRAF UIT TE ZITTEN"
   },
   {
    "fr": "TOUR",
    "en": "LAP",
-   "ou": "ui/index.html:847",
+   "ou": "ui/index.html:838",
    "texte": "RONDE"
   },
   {
    "fr": "TOI",
    "en": "YOU",
-   "ou": "ui/index.html:857",
+   "ou": "ui/index.html:848",
    "texte": "JIJ"
   },
   {
    "fr": "INGÉ",
    "en": "ENGINEER",
-   "ou": "ui/index.html:857",
+   "ou": "ui/index.html:848",
    "texte": "ENGINEER"
   },
   {
    "fr": "PRÊT",
    "en": "READY",
-   "ou": "ui/index.html:862",
+   "ou": "ui/index.html:853",
    "texte": "KLAAR"
   },
   {
    "fr": "● J'ÉCOUTE…",
    "en": "● LISTENING…",
-   "ou": "ui/index.html:862",
+   "ou": "ui/index.html:853",
    "texte": "● IK LUISTER…"
   },
   {
    "fr": "JE RÉFLÉCHIS…",
    "en": "THINKING…",
-   "ou": "ui/index.html:862",
+   "ou": "ui/index.html:853",
    "texte": "NADENKEN…"
   },
   {
    "fr": "APPUIE SUR LE BOUTON VOULU…",
    "en": "PRESS THE BUTTON YOU WANT…",
-   "ou": "ui/index.html:863",
+   "ou": "ui/index.html:854",
    "texte": "DRUK OP DE KNOP DIE JE WILT…"
   },
   {
    "fr": "PROBLÈME",
    "en": "PROBLEM",
-   "ou": "ui/index.html:863",
+   "ou": "ui/index.html:854",
    "texte": "PROBLEEM"
   },
   {
    "fr": "DÉMARRAGE…",
    "en": "STARTING…",
-   "ou": "ui/index.html:863",
+   "ou": "ui/index.html:854",
    "texte": "STARTEN…"
   },
   {
    "fr": "J'ÉCOUTE…",
    "en": "LISTENING…",
-   "ou": "ui/index.html:868",
+   "ou": "ui/index.html:859",
    "texte": "IK LUISTER…"
   },
   {
    "fr": "appuie sur le bouton…",
    "en": "press the button…",
-   "ou": "ui/index.html:870",
+   "ou": "ui/index.html:861",
    "texte": "druk op de knop…"
   },
   {
    "fr": "Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)",
    "en": "Loading speech recognition… (the previous one stays active meanwhile)",
-   "ou": "ui/index.html:883",
+   "ou": "ui/index.html:874",
    "texte": "Spraakherkenning wordt geladen… (de vorige blijft zolang actief)"
   },
   {
    "fr": "Reconnaissance vocale prête.",
    "en": "Speech recognition ready.",
-   "ou": "ui/index.html:884",
+   "ou": "ui/index.html:875",
    "texte": "Spraakherkenning klaar."
   },
   {
    "fr": "Reconnaissance vocale en cours de chargement…",
    "en": "Speech recognition loading…",
-   "ou": "ui/index.html:889",
+   "ou": "ui/index.html:880",
    "texte": "Spraakherkenning wordt geladen…"
   },
   {
    "fr": "{0} roule",
    "en": "{0} is driving",
-   "ou": "ui/index.html:899",
+   "ou": "ui/index.html:890",
    "texte": "{0} rijdt"
   },
   {
    "fr": "· aux stands",
    "en": "· in the pits",
-   "ou": "ui/index.html:899",
+   "ou": "ui/index.html:890",
    "texte": "· in de pits"
   },
   {
    "fr": "{0} tour{1}",
    "en": "{0} lap{1}",
-   "ou": "ui/index.html:907",
+   "ou": "ui/index.html:898",
    "texte": "{0} ronde{1?s:}"
   },
   {
    "fr": "· drapeau bleu",
    "en": "· blue flag",
-   "ou": "ui/index.html:911",
+   "ou": "ui/index.html:902",
    "texte": "· blauwe vlag"
   },
   {
    "fr": "<b>{0}</b> tour{1} restant{1}",
    "en": "<b>{0}</b> lap{2} to go",
-   "ou": "ui/index.html:921",
+   "ou": "ui/index.html:912",
    "texte": "Nog <b>{0}</b> {1?ronden:ronde}"
   },
   {
    "fr": "P{0} au général · {1} voitures",
    "en": "P{0} overall · {1} cars",
-   "ou": "ui/index.html:922",
+   "ou": "ui/index.html:913",
    "texte": "P{0} overall · {1} auto's"
   },
   {
    "fr": "{0} voitures",
    "en": "{0} cars",
-   "ou": "ui/index.html:922",
+   "ou": "ui/index.html:913",
    "texte": "{0} auto's"
   },
   {
    "fr": "calcul…",
    "en": "calculating…",
-   "ou": "ui/index.html:927",
+   "ou": "ui/index.html:918",
    "texte": "berekenen…"
   },
   {
    "fr": "tour",
    "en": "lap",
-   "ou": "ui/index.html:931",
+   "ou": "ui/index.html:922",
    "texte": "ronde"
   },
   {
    "fr": "Stratégie en course uniquement",
    "en": "Strategy in races only",
-   "ou": "ui/index.html:935",
+   "ou": "ui/index.html:926",
    "texte": "Strategie alleen in de race"
   },
   {
    "fr": "CALCUL…",
    "en": "CALC…",
-   "ou": "ui/index.html:936",
+   "ou": "ui/index.html:927",
    "texte": "BEREKENEN…"
   },
   {
    "fr": "Après 2 tours propres",
    "en": "After 2 clean laps",
-   "ou": "ui/index.html:936",
+   "ou": "ui/index.html:927",
    "texte": "Na 2 nette ronden"
   },
   {
    "fr": "AU BOUT",
    "en": "TO THE END",
-   "ou": "ui/index.html:937",
+   "ou": "ui/index.html:928",
    "texte": "TOT HET EINDE"
   },
   {
    "fr": "Pas d'arrêt nécessaire",
    "en": "No stop needed",
-   "ou": "ui/index.html:937",
+   "ou": "ui/index.html:928",
    "texte": "Geen stop nodig"
   },
   {
    "fr": "CE TOUR",
    "en": "THIS LAP",
-   "ou": "ui/index.html:939",
+   "ou": "ui/index.html:930",
    "texte": "DEZE RONDE"
   },
   {
    "fr": "4 pneus",
    "en": "4 tyres",
-   "ou": "ui/index.html:940",
+   "ou": "ui/index.html:931",
    "texte": "4 banden"
   },
   {
    "fr": "én.",
    "en": "en.",
-   "ou": "ui/index.html:941",
+   "ou": "ui/index.html:932",
    "texte": "en."
   },
   {
    "fr": "Je règle le menu des stands au moment du box.",
    "en": "I'll set the pit menu when you box.",
-   "ou": "ui/index.html:956",
+   "ou": "ui/index.html:947",
    "texte": "Ik stel het pitmenu in als je binnenkomt."
   },
   {
    "fr": "Écarts",
    "en": "Gaps",
-   "ou": "ui/index.html:982",
+   "ou": "ui/index.html:973",
    "texte": "Gaten"
   },
   {
    "fr": "Mon rythme",
    "en": "My pace",
-   "ou": "ui/index.html:982",
+   "ou": "ui/index.html:973",
    "texte": "Mijn tempo"
   },
   {
    "fr": "Arrêt",
    "en": "Pit stop",
-   "ou": "ui/index.html:983",
+   "ou": "ui/index.html:974",
    "texte": "Pitstop"
   },
   {
    "fr": "Potentiel",
    "en": "Potential",
-   "ou": "ui/index.html:983",
+   "ou": "ui/index.html:974",
    "texte": "Potentieel"
   },
   {
    "fr": "meilleur",
    "en": "best",
-   "ou": "ui/index.html:987",
+   "ou": "ui/index.html:978",
    "texte": "beste"
   },
   {
    "fr": "pas encore de record ici",
    "en": "no record here yet",
-   "ou": "ui/index.html:988",
+   "ou": "ui/index.html:979",
    "texte": "hier nog geen record"
   },
   {
    "fr": "Tour idéal (tes meilleurs secteurs) : {0} s à gagner",
    "en": "Ideal lap (your best sectors): {0} s to gain",
-   "ou": "ui/index.html:992",
+   "ou": "ui/index.html:983",
    "texte": "Ideale ronde (je beste sectoren): {0} s te winnen"
   },
   {
    "fr": "Tour idéal : tes meilleurs secteurs mis bout à bout",
    "en": "Ideal lap: your best sectors put together",
-   "ou": "ui/index.html:993",
+   "ou": "ui/index.html:984",
    "texte": "Ideale ronde: je beste sectoren samengevoegd"
   },
   {
    "fr": "(invalide)",
    "en": "(invalid)",
-   "ou": "ui/index.html:999",
+   "ou": "ui/index.html:990",
    "texte": "(ongeldig)"
+  },
+  {
+   "fr": "Derniers tours",
+   "en": "Last laps",
+   "ou": "ui/index.html:999",
+   "texte": "Laatste ronden"
   },
   {
    "fr": "Pneus · freins",

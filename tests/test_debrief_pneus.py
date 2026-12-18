@@ -62,3 +62,17 @@ def test_jeu_sans_usure(tmp_path, monkeypatch):
 
 def test_anciens_debriefs_sans_pneus():
     assert debrief.tyres_html({"laps": [{"n": 1, "time": 96.0, "valid": True, "pit": False}]}) == ""
+
+
+def test_releve_tous_les_10_tours():
+    laps = [
+        {"n": n, "time": 96.0, "valid": True, "pit": n == 23, "ty": {"wear": [100 - n] * 4, "t": [90] * 4, "tmax": [95] * 4}}
+        for n in range(1, 41)
+    ]
+    laps[23]["ty"]["wear"] = [100.0] * 4  # pneus neufs au tour 24
+    h = debrief.tyres_html({"laps": laps})
+    import re
+
+    tours = [int(x) for x in re.findall(r"<tr class=''><td>(\d+)", h)]
+    assert 10 in tours and 20 in tours and 23 in tours and 40 in tours and 5 not in tours
+    assert "Un relevé tous les 10 tours" in h

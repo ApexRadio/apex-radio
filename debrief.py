@@ -240,6 +240,9 @@ def _quad(v, fmt_one="{:.0f}", hot=None) -> str:
     return f"{one(v[0])} · {one(v[1])}<br>{one(v[2])} · {one(v[3])}"
 
 
+EVERY = 10  # section Pneus : un relevé tous les 10 tours
+
+
 def tyres_html(d: dict) -> str:
     """Section « Pneus » : usure, températures, pressions et freins tour par tour, et résumé par relais
     (entre deux passages au stand). Vide pour les anciens débriefs (pas de mesures pneus)."""
@@ -289,6 +292,10 @@ def tyres_html(d: dict) -> str:
         )
         + f"<th>{L('Température moyenne', 'Average temperature')}</th></tr>"
     )
+    # un relevé tous les 10 tours + le dernier tour de chaque relais (retour du pilote d'endurance, 18/12 :
+    # chaque tour, c'est trop) ; tout s'affiche pour une séance courte. Le JSON garde quand même chaque tour.
+    ends = {st[-1]["n"] for st in stints}
+    shown = laps if len(laps) <= 12 else [l for l in laps if l["n"] % EVERY == 0 or l["n"] in ends]
     rows = "".join(
         f"<tr class='{'' if l['valid'] else 'inv'}'><td>{l['n']}{' 🔧' if l.get('pit') else ''}</td>"
         + (f"<td class='mono'>{_quad(l['ty'].get('wear'), '{:.1f}')}</td>" if has_wear else "")
@@ -297,7 +304,7 @@ def tyres_html(d: dict) -> str:
         + (f"<td class='mono'>{_quad(l['ty'].get('p'), '{:.0f}')}</td>" if has_p else "")
         + (f"<td class='mono'>{_quad(l['ty'].get('bmax'), '{:.0f}°')}</td>" if has_b else "")
         + "</tr>"
-        for l in laps
+        for l in shown
     )
     head = (
         f"<tr><th>{L('Tour', 'Lap')}</th>"
@@ -313,6 +320,11 @@ def tyres_html(d: dict) -> str:
         "Each cell: front left · front right, then rear left · rear right. "
         "Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
     )
+    if len(shown) < len(laps):
+        note += " " + L(
+            f"Un relevé tous les {EVERY} tours, plus le dernier tour de chaque relais.",
+            f"One reading every {EVERY} laps, plus the last lap of each stint.",
+        )
     if opt:
         note += " " + L(f"En rose : plus de {opt + 15}° (idéal ≈ {opt}°).", f"In pink: above {opt + 15}° (ideal ≈ {opt}°).")
     if not has_wear:

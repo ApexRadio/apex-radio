@@ -2268,409 +2268,415 @@
   {
    "fr": "Relais",
    "en": "Stint",
-   "ou": "debrief.py:284",
+   "ou": "debrief.py:287",
    "texte": "Relevos"
   },
   {
    "fr": "Gomme",
    "en": "Compound",
-   "ou": "debrief.py:284",
+   "ou": "debrief.py:287",
    "texte": "Compuesto"
   },
   {
    "fr": "Usure à la fin (% restant)",
    "en": "Wear at the end (% left)",
-   "ou": "debrief.py:286",
+   "ou": "debrief.py:289",
    "texte": "Desgaste al final (% restante)"
   },
   {
    "fr": "Usure par tour (%)",
    "en": "Wear per lap (%)",
-   "ou": "debrief.py:286",
+   "ou": "debrief.py:289",
    "texte": "Desgaste por vuelta (%)"
   },
   {
    "fr": "Température moyenne",
    "en": "Average temperature",
-   "ou": "debrief.py:290",
+   "ou": "debrief.py:293",
    "texte": "Temperatura media"
   },
   {
    "fr": "Usure (% restant)",
    "en": "Wear (% left)",
-   "ou": "debrief.py:304",
+   "ou": "debrief.py:311",
    "texte": "Desgaste (% restante)"
   },
   {
    "fr": "Temp. moyenne",
    "en": "Avg temp.",
-   "ou": "debrief.py:305",
+   "ou": "debrief.py:312",
    "texte": "Temp. media"
   },
   {
    "fr": "Temp. max",
    "en": "Max temp.",
-   "ou": "debrief.py:305",
+   "ou": "debrief.py:312",
    "texte": "Temp. máx."
   },
   {
    "fr": "Pression (kPa)",
    "en": "Pressure (kPa)",
-   "ou": "debrief.py:306",
+   "ou": "debrief.py:313",
    "texte": "Presión (kPa)"
   },
   {
    "fr": "Freins max",
    "en": "Brakes max",
-   "ou": "debrief.py:307",
+   "ou": "debrief.py:314",
    "texte": "Frenos máx."
   },
   {
    "fr": "Chaque case : avant gauche · avant droit, puis arrière gauche · arrière droit. Moyennes et maxima mesurés en piste (hors stand) pendant le tour. 🔧 = passage au stand.",
    "en": "Each cell: front left · front right, then rear left · rear right. Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
-   "ou": "debrief.py:310",
+   "ou": "debrief.py:317",
    "texte": "Cada casilla: delantera izquierda · delantera derecha, luego trasera izquierda · trasera derecha. Medias y máximos medidos en pista (fuera del box) durante la vuelta. 🔧 = parada en boxes."
+  },
+  {
+   "fr": "Un relevé tous les {0} tours, plus le dernier tour de chaque relais.",
+   "en": "One reading every {0} laps, plus the last lap of each stint.",
+   "ou": "debrief.py:324",
+   "texte": "Una lectura cada {0} vueltas, más la última vuelta de cada relevo."
   },
   {
    "fr": "En rose : plus de {0}° (idéal ≈ {1}°).",
    "en": "In pink: above {0}° (ideal ≈ {1}°).",
-   "ou": "debrief.py:317",
+   "ou": "debrief.py:329",
    "texte": "En rosa: más de {0}° (ideal ≈ {1}°)."
   },
   {
    "fr": "Ce jeu ne donne pas l'usure des pneus.",
    "en": "This game doesn't give tyre wear.",
-   "ou": "debrief.py:319",
+   "ou": "debrief.py:331",
    "texte": "Este juego no da el desgaste de los neumáticos."
   },
   {
    "fr": "Pneus",
    "en": "Tyres",
-   "ou": "debrief.py:321",
+   "ou": "debrief.py:333",
    "texte": "Neumáticos"
   },
   {
    "fr": "{0} valides",
    "en": "{0} valid",
-   "ou": "debrief.py:344",
+   "ou": "debrief.py:356",
    "texte": "{0} válidas"
   },
   {
    "fr": "Meilleur tour",
    "en": "Best lap",
-   "ou": "debrief.py:346",
+   "ou": "debrief.py:358",
    "texte": "Mejor vuelta"
   },
   {
    "fr": "record circuit {0}",
    "en": "track record {0}",
-   "ou": "debrief.py:348",
+   "ou": "debrief.py:360",
    "texte": "récord del circuito {0}"
   },
   {
    "fr": "Moyenne (tours propres)",
    "en": "Average (clean laps)",
-   "ou": "debrief.py:351",
+   "ou": "debrief.py:363",
    "texte": "Media (vueltas limpias)"
   },
   {
    "fr": "régularité ± {0} s",
    "en": "consistency ± {0} s",
-   "ou": "debrief.py:353",
+   "ou": "debrief.py:365",
    "texte": "regularidad ± {0} s"
   },
   {
    "fr": "Essence / tour",
    "en": "Fuel / lap",
-   "ou": "debrief.py:356",
+   "ou": "debrief.py:368",
    "texte": "Combustible / vuelta"
   },
   {
    "fr": "{0} passage(s) au stand",
    "en": "{0} pit visit(s)",
-   "ou": "debrief.py:358",
+   "ou": "debrief.py:370",
    "texte": "{0} paso(s) por boxes"
   },
   {
    "fr": "même place",
    "en": "same place",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:375",
    "texte": "misma posición"
   },
   {
    "fr": "place(s)",
    "en": "place(s)",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:375",
    "texte": "posición(es)"
   },
   {
    "fr": "Temps au tour",
    "en": "Lap times",
-   "ou": "debrief.py:390",
+   "ou": "debrief.py:402",
    "texte": "Tiempos por vuelta"
   },
   {
    "fr": "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides non affichés.",
    "en": "Yellow: best lap · pink dashes: pit visit · invalid laps not shown.",
-   "ou": "debrief.py:395",
+   "ou": "debrief.py:407",
    "texte": "Amarillo: mejor vuelta · guiones rosas: paso por boxes · vueltas inválidas no mostradas."
   },
   {
    "fr": "stand",
    "en": "pit",
-   "ou": "debrief.py:405",
+   "ou": "debrief.py:417",
    "texte": "boxes"
   },
   {
    "fr": "invalide",
    "en": "invalid",
-   "ou": "debrief.py:405",
+   "ou": "debrief.py:417",
    "texte": "inválida"
   },
   {
    "fr": "très régulier",
    "en": "very consistent",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "muy regular"
   },
   {
    "fr": "irrégulier",
    "en": "inconsistent",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "irregular"
   },
   {
    "fr": "correct",
    "en": "ok",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "ok"
   },
   {
    "fr": "<h2>Rythme par tranche de 5 tours</h2><table><tr><th>Tours</th><th>Rythme médian</th><th>Évolution</th><th>Régularité</th><th></th></tr>",
    "en": "<h2>Pace per 5-lap block</h2><table><tr><th>Laps</th><th>Median pace</th><th>Trend</th><th>Consistency</th><th></th></tr>",
-   "ou": "debrief.py:435",
+   "ou": "debrief.py:447",
    "texte": "<h2>Ritmo por bloque de 5 vueltas</h2><table><tr><th>Vueltas</th><th>Ritmo mediano</th><th>Tendencia</th><th>Regularidad</th><th></th></tr>"
   },
   {
    "fr": "Évolution rose = plus lent que la tranche d'avant (usure, essence, trafic).",
    "en": "Pink trend = slower than the previous block (wear, fuel, traffic).",
-   "ou": "debrief.py:441",
+   "ou": "debrief.py:453",
    "texte": "Tendencia rosa = más lento que el bloque anterior (desgaste, combustible, tráfico)."
   },
   {
    "fr": "tous les débriefs",
    "en": "all debriefs",
-   "ou": "debrief.py:450",
+   "ou": "debrief.py:462",
    "texte": "todos los informes"
   },
   {
    "fr": "DÉBRIEF",
    "en": "DEBRIEF",
-   "ou": "debrief.py:451",
+   "ou": "debrief.py:463",
    "texte": "INFORME"
   },
   {
    "fr": "Comportement de la voiture",
    "en": "Car behaviour",
-   "ou": "debrief.py:456",
+   "ou": "debrief.py:468",
    "texte": "Comportamiento del coche"
   },
   {
    "fr": "Rien de répétitif signalé.",
    "en": "Nothing recurring reported.",
-   "ou": "debrief.py:456",
+   "ou": "debrief.py:468",
    "texte": "Nada recurrente señalado."
   },
   {
    "fr": "Tours",
    "en": "Laps",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Vueltas"
   },
   {
    "fr": "Tour",
    "en": "Lap",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Vuelta"
   },
   {
    "fr": "Temps",
    "en": "Time",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Tiempo"
   },
   {
    "fr": "Essence",
    "en": "Fuel",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Combustible"
   },
   {
    "fr": "Partager sur Discord",
    "en": "Share on Discord",
-   "ou": "debrief.py:463",
+   "ou": "debrief.py:475",
    "texte": "Compartir en Discord"
   },
   {
    "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
    "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
-   "ou": "debrief.py:476",
+   "ou": "debrief.py:488",
    "texte": "¡Copiado! Discord abre el foro de tiempos: abre el tema de tu circuito (o créalo) y pega (Ctrl+V)"
   },
   {
    "fr": "Débrief {0}",
    "en": "Debrief {0}",
-   "ou": "debrief.py:487",
+   "ou": "debrief.py:499",
    "texte": "Informe {0}"
   },
   {
    "fr": "Débrief",
    "en": "Debrief",
-   "ou": "debrief.py:502",
+   "ou": "debrief.py:514",
    "texte": "Resumen"
   },
   {
    "fr": "moyenne",
    "en": "average",
-   "ou": "debrief.py:506",
+   "ou": "debrief.py:518",
    "texte": "media"
   },
   {
    "fr": "arrêt(s)",
    "en": "stop(s)",
-   "ou": "debrief.py:507",
+   "ou": "debrief.py:519",
    "texte": "parada(s)"
   },
   {
    "fr": "Équipe",
    "en": "Team",
-   "ou": "debrief.py:521",
+   "ou": "debrief.py:533",
    "texte": "Equipo"
   },
   {
    "fr": "TABLEAU DE BORD",
    "en": "DASHBOARD",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "PANEL"
   },
   {
    "fr": "DÉBRIEFS",
    "en": "DEBRIEFS",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "INFORMES"
   },
   {
    "fr": "RELAIS",
    "en": "STINTS",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "RELEVOS"
   },
   {
    "fr": "❓ AIDE",
    "en": "❓ HELP",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "❓ AYUDA"
   },
   {
    "fr": "pas de carte",
    "en": "no map",
-   "ou": "debrief.py:582",
+   "ou": "debrief.py:594",
    "texte": "sin mapa"
   },
   {
    "fr": "Tracé de",
    "en": "Layout of",
-   "ou": "debrief.py:590",
+   "ou": "debrief.py:602",
    "texte": "Trazado de"
   },
   {
    "fr": "Progression : il faut au moins 2 sessions.",
    "en": "Progress: needs at least 2 sessions.",
-   "ou": "debrief.py:600",
+   "ou": "debrief.py:612",
    "texte": "Progresión: hacen falta al menos 2 sesiones."
   },
   {
    "fr": "{0} s gagnées depuis le {1}",
    "en": "{0} s gained since {1}",
-   "ou": "debrief.py:618",
+   "ou": "debrief.py:630",
    "texte": "{0} s ganados desde el {1}"
   },
   {
    "fr": "{0} s de plus que le {1}",
    "en": "{0} s slower than on {1}",
-   "ou": "debrief.py:620",
+   "ou": "debrief.py:632",
    "texte": "{0} s más lento que el {1}"
   },
   {
    "fr": "stable",
    "en": "steady",
-   "ou": "debrief.py:622",
+   "ou": "debrief.py:634",
    "texte": "estable"
   },
   {
    "fr": "Progression des meilleurs tours",
    "en": "Best lap progress",
-   "ou": "debrief.py:625",
+   "ou": "debrief.py:637",
    "texte": "Progresión de las mejores vueltas"
   },
   {
    "fr": "Progression",
    "en": "Progress",
-   "ou": "debrief.py:627",
+   "ou": "debrief.py:639",
    "texte": "Progresión"
   },
   {
    "fr": "Tour idéal",
    "en": "Ideal lap",
-   "ou": "debrief.py:661",
+   "ou": "debrief.py:673",
    "texte": "Vuelta ideal"
   },
   {
    "fr": "pluie",
    "en": "wet",
-   "ou": "debrief.py:666",
+   "ou": "debrief.py:678",
    "texte": "lluvia"
   },
   {
    "fr": "tour idéal",
    "en": "ideal lap",
-   "ou": "debrief.py:670",
+   "ou": "debrief.py:682",
    "texte": "vuelta ideal"
   },
   {
    "fr": "Jeu",
    "en": "Game",
-   "ou": "debrief.py:713",
+   "ou": "debrief.py:725",
    "texte": "Juego"
   },
   {
    "fr": "Tous les jeux",
    "en": "All games",
-   "ou": "debrief.py:715",
+   "ou": "debrief.py:727",
    "texte": "Todos los juegos"
   },
   {
    "fr": "Pas encore de record sur ce jeu.",
    "en": "No record on this game yet.",
-   "ou": "debrief.py:717",
+   "ou": "debrief.py:729",
    "texte": "Aún no hay récord en este juego."
   },
   {
    "fr": "<h1>MEILLEURS TOURS</h1><p class='muted'>Ton record sur chaque circuit, par catégorie (tours valides uniquement).</p>",
    "en": "<h1>BEST LAPS</h1><p class='muted'>Your record on each track, by class (valid laps only).</p>",
-   "ou": "debrief.py:721",
+   "ou": "debrief.py:733",
    "texte": "<h1>MEJORES VUELTAS</h1><p class='muted'>Tu récord en cada circuito, por clase (solo vueltas válidas).</p>"
   },
   {
    "fr": "Pas encore de record : fais quelques tours valides avec Apex Radio ouvert.",
    "en": "No record yet: do a few valid laps with Apex Radio running.",
-   "ou": "debrief.py:729",
+   "ou": "debrief.py:741",
    "texte": "Aún no hay récord: da unas vueltas válidas con Apex Radio en marcha."
   },
   {
    "fr": "Meilleurs tours",
    "en": "Best laps",
-   "ou": "debrief.py:736",
+   "ou": "debrief.py:748",
    "texte": "Mejores vueltas"
   },
   {

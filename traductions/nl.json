@@ -2268,409 +2268,415 @@
   {
    "fr": "Relais",
    "en": "Stint",
-   "ou": "debrief.py:284",
+   "ou": "debrief.py:287",
    "texte": "Stints"
   },
   {
    "fr": "Gomme",
    "en": "Compound",
-   "ou": "debrief.py:284",
+   "ou": "debrief.py:287",
    "texte": "Compound"
   },
   {
    "fr": "Usure à la fin (% restant)",
    "en": "Wear at the end (% left)",
-   "ou": "debrief.py:286",
+   "ou": "debrief.py:289",
    "texte": "Slijtage aan het eind (% over)"
   },
   {
    "fr": "Usure par tour (%)",
    "en": "Wear per lap (%)",
-   "ou": "debrief.py:286",
+   "ou": "debrief.py:289",
    "texte": "Slijtage per ronde (%)"
   },
   {
    "fr": "Température moyenne",
    "en": "Average temperature",
-   "ou": "debrief.py:290",
+   "ou": "debrief.py:293",
    "texte": "Gemiddelde temperatuur"
   },
   {
    "fr": "Usure (% restant)",
    "en": "Wear (% left)",
-   "ou": "debrief.py:304",
+   "ou": "debrief.py:311",
    "texte": "Slijtage (% over)"
   },
   {
    "fr": "Temp. moyenne",
    "en": "Avg temp.",
-   "ou": "debrief.py:305",
+   "ou": "debrief.py:312",
    "texte": "Gem. temp."
   },
   {
    "fr": "Temp. max",
    "en": "Max temp.",
-   "ou": "debrief.py:305",
+   "ou": "debrief.py:312",
    "texte": "Max. temp."
   },
   {
    "fr": "Pression (kPa)",
    "en": "Pressure (kPa)",
-   "ou": "debrief.py:306",
+   "ou": "debrief.py:313",
    "texte": "Druk (kPa)"
   },
   {
    "fr": "Freins max",
    "en": "Brakes max",
-   "ou": "debrief.py:307",
+   "ou": "debrief.py:314",
    "texte": "Remmen max."
   },
   {
    "fr": "Chaque case : avant gauche · avant droit, puis arrière gauche · arrière droit. Moyennes et maxima mesurés en piste (hors stand) pendant le tour. 🔧 = passage au stand.",
    "en": "Each cell: front left · front right, then rear left · rear right. Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
-   "ou": "debrief.py:310",
+   "ou": "debrief.py:317",
    "texte": "Elk vak: linksvoor · rechtsvoor, dan linksachter · rechtsachter. Gemiddelden en maxima gemeten op de baan (niet in de pits) tijdens de ronde. 🔧 = pitstop."
+  },
+  {
+   "fr": "Un relevé tous les {0} tours, plus le dernier tour de chaque relais.",
+   "en": "One reading every {0} laps, plus the last lap of each stint.",
+   "ou": "debrief.py:324",
+   "texte": "Eén meting per {0} ronden, plus de laatste ronde van elke stint."
   },
   {
    "fr": "En rose : plus de {0}° (idéal ≈ {1}°).",
    "en": "In pink: above {0}° (ideal ≈ {1}°).",
-   "ou": "debrief.py:317",
+   "ou": "debrief.py:329",
    "texte": "Roze: boven {0}° (ideaal ≈ {1}°)."
   },
   {
    "fr": "Ce jeu ne donne pas l'usure des pneus.",
    "en": "This game doesn't give tyre wear.",
-   "ou": "debrief.py:319",
+   "ou": "debrief.py:331",
    "texte": "Deze game geeft geen bandenslijtage."
   },
   {
    "fr": "Pneus",
    "en": "Tyres",
-   "ou": "debrief.py:321",
+   "ou": "debrief.py:333",
    "texte": "Banden"
   },
   {
    "fr": "{0} valides",
    "en": "{0} valid",
-   "ou": "debrief.py:344",
+   "ou": "debrief.py:356",
    "texte": "{0} geldig"
   },
   {
    "fr": "Meilleur tour",
    "en": "Best lap",
-   "ou": "debrief.py:346",
+   "ou": "debrief.py:358",
    "texte": "Beste ronde"
   },
   {
    "fr": "record circuit {0}",
    "en": "track record {0}",
-   "ou": "debrief.py:348",
+   "ou": "debrief.py:360",
    "texte": "circuitrecord {0}"
   },
   {
    "fr": "Moyenne (tours propres)",
    "en": "Average (clean laps)",
-   "ou": "debrief.py:351",
+   "ou": "debrief.py:363",
    "texte": "Gemiddelde (nette ronden)"
   },
   {
    "fr": "régularité ± {0} s",
    "en": "consistency ± {0} s",
-   "ou": "debrief.py:353",
+   "ou": "debrief.py:365",
    "texte": "constantheid ± {0} s"
   },
   {
    "fr": "Essence / tour",
    "en": "Fuel / lap",
-   "ou": "debrief.py:356",
+   "ou": "debrief.py:368",
    "texte": "Brandstof / ronde"
   },
   {
    "fr": "{0} passage(s) au stand",
    "en": "{0} pit visit(s)",
-   "ou": "debrief.py:358",
+   "ou": "debrief.py:370",
    "texte": "{0} pitstop(s)"
   },
   {
    "fr": "même place",
    "en": "same place",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:375",
    "texte": "zelfde plaats"
   },
   {
    "fr": "place(s)",
    "en": "place(s)",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:375",
    "texte": "plaats(en)"
   },
   {
    "fr": "Temps au tour",
    "en": "Lap times",
-   "ou": "debrief.py:390",
+   "ou": "debrief.py:402",
    "texte": "Rondetijden"
   },
   {
    "fr": "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides non affichés.",
    "en": "Yellow: best lap · pink dashes: pit visit · invalid laps not shown.",
-   "ou": "debrief.py:395",
+   "ou": "debrief.py:407",
    "texte": "Geel: beste ronde · roze streepjes: pitstop · ongeldige ronden niet getoond."
   },
   {
    "fr": "stand",
    "en": "pit",
-   "ou": "debrief.py:405",
+   "ou": "debrief.py:417",
    "texte": "pit"
   },
   {
    "fr": "invalide",
    "en": "invalid",
-   "ou": "debrief.py:405",
+   "ou": "debrief.py:417",
    "texte": "ongeldig"
   },
   {
    "fr": "très régulier",
    "en": "very consistent",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "zeer constant"
   },
   {
    "fr": "irrégulier",
    "en": "inconsistent",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "wisselvallig"
   },
   {
    "fr": "correct",
    "en": "ok",
-   "ou": "debrief.py:428",
+   "ou": "debrief.py:440",
    "texte": "oké"
   },
   {
    "fr": "<h2>Rythme par tranche de 5 tours</h2><table><tr><th>Tours</th><th>Rythme médian</th><th>Évolution</th><th>Régularité</th><th></th></tr>",
    "en": "<h2>Pace per 5-lap block</h2><table><tr><th>Laps</th><th>Median pace</th><th>Trend</th><th>Consistency</th><th></th></tr>",
-   "ou": "debrief.py:435",
+   "ou": "debrief.py:447",
    "texte": "<h2>Tempo per blok van 5 ronden</h2><table><tr><th>Ronden</th><th>Mediaan tempo</th><th>Trend</th><th>Constantheid</th><th></th></tr>"
   },
   {
    "fr": "Évolution rose = plus lent que la tranche d'avant (usure, essence, trafic).",
    "en": "Pink trend = slower than the previous block (wear, fuel, traffic).",
-   "ou": "debrief.py:441",
+   "ou": "debrief.py:453",
    "texte": "Roze trend = langzamer dan het vorige blok (slijtage, brandstof, verkeer)."
   },
   {
    "fr": "tous les débriefs",
    "en": "all debriefs",
-   "ou": "debrief.py:450",
+   "ou": "debrief.py:462",
    "texte": "alle debriefings"
   },
   {
    "fr": "DÉBRIEF",
    "en": "DEBRIEF",
-   "ou": "debrief.py:451",
+   "ou": "debrief.py:463",
    "texte": "DEBRIEFING"
   },
   {
    "fr": "Comportement de la voiture",
    "en": "Car behaviour",
-   "ou": "debrief.py:456",
+   "ou": "debrief.py:468",
    "texte": "Rijgedrag"
   },
   {
    "fr": "Rien de répétitif signalé.",
    "en": "Nothing recurring reported.",
-   "ou": "debrief.py:456",
+   "ou": "debrief.py:468",
    "texte": "Niets terugkerends gemeld."
   },
   {
    "fr": "Tours",
    "en": "Laps",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Ronden"
   },
   {
    "fr": "Tour",
    "en": "Lap",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Ronde"
   },
   {
    "fr": "Temps",
    "en": "Time",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Tijd"
   },
   {
    "fr": "Essence",
    "en": "Fuel",
-   "ou": "debrief.py:458",
+   "ou": "debrief.py:470",
    "texte": "Brandstof"
   },
   {
    "fr": "Partager sur Discord",
    "en": "Share on Discord",
-   "ou": "debrief.py:463",
+   "ou": "debrief.py:475",
    "texte": "Delen op Discord"
   },
   {
    "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
    "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
-   "ou": "debrief.py:476",
+   "ou": "debrief.py:488",
    "texte": "Gekopieerd! Discord opent het rondetijdenforum: open het bericht van je circuit (of maak het aan) en plak (Ctrl+V)"
   },
   {
    "fr": "Débrief {0}",
    "en": "Debrief {0}",
-   "ou": "debrief.py:487",
+   "ou": "debrief.py:499",
    "texte": "Debriefing {0}"
   },
   {
    "fr": "Débrief",
    "en": "Debrief",
-   "ou": "debrief.py:502",
+   "ou": "debrief.py:514",
    "texte": "Debrief"
   },
   {
    "fr": "moyenne",
    "en": "average",
-   "ou": "debrief.py:506",
+   "ou": "debrief.py:518",
    "texte": "gemiddelde"
   },
   {
    "fr": "arrêt(s)",
    "en": "stop(s)",
-   "ou": "debrief.py:507",
+   "ou": "debrief.py:519",
    "texte": "stop(s)"
   },
   {
    "fr": "Équipe",
    "en": "Team",
-   "ou": "debrief.py:521",
+   "ou": "debrief.py:533",
    "texte": "Team"
   },
   {
    "fr": "TABLEAU DE BORD",
    "en": "DASHBOARD",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "DASHBOARD"
   },
   {
    "fr": "DÉBRIEFS",
    "en": "DEBRIEFS",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "DEBRIEFINGS"
   },
   {
    "fr": "RELAIS",
    "en": "STINTS",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "STINTS"
   },
   {
    "fr": "❓ AIDE",
    "en": "❓ HELP",
-   "ou": "debrief.py:570",
+   "ou": "debrief.py:582",
    "texte": "❓ HELP"
   },
   {
    "fr": "pas de carte",
    "en": "no map",
-   "ou": "debrief.py:582",
+   "ou": "debrief.py:594",
    "texte": "geen kaart"
   },
   {
    "fr": "Tracé de",
    "en": "Layout of",
-   "ou": "debrief.py:590",
+   "ou": "debrief.py:602",
    "texte": "Layout van"
   },
   {
    "fr": "Progression : il faut au moins 2 sessions.",
    "en": "Progress: needs at least 2 sessions.",
-   "ou": "debrief.py:600",
+   "ou": "debrief.py:612",
    "texte": "Voortgang: minstens 2 sessies nodig."
   },
   {
    "fr": "{0} s gagnées depuis le {1}",
    "en": "{0} s gained since {1}",
-   "ou": "debrief.py:618",
+   "ou": "debrief.py:630",
    "texte": "{0} s gewonnen sinds {1}"
   },
   {
    "fr": "{0} s de plus que le {1}",
    "en": "{0} s slower than on {1}",
-   "ou": "debrief.py:620",
+   "ou": "debrief.py:632",
    "texte": "{0} s langzamer dan op {1}"
   },
   {
    "fr": "stable",
    "en": "steady",
-   "ou": "debrief.py:622",
+   "ou": "debrief.py:634",
    "texte": "stabiel"
   },
   {
    "fr": "Progression des meilleurs tours",
    "en": "Best lap progress",
-   "ou": "debrief.py:625",
+   "ou": "debrief.py:637",
    "texte": "Voortgang van de beste ronden"
   },
   {
    "fr": "Progression",
    "en": "Progress",
-   "ou": "debrief.py:627",
+   "ou": "debrief.py:639",
    "texte": "Voortgang"
   },
   {
    "fr": "Tour idéal",
    "en": "Ideal lap",
-   "ou": "debrief.py:661",
+   "ou": "debrief.py:673",
    "texte": "Ideale ronde"
   },
   {
    "fr": "pluie",
    "en": "wet",
-   "ou": "debrief.py:666",
+   "ou": "debrief.py:678",
    "texte": "regen"
   },
   {
    "fr": "tour idéal",
    "en": "ideal lap",
-   "ou": "debrief.py:670",
+   "ou": "debrief.py:682",
    "texte": "ideale ronde"
   },
   {
    "fr": "Jeu",
    "en": "Game",
-   "ou": "debrief.py:713",
+   "ou": "debrief.py:725",
    "texte": "Spel"
   },
   {
    "fr": "Tous les jeux",
    "en": "All games",
-   "ou": "debrief.py:715",
+   "ou": "debrief.py:727",
    "texte": "Alle games"
   },
   {
    "fr": "Pas encore de record sur ce jeu.",
    "en": "No record on this game yet.",
-   "ou": "debrief.py:717",
+   "ou": "debrief.py:729",
    "texte": "Nog geen record in deze game."
   },
   {
    "fr": "<h1>MEILLEURS TOURS</h1><p class='muted'>Ton record sur chaque circuit, par catégorie (tours valides uniquement).</p>",
    "en": "<h1>BEST LAPS</h1><p class='muted'>Your record on each track, by class (valid laps only).</p>",
-   "ou": "debrief.py:721",
+   "ou": "debrief.py:733",
    "texte": "<h1>BESTE RONDEN</h1><p class='muted'>Je record op elk circuit, per klasse (alleen geldige ronden).</p>"
   },
   {
    "fr": "Pas encore de record : fais quelques tours valides avec Apex Radio ouvert.",
    "en": "No record yet: do a few valid laps with Apex Radio running.",
-   "ou": "debrief.py:729",
+   "ou": "debrief.py:741",
    "texte": "Nog geen record: rij een paar geldige ronden terwijl Apex Radio draait."
   },
   {
    "fr": "Meilleurs tours",
    "en": "Best laps",
-   "ou": "debrief.py:736",
+   "ou": "debrief.py:748",
    "texte": "Beste ronden"
   },
   {

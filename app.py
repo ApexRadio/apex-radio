@@ -1973,7 +1973,7 @@ def main() -> None:
     print("=" * 56)
     print(
         f"  APEX//RADIO {UPD.version} — "
-        + ("MODE DÉMO" if args.demo else "Le Mans Ultimate / Assetto Corsa EVO / Automobilista 2 / RaceRoom")
+        + ("MODE DÉMO" if args.demo else "Le Mans Ultimate / Assetto Corsa EVO / Automobilista 2 / RaceRoom / ACC / rFactor 2")
     )
     print(f"  Tableau de bord : {url}")
     print(f"  Sur téléphone : {PHONE_URL}")

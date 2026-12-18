@@ -679,7 +679,7 @@ class LMUSource:
             order = (lambda i: sector_index(i)) if votes["decale"] > votes["direct"] else (lambda i: i)
             s.yellow_sectors = sorted(order(i) + 1 for i, v in enumerate(raw) if v == 1)
             if raw != old:
-                print(f"  Drapeaux de secteur LMU : {raw} -> secteurs {s.yellow_sectors}")
+                print(f"  Drapeaux de secteur : {raw} -> secteurs {s.yellow_sectors}")
             self._sf_raw = raw
         except Exception:
             pass
@@ -728,7 +728,10 @@ class AutoSource:
                 except Exception:
                     pass
             if new is not self.cur:
-                print(f"  Jeu détecté : {GAME_LABELS.get(new.game, 'Le Mans Ultimate')}")
+                if new is self.lmu:  # aucun autre jeu : LMU par défaut, qu'il tourne ou non (18/12 : « LMU détecté » trompeur)
+                    print("  Plus d'autre jeu lancé : Apex lit Le Mans Ultimate (ou attend un jeu)")
+                else:
+                    print(f"  Jeu détecté : {GAME_LABELS.get(new.game, 'Le Mans Ultimate')}")
                 self.cur = new
         return self.cur
 

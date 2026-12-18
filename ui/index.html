@@ -734,15 +734,6 @@ function applyLang() {
   document.documentElement.lang = LANG;
   if (typeof vrList === "function" && $("vrlist")) vrList();
   if (typeof obsList === "function" && $("obslist")) obsList();
-function obsList() {
-  $("obslist").innerHTML = VRB.map(b => `<div class="setrow"><span>${T(b[1], b[2])} <small style="color:var(--muted)">${b[3]} × ${b[4]}</small></span>`
-    + `<div class="setctl"><button data-obs="${b[0]}">${T("Copier l'adresse", "Copy the address")}</button></div></div>`).join("");
-  $("obslist").querySelectorAll("button[data-obs]").forEach(btn => btn.onclick = async () => {
-    await copyTxt(`${location.origin}/ov?b=${btn.dataset.obs}&obs=1`);
-    btn.textContent = T("Copié ✓", "Copied ✓"); setTimeout(() => btn.textContent = T("Copier l'adresse", "Copy the address"), 2500);
-  });
-}
-obsList();
   document.querySelectorAll("[data-en]").forEach(el => { if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML; el.innerHTML = TA(el.dataset.fr, el.dataset.en); });
   [["enTitle", "title"], ["enPlaceholder", "placeholder"], ["enAria", "aria-label"]].forEach(([k, attr]) =>
     document.querySelectorAll(`[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}]`).forEach(el => {
@@ -1193,6 +1184,15 @@ function vrList() {
   });
 }
 vrList();
+function obsList() {
+  $("obslist").innerHTML = VRB.map(b => `<div class="setrow"><span>${T(b[1], b[2])} <small style="color:var(--muted)">${b[3]} × ${b[4]}</small></span>`
+    + `<div class="setctl"><button data-obs="${b[0]}">${T("Copier l'adresse", "Copy the address")}</button></div></div>`).join("");
+  $("obslist").querySelectorAll("button[data-obs]").forEach(btn => btn.onclick = async () => {
+    await copyTxt(`${location.origin}/ov?b=${btn.dataset.obs}&obs=1`);
+    btn.textContent = T("Copié ✓", "Copied ✓"); setTimeout(() => btn.textContent = T("Copier l'adresse", "Copy the address"), 2500);
+  });
+}
+obsList();
 $("ovcopy").onclick = async () => {
   const url = location.origin + "/overlay";
   try { await navigator.clipboard.writeText(url); } catch (e) { const a = document.createElement("textarea"); a.value = url; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }

@@ -16,6 +16,8 @@
   Corrigé : freins en kelvins dans rF2 aussi (on ajoutait 273 : 1 000 °C affichés). Volant Moza : à configurer
   dans rF2 (Settings → Controls), rien à voir avec Apex. À surveiller : hauteurs de caisse négatives dans le journal
   (« sol mini AVG -28 mm ») : rF2 ne les compte peut-être pas comme LMU, ne pas en tirer de conseil suspension.
+- Réglages, overlays « Dans OBS » : la liste des adresses était vide (fonction `obsList` collée par erreur dans
+  `applyLang`, jamais appelée en français). Remise à côté de `vrList`.
 
 ## 17/12/2026 (soir)
 - Page Relais, « Préparer la course » en 3 étapes : ① la course (nom, date, heure de début, durée, essais / qualif / attente),

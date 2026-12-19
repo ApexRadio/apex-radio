@@ -3,6 +3,12 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 19/12/2026
+- **Nouvelles voix choisies par Laurent (19/12)** : moteur Pocket TTS (Kyutai). **Estelle** (CC0, voix française)
+  remplace Jessica, **Paul** (VCTK, CC BY 4.0) remplace Pierre. Voix MLS écartées (incompréhensibles). Page d'écoute
+  des 20 voix Pocket libres : https://claude.ai/artifact/7GzWkfM5YuaYnxAujaJQP7 (Cosette et Jean exclues : NC).
+  Les autres voix = packs Patreon en **accès anticipé** (Pit Wall + Écurie d'abord, puis tout le monde quelques
+  semaines après) : pas de verrou (voix libres + appli GPL). Citer les auteurs CC BY dans l'appli. À faire après
+  dimanche : poids de l'installateur (version ONNX allégée ? licence à vérifier), test en course sur le PC de Laurent.
 - **Licences des voix (vérifié le 19/12)** : Jessica / Pierre (fr_FR-upmc-medium) sont « Finetuned from lessac »,
   et lessac = licence de recherche Blizzard 2013 (recherche seulement) ; Northern (en_GB-northern_english_male)
   très probablement pareil (absente des listes de voix sûres, fiche pas lue). Siwis (CC BY 4.0), LJ, Kristin, John

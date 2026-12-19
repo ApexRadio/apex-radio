@@ -39,7 +39,6 @@ def _seance(tmp_path, monkeypatch, arrets=(9, 38), voie=False, compteur=False, t
 
 def test_arrets_comptes_sans_tours_chronometres(tmp_path, monkeypatch):
     d = _seance(tmp_path, monkeypatch)
-    assert 9 not in [l["n"] for l in d["laps"]]  # comme chez le pilote : le tour d'entrée n'est pas gardé
     assert debrief.stop_count(d) == 2
     assert "2 arrêt" in debrief.summary_text(d) or "2 stop" in debrief.summary_text(d)
 
@@ -62,3 +61,13 @@ def test_pas_d_arret(tmp_path, monkeypatch):
 def test_ancien_debrief_sans_compteur():
     d = {"laps": [{"pit": True}, {"pit": False}, {"pit": True}]}
     assert debrief.stop_count(d) == 2
+
+
+def test_tours_sans_temps_gardes(tmp_path, monkeypatch):
+    d = _seance(tmp_path, monkeypatch)
+    l9 = next(l for l in d["laps"] if l["n"] == 9)
+    assert l9["time"] is None and not l9["valid"] and l9["pit"]
+    html = debrief.render(d)
+    assert "stand" in html or "pit" in html
+    # les moyennes et le meilleur tour ne comptent que les tours chronométrés
+    assert "1:38.000" in html

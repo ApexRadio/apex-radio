@@ -186,14 +186,17 @@ class Recorder:
             return
         # un tour vient d'être bouclé
         self._laps_seen = s.laps_done
-        if s.last_lap and s.laps_done >= 1:
+        if s.laps_done >= 1:
+            # tour sans temps (entrée / sortie des stands, tour annulé par le jeu) : gardé quand même,
+            # sinon l'arrêt et le tour disparaissent du débrief (retour d'un pilote, 19/12)
+            timed = bool(s.last_lap)
             used = (self._lap_fuel - s.fuel) if self._lap_fuel is not None and self._lap_fuel >= s.fuel else None
             self.data["laps"].append(
                 {
                     "n": s.laps_done,
-                    "time": s.last_lap,
-                    "sectors": s.sectors,
-                    "valid": not self._lap_invalid and not self._lap_pit,
+                    "time": s.last_lap if timed else None,
+                    "sectors": s.sectors if timed else None,
+                    "valid": timed and not self._lap_invalid and not self._lap_pit,
                     "pit": self._lap_pit,
                     "pos": s.class_position or s.position,
                     "fuel_used": used,
@@ -449,8 +452,8 @@ def render(d: dict) -> str:
             f"{pit_lines}<polyline points='{pts}' fill='none' stroke='#00E5FF' stroke-width='2'/>{dots}</svg>"
             "<p class='muted'>"
             + L(
-                "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides non affichés.",
-                "Yellow: best lap · pink dashes: pit visit · invalid laps not shown.",
+                "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides ou sans temps non affichés.",
+                "Yellow: best lap · pink dashes: pit visit · invalid or untimed laps not shown.",
             )
             + "</p>"
         )
@@ -458,7 +461,7 @@ def render(d: dict) -> str:
     rows = "".join(
         f"<tr class='{'' if l['valid'] else 'inv'}'><td>{l['n']}</td><td class='mono'>{fmt(l['time'])}</td>"
         + ("".join(f"<td class='mono'>{x:.3f}</td>" for x in l["sectors"]) if l["sectors"] else "<td></td>" * 3)
-        + f"<td>P{l['pos']}</td><td class='mono'>{(l['fuel_used'] or 0):.2f}</td><td>{L('stand', 'pit') if l['pit'] else (L('invalide', 'invalid') if not l['valid'] else '')}</td></tr>"
+        + f"<td>P{l['pos']}</td><td class='mono'>{(l['fuel_used'] or 0):.2f}</td><td>{L('stand', 'pit') if l['pit'] else (L('sans temps', 'untimed') if l['time'] is None else (L('invalide', 'invalid') if not l['valid'] else ''))}</td></tr>"
         for l in laps
     )
     # rythme par tranche de 5 tours propres (régularité, usure)

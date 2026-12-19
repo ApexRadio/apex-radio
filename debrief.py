@@ -57,24 +57,37 @@ class Recorder:
         self._lap_pit = False
         self._lap_invalid = False
         self._ty = None  # pneus pendant le tour en cours (moyennes, maxima)
-        self._fuel_prev = None  # essence au dernier passage : si elle remonte, il y a eu un plein
+        self._fuel_low = None  # essence la plus basse vue depuis le dernier plein
         self._stops_prev = None  # compteur d'arrêts du jeu (LMU, rF2), quand il existe
+        self._visit = False  # en train de passer au stand (pour ne compter qu'une fois)
+        self._visit_until = 0.0
 
     def _stop_seen(self, s) -> bool:
-        """Secours si le jeu ne signale pas la voie des stands : l'essence remonte (plein)
-        ou son compteur d'arrêts avance."""
-        seen = False
+        """Arrêt au stand vu pendant ce tour, et compté une seule fois par visite dans data["stops"].
+        Signes : voie des stands (in_pits), plein (l'essence remonte d'au moins 1 l depuis son plus bas
+        du tour) ou compteur d'arrêts du jeu (LMU, rF2). Compté ici et pas sur les tours : le jeu ne donne
+        souvent pas de temps aux tours d'entrée et de sortie des stands, et ces tours ne sont pas gardés."""
+        el = getattr(s, "elapsed", None)
+        now = el if isinstance(el, (int, float)) and el > 0 else time.monotonic()
         fuel = getattr(s, "fuel", None)
-        if isinstance(fuel, (int, float)) and isinstance(self._fuel_prev, (int, float)) and fuel > self._fuel_prev + 0.5:
-            seen = True
+        refuel = False
         if isinstance(fuel, (int, float)):
-            self._fuel_prev = fuel
+            if self._fuel_low is None or fuel < self._fuel_low:
+                self._fuel_low = fuel
+            refuel = fuel > self._fuel_low + 1.0
         n = getattr(s, "pit_stops", None)
-        if isinstance(n, int) and isinstance(self._stops_prev, int) and n > self._stops_prev:
-            seen = True
+        counter = isinstance(n, int) and isinstance(self._stops_prev, int) and n > self._stops_prev
         if isinstance(n, int):
             self._stops_prev = n
-        return seen
+        if refuel or counter:
+            self._visit_until = now + 90  # le plein dure : une seule visite
+        signal = bool(s.in_pits) or refuel or counter
+        if signal and not self._visit:
+            self.data["stops"] = self.data.get("stops", 0) + 1
+        self._visit = bool(s.in_pits) or now < self._visit_until
+        if refuel:
+            self._fuel_low = fuel  # nouveau plein : on repart de là
+        return signal
 
     # --------------------------------------------------------------- pneus
     def _tyre_sample(self, s) -> None:
@@ -135,12 +148,16 @@ class Recorder:
             "radio": [],
             "incidents": 0,
             "setup": None,
+            "stops": 0,
         }
         self._laps_seen = s.laps_done
         self._lap_fuel = s.fuel
         self._ty = None
-        self._fuel_prev = s.fuel
+        self._fuel_low = s.fuel
         self._stops_prev = getattr(s, "pit_stops", None)
+        self._visit = bool(s.in_pits)  # départ depuis le stand : pas un arrêt
+        self._visit_until = 0.0
+        self.data["stops"] = 0
 
     def update(self, s, lt, beh, eng, setup_label=None) -> None:
         if not s.on_track or not s.track:
@@ -148,7 +165,8 @@ class Recorder:
         key = (s.track, s.car, s.session_code)
         if key != self.key or (self._laps_seen is not None and s.laps_done < self._laps_seen):
             self._start(s)
-        self._lap_pit |= s.in_pits or self._stop_seen(s)
+        seen = self._stop_seen(s)  # toujours appelé : il compte les visites
+        self._lap_pit |= s.in_pits or seen
         self._lap_invalid |= s.lap_invalid
         try:
             self._tyre_sample(s)
@@ -356,6 +374,12 @@ def tyres_html(d: dict) -> str:
     )
 
 
+def stop_count(d: dict) -> int:
+    """Arrêts au stand : le compteur du débrief, sinon (anciens débriefs) les tours marqués 🔧."""
+    marked = sum(1 for l in d["laps"] if l.get("pit"))
+    return d["stops"] if isinstance(d.get("stops"), int) else marked
+
+
 def render(d: dict) -> str:
     laps = d["laps"]
     valid = [l for l in laps if l["valid"]]
@@ -365,7 +389,7 @@ def render(d: dict) -> str:
     avg = statistics.mean(clean) if clean else None
     spread = statistics.pstdev(clean) if len(clean) > 1 else None
     fuel = [l["fuel_used"] for l in laps if l["valid"] and l.get("fuel_used")]
-    pits = sum(1 for l in laps if l["pit"])
+    pits = stop_count(d)
     gained = (d["start_pos"] - d["end_pos"]) if d.get("start_pos") and d.get("end_pos") else None
 
     def tile(label, value, sub=""):
@@ -526,7 +550,7 @@ def summary_text(d: dict) -> str:
     best = min(times) if times else None
     clean = [t for t in times if best and t < best * 1.07]
     avg = statistics.mean(clean) if clean else None
-    pits = sum(1 for l in laps if l["pit"])
+    pits = stop_count(d)
     gained = (d["start_pos"] - d["end_pos"]) if d.get("start_pos") and d.get("end_pos") else None
     pos = f"P{d['end_pos']}" if d.get("end_pos") else ""
     gtxt = f" ({'+' if gained > 0 else ''}{gained})" if gained else ""

@@ -2,6 +2,21 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 19/12/2026
+- **Licences des voix (vérifié le 19/12)** : Jessica / Pierre (fr_FR-upmc-medium) sont « Finetuned from lessac »,
+  et lessac = licence de recherche Blizzard 2013 (recherche seulement) ; Northern (en_GB-northern_english_male)
+  très probablement pareil (absente des listes de voix sûres, fiche pas lue). Siwis (CC BY 4.0), LJ, Kristin, John
+  (domaine public) OK. Décidé avec Laurent : les remplacer. Semaine prochaine : tester fr_FR-mls-medium (CC BY 4.0,
+  plusieurs voix H/F) et Pocket TTS de Kyutai (code MIT, modèle CC BY 4.0, CPU, français, clonage seulement avec
+  accord), faire écouter à Laurent, puis migration automatique des joueurs vers la voix la plus proche + message.
+  Écartés : Voxtral (CC BY-NC), voix Tjiho (AGPL). Chatterbox (MIT, émotions) : seulement pour fabriquer à l'avance
+  des phrases fixes avec émotion, trop lourd en direct.
+- Patreon (proposé, à finaliser dans la feuille de route) : Paddock 3 € = rôle, remerciements, votes, coulisses ;
+  Pit Wall 6 € = + avant-premières, personnalités d'ingé, voix en plus ; Écurie 12 € = + suggestions prioritaires,
+  analyse perso (à la main pour commencer, puis le système d'analyse automatique quand il existera).
+- Branche `iracing-v2` (iRacing sur la 1.5.6) et document « Mode découverte et dialogues » validé par Laurent
+  (https://claude.ai/artifact/GyrEGd8WGXESAoyRfELyMz) : à coder la semaine prochaine.
+
 ## 18/12/2026
 - **1.5.6 PUBLIÉE le 18/12 vers 16h15** (release v1.5.6, ApexRadio-Setup-1.5.6.exe, annonce Discord partie). Le module
   rF2 a été compilé dans l'installateur (256 512 octets dans build/app/plugins/rf2). Reste : mise à jour OverTake.gg

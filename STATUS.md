@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 19/12/2026
+- **Débrief : arrêts au stand oubliés** (retour d'un pilote, course du 19/12 au matin : arrêt avec plein, débrief « 0 arrêt »). Secours dans `debrief.Recorder._stop_seen` : un tour compte comme passage au stand si l'essence remonte (+0,5) ou si le compteur d'arrêts du jeu (`pit_stops`, LMU/rF2) avance, en plus de `in_pits`. `tests/test_debrief_arrets.py`. Cause exacte non vue (demander le .json du débrief et le journal du pilote, et son jeu). Pas installé chez Laurent (après dimanche). Ligne CHANGELOG à mettre à la prochaine version.
 - **Nouvelles voix choisies par Laurent (19/12)** : moteur Pocket TTS (Kyutai). **Estelle** (CC0, voix française)
   remplace Jessica, **Paul** (VCTK, CC BY 4.0) remplace Pierre. Voix MLS écartées (incompréhensibles). Page d'écoute
   des 20 voix Pocket libres : https://claude.ai/artifact/7GzWkfM5YuaYnxAujaJQP7 (Cosette et Jean exclues : NC).

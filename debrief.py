@@ -57,6 +57,24 @@ class Recorder:
         self._lap_pit = False
         self._lap_invalid = False
         self._ty = None  # pneus pendant le tour en cours (moyennes, maxima)
+        self._fuel_prev = None  # essence au dernier passage : si elle remonte, il y a eu un plein
+        self._stops_prev = None  # compteur d'arrêts du jeu (LMU, rF2), quand il existe
+
+    def _stop_seen(self, s) -> bool:
+        """Secours si le jeu ne signale pas la voie des stands : l'essence remonte (plein)
+        ou son compteur d'arrêts avance."""
+        seen = False
+        fuel = getattr(s, "fuel", None)
+        if isinstance(fuel, (int, float)) and isinstance(self._fuel_prev, (int, float)) and fuel > self._fuel_prev + 0.5:
+            seen = True
+        if isinstance(fuel, (int, float)):
+            self._fuel_prev = fuel
+        n = getattr(s, "pit_stops", None)
+        if isinstance(n, int) and isinstance(self._stops_prev, int) and n > self._stops_prev:
+            seen = True
+        if isinstance(n, int):
+            self._stops_prev = n
+        return seen
 
     # --------------------------------------------------------------- pneus
     def _tyre_sample(self, s) -> None:
@@ -121,6 +139,8 @@ class Recorder:
         self._laps_seen = s.laps_done
         self._lap_fuel = s.fuel
         self._ty = None
+        self._fuel_prev = s.fuel
+        self._stops_prev = getattr(s, "pit_stops", None)
 
     def update(self, s, lt, beh, eng, setup_label=None) -> None:
         if not s.on_track or not s.track:
@@ -128,7 +148,7 @@ class Recorder:
         key = (s.track, s.car, s.session_code)
         if key != self.key or (self._laps_seen is not None and s.laps_done < self._laps_seen):
             self._start(s)
-        self._lap_pit |= s.in_pits
+        self._lap_pit |= s.in_pits or self._stop_seen(s)
         self._lap_invalid |= s.lap_invalid
         try:
             self._tyre_sample(s)

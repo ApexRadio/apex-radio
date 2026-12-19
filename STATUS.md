@@ -14,6 +14,10 @@
 - Patreon (proposé, à finaliser dans la feuille de route) : Paddock 3 € = rôle, remerciements, votes, coulisses ;
   Pit Wall 6 € = + avant-premières, personnalités d'ingé, voix en plus ; Écurie 12 € = + suggestions prioritaires,
   analyse perso (à la main pour commencer, puis le système d'analyse automatique quand il existera).
+- Réglages en anglais : les menus déroulants (coach, push-to-talk, reconnaissance, ton, annonces, encouragements,
+  couleur, lancement LMU) restaient en français : remplis au chargement avec LANG = « fr » avant la réponse du
+  serveur. Les options gardent leur paire (data-trf / data-tre) et `applyLang` les retraduit (retour OverTake, 19/12).
+- Correction : Northern n'est PAS concernée (« Finetuned from the rdh base model … CC0 ») : seules Jessica / Pierre.
 - Branche `iracing-v2` (iRacing sur la 1.5.6) et document « Mode découverte et dialogues » validé par Laurent
   (https://claude.ai/artifact/GyrEGd8WGXESAoyRfELyMz) : à coder la semaine prochaine.
 

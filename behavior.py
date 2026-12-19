@@ -367,6 +367,9 @@ class Behavior:
         for k in ("tc", "abs"):
             if self.ctrl.get(k):
                 out[k] = int(round(self.ctrl[k]))
+        for k in ("tccut", "tcslip"):  # 0 est un vrai réglage ici (coupure / glissement au minimum)
+            if self.ctrl.get(k) is not None:
+                out[k] = int(round(self.ctrl[k]))
         return out
 
     def setup_findings(self) -> list:

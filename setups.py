@@ -894,9 +894,14 @@ class Workshop:
                                 "why": L(f"{why} ({dec(f'{bf:.1f}')} % à l'avant)", f"{why} ({bf:.1f} % front)"),
                             }
                         )
-        for k, key in (("tc", "TractionControlMapSetting"), ("abs", "AntilockBrakeSystemMapSetting")):
+        for k, key in (
+            ("tc", "TractionControlMapSetting"),
+            ("abs", "AntilockBrakeSystemMapSetting"),
+            ("tccut", "TCPowerCutMapSetting"),
+            ("tcslip", "TCSlipAngleMapSetting"),
+        ):
             v, cur = live.get(k), s.get("CONTROLS", key)
-            if not v or not cur:
+            if v is None or (not v and k in ("tc", "abs")) or not cur:
                 continue
             idx, disp, _ = cur
             if _num(disp) is None or int(_num(disp)) != idx or v == idx:

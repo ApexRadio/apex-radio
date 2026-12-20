@@ -257,6 +257,7 @@ class Traffic:
     BLUE_GAP = 5.0
     BLUE_GAP_PROTO_ON_GT = 10.0
     BLUE_EVERY = 8.0  # s entre deux annonces « derrière » (indépendant des annonces de trafic devant)
+    CLASS_EVERY = 180.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (pas pour un tour pris)
 
     def _faster_behind(self, s, me, pace, mine, speed, now, say) -> None:
         Lm = s.track_len
@@ -299,6 +300,13 @@ class Traffic:
         secs = int(round(gap))
         if lapping and now - getattr(self, "lap_call", -999) < 150:
             return  # déjà prévenu il y a peu qu'une voiture de ta catégorie te prend un tour : pas en boucle
+        if not lapping:
+            # 20/12 (6 h en LMP2) : « Hypercar qui arrive derrière, 5 secondes » 66 fois. Un ingénieur prévient, puis
+            # laisse le pilote gérer : une annonce par catégorie plus rapide toutes les 3 minutes au plus.
+            calls = self.__dict__.setdefault("class_call", {})
+            if now - calls.get(c["c"], -999) < self.CLASS_EVERY:
+                return
+            calls[c["c"]] = now
         if lapping:
             self.lap_call = now
             # sa place dans la catégorie : « leader » seulement si c'est vraiment le P1

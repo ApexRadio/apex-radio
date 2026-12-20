@@ -421,6 +421,8 @@ class LMUSource:
             "blue": int(getattr(car, "mFlag", 0) or 0) == 6,
             "penalties": car.mNumPenalties,
             "time_left": max(0.0, info.mEndET - info.mCurrentET) if info.mEndET > 0 else None,
+            "elapsed": info.mCurrentET,  # planning des relais : il suit aussi les relais du coéquipier
+            "phase": info.mGamePhase,
             "ahead": {"name": _txt(ahead.mDriverName), "cpos": k, "gap": gap(ahead, car)} if ahead else None,
             "behind": {"name": _txt(behind.mDriverName), "cpos": k + 2, "gap": gap(car, behind)} if behind else None,
         }

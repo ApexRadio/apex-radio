@@ -223,7 +223,10 @@ class Engineer:
         d'essence. Le menu des stands est réajusté à l'entrée de la voie des stands (pitmenu.PitCrew.update)."""
         laps = p.laps_to_finish
         full = min(s.fuel_capacity / fpl if s.fuel_capacity else math.inf, (1.0 / epl) if epl else math.inf)
-        after = 0 if laps + MARGIN_LAPS <= full else math.ceil((laps + MARGIN_LAPS - full) / max(full - MARGIN_LAPS, 1.0))
+        # 20/12 (Laurent, 6 h) : 28 tours à faire pour un plein de 28,8 tours : la marge faisait prévoir un arrêt de plus,
+        # et le menu passait à 41 litres (2 relais de 14 tours) alors que l'annonce disait 74 litres. Un plein qui suffit
+        # pour finir : on fait le plein (la marge se gère avec l'économie d'essence, comme l'annonce « box »).
+        after = 0 if laps <= full else math.ceil((laps + MARGIN_LAPS - full) / max(full - MARGIN_LAPS, 1.0))
         stint = laps / (1 + after)  # arrêts encore nécessaires après celui-ci : on répartit
         fpl_safe = self._per_lap("fuel", safe=True) or fpl
         need = (stint + MARGIN_LAPS) * fpl_safe

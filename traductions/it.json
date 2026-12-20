@@ -462,367 +462,367 @@
   {
    "fr": "Super tour, {0} {1} de mieux que le précédent !",
    "en": "Great lap, {2} seconds quicker than the last one!",
-   "ou": "alerts.py:1030",
+   "ou": "alerts.py:1038",
    "texte": "Gran giro, {0} secondi meglio del precedente!"
   },
   {
    "fr": "Gros tour ! {0} {1} de mieux.",
    "en": "Big lap! {2} seconds quicker.",
-   "ou": "alerts.py:1031",
+   "ou": "alerts.py:1039",
    "texte": "Giro enorme! {0} secondi meglio."
   },
   {
    "fr": "Excellent, tu as gagné {0} {1} sur ce tour.",
    "en": "Excellent, you found {2} seconds on that lap.",
-   "ou": "alerts.py:1032",
+   "ou": "alerts.py:1040",
    "texte": "Eccellente, hai guadagnato {0} secondi in questo giro."
   },
   {
    "fr": "Belle régularité, continue sur ce rythme.",
    "en": "Nice and consistent, keep this pace.",
-   "ou": "alerts.py:1041",
+   "ou": "alerts.py:1049",
    "texte": "Bello costante, tieni questo ritmo."
   },
   {
    "fr": "Très régulier, c'est parfait.",
    "en": "Very consistent, that's perfect.",
-   "ou": "alerts.py:1042",
+   "ou": "alerts.py:1050",
    "texte": "Molto costante, perfetto."
   },
   {
    "fr": "Même chrono que le tour d'avant, super régularité.",
    "en": "Same time as last lap, great consistency.",
-   "ou": "alerts.py:1043",
+   "ou": "alerts.py:1051",
    "texte": "Stesso tempo del giro precedente, grande costanza."
   },
   {
    "fr": "On a eu un coup dur, mais tu remontes. Continue comme ça !",
    "en": "We had a tough moment, but you're coming back. Keep it up!",
-   "ou": "alerts.py:1056",
+   "ou": "alerts.py:1064",
    "texte": "Abbiamo avuto un momento difficile, ma stai rimontando. Continua così!"
   },
   {
    "fr": "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
    "en": "Forget the incident, look ahead, you're quicker than them.",
-   "ou": "alerts.py:1060",
+   "ou": "alerts.py:1068",
    "texte": "Dimentica l'incidente, guarda avanti, sei più veloce di loro."
   },
   {
    "fr": "Belle réaction après le pépin, je sens que tu vas remonter.",
    "en": "Great reaction after the trouble, I can feel you climbing back.",
-   "ou": "alerts.py:1064",
+   "ou": "alerts.py:1072",
    "texte": "Gran reazione dopo il problema, sento che stai risalendo."
   },
   {
    "fr": "Tu es en tête, garde la tête froide !",
    "en": "You're leading, stay cool!",
-   "ou": "alerts.py:1073",
+   "ou": "alerts.py:1081",
    "texte": "Sei in testa, mantieni la calma!"
   },
   {
    "fr": "P{0}, tu es sur le podium, garde la tête froide !",
    "en": "P{0}, you're on the podium, stay cool!",
-   "ou": "alerts.py:1076",
+   "ou": "alerts.py:1084",
    "texte": "P{0}, sei sul podio, stai tranquillo!"
   },
   {
    "fr": " au virage {0}",
    "en": " at turn {0}",
-   "ou": "alerts.py:1106",
+   "ou": "alerts.py:1114",
    "texte": " alla curva {0}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}.",
    "en": "Track limits{0}: {4} of {5} points.",
-   "ou": "alerts.py:1119",
+   "ou": "alerts.py:1127",
    "texte": "Limiti della pista{0}: {1} {2?punti:punto} su {3}."
   },
   {
    "fr": "la prochaine, c'est la pénalité !",
    "en": "next one is a penalty!",
-   "ou": "alerts.py:1126",
+   "ou": "alerts.py:1134",
    "texte": "la prossima è penalità!"
   },
   {
    "fr": "encore {0} point{1} avant la pénalité.",
    "en": "{2} more points before a penalty.",
-   "ou": "alerts.py:1128",
+   "ou": "alerts.py:1136",
    "texte": "ancora {0} {1?punti:punto} prima della penalità."
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}, {4}",
    "en": "Track limits{0}: {5} of {6} points, {4}",
-   "ou": "alerts.py:1134",
+   "ou": "alerts.py:1142",
    "texte": "Limiti della pista{0}: {1} {2?punti:punto} su {3}, {4}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2}.",
    "en": "Track limits{0}: {1} point{2}.",
-   "ou": "alerts.py:1143",
+   "ou": "alerts.py:1151",
    "texte": "Limiti della pista{0}: {1} {2?punti:punto}."
   },
   {
    "fr": "Drapeau à damier ! Tu finis P{0}.",
    "en": "Chequered flag! You finish P{0}.",
-   "ou": "alerts.py:1165",
+   "ou": "alerts.py:1173",
    "texte": "Bandiera a scacchi! Chiudi P{0}."
   },
   {
    "fr": "Drapeau à damier ! Victoire, bravo, superbe course !",
    "en": "Chequered flag! You win it, superb race!",
-   "ou": "alerts.py:1167",
+   "ou": "alerts.py:1175",
    "texte": "Bandiera a scacchi! Vittoria, bravo, gran gara!"
   },
   {
    "fr": " Sur le podium !",
    "en": " On the podium!",
-   "ou": "alerts.py:1168",
+   "ou": "alerts.py:1176",
    "texte": " Sul podio!"
   },
   {
    "fr": " Bien joué.",
    "en": " Well done.",
-   "ou": "alerts.py:1170",
+   "ou": "alerts.py:1178",
    "texte": " Ben fatto."
   },
   {
    "fr": " {0} places de gagnées, belle remontée !",
    "en": " {0} places gained, great comeback!",
-   "ou": "alerts.py:1173",
+   "ou": "alerts.py:1181",
    "texte": " {0} posizioni guadagnate, bella rimonta!"
   },
   {
    "fr": " Une place de gagnée, bien joué.",
    "en": " One place gained, well done.",
-   "ou": "alerts.py:1175",
+   "ou": "alerts.py:1183",
    "texte": " Una posizione guadagnata, ben fatto."
   },
   {
    "fr": " {0} places de gagnées, bien joué.",
    "en": " {0} places gained, well done.",
-   "ou": "alerts.py:1177",
+   "ou": "alerts.py:1185",
    "texte": " {0} posizioni guadagnate, ben fatto."
   },
   {
    "fr": " Place conservée",
    "en": " Place held",
-   "ou": "alerts.py:1179",
+   "ou": "alerts.py:1187",
    "texte": " Posizione mantenuta"
   },
   {
    "fr": " malgré les accrochages.",
    "en": " despite the incidents.",
-   "ou": "alerts.py:1180",
+   "ou": "alerts.py:1188",
    "texte": " nonostante gli incidenti."
   },
   {
    "fr": ", course solide.",
    "en": ", solid race.",
-   "ou": "alerts.py:1180",
+   "ou": "alerts.py:1188",
    "texte": ", gara solida."
   },
   {
    "fr": " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
    "en": " Tough race, but you brought it home. We'll go over it in the debrief.",
-   "ou": "alerts.py:1183",
+   "ou": "alerts.py:1191",
    "texte": " Gara complicata, ma l'hai portata a termine. Ne parliamo al debriefing."
   },
   {
    "fr": " Pas notre meilleure course, on regardera ça au débrief.",
    "en": " Not our best race, we'll look at it in the debrief.",
-   "ou": "alerts.py:1188",
+   "ou": "alerts.py:1196",
    "texte": " Non la nostra gara migliore, la guardiamo al debriefing."
   },
   {
    "fr": "Pneus en température, tu peux attaquer. Les freins restent un peu froids, prudence aux gros freinages.",
    "en": "Tyres are up to temperature, you can push. Brakes are still a bit cold, careful in the big braking zones.",
-   "ou": "alerts.py:1253",
+   "ou": "alerts.py:1261",
    "texte": "Gomme in temperatura, puoi spingere. I freni sono ancora un po' freddi, attenzione nelle staccate forti."
   },
   {
    "fr": "Les pneus ont du mal à monter en température. Fais-les travailler un peu plus, prudence.",
    "en": "The tyres are struggling to warm up. Work them a bit harder, and stay careful.",
-   "ou": "alerts.py:1264",
+   "ou": "alerts.py:1272",
    "texte": "Le gomme faticano ad andare in temperatura. Falle lavorare un po' di più, con prudenza."
   },
   {
    "fr": "Attention, pneus froids et freins froids. Doucement au premier freinage.",
    "en": "Careful, cold tyres and cold brakes. Easy on the first braking zone.",
-   "ou": "alerts.py:1279",
+   "ou": "alerts.py:1287",
    "texte": "Attenzione, gomme e freni freddi. Delicato alla prima frenata."
   },
   {
    "fr": "Attention, pneus froids. Fais-les monter en température avant d'attaquer.",
    "en": "Careful, cold tyres. Bring them up to temperature before you push.",
-   "ou": "alerts.py:1287",
+   "ou": "alerts.py:1295",
    "texte": "Attenzione, gomme fredde. Portale in temperatura prima di spingere."
   },
   {
    "fr": "Attention, freins froids. Freine plus tôt les premiers virages.",
    "en": "Careful, cold brakes. Brake earlier for the first few corners.",
-   "ou": "alerts.py:1295",
+   "ou": "alerts.py:1303",
    "texte": "Attenzione, freni freddi. Frena prima nelle prime curve."
   },
   {
    "fr": "Pneus en température. Tu peux attaquer !",
    "en": "Tyres are up to temperature. You can push now!",
-   "ou": "alerts.py:1306",
+   "ou": "alerts.py:1314",
    "texte": "Gomme in temperatura. Puoi spingere!"
   },
   {
    "fr": "Pneus et freins en température. C'est le moment d'attaquer !",
    "en": "Tyres and brakes are up to temperature. Go on, you can push now!",
-   "ou": "alerts.py:1313",
+   "ou": "alerts.py:1321",
    "texte": "Gomme e freni in temperatura. È il momento di spingere!"
   },
   {
    "fr": "Tout est chaud, pneus et freins. À toi de jouer !",
    "en": "Everything's warm, tyres and brakes. Over to you!",
-   "ou": "alerts.py:1317",
+   "ou": "alerts.py:1325",
    "texte": "Tutto caldo, gomme e freni. Tocca a te!"
   },
   {
    "fr": "C'est bon, pneus et freins sont prêts. Tu peux pousser !",
    "en": "All good, tyres and brakes are ready. You can push!",
-   "ou": "alerts.py:1318",
+   "ou": "alerts.py:1326",
    "texte": "Tutto ok, gomme e freni pronti. Puoi spingere!"
   },
   {
    "fr": "{0}, version {1}",
    "en": "{0}, {1} version",
-   "ou": "alerts.py:1331",
+   "ou": "alerts.py:1339",
    "texte": "{0}, versione {1}"
   },
   {
    "fr": "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
    "en": "I can't see your car yet. Go to the garage or get in the car.",
-   "ou": "alerts.py:1336",
+   "ou": "alerts.py:1344",
    "texte": "Non vedo ancora la tua macchina. Vai ai box o sali in macchina."
   },
   {
    "fr": "Tu es en catégorie {0}, sur la {1}.",
    "en": "You're in the {0} class, in the {1}.",
-   "ou": "alerts.py:1351",
+   "ou": "alerts.py:1359",
    "texte": "Sei nella categoria {0}, con la {1}."
   },
   {
    "fr": "Tu es en {0}.",
    "en": "You're in the {0}.",
-   "ou": "alerts.py:1355",
+   "ou": "alerts.py:1363",
    "texte": "Sei sulla {0}."
   },
   {
    "fr": " Charge bien un setup fait pour la {0} {1}.",
    "en": " Make sure you load a setup made for the {1} {0}.",
-   "ou": "alerts.py:1358",
+   "ou": "alerts.py:1366",
    "texte": " Assicurati di caricare un setup fatto per la {1} {0}."
   },
   {
    "fr": "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
    "en": "Contact! Heavy body damage, we'll fix it at the next stop.",
-   "ou": "alerts.py:1437",
+   "ou": "alerts.py:1445",
    "texte": "Contatto! Gravi danni alla carrozzeria, ripariamo alla prossima sosta."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1461",
+   "ou": "alerts.py:1469",
    "texte": "Foratura {0}! Box, vai piano."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1466",
+   "ou": "alerts.py:1474",
    "texte": "Persa la ruota {0}! Box subito."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1470",
+   "ou": "alerts.py:1478",
    "texte": "Si è staccato un pezzo dalla macchina."
   },
   {
    "fr": "Contact, dégâts légers.",
    "en": "Contact, light damage.",
-   "ou": "alerts.py:1500",
+   "ou": "alerts.py:1508",
    "texte": "Contatto, danni leggeri."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1502",
+   "ou": "alerts.py:1510",
    "texte": "Contatto, nessun danno."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1539",
+   "ou": "alerts.py:1547",
    "texte": "Aerodinamica danneggiata {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1540",
+   "ou": "alerts.py:1548",
    "texte": " La sistemiamo alla prossima sosta."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1550",
+   "ou": "alerts.py:1558",
    "texte": "Sospensione {0} danneggiata {1} %. Attenzione al comportamento."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1647",
+   "ou": "alerts.py:1655",
    "texte": "La pista si raffredda: {0} gradi, {1} in meno. Un po' meno grip, attenzione in frenata."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1655",
+   "ou": "alerts.py:1663",
    "texte": "La pista si scalda: {0} gradi, {1} in più. Tieni d'occhio le gomme."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:1743",
+   "ou": "alerts.py:1751",
    "texte": "Meteo: probabile pioggia tra circa {0} minuti, {1} % di probabilità."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:1752",
+   "ou": "alerts.py:1760",
    "texte": "Meteo: si asciuga tra circa {0} minuti."
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:1824",
+   "ou": "alerts.py:1832",
    "texte": "Limitatore!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:1827",
+   "ou": "alerts.py:1835",
    "texte": "Limitatore, ti becchi una penalità!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:1861",
+   "ou": "alerts.py:1869",
    "texte": "Attenzione in uscita, arriva una {0}, tieni la linea."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:1867",
+   "ou": "alerts.py:1875",
    "texte": "Attenzione in uscita, arrivano {0} macchine, tieni la linea."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:1874",
+   "ou": "alerts.py:1882",
    "texte": "Uscita dai box libera."
   },
   {
@@ -852,55 +852,55 @@
   {
    "fr": "GT3",
    "en": "GTE",
-   "ou": "alerts.py:264",
+   "ou": "alerts.py:265",
    "texte": "GT3"
   },
   {
    "fr": "Le leader de ta catégorie arrive pour te prendre un tour, {0} secondes derrière.",
    "en": "Class leader coming to lap you, {0} seconds behind.",
-   "ou": "alerts.py:308",
+   "ou": "alerts.py:316",
    "texte": "Il leader della tua classe arriva per doppiarti, {0} secondi dietro."
   },
   {
    "fr": "{0} {1} arrivent derrière, {2} secondes. Laisse-les passer proprement.",
    "en": "{0} {1} cars coming up behind, {2} seconds. Let them by cleanly.",
-   "ou": "alerts.py:318",
+   "ou": "alerts.py:326",
    "texte": "{0} {1} arrivano da dietro, {2} secondi. Lasciali passare pulito."
   },
   {
    "fr": "{0} qui arrive derrière, {1} secondes.",
    "en": "{0} coming up behind, {1} seconds.",
-   "ou": "alerts.py:323",
+   "ou": "alerts.py:331",
    "texte": "{0} arriva da dietro, {1} secondi."
   },
   {
    "fr": "Je n'ai pas de trafic à te signaler pour l'instant.",
    "en": "Nothing to report on traffic right now.",
-   "ou": "alerts.py:360",
+   "ou": "alerts.py:368",
    "texte": "Per ora nessun traffico da segnalare."
   },
   {
    "fr": "Pas de voiture plus lente devant dans les 20 prochaines secondes, la piste est libre.",
    "en": "No slower car ahead in the next 20 seconds, clear track.",
-   "ou": "alerts.py:365",
+   "ou": "alerts.py:373",
    "texte": "Nessuna auto più lenta davanti nei prossimi 20 secondi, pista libera."
   },
   {
    "fr": "Prochaine voiture plus lente : une {0}, à {1} secondes.",
    "en": "Next slower car: a {0}, {1} seconds ahead.",
-   "ou": "alerts.py:371",
+   "ou": "alerts.py:379",
    "texte": "Prossima auto più lenta: una {0}, a {1} secondi."
   },
   {
    "fr": " C'est la seule dans les 20 prochaines secondes.",
    "en": " The only one in the next 20 seconds.",
-   "ou": "alerts.py:373",
+   "ou": "alerts.py:381",
    "texte": " È l'unica nei prossimi 20 secondi."
   },
   {
    "fr": " {0} voitures plus lentes dans les 20 prochaines secondes.",
    "en": " {0} slower cars in the next 20 seconds.",
-   "ou": "alerts.py:374",
+   "ou": "alerts.py:382",
    "texte": " {0} auto più lente nei prossimi 20 secondi."
   },
   {
@@ -912,44 +912,44 @@
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes, avant le virage {3}.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds, before turn {3}.",
-   "ou": "alerts.py:460",
+   "ou": "alerts.py:468",
    "texte": "{0} {1} più lente davanti, le prendi tra {2} secondi, prima della curva {3}."
   },
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes, au virage {3}.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds, at turn {3}.",
-   "ou": "alerts.py:465",
+   "ou": "alerts.py:473",
    "texte": "{0} {1} più lente davanti, le prendi tra {2} secondi, alla curva {3}."
   },
   {
    "fr": "{0} {1} plus lentes devant, tu es dans leurs roues dans {2} secondes.",
    "en": "{0} slower {1} cars ahead, you'll catch them in {2} seconds.",
-   "ou": "alerts.py:470",
+   "ou": "alerts.py:478",
    "texte": "{0} {1} più lente davanti, le prendi tra {2} secondi."
   },
   {
    "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes, avant le virage {2}.",
    "en": "Slower {0} ahead, you'll catch it in {1} seconds, before turn {2}.",
-   "ou": "alerts.py:476",
+   "ou": "alerts.py:484",
    "texte": "{0} più lenta davanti, la prendi tra {1} secondi, prima della curva {2}."
   },
   {
    "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes, au virage {2}.",
    "en": "Slower {0} ahead, you'll catch it in {1} seconds, at turn {2}.",
-   "ou": "alerts.py:481",
+   "ou": "alerts.py:489",
    "texte": "{0} più lenta davanti, la prendi tra {1} secondi, alla curva {2}."
-  },
-  {
-   "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes.",
-   "en": "Slower {0} ahead, you'll catch it in {1} seconds.",
-   "ou": "alerts.py:486",
-   "texte": "{0} più lenta davanti, la prendi tra {1} secondi."
   },
   {
    "fr": "HYPER",
    "en": "Hypercar",
    "ou": "alerts.py:49",
    "texte": "HYPER"
+  },
+  {
+   "fr": "{0} plus lente devant, tu es dans ses roues dans {1} secondes.",
+   "en": "Slower {0} ahead, you'll catch it in {1} seconds.",
+   "ou": "alerts.py:494",
+   "texte": "{0} più lenta davanti, la prendi tra {1} secondi."
   },
   {
    "fr": "LMH",
@@ -970,16 +970,16 @@
    "texte": "LMP2"
   },
   {
-   "fr": "la voiture",
-   "en": "the car",
-   "ou": "alerts.py:547",
-   "texte": "la macchina"
-  },
-  {
    "fr": "LMP3",
    "en": "LMP3",
    "ou": "alerts.py:55",
    "texte": "LMP3"
+  },
+  {
+   "fr": "la voiture",
+   "en": "the car",
+   "ou": "alerts.py:555",
+   "texte": "la macchina"
   },
   {
    "fr": "voiture",
@@ -990,368 +990,362 @@
   {
    "fr": "P{0} à {1} devant",
    "en": "P{0} {1} ahead",
-   "ou": "alerts.py:597",
+   "ou": "alerts.py:605",
    "texte": "P{0} {1} davanti"
   },
   {
    "fr": "P{0} à {1} derrière",
    "en": "P{0} {1} behind",
-   "ou": "alerts.py:599",
+   "ou": "alerts.py:607",
    "texte": "P{0} {1} dietro"
   },
   {
    "fr": "Point écarts :",
    "en": "Gaps:",
-   "ou": "alerts.py:602",
+   "ou": "alerts.py:610",
    "texte": "Distacchi:"
   },
   {
    "fr": "Les écarts :",
    "en": "Gap check:",
-   "ou": "alerts.py:602",
+   "ou": "alerts.py:610",
    "texte": "Controllo distacchi:"
   },
   {
    "fr": "Côté écarts,",
    "en": "On the gaps,",
-   "ou": "alerts.py:602",
+   "ou": "alerts.py:610",
    "texte": "Sui distacchi:"
   },
   {
    "fr": "Tu es dans les roues de P{0}, attaque !",
    "en": "You're on P{0}'s gearbox, attack!",
-   "ou": "alerts.py:629",
+   "ou": "alerts.py:637",
    "texte": "Sei attaccato al cambio di P{0}, attacca!"
   },
   {
    "fr": "Tu es collé à P{0}, c'est le moment d'attaquer !",
    "en": "You're glued to P{0}, time to attack!",
-   "ou": "alerts.py:630",
+   "ou": "alerts.py:638",
    "texte": "Sei incollato a P{0}, è ora di attaccare!"
   },
   {
    "fr": "P{0} est juste devant, à moins d'une seconde. Attaque !",
    "en": "P{0} is just ahead, under a second. Attack!",
-   "ou": "alerts.py:631",
+   "ou": "alerts.py:639",
    "texte": "P{0} è appena davanti, a meno di un secondo. Attacca!"
   },
   {
    "fr": "Mets-lui la pression, montre-toi dans ses rétros.",
    "en": "Put him under pressure, show yourself in his mirrors.",
-   "ou": "alerts.py:636",
+   "ou": "alerts.py:644",
    "texte": "Mettilo sotto pressione, fatti vedere nei suoi specchietti."
   },
   {
    "fr": "Il est à portée, cherche l'ouverture au freinage.",
    "en": "He's in range, look for a gap under braking.",
-   "ou": "alerts.py:636",
+   "ou": "alerts.py:644",
    "texte": "È a tiro, cerca un varco in frenata."
   },
   {
    "fr": "Il commence à craquer, reste collé et attends sa faute.",
    "en": "He's starting to crack, stay close and wait for his mistake.",
-   "ou": "alerts.py:636",
+   "ou": "alerts.py:644",
    "texte": "Sta cominciando a cedere, resta vicino e aspetta il suo errore."
   },
   {
    "fr": "Tu reprends {0} par tour sur P{1}, dans ses roues dans {2} tour{3}.",
    "en": "You're gaining {0} a lap on P{1}, on his gearbox in {2} lap{3}.",
-   "ou": "alerts.py:652",
+   "ou": "alerts.py:660",
    "texte": "Guadagni {0} al giro su P{1}, tra {2} {3?giri:giro} sei attaccato."
   },
   {
    "fr": "Tu reviens sur P{0}, {1} par tour. Tu seras sur lui dans {2} tour{3}.",
    "en": "You're closing on P{0}, {1} a lap. You'll be on him in {2} lap{3}.",
-   "ou": "alerts.py:656",
+   "ou": "alerts.py:664",
    "texte": "Ti avvicini a P{0}, {1} al giro. Gli sarai addosso tra {2} {3?giri:giro}."
   },
   {
    "fr": "P{0} est à portée : tu lui prends {1} par tour.",
    "en": "P{0} is in range: you're taking {1} a lap off him.",
-   "ou": "alerts.py:660",
+   "ou": "alerts.py:668",
    "texte": "P{0} è a tiro: gli rosicchi {1} al giro."
   },
   {
    "fr": "Pousse, il perd du temps !",
    "en": "Push, he's losing time!",
-   "ou": "alerts.py:665",
+   "ou": "alerts.py:673",
    "texte": "Spingi, sta perdendo tempo!"
   },
   {
    "fr": "Super rythme, va le chercher !",
    "en": "Great pace, go get him!",
-   "ou": "alerts.py:665",
+   "ou": "alerts.py:673",
    "texte": "Gran ritmo, vai a prenderlo!"
   },
   {
    "fr": "Il est en difficulté, mets-lui la pression !",
    "en": "He's struggling, put the pressure on!",
-   "ou": "alerts.py:665",
+   "ou": "alerts.py:673",
    "texte": "È in difficoltà, mettigli pressione!"
   },
   {
    "fr": "Tu grappilles sur P{0}, petit à petit.",
    "en": "You're chipping away at P{0}, bit by bit.",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:683",
    "texte": "Stai rosicchiando P{0}, poco alla volta."
   },
   {
    "fr": "Continue comme ça.",
    "en": "Keep it going.",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:683",
    "texte": "Continua così."
   },
   {
    "fr": "Reste régulier, ça va payer.",
    "en": "Stay consistent, it'll pay off.",
-   "ou": "alerts.py:675",
+   "ou": "alerts.py:683",
    "texte": "Resta costante, pagherà."
   },
   {
    "fr": "P{0} s'échappe de {1} par tour.",
    "en": "P{0} is pulling away by {1} a lap.",
-   "ou": "alerts.py:682",
+   "ou": "alerts.py:690",
    "texte": "P{0} sta allungando, {1} al giro."
   },
   {
    "fr": "P{0} prend le large, {1} par tour.",
    "en": "P{0} is getting away, {1} a lap.",
-   "ou": "alerts.py:683",
+   "ou": "alerts.py:691",
    "texte": "P{0} se ne sta andando, {1} al giro."
   },
   {
    "fr": "Accroche-toi, ne le laisse pas filer.",
    "en": "Hang on, don't let him go.",
-   "ou": "alerts.py:685",
+   "ou": "alerts.py:693",
    "texte": "Tieni duro, non lasciarlo andare."
   },
   {
    "fr": "Reste concentré, fais ta course.",
    "en": "Stay focused, run your own race.",
-   "ou": "alerts.py:685",
+   "ou": "alerts.py:693",
    "texte": "Resta concentrato, fai la tua gara."
   },
   {
    "fr": "Pas de panique, la course est longue.",
    "en": "No panic, it's a long race.",
-   "ou": "alerts.py:685",
+   "ou": "alerts.py:693",
    "texte": "Niente panico, la gara è lunga."
   },
   {
    "fr": "P{0} est dans tes roues, défends !",
    "en": "P{0} is right behind you, defend!",
-   "ou": "alerts.py:700",
+   "ou": "alerts.py:708",
    "texte": "P{0} è proprio dietro, difenditi!"
   },
   {
    "fr": "Attention, P{0} est collé derrière toi. Défends ta place !",
    "en": "Careful, P{0} is glued to you. Defend your place!",
-   "ou": "alerts.py:701",
+   "ou": "alerts.py:709",
    "texte": "Attenzione, P{0} è incollato a te. Difendi la posizione!"
   },
   {
    "fr": "P{0} est juste derrière, à moins d'une seconde !",
    "en": "P{0} is right behind, under a second!",
-   "ou": "alerts.py:705",
+   "ou": "alerts.py:713",
    "texte": "P{0} è proprio dietro, a meno di un secondo!"
   },
   {
    "fr": "Ferme l'intérieur aux freinages.",
    "en": "Cover the inside into the braking zones.",
-   "ou": "alerts.py:707",
+   "ou": "alerts.py:715",
    "texte": "Chiudi l'interno in frenata."
   },
   {
    "fr": "Pas d'erreur, soigne tes sorties de virage.",
    "en": "No mistakes, nail your corner exits.",
-   "ou": "alerts.py:707",
+   "ou": "alerts.py:715",
    "texte": "Niente errori, cura le uscite di curva."
   },
   {
    "fr": "Ne lui laisse aucune ouverture.",
    "en": "Don't give him any gap.",
-   "ou": "alerts.py:707",
+   "ou": "alerts.py:715",
    "texte": "Non lasciargli nessuno spazio."
   },
   {
    "fr": "P{0} revient de {1} par tour, il sera sur toi dans {2} tour{3}.",
    "en": "P{0} is closing by {1} a lap, he'll be on you in {2} lap{3}.",
-   "ou": "alerts.py:715",
+   "ou": "alerts.py:723",
    "texte": "P{0} si avvicina di {1} al giro, ti sarà addosso tra {2} {3?giri:giro}."
   },
   {
    "fr": "Attention derrière : P{0} te reprend {1} par tour.",
    "en": "Watch your mirrors: P{0} is taking {1} a lap off you.",
-   "ou": "alerts.py:719",
+   "ou": "alerts.py:727",
    "texte": "Occhio agli specchietti: P{0} ti rosicchia {1} al giro."
   },
   {
    "fr": "Il est plus rapide, pousse un peu plus.",
    "en": "He's quicker, push a bit harder.",
-   "ou": "alerts.py:724",
+   "ou": "alerts.py:732",
    "texte": "È più veloce, spingi un po' di più."
   },
   {
    "fr": "Ne lâche rien, garde ton rythme.",
    "en": "Don't give up, keep your pace.",
-   "ou": "alerts.py:724",
+   "ou": "alerts.py:732",
    "texte": "Non mollare, mantieni il tuo ritmo."
   },
   {
    "fr": "Reste propre, fais tes trajectoires et il ne passera pas.",
    "en": "Stay clean, hit your lines and he won't get by.",
-   "ou": "alerts.py:724",
+   "ou": "alerts.py:732",
    "texte": "Pulito, rispetta le tue traiettorie e non passerà."
   },
   {
    "fr": "Tu creuses l'écart sur P{0}, {1} par tour.",
    "en": "You're pulling away from P{0}, {1} a lap.",
-   "ou": "alerts.py:736",
+   "ou": "alerts.py:744",
    "texte": "Stai allungando su P{0}, {1} al giro."
   },
   {
    "fr": "Tu prends le large sur P{0}, {1} par tour.",
    "en": "You're getting away from P{0}, {1} a lap.",
-   "ou": "alerts.py:737",
+   "ou": "alerts.py:745",
    "texte": "Ti stai staccando da P{0}, {1} al giro."
   },
   {
    "fr": "Super boulot, continue comme ça !",
    "en": "Great job, keep it up!",
-   "ou": "alerts.py:739",
+   "ou": "alerts.py:747",
    "texte": "Ottimo lavoro, continua così!"
   },
   {
    "fr": "Tu le décroches, garde ce rythme.",
    "en": "You're dropping him, keep this pace.",
-   "ou": "alerts.py:739",
+   "ou": "alerts.py:747",
    "texte": "Lo stai staccando, tieni questo ritmo."
   },
   {
    "fr": "Parfait, il ne peut pas suivre.",
    "en": "Perfect, he can't keep up.",
-   "ou": "alerts.py:739",
+   "ou": "alerts.py:747",
    "texte": "Perfetto, non riesce a starti dietro."
   },
   {
    "fr": "pass",
    "en": "?",
-   "ou": "alerts.py:862",
+   "ou": "alerts.py:870",
    "texte": "pass"
   },
   {
    "fr": "{0} s'arrête aux stands",
    "en": "{0} is pitting",
-   "ou": "alerts.py:870",
+   "ou": "alerts.py:878",
    "texte": "{0} rientra ai box"
   },
   {
    "fr": "{0} a abandonné",
    "en": "{0} has retired",
-   "ou": "alerts.py:871",
+   "ou": "alerts.py:879",
    "texte": "{0} si è ritirato"
   },
   {
    "fr": "{0} est en difficulté",
    "en": "{0} is in trouble",
-   "ou": "alerts.py:872",
+   "ou": "alerts.py:880",
    "texte": "{0} è in difficoltà"
   },
   {
    "fr": "Tu récupères une place, {0}. Tu es P{1}.",
    "en": "You pick up a place, {0}. You're P{1}.",
-   "ou": "alerts.py:874",
+   "ou": "alerts.py:882",
    "texte": "Guadagni una posizione, {0}. Sei P{1}."
   },
   {
    "fr": "{0} places de plus",
    "en": "{0} places gained",
-   "ou": "alerts.py:877",
+   "ou": "alerts.py:885",
    "texte": "{0} posizioni guadagnate"
   },
   {
    "fr": "Une place de plus",
    "en": "One place up",
-   "ou": "alerts.py:882",
+   "ou": "alerts.py:890",
    "texte": "Una posizione in più"
   },
   {
    "fr": "Et une place de gagnée",
    "en": "And that's a place gained",
-   "ou": "alerts.py:883",
+   "ou": "alerts.py:891",
    "texte": "Ed è una posizione guadagnata"
   },
   {
    "fr": "Tu gagnes une place",
    "en": "You gain a place",
-   "ou": "alerts.py:884",
+   "ou": "alerts.py:892",
    "texte": "Guadagni una posizione"
   },
   {
    "fr": "Bien joué !",
    "en": "Nice one!",
-   "ou": "alerts.py:890",
+   "ou": "alerts.py:898",
    "texte": "Bravo!"
   },
   {
    "fr": "Superbe dépassement !",
    "en": "Great move!",
-   "ou": "alerts.py:890",
+   "ou": "alerts.py:898",
    "texte": "Gran sorpasso!"
   },
   {
    "fr": "Continue !",
    "en": "Keep going!",
-   "ou": "alerts.py:890",
+   "ou": "alerts.py:898",
    "texte": "Continua così!"
   },
   {
    "fr": "C'est bien, garde ce rythme.",
    "en": "Good, keep this pace.",
-   "ou": "alerts.py:897",
+   "ou": "alerts.py:905",
    "texte": "Bene, tieni questo ritmo."
   },
   {
    "fr": "{0}, tu es P{1}. ",
    "en": "{0}, you're P{1}. ",
-   "ou": "alerts.py:902",
+   "ou": "alerts.py:910",
    "texte": "{0}, sei P{1}. "
   },
   {
    "fr": "Tu perds {0} place{1}, P{2}. ",
    "en": "You lose {0} place{1}, P{2}. ",
-   "ou": "alerts.py:907",
+   "ou": "alerts.py:915",
    "texte": "Perdi {0} {1?posizioni:posizione}, P{2}. "
   },
   {
    "fr": "Accroche-toi, on va la reprendre.",
    "en": "Hang on, we'll get it back.",
-   "ou": "alerts.py:913",
+   "ou": "alerts.py:921",
    "texte": "Tieni duro, la recupereremo."
   },
   {
    "fr": "Pas grave, reste concentré.",
    "en": "No worries, stay focused.",
-   "ou": "alerts.py:914",
+   "ou": "alerts.py:922",
    "texte": "Tranquillo, resta concentrato."
   },
   {
    "fr": "Respire, la course est longue.",
    "en": "Breathe, it's a long race.",
-   "ou": "alerts.py:915",
+   "ou": "alerts.py:923",
    "texte": "Respira, la gara è lunga."
   },
   {
    "fr": "Premier tour bouclé, tu es P{0}.",
    "en": "First lap done, you're P{0}.",
-   "ou": "alerts.py:939",
+   "ou": "alerts.py:947",
    "texte": "Primo giro completato, sei P{0}."
-  },
-  {
-   "fr": "Bon départ, tu as gagné {0} place{1}, tu es P{2}.",
-   "en": "Good start, you gained {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:944",
-   "texte": "Bella partenza, hai guadagnato {0} {1?posizioni:posizione}, sei P{2}."
   },
   {
    "fr": "{0} seconde{1}",
@@ -1360,28 +1354,16 @@
    "texte": "{0} secondi"
   },
   {
+   "fr": "Bon départ, tu as gagné {0} place{1}, tu es P{2}.",
+   "en": "Good start, you gained {0} place{1}, you're P{2}.",
+   "ou": "alerts.py:952",
+   "texte": "Bella partenza, hai guadagnato {0} {1?posizioni:posizione}, sei P{2}."
+  },
+  {
    "fr": "Superbe !",
    "en": "Superb!",
-   "ou": "alerts.py:951",
+   "ou": "alerts.py:959",
    "texte": "Super!"
-  },
-  {
-   "fr": "Continue comme ça !",
-   "en": "Keep it up!",
-   "ou": "alerts.py:952",
-   "texte": "Continua così!"
-  },
-  {
-   "fr": "Excellent premier tour !",
-   "en": "Excellent first lap!",
-   "ou": "alerts.py:953",
-   "texte": "Ottimo primo giro!"
-  },
-  {
-   "fr": "Premier tour difficile, tu as perdu {0} place{1}, tu es P{2}.",
-   "en": "Tough first lap, you lost {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:957",
-   "texte": "Primo giro difficile, hai perso {0} {1?posizioni:posizione}, sei P{2}."
   },
   {
    "fr": "{0} dixième{1}",
@@ -1390,33 +1372,51 @@
    "texte": "{0} {1?decimi:decimo}"
   },
   {
+   "fr": "Continue comme ça !",
+   "en": "Keep it up!",
+   "ou": "alerts.py:960",
+   "texte": "Continua così!"
+  },
+  {
+   "fr": "Excellent premier tour !",
+   "en": "Excellent first lap!",
+   "ou": "alerts.py:961",
+   "texte": "Ottimo primo giro!"
+  },
+  {
+   "fr": "Premier tour difficile, tu as perdu {0} place{1}, tu es P{2}.",
+   "en": "Tough first lap, you lost {0} place{1}, you're P{2}.",
+   "ou": "alerts.py:965",
+   "texte": "Primo giro difficile, hai perso {0} {1?posizioni:posizione}, sei P{2}."
+  },
+  {
    "fr": "Pas grave, on va les reprendre.",
    "en": "No worries, we'll get them back.",
-   "ou": "alerts.py:964",
+   "ou": "alerts.py:972",
    "texte": "Tranquillo, le recupereremo."
   },
   {
    "fr": "La course est longue, reste calme.",
    "en": "It's a long race, stay calm.",
-   "ou": "alerts.py:965",
+   "ou": "alerts.py:973",
    "texte": "La gara è lunga, resta calmo."
   },
   {
    "fr": "Premier tour agité, mais tu gardes ta place, P{0}.",
    "en": "Eventful first lap, but you hold your place, P{0}.",
-   "ou": "alerts.py:970",
+   "ou": "alerts.py:978",
    "texte": "Primo giro movimentato, ma tieni la posizione, P{0}."
   },
   {
    "fr": "Premier tour propre, tu gardes ta place, P{0}.",
    "en": "Clean first lap, you hold your place, P{0}.",
-   "ou": "alerts.py:972",
+   "ou": "alerts.py:980",
    "texte": "Primo giro pulito, mantieni la posizione, P{0}."
   },
   {
    "fr": "Maintenant, on attaque !",
    "en": "Now let's attack!",
-   "ou": "alerts.py:974",
+   "ou": "alerts.py:982",
    "texte": "Ora attacchiamo!"
   },
   {
@@ -2766,25 +2766,25 @@
   {
    "fr": "ton équipier",
    "en": "your teammate",
-   "ou": "equipier.py:33",
+   "ou": "equipier.py:34",
    "texte": "il tuo compagno"
   },
   {
    "fr": "{0} rentre aux stands.",
    "en": "{0} is coming into the pits.",
-   "ou": "equipier.py:50",
+   "ou": "equipier.py:62",
    "texte": "{0} rientra ai box."
   },
   {
    "fr": "{0} repart des stands, P{1}, en pneus {2}.",
    "en": "{0} is back out, P{1}, on {2} tyres.",
-   "ou": "equipier.py:55",
+   "ou": "equipier.py:67",
    "texte": "{0} esce dai box, P{1}, con gomme {2}."
   },
   {
    "fr": "{0} repart des stands, P{1}.",
    "en": "{0} is back out, P{1}.",
-   "ou": "equipier.py:57",
+   "ou": "equipier.py:69",
    "texte": "{0} esce dai box, P{1}."
   },
   {
@@ -5800,988 +5800,1000 @@
    "texte": "Rispetto al tuo giro migliore: "
   },
   {
-   "fr": "dans {0} min",
-   "en": "in {0} min",
-   "ou": "relais.py:1005",
-   "texte": "tra {0} min"
-  },
-  {
-   "fr": "Planning des relais",
-   "en": "Stint plan",
-   "ou": "relais.py:1054",
-   "texte": "Pianificazione degli stint"
-  },
-  {
-   "fr": " · départ {0}",
-   "en": " · start {0}",
-   "ou": "relais.py:1059",
-   "texte": " · partenza {0}"
-  },
-  {
-   "fr": "⚠️ personne n'est libre sur ce relais",
-   "en": "⚠️ nobody is free for this stint",
-   "ou": "relais.py:1079",
-   "texte": "⚠️ nessuno è libero per questo stint"
-  },
-  {
-   "fr": "PLANNING DES RELAIS",
-   "en": "STINT PLANNER",
-   "ou": "relais.py:1239",
-   "texte": "PIANIFICAZIONE STINT"
-  },
-  {
-   "fr": "Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan si un relais dure plus ou moins longtemps que prévu.",
-   "en": "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs longer or shorter than planned.",
-   "ou": "relais.py:1240",
-   "texte": "Per le gare endurance a squadre. Apex annuncia i cambi pilota e ricalcola il piano se uno stint dura più o meno del previsto."
-  },
-  {
-   "fr": "Activer pour la prochaine course (se coupe tout seul à l'arrivée)",
-   "en": "Use it for the next race (turns itself off at the finish)",
-   "ou": "relais.py:1246",
-   "texte": "Usa per la prossima gara (si disattiva da solo all’arrivo)"
-  },
-  {
-   "fr": "Durée de la course",
-   "en": "Race length",
-   "ou": "relais.py:1250",
-   "texte": "Durata della gara"
-  },
-  {
-   "fr": "Durée visée d'un relais",
-   "en": "Target stint length",
-   "ou": "relais.py:1253",
-   "texte": "Durata obiettivo di uno stint"
-  },
-  {
-   "fr": "Un relais, c'est",
-   "en": "A stint is",
-   "ou": "relais.py:1254",
-   "texte": "Uno stint è"
-  },
-  {
-   "fr": "un nombre de pleins",
-   "en": "a number of tanks",
-   "ou": "relais.py:1255",
-   "texte": "un numero di pieni"
-  },
-  {
-   "fr": "une durée",
-   "en": "a length of time",
-   "ou": "relais.py:1256",
-   "texte": "una durata"
-  },
-  {
-   "fr": "Pleins par relais",
-   "en": "Tanks per stint",
-   "ou": "relais.py:1257",
-   "texte": "Pieni per stint"
-  },
-  {
-   "fr": "Plan des pneus (trains)",
-   "en": "Tyre plan (sets)",
-   "ou": "relais.py:1258",
-   "texte": "Piano gomme (treni)"
-  },
-  {
-   "fr": "relais max par train",
-   "en": "max stints per set",
-   "ou": "relais.py:1259",
-   "texte": "stint max per treno"
-  },
-  {
-   "fr": "pneus de secours",
-   "en": "spare tyres",
-   "ou": "relais.py:1260",
-   "texte": "gomme di scorta"
-  },
-  {
-   "fr": "Train",
-   "en": "Set",
-   "ou": "relais.py:1261",
-   "texte": "Treno"
-  },
-  {
-   "fr": "Relais du train",
-   "en": "Stint on set",
-   "ou": "relais.py:1262",
-   "texte": "Stint del treno"
-  },
-  {
-   "fr": "Q (qualifs)",
-   "en": "Q (qualifying)",
-   "ou": "relais.py:1263",
-   "texte": "Q (qualifica)"
-  },
-  {
-   "fr": "Utilisation des trains de pneus",
-   "en": "Tyre set usage",
-   "ou": "relais.py:1264",
-   "texte": "Uso dei treni di gomme"
-  },
-  {
-   "fr": "pneus utilisés",
-   "en": "tyres used",
-   "ou": "relais.py:1265",
-   "texte": "gomme usate"
-  },
-  {
-   "fr": "En automatique, un nouveau train à chaque changement de pilote. Tu peux choisir le train de chaque relais dans le tableau, y compris celui des qualifs (Q) ou un train déjà utilisé.",
-   "en": "Automatic: a new set at each driver change. You can pick the set of each stint in the table, including the qualifying set (Q) or a set already used.",
-   "ou": "relais.py:1266",
-   "texte": "In automatico, un treno nuovo a ogni cambio pilota. Puoi scegliere il treno di ogni stint nella tabella, compreso quello della qualifica (Q) o uno già usato."
-  },
-  {
-   "fr": "Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
-   "en": "Times show up once Apex knows how long a tank lasts (after a few laps on this track).",
-   "ou": "relais.py:1272",
-   "texte": "Gli orari compaiono quando Apex conosce la durata di un pieno (dopo qualche giro su questo circuito)."
-  },
-  {
-   "fr": "Pilotes, dans l'ordre",
-   "en": "Drivers, in order",
-   "ou": "relais.py:1276",
-   "texte": "Piloti, in ordine"
-  },
-  {
-   "fr": "+ Ajouter un pilote",
-   "en": "+ Add a driver",
-   "ou": "relais.py:1277",
-   "texte": "+ Aggiungi un pilota"
-  },
-  {
-   "fr": "ENREGISTRER",
-   "en": "SAVE",
-   "ou": "relais.py:1278",
-   "texte": "SALVA"
-  },
-  {
-   "fr": "Enregistré ✓",
-   "en": "Saved ✓",
-   "ou": "relais.py:1279",
-   "texte": "Salvato ✓"
-  },
-  {
-   "fr": "Enregistré ✓ Le plan des relais plus bas est à jour.",
-   "en": "Saved ✓ The stint plan below is up to date.",
-   "ou": "relais.py:1280",
-   "texte": "Salvato ✓ Il piano degli stint qui sotto è aggiornato."
-  },
-  {
-   "fr": "Pas encore activé : coche « Activer » ci-dessus pour qu'Apex suive ce plan pendant la course.",
-   "en": "Not active yet: tick the box above so Apex follows this plan during the race.",
-   "ou": "relais.py:1284",
-   "texte": "Non ancora attivo: spunta «Attiva» qui sopra perché Apex segua questo piano in gara."
-  },
-  {
-   "fr": "Nouvelle course",
-   "en": "New race",
-   "ou": "relais.py:1288",
-   "texte": "Nuova gara"
-  },
-  {
-   "fr": "Mes courses",
-   "en": "My races",
-   "ou": "relais.py:1289",
-   "texte": "Le mie gare"
-  },
-  {
-   "fr": "— aucune course gardée —",
-   "en": "— no saved race —",
-   "ou": "relais.py:1290",
-   "texte": "— nessuna gara salvata —"
-  },
-  {
-   "fr": "— choisir une course —",
-   "en": "— pick a race —",
-   "ou": "relais.py:1291",
-   "texte": "— scegli una gara —"
-  },
-  {
-   "fr": "📤 Envoyer la course à l'équipe",
-   "en": "📤 Send the race to the team",
-   "ou": "relais.py:1292",
-   "texte": "📤 Invia la gara al team"
-  },
-  {
-   "fr": "📥 Importer une course",
-   "en": "📥 Import a race",
-   "ou": "relais.py:1293",
-   "texte": "📥 Importa una gara"
-  },
-  {
-   "fr": "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
-   "en": "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
-   "ou": "relais.py:1294",
-   "texte": "✓ File copiato: incollalo (Ctrl+V) nel canale del team su Discord. I tuoi compagni lo trascinano nella loro pagina Stint."
-  },
-  {
-   "fr": "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
-   "en": "✓ File created (folder opened): send it to your team on Discord.",
-   "ou": "relais.py:1298",
-   "texte": "✓ File creato (cartella aperta): invialo al tuo team su Discord."
-  },
-  {
-   "fr": "✓ Course importée et activée pour la prochaine course.",
-   "en": "✓ Race imported and set for the next race.",
-   "ou": "relais.py:1302",
-   "texte": "✓ Gara importata e attivata per la prossima gara."
-  },
-  {
-   "fr": "Ce fichier n'est pas une course Apex Radio (.apexrace).",
-   "en": "This file isn't an Apex Radio race (.apexrace).",
-   "ou": "relais.py:1303",
-   "texte": "Questo file non è una gara di Apex Radio (.apexrace)."
-  },
-  {
-   "fr": "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
-   "en": "Tip: drop a teammate's .apexrace file here.",
-   "ou": "relais.py:1304",
-   "texte": "Suggerimento: trascina qui il file .apexrace inviato da un compagno."
-  },
-  {
-   "fr": "Garder cette course",
-   "en": "Keep this race",
-   "ou": "relais.py:1308",
-   "texte": "Tieni questa gara"
-  },
-  {
-   "fr": "Course gardée ✓",
-   "en": "Race kept ✓",
-   "ou": "relais.py:1309",
-   "texte": "Gara tenuta ✓"
-  },
-  {
-   "fr": "Supprimer",
-   "en": "Delete",
-   "ou": "relais.py:1310",
-   "texte": "Elimina"
-  },
-  {
-   "fr": "Sûr ?",
-   "en": "Sure?",
-   "ou": "relais.py:1311",
-   "texte": "Sicuro?"
-  },
-  {
-   "fr": "Sûr ? Re-clique pour effacer",
-   "en": "Sure? Click again to clear",
-   "ou": "relais.py:1312",
-   "texte": "Sicuro? Clicca di nuovo per cancellare"
-  },
-  {
-   "fr": "Le plan",
-   "en": "The plan",
-   "ou": "relais.py:1313",
-   "texte": "Il piano"
-  },
-  {
-   "fr": "Pilote",
-   "en": "Driver",
-   "ou": "relais.py:1315",
-   "texte": "Pilota"
-  },
-  {
-   "fr": "Début",
-   "en": "Start",
-   "ou": "relais.py:1316",
-   "texte": "Inizio"
-  },
-  {
-   "fr": "Fin",
-   "en": "End",
-   "ou": "relais.py:1317",
-   "texte": "Fine"
-  },
-  {
-   "fr": "Durée",
-   "en": "Length",
-   "ou": "relais.py:1318",
-   "texte": "Durata"
-  },
-  {
-   "fr": "En course",
-   "en": "Live",
-   "ou": "relais.py:1319",
-   "texte": "In gara"
-  },
-  {
-   "fr": "MUR DES STANDS",
-   "en": "PIT WALL",
-   "ou": "relais.py:1320",
-   "texte": "MURETTO BOX"
-  },
-  {
-   "fr": "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
-   "en": "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
-   "ou": "relais.py:1321",
-   "texte": "In attesa della gara: il muretto box si accende appena la macchina del team è in gara (tu o un compagno)."
-  },
-  {
-   "fr": "AU VOLANT",
-   "en": "DRIVING",
-   "ou": "relais.py:1325",
-   "texte": "AL VOLANTE"
-  },
-  {
-   "fr": "AUX STANDS",
-   "en": "IN THE PITS",
-   "ou": "relais.py:1326",
-   "texte": "AI BOX"
-  },
-  {
-   "fr": "PROCHAIN PILOTE",
-   "en": "NEXT DRIVER",
-   "ou": "relais.py:1327",
-   "texte": "PROSSIMO PILOTA"
-  },
-  {
-   "fr": "dans",
-   "en": "in",
-   "ou": "relais.py:1328",
-   "texte": "tra"
-  },
-  {
-   "fr": "vers",
-   "en": "around",
-   "ou": "relais.py:1329",
-   "texte": "verso"
-  },
-  {
-   "fr": "Restant",
-   "en": "Left",
-   "ou": "relais.py:1331",
-   "texte": "Rimanente"
-  },
-  {
-   "fr": "Arrêts",
-   "en": "Stops",
-   "ou": "relais.py:1333",
-   "texte": "Soste"
-  },
-  {
-   "fr": "Dernier tour",
-   "en": "Last lap",
-   "ou": "relais.py:1334",
-   "texte": "Ultimo giro"
-  },
-  {
-   "fr": "Meilleur",
-   "en": "Best",
-   "ou": "relais.py:1335",
-   "texte": "Migliore"
-  },
-  {
-   "fr": "DEVANT",
-   "en": "AHEAD",
-   "ou": "relais.py:1336",
-   "texte": "DAVANTI"
-  },
-  {
-   "fr": "DERRIÈRE",
-   "en": "BEHIND",
-   "ou": "relais.py:1337",
-   "texte": "DIETRO"
-  },
-  {
-   "fr": "en",
-   "en": "in",
-   "ou": "relais.py:1338",
-   "texte": "in"
-  },
-  {
-   "fr": "toi",
-   "en": "you",
-   "ou": "relais.py:1339",
-   "texte": "tu"
-  },
-  {
-   "fr": "au volant depuis",
-   "en": "driving for",
-   "ou": "relais.py:1340",
-   "texte": "al volante da"
-  },
-  {
-   "fr": "Énergie",
-   "en": "Energy",
-   "ou": "relais.py:1342",
-   "texte": "Energia"
-  },
-  {
-   "fr": "pénalité",
-   "en": "penalty",
-   "ou": "relais.py:1343",
-   "texte": "penalità"
-  },
-  {
-   "fr": "CIRCUIT",
-   "en": "TRACK",
-   "ou": "relais.py:1344",
-   "texte": "CIRCUITO"
-  },
-  {
-   "fr": "TOURS DU RELAIS",
-   "en": "STINT LAPS",
-   "ou": "relais.py:1345",
-   "texte": "GIRI DELLO STINT"
-  },
-  {
-   "fr": "MÉTÉO",
-   "en": "WEATHER",
-   "ou": "relais.py:1346",
-   "texte": "METEO"
-  },
-  {
-   "fr": "Piste",
-   "en": "Track",
-   "ou": "relais.py:1348",
-   "texte": "Pista"
-  },
-  {
-   "fr": "Pluie",
-   "en": "Rain",
-   "ou": "relais.py:1349",
-   "texte": "Pioggia"
-  },
-  {
-   "fr": "Piste mouillée",
-   "en": "Wet track",
-   "ou": "relais.py:1350",
-   "texte": "Bagnato della pista"
-  },
-  {
-   "fr": "VOITURE",
-   "en": "CAR",
-   "ou": "relais.py:1351",
-   "texte": "AUTO"
-  },
-  {
-   "fr": "Le tracé s'affichera après un tour.",
-   "en": "The track will show after one lap.",
-   "ou": "relais.py:1352",
-   "texte": "Il tracciato apparirà dopo un giro."
-  },
-  {
-   "fr": "Les tours s'afficheront ici.",
-   "en": "Laps will show here.",
-   "ou": "relais.py:1353",
-   "texte": "I giri appariranno qui."
-  },
-  {
-   "fr": "sèche",
-   "en": "dry",
-   "ou": "relais.py:1354",
-   "texte": "asciutta"
-  },
-  {
-   "fr": "maintenant",
-   "en": "now",
-   "ou": "relais.py:1355",
-   "texte": "adesso"
-  },
-  {
-   "fr": "Préparer la course",
-   "en": "Set up the race",
-   "ou": "relais.py:1356",
-   "texte": "Prepara la gara"
-  },
-  {
-   "fr": "Un plein dure environ",
-   "en": "A full tank lasts about",
-   "ou": "relais.py:1357",
-   "texte": "Un pieno dura circa"
-  },
-  {
-   "fr": "Durée d'un plein",
-   "en": "One tank lasts",
-   "ou": "relais.py:1358",
-   "texte": "Durata di un pieno"
-  },
-  {
-   "fr": "auto",
-   "en": "auto",
-   "ou": "relais.py:1359",
-   "texte": "auto"
-  },
-  {
-   "fr": "Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
-   "en": "Leave empty: Apex measures it while driving and remembers it for this track.",
-   "ou": "relais.py:1360",
-   "texte": "Lascia vuoto: Apex la misura mentre guidi e la ricorda per questo circuito."
-  },
-  {
-   "fr": "(tapée à la main)",
-   "en": "(typed by you)",
-   "ou": "relais.py:1364",
-   "texte": "(inserita a mano)"
-  },
-  {
-   "fr": "(mesurée en roulant)",
-   "en": "(measured on track)",
-   "ou": "relais.py:1365",
-   "texte": "(misurata in pista)"
-  },
-  {
-   "fr": "(retenue de ta dernière séance)",
-   "en": "(remembered from your last session)",
-   "ou": "relais.py:1366",
-   "texte": "(ricordata dalla tua ultima sessione)"
-  },
-  {
-   "fr": "Prénom (comme dans le jeu, si possible)",
-   "en": "Name (as in the game, if possible)",
-   "ou": "relais.py:1368",
-   "texte": "Nome (come nel gioco, se possibile)"
-  },
-  {
-   "fr": "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
-   "en": "Tip: write the names as in the game, Apex will recognise who is driving.",
-   "ou": "relais.py:1369",
-   "texte": "Suggerimento: scrivi i nomi come nel gioco, Apex riconoscerà chi è al volante."
-  },
-  {
-   "fr": "Nom de la course",
-   "en": "Race name",
-   "ou": "relais.py:1373",
-   "texte": "Nome della gara"
-  },
-  {
-   "fr": "ex. 6h de Spa",
-   "en": "e.g. Spa 6 Hours",
-   "ou": "relais.py:1374",
-   "texte": "es. 6 Ore di Spa"
-  },
-  {
-   "fr": "Date",
-   "en": "Date",
-   "ou": "relais.py:1375",
-   "texte": "Data"
-  },
-  {
-   "fr": "Heure de début de l'épreuve",
-   "en": "Event start time",
-   "ou": "relais.py:1376",
-   "texte": "Ora di inizio dell'evento"
-  },
-  {
-   "fr": "Avant la course",
-   "en": "Before the race",
-   "ou": "relais.py:1377",
-   "texte": "Prima della gara"
-  },
-  {
-   "fr": "essais",
-   "en": "practice",
-   "ou": "relais.py:1378",
-   "texte": "prove libere"
-  },
-  {
-   "fr": "qualif",
-   "en": "qualifying",
-   "ou": "relais.py:1379",
-   "texte": "qualif"
-  },
-  {
-   "fr": "attente / grille",
-   "en": "wait / grid",
-   "ou": "relais.py:1380",
-   "texte": "attesa / griglia"
-  },
-  {
-   "fr": "Feu vert prévu vers",
-   "en": "Green light expected around",
-   "ou": "relais.py:1381",
-   "texte": "Semaforo verde previsto verso le"
-  },
-  {
-   "fr": "Frise",
-   "en": "Timeline",
-   "ou": "relais.py:1382",
-   "texte": "Timeline"
-  },
-  {
-   "fr": "Fais glisser la fin d'un relais (la poignée blanche) pour l'allonger ou le raccourcir : Apex s'y tiendra en course.",
-   "en": "Drag the end of a stint (the white handle) to make it longer or shorter: Apex will stick to it in the race.",
-   "ou": "relais.py:1383",
-   "texte": "Trascina la fine di uno stint (la maniglia bianca) per allungarlo o accorciarlo: Apex lo rispetterà in gara."
-  },
-  {
-   "fr": "Remettre des relais égaux",
-   "en": "Make all stints equal",
-   "ou": "relais.py:1387",
-   "texte": "Rendi uguali tutti gli stint"
-  },
-  {
-   "fr": "plein(s)",
-   "en": "tank(s)",
-   "ou": "relais.py:1388",
-   "texte": "pieno/i"
-  },
-  {
-   "fr": "Choisis le pilote de chaque relais dans le tableau (✋ = choisi à la main), par exemple pour faire des doubles ou triples relais.",
-   "en": "Pick the driver of each stint in the table (✋ = picked by hand), for example to do double or triple stints.",
-   "ou": "relais.py:1389",
-   "texte": "Scegli il pilota di ogni stint nella tabella (✋ = scelto a mano), per esempio per fare doppi o tripli stint."
-  },
-  {
-   "fr": "Remettre pilotes et pneus en automatique",
-   "en": "Back to automatic drivers and tyres",
-   "ou": "relais.py:1393",
-   "texte": "Torna a piloti e gomme automatici"
-  },
-  {
-   "fr": "Trains de pneus",
-   "en": "Tyre sets",
-   "ou": "relais.py:1394",
-   "texte": "Treni di gomme"
-  },
-  {
-   "fr": "pneus",
-   "en": "tyres",
-   "ou": "relais.py:1395",
-   "texte": "gomme"
-  },
-  {
-   "fr": "Heure dans le jeu au départ",
-   "en": "In-game time at the start",
-   "ou": "relais.py:1396",
-   "texte": "Ora nel gioco alla partenza"
-  },
-  {
-   "fr": "vitesse du temps",
-   "en": "time speed",
-   "ou": "relais.py:1397",
-   "texte": "velocità del tempo"
-  },
-  {
-   "fr": "Facultatif. Apex la mesure tout seul en course sur LMU. Sert à voir qui roule de nuit dans la frise.",
-   "en": "Optional. Apex measures it by itself during the race in LMU. Shows who drives at night on the timeline.",
-   "ou": "relais.py:1398",
-   "texte": "Facoltativa. Apex la misura da solo in gara su LMU. Serve a vedere chi guida di notte nella timeline."
-  },
-  {
-   "fr": "En jeu",
-   "en": "In game",
-   "ou": "relais.py:1402",
-   "texte": "Nel gioco"
-  },
-  {
-   "fr": "nuit en jeu",
-   "en": "in-game night",
-   "ou": "relais.py:1403",
-   "texte": "notte nel gioco"
-  },
-  {
-   "fr": "heure réelle",
-   "en": "real time",
-   "ou": "relais.py:1404",
-   "texte": "ora reale"
-  },
-  {
-   "fr": "📋 Partager le planning",
-   "en": "📋 Share the plan",
-   "ou": "relais.py:1405",
-   "texte": "📋 Condividi il piano"
-  },
-  {
-   "fr": "✓ Copié ! Colle-le dans Discord (Ctrl+V)",
-   "en": "✓ Copied! Paste it in Discord (Ctrl+V)",
-   "ou": "relais.py:1406",
-   "texte": "✓ Copiato! Incollalo su Discord (Ctrl+V)"
-  },
-  {
-   "fr": "🚀 Équipe",
-   "en": "🚀 Team",
-   "ou": "relais.py:1407",
-   "texte": "🚀 Team"
-  },
-  {
-   "fr": "personne de libre",
-   "en": "nobody free",
-   "ou": "relais.py:1408",
-   "texte": "nessuno libero"
-  },
-  {
-   "fr": "La course",
-   "en": "The race",
-   "ou": "relais.py:1409",
-   "texte": "La gara"
-  },
-  {
-   "fr": "Les pilotes et leurs indispos",
-   "en": "Drivers and when they can't drive",
-   "ou": "relais.py:1410",
-   "texte": "Piloti e quando non possono guidare"
-  },
-  {
-   "fr": "Les relais",
-   "en": "The stints",
-   "ou": "relais.py:1411",
-   "texte": "Gli stint"
-  },
-  {
-   "fr": "Réglages avancés (pneus, heure dans le jeu)",
-   "en": "Advanced settings (tyres, in-game time)",
-   "ou": "relais.py:1412",
-   "texte": "Impostazioni avanzate (gomme, ora nel gioco)"
-  },
-  {
-   "fr": "heure de chez moi",
-   "en": "my local time",
-   "ou": "relais.py:1413",
-   "texte": "la mia ora locale"
-  },
-  {
-   "fr": "heure UTC (Race Control…)",
-   "en": "UTC time (Race Control…)",
-   "ou": "relais.py:1414",
-   "texte": "ora UTC (Race Control…)"
-  },
-  {
-   "fr": "= chez toi",
-   "en": "= your time",
-   "ou": "relais.py:1415",
-   "texte": "= da te"
-  },
-  {
-   "fr": "Clique (ou fais glisser) sur les cases où un pilote n'est PAS disponible : elles deviennent grises. Une case = 30 min. Apex ne lui donnera pas de relais à ces heures-là.",
-   "en": "Click (or drag) the boxes when a driver is NOT available: they turn grey. One box = 30 min. Apex won't give them a stint at those times.",
-   "ou": "relais.py:1416",
-   "texte": "Clicca (o trascina) sulle caselle in cui un pilota NON è disponibile: diventano grigie. Una casella = 30 min. Apex non gli darà stint in quegli orari."
-  },
-  {
-   "fr": "Entre l'heure de début pour pouvoir cocher les indisponibilités des pilotes.",
-   "en": "Enter the start time to mark when drivers aren't available.",
-   "ou": "relais.py:1422",
-   "texte": "Inserisci l'ora di inizio per segnare quando i piloti non sono disponibili."
-  },
-  {
-   "fr": "relais",
-   "en": "stints",
-   "ou": "relais.py:1426",
-   "texte": "stint"
-  },
-  {
-   "fr": "La durée des relais s'affichera quand Apex connaîtra la durée d'un plein (quelques tours sur ce circuit, ou tape-la).",
-   "en": "Stint lengths will show once Apex knows how long a tank lasts (a few laps on this track, or type it).",
-   "ou": "relais.py:1427",
-   "texte": "La durata degli stint comparirà quando Apex saprà quanto dura un pieno (qualche giro su questo circuito, oppure scrivila)."
-  },
-  {
-   "fr": "Course sans nom",
-   "en": "Untitled race",
-   "ou": "relais.py:310",
-   "texte": "Gara senza nome"
-  },
-  {
-   "fr": "Course",
-   "en": "Race",
-   "ou": "relais.py:396",
-   "texte": "Gara"
-  },
-  {
-   "fr": "Pilote 1",
-   "en": "Driver 1",
-   "ou": "relais.py:421",
-   "texte": "Pilota 1"
-  },
-  {
-   "fr": "Pilote 2",
-   "en": "Driver 2",
-   "ou": "relais.py:421",
-   "texte": "Pilota 2"
-  },
-  {
-   "fr": "{0} heure{1}{2}",
-   "en": "{0} hour{1}{2}",
-   "ou": "relais.py:559",
-   "texte": "{0} {1?ore:ora}{2}"
-  },
-  {
-   "fr": "{0} minute{1}",
-   "en": "{0} minute{1}",
-   "ou": "relais.py:560",
-   "texte": "{0} {1?minuti:minuto}"
-  },
-  {
-   "fr": "{0} plein{1}",
-   "en": "{0} tank{1}",
-   "ou": "relais.py:613",
-   "texte": "{0} {1?pieni:pieno}"
-  },
-  {
-   "fr": ", avec les pneus déjà utilisés (choisis-les dans le menu des stands)",
-   "en": ", on the used tyre set (pick it in the pit menu)",
-   "ou": "relais.py:630",
-   "texte": ", con il treno di gomme usato (sceglilo nel menu dei box)"
-  },
-  {
-   "fr": ", avec 4 pneus neufs",
-   "en": ", with four new tyres",
-   "ou": "relais.py:633",
-   "texte": ", con 4 gomme nuove"
-  },
-  {
-   "fr": "Départ réel à {0}h{1}, je recale les relais.",
-   "en": "Actual start at {0}:{1}, I'm adjusting the stints.",
-   "ou": "relais.py:649",
-   "texte": "Partenza reale alle {0}:{1}, riallineo gli stint."
-  },
-  {
-   "fr": "Plan de relais : {0} pour ce premier relais, changement de pilote à l'arrêt{1}. Ordre : {2}.",
-   "en": "Stint plan: {0} for this first stint, driver change at the stop{1}. Order: {2}.",
-   "ou": "relais.py:689",
-   "texte": "Piano degli stint: {0} per questo primo stint, cambio pilota al pit stop{1}. Ordine: {2}."
-  },
-  {
-   "fr": "Plan de relais : {0} chacun, changement de pilote à l'arrêt{1}. Ordre : {2}.",
-   "en": "Stint plan: {0} each, driver change at the stop{1}. Order: {2}.",
-   "ou": "relais.py:697",
-   "texte": "Piano degli stint: {0} ciascuno, cambio pilota alla sosta{1}. Ordine: {2}."
-  },
-  {
-   "fr": "Course courte : un seul relais, {0} va jusqu'au bout.",
-   "en": "Short race: a single stint, {0} goes to the end.",
-   "ou": "relais.py:712",
-   "texte": "Gara corta: un solo stint, {0} va fino in fondo."
-  },
-  {
-   "fr": "Plan de relais : {0} relais, le premier d'environ {1}. Ordre : {2}.",
-   "en": "Stint plan: {0} stints, the first one about {1}. Order: {2}.",
-   "ou": "relais.py:722",
-   "texte": "Piano degli stint: {0} stint, il primo di circa {1}. Ordine: {2}."
-  },
-  {
-   "fr": "Plan de relais : {0} relais d'environ {1}. Ordre : {2}.",
-   "en": "Stint plan: {0} stints of about {1}. Order: {2}.",
-   "ou": "relais.py:730",
-   "texte": "Piano degli stint: {0} stint di circa {1}. Ordine: {2}."
-  },
-  {
-   "fr": "Changement de pilote à l'arrêt, dans {0} tour{1} : {2} prend le volant{3}.",
-   "en": "Driver change at the stop, in {0} lap{1}: {2} takes over{3}.",
-   "ou": "relais.py:770",
-   "texte": "Cambio pilota alla sosta, tra {0} {1?giri:giro}: {2} prende il volante{3}."
-  },
-  {
-   "fr": "Fin du relais à l'arrêt, dans {0} tour{1} : tu repars pour un relais{2}.",
-   "en": "End of stint at the stop, in {0} lap{1}: you go again for another stint{2}.",
-   "ou": "relais.py:775",
-   "texte": "Fine dello stint al pit stop, tra {0} {1?giri:giro}: riparti per un altro stint{2}."
-  },
-  {
-   "fr": "Fin de relais dans {0} tour{1}, changement pour {2}.",
-   "en": "End of stint in {0} lap{1}, change for {2}.",
-   "ou": "relais.py:825",
-   "texte": "Fine dello stint tra {0} {1?giri:giro}, cambio con {2}."
-  },
-  {
-   "fr": "Fin de relais dans {0} tour{1}, tu enchaînes un autre relais.",
-   "en": "End of stint in {0} lap{1}, you go straight into another one.",
-   "ou": "relais.py:830",
-   "texte": "Fine dello stint tra {0} {1?giri:giro}, ne fai subito un altro."
-  },
-  {
-   "fr": "Box ce tour : changement de pilote, {0} prend le volant{1}.",
-   "en": "Box this lap: driver change, {0} takes over{1}.",
-   "ou": "relais.py:845",
-   "texte": "Box in questo giro: cambio pilota, {0} prende il volante{1}."
-  },
-  {
-   "fr": "Box ce tour, fin du relais{0}.",
-   "en": "Box this lap, end of stint{0}.",
-   "ou": "relais.py:850",
-   "texte": "Box in questo giro, fine dello stint{0}."
+   "fr": "Je recale le planning : relais {0}, {1} au volant.",
+   "en": "Plan adjusted: stint {0}, {1} driving.",
+   "ou": "relais.py:1007",
+   "texte": "Riallineo il piano: stint {0}, {1} alla guida."
+  },
+  {
+   "fr": "Je recale le planning : c'est {0} au volant.",
+   "en": "Plan adjusted: {0} is driving.",
+   "ou": "relais.py:1009",
+   "texte": "Riallineo il piano: alla guida c'è {0}."
   },
   {
    "fr": "Relais {0} : {1} au volant, pour {2}.",
    "en": "Stint {0}: {1} driving, for {2}.",
-   "ou": "relais.py:902",
+   "ou": "relais.py:1026",
    "texte": "Stint {0}: {1} al volante, per {2}."
   },
   {
    "fr": "Relais {0} sur {1} : {2} au volant, pour environ {3}.",
    "en": "Stint {0} of {1}: {2} driving, for about {3}.",
-   "ou": "relais.py:910",
+   "ou": "relais.py:1034",
    "texte": "Stint {0} di {1}: {2} al volante, per circa {3}."
   },
   {
    "fr": " Le plan est recalculé.",
    "en": " The plan has been recalculated.",
-   "ou": "relais.py:915",
+   "ou": "relais.py:1039",
    "texte": " Il piano è stato ricalcolato."
   },
   {
    "fr": "Le planning de relais n'est pas activé. Ça se règle dans la page RELAIS du tableau de bord.",
    "en": "The stint planner is off. You can set it up on the STINTS page of the dashboard.",
-   "ou": "relais.py:941",
+   "ou": "relais.py:1065",
    "texte": "La pianificazione degli stint non è attiva. Si imposta nella pagina STINT della dashboard."
   },
   {
    "fr": "Premier relais de {0}, puis les longueurs prévues dans la frise. Ordre : {1}.",
    "en": "First stint of {0}, then the lengths set in the timeline. Order: {1}.",
-   "ou": "relais.py:951",
+   "ou": "relais.py:1075",
    "texte": "Primo stint di {0}, poi le durate impostate nella timeline. Ordine: {1}."
   },
   {
    "fr": "Relais de {0} chacun. Ordre : {1}.",
    "en": "Stints of {0} each. Order: {1}.",
-   "ou": "relais.py:955",
+   "ou": "relais.py:1079",
    "texte": "Stint di {0} ciascuno. Ordine: {1}."
   },
   {
    "fr": "{0} relais prévus, de longueurs différentes. Ordre : {1}.",
    "en": "{0} stints planned, of different lengths. Order: {1}.",
-   "ou": "relais.py:958",
+   "ou": "relais.py:1082",
    "texte": "{0} stint previsti, di durate diverse. Ordine: {1}."
   },
   {
    "fr": "{0} relais prévus, d'environ {1}. Ordre : {2}.",
    "en": "{0} stints planned, about {1} each. Order: {2}.",
-   "ou": "relais.py:962",
+   "ou": "relais.py:1086",
    "texte": "{0} stint previsti, di circa {1}. Ordine: {2}."
   },
   {
    "fr": "Plus de changement de pilote prévu, {0} va jusqu'au bout.",
    "en": "No more driver changes planned, {0} goes to the end.",
-   "ou": "relais.py:968",
+   "ou": "relais.py:1092",
    "texte": "Nessun altro cambio pilota previsto, {0} va fino in fondo."
   },
   {
    "fr": "au prochain arrêt",
    "en": "at the next stop",
-   "ou": "relais.py:973",
+   "ou": "relais.py:1097",
    "texte": "alla prossima sosta"
   },
   {
    "fr": "dans {0} arrêts",
    "en": "in {0} stops",
-   "ou": "relais.py:973",
+   "ou": "relais.py:1097",
    "texte": "tra {0} soste"
   },
   {
    "fr": "Relais {0}, {1} au volant. Changement {2}, ensuite c'est {3}.",
    "en": "Stint {0}, {1} driving. Change {2}, then it's {3}.",
-   "ou": "relais.py:974",
+   "ou": "relais.py:1098",
    "texte": "Stint {0}, {1} al volante. Cambio {2}, poi tocca a {3}."
   },
   {
    "fr": "C'est le dernier relais, {0} va jusqu'au bout.",
    "en": "Last stint, {0} goes to the end.",
-   "ou": "relais.py:979",
+   "ou": "relais.py:1103",
    "texte": "È l'ultimo stint, {0} va fino in fondo."
   },
   {
    "fr": "Relais {0} sur {1}. Encore environ {2} pour {3}, ensuite c'est {4}.",
    "en": "Stint {0} of {1}. About {2} more for {3}, then it's {4}.",
-   "ou": "relais.py:981",
+   "ou": "relais.py:1105",
    "texte": "Stint {0} di {1}. Ancora circa {2} per {3}, poi tocca a {4}."
   },
   {
    "fr": "jusqu'au bout",
    "en": "to the end",
-   "ou": "relais.py:996",
+   "ou": "relais.py:1120",
    "texte": "fino in fondo"
+  },
+  {
+   "fr": "dans {0} min",
+   "en": "in {0} min",
+   "ou": "relais.py:1129",
+   "texte": "tra {0} min"
+  },
+  {
+   "fr": "Planning des relais",
+   "en": "Stint plan",
+   "ou": "relais.py:1178",
+   "texte": "Pianificazione degli stint"
+  },
+  {
+   "fr": " · départ {0}",
+   "en": " · start {0}",
+   "ou": "relais.py:1183",
+   "texte": " · partenza {0}"
+  },
+  {
+   "fr": "⚠️ personne n'est libre sur ce relais",
+   "en": "⚠️ nobody is free for this stint",
+   "ou": "relais.py:1203",
+   "texte": "⚠️ nessuno è libero per questo stint"
+  },
+  {
+   "fr": "PLANNING DES RELAIS",
+   "en": "STINT PLANNER",
+   "ou": "relais.py:1363",
+   "texte": "PIANIFICAZIONE STINT"
+  },
+  {
+   "fr": "Pour les courses d'endurance en équipe. Apex annonce les changements de pilote et recalcule le plan si un relais dure plus ou moins longtemps que prévu.",
+   "en": "For team endurance races. Apex calls the driver changes and recalculates the plan if a stint runs longer or shorter than planned.",
+   "ou": "relais.py:1364",
+   "texte": "Per le gare endurance a squadre. Apex annuncia i cambi pilota e ricalcola il piano se uno stint dura più o meno del previsto."
+  },
+  {
+   "fr": "Activer pour la prochaine course (se coupe tout seul à l'arrivée)",
+   "en": "Use it for the next race (turns itself off at the finish)",
+   "ou": "relais.py:1370",
+   "texte": "Usa per la prossima gara (si disattiva da solo all’arrivo)"
+  },
+  {
+   "fr": "Durée de la course",
+   "en": "Race length",
+   "ou": "relais.py:1374",
+   "texte": "Durata della gara"
+  },
+  {
+   "fr": "Durée visée d'un relais",
+   "en": "Target stint length",
+   "ou": "relais.py:1377",
+   "texte": "Durata obiettivo di uno stint"
+  },
+  {
+   "fr": "Un relais, c'est",
+   "en": "A stint is",
+   "ou": "relais.py:1378",
+   "texte": "Uno stint è"
+  },
+  {
+   "fr": "un nombre de pleins",
+   "en": "a number of tanks",
+   "ou": "relais.py:1379",
+   "texte": "un numero di pieni"
+  },
+  {
+   "fr": "une durée",
+   "en": "a length of time",
+   "ou": "relais.py:1380",
+   "texte": "una durata"
+  },
+  {
+   "fr": "Pleins par relais",
+   "en": "Tanks per stint",
+   "ou": "relais.py:1381",
+   "texte": "Pieni per stint"
+  },
+  {
+   "fr": "Plan des pneus (trains)",
+   "en": "Tyre plan (sets)",
+   "ou": "relais.py:1382",
+   "texte": "Piano gomme (treni)"
+  },
+  {
+   "fr": "relais max par train",
+   "en": "max stints per set",
+   "ou": "relais.py:1383",
+   "texte": "stint max per treno"
+  },
+  {
+   "fr": "pneus de secours",
+   "en": "spare tyres",
+   "ou": "relais.py:1384",
+   "texte": "gomme di scorta"
+  },
+  {
+   "fr": "Train",
+   "en": "Set",
+   "ou": "relais.py:1385",
+   "texte": "Treno"
+  },
+  {
+   "fr": "Relais du train",
+   "en": "Stint on set",
+   "ou": "relais.py:1386",
+   "texte": "Stint del treno"
+  },
+  {
+   "fr": "Q (qualifs)",
+   "en": "Q (qualifying)",
+   "ou": "relais.py:1387",
+   "texte": "Q (qualifica)"
+  },
+  {
+   "fr": "Utilisation des trains de pneus",
+   "en": "Tyre set usage",
+   "ou": "relais.py:1388",
+   "texte": "Uso dei treni di gomme"
+  },
+  {
+   "fr": "pneus utilisés",
+   "en": "tyres used",
+   "ou": "relais.py:1389",
+   "texte": "gomme usate"
+  },
+  {
+   "fr": "En automatique, un nouveau train à chaque changement de pilote. Tu peux choisir le train de chaque relais dans le tableau, y compris celui des qualifs (Q) ou un train déjà utilisé.",
+   "en": "Automatic: a new set at each driver change. You can pick the set of each stint in the table, including the qualifying set (Q) or a set already used.",
+   "ou": "relais.py:1390",
+   "texte": "In automatico, un treno nuovo a ogni cambio pilota. Puoi scegliere il treno di ogni stint nella tabella, compreso quello della qualifica (Q) o uno già usato."
+  },
+  {
+   "fr": "Les horaires s'affichent quand Apex connaît la durée d'un plein (après quelques tours sur ce circuit).",
+   "en": "Times show up once Apex knows how long a tank lasts (after a few laps on this track).",
+   "ou": "relais.py:1396",
+   "texte": "Gli orari compaiono quando Apex conosce la durata di un pieno (dopo qualche giro su questo circuito)."
+  },
+  {
+   "fr": "Pilotes, dans l'ordre",
+   "en": "Drivers, in order",
+   "ou": "relais.py:1400",
+   "texte": "Piloti, in ordine"
+  },
+  {
+   "fr": "+ Ajouter un pilote",
+   "en": "+ Add a driver",
+   "ou": "relais.py:1401",
+   "texte": "+ Aggiungi un pilota"
+  },
+  {
+   "fr": "ENREGISTRER",
+   "en": "SAVE",
+   "ou": "relais.py:1402",
+   "texte": "SALVA"
+  },
+  {
+   "fr": "Enregistré ✓",
+   "en": "Saved ✓",
+   "ou": "relais.py:1403",
+   "texte": "Salvato ✓"
+  },
+  {
+   "fr": "Enregistré ✓ Le plan des relais plus bas est à jour.",
+   "en": "Saved ✓ The stint plan below is up to date.",
+   "ou": "relais.py:1404",
+   "texte": "Salvato ✓ Il piano degli stint qui sotto è aggiornato."
+  },
+  {
+   "fr": "Pas encore activé : coche « Activer » ci-dessus pour qu'Apex suive ce plan pendant la course.",
+   "en": "Not active yet: tick the box above so Apex follows this plan during the race.",
+   "ou": "relais.py:1408",
+   "texte": "Non ancora attivo: spunta «Attiva» qui sopra perché Apex segua questo piano in gara."
+  },
+  {
+   "fr": "Nouvelle course",
+   "en": "New race",
+   "ou": "relais.py:1412",
+   "texte": "Nuova gara"
+  },
+  {
+   "fr": "Mes courses",
+   "en": "My races",
+   "ou": "relais.py:1413",
+   "texte": "Le mie gare"
+  },
+  {
+   "fr": "— aucune course gardée —",
+   "en": "— no saved race —",
+   "ou": "relais.py:1414",
+   "texte": "— nessuna gara salvata —"
+  },
+  {
+   "fr": "— choisir une course —",
+   "en": "— pick a race —",
+   "ou": "relais.py:1415",
+   "texte": "— scegli una gara —"
+  },
+  {
+   "fr": "📤 Envoyer la course à l'équipe",
+   "en": "📤 Send the race to the team",
+   "ou": "relais.py:1416",
+   "texte": "📤 Invia la gara al team"
+  },
+  {
+   "fr": "📥 Importer une course",
+   "en": "📥 Import a race",
+   "ou": "relais.py:1417",
+   "texte": "📥 Importa una gara"
+  },
+  {
+   "fr": "✓ Fichier copié : colle-le (Ctrl+V) dans le salon de l'équipe sur Discord. Tes coéquipiers le glissent dans leur page Relais.",
+   "en": "✓ File copied: paste it (Ctrl+V) in the team channel on Discord. Your teammates drop it on their Stints page.",
+   "ou": "relais.py:1418",
+   "texte": "✓ File copiato: incollalo (Ctrl+V) nel canale del team su Discord. I tuoi compagni lo trascinano nella loro pagina Stint."
+  },
+  {
+   "fr": "✓ Fichier créé (dossier ouvert) : envoie-le à ton équipe sur Discord.",
+   "en": "✓ File created (folder opened): send it to your team on Discord.",
+   "ou": "relais.py:1422",
+   "texte": "✓ File creato (cartella aperta): invialo al tuo team su Discord."
+  },
+  {
+   "fr": "✓ Course importée et activée pour la prochaine course.",
+   "en": "✓ Race imported and set for the next race.",
+   "ou": "relais.py:1426",
+   "texte": "✓ Gara importata e attivata per la prossima gara."
+  },
+  {
+   "fr": "Ce fichier n'est pas une course Apex Radio (.apexrace).",
+   "en": "This file isn't an Apex Radio race (.apexrace).",
+   "ou": "relais.py:1427",
+   "texte": "Questo file non è una gara di Apex Radio (.apexrace)."
+  },
+  {
+   "fr": "Astuce : glisse ici le fichier .apexrace envoyé par un coéquipier.",
+   "en": "Tip: drop a teammate's .apexrace file here.",
+   "ou": "relais.py:1428",
+   "texte": "Suggerimento: trascina qui il file .apexrace inviato da un compagno."
+  },
+  {
+   "fr": "Garder cette course",
+   "en": "Keep this race",
+   "ou": "relais.py:1432",
+   "texte": "Tieni questa gara"
+  },
+  {
+   "fr": "Course gardée ✓",
+   "en": "Race kept ✓",
+   "ou": "relais.py:1433",
+   "texte": "Gara tenuta ✓"
+  },
+  {
+   "fr": "Supprimer",
+   "en": "Delete",
+   "ou": "relais.py:1434",
+   "texte": "Elimina"
+  },
+  {
+   "fr": "Sûr ?",
+   "en": "Sure?",
+   "ou": "relais.py:1435",
+   "texte": "Sicuro?"
+  },
+  {
+   "fr": "Sûr ? Re-clique pour effacer",
+   "en": "Sure? Click again to clear",
+   "ou": "relais.py:1436",
+   "texte": "Sicuro? Clicca di nuovo per cancellare"
+  },
+  {
+   "fr": "Le plan",
+   "en": "The plan",
+   "ou": "relais.py:1437",
+   "texte": "Il piano"
+  },
+  {
+   "fr": "Pilote",
+   "en": "Driver",
+   "ou": "relais.py:1439",
+   "texte": "Pilota"
+  },
+  {
+   "fr": "Début",
+   "en": "Start",
+   "ou": "relais.py:1440",
+   "texte": "Inizio"
+  },
+  {
+   "fr": "Fin",
+   "en": "End",
+   "ou": "relais.py:1441",
+   "texte": "Fine"
+  },
+  {
+   "fr": "Durée",
+   "en": "Length",
+   "ou": "relais.py:1442",
+   "texte": "Durata"
+  },
+  {
+   "fr": "En course",
+   "en": "Live",
+   "ou": "relais.py:1443",
+   "texte": "In gara"
+  },
+  {
+   "fr": "MUR DES STANDS",
+   "en": "PIT WALL",
+   "ou": "relais.py:1444",
+   "texte": "MURETTO BOX"
+  },
+  {
+   "fr": "En attente de la course : le mur des stands s'allume dès que ta voiture d'équipe roule en course (toi ou un coéquipier).",
+   "en": "Waiting for the race: the pit wall lights up as soon as your team car is racing (you or a teammate).",
+   "ou": "relais.py:1445",
+   "texte": "In attesa della gara: il muretto box si accende appena la macchina del team è in gara (tu o un compagno)."
+  },
+  {
+   "fr": "AU VOLANT",
+   "en": "DRIVING",
+   "ou": "relais.py:1449",
+   "texte": "AL VOLANTE"
+  },
+  {
+   "fr": "AUX STANDS",
+   "en": "IN THE PITS",
+   "ou": "relais.py:1450",
+   "texte": "AI BOX"
+  },
+  {
+   "fr": "PROCHAIN PILOTE",
+   "en": "NEXT DRIVER",
+   "ou": "relais.py:1451",
+   "texte": "PROSSIMO PILOTA"
+  },
+  {
+   "fr": "dans",
+   "en": "in",
+   "ou": "relais.py:1452",
+   "texte": "tra"
+  },
+  {
+   "fr": "vers",
+   "en": "around",
+   "ou": "relais.py:1453",
+   "texte": "verso"
+  },
+  {
+   "fr": "Restant",
+   "en": "Left",
+   "ou": "relais.py:1455",
+   "texte": "Rimanente"
+  },
+  {
+   "fr": "Arrêts",
+   "en": "Stops",
+   "ou": "relais.py:1457",
+   "texte": "Soste"
+  },
+  {
+   "fr": "Dernier tour",
+   "en": "Last lap",
+   "ou": "relais.py:1458",
+   "texte": "Ultimo giro"
+  },
+  {
+   "fr": "Meilleur",
+   "en": "Best",
+   "ou": "relais.py:1459",
+   "texte": "Migliore"
+  },
+  {
+   "fr": "DEVANT",
+   "en": "AHEAD",
+   "ou": "relais.py:1460",
+   "texte": "DAVANTI"
+  },
+  {
+   "fr": "DERRIÈRE",
+   "en": "BEHIND",
+   "ou": "relais.py:1461",
+   "texte": "DIETRO"
+  },
+  {
+   "fr": "en",
+   "en": "in",
+   "ou": "relais.py:1462",
+   "texte": "in"
+  },
+  {
+   "fr": "toi",
+   "en": "you",
+   "ou": "relais.py:1463",
+   "texte": "tu"
+  },
+  {
+   "fr": "au volant depuis",
+   "en": "driving for",
+   "ou": "relais.py:1464",
+   "texte": "al volante da"
+  },
+  {
+   "fr": "Énergie",
+   "en": "Energy",
+   "ou": "relais.py:1466",
+   "texte": "Energia"
+  },
+  {
+   "fr": "pénalité",
+   "en": "penalty",
+   "ou": "relais.py:1467",
+   "texte": "penalità"
+  },
+  {
+   "fr": "CIRCUIT",
+   "en": "TRACK",
+   "ou": "relais.py:1468",
+   "texte": "CIRCUITO"
+  },
+  {
+   "fr": "TOURS DU RELAIS",
+   "en": "STINT LAPS",
+   "ou": "relais.py:1469",
+   "texte": "GIRI DELLO STINT"
+  },
+  {
+   "fr": "MÉTÉO",
+   "en": "WEATHER",
+   "ou": "relais.py:1470",
+   "texte": "METEO"
+  },
+  {
+   "fr": "Piste",
+   "en": "Track",
+   "ou": "relais.py:1472",
+   "texte": "Pista"
+  },
+  {
+   "fr": "Pluie",
+   "en": "Rain",
+   "ou": "relais.py:1473",
+   "texte": "Pioggia"
+  },
+  {
+   "fr": "Piste mouillée",
+   "en": "Wet track",
+   "ou": "relais.py:1474",
+   "texte": "Bagnato della pista"
+  },
+  {
+   "fr": "VOITURE",
+   "en": "CAR",
+   "ou": "relais.py:1475",
+   "texte": "AUTO"
+  },
+  {
+   "fr": "Le tracé s'affichera après un tour.",
+   "en": "The track will show after one lap.",
+   "ou": "relais.py:1476",
+   "texte": "Il tracciato apparirà dopo un giro."
+  },
+  {
+   "fr": "Les tours s'afficheront ici.",
+   "en": "Laps will show here.",
+   "ou": "relais.py:1477",
+   "texte": "I giri appariranno qui."
+  },
+  {
+   "fr": "sèche",
+   "en": "dry",
+   "ou": "relais.py:1478",
+   "texte": "asciutta"
+  },
+  {
+   "fr": "maintenant",
+   "en": "now",
+   "ou": "relais.py:1479",
+   "texte": "adesso"
+  },
+  {
+   "fr": "Préparer la course",
+   "en": "Set up the race",
+   "ou": "relais.py:1480",
+   "texte": "Prepara la gara"
+  },
+  {
+   "fr": "Un plein dure environ",
+   "en": "A full tank lasts about",
+   "ou": "relais.py:1481",
+   "texte": "Un pieno dura circa"
+  },
+  {
+   "fr": "Durée d'un plein",
+   "en": "One tank lasts",
+   "ou": "relais.py:1482",
+   "texte": "Durata di un pieno"
+  },
+  {
+   "fr": "auto",
+   "en": "auto",
+   "ou": "relais.py:1483",
+   "texte": "auto"
+  },
+  {
+   "fr": "Laisse vide : Apex la mesure en roulant et la retient pour ce circuit.",
+   "en": "Leave empty: Apex measures it while driving and remembers it for this track.",
+   "ou": "relais.py:1484",
+   "texte": "Lascia vuoto: Apex la misura mentre guidi e la ricorda per questo circuito."
+  },
+  {
+   "fr": "(tapée à la main)",
+   "en": "(typed by you)",
+   "ou": "relais.py:1488",
+   "texte": "(inserita a mano)"
+  },
+  {
+   "fr": "(mesurée en roulant)",
+   "en": "(measured on track)",
+   "ou": "relais.py:1489",
+   "texte": "(misurata in pista)"
+  },
+  {
+   "fr": "(retenue de ta dernière séance)",
+   "en": "(remembered from your last session)",
+   "ou": "relais.py:1490",
+   "texte": "(ricordata dalla tua ultima sessione)"
+  },
+  {
+   "fr": "Prénom (comme dans le jeu, si possible)",
+   "en": "Name (as in the game, if possible)",
+   "ou": "relais.py:1492",
+   "texte": "Nome (come nel gioco, se possibile)"
+  },
+  {
+   "fr": "Astuce : écris les noms comme dans le jeu, Apex reconnaîtra qui est au volant.",
+   "en": "Tip: write the names as in the game, Apex will recognise who is driving.",
+   "ou": "relais.py:1493",
+   "texte": "Suggerimento: scrivi i nomi come nel gioco, Apex riconoscerà chi è al volante."
+  },
+  {
+   "fr": "Nom de la course",
+   "en": "Race name",
+   "ou": "relais.py:1497",
+   "texte": "Nome della gara"
+  },
+  {
+   "fr": "ex. 6h de Spa",
+   "en": "e.g. Spa 6 Hours",
+   "ou": "relais.py:1498",
+   "texte": "es. 6 Ore di Spa"
+  },
+  {
+   "fr": "Date",
+   "en": "Date",
+   "ou": "relais.py:1499",
+   "texte": "Data"
+  },
+  {
+   "fr": "Heure de début de l'épreuve",
+   "en": "Event start time",
+   "ou": "relais.py:1500",
+   "texte": "Ora di inizio dell'evento"
+  },
+  {
+   "fr": "Avant la course",
+   "en": "Before the race",
+   "ou": "relais.py:1501",
+   "texte": "Prima della gara"
+  },
+  {
+   "fr": "essais",
+   "en": "practice",
+   "ou": "relais.py:1502",
+   "texte": "prove libere"
+  },
+  {
+   "fr": "qualif",
+   "en": "qualifying",
+   "ou": "relais.py:1503",
+   "texte": "qualif"
+  },
+  {
+   "fr": "attente / grille",
+   "en": "wait / grid",
+   "ou": "relais.py:1504",
+   "texte": "attesa / griglia"
+  },
+  {
+   "fr": "Feu vert prévu vers",
+   "en": "Green light expected around",
+   "ou": "relais.py:1505",
+   "texte": "Semaforo verde previsto verso le"
+  },
+  {
+   "fr": "Frise",
+   "en": "Timeline",
+   "ou": "relais.py:1506",
+   "texte": "Timeline"
+  },
+  {
+   "fr": "Fais glisser la fin d'un relais (la poignée blanche) pour l'allonger ou le raccourcir : Apex s'y tiendra en course.",
+   "en": "Drag the end of a stint (the white handle) to make it longer or shorter: Apex will stick to it in the race.",
+   "ou": "relais.py:1507",
+   "texte": "Trascina la fine di uno stint (la maniglia bianca) per allungarlo o accorciarlo: Apex lo rispetterà in gara."
+  },
+  {
+   "fr": "Remettre des relais égaux",
+   "en": "Make all stints equal",
+   "ou": "relais.py:1511",
+   "texte": "Rendi uguali tutti gli stint"
+  },
+  {
+   "fr": "plein(s)",
+   "en": "tank(s)",
+   "ou": "relais.py:1512",
+   "texte": "pieno/i"
+  },
+  {
+   "fr": "Choisis le pilote de chaque relais dans le tableau (✋ = choisi à la main), par exemple pour faire des doubles ou triples relais.",
+   "en": "Pick the driver of each stint in the table (✋ = picked by hand), for example to do double or triple stints.",
+   "ou": "relais.py:1513",
+   "texte": "Scegli il pilota di ogni stint nella tabella (✋ = scelto a mano), per esempio per fare doppi o tripli stint."
+  },
+  {
+   "fr": "Remettre pilotes et pneus en automatique",
+   "en": "Back to automatic drivers and tyres",
+   "ou": "relais.py:1517",
+   "texte": "Torna a piloti e gomme automatici"
+  },
+  {
+   "fr": "Trains de pneus",
+   "en": "Tyre sets",
+   "ou": "relais.py:1518",
+   "texte": "Treni di gomme"
+  },
+  {
+   "fr": "pneus",
+   "en": "tyres",
+   "ou": "relais.py:1519",
+   "texte": "gomme"
+  },
+  {
+   "fr": "Heure dans le jeu au départ",
+   "en": "In-game time at the start",
+   "ou": "relais.py:1520",
+   "texte": "Ora nel gioco alla partenza"
+  },
+  {
+   "fr": "vitesse du temps",
+   "en": "time speed",
+   "ou": "relais.py:1521",
+   "texte": "velocità del tempo"
+  },
+  {
+   "fr": "Facultatif. Apex la mesure tout seul en course sur LMU. Sert à voir qui roule de nuit dans la frise.",
+   "en": "Optional. Apex measures it by itself during the race in LMU. Shows who drives at night on the timeline.",
+   "ou": "relais.py:1522",
+   "texte": "Facoltativa. Apex la misura da solo in gara su LMU. Serve a vedere chi guida di notte nella timeline."
+  },
+  {
+   "fr": "En jeu",
+   "en": "In game",
+   "ou": "relais.py:1526",
+   "texte": "Nel gioco"
+  },
+  {
+   "fr": "nuit en jeu",
+   "en": "in-game night",
+   "ou": "relais.py:1527",
+   "texte": "notte nel gioco"
+  },
+  {
+   "fr": "heure réelle",
+   "en": "real time",
+   "ou": "relais.py:1528",
+   "texte": "ora reale"
+  },
+  {
+   "fr": "📋 Partager le planning",
+   "en": "📋 Share the plan",
+   "ou": "relais.py:1529",
+   "texte": "📋 Condividi il piano"
+  },
+  {
+   "fr": "✓ Copié ! Colle-le dans Discord (Ctrl+V)",
+   "en": "✓ Copied! Paste it in Discord (Ctrl+V)",
+   "ou": "relais.py:1530",
+   "texte": "✓ Copiato! Incollalo su Discord (Ctrl+V)"
+  },
+  {
+   "fr": "🚀 Équipe",
+   "en": "🚀 Team",
+   "ou": "relais.py:1531",
+   "texte": "🚀 Team"
+  },
+  {
+   "fr": "personne de libre",
+   "en": "nobody free",
+   "ou": "relais.py:1532",
+   "texte": "nessuno libero"
+  },
+  {
+   "fr": "La course",
+   "en": "The race",
+   "ou": "relais.py:1533",
+   "texte": "La gara"
+  },
+  {
+   "fr": "Les pilotes et leurs indispos",
+   "en": "Drivers and when they can't drive",
+   "ou": "relais.py:1534",
+   "texte": "Piloti e quando non possono guidare"
+  },
+  {
+   "fr": "Les relais",
+   "en": "The stints",
+   "ou": "relais.py:1535",
+   "texte": "Gli stint"
+  },
+  {
+   "fr": "Réglages avancés (pneus, heure dans le jeu)",
+   "en": "Advanced settings (tyres, in-game time)",
+   "ou": "relais.py:1536",
+   "texte": "Impostazioni avanzate (gomme, ora nel gioco)"
+  },
+  {
+   "fr": "heure de chez moi",
+   "en": "my local time",
+   "ou": "relais.py:1537",
+   "texte": "la mia ora locale"
+  },
+  {
+   "fr": "heure UTC (Race Control…)",
+   "en": "UTC time (Race Control…)",
+   "ou": "relais.py:1538",
+   "texte": "ora UTC (Race Control…)"
+  },
+  {
+   "fr": "= chez toi",
+   "en": "= your time",
+   "ou": "relais.py:1539",
+   "texte": "= da te"
+  },
+  {
+   "fr": "Clique (ou fais glisser) sur les cases où un pilote n'est PAS disponible : elles deviennent grises. Une case = 30 min. Apex ne lui donnera pas de relais à ces heures-là.",
+   "en": "Click (or drag) the boxes when a driver is NOT available: they turn grey. One box = 30 min. Apex won't give them a stint at those times.",
+   "ou": "relais.py:1540",
+   "texte": "Clicca (o trascina) sulle caselle in cui un pilota NON è disponibile: diventano grigie. Una casella = 30 min. Apex non gli darà stint in quegli orari."
+  },
+  {
+   "fr": "Entre l'heure de début pour pouvoir cocher les indisponibilités des pilotes.",
+   "en": "Enter the start time to mark when drivers aren't available.",
+   "ou": "relais.py:1546",
+   "texte": "Inserisci l'ora di inizio per segnare quando i piloti non sono disponibili."
+  },
+  {
+   "fr": "relais",
+   "en": "stints",
+   "ou": "relais.py:1550",
+   "texte": "stint"
+  },
+  {
+   "fr": "La durée des relais s'affichera quand Apex connaîtra la durée d'un plein (quelques tours sur ce circuit, ou tape-la).",
+   "en": "Stint lengths will show once Apex knows how long a tank lasts (a few laps on this track, or type it).",
+   "ou": "relais.py:1551",
+   "texte": "La durata degli stint comparirà quando Apex saprà quanto dura un pieno (qualche giro su questo circuito, oppure scrivila)."
+  },
+  {
+   "fr": "Course sans nom",
+   "en": "Untitled race",
+   "ou": "relais.py:311",
+   "texte": "Gara senza nome"
+  },
+  {
+   "fr": "Course",
+   "en": "Race",
+   "ou": "relais.py:397",
+   "texte": "Gara"
+  },
+  {
+   "fr": "Pilote 1",
+   "en": "Driver 1",
+   "ou": "relais.py:422",
+   "texte": "Pilota 1"
+  },
+  {
+   "fr": "Pilote 2",
+   "en": "Driver 2",
+   "ou": "relais.py:422",
+   "texte": "Pilota 2"
+  },
+  {
+   "fr": "{0} heure{1}{2}",
+   "en": "{0} hour{1}{2}",
+   "ou": "relais.py:560",
+   "texte": "{0} {1?ore:ora}{2}"
+  },
+  {
+   "fr": "{0} minute{1}",
+   "en": "{0} minute{1}",
+   "ou": "relais.py:561",
+   "texte": "{0} {1?minuti:minuto}"
+  },
+  {
+   "fr": "{0} plein{1}",
+   "en": "{0} tank{1}",
+   "ou": "relais.py:618",
+   "texte": "{0} {1?pieni:pieno}"
+  },
+  {
+   "fr": ", avec les pneus déjà utilisés (choisis-les dans le menu des stands)",
+   "en": ", on the used tyre set (pick it in the pit menu)",
+   "ou": "relais.py:635",
+   "texte": ", con il treno di gomme usato (sceglilo nel menu dei box)"
+  },
+  {
+   "fr": ", avec 4 pneus neufs",
+   "en": ", with four new tyres",
+   "ou": "relais.py:638",
+   "texte": ", con 4 gomme nuove"
+  },
+  {
+   "fr": "Départ réel à {0}h{1}, je recale les relais.",
+   "en": "Actual start at {0}:{1}, I'm adjusting the stints.",
+   "ou": "relais.py:654",
+   "texte": "Partenza reale alle {0}:{1}, riallineo gli stint."
+  },
+  {
+   "fr": "Plan de relais : {0} pour ce premier relais, changement de pilote à l'arrêt{1}. Ordre : {2}.",
+   "en": "Stint plan: {0} for this first stint, driver change at the stop{1}. Order: {2}.",
+   "ou": "relais.py:702",
+   "texte": "Piano degli stint: {0} per questo primo stint, cambio pilota al pit stop{1}. Ordine: {2}."
+  },
+  {
+   "fr": "Plan de relais : {0} chacun, changement de pilote à l'arrêt{1}. Ordre : {2}.",
+   "en": "Stint plan: {0} each, driver change at the stop{1}. Order: {2}.",
+   "ou": "relais.py:710",
+   "texte": "Piano degli stint: {0} ciascuno, cambio pilota alla sosta{1}. Ordine: {2}."
+  },
+  {
+   "fr": "Course courte : un seul relais, {0} va jusqu'au bout.",
+   "en": "Short race: a single stint, {0} goes to the end.",
+   "ou": "relais.py:725",
+   "texte": "Gara corta: un solo stint, {0} va fino in fondo."
+  },
+  {
+   "fr": "Plan de relais : {0} relais, le premier d'environ {1}. Ordre : {2}.",
+   "en": "Stint plan: {0} stints, the first one about {1}. Order: {2}.",
+   "ou": "relais.py:735",
+   "texte": "Piano degli stint: {0} stint, il primo di circa {1}. Ordine: {2}."
+  },
+  {
+   "fr": "Plan de relais : {0} relais d'environ {1}. Ordre : {2}.",
+   "en": "Stint plan: {0} stints of about {1}. Order: {2}.",
+   "ou": "relais.py:743",
+   "texte": "Piano degli stint: {0} stint di circa {1}. Ordine: {2}."
+  },
+  {
+   "fr": "Changement de pilote à l'arrêt, dans {0} tour{1} : {2} prend le volant{3}.",
+   "en": "Driver change at the stop, in {0} lap{1}: {2} takes over{3}.",
+   "ou": "relais.py:791",
+   "texte": "Cambio pilota alla sosta, tra {0} {1?giri:giro}: {2} prende il volante{3}."
+  },
+  {
+   "fr": "Fin du relais à l'arrêt, dans {0} tour{1} : tu repars pour un relais{2}.",
+   "en": "End of stint at the stop, in {0} lap{1}: you go again for another stint{2}.",
+   "ou": "relais.py:796",
+   "texte": "Fine dello stint al pit stop, tra {0} {1?giri:giro}: riparti per un altro stint{2}."
+  },
+  {
+   "fr": "Fin de relais dans {0} tour{1}, changement pour {2}.",
+   "en": "End of stint in {0} lap{1}, change for {2}.",
+   "ou": "relais.py:846",
+   "texte": "Fine dello stint tra {0} {1?giri:giro}, cambio con {2}."
+  },
+  {
+   "fr": "Fin de relais dans {0} tour{1}, tu enchaînes un autre relais.",
+   "en": "End of stint in {0} lap{1}, you go straight into another one.",
+   "ou": "relais.py:851",
+   "texte": "Fine dello stint tra {0} {1?giri:giro}, ne fai subito un altro."
+  },
+  {
+   "fr": "Box ce tour : changement de pilote, {0} prend le volant{1}.",
+   "en": "Box this lap: driver change, {0} takes over{1}.",
+   "ou": "relais.py:866",
+   "texte": "Box in questo giro: cambio pilota, {0} prende il volante{1}."
+  },
+  {
+   "fr": "Box ce tour, fin du relais{0}.",
+   "en": "Box this lap, end of stint{0}.",
+   "ou": "relais.py:871",
+   "texte": "Box in questo giro, fine dello stint{0}."
   },
   {
    "fr": "GENERAL",
@@ -7266,49 +7278,49 @@
   {
    "fr": " litre",
    "en": " litres",
-   "ou": "strategy.py:323",
+   "ou": "strategy.py:326",
    "texte": " litri"
   },
   {
    "fr": " % d'énergie",
    "en": " % energy",
-   "ou": "strategy.py:326",
+   "ou": "strategy.py:329",
    "texte": " % di energia"
   },
   {
    "fr": "C'est juste, mais on ne s'arrête pas. Économise environ {0} par tour.",
    "en": "It's tight, but we're not stopping. Save about {0} a lap.",
-   "ou": "strategy.py:335",
+   "ou": "strategy.py:338",
    "texte": "È al limite, ma non ci fermiamo. Risparmia circa {0} al giro."
   },
   {
    "fr": "Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {0} par tour.",
    "en": "No stop: pitting would cost too much. Just save {0} a lap.",
-   "ou": "strategy.py:343",
+   "ou": "strategy.py:346",
    "texte": "Niente sosta: un passaggio ai box costerebbe troppo. Risparmia solo {0} al giro."
   },
   {
    "fr": "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
    "en": "You've got enough to make the finish, no need to pit.",
-   "ou": "strategy.py:359",
+   "ou": "strategy.py:362",
    "texte": "Hai abbastanza per arrivare alla fine, non serve fermarsi."
   },
   {
    "fr": "Essence bonne jusqu'à l'arrivée, pas d'arrêt.",
    "en": "Fuel's good to the end, no stop.",
-   "ou": "strategy.py:363",
+   "ou": "strategy.py:366",
    "texte": "Benzina sufficiente fino alla fine, niente sosta."
   },
   {
    "fr": "C'est bon pour l'essence, on va au bout sans rentrer.",
    "en": "Fuel is good, we go to the end without pitting.",
-   "ou": "strategy.py:364",
+   "ou": "strategy.py:367",
    "texte": "Il carburante va bene, andiamo fino alla fine senza fermarci."
   },
   {
    "fr": "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
    "en": "No more stops, you've got enough to finish. Just drive.",
-   "ou": "strategy.py:365",
+   "ou": "strategy.py:368",
    "texte": "Niente più soste, hai abbastanza per finire. Pensa solo a guidare."
   },
   {
@@ -7320,134 +7332,116 @@
   {
    "fr": "Il manque un peu d'essence pour finir. Si tu économises {0} litre par tour, on évite l'arrêt.",
    "en": "We're a little short on fuel. Save {0} litres a lap and we can skip the stop.",
-   "ou": "strategy.py:430",
+   "ou": "strategy.py:433",
    "texte": "Siamo un po' corti di carburante. Risparmia {0} litri al giro e saltiamo la sosta."
   },
   {
    "fr": "On est juste en essence. Gagne {0} litre par tour et on va au bout sans s'arrêter.",
    "en": "Fuel is tight. Find {0} litres a lap and we go to the end without stopping.",
-   "ou": "strategy.py:434",
+   "ou": "strategy.py:437",
    "texte": "Il carburante è al limite. Trova {0} litri al giro e andiamo fino alla fine senza fermarci."
   },
   {
    "fr": "Si tu veux éviter l'arrêt, il faut {0} litre de moins par tour. Lift and coast, c'est jouable.",
    "en": "To skip the stop we need {0} litres less a lap. Lift and coast, it's doable.",
-   "ou": "strategy.py:442",
+   "ou": "strategy.py:445",
    "texte": "Per saltare la sosta ci servono {0} litri in meno al giro. Lift and coast, si può fare."
   },
   {
    "fr": "{0} litre{1}",
    "en": "{0} litre{1} of fuel",
-   "ou": "strategy.py:536",
+   "ou": "strategy.py:539",
    "texte": "{0} {1?litri:litro} di carburante"
   },
   {
    "fr": "et on répare tout",
    "en": "and full repairs",
-   "ou": "strategy.py:559",
+   "ou": "strategy.py:562",
    "texte": "e ripariamo tutto"
   },
   {
    "fr": "et on répare la carrosserie",
    "en": "and we fix the bodywork",
-   "ou": "strategy.py:559",
+   "ou": "strategy.py:562",
    "texte": "e ripariamo la carrozzeria"
   },
   {
    "fr": "et on ne répare pas",
    "en": "and no repairs",
-   "ou": "strategy.py:562",
+   "ou": "strategy.py:565",
    "texte": "e nessuna riparazione"
   },
   {
    "fr": "Box, box ce tour ! Vérifie ton menu des stands : {0}.",
    "en": "Box, box this lap! Check your pit menu: {0}.",
-   "ou": "strategy.py:576",
+   "ou": "strategy.py:579",
    "texte": "Box, box in questo giro! Controlla il menu box: {0}."
   },
   {
    "fr": "Box, box ce tour ! On met {0}.",
    "en": "Box, box this lap! {0}.",
-   "ou": "strategy.py:586",
+   "ou": "strategy.py:589",
    "texte": "Box, box in questo giro! Mettiamo {0}."
   },
   {
    "fr": "Tu rentres à la fin de ce tour, box box ! On met {0}.",
    "en": "Pit at the end of this lap, box box! {0}.",
-   "ou": "strategy.py:587",
+   "ou": "strategy.py:590",
    "texte": "Rientri alla fine di questo giro, box box! Mettiamo {0}."
   },
   {
    "fr": "Box box box ! L'équipe est prête : {0}.",
    "en": "Box box box! The crew is ready: {0}.",
-   "ou": "strategy.py:588",
+   "ou": "strategy.py:591",
    "texte": "Box box box! La squadra è pronta: {0}."
   },
   {
    "fr": "Ce tour, c'est le bon : box, box ! Au programme, {0}.",
    "en": "This is the lap: box, box! On the list, {0}.",
-   "ou": "strategy.py:589",
+   "ou": "strategy.py:592",
    "texte": "È questo il giro: box, box! In programma, {0}."
   },
   {
    "fr": "Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {0}.",
    "en": "Box this time! Watch the pit speed limit. {0}.",
-   "ou": "strategy.py:590",
+   "ou": "strategy.py:593",
    "texte": "Box questa volta! Attenzione al limite di velocità in corsia box. Mettiamo {0}."
   },
   {
    "fr": "Box, box !",
    "en": "Box, box!",
-   "ou": "strategy.py:607",
+   "ou": "strategy.py:610",
    "texte": "Box, box!"
   },
   {
    "fr": "Arrêt dans {0} tours. Règle le menu des stands dans le volant : {1}.",
    "en": "Pit stop in {0} laps. Set the pit menu on your wheel: {1}.",
-   "ou": "strategy.py:613",
+   "ou": "strategy.py:616",
    "texte": "Sosta tra {0} giri. Imposta il menu box sul volante: {1}."
   },
   {
    "fr": "Arrêt dans {0} tours. Prévu : {1}.",
    "en": "Pit stop in {0} laps. Plan: {1}.",
-   "ou": "strategy.py:625",
+   "ou": "strategy.py:628",
    "texte": "Sosta tra {0} giri. Piano: {1}."
   },
   {
    "fr": "On s'arrête dans {0} tours. L'équipe prépare {1}.",
    "en": "We stop in {0} laps. The crew is getting {1} ready.",
-   "ou": "strategy.py:626",
+   "ou": "strategy.py:629",
    "texte": "Ci fermiamo tra {0} giri. La squadra prepara {1}."
   },
   {
    "fr": "Encore {0} tours et on rentre. Au menu : {1}.",
    "en": "{0} more laps and we pit. On the menu: {1}.",
-   "ou": "strategy.py:630",
+   "ou": "strategy.py:633",
    "texte": "Ancora {0} giri e rientriamo. Nel menu: {1}."
   },
   {
    "fr": "Prépare-toi, box dans {0} tours. On met {1}.",
    "en": "Get ready, box in {0} laps. {1}.",
-   "ou": "strategy.py:631",
+   "ou": "strategy.py:634",
    "texte": "Preparati, box tra {0} giri. Mettiamo {1}."
-  },
-  {
-   "fr": "l'énergie",
-   "en": "energy",
-   "ou": "strategy.py:637",
-   "texte": "l'energia"
-  },
-  {
-   "fr": "l'essence",
-   "en": "fuel",
-   "ou": "strategy.py:637",
-   "texte": "il carburante"
-  },
-  {
-   "fr": "{0} arrêt{1}",
-   "en": "{0} stop{1}",
-   "ou": "strategy.py:639",
-   "texte": "{0} {1?soste:sosta}"
   },
   {
    "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
@@ -7456,46 +7450,58 @@
    "texte": "Alza il piede un po' prima {0}, alla fine del lungo rettilineo."
   },
   {
+   "fr": "l'énergie",
+   "en": "energy",
+   "ou": "strategy.py:640",
+   "texte": "l'energia"
+  },
+  {
+   "fr": "l'essence",
+   "en": "fuel",
+   "ou": "strategy.py:640",
+   "texte": "il carburante"
+  },
+  {
+   "fr": "{0} arrêt{1}",
+   "en": "{0} stop{1}",
+   "ou": "strategy.py:642",
+   "texte": "{0} {1?soste:sosta}"
+  },
+  {
    "fr": "Conso {0} litres par tour. Autonomie {1} tours, c'est {2} qui limite. Il faudra {3}.",
    "en": "Using {0} litres a lap. Range {1} laps, {2} is the limit. We need {3}.",
-   "ou": "strategy.py:645",
+   "ou": "strategy.py:648",
    "texte": "Consumo {0} litri al giro. Autonomia {1} giri, è {2} a limitare. Serviranno {3}."
   },
   {
    "fr": "Point stratégie : tu consommes {0} litres au tour, ça fait {1} tours d'autonomie. On part sur {2}, c'est {3} qui décide.",
    "en": "Strategy update: {0} litres a lap, that's {1} laps of range. We're on {2}, {3} decides.",
-   "ou": "strategy.py:649",
+   "ou": "strategy.py:652",
    "texte": "Aggiornamento strategia: {0} litri al giro, sono {1} giri di autonomia. Puntiamo su {2}, decide {3}."
   },
   {
    "fr": "Le plan : {0}. Tu tiens {1} tours avec ce que tu as, à {2} litres par tour. C'est {3} qui limite.",
    "en": "The plan: {0}. You can do {1} laps on what you've got, at {2} litres a lap. {3} is the limit.",
-   "ou": "strategy.py:653",
+   "ou": "strategy.py:656",
    "texte": "Il piano: {0}. Puoi fare {1} giri con quello che hai, a {2} litri al giro. È {3} a limitare."
   },
   {
    "fr": "Il commence à pleuvoir, attention à l'adhérence.",
    "en": "It's starting to rain, watch the grip.",
-   "ou": "strategy.py:672",
+   "ou": "strategy.py:675",
    "texte": "Inizia a piovere, attenzione al grip."
   },
   {
    "fr": "Quelques gouttes sur le circuit, sois doux sur les gaz.",
    "en": "Some drops on track, be gentle on the throttle.",
-   "ou": "strategy.py:673",
+   "ou": "strategy.py:676",
    "texte": "Qualche goccia in pista, dolce con l'acceleratore."
   },
   {
    "fr": "La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.",
    "en": "Rain's coming. Brake a bit earlier and watch the kerbs.",
-   "ou": "strategy.py:674",
+   "ou": "strategy.py:677",
    "texte": "Arriva la pioggia. Frena un po' prima e attento ai cordoli."
-  },
-  {
-   "fr": "Ça commence à mouiller, garde de la marge.",
-   "en": "It's getting wet out there, keep some margin.",
-   "ou": "strategy.py:678",
-   "texte": "Si sta bagnando là fuori, tieni un po' di margine."
   },
   {
    "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
@@ -7504,165 +7510,171 @@
    "texte": "Alza il piede un po' prima {0} e {1}, alla fine dei rettilinei."
   },
   {
+   "fr": "Ça commence à mouiller, garde de la marge.",
+   "en": "It's getting wet out there, keep some margin.",
+   "ou": "strategy.py:681",
+   "texte": "Si sta bagnando là fuori, tieni un po' di margine."
+  },
+  {
    "fr": "Pluie {0} %",
    "en": "Rain {0} %",
-   "ou": "strategy.py:688",
+   "ou": "strategy.py:691",
    "texte": "Pioggia {0} %"
   },
   {
    "fr": "Sec",
    "en": "Dry",
-   "ou": "strategy.py:688",
+   "ou": "strategy.py:691",
    "texte": "Asciutto"
   },
   {
    "fr": "Piste mouillée — pneus pluie conseillés",
    "en": "Wet track — wets recommended",
-   "ou": "strategy.py:692",
+   "ou": "strategy.py:695",
    "texte": "Pista bagnata — gomme da bagnato consigliate"
   },
   {
    "fr": "La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.",
    "en": "Track's properly wet, we go to wets at the next stop.",
-   "ou": "strategy.py:698",
+   "ou": "strategy.py:701",
    "texte": "La pista è proprio bagnata, mettiamo le gomme da bagnato alla prossima sosta."
   },
   {
    "fr": "Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.",
    "en": "Too wet for slicks now. Wets at the next stop.",
-   "ou": "strategy.py:702",
+   "ou": "strategy.py:705",
    "texte": "Troppo bagnato per le slick. Gomme da bagnato alla prossima sosta."
   },
   {
    "fr": "On change de plan : pneus pluie au prochain passage au stand.",
    "en": "Change of plan: wets at the next stop.",
-   "ou": "strategy.py:706",
+   "ou": "strategy.py:709",
    "texte": "Cambio di piano: gomme da bagnato alla prossima sosta."
   },
   {
    "fr": "Piste sèche — repasser en slicks",
    "en": "Drying track — back to slicks",
-   "ou": "strategy.py:713",
+   "ou": "strategy.py:716",
    "texte": "La pista si asciuga — torniamo alle slick"
   },
   {
    "fr": "La piste sèche, on repasse en slicks au prochain arrêt.",
    "en": "Track is drying, back to slicks at the next stop.",
-   "ou": "strategy.py:719",
+   "ou": "strategy.py:722",
    "texte": "La pista si sta asciugando, torniamo alle slick alla prossima sosta."
   },
   {
    "fr": "Une trajectoire sèche apparaît. Slicks au prochain arrêt.",
    "en": "A dry line is coming. Slicks at the next stop.",
-   "ou": "strategy.py:720",
+   "ou": "strategy.py:723",
    "texte": "Si sta formando una traiettoria asciutta. Slick alla prossima sosta."
   },
   {
    "fr": "Ça sèche bien. On remet les slicks au prochain passage.",
    "en": "It's drying nicely. Slicks back on at the next stop.",
-   "ou": "strategy.py:721",
+   "ou": "strategy.py:724",
    "texte": "Si sta asciugando bene. Di nuovo slick alla prossima sosta."
   },
   {
    "fr": "Pluie {0} %, piste humide à {1} %",
    "en": "Rain {0} %, track {1} % wet",
-   "ou": "strategy.py:727",
+   "ou": "strategy.py:730",
    "texte": "Pioggia {0} %, pista bagnata al {1} %"
   },
   {
    "fr": "Neutralisation : tu devais t'arrêter dans {0} tour{1}. Les stands sont fermés, je te dis dès qu'ils ouvrent.",
    "en": "Neutralisation: you were due to pit in {0} lap{1}. Pits are closed, I'll tell you as soon as they open.",
-   "ou": "strategy.py:756",
+   "ou": "strategy.py:759",
    "texte": "Neutralizzazione: dovevi fermarti tra {0} {1?giri:giro}. I box sono chiusi, ti dico appena aprono."
   },
   {
    "fr": "Neutralisation ! Tu devais t'arrêter dans {0} tour{1} : rentre maintenant, l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
    "en": "Neutralisation! You were due to pit in {0} lap{1}: box now, the stop costs far less time while everyone is slow. Say \"I'm pitting\" and I'll set the menu.",
-   "ou": "strategy.py:770",
+   "ou": "strategy.py:773",
    "texte": "Neutralizzazione! Dovevi fermarti tra {0} {1?giri:giro}: rientra adesso, la sosta ti costa molto meno tempo mentre gli altri vanno piano. Di' «rientro» e preparo il menu."
   },
   {
    "fr": "Drapeau jaune ! Ralentis.",
    "en": "Full course yellow! Slow down.",
-   "ou": "strategy.py:787",
+   "ou": "strategy.py:790",
    "texte": "Full course yellow! Rallenta."
   },
   {
    "fr": "Drapeau jaune sur tout le circuit, on ralentit !",
    "en": "Full course yellow, slow it down!",
-   "ou": "strategy.py:788",
+   "ou": "strategy.py:791",
    "texte": "Full course yellow, rallenta!"
   },
   {
    "fr": "Drapeau jaune ! Pas de dépassement, on lève le pied.",
    "en": "Full course yellow! No overtaking, ease off.",
-   "ou": "strategy.py:789",
+   "ou": "strategy.py:792",
    "texte": "Full course yellow! Niente sorpassi, rallenta."
   },
   {
    "fr": "Fin du drapeau jaune, la course reprend.",
    "en": "Yellow's over, we're racing again.",
-   "ou": "strategy.py:801",
+   "ou": "strategy.py:804",
    "texte": "Finita la gialla, si torna a correre."
   },
   {
    "fr": "Vert, vert, vert ! On repart à l'attaque.",
    "en": "Green, green, green! Back to racing.",
-   "ou": "strategy.py:802",
+   "ou": "strategy.py:805",
    "texte": "Verde, verde, verde! Si torna a correre."
   },
   {
    "fr": "C'est reparti, la piste est libre. Remets les pneus en température.",
    "en": "We're back on, track is clear. Get the heat back in the tyres.",
-   "ou": "strategy.py:803",
+   "ou": "strategy.py:806",
    "texte": "Si riparte, pista libera. Rimetti in temperatura le gomme."
   },
   {
    "fr": "Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.",
    "en": "Blue flag, faster car behind. Let it through.",
-   "ou": "strategy.py:820",
+   "ou": "strategy.py:823",
    "texte": "Bandiera blu, macchina più veloce dietro. Lasciala passare."
   },
   {
    "fr": "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
    "en": "Blue flag! Faster car coming, hold your line and let it by.",
-   "ou": "strategy.py:821",
+   "ou": "strategy.py:824",
    "texte": "Blu! Arriva una macchina più veloce, tieni la tua linea e lasciala passare."
   },
   {
    "fr": "Drapeau à damier, séance terminée.",
    "en": "Chequered flag, session over.",
-   "ou": "strategy.py:837",
+   "ou": "strategy.py:840",
    "texte": "Bandiera a scacchi, sessione terminata."
   },
   {
    "fr": "Damier ! Fin de la séance, rentre tranquillement.",
    "en": "Chequered flag! Session done, bring it in easy.",
-   "ou": "strategy.py:838",
+   "ou": "strategy.py:841",
    "texte": "Bandiera a scacchi! Fine della sessione, rientra con calma."
   },
   {
    "fr": "Drapeau à damier ! Bien joué.",
    "en": "Chequered flag! Well done.",
-   "ou": "strategy.py:851",
+   "ou": "strategy.py:854",
    "texte": "Bandiera a scacchi! Ben fatto."
   },
   {
    "fr": "Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.",
    "en": "And that's the chequered flag! Great race, thanks for the work.",
-   "ou": "strategy.py:852",
+   "ou": "strategy.py:855",
    "texte": "Ed ecco la bandiera a scacchi! Gran gara, grazie per il lavoro."
   },
   {
    "fr": "Damier ! Course terminée, bravo. Tour de décélération tranquille.",
    "en": "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
-   "ou": "strategy.py:856",
+   "ou": "strategy.py:859",
    "texte": "Bandiera a scacchi! Gara finita, ben guidato. Tranquillo nel giro di rientro."
   },
   {
    "fr": "C'est fini ! Beau travail, toute l'équipe est contente.",
    "en": "That's it! Great job, the whole team is happy.",
-   "ou": "strategy.py:860",
+   "ou": "strategy.py:863",
    "texte": "Ecco fatto! Ottimo lavoro, tutta la squadra è contenta."
   },
   {
@@ -11695,8 +11707,5 @@
     "ciao|buongiorno|salve|ehi ciao"
    ]
   }
- ],
- "_anciennes": {
-  "Pneus : température et usure": "Gomme: temperatura e usura"
- }
+ ]
 }

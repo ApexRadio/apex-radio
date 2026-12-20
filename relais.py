@@ -22,6 +22,7 @@ import json
 import math
 import re
 import time
+from types import SimpleNamespace as NS
 
 from i18n import L
 from paths import DATA
@@ -594,6 +595,10 @@ class Relay:
         self.remaining = None
         self.stops0 = 0
         self._tod0 = None  # (temps de séance, heure en jeu) au premier relevé : pour mesurer la vitesse du temps
+        self.change_e = None  # temps de séance du dernier changement de relais compté (anti double compte)
+        self.cur0 = None  # pilote du premier relais (base du tour de rôle)
+        self._odd = None  # (pilote vu au volant, depuis quand) quand il ne colle pas au planning
+        self.seen = set()  # pilotes du planning vus au volant dans le jeu pendant cette course
 
     def _finish(self) -> None:
         """Fin de l'endurance (damier) : le planning se désactive tout seul, pour ne pas compter à la course suivante.
@@ -663,9 +668,13 @@ class Relay:
             eng.relay_tyres = False
         if self.cfg["on"] and s.session == "course" and s.done and self.stint_start is not None:
             self._finish()
+        tm = getattr(s, "team", None)
+        if self.cfg["on"] and not s.on_track and tm and tm.get("session") == "course":
+            self._watch(tm)  # c'est un coéquipier qui roule : on compte ses relais aussi
+            return
         if not self.cfg["on"] or s.session != "course" or not s.on_track or s.done:
             return
-        key = (s.track, s.session_code)
+        key = (s.track, "course")
         if key != self.key:
             self.key = key
             self._reset()
@@ -681,6 +690,10 @@ class Relay:
             self.stops0 = s.pit_stops
             self._sync_green(s, say)
             self._match(s.driver)
+            self.cur0 = self.cur
+            if s.laps_done > 0 and s.pit_stops > 0:
+                # Apex lancé (ou pilote monté) en pleine course : on part du relais qui colle aux arrêts déjà faits
+                self._resync(s.driver, s.pit_stops, s.elapsed, lambda *a, **k: None, now=True)
             order = ", ".join(d[(self.cur + i) % len(d)] for i in range(len(d)))
             if pleins:
                 if self.cfg.get("stint_tanks"):
@@ -742,8 +755,16 @@ class Relay:
             if self.pending:
                 changed = True
         self.last_driver = s.driver or self.last_driver
+        if changed and self.change_e is not None and s.elapsed - self.change_e < self.SETTLE:
+            # 20/12 (6 h) : au changement de pilote, le jeu change le nom ET compte l'arrêt, à quelques secondes
+            # d'écart (et bascule plusieurs fois entre ta voiture et celle de ton équipier) : « Relais 3 » puis « Relais 4 »
+            if renamed:
+                self._match(s.driver)
+            changed = False
         if changed:
             self._next_stint(s, d, say, renamed)
+        elif not s.in_pits:
+            self._resync(s.driver, s.pit_stops, s.elapsed, say)
 
         self.remaining = s.time_left if s.time_left is not None else max(0.0, self.cfg["race_min"] * 60 - s.elapsed)
         self.driven = max(0.0, s.elapsed - self.stint_start)
@@ -886,9 +907,112 @@ class Relay:
                 return True
         return False
 
+    SETTLE = 120.0  # s après un changement de relais compté : les signaux du même arrêt ne recomptent pas
+    ODD_FOR = 20.0  # s qu'un pilote qui ne colle pas au planning doit rester au volant avant qu'on se recale
+
+    def _watch(self, tm: dict) -> None:
+        """Mode équipier : la voiture d'équipe roule avec un coéquipier au volant. On compte quand même ses relais
+        (changement de nom, arrêts), sans rien dire : le mode équipier annonce déjà. 20/12 (6 h) : sans ça, l'Apex de
+        chacun ratait les relais de l'autre et toutes les annonces de pilote étaient décalées."""
+        el = tm.get("elapsed")
+        if el is None:
+            return
+        key = (tm.get("track"), "course")
+        if key != self.key:
+            self.key = key
+            self._reset()
+        drv, stops = tm.get("driver") or "", int(tm.get("stops") or 0)
+        quiet = lambda *a, **k: None  # noqa: E731
+        if self.stint_start is None:
+            if tm.get("phase") != 5 and not tm.get("laps"):
+                return  # on attend le feu vert
+            self.stint_start, self.green_e, self.last_stops, self.last_driver, self.stops0 = el, el, stops, drv, stops
+            self._match(drv)
+            self.cur0 = self.cur
+            if stops:
+                self._resync(drv, stops, el, quiet, now=True)
+            return
+        if tm.get("time_left") is not None:
+            self.remaining = tm["time_left"]
+        self.driven = max(0.0, el - self.stint_start)
+        renamed = bool(drv and self.last_driver and drv != self.last_driver)
+        changed = renamed
+        if stops != self.last_stops:
+            self.last_stops = stops
+            if self.cfg["mode"] == "pleins" and stops - self.stops0 >= self._tk():
+                changed = True  # même pilote qui repart pour un relais : le bon nombre de pleins est fait
+        self.last_driver = drv or self.last_driver
+        if changed and self.change_e is not None and el - self.change_e < self.SETTLE:
+            if renamed:
+                self._match(drv)
+            changed = False
+        snap = NS(elapsed=el, pit_stops=stops, driver=drv, time_left=tm.get("time_left"))
+        if changed:
+            self._next_stint(snap, names(self.cfg), quiet, renamed)
+        elif not tm.get("pits"):
+            self._resync(drv, stops, el, quiet)
+
+    def _expected(self, k: int) -> int:
+        """Pilote prévu pour le relais k : choisi dans la frise, sinon tour de rôle depuis le premier relais."""
+        n = len(names(self.cfg))
+        cur = self.cur0 if self.cur0 is not None else 0
+        for i in range(k + 1):
+            pl = self._planned(i)
+            cur = pl if pl is not None else (cur if i == 0 else (cur + 1) % n)
+        return cur
+
+    def _by_stops(self, stops: int) -> int | None:
+        """Relais où on devrait être d'après le nombre d'arrêts (mode « pleins » seulement)."""
+        if self.cfg["mode"] != "pleins":
+            return None
+        k, acc = 0, 0
+        while k < 60 and acc + tanks_of(self.cfg, k) <= stops:
+            acc += tanks_of(self.cfg, k)
+            k += 1
+        return k
+
+    def _resync(self, driver: str, stops: int, el: float, say, now: bool = False) -> None:
+        """Le pilote au volant ne colle pas au planning (un relais raté, ou compté en trop) : on se recale sur le relais
+        prévu pour lui le plus proche, plutôt que de continuer à annoncer les mauvais pilotes jusqu'à la fin."""
+        j = next((i for i, x in enumerate(self.cfg["drivers"]) if driver and _same(x, driver)), None)
+        if j is not None:
+            self.seen.add(j)
+        if j is None or (j == self.cur and not now) or (len(self.seen) < 2 and not now):
+            # un seul nom vu depuis le départ (course hors ligne, nom du jeu jamais changé) : on suit le planning
+            self._odd = None
+            return
+        if not now:
+            if self._odd is None or self._odd[0] != driver:
+                self._odd = (driver, el)
+                return
+            if el - self._odd[1] < self.ODD_FOR:
+                return
+        self._odd = None
+        est = self._by_stops(stops)
+        est = self.done if est is None else est
+        cands = [k for k in range(max(0, self.done - 2), max(self.n, self.done) + 4) if self._expected(k) == j]
+        if cands:
+            k = min(cands, key=lambda k: (abs(k - est), -k))
+        else:
+            k = self.done
+        moved = k != self.done
+        if not moved and j == self.cur:
+            return
+        self.done, self.cur = k, j
+        self.stops0, self.said = stops, set()
+        print(f"  Relais : recalé sur le relais {k + 1}, {driver} au volant")
+        d = names(self.cfg)
+        say(
+            None,
+            L(f"Je recale le planning : relais {k + 1}, {d[j]} au volant.", f"Plan adjusted: stint {k + 1}, {d[j]} driving.")
+            if moved
+            else L(f"Je recale le planning : c'est {d[j]} au volant.", f"Plan adjusted: {d[j]} is driving."),
+        )
+
     def _next_stint(self, s, d, say, renamed: bool = False) -> None:
         old_target = self.target
         self.done += 1
+        self.change_e = s.elapsed
         prev = self.cur
         # le nom dans le jeu donne le nouveau pilote ; sinon (nom inchangé, ou inconnu) on suit l'ordre prévu
         if not (renamed and self._match(s.driver)) or self.cur == prev:

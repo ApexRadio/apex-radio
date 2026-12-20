@@ -1171,7 +1171,7 @@ $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.string
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 // Overlays en VR : une adresse par bloc, à coller dans OpenKneeboard (onglet « Web Dashboard »)
-const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 132],
+const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 154],
   ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 340, 150],
   ["classement", "Classement", "Standings", 340, 300], ["carte", "Carte", "Map", 300, 300], ["inputs", "Inputs", "Inputs", 320, 116], ["radio", "Radio Apex", "Apex radio", 600, 32]];
 async function copyTxt(t) {

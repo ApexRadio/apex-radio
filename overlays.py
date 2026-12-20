@@ -21,14 +21,14 @@ Hors Windows (CI, tests) : seule la partie données (`data`) et réglages sert.
 from __future__ import annotations
 
 import json
-
+import math
 import sys
 import threading
 import time
 
 BLOCKS = {
     # nom : (largeur, hauteur) en pixels à l'échelle 1
-    "delta": (300, 132),  # + la ligne du temps restant de la séance (20/12)
+    "delta": (300, 154),  # + temps restant et tour (20/12)
     "radio": (600, 32),
     "relatif": (380, 150),
     "essence": (300, 108),
@@ -161,14 +161,20 @@ def _ref_gap(ref, f_me: float, f_car: float, lap: float) -> float | None:
 
 
 def session_left(snap) -> dict | None:
-    """Ce qui reste de la séance (20/12, Laurent : sans le HUD du jeu, plus de temps restant en qualif et en course) :
-    {"t": secondes} pour une séance au temps, {"lap": n, "of": total} pour une course au nombre de tours."""
+    """Ce qui reste de la séance (20/12, Laurent : sans le HUD du jeu, plus de temps restant ni de tours en qualif et en
+    course) : {"t": secondes, "lap": tour en cours, "est": tours en tout (estimé, course)} pour une séance au temps,
+    {"lap": n, "of": total} pour une course au nombre de tours."""
+    lap = (getattr(snap, "laps_done", 0) or 0) + 1
     t = getattr(snap, "time_left", None)
     if isinstance(t, (int, float)) and 0 <= t < 48 * 3600:
-        return {"t": round(t)}
+        out = {"t": round(t), "lap": lap}
+        avg = getattr(snap, "last_lap", None) or getattr(snap, "best_lap", None)
+        if getattr(snap, "session", "") == "course" and isinstance(avg, (int, float)) and avg > 20:
+            out["est"] = lap + math.ceil(t / avg)  # le tour en cours finit, puis ce que le chrono laisse
+        return out
     m = getattr(snap, "max_laps", None)
     if isinstance(m, int) and 0 < m < 10000:
-        return {"lap": min(m, (getattr(snap, "laps_done", 0) or 0) + 1), "of": m}
+        return {"lap": min(m, lap), "of": m}
     return None
 
 

@@ -159,11 +159,13 @@ def test_relatif_suit_les_temps_de_passage():
 
 def test_temps_restant_de_la_seance():
     """20/12 (Laurent) : sans le HUD du jeu, plus de temps restant. Le bloc delta l'affiche."""
-    assert overlays.session_left(NS(time_left=3725.4, max_laps=None)) == {"t": 3725}
+    assert overlays.session_left(NS(time_left=3725.4, max_laps=None)) == {"t": 3725, "lap": 1}
+    r = overlays.session_left(NS(time_left=1000.0, laps_done=86, session="course", last_lap=100.0))
+    assert r == {"t": 1000, "lap": 87, "est": 97}
     assert overlays.session_left(NS(time_left=None, max_laps=30, laps_done=11)) == {"lap": 12, "of": 30}
     assert overlays.session_left(NS(time_left=None, max_laps=None)) is None
     d = overlays.data(NS(time_left=600.0, cars=[], on_track=True), {}, [], {"delta": True})
-    assert d["left"] == {"t": 600}
+    assert d["left"]["t"] == 600
 
 
 def test_pneus_avec_degats():

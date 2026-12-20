@@ -28,7 +28,7 @@ import time
 
 BLOCKS = {
     # nom : (largeur, hauteur) en pixels à l'échelle 1
-    "delta": (300, 108),
+    "delta": (300, 132),  # + la ligne du temps restant de la séance (20/12)
     "radio": (600, 32),
     "relatif": (380, 150),
     "essence": (300, 108),
@@ -158,6 +158,18 @@ def _ref_gap(ref, f_me: float, f_car: float, lap: float) -> float | None:
         return None
     dt = (t_car - t_me) % total
     return dt * (lap / total) if lap else dt
+
+
+def session_left(snap) -> dict | None:
+    """Ce qui reste de la séance (20/12, Laurent : sans le HUD du jeu, plus de temps restant en qualif et en course) :
+    {"t": secondes} pour une séance au temps, {"lap": n, "of": total} pour une course au nombre de tours."""
+    t = getattr(snap, "time_left", None)
+    if isinstance(t, (int, float)) and 0 <= t < 48 * 3600:
+        return {"t": round(t)}
+    m = getattr(snap, "max_laps", None)
+    if isinstance(m, int) and 0 < m < 10000:
+        return {"lap": min(m, (getattr(snap, "laps_done", 0) or 0) + 1), "of": m}
+    return None
 
 
 def relative(snap, n: int = 2, ref: list | None = None) -> list[dict]:
@@ -392,6 +404,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "cur": getattr(snap, "lap_time", None),
         "best": getattr(snap, "best_lap", None),
         "last": getattr(snap, "last_lap", None),
+        "left": session_left(snap),
         "radio": last_radio(radio, now, cfg.get("hold", 10)),
         "rel": relative(snap, ref=ref) if cfg.get("relatif") else [],
         "fuel": fuel(snap, plan) if cfg.get("essence") else None,

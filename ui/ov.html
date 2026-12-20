@@ -92,6 +92,7 @@
     <div class="row"><div class="lb" id="l1">ACTUEL</div><div class="vl" id="cur">—</div></div>
     <div class="row"><div class="lb" id="l2">MEILLEUR</div><div class="vl" id="best" style="color:#c58bff">—</div></div>
     <div class="row"><div class="lb" id="l3">DERNIER</div><div class="vl" id="last">—</div></div>
+    <div class="row"><div class="lb" id="l4">RESTE</div><div class="vl" id="left">—</div></div>
   </div>
   <div id="relatif" hidden>
     <div class="hd" id="rh">RELATIF</div>
@@ -197,6 +198,9 @@ async function tick() {
       const w = v == null ? 0 : Math.min(150, Math.abs(v) / 2 * 150);   // ±2 s = barre pleine
       $("bi").style.cssText = `background:${col};width:${w}px;left:${v < 0 ? 151 : 150 - w}px`;
       $("cur").textContent = fmt(d.cur); $("best").textContent = fmt(d.best); $("last").textContent = fmt(d.last);
+      $("l4").textContent = en ? "LEFT" : "RESTE";
+      const lf = d.left, hms = t => { const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s2 = t % 60; return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(s2).padStart(2, "0")}`; };
+      $("left").textContent = !lf ? "—" : lf.t != null ? hms(lf.t) : `${en ? "Lap" : "Tour"} ${lf.lap} / ${lf.of}`;
     } else if (B === "relatif") {
       $("rh").textContent = en ? "RELATIVE" : "RELATIF";
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";

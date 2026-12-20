@@ -538,7 +538,7 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.">Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.</div>
       <details id="ig_blocks" style="font-size:13px"><summary style="cursor:pointer;color:var(--muted)"><span data-en="Choose the blocks">Choisir les blocs</span> <b id="ig_count" style="color:var(--accent)"></b></summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;font-size:15px">
       <div class="setrow"><label for="ig_radio" data-en="Apex radio: the last sentence as text">Radio Apex : la dernière phrase en texte</label><div class="setctl"><input type="checkbox" id="ig_radio"></div></div>
-      <div class="setrow"><label for="ig_delta" data-en="Delta to best lap and lap times">Delta au meilleur tour et chronos</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
+      <div class="setrow"><label for="ig_delta" data-en="Delta to best lap, lap times and time left">Delta au meilleur tour, chronos et temps restant</label><div class="setctl"><input type="checkbox" id="ig_delta"></div></div>
       <div class="setrow"><label for="ig_relatif" data-en="Relative: the cars just ahead and behind on track">Relatif : les voitures juste devant et derrière sur la piste</label><div class="setctl"><input type="checkbox" id="ig_relatif"></div></div>
       <div class="setrow"><label for="ig_essence" data-en="Fuel: what's left, per lap, laps left, pit lap">Essence : ce qui reste, conso, tours restants, arrêt</label><div class="setctl"><input type="checkbox" id="ig_essence"></div></div>
       <div class="setrow"><label for="ig_compteur" data-en="Dash: gear, speed, revs, pedals, TC / ABS / brake bias">Compteur : rapport, vitesse, régime, pédales, TC / ABS / freins</label><div class="setctl"><input type="checkbox" id="ig_compteur"></div></div>
@@ -1171,7 +1171,7 @@ $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.string
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 // Overlays en VR : une adresse par bloc, à coller dans OpenKneeboard (onglet « Web Dashboard »)
-const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 108],
+const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 132],
   ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 280, 150],
   ["classement", "Classement", "Standings", 340, 300], ["carte", "Carte", "Map", 300, 300], ["inputs", "Inputs", "Inputs", 320, 116], ["radio", "Radio Apex", "Apex radio", 600, 32]];
 async function copyTxt(t) {

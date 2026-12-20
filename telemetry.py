@@ -18,6 +18,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).parent / "vendor"))
 
@@ -384,7 +385,7 @@ class LMUSource:
         if stint is None or stint[0] != (_txt(car.mDriverName), car.mNumPitstops):
             stint = self._team_stint = ((_txt(car.mDriverName), car.mNumPitstops), car.mTotalLaps)
         # gomme des pneus : le jeu la donne pour toutes les voitures (comme dans TinyPedal)
-        compound = None
+        compound = dmg = None
         try:
             tall = d.telemetry
             for i in range(min(int(tall.activeVehicles), len(tall.telemInfo))):
@@ -392,9 +393,21 @@ class LMUSource:
                 if tv.mID == car.mID:
                     fr, rr = _txt(tv.mFrontTireCompoundName), _txt(tv.mRearTireCompoundName)
                     compound = fr if not rr or rr == fr else f"{fr} / {rr}"
+                    try:  # 20/12 : dégâts de la voiture d'équipe aussi (schéma sur le tableau de bord en mode équipier)
+                        from overlays import damage_pct, damage_zones
+
+                        dz = damage_zones(SimpleNamespace(game="lmu", dents=list(tv.mDentSeverity), part_off=bool(tv.mDetached)))
+                        dmg = {
+                            "zones": dz,
+                            "pct": damage_pct(dz),
+                            "flat": [bool(w.mFlat) for w in tv.mWheels],
+                            "off": [bool(w.mDetached) for w in tv.mWheels],
+                        }
+                    except Exception:
+                        dmg = None
                     break
         except Exception:
-            compound = None
+            compound = dmg = None
 
         def secs(s1, s2, lap):
             # le jeu donne le secteur 1, puis secteur 1 + 2 cumulés, puis le tour : on remet chaque secteur à part
@@ -421,6 +434,7 @@ class LMUSource:
             "blue": int(getattr(car, "mFlag", 0) or 0) == 6,
             "penalties": car.mNumPenalties,
             "time_left": max(0.0, info.mEndET - info.mCurrentET) if info.mEndET > 0 else None,
+            "damage": dmg,
             "elapsed": info.mCurrentET,  # planning des relais : il suit aussi les relais du coéquipier
             "phase": info.mGamePhase,
             "ahead": {"name": _txt(ahead.mDriverName), "cpos": k, "gap": gap(ahead, car)} if ahead else None,

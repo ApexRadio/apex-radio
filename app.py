@@ -628,6 +628,7 @@ def loop(state: State, demo: bool) -> None:
                 "demo": demo,
                 "snap": asdict(snap),
                 "plan": asdict(plan),
+                "damage": damage_ui(snap, damage),
                 "radio": list(eng.radio),
                 "accent": state.radio.cfg.get("accent", "bleu"),
                 "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
@@ -1598,6 +1599,31 @@ class _Tee:
 
 LMU_STEAM_ID = 2399420
 ACEVO_STEAM_ID = 3058630  # Assetto Corsa EVO
+
+
+def damage_ui(snap, damage=None) -> dict | None:
+    """Schéma des dégâts du tableau de bord (20/12, demande d'un pilote) : 8 zones de carrosserie (ordre de l'overlay),
+    état en %, crevaisons, roues perdues, et pour LMU l'aéro et les suspensions lus dans l'écran Réparation."""
+    if not getattr(snap, "on_track", False):
+        return None
+    try:
+        import overlays
+
+        z = overlays.damage_zones(snap)
+        w = getattr(damage, "wear", None) or {}
+        susp = [v if isinstance(v, (int, float)) else None for v in (w.get("susp") or [])[:4]]
+        return {
+            "zones": z,
+            "pct": overlays.damage_pct(z),
+            "flat": list(getattr(snap, "flat", None) or [False] * 4),
+            "off": list(getattr(snap, "wheel_off", None) or [False] * 4),
+            "aero": w.get("aero"),
+            "susp": susp or None,
+        }
+    except Exception:
+        return None
+
+
 AMS2_STEAM_ID = 1066890  # Automobilista 2
 R3E_STEAM_ID = 211500  # RaceRoom Racing Experience
 ACC_STEAM_ID = 805550  # Assetto Corsa Competizione

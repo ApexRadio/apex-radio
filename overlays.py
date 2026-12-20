@@ -33,7 +33,7 @@ BLOCKS = {
     "relatif": (380, 150),
     "essence": (300, 108),
     "compteur": (340, 130),
-    "pneus": (340, 172),  # + le cadre des dégâts autour des pneus (20/12)
+    "pneus": (360, 172),  # + le cadre des dégâts autour des pneus (20/12)
     "classement": (340, 300),
     "carte": (300, 300),
     "radar": (260, 260),

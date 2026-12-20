@@ -503,6 +503,8 @@ class FuelBook:
             laps = s.race_laps_known
         elif getattr(s, "race_min_known", None) and avg:
             laps = math.ceil(s.race_min_known * 60 / avg)
+        elif s.session == "course" and avg and (pm := self._planned_min()):
+            laps = math.ceil(pm * 60 / avg)  # planning des relais rempli : sa durée passe avant la dernière course ici
         elif d.get("race_laps"):
             laps = d["race_laps"]
         elif d.get("race_min") and avg:
@@ -633,6 +635,21 @@ class FuelBook:
             f"We're going for {stops - 1} stops: save {q} litres a lap, I'll fill the tank at each stop.",
         )
 
+    @staticmethod
+    def _planned_min() -> int | None:
+        """Durée de la course entrée dans le planning des relais (s'il est activé). 20/12 (6 h de Laurent) : avant le
+        départ, Apex reprenait la durée de la dernière course sur ce circuit (« course de 144 minutes ») au lieu des
+        360 minutes du planning."""
+        try:
+            import relais
+
+            r = relais.Relay.LAST
+            cfg = r.cfg if r is not None else relais.load()
+            m = cfg.get("race_min") if cfg.get("on") else None
+            return int(m) if m and m > 0 else None
+        except Exception:
+            return None
+
     def briefing(self, s) -> str:
         """Point avant le départ : durée, arrêts, essence, météo."""
         n = self.need(s)
@@ -646,8 +663,8 @@ class FuelBook:
         )
         self.brief_guess = None
         if mins is None and not s.max_laps:
-            mins = self._mine(s).get("race_min")
-            self.brief_guess = mins  # durée reprise de la dernière course ici : à vérifier au feu vert
+            mins = self._planned_min() or self._mine(s).get("race_min")
+            self.brief_guess = mins  # durée du planning des relais, sinon de la dernière course ici : à vérifier au feu vert
         if n is not None:
             laps = n["laps"]
             if s.max_laps or not mins:

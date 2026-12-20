@@ -33,7 +33,7 @@ BLOCKS = {
     "relatif": (380, 150),
     "essence": (300, 108),
     "compteur": (340, 130),
-    "pneus": (340, 150),  # + la voiture des dégâts au milieu (20/12)
+    "pneus": (340, 172),  # + le cadre des dégâts autour des pneus (20/12)
     "classement": (340, 300),
     "carte": (300, 300),
     "radar": (260, 260),
@@ -309,6 +309,35 @@ def damage_zones(snap) -> list[int]:
     if game in ("acc", "acevo", "ac1"):  # avant, droite, arrière, gauche, centre
         return [0, d[0], 0, d[3], d[1], 0, d[2], 0]
     return [0, d[0], 0, 0, 0, 0, d[4], 0]  # AMS2, RaceRoom : avant / arrière seulement
+
+
+def damage_pct(zones: list[int]) -> int:
+    """État général de la carrosserie en % (100 = intacte), comme TinyPedal : 8 zones notées 0 à 2."""
+    return round(100 - sum(min(2, z) for z in zones) / 16 * 100)
+
+
+ZONE_NAMES = (
+    ("avant gauche", "front left"),
+    ("avant", "front"),
+    ("avant droit", "front right"),
+    ("flanc gauche", "left side"),
+    ("flanc droit", "right side"),
+    ("arrière gauche", "rear left"),
+    ("arrière", "rear"),
+    ("arrière droit", "rear right"),
+)
+
+
+def damage_where(zones: list[int], before: list[int] | None = None) -> str:
+    """« avant gauche, flanc droit » : zones touchées (seulement celles qui ont empiré depuis `before`)."""
+    from i18n import L
+
+    out = []
+    for k, z in enumerate(zones):
+        if z and (before is None or z > before[k]):
+            fr, en = ZONE_NAMES[k]
+            out.append(L(fr, en) + (L(" (aileron arraché)", " (wing off)") if z >= 3 else ""))
+    return ", ".join(out)
 
 
 def inputs(snap) -> dict:

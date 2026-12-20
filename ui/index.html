@@ -87,6 +87,10 @@
   .big small { font-size: 15px; color: var(--muted); font-weight: 400; }
   .glow { color: var(--accent); text-shadow: 0 0 18px rgba(var(--accent-rgb),.45); }
   .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .dmgwrap { display: flex; gap: 14px; align-items: center; }
+  .dmgwrap svg { flex: none; }
+  .dmgwrap ul { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.5; }
+  .dmgwrap li b { font-family: var(--mono); }
   .tyres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; font-family: var(--mono); }
   .tyre { border: 1px solid var(--line2); border-radius: 10px; padding: 10px; text-align: center; }
   .tyre b { display: block; font-size: 28px; }
@@ -365,6 +369,7 @@
             <div><span data-en="Last lap sectors">Secteurs du dernier tour</span><b id="tm_sectors">–</b></div>
             <div><span data-en="Overall / penalties">Général / pénalités</span><b id="tm_overall">–</b></div>
           </div>
+          <div id="tm_dmg" style="margin-top:14px"></div>
           <p style="font-size:13px" data-en="When a teammate drives, the game gives neither the fuel nor the tyre wear of the car. Ask the radio: position, gap, lap times, stops, stint, tyres.">Quand un coéquipier roule, le jeu ne donne ni l'essence ni l'usure des pneus de la voiture. Demande à la radio : position, écart, temps au tour, arrêts, relais, pneus.</p>
         </div></div>
       <div id="dash" style="display:none;flex-direction:column;gap:16px;flex-grow:1">
@@ -409,6 +414,10 @@
               <h2><span data-en="Tyres">Pneus</span> <span id="compound"></span></h2>
               <div class="tyres" id="tyres"></div>
               <div class="row" style="margin-top:10px"><span data-en="Before critical wear">Avant usure critique</span><span id="tyrelaps">–</span></div>
+            </section>
+            <section class="card dmgcard" id="dmgcard">
+              <h2><span data-en="Damage">Dégâts</span> <span id="dmgpcth" class="muted"></span></h2>
+              <div id="dmgview"></div>
             </section>
             <section class="card weathercard hidecard"><button class="cardx" data-hide="weather" title="Masquer" data-en-title="Hide">✕</button>
               <h2 data-en="Weather">Météo</h2>
@@ -903,6 +912,7 @@ function render(d) {
     $("tm_sectors").textContent = tmw.sectors ? tmw.sectors.map(x => x.toFixed(1)).join(" · ") : "–";
     $("tm_overall").textContent = `P${tmw.place ?? "–"} / ${tmw.penalties ?? 0}`;
     if (tmw.blue) $("tm_who").textContent += T(" · drapeau bleu", " · blue flag");
+    $("tm_dmg").innerHTML = tmw.damage ? dmgView(tmw.damage) : "";
   }
   $("dash").style.display = s.on_track ? "flex" : "none";
   if (!s.on_track) return;
@@ -959,6 +969,7 @@ function render(d) {
     return `<div class="tyre"><small>${w}</small><b class="${cls}">${wear.toFixed(0)}%</b><small>${(s.tyre_temp?.[i] ?? -999) > -100 ? n(s.tyre_temp[i], 0) + "°C" : "–"}<span class="press"> · ${(s.tyre_pressure?.[i] || 0) > 0 ? n(s.tyre_pressure[i], 0) + " kPa" : "–"}</span></small></div>`;
   }).join("");
   $("tyrelaps").textContent = p.tyre_laps_left != null ? n(p.tyre_laps_left) : "–";
+  $("dmgview").innerHTML = dmgView(d.damage); $("dmgpcth").textContent = d.damage ? `· ${d.damage.pct} %` : "";
 
   $("weather").textContent = p.weather ? p.weather.split(" — ")[0].replace(/, (piste humide|track ).*$/, "") : T("Sec", "Dry");
   $("temps").textContent = `${n(s.air_temp, 0)}°C / ${n(s.track_temp, 0)}°C`;
@@ -1173,7 +1184,7 @@ $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.s
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 // Overlays en VR : une adresse par bloc, à coller dans OpenKneeboard (onglet « Web Dashboard »)
 const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 154],
-  ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 340, 150],
+  ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 340, 172],
   ["classement", "Classement", "Standings", 340, 300], ["carte", "Carte", "Map", 300, 300], ["inputs", "Inputs", "Inputs", 320, 116], ["radio", "Radio Apex", "Apex radio", 600, 32]];
 async function copyTxt(t) {
   try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }
@@ -1446,6 +1457,31 @@ document.querySelectorAll(".wsmode").forEach(b => b.onclick = async () => {
 const OB = { voiceTested: false };
 try { OB.voiceTested = localStorage.getItem("apex_vtested") === "1"; } catch (e) {}
 function obHidden() { try { return localStorage.getItem("apex_onboard") === "done"; } catch (e) { return false; } }
+// Schéma des dégâts (20/12, demande d'un pilote), façon TinyPedal : 8 bords de carrosserie, l'avant en haut.
+// zones : avant gauche, avant, avant droit, gauche, droite, arrière gauche, arrière, arrière droit (0 à 3)
+const DMG_ZONES = [["avant gauche", "front left"], ["avant", "front"], ["avant droit", "front right"], ["flanc gauche", "left side"],
+  ["flanc droit", "right side"], ["arrière gauche", "rear left"], ["arrière", "rear"], ["arrière droit", "rear right"]];
+function dmgView(dm) {
+  if (!dm || !dm.zones) return "";
+  const col = ["rgba(160,180,195,.45)", "#f59e0b", "#ef4444", "#d946ef"];
+  const cols = [[2, 12], [16, 14], [32, 12]], rows = [[4, 46], [52, 46], [100, 46]];
+  const cells = [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]];
+  const wh = [[9, 16], [30, 16], [9, 112], [30, 112]];
+  const id = "dm" + Math.random().toString(36).slice(2, 7);
+  const rects = cells.map(([c, r], k) => `<rect x="${cols[c][0]}" y="${rows[r][0]}" width="${cols[c][1]}" height="${rows[r][1]}" rx="1.5" fill="${col[dm.zones[k] || 0]}"/>`).join("");
+  const wheels = wh.map(([x, y], k) => { const fl = (dm.flat || [])[k], off = (dm.off || [])[k];
+    return `<rect x="${x}" y="${y}" width="7" height="22" rx="2" fill="${off ? "#ef4444" : fl ? "rgba(20,20,20,.6)" : "rgba(200,215,225,.55)"}" stroke="${fl && !off ? "#ef4444" : "none"}" stroke-width="1.6"/>`; }).join("");
+  const svg = `<svg width="62" height="200" viewBox="0 0 46 150" aria-label="${T("Dégâts", "Damage")}"><defs><mask id="${id}"><rect width="46" height="150" fill="#fff"/><rect x="7" y="9" width="32" height="132" rx="3" fill="#000"/></mask></defs><g mask="url(#${id})">${rects}</g>${wheels}<text x="23" y="79" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">${dm.pct}%</text></svg>`;
+  const lvl = z => z >= 3 ? T("arraché", "off") : z >= 2 ? T("gros dégâts", "heavy") : T("léger", "light");
+  const li = [];
+  dm.zones.forEach((z, k) => { if (z) li.push(`<li>${T(...DMG_ZONES[k])} : <b>${lvl(z)}</b></li>`); });
+  const WN = LANG !== "fr" ? WHEELS_EN : WHEELS;
+  (dm.flat || []).forEach((f, k) => { if (f && !(dm.off || [])[k]) li.push(`<li>${T("Crevaison", "Puncture")} ${WN[k]}</li>`); });
+  (dm.off || []).forEach((f, k) => { if (f) li.push(`<li>${T("Roue perdue", "Wheel lost")} ${WN[k]}</li>`); });
+  if (dm.aero != null && dm.aero >= 0.01) li.push(`<li>${T("Aéro", "Aero")} : <b>${Math.round(Math.min(1, dm.aero) * 100)} %</b></li>`);
+  (dm.susp || []).forEach((v, k) => { if (v != null && v >= 0.01) li.push(`<li>${T("Suspension", "Suspension")} ${WN[k]} : <b>${Math.round(Math.min(1, v) * 100)} %</b></li>`); });
+  return `<div class="dmgwrap">${svg}<ul>${li.join("") || `<li class="muted">${T("Voiture intacte", "No damage")}</li>`}</ul></div>`;
+}
 function renderOnboard(d) {
   if (obHidden()) { $("onboard").hidden = true; return; }
   const t = d.ptt || {}, s = d.snap || {};

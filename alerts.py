@@ -22,6 +22,7 @@ import threading
 import time
 from collections import deque
 import urllib.request
+from types import SimpleNamespace
 
 from i18n import L, dec
 
@@ -1434,6 +1435,7 @@ class Damage:
             again = time.monotonic() - getattr(self, "_contact_t", -1e9) < 10  # même accident : déjà annoncé
             self._contact_t = time.monotonic()
             worst = max(s.dents)
+            self._where = self._where_txt(s)  # 20/12 (pilote) : où la voiture est touchée et son état en %
             if api:
                 if not again:
                     self._check = (time.monotonic(), dict(self.wear or {}))  # verdict après lecture des dégâts réels
@@ -1444,14 +1446,13 @@ class Damage:
                 elif not again:
                     say(
                         None,
-                        L(
-                            "Contact ! Gros dégâts à la carrosserie, on répare au prochain arrêt.",
-                            "Contact! Heavy body damage, we'll fix it at the next stop.",
-                        )
+                        L("Contact ! Gros dégâts à la carrosserie.", "Contact! Heavy body damage.")
+                        + self._where
+                        + L(" On répare au prochain arrêt.", " We'll fix it at the next stop.")
                         if worst >= 2
                         # AC EVO, AMS2 : le jeu dit « bosse légère », pas s'il y a vraiment des dégâts (11/12 : « pas de
                         # dégâts » était un peu faux)
-                        else L("Contact, dégâts légers.", "Contact, light damage."),
+                        else L("Contact, dégâts légers.", "Contact, light damage.") + self._where,
                         urgent=worst >= 2,
                     )
                 if worst >= 2:
@@ -1485,6 +1486,20 @@ class Damage:
         self._verdict(say)
         self._apply(s)
 
+    def _where_txt(self, s) -> str:
+        """« Avant gauche. Voiture à 94 %. » : les zones qui viennent d'être touchées, et l'état général."""
+        try:
+            from overlays import damage_pct, damage_where, damage_zones
+
+            before = damage_zones(SimpleNamespace(game=getattr(s, "game", "lmu"), dents=self.dents, part_off=self.part_off))
+            now = damage_zones(s)
+            where = damage_where(now, before)
+            pct = damage_pct(now)
+            out = (" " + where[0].upper() + where[1:] + ".") if where else ""
+            return out + (L(f" Voiture à {pct} %.", f" Car at {pct} %.") if pct < 100 else "")
+        except Exception:
+            return ""
+
     def _api_ok(self, s) -> bool:
         """Dégâts réels lisibles (LMU sous Windows, interface déjà lue au moins une fois)."""
         return getattr(s, "game", "lmu") == "lmu" and sys.platform == "win32" and self.wear is not None
@@ -1507,7 +1522,8 @@ class Damage:
         w = self.wear or {}
         susp = [v for v in (w.get("susp") or []) if isinstance(v, (int, float))]
         if (w.get("aero") or 0) >= 0.01 or any(v >= 0.01 for v in susp):
-            say(None, L("Contact, dégâts légers.", "Contact, light damage."))  # sous 10 % : rien à réparer
+            # sous 10 % : rien à réparer
+            say(None, L("Contact, dégâts légers.", "Contact, light damage.") + getattr(self, "_where", ""))
         else:
             say(None, L("Contact, pas de dégâts.", "Contact, no damage."))
 

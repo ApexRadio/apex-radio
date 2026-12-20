@@ -5,8 +5,10 @@
 - 🇬🇧 **Assetto Corsa (2014)**: new game, contributed by **AtYpik** (in-game app for spotter and gaps, see README-AC1.md).
 - 🇫🇷 **Relais en équipe** : relais de l'équipier comptés en mode équipier, plus de double compte au changement de pilote, recalage sur le pilote vu au volant.
 - 🇬🇧 **Team stints**: teammate's stints counted, no double count at driver change, re-sync on the driver seen in the car.
-- 🇫🇷 **Overlays** : dégâts façon TinyPedal (ordre des zones LMU), temps restant et tour dans le Delta, relatif selon les temps de passage du tour de référence.
-- 🇬🇧 **Overlays**: TinyPedal-style damage, time left and lap in Delta, relative based on reference split times.
+- 🇫🇷 **Dégâts** : zones touchées et état en % à la radio, schéma au tableau de bord (aussi l'équipier) et autour des pneus dans l'overlay.
+- 🇬🇧 **Damage**: hit zones and condition in % on the radio, diagram on the dashboard (teammate too) and around the tyres in the overlay.
+- 🇫🇷 **Overlays** : temps restant et tour dans le Delta, relatif selon les temps de passage du tour de référence.
+- 🇬🇧 **Overlays**: time left and lap in Delta, relative based on reference split times.
 - 🇫🇷 **Voix plus légère** (moins de chutes d'images/s), **questions pneus** (4 températures, 4 usures), **moins de bavardage** (catégorie plus rapide derrière, stands de l'équipier).
 - 🇬🇧 **Lighter voice** (fewer FPS drops), **tyre questions** (4 temps, 4 wear values), **less chatter**.
 - 🇫🇷 **Corrections** : plein au dernier arrêt quand un plein suffit, arrêts du débrief hors ligne et tours sans temps gardés, TC Cut / TC Slip repris par l'atelier setup, débrief tous les 10 tours, page Comparer traduite.

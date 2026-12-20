@@ -6,7 +6,8 @@
 🇫🇷
 - **Nouveau jeu : Assetto Corsa (2014)**, proposé par **AtYpik** 🙏 Essence, pneus, freins, chronos, dégâts. Pour le spotter et les écarts : lance `Installer-app-AC1.bat` (dossier d'Apex) puis coche **ApexRadioAC1** dans Content Manager → Paramètres → Python apps.
 - **Relais en équipe** : Apex compte aussi les relais de ton équipier, ne compte plus deux fois un changement de pilote, et se recale tout seul s'il voit au volant quelqu'un d'autre que prévu.
-- **Overlays** : dégâts de la voiture (façon TinyPedal) dans le bloc Pneus ; temps restant et tour en cours dans le bloc Delta ; écarts du relatif plus justes.
+- **Dégâts** : la radio dit où la voiture est touchée et son état en %, schéma des dégâts sur le tableau de bord (aussi pour la voiture de ton équipier) et autour des pneus dans l'overlay Pneus.
+- **Overlays** : temps restant et tour en cours dans le bloc Delta ; écarts du relatif plus justes.
 - **Moins de chutes d'images/s** quand l'ingé parle.
 - **Pneus à la radio** : « température des pneus » et « usure des pneus » donnent les 4 roues.
 - **Moins de bavardage** : « Hypercar derrière » au plus toutes les 3 minutes, arrivées et départs aux stands de l'équipier annoncés une seule fois.
@@ -15,7 +16,8 @@
 🇬🇧
 - **New game: Assetto Corsa (2014)**, contributed by **AtYpik** 🙏 Fuel, tyres, brakes, lap times, damage. For spotter and gaps: run `Installer-app-AC1.bat` (Apex folder), then tick **ApexRadioAC1** in Content Manager → Settings → Python apps.
 - **Team stints**: Apex also counts your teammate's stints, no longer counts a driver change twice, and gets back on track by itself if someone else is driving than planned.
-- **Overlays**: car damage (TinyPedal style) in the Tyres block; time left and current lap in the Delta block; more accurate relative gaps.
+- **Damage**: the radio tells you where the car is hit and its condition in %, damage diagram on the dashboard (also for your teammate's car) and around the tyres in the Tyres overlay.
+- **Overlays**: time left and current lap in the Delta block; more accurate relative gaps.
 - **Fewer FPS drops** when the engineer speaks.
 - **Tyres on the radio**: "tyre temperatures" and "tyre wear" give all 4 wheels.
 - **Less chatter**: "Hypercar behind" at most every 3 minutes, teammate pit in/out called once.

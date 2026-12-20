@@ -594,16 +594,28 @@ def _damage_report(s: Snapshot) -> str:
     """Dégâts lus dans LMU (aéro, suspensions), en pourcentage. Vide si rien ou si le jeu ne répond pas.
     12/12 : un pilote a demandé « mon triangle est cassé à combien de % ? » juste après « aéro endommagé à 10 % »,
     et Apex répondait « la voiture va bien »."""
+    body = ""
+    try:  # 20/12 (pilote) : où la voiture est touchée et son état en %, pour tous les jeux
+        from overlays import damage_pct, damage_where, damage_zones
+
+        z = damage_zones(s)
+        if any(z):
+            body = L(
+                f"carrosserie touchée : {damage_where(z)}, voiture à {damage_pct(z)} %",
+                f"bodywork hit: {damage_where(z)}, car at {damage_pct(z)} %",
+            )
+    except Exception:
+        body = ""
     if getattr(s, "game", "lmu") != "lmu":
-        return ""
+        return body
     try:
         import pitmenu
 
         _st, j = pitmenu._req("GET", "/rest/garage/UIScreen/RepairAndRefuel")
         w = (j or {}).get("wearables") or {}
     except Exception:
-        return ""
-    parts = []
+        return body
+    parts = [body] if body else []
     aero = (w.get("body") or {}).get("aero")
     if isinstance(aero, (int, float)) and aero >= 0.01:
         parts.append(L(f"aéro abîmé à {min(aero, 1) * 100:.0f} %", f"aero damaged {min(aero, 1) * 100:.0f} %"))

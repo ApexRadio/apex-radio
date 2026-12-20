@@ -171,6 +171,9 @@ def test_temps_restant_de_la_seance():
 def test_pneus_avec_degats():
     """20/12 (Laurent) : voir où la voiture est touchée dans le bloc pneus."""
     t = overlays.tyres(NS(tyre_temp=[80] * 4, dents=[2, 1, 0, 0, 0, 0, 0, 1], flat=[False, False, True, False], wheel_off=[False] * 4))
-    assert t["dmg"] == [2, 1, 0, 0, 0, 0, 0, 1] and t["flat"][2] and not any(t["off"])
+    # ordre LMU (avant, avant gauche, …, avant droit) -> ordre de l'overlay (avant gauche, avant, avant droit, …)
+    assert t["dmg"] == [1, 2, 1, 0, 0, 0, 0, 0] and t["flat"][2] and not any(t["off"])
+    t = overlays.tyres(NS(tyre_temp=[80] * 4, dents=[0, 0, 0, 0, 1, 0, 2, 0], part_off=True))
+    assert t["dmg"] == [0, 0, 0, 0, 2, 0, 3, 0]  # droite touchée, aileron arrière arraché
     t = overlays.tyres(NS(tyre_temp=[80] * 4))  # jeu sans dégâts : rien de cassé
     assert t["dmg"] == [0] * 8 and t["flat"] == [False] * 4

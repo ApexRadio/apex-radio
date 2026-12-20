@@ -137,30 +137,23 @@
       <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
       <div class="i"><b>—</b><span class="pw">PRESSION —</span><span class="wear">USURE —</span><span class="brake-temp">FREIN —</span><div class="wb"><i></i></div></div></div>
     <svg id="dmgcar" width="46" height="150" viewBox="0 0 46 150" aria-label="Dégâts">
-      <defs>
-        <linearGradient id="dmgb" x1="0" x2="1"><stop offset="0" stop-color="#1b2836"/><stop offset=".5" stop-color="#34495c"/><stop offset="1" stop-color="#1b2836"/></linearGradient>
-        <clipPath id="dmgclip"><use href="#dmgbody"/><use href="#dmgfw"/><use href="#dmgrw"/></clipPath>
-      </defs>
-      <!-- prototype vu de dessus : aileron avant, nez, ailes avant, pontons, ailes arrière, aileron arrière -->
-      <g fill="#0b0f14"><rect x="0" y="24" width="6" height="17" rx="2"/><rect x="40" y="24" width="6" height="17" rx="2"/>
-        <rect x="0" y="106" width="6" height="19" rx="2"/><rect x="40" y="106" width="6" height="19" rx="2"/></g>
-      <path id="dmgbody" fill="url(#dmgb)" d="M23,10 C27,10 29,14 30,19 L37,21 Q42,22 42,27 L42,40 Q42,45 37,46 L35,49 Q38,62 38,74 L38,98 Q41,101 42,106 L42,124 Q42,130 36,131 L33,135 L13,135 L10,131 Q4,130 4,124 L4,106 Q5,101 8,98 L8,74 Q8,62 11,49 L9,46 Q4,45 4,40 L4,27 Q4,22 9,21 L16,19 C17,14 19,10 23,10 Z"/>
-      <rect id="dmgfw" x="2" y="3" width="42" height="7" rx="2.5" fill="#2a3a4a"/>
-      <rect id="dmgrw" x="4" y="138" width="38" height="8" rx="1.5" fill="#2a3a4a"/>
-      <g fill="none" stroke="rgba(220,235,245,.4)" stroke-width=".8"><use href="#dmgbody"/><use href="#dmgfw"/><use href="#dmgrw"/></g>
-      <path d="M17,135 L17,138 M29,135 L29,138" stroke="#2a3a4a" stroke-width="2"/>
-      <ellipse cx="23" cy="66" rx="5.5" ry="12" fill="#0c1a26" stroke="rgba(34,211,238,.55)" stroke-width=".8"/>
-      <path d="M23,20 L23,52 M23,80 L23,132" stroke="rgba(220,235,245,.18)" stroke-width="1"/>
-      <g clip-path="url(#dmgclip)" opacity=".88">
-        <rect class="dz" x="0" y="0" width="46" height="20"/>
-        <rect class="dz" x="23" y="20" width="23" height="28"/>
-        <rect class="dz" x="23" y="48" width="23" height="52"/>
-        <rect class="dz" x="23" y="100" width="23" height="34"/>
-        <rect class="dz" x="0" y="134" width="46" height="16"/>
-        <rect class="dz" x="0" y="100" width="23" height="34"/>
-        <rect class="dz" x="0" y="48" width="23" height="52"/>
-        <rect class="dz" x="0" y="20" width="23" height="28"/>
+      <!-- façon TinyPedal : 8 bords de carrosserie (avant en haut), les 4 roues, l'état général au centre -->
+      <defs><mask id="dmgm"><rect width="46" height="150" fill="#fff"/><rect x="7" y="9" width="32" height="132" rx="3" fill="#000"/></mask></defs>
+      <g mask="url(#dmgm)">
+        <rect class="dz" x="2" y="4" width="12" height="46" rx="1.5"/>
+        <rect class="dz" x="16" y="4" width="14" height="46" rx="1.5"/>
+        <rect class="dz" x="32" y="4" width="12" height="46" rx="1.5"/>
+        <rect class="dz" x="2" y="52" width="12" height="46" rx="1.5"/>
+        <rect class="dz" x="32" y="52" width="12" height="46" rx="1.5"/>
+        <rect class="dz" x="2" y="100" width="12" height="46" rx="1.5"/>
+        <rect class="dz" x="16" y="100" width="14" height="46" rx="1.5"/>
+        <rect class="dz" x="32" y="100" width="12" height="46" rx="1.5"/>
       </g>
+      <rect class="dw" x="9" y="16" width="7" height="22" rx="2"/>
+      <rect class="dw" x="30" y="16" width="7" height="22" rx="2"/>
+      <rect class="dw" x="9" y="112" width="7" height="22" rx="2"/>
+      <rect class="dw" x="30" y="112" width="7" height="22" rx="2"/>
+      <text id="dmgpct" x="23" y="79" text-anchor="middle" font-size="10" font-weight="800" fill="#e2e8f0">100%</text>
     </svg>
   </div>
   <div id="classement" hidden></div>
@@ -304,8 +297,16 @@ async function tick() {
         else el.querySelector(".wear").style.color = "";
       }
       // 8 zones de carrosserie, dans le sens des aiguilles d'une montre depuis l'avant : 0 rien, 1 léger, 2 gros
-      const dc = ["transparent", "#f59e0b", "#ef4444"];
-      document.querySelectorAll("#dmgcar .dz").forEach((z, k) => z.setAttribute("fill", dc[(t.dmg || [])[k] || 0]));
+      // dégâts façon TinyPedal : avant gauche, avant, avant droit, gauche, droite, arrière gauche, arrière, arrière droit
+      // 0 rien, 1 léger, 2 gros, 3 pièce arrachée (aileron arrière dans LMU)
+      const dc = ["rgba(160,180,195,.55)", "#f59e0b", "#ef4444", "#d946ef"], dm = t.dmg || [];
+      document.querySelectorAll("#dmgcar .dz").forEach((z, k) => z.setAttribute("fill", dc[dm[k] || 0]));
+      document.querySelectorAll("#dmgcar .dw").forEach((z, k) => {
+        const fl = (t.flat || [])[k], off = (t.off || [])[k];
+        z.setAttribute("fill", off ? "#ef4444" : fl ? "rgba(20,20,20,.6)" : "rgba(200,215,225,.8)");
+        z.setAttribute("stroke", fl && !off ? "#ef4444" : "none"); z.setAttribute("stroke-width", "1.6");
+      });
+      $("dmgpct").textContent = `${Math.round(100 - dm.reduce((a, b) => a + Math.min(b, 2), 0) / 16 * 100)}%`;
     } else if (B === "classement") {
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
       const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);

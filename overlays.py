@@ -290,10 +290,25 @@ def tyres(snap) -> dict:
         "opt": getattr(snap, "tyre_opt", 0) or 85,
         # dégâts (20/12, Laurent : on ne voit pas où la voiture est touchée) : 8 zones de carrosserie (0, 1, 2),
         # crevaison et roue perdue par roue
-        "dmg": [max(0, min(2, int(x or 0))) for x in (list(getattr(snap, "dents", None) or []) + [0] * 8)[:8]],
+        "dmg": damage_zones(snap),
         "flat": [bool(x) for x in (list(getattr(snap, "flat", None) or []) + [False] * 4)[:4]],
         "off": [bool(x) for x in (list(getattr(snap, "wheel_off", None) or []) + [False] * 4)[:4]],
     }
+
+
+def damage_zones(snap) -> list[int]:
+    """Dégâts de carrosserie dans l'ordre de l'overlay (comme TinyPedal) : ligne par ligne, de gauche à droite et de
+    l'avant vers l'arrière : avant gauche, avant, avant droit, gauche, droite, arrière gauche, arrière, arrière droit.
+    0 rien, 1 léger, 2 gros, 3 pièce arrachée. Ordre LMU / rF2 de mDentSeverity repris de TinyPedal (GPL v3) :
+    0 avant, 1 avant gauche, 2 gauche, 3 arrière gauche, 4 arrière, 5 arrière droit, 6 droite, 7 avant droit."""
+    d = [max(0, min(2, int(x or 0))) for x in (list(getattr(snap, "dents", None) or []) + [0] * 8)[:8]]
+    game = getattr(snap, "game", "lmu")
+    if game in ("lmu", "rf2"):
+        rear = 3 if getattr(snap, "part_off", False) is True else d[4]  # LMU : seul l'aileron arrière peut partir
+        return [d[1], d[0], d[7], d[2], d[6], d[3], rear, d[5]]
+    if game in ("acc", "acevo"):  # avant, droite, arrière, gauche, centre
+        return [0, d[0], 0, d[3], d[1], 0, d[2], 0]
+    return [0, d[0], 0, 0, 0, 0, d[4], 0]  # AMS2, RaceRoom : avant / arrière seulement
 
 
 def inputs(snap) -> dict:

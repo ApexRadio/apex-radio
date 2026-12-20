@@ -425,6 +425,30 @@ class LMUSource:
             "behind": {"name": _txt(behind.mDriverName), "cpos": k + 2, "gap": gap(car, behind)} if behind else None,
         }
 
+    @staticmethod
+    def _spectator_fill(s, d, info) -> None:
+        """Mode équipier : la météo et la position des voitures (carte du planning des relais), que LMU donne aussi
+        quand ce n'est pas toi qui roules. 20/12 (Laurent, 6 h) : carte sans voitures et météo à 0°."""
+        s.raining, s.wetness = info.mRaining, info.mAvgPathWetness
+        s.air_temp, s.track_temp = info.mAmbientTemp, info.mTrackTemp
+        n = min(info.mNumVehicles, len(d.scoring.vehScoringInfo))
+        for i in range(n):
+            v = d.scoring.vehScoringInfo[i]
+            s.cars.append(
+                {
+                    "x": v.mPos.x,
+                    "z": v.mPos.z,
+                    "id": v.mID,
+                    "cls": _txt(v.mVehicleClass),
+                    "p": v.mPlace,
+                    "me": False,
+                    "pits": bool(v.mInPits),
+                    "name": _txt(v.mDriverName),
+                    "f": (v.mLapDist / info.mLapDist) if info.mLapDist > 0 else 0.0,
+                    "s": sector_index(v.mSector),  # la carte apprend aussi les secteurs (trackmap)
+                }
+            )
+
     def read(self) -> Snapshot:
         self._mm.update()
         d = self._mm.data
@@ -437,6 +461,8 @@ class LMUSource:
         info = d.scoring.scoringInfo
         if not tel_all.playerHasVehicle:
             s.team = self._team_watch(d, info)
+            if s.team:
+                self._spectator_fill(s, d, info)
             return s
 
         tel = tel_all.telemInfo[tel_all.playerVehicleIdx]
@@ -449,6 +475,8 @@ class LMUSource:
                 break
         if sc is None:
             s.team = self._team_watch(d, info)
+            if s.team:
+                self._spectator_fill(s, d, info)
             return s
         s.on_track = True
         self._remember_team_car(_txt(sc.mVehicleName), _txt(info.mTrackName))

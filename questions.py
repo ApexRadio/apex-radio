@@ -301,7 +301,56 @@ def pit(s: Snapshot, p: Plan) -> str:
 COLD_TYRE = 55.0  # °C : en dessous, les pneus sont vraiment froids
 
 
+TYRE_TEMP_Q = r"temperature|\btemp\b|chaud|froid|degre|\bhot\b|\bcold\b|\bwarm"
+TYRE_WEAR_Q = r"usure|use\b|uses\b|gomme|reste.*(pneu|gomme)|wear|worn|rubber"
+
+
+def _four(vals: list, unit: str, en_unit: str) -> str:
+    """« avant gauche 78, avant droit 74, arrière gauche 72 et arrière droit 70 degrés »"""
+    names = L("avant gauche|avant droit|arrière gauche|arrière droit", "front left|front right|rear left|rear right").split("|")
+    parts = [f"{names[i]} {_f(v, 0)}" for i, v in enumerate(vals)]
+    return L(f"{', '.join(parts[:3])} et {parts[3]} {unit}", f"{', '.join(parts[:3])} and {parts[3]} {en_unit}")
+
+
+def tyre_temps(s: Snapshot) -> str | None:
+    temps = [x for x in (s.tyre_temp or []) if x and x > -50]
+    if len(temps) != 4:
+        return None
+    out = _four(temps, "degrés", "degrees")
+    out = out[0].upper() + out[1:] + "."
+    opt = getattr(s, "tyre_opt", None)
+    avg = sum(temps) / 4
+    if avg < COLD_TYRE:
+        out += L(" Encore froids.", " Still cold.")
+    elif opt and max(temps) > opt + 15:
+        out += L(f" Trop chaud, l'idéal est vers {_f(opt, 0)}.", f" Too hot, ideal is around {_f(opt, 0)}.")
+    return out
+
+
+def tyre_wear(s: Snapshot, p: Plan) -> str | None:
+    if getattr(s, "game", "lmu") == "acevo":
+        return L("Ce jeu ne me donne pas l'usure des pneus.", "This game doesn't give me tyre wear.")
+    wear = [w * 100 for w in s.tyre_wear]
+    if not any(wear):
+        return None
+    out = _four(wear, "%", "%")
+    out = L("Il reste ", "Rubber left: ") + out + "."
+    if p.tyre_laps_left is not None:
+        out += L(f" Encore environ {_f(p.tyre_laps_left, 0)} tours.", f" About {_f(p.tyre_laps_left, 0)} more laps.")
+    return out
+
+
 def tyres(s: Snapshot, p: Plan) -> str:
+    # 20/12 (un pilote) : « température des pneus » -> les 4 températures, « usure » -> les 4 usures
+    t = LAST_TEXT
+    ask_temp, ask_wear = bool(re.search(TYRE_TEMP_Q, t)), bool(re.search(TYRE_WEAR_Q, t))
+    flats = [i for i, f in enumerate(getattr(s, "flat", []) or []) if f]
+    if ask_temp != ask_wear:
+        ans = tyre_temps(s) if ask_temp else tyre_wear(s, p)
+        if ans:
+            if flats:
+                ans = L(f"Crevaison {_tyre_names(flats)} ! ", f"Puncture {_tyre_names(flats)}! ") + ans
+            return ans
     out = []
     flats = [i for i, f in enumerate(getattr(s, "flat", []) or []) if f]
     if flats:
@@ -1954,6 +2003,7 @@ CANON = [
     ("comment sont mes pneus", "tyres"),
     ("etat des pneus", "tyres"),
     ("usure des pneus", "tyres"),
+    ("temperature des pneus", "tyres"),
     ("combien d essence", "fuel"),
     ("il me reste combien d essence", "fuel"),
     ("assez d essence pour finir", "to_finish"),

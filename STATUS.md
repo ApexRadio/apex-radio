@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 20/12/2026
+- **Question pneus plus précise** (retour d'un pilote) : « température des pneus » -> les 4 températures (`tyre_temps`, + « encore froids » / « trop chaud »), « usure des pneus » -> les 4 usures + tours restants (`tyre_wear`) ; « comment sont mes pneus » garde le résumé. Choix selon les mots de la question (`TYRE_TEMP_Q`, `TYRE_WEAR_Q` ; « temps » n'est pas « température »). `tests/test_question_pneus.py`. Traductions de/es/it/nl/pt complétées. Pas installé chez Laurent.
 - **Chute d'images/s à chaque phrase** (retour d'un pilote) : Piper créait sa session onnxruntime avec les réglages par défaut (tous les cœurs + attente active). `voice.light_session` : 2 cœurs, 1 inter-op, pas d'attente active (Piper et Kokoro). Mesuré dans le conteneur : phrase calculée en 0,11 s au lieu de 0,59 s. `tests/test_voix_legere.py`. Pas installé chez Laurent (course du 20/12). La priorité « inférieure à la normale » reste écartée (essayée en 1.2.10, le spotter ratait des lectures).
 
 ## 19/12/2026

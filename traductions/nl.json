@@ -8052,271 +8052,397 @@
   {
    "fr": "Virage",
    "en": "Turn",
-   "ou": "ui/compare.html:176",
+   "ou": "ui/compare.html:212",
    "texte": "Bocht"
+  },
+  {
+   "fr": "Comparer mes tours",
+   "en": "Compare my laps",
+   "ou": "ui/compare.html:229",
+   "texte": "Mijn ronden vergelijken"
+  },
+  {
+   "fr": "Tableau de bord",
+   "en": "Dashboard",
+   "ou": "ui/compare.html:229",
+   "texte": "Dashboard"
+  },
+  {
+   "fr": "Circuit · voiture",
+   "en": "Track · car",
+   "ou": "ui/compare.html:229",
+   "texte": "Circuit · auto"
+  },
+  {
+   "fr": "Partager A",
+   "en": "Share A",
+   "ou": "ui/compare.html:230",
+   "texte": "A delen"
+  },
+  {
+   "fr": "Partager B",
+   "en": "Share B",
+   "ou": "ui/compare.html:230",
+   "texte": "B delen"
+  },
+  {
+   "fr": "Importer un tour",
+   "en": "Import a lap",
+   "ou": "ui/compare.html:230",
+   "texte": "Ronde importeren"
+  },
+  {
+   "fr": "Circuit · à l'instant choisi",
+   "en": "Track · at the chosen moment",
+   "ou": "ui/compare.html:230",
+   "texte": "Circuit · op het gekozen moment"
+  },
+  {
+   "fr": "Suivi",
+   "en": "Follow",
+   "ou": "ui/compare.html:230",
+   "texte": "Volgen"
+  },
+  {
+   "fr": "Circuit",
+   "en": "Track",
+   "ou": "ui/compare.html:230",
+   "texte": "Circuit"
+  },
+  {
+   "fr": "Commentée",
+   "en": "Commentary",
+   "ou": "ui/compare.html:230",
+   "texte": "Met commentaar"
+  },
+  {
+   "fr": "B gagne",
+   "en": "B gains",
+   "ou": "ui/compare.html:231",
+   "texte": "B wint"
+  },
+  {
+   "fr": "B perd",
+   "en": "B loses",
+   "ou": "ui/compare.html:231",
+   "texte": "B verliest"
+  },
+  {
+   "fr": "Télémétrie",
+   "en": "Telemetry",
+   "ou": "ui/compare.html:231",
+   "texte": "Telemetrie"
+  },
+  {
+   "fr": "Écart B − A (s)",
+   "en": "Gap B − A (s)",
+   "ou": "ui/compare.html:231",
+   "texte": "Verschil B − A (s)"
+  },
+  {
+   "fr": "Gaz (%)",
+   "en": "Throttle (%)",
+   "ou": "ui/compare.html:232",
+   "texte": "Gas (%)"
+  },
+  {
+   "fr": "Frein (%)",
+   "en": "Brake (%)",
+   "ou": "ui/compare.html:232",
+   "texte": "Rem (%)"
+  },
+  {
+   "fr": "Vitesse (km/h)",
+   "en": "Speed (km/h)",
+   "ou": "ui/compare.html:232",
+   "texte": "Snelheid (km/h)"
+  },
+  {
+   "fr": "Volant (% du braquage)",
+   "en": "Steering (% of lock)",
+   "ou": "ui/compare.html:232",
+   "texte": "Stuur (% van de uitslag)"
+  },
+  {
+   "fr": "Trajectoires dans ce virage",
+   "en": "Lines through this corner",
+   "ou": "ui/compare.html:232",
+   "texte": "Lijnen door deze bocht"
+  },
+  {
+   "fr": "Tous les virages",
+   "en": "All corners",
+   "ou": "ui/compare.html:232",
+   "texte": "Alle bochten"
+  },
+  {
+   "fr": "Distance",
+   "en": "Distance",
+   "ou": "ui/compare.html:233",
+   "texte": "Afstand"
   },
   {
    "fr": "Astuce : glisse un fichier .apexlap d'un autre pilote n'importe où sur cette page pour le comparer au tien.",
    "en": "Tip: drop another driver's .apexlap file anywhere on this page to compare it with yours.",
-   "ou": "ui/compare.html:198",
+   "ou": "ui/compare.html:235",
    "texte": "Tip: sleep een .apexlap-bestand van een andere coureur ergens op deze pagina om het met het jouwe te vergelijken."
   },
   {
    "fr": "Pas encore de tours enregistrés.<br>Roule quelques tours propres : Apex garde ton meilleur tour et tes 10 derniers, circuit par circuit.",
    "en": "No laps recorded yet.<br>Drive a few clean laps: Apex keeps your best lap and your last 10, track by track.",
-   "ou": "ui/compare.html:203",
+   "ou": "ui/compare.html:240",
    "texte": "Nog geen rondes opgeslagen.<br>Rij een paar schone rondes: Apex bewaart je beste ronde en je laatste 10, circuit per circuit."
   },
   {
    "fr": "Impossible de créer le fichier.",
    "en": "Couldn't create the file.",
-   "ou": "ui/compare.html:216",
+   "ou": "ui/compare.html:253",
    "texte": "Kan het bestand niet maken."
   },
   {
    "fr": "✓ <b>1.</b> Fichier copié : sur Discord, va dans <b>📈-tours-partagés</b> de ton jeu, sujet du circuit, et fais <b>Ctrl+V</b> (il s'attache au message).",
    "en": "✓ <b>1.</b> File copied: on Discord, go to your game's <b>📈-tours-partagés</b> forum, in the track's post, and press <b>Ctrl+V</b>.",
-   "ou": "ui/compare.html:217",
+   "ou": "ui/compare.html:254",
    "texte": "✓ <b>1.</b> Bestand gekopieerd: ga op Discord naar <b>📈-tours-partagés</b> van je game, in het onderwerp van het circuit, en druk op <b>Ctrl+V</b> (het wordt aan het bericht toegevoegd)."
   },
   {
    "fr": "✓ Fichier prêt :",
    "en": "✓ File ready:",
-   "ou": "ui/compare.html:219",
+   "ou": "ui/compare.html:256",
    "texte": "✓ Bestand klaar:"
   },
   {
    "fr": "<b>2.</b> Puis",
    "en": "<b>2.</b> Then",
-   "ou": "ui/compare.html:220",
+   "ou": "ui/compare.html:257",
    "texte": "<b>2.</b> Daarna"
   },
   {
    "fr": "Copier la description",
    "en": "Copy the description",
-   "ou": "ui/compare.html:220",
+   "ou": "ui/compare.html:257",
    "texte": "Beschrijving kopiëren"
   },
   {
    "fr": "et refais <b>Ctrl+V</b> dans la zone de texte avant d'envoyer.",
    "en": "and press <b>Ctrl+V</b> again in the text box before sending.",
-   "ou": "ui/compare.html:221",
+   "ou": "ui/compare.html:258",
    "texte": "en druk nog eens op <b>Ctrl+V</b> in het tekstvak voor je verstuurt."
   },
   {
    "fr": "✓ Description copiée",
    "en": "✓ Description copied",
-   "ou": "ui/compare.html:225",
+   "ou": "ui/compare.html:262",
    "texte": "✓ Beschrijving gekopieerd"
   },
   {
    "fr": "✓ Tour importé ({0} · {1}). Il est dans la liste avec 👤.",
    "en": "✓ Lap imported ({0} · {1}). It's in the list with 👤.",
-   "ou": "ui/compare.html:239",
+   "ou": "ui/compare.html:276",
    "texte": "✓ Ronde geïmporteerd ({0} · {1}). Hij staat in de lijst met 👤."
   },
   {
    "fr": "Ce fichier n'est pas un tour Apex Radio (.apexlap).",
    "en": "This file isn't an Apex Radio lap (.apexlap).",
-   "ou": "ui/compare.html:240",
+   "ou": "ui/compare.html:277",
    "texte": "Dit bestand is geen Apex Radio-ronde (.apexlap)."
   },
   {
    "fr": "à",
    "en": "at",
-   "ou": "ui/compare.html:264",
+   "ou": "ui/compare.html:301",
    "texte": "op"
   },
   {
    "fr": "Toi · meilleur tour",
    "en": "You · best lap",
-   "ou": "ui/compare.html:266",
+   "ou": "ui/compare.html:303",
    "texte": "Jij · beste ronde"
   },
   {
    "fr": "Toi",
    "en": "You",
-   "ou": "ui/compare.html:267",
+   "ou": "ui/compare.html:304",
    "texte": "Jij"
   },
   {
    "fr": "· dernier tour",
    "en": "· last lap",
-   "ou": "ui/compare.html:267",
+   "ou": "ui/compare.html:304",
    "texte": "· laatste ronde"
   },
   {
    "fr": "Dernier ·",
    "en": "Last ·",
-   "ou": "ui/compare.html:268",
+   "ou": "ui/compare.html:305",
    "texte": "Laatste ·"
   },
   {
    "fr": "Ton meilleur tour (record)",
    "en": "Your best lap (record)",
-   "ou": "ui/compare.html:271",
+   "ou": "ui/compare.html:308",
    "texte": "Je beste ronde (record)"
   },
   {
    "fr": "Tes derniers tours (récent en haut)",
    "en": "Your latest laps (newest first)",
-   "ou": "ui/compare.html:271",
+   "ou": "ui/compare.html:308",
    "texte": "Je laatste rondes (nieuwste bovenaan)"
   },
   {
    "fr": "Tours d'autres pilotes",
    "en": "Other drivers' laps",
-   "ou": "ui/compare.html:272",
+   "ou": "ui/compare.html:309",
    "texte": "Rondes van andere coureurs"
   },
   {
    "fr": "freinage {0}",
    "en": "braking {0}",
-   "ou": "ui/compare.html:317",
+   "ou": "ui/compare.html:354",
    "texte": "remmen {0}"
   },
   {
    "fr": "corde {0} km/h ({1}{2})",
    "en": "apex {0} km/h ({1}{2})",
-   "ou": "ui/compare.html:319",
+   "ou": "ui/compare.html:356",
    "texte": "apex {0} km/h ({1}{2})"
   },
   {
    "fr": "gaz {0}",
    "en": "throttle {0}",
-   "ou": "ui/compare.html:320",
+   "ou": "ui/compare.html:357",
    "texte": "gas {0}"
   },
   {
    "fr": "Incident ici sur le tour B (tête-à-queue ou sortie : {0} km/h au plus lent) : ce virage ne compte pas vraiment. Regarde plutôt les autres.",
    "en": "Incident here on lap B (spin or off: {0} km/h at the slowest): this corner doesn't really count. Look at the others.",
-   "ou": "ui/compare.html:324",
+   "ou": "ui/compare.html:361",
    "texte": "Incident hier in ronde B (spin of eraf: {0} km/u op het langzaamste punt): deze bocht telt niet echt. Kijk liever naar de andere."
   },
   {
    "fr": "Incident sur le tour A ici : la comparaison n'a pas de sens dans ce virage.",
    "en": "Incident on lap A here: comparing this corner makes no sense.",
-   "ou": "ui/compare.html:326",
+   "ou": "ui/compare.html:363",
    "texte": "Incident in ronde A hier: vergelijken heeft in deze bocht geen zin."
   },
   {
    "fr": "Virage bien négocié : même temps que A, garde ce rythme.",
    "en": "Well taken: same time as A, keep it up.",
-   "ou": "ui/compare.html:327",
+   "ou": "ui/compare.html:364",
    "texte": "Bocht goed genomen: zelfde tijd als A, houd dit ritme vast."
   },
   {
    "fr": "tu passes {0} km/h plus vite à la corde",
    "en": "you carry {0} km/h more at the apex",
-   "ou": "ui/compare.html:329",
+   "ou": "ui/compare.html:366",
    "texte": "je gaat {0} km/u sneller door de apex"
   },
   {
    "fr": "tu freines {0} m plus tard",
    "en": "you brake {0} m later",
-   "ou": "ui/compare.html:330",
+   "ou": "ui/compare.html:367",
    "texte": "je remt {0} m later"
   },
   {
    "fr": "tu remets les gaz {0} m plus tôt",
    "en": "you get on the throttle {0} m earlier",
-   "ou": "ui/compare.html:331",
+   "ou": "ui/compare.html:368",
    "texte": "je geeft {0} m eerder gas"
   },
   {
    "fr": "ta trajectoire est plus efficace",
    "en": "your line is more efficient",
-   "ou": "ui/compare.html:331",
+   "ou": "ui/compare.html:368",
    "texte": "je lijn is efficiënter"
   },
   {
    "fr": "B est plus rapide ici ({0} s) : {1}. À garder !",
    "en": "B is quicker here ({0} s): {1}. Keep it!",
-   "ou": "ui/compare.html:332",
+   "ou": "ui/compare.html:369",
    "texte": "B is hier sneller ({0} s): {1}. Vasthouden!"
   },
   {
    "fr": "Freine environ {0} m plus tard, en relâchant la pédale progressivement à mesure que tu tournes.",
    "en": "Brake about {0} m later, easing off the pedal as you turn in.",
-   "ou": "ui/compare.html:336",
+   "ou": "ui/compare.html:373",
    "texte": "Rem ongeveer {0} m later en laat het pedaal geleidelijk los terwijl je instuurt."
   },
   {
    "fr": "Garde plus de vitesse au point de corde : {0} km/h de moins que A. Relâche le frein plus tôt et laisse rouler la voiture.",
    "en": "Carry more speed to the apex: {0} km/h less than A. Release the brake earlier and let the car roll.",
-   "ou": "ui/compare.html:338",
+   "ou": "ui/compare.html:375",
    "texte": "Neem meer snelheid mee naar de apex: {0} km/u minder dan A. Laat de rem eerder los en laat de auto rollen."
   },
   {
    "fr": "Remets les gaz environ {0} m plus tôt en sortie, dès que la voiture est en ligne.",
    "en": "Get on the throttle about {0} m earlier on exit, as soon as the car is straight.",
-   "ou": "ui/compare.html:340",
+   "ou": "ui/compare.html:377",
    "texte": "Geef bij het uitkomen ongeveer {0} m eerder gas, zodra de auto recht staat."
   },
   {
    "fr": "Tu freines {0} m plus tard mais tu perds la sortie : freine un peu plus tôt pour mieux ressortir.",
    "en": "You brake {0} m later but lose the exit: brake a bit earlier to get a better exit.",
-   "ou": "ui/compare.html:342",
+   "ou": "ui/compare.html:379",
    "texte": "Je remt {0} m later maar verliest de uitgang: rem iets eerder om beter uit te komen."
   },
   {
    "fr": "Appuie plus fort au début du freinage ({0} % contre {1} %), puis relâche.",
    "en": "Hit the brake harder at the start ({0}% vs {1}%), then release.",
-   "ou": "ui/compare.html:344",
+   "ou": "ui/compare.html:381",
    "texte": "Trap harder aan het begin van het remmen ({0} % tegen {1} %) en laat dan los."
   },
   {
    "fr": "Le temps se perd sur la trajectoire : regarde la courbe de vitesse dans ce virage.",
    "en": "Time is lost on the line: check the speed trace in this corner.",
-   "ou": "ui/compare.html:347",
+   "ou": "ui/compare.html:384",
    "texte": "De tijd gaat verloren op de lijn: bekijk de snelheidscurve in deze bocht."
   },
   {
    "fr": "référence",
    "en": "reference",
-   "ou": "ui/compare.html:381",
+   "ou": "ui/compare.html:418",
    "texte": "referentie"
   },
   {
    "fr": "Carte pas encore enregistrée",
    "en": "Map not recorded yet",
-   "ou": "ui/compare.html:422",
+   "ou": "ui/compare.html:459",
    "texte": "Kaart nog niet opgeslagen"
   },
   {
    "fr": "écart",
    "en": "gap",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "gat"
   },
   {
    "fr": "vit. corde A / B",
    "en": "apex speed A / B",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "apexsnelheid A / B"
   },
   {
    "fr": "conseil",
    "en": "tip",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "tip"
   },
   {
    "fr": "Pas de virages connus",
    "en": "No corners known yet",
-   "ou": "ui/compare.html:557",
+   "ou": "ui/compare.html:594",
    "texte": "Geen bekende bochten"
   },
   {
    "fr": "tu perds {0} dixième{1}",
    "en": "you lose {0} tenth{1}",
-   "ou": "ui/compare.html:620",
+   "ou": "ui/compare.html:657",
    "texte": "je verliest {0} {1?tienden:tiende}"
   },
   {
    "fr": "tu gagnes {0} dixième{1}",
    "en": "you gain {0} tenth{1}",
-   "ou": "ui/compare.html:621",
+   "ou": "ui/compare.html:658",
    "texte": "je wint {0} {1?tienden:tiende}"
   },
   {
@@ -9308,12 +9434,6 @@
    "en": "Hide the track",
    "ou": "ui/index.html:420",
    "texte": "Circuit verbergen"
-  },
-  {
-   "fr": "Circuit",
-   "en": "Track",
-   "ou": "ui/index.html:421",
-   "texte": "Circuit"
   },
   {
    "fr": "Circuit plus petit",
@@ -10656,7 +10776,7 @@
   {
    "fr": "#f59e0b",
    "en": "#ef4444",
-   "ou": "ui/ov.html:289",
+   "ou": "ui/ov.html:307",
    "texte": "#f59e0b"
   },
   {

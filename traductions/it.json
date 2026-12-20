@@ -8052,271 +8052,397 @@
   {
    "fr": "Virage",
    "en": "Turn",
-   "ou": "ui/compare.html:176",
+   "ou": "ui/compare.html:212",
    "texte": "Curva"
+  },
+  {
+   "fr": "Comparer mes tours",
+   "en": "Compare my laps",
+   "ou": "ui/compare.html:229",
+   "texte": "Confronta i miei giri"
+  },
+  {
+   "fr": "Tableau de bord",
+   "en": "Dashboard",
+   "ou": "ui/compare.html:229",
+   "texte": "Cruscotto"
+  },
+  {
+   "fr": "Circuit · voiture",
+   "en": "Track · car",
+   "ou": "ui/compare.html:229",
+   "texte": "Circuito · auto"
+  },
+  {
+   "fr": "Partager A",
+   "en": "Share A",
+   "ou": "ui/compare.html:230",
+   "texte": "Condividi A"
+  },
+  {
+   "fr": "Partager B",
+   "en": "Share B",
+   "ou": "ui/compare.html:230",
+   "texte": "Condividi B"
+  },
+  {
+   "fr": "Importer un tour",
+   "en": "Import a lap",
+   "ou": "ui/compare.html:230",
+   "texte": "Importa un giro"
+  },
+  {
+   "fr": "Circuit · à l'instant choisi",
+   "en": "Track · at the chosen moment",
+   "ou": "ui/compare.html:230",
+   "texte": "Circuito · nell'istante scelto"
+  },
+  {
+   "fr": "Suivi",
+   "en": "Follow",
+   "ou": "ui/compare.html:230",
+   "texte": "Segui"
+  },
+  {
+   "fr": "Circuit",
+   "en": "Track",
+   "ou": "ui/compare.html:230",
+   "texte": "Pista"
+  },
+  {
+   "fr": "Commentée",
+   "en": "Commentary",
+   "ou": "ui/compare.html:230",
+   "texte": "Commentata"
+  },
+  {
+   "fr": "B gagne",
+   "en": "B gains",
+   "ou": "ui/compare.html:231",
+   "texte": "B guadagna"
+  },
+  {
+   "fr": "B perd",
+   "en": "B loses",
+   "ou": "ui/compare.html:231",
+   "texte": "B perde"
+  },
+  {
+   "fr": "Télémétrie",
+   "en": "Telemetry",
+   "ou": "ui/compare.html:231",
+   "texte": "Telemetria"
+  },
+  {
+   "fr": "Écart B − A (s)",
+   "en": "Gap B − A (s)",
+   "ou": "ui/compare.html:231",
+   "texte": "Distacco B − A (s)"
+  },
+  {
+   "fr": "Gaz (%)",
+   "en": "Throttle (%)",
+   "ou": "ui/compare.html:232",
+   "texte": "Gas (%)"
+  },
+  {
+   "fr": "Frein (%)",
+   "en": "Brake (%)",
+   "ou": "ui/compare.html:232",
+   "texte": "Freno (%)"
+  },
+  {
+   "fr": "Vitesse (km/h)",
+   "en": "Speed (km/h)",
+   "ou": "ui/compare.html:232",
+   "texte": "Velocità (km/h)"
+  },
+  {
+   "fr": "Volant (% du braquage)",
+   "en": "Steering (% of lock)",
+   "ou": "ui/compare.html:232",
+   "texte": "Sterzo (% della sterzata)"
+  },
+  {
+   "fr": "Trajectoires dans ce virage",
+   "en": "Lines through this corner",
+   "ou": "ui/compare.html:232",
+   "texte": "Traiettorie in questa curva"
+  },
+  {
+   "fr": "Tous les virages",
+   "en": "All corners",
+   "ou": "ui/compare.html:232",
+   "texte": "Tutte le curve"
+  },
+  {
+   "fr": "Distance",
+   "en": "Distance",
+   "ou": "ui/compare.html:233",
+   "texte": "Distanza"
   },
   {
    "fr": "Astuce : glisse un fichier .apexlap d'un autre pilote n'importe où sur cette page pour le comparer au tien.",
    "en": "Tip: drop another driver's .apexlap file anywhere on this page to compare it with yours.",
-   "ou": "ui/compare.html:198",
+   "ou": "ui/compare.html:235",
    "texte": "Suggerimento: trascina un file .apexlap di un altro pilota ovunque su questa pagina per confrontarlo con il tuo."
   },
   {
    "fr": "Pas encore de tours enregistrés.<br>Roule quelques tours propres : Apex garde ton meilleur tour et tes 10 derniers, circuit par circuit.",
    "en": "No laps recorded yet.<br>Drive a few clean laps: Apex keeps your best lap and your last 10, track by track.",
-   "ou": "ui/compare.html:203",
+   "ou": "ui/compare.html:240",
    "texte": "Ancora nessun giro registrato.<br>Fai qualche giro pulito: Apex tiene il tuo giro migliore e gli ultimi 10, circuito per circuito."
   },
   {
    "fr": "Impossible de créer le fichier.",
    "en": "Couldn't create the file.",
-   "ou": "ui/compare.html:216",
+   "ou": "ui/compare.html:253",
    "texte": "Impossibile creare il file."
   },
   {
    "fr": "✓ <b>1.</b> Fichier copié : sur Discord, va dans <b>📈-tours-partagés</b> de ton jeu, sujet du circuit, et fais <b>Ctrl+V</b> (il s'attache au message).",
    "en": "✓ <b>1.</b> File copied: on Discord, go to your game's <b>📈-tours-partagés</b> forum, in the track's post, and press <b>Ctrl+V</b>.",
-   "ou": "ui/compare.html:217",
+   "ou": "ui/compare.html:254",
    "texte": "✓ <b>1.</b> File copiato: su Discord, vai in <b>📈-tours-partagés</b> del tuo gioco, nel post del circuito, e premi <b>Ctrl+V</b> (si allega al messaggio)."
   },
   {
    "fr": "✓ Fichier prêt :",
    "en": "✓ File ready:",
-   "ou": "ui/compare.html:219",
+   "ou": "ui/compare.html:256",
    "texte": "✓ File pronto:"
   },
   {
    "fr": "<b>2.</b> Puis",
    "en": "<b>2.</b> Then",
-   "ou": "ui/compare.html:220",
+   "ou": "ui/compare.html:257",
    "texte": "<b>2.</b> Poi"
   },
   {
    "fr": "Copier la description",
    "en": "Copy the description",
-   "ou": "ui/compare.html:220",
+   "ou": "ui/compare.html:257",
    "texte": "Copia la descrizione"
   },
   {
    "fr": "et refais <b>Ctrl+V</b> dans la zone de texte avant d'envoyer.",
    "en": "and press <b>Ctrl+V</b> again in the text box before sending.",
-   "ou": "ui/compare.html:221",
+   "ou": "ui/compare.html:258",
    "texte": "e premi di nuovo <b>Ctrl+V</b> nella casella di testo prima di inviare."
   },
   {
    "fr": "✓ Description copiée",
    "en": "✓ Description copied",
-   "ou": "ui/compare.html:225",
+   "ou": "ui/compare.html:262",
    "texte": "✓ Descrizione copiata"
   },
   {
    "fr": "✓ Tour importé ({0} · {1}). Il est dans la liste avec 👤.",
    "en": "✓ Lap imported ({0} · {1}). It's in the list with 👤.",
-   "ou": "ui/compare.html:239",
+   "ou": "ui/compare.html:276",
    "texte": "✓ Giro importato ({0} · {1}). È nella lista con 👤."
   },
   {
    "fr": "Ce fichier n'est pas un tour Apex Radio (.apexlap).",
    "en": "This file isn't an Apex Radio lap (.apexlap).",
-   "ou": "ui/compare.html:240",
+   "ou": "ui/compare.html:277",
    "texte": "Questo file non è un giro di Apex Radio (.apexlap)."
   },
   {
    "fr": "à",
    "en": "at",
-   "ou": "ui/compare.html:264",
+   "ou": "ui/compare.html:301",
    "texte": "a"
   },
   {
    "fr": "Toi · meilleur tour",
    "en": "You · best lap",
-   "ou": "ui/compare.html:266",
+   "ou": "ui/compare.html:303",
    "texte": "Tu · giro migliore"
   },
   {
    "fr": "Toi",
    "en": "You",
-   "ou": "ui/compare.html:267",
+   "ou": "ui/compare.html:304",
    "texte": "Tu"
   },
   {
    "fr": "· dernier tour",
    "en": "· last lap",
-   "ou": "ui/compare.html:267",
+   "ou": "ui/compare.html:304",
    "texte": "· ultimo giro"
   },
   {
    "fr": "Dernier ·",
    "en": "Last ·",
-   "ou": "ui/compare.html:268",
+   "ou": "ui/compare.html:305",
    "texte": "Ultimo ·"
   },
   {
    "fr": "Ton meilleur tour (record)",
    "en": "Your best lap (record)",
-   "ou": "ui/compare.html:271",
+   "ou": "ui/compare.html:308",
    "texte": "Il tuo giro migliore (record)"
   },
   {
    "fr": "Tes derniers tours (récent en haut)",
    "en": "Your latest laps (newest first)",
-   "ou": "ui/compare.html:271",
+   "ou": "ui/compare.html:308",
    "texte": "I tuoi ultimi giri (il più recente in alto)"
   },
   {
    "fr": "Tours d'autres pilotes",
    "en": "Other drivers' laps",
-   "ou": "ui/compare.html:272",
+   "ou": "ui/compare.html:309",
    "texte": "Giri di altri piloti"
   },
   {
    "fr": "freinage {0}",
    "en": "braking {0}",
-   "ou": "ui/compare.html:317",
+   "ou": "ui/compare.html:354",
    "texte": "frenata {0}"
   },
   {
    "fr": "corde {0} km/h ({1}{2})",
    "en": "apex {0} km/h ({1}{2})",
-   "ou": "ui/compare.html:319",
+   "ou": "ui/compare.html:356",
    "texte": "corda {0} km/h ({1}{2})"
   },
   {
    "fr": "gaz {0}",
    "en": "throttle {0}",
-   "ou": "ui/compare.html:320",
+   "ou": "ui/compare.html:357",
    "texte": "gas {0}"
   },
   {
    "fr": "Incident ici sur le tour B (tête-à-queue ou sortie : {0} km/h au plus lent) : ce virage ne compte pas vraiment. Regarde plutôt les autres.",
    "en": "Incident here on lap B (spin or off: {0} km/h at the slowest): this corner doesn't really count. Look at the others.",
-   "ou": "ui/compare.html:324",
+   "ou": "ui/compare.html:361",
    "texte": "Incidente qui nel giro B (testacoda o uscita: {0} km/h nel punto più lento): questa curva non conta davvero. Guarda piuttosto le altre."
   },
   {
    "fr": "Incident sur le tour A ici : la comparaison n'a pas de sens dans ce virage.",
    "en": "Incident on lap A here: comparing this corner makes no sense.",
-   "ou": "ui/compare.html:326",
+   "ou": "ui/compare.html:363",
    "texte": "Incidente nel giro A qui: il confronto non ha senso in questa curva."
   },
   {
    "fr": "Virage bien négocié : même temps que A, garde ce rythme.",
    "en": "Well taken: same time as A, keep it up.",
-   "ou": "ui/compare.html:327",
+   "ou": "ui/compare.html:364",
    "texte": "Curva ben fatta: stesso tempo di A, tieni questo ritmo."
   },
   {
    "fr": "tu passes {0} km/h plus vite à la corde",
    "en": "you carry {0} km/h more at the apex",
-   "ou": "ui/compare.html:329",
+   "ou": "ui/compare.html:366",
    "texte": "passi {0} km/h più veloce alla corda"
   },
   {
    "fr": "tu freines {0} m plus tard",
    "en": "you brake {0} m later",
-   "ou": "ui/compare.html:330",
+   "ou": "ui/compare.html:367",
    "texte": "freni {0} m più tardi"
   },
   {
    "fr": "tu remets les gaz {0} m plus tôt",
    "en": "you get on the throttle {0} m earlier",
-   "ou": "ui/compare.html:331",
+   "ou": "ui/compare.html:368",
    "texte": "riapri il gas {0} m prima"
   },
   {
    "fr": "ta trajectoire est plus efficace",
    "en": "your line is more efficient",
-   "ou": "ui/compare.html:331",
+   "ou": "ui/compare.html:368",
    "texte": "la tua traiettoria è più efficace"
   },
   {
    "fr": "B est plus rapide ici ({0} s) : {1}. À garder !",
    "en": "B is quicker here ({0} s): {1}. Keep it!",
-   "ou": "ui/compare.html:332",
+   "ou": "ui/compare.html:369",
    "texte": "B è più veloce qui ({0} s): {1}. Da tenere!"
   },
   {
    "fr": "Freine environ {0} m plus tard, en relâchant la pédale progressivement à mesure que tu tournes.",
    "en": "Brake about {0} m later, easing off the pedal as you turn in.",
-   "ou": "ui/compare.html:336",
+   "ou": "ui/compare.html:373",
    "texte": "Frena circa {0} m più tardi, rilasciando il pedale progressivamente mentre giri."
   },
   {
    "fr": "Garde plus de vitesse au point de corde : {0} km/h de moins que A. Relâche le frein plus tôt et laisse rouler la voiture.",
    "en": "Carry more speed to the apex: {0} km/h less than A. Release the brake earlier and let the car roll.",
-   "ou": "ui/compare.html:338",
+   "ou": "ui/compare.html:375",
    "texte": "Porta più velocità alla corda: {0} km/h meno di A. Rilascia il freno prima e lascia scorrere la macchina."
   },
   {
    "fr": "Remets les gaz environ {0} m plus tôt en sortie, dès que la voiture est en ligne.",
    "en": "Get on the throttle about {0} m earlier on exit, as soon as the car is straight.",
-   "ou": "ui/compare.html:340",
+   "ou": "ui/compare.html:377",
    "texte": "Riapri il gas circa {0} m prima in uscita, appena la macchina è dritta."
   },
   {
    "fr": "Tu freines {0} m plus tard mais tu perds la sortie : freine un peu plus tôt pour mieux ressortir.",
    "en": "You brake {0} m later but lose the exit: brake a bit earlier to get a better exit.",
-   "ou": "ui/compare.html:342",
+   "ou": "ui/compare.html:379",
    "texte": "Freni {0} m più tardi ma perdi l'uscita: frena un po' prima per uscire meglio."
   },
   {
    "fr": "Appuie plus fort au début du freinage ({0} % contre {1} %), puis relâche.",
    "en": "Hit the brake harder at the start ({0}% vs {1}%), then release.",
-   "ou": "ui/compare.html:344",
+   "ou": "ui/compare.html:381",
    "texte": "Premi più forte all'inizio della frenata ({0} % contro {1} %), poi rilascia."
   },
   {
    "fr": "Le temps se perd sur la trajectoire : regarde la courbe de vitesse dans ce virage.",
    "en": "Time is lost on the line: check the speed trace in this corner.",
-   "ou": "ui/compare.html:347",
+   "ou": "ui/compare.html:384",
    "texte": "Il tempo si perde sulla traiettoria: guarda la curva di velocità in questa curva."
   },
   {
    "fr": "référence",
    "en": "reference",
-   "ou": "ui/compare.html:381",
+   "ou": "ui/compare.html:418",
    "texte": "riferimento"
   },
   {
    "fr": "Carte pas encore enregistrée",
    "en": "Map not recorded yet",
-   "ou": "ui/compare.html:422",
+   "ou": "ui/compare.html:459",
    "texte": "Mappa non ancora registrata"
   },
   {
    "fr": "écart",
    "en": "gap",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "distacco"
   },
   {
    "fr": "vit. corde A / B",
    "en": "apex speed A / B",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "vel. corda A / B"
   },
   {
    "fr": "conseil",
    "en": "tip",
-   "ou": "ui/compare.html:520",
+   "ou": "ui/compare.html:557",
    "texte": "consiglio"
   },
   {
    "fr": "Pas de virages connus",
    "en": "No corners known yet",
-   "ou": "ui/compare.html:557",
+   "ou": "ui/compare.html:594",
    "texte": "Nessuna curva conosciuta"
   },
   {
    "fr": "tu perds {0} dixième{1}",
    "en": "you lose {0} tenth{1}",
-   "ou": "ui/compare.html:620",
+   "ou": "ui/compare.html:657",
    "texte": "perdi {0} {1?decimi:decimo}"
   },
   {
    "fr": "tu gagnes {0} dixième{1}",
    "en": "you gain {0} tenth{1}",
-   "ou": "ui/compare.html:621",
+   "ou": "ui/compare.html:658",
    "texte": "guadagni {0} {1?decimi:decimo}"
   },
   {
@@ -9308,12 +9434,6 @@
    "en": "Hide the track",
    "ou": "ui/index.html:420",
    "texte": "Nascondi il circuito"
-  },
-  {
-   "fr": "Circuit",
-   "en": "Track",
-   "ou": "ui/index.html:421",
-   "texte": "Pista"
   },
   {
    "fr": "Circuit plus petit",
@@ -10656,7 +10776,7 @@
   {
    "fr": "#f59e0b",
    "en": "#ef4444",
-   "ou": "ui/ov.html:289",
+   "ou": "ui/ov.html:307",
    "texte": "#f59e0b"
   },
   {

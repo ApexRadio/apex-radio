@@ -9802,10 +9802,10 @@
    "texte": "Tacho: Gang, Tempo, Drehzahl, Pedale, TC / ABS / Bremsbalance"
   },
   {
-   "fr": "Pneus : température et usure",
-   "en": "Tyres: temperature and wear",
+   "fr": "Pneus : température, usure et dégâts",
+   "en": "Tyres: temperature, wear and damage",
    "ou": "ui/index.html:545",
-   "texte": "Reifen: Temperatur und Verschleiß"
+   "texte": "Reifen: Temperatur, Verschleiß und Schäden"
   },
   {
    "fr": "Classement : chaque catégorie, et toi dans la tienne",
@@ -10640,6 +10640,12 @@
    "en": "(invalid)",
    "ou": "ui/index.html:992",
    "texte": "(ungültig)"
+  },
+  {
+   "fr": "#f59e0b",
+   "en": "#ef4444",
+   "ou": "ui/ov.html:289",
+   "texte": "#f59e0b"
   },
   {
    "fr": "Pneus · freins",
@@ -11691,6 +11697,6 @@
   }
  ],
  "_anciennes": {
-  "Delta au meilleur tour et chronos": "Delta zur besten Runde und Zeiten"
+  "Pneus : température et usure": "Reifen: Temperatur und Verschleiß"
  }
 }

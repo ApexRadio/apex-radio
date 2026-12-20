@@ -47,7 +47,10 @@
   #crow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   #crow > div { display: flex; height: 22px; align-items:center; background: rgba(8,18,30,.38); border-bottom: 1px solid rgba(34,211,238,.5); } #crow .lb { width: auto; padding: 0 3px; white-space: nowrap; background: transparent; border:0; color:#8fa9bb; font-size:10px; } #crow .vl { padding: 0 5px; justify-content:center; color:#fff; font-size:13px; font-weight:800; }
   #compteur #ped { grid-column: 2; grid-row: 2; flex-direction:row; height:76px; align-items:stretch; }
-  #pneus { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px 18px; padding: 10px 9px; background: transparent; }
+  #pneus { display: grid; grid-template-columns: minmax(0,1fr) 46px minmax(0,1fr); gap: 10px 8px; padding: 10px 9px; background: transparent; }
+  #w0 { grid-column: 1; grid-row: 1; } #w1 { grid-column: 3; grid-row: 1; } #w2 { grid-column: 1; grid-row: 2; } #w3 { grid-column: 3; grid-row: 2; }
+  #dmgcar { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+  #pneus .t.hurt svg rect:last-child { stroke: #ef4444; stroke-width: 3; }
   #pneus .t { height: 78px; }
   #pneus .t { display: flex; align-items: center; gap: 8px; min-width: 0; }
   #pneus .t.r { flex-direction: row-reverse; text-align: right; }
@@ -132,6 +135,17 @@
       <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
       <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
       <div class="i"><b>—</b><span class="pw">PRESSION —</span><span class="wear">USURE —</span><span class="brake-temp">FREIN —</span><div class="wb"><i></i></div></div></div>
+    <svg id="dmgcar" width="40" height="150" viewBox="0 0 40 150" aria-label="Dégâts">
+      <rect x="9" y="14" width="22" height="122" rx="9" fill="rgba(20,30,42,.85)" stroke="rgba(220,235,245,.35)" stroke-width="1"/>
+      <polygon class="dz" points="12,4 28,4 31,14 9,14"/>
+      <polygon class="dz" points="31,14 38,22 38,44 31,44"/>
+      <polygon class="dz" points="31,48 38,48 38,102 31,102"/>
+      <polygon class="dz" points="31,106 38,106 38,128 31,136"/>
+      <polygon class="dz" points="9,136 31,136 28,146 12,146"/>
+      <polygon class="dz" points="2,106 9,106 9,136 2,128"/>
+      <polygon class="dz" points="2,48 9,48 9,102 2,102"/>
+      <polygon class="dz" points="2,22 9,14 9,44 2,44"/>
+    </svg>
   </div>
   <div id="classement" hidden></div>
   <div id="carte" hidden><svg id="msvg" width="300" height="300" viewBox="0 0 300 300"></svg></div>
@@ -266,7 +280,14 @@ async function tick() {
         el.querySelector(".wb").hidden = w == null;
         const wi = el.querySelector(".wb i"); wi.style.width = `${Math.max(0, Math.min(100, w ?? 0))}%`;
         wi.style.background = w == null ? "#333" : w > 60 ? "#33cc66" : w > 30 ? "#f59e0b" : "#ef4444";
+        const fl = (t.flat || [])[i], off = (t.off || [])[i];
+        el.classList.toggle("hurt", !!(fl || off));
+        if (fl || off) { const we = el.querySelector(".wear"); we.hidden = false; we.textContent = off ? (en ? "WHEEL LOST" : "ROUE PERDUE") : (en ? "PUNCTURE" : "CREVAISON"); we.style.color = "#ef4444"; }
+        else el.querySelector(".wear").style.color = "";
       }
+      // 8 zones de carrosserie, dans le sens des aiguilles d'une montre depuis l'avant : 0 rien, 1 léger, 2 gros
+      const dc = ["rgba(160,180,195,.22)", "#f59e0b", "#ef4444"];
+      document.querySelectorAll("#dmgcar .dz").forEach((z, k) => z.setAttribute("fill", dc[(t.dmg || [])[k] || 0]));
     } else if (B === "classement") {
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
       const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);

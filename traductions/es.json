@@ -9802,10 +9802,10 @@
    "texte": "Velocímetro: marcha, velocidad, revoluciones, pedales, TC / ABS / frenos"
   },
   {
-   "fr": "Pneus : température et usure",
-   "en": "Tyres: temperature and wear",
+   "fr": "Pneus : température, usure et dégâts",
+   "en": "Tyres: temperature, wear and damage",
    "ou": "ui/index.html:545",
-   "texte": "Neumáticos: temperatura y desgaste"
+   "texte": "Neumáticos: temperatura, desgaste y daños"
   },
   {
    "fr": "Classement : chaque catégorie, et toi dans la tienne",
@@ -10640,6 +10640,12 @@
    "en": "(invalid)",
    "ou": "ui/index.html:992",
    "texte": "(inválida)"
+  },
+  {
+   "fr": "#f59e0b",
+   "en": "#ef4444",
+   "ou": "ui/ov.html:289",
+   "texte": "#f59e0b"
   },
   {
    "fr": "Pneus · freins",
@@ -11691,6 +11697,6 @@
   }
  ],
  "_anciennes": {
-  "Delta au meilleur tour et chronos": "Delta a la mejor vuelta y tiempos"
+  "Pneus : température et usure": "Neumáticos: temperatura y desgaste"
  }
 }

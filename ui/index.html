@@ -542,7 +542,7 @@
       <div class="setrow"><label for="ig_relatif" data-en="Relative: the cars just ahead and behind on track">Relatif : les voitures juste devant et derrière sur la piste</label><div class="setctl"><input type="checkbox" id="ig_relatif"></div></div>
       <div class="setrow"><label for="ig_essence" data-en="Fuel: what's left, per lap, laps left, pit lap">Essence : ce qui reste, conso, tours restants, arrêt</label><div class="setctl"><input type="checkbox" id="ig_essence"></div></div>
       <div class="setrow"><label for="ig_compteur" data-en="Dash: gear, speed, revs, pedals, TC / ABS / brake bias">Compteur : rapport, vitesse, régime, pédales, TC / ABS / freins</label><div class="setctl"><input type="checkbox" id="ig_compteur"></div></div>
-      <div class="setrow"><label for="ig_pneus" data-en="Tyres: temperature and wear">Pneus : température et usure</label><div class="setctl"><input type="checkbox" id="ig_pneus"></div></div>
+      <div class="setrow"><label for="ig_pneus" data-en="Tyres: temperature, wear and damage">Pneus : température, usure et dégâts</label><div class="setctl"><input type="checkbox" id="ig_pneus"></div></div>
       <div class="setrow"><label for="ig_classement" data-en="Standings: every class, and you in yours">Classement : chaque catégorie, et toi dans la tienne</label><div class="setctl"><input type="checkbox" id="ig_classement"></div></div>
       <div class="setrow"><label for="ig_carte" data-en="Track map with every car">Carte du circuit avec toutes les voitures</label><div class="setctl"><input type="checkbox" id="ig_carte"></div></div>
       <div class="setrow"><label for="ig_radar" data-en="Radar: the cars around you, seen from above">Radar : les voitures autour de toi, vues de dessus</label><div class="setctl"><input type="checkbox" id="ig_radar"></div></div>
@@ -1172,7 +1172,7 @@ $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.s
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 // Overlays en VR : une adresse par bloc, à coller dans OpenKneeboard (onglet « Web Dashboard »)
 const VRB = [["radar", "Radar", "Radar", 260, 260], ["relatif", "Relatif", "Relative", 380, 150], ["delta", "Delta", "Delta", 300, 132],
-  ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 280, 150],
+  ["essence", "Essence", "Fuel", 300, 108], ["compteur", "Compteur", "Dash", 340, 130], ["pneus", "Pneus", "Tyres", 340, 150],
   ["classement", "Classement", "Standings", 340, 300], ["carte", "Carte", "Map", 300, 300], ["inputs", "Inputs", "Inputs", 320, 116], ["radio", "Radio Apex", "Apex radio", 600, 32]];
 async function copyTxt(t) {
   try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }

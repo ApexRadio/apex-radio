@@ -164,3 +164,11 @@ def test_temps_restant_de_la_seance():
     assert overlays.session_left(NS(time_left=None, max_laps=None)) is None
     d = overlays.data(NS(time_left=600.0, cars=[], on_track=True), {}, [], {"delta": True})
     assert d["left"] == {"t": 600}
+
+
+def test_pneus_avec_degats():
+    """20/12 (Laurent) : voir où la voiture est touchée dans le bloc pneus."""
+    t = overlays.tyres(NS(tyre_temp=[80] * 4, dents=[2, 1, 0, 0, 0, 0, 0, 1], flat=[False, False, True, False], wheel_off=[False] * 4))
+    assert t["dmg"] == [2, 1, 0, 0, 0, 0, 0, 1] and t["flat"][2] and not any(t["off"])
+    t = overlays.tyres(NS(tyre_temp=[80] * 4))  # jeu sans dégâts : rien de cassé
+    assert t["dmg"] == [0] * 8 and t["flat"] == [False] * 4

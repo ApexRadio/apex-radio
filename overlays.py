@@ -33,7 +33,7 @@ BLOCKS = {
     "relatif": (380, 150),
     "essence": (300, 108),
     "compteur": (340, 130),
-    "pneus": (280, 150),
+    "pneus": (340, 150),  # + la voiture des dégâts au milieu (20/12)
     "classement": (340, 300),
     "carte": (300, 300),
     "radar": (260, 260),
@@ -282,6 +282,11 @@ def tyres(snap) -> dict:
         "brake": [round(v) if v is not None and -50 < v < 1500 else None for v in (getattr(snap, "brake_temp", None) or [None] * 4)],
         "press": [round(p) if 0 < p < 1000 else None for p in press],
         "opt": getattr(snap, "tyre_opt", 0) or 85,
+        # dégâts (20/12, Laurent : on ne voit pas où la voiture est touchée) : 8 zones de carrosserie (0, 1, 2),
+        # crevaison et roue perdue par roue
+        "dmg": [max(0, min(2, int(x or 0))) for x in (list(getattr(snap, "dents", None) or []) + [0] * 8)[:8]],
+        "flat": [bool(x) for x in (list(getattr(snap, "flat", None) or []) + [False] * 4)[:4]],
+        "off": [bool(x) for x in (list(getattr(snap, "wheel_off", None) or []) + [False] * 4)[:4]],
     }
 
 

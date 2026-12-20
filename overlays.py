@@ -306,7 +306,7 @@ def damage_zones(snap) -> list[int]:
     if game in ("lmu", "rf2"):
         rear = 3 if getattr(snap, "part_off", False) is True else d[4]  # LMU : seul l'aileron arrière peut partir
         return [d[1], d[0], d[7], d[2], d[6], d[3], rear, d[5]]
-    if game in ("acc", "acevo"):  # avant, droite, arrière, gauche, centre
+    if game in ("acc", "acevo", "ac1"):  # avant, droite, arrière, gauche, centre
         return [0, d[0], 0, d[3], d[1], 0, d[2], 0]
     return [0, d[0], 0, 0, 0, 0, d[4], 0]  # AMS2, RaceRoom : avant / arrière seulement
 

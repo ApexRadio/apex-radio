@@ -297,6 +297,7 @@
           <div class="fsel-opt gm" data-game="r3e">RaceRoom</div>
           <div class="fsel-opt gm" data-game="acc">ACC</div>
           <div class="fsel-opt gm" data-game="rf2">rFactor 2</div>
+          <div class="fsel-opt gm" data-game="ac1">Assetto Corsa</div>
         </div>
       </span>
       <div class="racebtns" role="group" aria-label="En course">
@@ -346,7 +347,7 @@
     </aside>
 
     <main>
-      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start Le Mans Ultimate, Assetto Corsa EVO or Automobilista 2 and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance Le Mans Ultimate, Assetto Corsa EVO ou Automobilista 2 et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p>
+      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2 and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2 et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p>
         <div id="teamw" hidden>
           <div class="sub" style="letter-spacing:.2em;color:#FF2E88" data-en="TEAMMATE MODE">MODE ÉQUIPIER</div>
           <div id="tm_who" style="font-size:26px;font-weight:700;margin:6px 0"></div>
@@ -519,7 +520,7 @@
             <summary style="cursor:pointer;color:var(--muted)" data-en="Shortcuts (wheel / keyboard)">Raccourcis (volant / clavier)</summary>
             <div id="sclist" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
           </details>
-      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option><option value="rf2">rFactor 2</option></select></div></div>
+      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option><option value="rf2">rFactor 2</option><option value="ac1">Assetto Corsa</option></select></div></div>
       <div class="setrow"><label for="autolmu" data-en="Launch my game when Apex opens">Lancer mon jeu à l'ouverture d'Apex</label><div class="setctl"><input type="checkbox" id="autolmu"></div></div>
       <div class="setrow" id="lmumoderow"><span data-en="Launch mode">Mode de lancement</span><div class="setctl"><select id="lmumode" aria-label="Mode de lancement" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
     </section>
@@ -1452,7 +1453,7 @@ function renderOnboard(d) {
     [!!t.button, T("Choisis ton bouton radio (volant ou clavier)", "Pick your radio button (wheel or keyboard)"), "set"],
     [OB.voiceTested, T("Teste la voix de l'ingénieur", "Test the engineer's voice"), "set"],
     [!!t.heard, T("Appuie sur ton bouton radio et dis « tu m'entends ? »", "Hold your radio button and say \"can you hear me?\""), "set"],
-    [!!s.connected, T("Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO ou Automobilista 2)", "Start your game (Le Mans Ultimate, Assetto Corsa EVO or Automobilista 2)"), "lmu"],
+    [!!s.connected, T("Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)", "Start your game (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2)"), "lmu"],
   ];
   if (t.heard) try { localStorage.setItem("apex_heard", "1"); } catch (e) {}
   try { if (localStorage.getItem("apex_heard") === "1") steps[2][0] = true; } catch (e) {}
@@ -1467,7 +1468,7 @@ const obVoice = () => { OB.voiceTested = true; try { localStorage.setItem("apex_
 ["vtest", "vchoice", "vol", "outdev"].forEach(id => $(id) && $(id).addEventListener(id === "vtest" ? "click" : "change", obVoice));
 // ---- lancer Le Mans Ultimate (par Steam)
 let lmuClicked = 0, GAME = "lmu";
-const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC", rf2: "rF2" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione", rf2: "rFactor 2" };
+const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC", rf2: "rF2", ac1: "AC1" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione", rf2: "rFactor 2", ac1: "Assetto Corsa" };
 function setGame(g) {
   GAME = g; $("gamesel").value = g; paintGames();
   fetch("/api/game", { method: "POST", body: JSON.stringify({ game: GAME }) });

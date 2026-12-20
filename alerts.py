@@ -1339,12 +1339,14 @@ def car_label(car_class: str, car: str = "") -> str:
     return L(f"{name}, version {t}", f"{name}, {t} version") if t else name
 
 
-def car_sentence(car_class: str, car: str = "", alone: bool = False) -> str:
+def car_sentence(car_class: str, car: str = "", alone: bool = False, game: str = "") -> str:
     if not car_class:
         return L(
             "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
             "I can't see your car yet. Go to the garage or get in the car.",
         )
+    if game == "ac1" and car:  # AC1 ne fournit pas de classes : utiliser le nom complet de la voiture
+        return L(f"Tu es en {car}.", f"You're in the {car}.")
     from setups import series_tag
 
     if alone:
@@ -1385,7 +1387,7 @@ class CarInfo:
         first = self.key is None or self.key[:2] != key[:2]
         self.key = key
         if first:
-            msg = car_sentence(s.car_class, s.car, alone=getattr(s, "class_alone", False))
+            msg = car_sentence(s.car_class, s.car, alone=getattr(s, "class_alone", False), game=getattr(s, "game", ""))
             if msg:
                 say(None, msg)
 
@@ -1784,6 +1786,8 @@ class PitLane:
     Le point de sortie de chaque circuit est appris à la première sortie (stands.json)."""
 
     LIMIT = 17.0  # m/s (~60 km/h) : au-dessus, le limiteur aurait dû être mis
+    # AC1 enclenche parfois le limiteur automatiquement; sa limite réelle n’est pas exposée.
+    AC1_LIMIT = 24.5  # ~88 km/h, au-dessus de la limite standard de 80 km/h avec marge
 
     def __init__(self) -> None:
         try:
@@ -1825,7 +1829,8 @@ class PitLane:
         if s.speed < 1.0:
             self.stopped = True
         # 1) limiteur
-        if not self.stopped and s.limiter is False and s.speed > self.LIMIT:
+        limit = self.AC1_LIMIT if getattr(s, "game", "") == "ac1" else self.LIMIT
+        if not self.stopped and s.limiter is False and s.speed > limit:
             dt = now - self.t_in
             if dt > 1.0 and not self.lim1:
                 self.lim1 = True

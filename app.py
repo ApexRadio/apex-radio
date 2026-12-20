@@ -1890,7 +1890,12 @@ def ov_data(state, need: str | None = None) -> dict:
         except ValueError:
             d = {}
         out = overlays.data(
-            SimpleNamespace(**(d.get("snap") or {})), d.get("times") or {}, d.get("radio") or [], cfg, plan=d.get("plan") or {}
+            SimpleNamespace(**(d.get("snap") or {})),
+            d.get("times") or {},
+            d.get("radio") or [],
+            cfg,
+            plan=d.get("plan") or {},
+            ref=getattr(questions.LAPTIMES, "ref", None),  # temps de passage du tour de référence : écarts du relatif
         )
         out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
         if cfg.get("radar"):

@@ -138,3 +138,20 @@ def test_inputs_et_usure_absente():
     t = overlays.tyres(acc)
     assert t["wear"] == [None] * 4 and t["brake"] == [400, 410, 300, None]
     assert overlays.tyres(SimpleNamespace(game="lmu", tyre_wear=[0.9] * 4))["wear"] == [90] * 4
+
+
+def test_relatif_suit_les_temps_de_passage():
+    """20/12 (Laurent) : écarts différents de son dashboard. Avec le tour de référence, l'écart suit la vraie
+    vitesse : ici la 1re moitié du tour (lente) prend 70 s, la 2de (rapide) 30 s."""
+    ref = [round(i / 100 * 70, 3) for i in range(100)] + [
+        round(70 + i / 100 * 30, 3) for i in range(100)
+    ]  # temps à l'entrée de chaque case
+    me = {"me": True, "f": 0.10, "laps": 3}
+    devant = {"f": 0.20, "laps": 3, "name": "lent"}  # 10 % du tour dans la partie lente : 14 s
+    derriere = {"f": 0.85, "laps": 2, "name": "rapide"}  # de 0,85 à 0,10 : 0,15 tour rapide + 0,10 lent = 9 + 14 = 23 s
+    snap = NS(cars=[me, devant, derriere], best_lap=100.0, last_lap=None)
+    rows = {r["name"]: r["gap"] for r in overlays.relative(snap, ref=ref) if not r.get("me")}
+    assert rows["lent"] == -14.0 and rows["rapide"] == 23.0
+    # sans référence : à vitesse constante, comme avant
+    rows = {r["name"]: r["gap"] for r in overlays.relative(snap) if not r.get("me")}
+    assert rows["lent"] == -10.0 and rows["rapide"] == 25.0

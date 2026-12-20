@@ -136,14 +136,41 @@ def last_radio(radio: list, now: float, hold: float) -> dict | None:
     return None
 
 
-def relative(snap, n: int = 2) -> list[dict]:
-    """Les `n` voitures juste devant et juste derrière toi SUR LA PISTE (toutes classes), avec l'écart en secondes
-    estimé à partir de la distance et de ton temps au tour. Devant : écart négatif ; derrière : positif."""
+def _ref_time(ref, f: float) -> float | None:
+    """Temps de passage du tour de référence à la fraction f du tour (interpolé)."""
+    n = len(ref)
+    x = (f % 1.0) * n
+    i = int(x)
+    a = ref[i] if i < n else None
+    if a is None:
+        return None
+    b = ref[i + 1] if i + 1 < n else None
+    return a + (b - a) * (x - i) if b is not None and b >= a else a
+
+
+def _ref_gap(ref, f_me: float, f_car: float, lap: float) -> float | None:
+    """Secondes pour aller de f_me à f_car en suivant le tour de référence (vitesse réelle virage par virage),
+    mis à l'échelle de ton rythme actuel. 20/12 (Laurent) : écarts différents de ceux de son dashboard."""
+    # ref[i] = temps à l'entrée de la case i : le tour complet, c'est la dernière case plus sa durée
+    total = ref[-1] + max(0.0, ref[-1] - ref[-2]) if ref and ref[-1] else None
+    t_me, t_car = _ref_time(ref, f_me), _ref_time(ref, f_car)
+    if not total or t_me is None or t_car is None:
+        return None
+    dt = (t_car - t_me) % total
+    return dt * (lap / total) if lap else dt
+
+
+def relative(snap, n: int = 2, ref: list | None = None) -> list[dict]:
+    """Les `n` voitures juste devant et juste derrière toi SUR LA PISTE (toutes classes), avec l'écart en secondes.
+    Avec un tour de référence (temps de passage), l'écart suit la vraie vitesse le long du tour ; sinon, estimé à partir
+    de la distance et de ton temps au tour. Devant : écart négatif ; derrière : positif."""
     cars = getattr(snap, "cars", None) or []
     me = next((c for c in cars if c.get("me")), None)
     if not me:
         return []
     lap = getattr(snap, "best_lap", None) or getattr(snap, "last_lap", None) or 100.0
+    if ref and (len(ref) < 20 or any(x is None for x in ref)):
+        ref = None
     my_laps = me.get("laps") or 0.0
     rows = []
     for c in cars:
@@ -151,10 +178,16 @@ def relative(snap, n: int = 2) -> list[dict]:
             continue
         d = ((c.get("f") or 0.0) - (me.get("f") or 0.0) + 0.5) % 1.0 - 0.5  # -0,5..0,5 tour : devant si > 0
         lapdiff = round((c.get("laps") or 0.0) - my_laps - d)  # +1 : un tour d'avance sur toi (il te prend un tour)
+        gap = -d * lap
+        if ref:
+            fm, fc = me.get("f") or 0.0, c.get("f") or 0.0
+            g = _ref_gap(ref, fm, fc, lap) if d > 0 else _ref_gap(ref, fc, fm, lap)
+            if g is not None and g < lap * 0.6:
+                gap = -g if d > 0 else g
         rows.append(
             {
                 "d": d,
-                "gap": round(-d * lap, 1),
+                "gap": round(gap, 1),
                 "p": c.get("p"),
                 "name": c.get("name") or "",
                 "cls": c.get("cls") or "",
@@ -349,7 +382,7 @@ def map_cars(snap) -> list[dict]:
     ]
 
 
-def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, plan: dict | None = None) -> dict:
+def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, plan: dict | None = None, ref=None) -> dict:
     """Ce qu'affichent les petites pages des overlays (/api/ov)."""
     now = time.time() if now is None else now
     return {
@@ -360,7 +393,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "best": getattr(snap, "best_lap", None),
         "last": getattr(snap, "last_lap", None),
         "radio": last_radio(radio, now, cfg.get("hold", 10)),
-        "rel": relative(snap) if cfg.get("relatif") else [],
+        "rel": relative(snap, ref=ref) if cfg.get("relatif") else [],
         "fuel": fuel(snap, plan) if cfg.get("essence") else None,
         "dash": dash(snap) if cfg.get("compteur") else None,
         "inp": inputs(snap) if cfg.get("inputs") else None,

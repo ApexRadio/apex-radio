@@ -2,6 +2,9 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 20/12/2026
+- **Chute d'images/s à chaque phrase** (retour d'un pilote) : Piper créait sa session onnxruntime avec les réglages par défaut (tous les cœurs + attente active). `voice.light_session` : 2 cœurs, 1 inter-op, pas d'attente active (Piper et Kokoro). Mesuré dans le conteneur : phrase calculée en 0,11 s au lieu de 0,59 s. `tests/test_voix_legere.py`. Pas installé chez Laurent (course du 20/12). La priorité « inférieure à la normale » reste écartée (essayée en 1.2.10, le spotter ratait des lectures).
+
 ## 19/12/2026
 - **Atelier setup : TC Cut et TC Slip réglés en piste repris** dans le fichier APEX (comme TC, ABS, répartition), demande d'un pilote. `behavior.live_controls` + `setups._live` ; 0 accepté pour ces deux-là. `tests/test_setup_reglages_piste.py`. Pas installé chez Laurent. CHANGELOG à la prochaine version.
 - **Débrief : arrêts au stand oubliés** (retour d'un pilote, LMU, week-end hors ligne, essais du 19/12 à 7h59 : 2 arrêts avec plein, débrief « 0 arrêt »). Cause vue dans son .json : le jeu ne donne pas de temps aux tours d'entrée et de sortie des stands (tours 9-10 et 38-39 absents), donc ces tours n'étaient pas gardés et l'arrêt disparaissait. Correction : `Recorder._stop_seen` compte les visites dans `data["stops"]` (voie des stands, plein = essence +1 l depuis son plus bas, ou compteur `pit_stops`), une fois par visite ; `stop_count()` pour les résumés (anciens débriefs : tours 🔧). `tests/test_debrief_arrets.py`. Les tours sans temps (stand, tours annulés par le jeu) sont maintenant gardés dans le tableau (« sans temps » / « stand », temps « – », pas comptés dans le meilleur tour ni les moyennes). Pas installé chez Laurent (après dimanche). Ligne CHANGELOG à mettre à la prochaine version.

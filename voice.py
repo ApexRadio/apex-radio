@@ -264,7 +264,6 @@ class KokoroEngine:
         import json as _json
 
         import numpy as np
-        import onnxruntime as ort
 
         self.sess = light_session(model)
         self.inputs = {i.name: i.type for i in self.sess.get_inputs()}

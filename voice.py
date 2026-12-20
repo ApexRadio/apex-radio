@@ -236,6 +236,25 @@ def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     return (np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()
 
 
+def light_options():
+    """Réglages du calcul de la voix : peu de cœurs, et pas d'attente active entre deux calculs, pour que le jeu
+    garde ses images par seconde (retour d'un pilote, 20/12 : grosse chute d'images/s à chaque phrase)."""
+    import onnxruntime as ort
+
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 2
+    so.inter_op_num_threads = 1
+    so.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    so.add_session_config_entry("session.inter_op.allow_spinning", "0")
+    return so
+
+
+def light_session(model):
+    import onnxruntime as ort
+
+    return ort.InferenceSession(str(model), light_options(), providers=["CPUExecutionProvider"])
+
+
 class KokoroEngine:
     """Kokoro-82M (Apache 2.0) en ONNX, sans nouvelle dépendance : onnxruntime et numpy (déjà là pour Piper), et
     l'espeak-ng de Piper pour les phonèmes (comme kokoro-onnx). Anglais seulement (la voix française de Kokoro est la
@@ -247,9 +266,7 @@ class KokoroEngine:
         import numpy as np
         import onnxruntime as ort
 
-        so = ort.SessionOptions()
-        so.intra_op_num_threads = 2  # le jeu passe avant tout
-        self.sess = ort.InferenceSession(str(model), so, providers=["CPUExecutionProvider"])
+        self.sess = light_session(model)
         self.inputs = {i.name: i.type for i in self.sess.get_inputs()}
         self.voices = np.load(str(voices))
         self.vocab = _json.loads((Path(__file__).parent / "kokoro_vocab.json").read_text(encoding="utf-8"))
@@ -405,6 +422,10 @@ class Voice:
                 self._fetch(vid)  # tout premier lancement : il faut bien une voix
             if self._piper is None or getattr(self, "_model", None) != name:
                 self._piper = PiperVoice.load(onnx, config_path=cfg)
+                try:  # Piper prend tous les cœurs du processeur : chute d'images/s dans le jeu à chaque phrase
+                    self._piper.session = light_session(onnx)
+                except Exception as e:
+                    print(f"  Voix : réglage léger impossible ({e!r}), voix normale.")
                 self._model = name
             self.speaker = speaker
             self.loaded = (voice_lang(), vid)

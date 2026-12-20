@@ -47,14 +47,15 @@
   #crow { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
   #crow > div { display: flex; height: 22px; align-items:center; background: rgba(8,18,30,.38); border-bottom: 1px solid rgba(34,211,238,.5); } #crow .lb { width: auto; padding: 0 3px; white-space: nowrap; background: transparent; border:0; color:#8fa9bb; font-size:10px; } #crow .vl { padding: 0 5px; justify-content:center; color:#fff; font-size:13px; font-weight:800; }
   #compteur #ped { grid-column: 2; grid-row: 2; flex-direction:row; height:76px; align-items:stretch; }
-  #pneus { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr); gap: 8px 6px; padding: 12px 13px; background: transparent; }
+  #pneus { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr); gap: 8px 6px; padding: 12px 13px; background: transparent; }
   #w0 { grid-column: 1; grid-row: 1; } #w1 { grid-column: 3; grid-row: 1; } #w2 { grid-column: 1; grid-row: 2; } #w3 { grid-column: 3; grid-row: 2; }
-  #dmgcar { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+  /* cadre des dégâts autour des 4 pneus, au centre du bloc (360 px de large : pneus à 127-157 et 203-233) */
+  #dmgcar { position: absolute; left: 119px; top: 14px; width: 122px; height: 144px; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
   #dmgpct { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; font-size: 13px; font-weight: 800; color: #e2e8f0; text-shadow: 0 1px 3px #000; font-variant-numeric: tabular-nums; }
   #pneus .t.hurt svg rect:last-child { stroke: #ef4444; stroke-width: 3; }
   #pneus .t { height: 70px; }
-  #pneus .t { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  #pneus .t.r { flex-direction: row-reverse; text-align: right; }
+  #pneus .t { display: flex; align-items: center; gap: 15px; min-width: 0; }
+  #pneus .t.l { flex-direction: row-reverse; text-align: right; }  /* pneus côté centre, textes à l'extérieur */
   #pneus svg { flex: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
   #pneus .i { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
   #pneus .i b { font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -72,7 +73,7 @@
   #isteer::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,.5); }
   #isi { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; left: 50%; border-radius: 3px; background: #f4f8fb; box-shadow: 0 0 5px #22d3ee; }
   #pneus .wb i { display: block; height: 100%; border-radius: 2px; }
-  #pneus .t.r .wb i { margin-left: auto; }
+  #pneus .t.l .wb i { margin-left: auto; }
   #classement .ch { height: 20px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #282828; color: #bdbdbd; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
   #classement .ch i { width: 10px; height: 10px; display: inline-block; }
   #classement .cr { display: grid; grid-template-columns: 30px 1fr 60px; height: 22px; align-items: center; font-size: 14px; }
@@ -137,18 +138,18 @@
       <path d="M0 9h30M0 17h30M0 25h30M0 33h30M0 41h30" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/></g>
       <rect x="1" y="1" width="28" height="48" rx="9" fill="none" stroke="#0a0a0a" stroke-width="2"/></svg>
       <div class="i"><b>—</b><span class="pw">PRESSION —</span><span class="wear">USURE —</span><span class="brake-temp">FREIN —</span><div class="wb"><i></i></div></div></div>
-    <svg id="dmgcar" viewBox="0 0 340 150" preserveAspectRatio="none" aria-label="Dégâts">
-      <!-- façon TinyPedal : la carrosserie fait le tour du bloc (avant en haut), les 4 pneus sont dedans, l'état en % au centre -->
-      <defs><mask id="dmgm"><rect width="340" height="150" fill="#fff"/><rect x="4" y="4" width="332" height="142" rx="6" fill="#000"/></mask></defs>
+    <svg id="dmgcar" viewBox="0 0 122 144" aria-label="Dégâts">
+      <!-- la carrosserie (avant en haut) autour des 4 pneus, l'état en % au centre -->
+      <defs><mask id="dmgm"><rect width="122" height="144" fill="#fff"/><rect x="4" y="4" width="114" height="136" rx="5" fill="#000"/></mask></defs>
       <g mask="url(#dmgm)">
-        <rect class="dz" x="0" y="0" width="110" height="48" rx="3"/>
-        <rect class="dz" x="113" y="0" width="114" height="48" rx="3"/>
-        <rect class="dz" x="230" y="0" width="110" height="48" rx="3"/>
-        <rect class="dz" x="0" y="51" width="110" height="48" rx="3"/>
-        <rect class="dz" x="230" y="51" width="110" height="48" rx="3"/>
-        <rect class="dz" x="0" y="102" width="110" height="48" rx="3"/>
-        <rect class="dz" x="113" y="102" width="114" height="48" rx="3"/>
-        <rect class="dz" x="230" y="102" width="110" height="48" rx="3"/>
+        <rect class="dz" x="0" y="0" width="38" height="46" rx="2"/>
+        <rect class="dz" x="41" y="0" width="40" height="46" rx="2"/>
+        <rect class="dz" x="84" y="0" width="38" height="46" rx="2"/>
+        <rect class="dz" x="0" y="49" width="38" height="46" rx="2"/>
+        <rect class="dz" x="84" y="49" width="38" height="46" rx="2"/>
+        <rect class="dz" x="0" y="98" width="38" height="46" rx="2"/>
+        <rect class="dz" x="41" y="98" width="40" height="46" rx="2"/>
+        <rect class="dz" x="84" y="98" width="38" height="46" rx="2"/>
       </g>
     </svg>
     <div id="dmgpct">100%</div>

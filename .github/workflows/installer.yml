@@ -66,6 +66,25 @@ jobs:
           del ..\..\..\build\app\plugins\rf2\*.lib ..\..\..\build\app\plugins\rf2\*.exp 2>nul
           dir ..\..\..\build\app\plugins\rf2
 
+      - name: Plugin Stream Deck (livré avec l'appli et joint à la version)
+        shell: pwsh
+        continue-on-error: true
+        working-directory: streamdeck
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw "npm ci" }
+          node build.mjs
+          if ($LASTEXITCODE -ne 0) { throw "build.mjs" }
+          ..\build\app\python\python.exe profile\build_profile.py
+          if ($LASTEXITCODE -ne 0) { throw "profils" }
+          npx streamdeck pack com.apexradio.streamdeck.sdPlugin --output dist --force
+          if ($LASTEXITCODE -ne 0) { throw "pack" }
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force ..\build\app\streamdeck, ..\dist | Out-Null
+          Copy-Item dist\com.apexradio.streamdeck.streamDeckPlugin "..\build\app\streamdeck\Apex Radio Stream Deck.streamDeckPlugin"
+          Copy-Item dist\com.apexradio.streamdeck.streamDeckPlugin "..\dist\ApexRadio-StreamDeck-$v.streamDeckPlugin"
+          Get-ChildItem ..\dist
+
       - name: Test de démarrage (import de l'appli)
         shell: pwsh
         working-directory: build\app
@@ -161,7 +180,9 @@ jobs:
           tag_name: v${{ steps.v.outputs.version }}
           name: Apex Radio ${{ steps.v.outputs.version }}
           body_path: installer/release-notes.md
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist/*.streamDeckPlugin
 
       - name: Annonce sur Discord (nouvelle version seulement)
         if: ((github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) && steps.known.outputs.existed == 'false') && !inputs.essai_store
@@ -192,7 +213,9 @@ jobs:
           make_latest: false
           target_commitish: ${{ github.sha }}
           body: "Version de test, pas encore publiée / Test build, not released yet."
-          files: dist/*.exe
+          files: |
+            dist/*.exe
+            dist/*.streamDeckPlugin
 
       - name: Annonce accès anticipé sur Discord (nouvelle version de test seulement)
         if: (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') && steps.knowntest.outputs.existed == 'false') && !inputs.essai_store

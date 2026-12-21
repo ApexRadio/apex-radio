@@ -2,6 +2,9 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 21/12/2026
+- **Plugin Stream Deck livré avec Apex** (Laurent ne savait plus où le télécharger : seulement joint à la v1.5.4). Le workflow Installateur le construit (`npm ci`, `build.mjs`, profils, `streamdeck pack`, étape `continue-on-error`), le met dans `{app}\\streamdeck\\Apex Radio Stream Deck.streamDeckPlugin` et le joint à chaque version (`ApexRadio-StreamDeck-<v>.streamDeckPlugin`). Réglages : bouton « Installer » (`/api/streamdeck` → `install_streamdeck`, ouvre le fichier ; sinon la page des versions). Construit et vérifié sous Linux (5,9 Mo, comme la 0.5.1). Pas encore passé par la CI Windows.
+
 ## 20/12/2026
 - **Briefing « course de 144 minutes » au lieu de 360** (6 h, journal de Paul) : avant le feu vert, la durée venait de la dernière course sur ce circuit. Le planning des relais activé passe maintenant avant (`FuelBook._planned_min`, dans `briefing` et `need`) ; la correction au feu vert reste. Tests dans `tests/test_course_13_12.py`.
 - **Dégâts partout** (demandes d'un pilote) : (1) radio : au contact, Apex dit où la voiture est touchée et son état (« Contact, dégâts légers. Avant gauche, flanc droit. Voiture à 88 %. ») ; « dégâts ? » donne aussi la carrosserie et le %. `overlays.damage_pct`, `damage_where`, `Damage._where_txt`. (2) Tableau de bord : carte « Dégâts » (schéma + liste : zones, crevaisons, roues perdues, aéro et suspensions LMU) ; mode équipier : schéma de la voiture de l'équipier (`team["damage"]`, lu dans telemInfo de la voiture d'équipe). `app.damage_ui`. (3) Overlay pneus : un ressort par coin pour les suspensions LMU (`susp_dmg` mis par `Damage._apply`, gris / orange dès 1 % / rouge dès 15 %, caché si le jeu ne le donne pas) ; les 4 pneus au centre dans le cadre des dégâts (la carrosserie), textes à l'extérieur (Laurent), bloc 360×172.

@@ -1045,6 +1045,8 @@ def make_handler(state: State):
                     self.send_response(409)
                     self.end_headers()
                     return
+            elif self.path == "/api/streamdeck":
+                install_streamdeck()
             elif self.path == "/api/lmu/launch":
                 launch_lmu(state.radio.cfg.get("lmu_mode", "ask"), state.radio.cfg.get("game", "lmu"))
             elif self.path == "/api/game":
@@ -1599,6 +1601,25 @@ class _Tee:
 
 LMU_STEAM_ID = 2399420
 ACEVO_STEAM_ID = 3058630  # Assetto Corsa EVO
+
+
+STREAMDECK_PLUGIN = Path(__file__).resolve().parent / "streamdeck" / "Apex Radio Stream Deck.streamDeckPlugin"
+
+
+def install_streamdeck() -> bool:
+    """Ouvre le plugin Stream Deck livré avec Apex (21/12, Laurent : on ne savait pas où le télécharger) : le logiciel
+    Stream Deck l'installe tout seul. Sans le fichier (copie de travail, mode portable) : la page des versions."""
+    if sys.platform != "win32":
+        return False
+    try:
+        if STREAMDECK_PLUGIN.exists():
+            os.startfile(str(STREAMDECK_PLUGIN))
+        else:
+            os.startfile("https://github.com/ApexRadio/apex-radio/releases/latest")
+        return True
+    except OSError as e:
+        print(f"  Stream Deck : impossible d'ouvrir le plugin ({e})")
+        return False
 
 
 def damage_ui(snap, damage=None) -> dict | None:

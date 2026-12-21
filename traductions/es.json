@@ -1428,193 +1428,193 @@
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1028",
+   "ou": "app.py:1040",
    "texte": "Prueba de radio, así suena."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1035",
+   "ou": "app.py:1047",
    "texte": "Prueba de radio, nivel de volumen."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1040",
+   "ou": "app.py:1052",
    "texte": "/api/lmu/key"
   },
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1150",
+   "ou": "app.py:1162",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1170",
+   "ou": "app.py:1182",
    "texte": "Recibido, {0}."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1185",
+   "ou": "app.py:1197",
    "texte": "✅ Apex Radio está vinculado a este canal: los tiempos, setups y resúmenes que comparta el equipo llegarán aquí."
-  },
-  {
-   "fr": "Radio coupée.",
-   "en": "Radio off.",
-   "ou": "app.py:123",
-   "texte": "Radio apagada."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1252",
+   "ou": "app.py:1264",
    "texte": "Setup restaurado a la versión {0}. Recárgalo en el garaje."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1287",
+   "ou": "app.py:1299",
    "texte": "Guardado en {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1294",
+   "ou": "app.py:1306",
    "texte": "Setup {0} actualizado, versión {1}. Recárgalo en el garaje, rehago el análisis."
-  },
-  {
-   "fr": "Radio active.",
-   "en": "Radio on.",
-   "ou": "app.py:131",
-   "texte": "Radio activada."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1322",
+   "ou": "app.py:1334",
    "texte": "Prueba de radio, ¿me oyes aquí?"
+  },
+  {
+   "fr": "Radio coupée.",
+   "en": "Radio off.",
+   "ou": "app.py:135",
+   "texte": "Radio apagada."
   },
   {
    "fr": "Je télécharge la voix de {0}, {1} prend la radio dans une minute.",
    "en": "Downloading {0}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1342",
+   "ou": "app.py:1354",
    "texte": "Descargo la voz de {0}, {1} toma la radio en un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1349",
+   "ou": "app.py:1361",
    "texte": "Prueba de radio. ¿Me recibes? Estamos listos para correr."
+  },
+  {
+   "fr": "Radio active.",
+   "en": "Radio on.",
+   "ou": "app.py:143",
+   "texte": "Radio activada."
   },
   {
    "fr": "Mode silence : je ne te dis plus que l'urgent.",
    "en": "Quiet mode: urgent calls only.",
-   "ou": "app.py:138",
+   "ou": "app.py:150",
    "texte": "Modo silencio: solo avisos urgentes."
   },
   {
    "fr": "Fin du silence, je te redonne toutes les infos.",
    "en": "Quiet mode off, back to full info.",
-   "ou": "app.py:140",
+   "ou": "app.py:152",
    "texte": "Modo silencio desactivado, vuelve toda la información."
   },
   {
    "fr": "Spotter activé.",
    "en": "Spotter on.",
-   "ou": "app.py:150",
+   "ou": "app.py:162",
    "texte": "Spotter activado."
   },
   {
    "fr": "Spotter coupé.",
    "en": "Spotter off.",
-   "ou": "app.py:150",
+   "ou": "app.py:162",
    "texte": "Spotter desactivado."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1722",
+   "ou": "app.py:1734",
    "texte": "Esta carpeta no contiene setups de LMU."
   },
   {
    "fr": "{0} de {1} à {2}, pour {3}",
    "en": "{0} from {1} to {2}, for {3}",
-   "ou": "app.py:298",
+   "ou": "app.py:310",
    "texte": "{0} de {1} a {2}, para {3}"
   },
   {
    "fr": "Pour le setup, je te propose : ",
    "en": "For the setup, I suggest: ",
-   "ou": "app.py:305",
+   "ou": "app.py:317",
    "texte": "Para el setup, te propongo: "
   },
   {
    "fr": ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
    "en": ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-   "ou": "app.py:307",
+   "ou": "app.py:319",
    "texte": ". Está marcado en el taller de setup: haz clic en Crear y vuelve a cargar el setup en el garaje."
   },
   {
    "fr": "J'ai noté des choses à améliorer, mais les réglages qui les corrigent sont déjà au bout de leur plage sur ce setup. Rien de nouveau à changer pour l'instant.",
    "en": "I noted things to improve, but the settings that fix them are already at the end of their range on this setup. Nothing new to change for now.",
-   "ou": "app.py:313",
+   "ou": "app.py:325",
    "texte": "He anotado cosas a mejorar, pero los reglajes que las corrigen ya están al límite en este setup. Nada nuevo que cambiar por ahora."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:370",
+   "ou": "app.py:382",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:425",
+   "ou": "app.py:437",
    "texte": "Tu setup {0} está hecho para el {1}, y vas en el {2}. Sin problema: es el mismo coche, convierto la copia APEX para tu versión."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:436",
+   "ou": "app.py:448",
    "texte": "Cuidado, tu setup {0} está hecho para el {1}, pero vas en el {2}. Mejor carga un setup hecho para este coche."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:602",
+   "ou": "app.py:614",
    "texte": "Cuidado, tienes cargado el setup de clasificación para la carrera. Si quieres el de carrera, cámbialo en el garaje antes de la salida."
   },
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:901",
+   "ou": "app.py:913",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:920",
+   "ou": "app.py:932",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:924",
+   "ou": "app.py:936",
    "texte": "Todavía nada que repetir."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:932",
+   "ou": "app.py:944",
    "texte": "Radio en español."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:960",
+   "ou": "app.py:972",
    "texte": "/api/laps/export"
   },
   {
@@ -2844,97 +2844,97 @@
   {
    "fr": "plus loin",
    "en": "further ahead",
-   "ou": "incidents.py:184",
+   "ou": "incidents.py:189",
    "texte": "más adelante"
   },
   {
    "fr": ", voiture arrêtée {0}",
    "en": ", car stopped {0}",
-   "ou": "incidents.py:185",
+   "ou": "incidents.py:190",
    "texte": ", coche parado {0}"
   },
   {
    "fr": "Jaune devant{0} !",
    "en": "Yellow ahead{0}!",
-   "ou": "incidents.py:188",
+   "ou": "incidents.py:193",
    "texte": "¡Amarilla delante{0}!"
   },
   {
    "fr": "Drapeaux jaunes levés, la piste est dégagée.",
    "en": "Yellows cleared, the track is clear.",
-   "ou": "incidents.py:194",
+   "ou": "incidents.py:199",
    "texte": "Banderas amarillas retiradas, la pista está despejada."
   },
   {
    "fr": "Attention, voiture arrêtée {0} !",
    "en": "Caution, car stopped {0}!",
-   "ou": "incidents.py:251",
+   "ou": "incidents.py:273",
    "texte": "¡Atención, coche parado {0}!"
   },
   {
    "fr": "Voiture hors piste {0}, attention.",
    "en": "Car off {0}, caution.",
-   "ou": "incidents.py:253",
+   "ou": "incidents.py:275",
    "texte": "Coche fuera de pista {0}, cuidado."
   },
   {
    "fr": "avant le virage {0}",
    "en": "before turn {0}",
-   "ou": "incidents.py:42",
+   "ou": "incidents.py:47",
    "texte": "antes de la curva {0}"
   },
   {
    "fr": "au virage {0}",
    "en": "at turn {0}",
-   "ou": "incidents.py:43",
+   "ou": "incidents.py:48",
    "texte": "en la curva {0}"
   },
   {
    "fr": "sur la piste",
    "en": "on track",
-   "ou": "incidents.py:43",
+   "ou": "incidents.py:48",
    "texte": "en pista"
   },
   {
    "fr": "au prochain virage",
    "en": "at the next corner",
-   "ou": "incidents.py:77",
+   "ou": "incidents.py:82",
    "texte": "en la próxima curva"
   },
   {
    "fr": "dans {0} virages",
    "en": "in {0} corners",
-   "ou": "incidents.py:77",
+   "ou": "incidents.py:82",
    "texte": "dentro de {0} curvas"
   },
   {
    "fr": "juste devant toi, avant {0}",
    "en": "just ahead, before {0}",
-   "ou": "incidents.py:83",
+   "ou": "incidents.py:88",
    "texte": "justo delante de ti, antes de {0}"
   },
   {
    "fr": "juste devant toi, avant le prochain virage",
    "en": "just ahead, before the next corner",
-   "ou": "incidents.py:84",
+   "ou": "incidents.py:89",
    "texte": "justo delante de ti, antes de la próxima curva"
   },
   {
    "fr": "après le prochain virage",
    "en": "after the next corner",
-   "ou": "incidents.py:86",
+   "ou": "incidents.py:91",
    "texte": "después de la próxima curva"
   },
   {
    "fr": "après {0} virages",
    "en": "after {0} corners",
-   "ou": "incidents.py:88",
+   "ou": "incidents.py:93",
    "texte": "después de {0} curvas"
   },
   {
    "fr": ", avant {0}",
    "en": ", before {0}",
-   "ou": "incidents.py:89",
+   "ou": "incidents.py:94",
    "texte": ", antes de {0}"
   },
   {
@@ -3512,6 +3512,12 @@
    "en": "I can't set the pit menu, do it manually this time.",
    "ou": "pitmenu.py:678",
    "texte": "No puedo ajustar el menú de boxes, hazlo a mano esta vez."
+  },
+  {
+   "fr": "k",
+   "en": "v",
+   "ou": "pocket.py:117",
+   "texte": "k"
   },
   {
    "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
@@ -8106,7 +8112,7 @@
   {
    "fr": "Ici {0}, je prends la radio.",
    "en": "{0} here, I've got the radio.",
-   "ou": "voice.py:98",
+   "ou": "voice.py:108",
    "texte": "Aquí {0}, tomo la radio."
   },
   {

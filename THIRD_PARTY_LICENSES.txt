@@ -5,6 +5,13 @@ Component                          Licence              Notes
 piper-tts (text-to-speech)         GPL-3.0-or-later     https://github.com/OHF-Voice/piper1-gpl
 espeak-ng (bundled with piper)     GPL-3.0              https://github.com/espeak-ng/espeak-ng
 Voices (Piper models, chosen in the dashboard; downloaded only when selected):
+  Estelle / Paul (French, Pocket)    CC BY 4.0        Pocket TTS by Kyutai, French 6-layer model (https://huggingface.co/kyutai/pocket-tts), converted to
+                                                      ONNX for Apex Radio (tools/pocket_export.py) and downloaded from the Apex Radio GitHub releases when
+                                                      chosen. Voice states by Kyutai (kyutai/pocket-tts-without-voice-cloning). Estelle: recording
+                                                      released under CC0 (kyutai/tts-voices, unmute-prod-website/developpeuse-3.wav). Paul: VCTK corpus
+                                                      speaker p259, CC BY 4.0 (University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443).
+                                                      Runtime (pocket.py) written for Apex Radio after reading pocket-tts (MIT) and
+                                                      pocket-tts-onnx by KevinAHM (Apache-2.0).
   Jessica / Pierre (French)          CC BY-SA 4.0     fr_FR-upmc-medium · MaryTTS upmc recordings (https://github.com/marytts/upmc-pierre-data)
   Siwis (French)                     CC BY 4.0        fr_FR-siwis-medium · SIWIS database, Univ. of Edinburgh (https://datashare.is.ed.ac.uk/handle/10283/2353)
   LJ (English)                       Public domain    en_US-ljspeech-high · LJ Speech (https://keithito.com/LJ-Speech-Dataset/)

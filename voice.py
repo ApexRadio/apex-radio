@@ -2,7 +2,7 @@
 Voix de l'ingénieur (étape 2).
 
 - Voix principale : Piper (gratuit, local). Plusieurs voix au choix (menu « Voix » du tableau de bord),
-  par défaut « Jessica » en français et « LJ » en anglais. Chaque fichier de voix (~60 à 115 Mo)
+  par défaut « Estelle » (Pocket TTS, Kyutai) en français et « LJ » en anglais. Chaque fichier de voix (~60 à 115 Mo)
   est téléchargé une seule fois, la première fois qu'on la choisit.
 - Effet radio : filtre passe-bande + légère saturation + petit "clic" de micro.
 - Secours : si Piper n'est pas disponible, la voix intégrée de Windows prend le relais.
@@ -35,7 +35,17 @@ KOKORO = "kokoro"  # « dossier » des voix Kokoro (pas sur le dépôt des voix 
 KOKORO_MODEL = "kokoro-v1.0"
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KOKORO_RATE = 24000
+# Voix Pocket TTS (Kyutai, modèle français 6 couches, CC BY 4.0), converties pour Apex Radio sans PyTorch (pocket.py,
+# tools/pocket_export.py). Fichiers joints à une version de test du dépôt (jamais « latest »), pas d'autre hébergeur.
+POCKET = "pocket"
+POCKET_MODEL = "pocket-fr"
+POCKET_URL = "https://github.com/ApexRadio/apex-radio/releases/download/voix-pocket-1/"
+POCKET_FILES = ("flow_main_int8.onnx", "flow_net_int8.onnx", "mimi_decoder.onnx", "text_embed.npy", "tokenizer.json")
+POCKET_RATE = 24000
 VOICES = {
+    # 21/12 : Estelle et Paul remplacent Jessica et Pierre (voix plus naturelles), ceux-ci restent au choix
+    "estelle": ("fr", POCKET_MODEL, POCKET, "estelle", "Estelle", True, 170),  # Pocket TTS ; voix : enregistrement CC0
+    "paul": ("fr", POCKET_MODEL, POCKET, "paul", "Paul", False, 170),  # Pocket TTS ; voix : VCTK p259, CC BY 4.0
     "jessica": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 0, "Jessica", True, 77),  # CC BY-SA 4.0 (MaryTTS upmc)
     "pierre": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 1, "Pierre", False, 77),  # même fichier que Jessica
     "siwis": ("fr", "fr_FR-siwis-medium", "fr/fr_FR/siwis/medium/", 0, "Siwis", True, 63),  # CC BY 4.0 (SIWIS, Univ. Édimbourg)
@@ -68,7 +78,7 @@ VOICES = {
     "michael": ("en", KOKORO_MODEL, KOKORO, "am_michael", "Michael (Kokoro)", False, 350),
     "emma": ("en", KOKORO_MODEL, KOKORO, "bf_emma", "Emma (Kokoro)", True, 350),
 }
-DEFAULT = {"fr": "jessica", "en": "lj", "de": "kerstin", "es": "sharvard", "it": "paola", "pt": "faber", "nl": "nathalie"}
+DEFAULT = {"fr": "estelle", "en": "lj", "de": "kerstin", "es": "sharvard", "it": "paola", "pt": "faber", "nl": "nathalie"}
 # prononciation des symboles, et virgule décimale (3,6) ou point (3.6), par langue de voix
 SPOKEN = {
     "fr": (" pour cent", " degrés", True),
@@ -110,10 +120,26 @@ def catalog(lang: str | None = None) -> list[dict]:
     """Voix proposées pour une langue, pour le menu du tableau de bord."""
     lang = voice_lang(lang)
     return [
-        {"id": k, "name": v[4], "female": v[5], "mb": v[6], "ready": (MODELS / f"{v[1]}.onnx").exists()}
+        {"id": k, "name": v[4], "female": v[5], "mb": v[6], "ready": all(f.exists() for f in Voice._files(k))}
         for k, v in VOICES.items()
         if v[0] == lang
     ]
+
+
+OLD_FR = {"jessica": "estelle", "pierre": "paul"}  # 21/12 : nouvelles voix françaises
+
+
+def migrate_choice(choice: dict) -> str | None:
+    """Jessica -> Estelle, Pierre -> Paul, une seule fois (config.json garde « voice_migrated »). Renvoie le nom de
+    la nouvelle voix (pour la présenter), ou None."""
+    if choice.get("_migrated"):
+        return None
+    choice["_migrated"] = True
+    old = choice.get("fr")
+    if old in OLD_FR:
+        choice["fr"] = OLD_FR[old]
+        return VOICES[OLD_FR[old]][4]
+    return None
 
 
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
@@ -397,7 +423,31 @@ class Voice:
             MODELS.mkdir(parents=True, exist_ok=True)
             vid = current_id()
             _, name, folder, speaker, shown, _, _ = VOICES[vid]
-            onnx, cfg = self._files(vid)
+            onnx, cfg = self._files(vid)[:2]
+            if folder == POCKET and not self._pocket_ok(vid):
+                # modèle Pocket introuvable ou illisible : l'ancienne voix (Piper) en attendant, sans changer le choix
+                vid = {v: k for k, v in OLD_FR.items()}.get(vid, DEFAULT["en"])
+                _, name, folder, speaker, shown, _, _ = VOICES[vid]
+                onnx, cfg = self._files(vid)[:2]
+            if folder == POCKET:
+                if not all(f.exists() for f in self._files(vid)):
+                    if (self._piper is not None or getattr(self, "_pocket", None)) and self.loaded and self.loaded[0] == voice_lang():
+                        if not self.downloading:
+                            threading.Thread(target=self._fetch, args=(vid,), daemon=True).start()
+                        return
+                    self._fetch(vid)
+                pk = getattr(self, "_pocket", None)
+                if pk is None:
+                    import pocket
+
+                    self._pocket = pocket.PocketVoice(onnx.parent, speaker, sess_options=light_options())
+                elif getattr(self, "speaker", None) != speaker:
+                    self._pocket.set_voice(speaker)
+                self._model, self.speaker = name, speaker
+                self.loaded = (voice_lang(), vid)
+                self.engine = f"Pocket · {shown}"
+                print(f"  Voix : {self.engine}")
+                return
             if folder == KOKORO:
                 if not (cfg.exists() and onnx.exists()):
                     if self._piper is not None and self.loaded and self.loaded[0] == voice_lang():
@@ -441,9 +491,25 @@ class Voice:
                 print(f"  Nouvelle voix indisponible ({e!r}), on garde la voix actuelle.")
         print(f"  Voix : {self.engine}")
 
+    def _pocket_ok(self, vid: str) -> bool:
+        """La voix Pocket est-elle utilisable ? (téléchargée, ou téléchargeable ; un échec n'est retenté qu'une fois)"""
+        if all(f.exists() for f in self._files(vid)):
+            return True
+        if getattr(self, "_pocket_failed", False):
+            return False
+        if self._piper is not None or getattr(self, "_pocket", None):
+            return True  # une voix parle déjà : le téléchargement se fera en arrière-plan
+        self._fetch(vid)
+        ok = all(f.exists() for f in self._files(vid))
+        self._pocket_failed = not ok
+        return ok
+
     @staticmethod
-    def _files(vid: str) -> tuple[Path, Path]:
+    def _files(vid: str) -> tuple[Path, ...]:
         name = VOICES[vid][1]
+        if VOICES[vid][2] == POCKET:  # le modèle (commun aux voix Pocket) + l'état de la voix
+            d = MODELS / name
+            return (d / POCKET_FILES[0], d / "voix" / f"{VOICES[vid][3]}.npz") + tuple(d / f for f in POCKET_FILES[1:])
         if VOICES[vid][2] == KOKORO:
             return MODELS / f"{name}.onnx", MODELS / "voices-v1.0.bin"
         return MODELS / f"{name}.onnx", MODELS / f"{name}.onnx.json"
@@ -452,19 +518,30 @@ class Voice:
         """Télécharge les fichiers d'une voix (une seule fois)."""
         _, name, folder, _, shown, _, _ = VOICES[vid]
         url = (KOKORO_URL + name) if folder == KOKORO else BASE_URL + folder + name
-        onnx, cfg = self._files(vid)
+        onnx, cfg = self._files(vid)[:2]
         self.downloading = {"name": shown, "pct": 0}
         try:
-            if not cfg.exists():
+            if folder == POCKET:
+                need = [f for f in self._files(vid) if not f.exists()]
+                for i, f in enumerate(need):
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    asset = f"{VOICES[vid][3]}.npz" if f.parent.name == "voix" else f.name
+                    base = i * 100 // len(need)
+                    _download(
+                        POCKET_URL + asset,
+                        f,
+                        lambda pct, b=base: self.downloading and self.downloading.update(pct=b + pct // len(need)),
+                    )
+            elif not cfg.exists():
                 _download((KOKORO_URL + cfg.name) if folder == KOKORO else url + ".onnx.json", cfg)
-            if not onnx.exists():
+            if folder != POCKET and not onnx.exists():
                 _download(url + ".onnx", onnx, lambda pct: self.downloading and self.downloading.update(pct=pct))
         except Exception as e:
             print(f"  Téléchargement de la voix {shown} impossible : {e!r}")
             self.loaded = (voice_lang(), vid)  # on n'insiste pas
         finally:
             self.downloading = None
-        if threading.current_thread() is not threading.main_thread() and self._piper is not None:
+        if threading.current_thread() is not threading.main_thread() and (self._piper or getattr(self, "_pocket", None)):
             self.say(L_ready(shown), urgent=True)  # elle se présente dès qu'elle est prête
 
     # ------------------------------------------------------------ API
@@ -568,19 +645,38 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
+    def _render_pocket(self, text: str) -> bytes:
+        text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
+        if voice_lang() == "fr":
+            text = speakable_fr(text)
+        pcm = self._pocket.synth(text).tobytes()
+        data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _quieter(pcm, self.volume)
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(POCKET_RATE)
+            w.writeframes(data)
+        return buf.getvalue()
+
     def _wav(self, text: str, spot: bool) -> bytes:
         key = (self.loaded, self.volume, RADIO_EFFECT, text)
         if spot and key in self._spot_cache:
             return self._spot_cache[key]
-        kok = self.loaded and VOICES.get(self.loaded[1], ("",) * 3)[2] == KOKORO and getattr(self, "_kokoro", None)
-        wav = self._render_kokoro(spoken(text)) if kok else self._render_piper(spoken(text))
+        kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
+        if kind == POCKET and getattr(self, "_pocket", None):
+            wav = self._render_pocket(spoken(text))
+        elif kind == KOKORO and getattr(self, "_kokoro", None):
+            wav = self._render_kokoro(spoken(text))
+        else:
+            wav = self._render_piper(spoken(text))
         if spot:
             self._spot_cache[key] = wav
         return wav
 
     def _warm(self) -> None:
         """Prépare à l'avance les phrases du spotter : elles partent sans délai de calcul."""
-        if self._piper is None and getattr(self, "_kokoro", None) is None:
+        if self._piper is None and getattr(self, "_kokoro", None) is None and getattr(self, "_pocket", None) is None:
             return
         fr = voice_lang() == "fr"
         for t in (

@@ -42,3 +42,39 @@ def test_chiffres_et_sigles_en_lettres():
     assert pocket.words_fr("Il te reste 1 tour.") == "Il te reste un tour."
     assert pocket.words_fr("version WEC, P 3") == "version ouèc, pé trois"
     assert pocket.words_fr("L'arrière gauche") == "L'arrière gauche"
+
+
+def test_phrases_courtes_rallongees_pour_pocket():
+    import pocket
+
+    assert pocket.smooth_fr("Radio active.") == "La radio est active."
+    assert pocket.smooth_fr("Laurent, contact, dégâts légers.") == "Laurent, petit contact, quelques dégâts légers."
+    assert pocket.smooth_fr("Pour info. Personne perd une place, P11.") == "Pour info. Personne perd une place, il est onzième."
+    assert pocket.smooth_fr("Tu es en GT3.") == "Tu roules en GT3 aujourd'hui."
+    # les phrases longues ne bougent pas
+    long = "Tu es en LMP2, version WEC. Charge bien un setup fait pour la LMP2 WEC."
+    assert pocket.smooth_fr(long) == long
+    assert [pocket.ordinal_fr(n) for n in (1, 5, 9, 21)] == ["premier", "cinquième", "neuvième", "vingt-et-unième"]
+
+
+def test_pseudo_en_capitales_lu_pas_epele():
+    import pocket
+
+    assert pocket.words_fr("PAUL Personne au volant") == "Paul Personne au volant"
+    assert "èl èm" in pocket.words_fr("ELMS")
+
+
+def test_spotter_en_siwis_avec_pocket(tmp_path, monkeypatch):
+    import voice
+
+    v = voice.Voice.__new__(voice.Voice)
+    v._spot_cache, v.volume, v.loaded = {}, 1.0, ("fr", "estelle")
+    monkeypatch.setattr(voice, "voice_lang", lambda: "fr")
+    used = []
+    v._spot_voice = lambda: "siwis"
+    v._render_piper = lambda text, piper=None, speaker=None: used.append(piper) or b"s"
+    v._render_pocket = lambda text: used.append("pocket") or b"p"
+    v._pocket = object()
+    assert v._wav("À gauche !", True) == b"s"
+    assert v._wav("Box, box !", False) == b"p"
+    assert used == ["siwis", "pocket"]

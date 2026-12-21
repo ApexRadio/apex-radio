@@ -119,6 +119,47 @@ _LETTERS = dict(
 _SIGLES = {"WEC": "ouèc", "LMP": "èl èm pé", "IMSA": "imsa", "FIA": "èf i a", "GT": "gé té", "TC": "té cé", "ABS": "a bé èss"}
 
 
+# 21/12 : les phrases très courtes, en style télégraphique, sont souvent mâchées par le modèle (« Radio active » compris
+# « Rage au acteur », « Contact, dégâts légers » -> « Contact Big Elegy »). Un peu plus longues et naturelles, elles
+# passent (mesuré avec une reconnaissance vocale et l'effet radio : 67-100 % d'erreurs -> 0-22 %). Pour Pocket seulement.
+_SMOOTH = [
+    [r"radio active\.", "la radio est active."],
+    [r"radio coupée\.", "je coupe la radio."],
+    [r"reçu fort et clair\.", "je te reçois fort et clair."],
+    [r"sortie des stands dégagée\.", "la sortie des stands est dégagée."],
+    [r"contact, dégâts légers\.", "petit contact, quelques dégâts légers."],
+    [r"contact, pas de dégâts\.", "petit contact, mais pas de dégâts."],
+    [r"pas compris, répète \?", "je n'ai pas compris, tu peux répéter ?"],
+    [r"box, box !", "box, box, tu rentres !"],
+    [r"c'est libre !", "c'est libre, plus personne !"],
+    [r"tu es en ([^.,!?]{1,12})\.", r"tu roules en \1 aujourd'hui."],
+]
+_PLACE = re.compile(r"\b(gagne|perd) une place, P(\d+)\.")
+
+
+def ordinal_fr(n: int) -> str:
+    """3 -> « troisième », 1 -> « premier »."""
+    if n == 1:
+        return "premier"
+    w = number_fr(n)
+    w = w[:-1] if w.endswith("e") else w
+    w = w.removesuffix("cinq") + "cinqu" if w.endswith("cinq") else w
+    w = w.removesuffix("neuf") + "neuv" if w.endswith("neuf") else w
+    return w + "ième"
+
+
+def smooth_fr(text: str) -> str:
+    """Phrases courtes réécrites pour la voix Pocket, au début du texte ou après « Laurent, », « Pour info. »…"""
+    for pat, rep in _SMOOTH:
+
+        def sub(m: re.Match, rep=rep) -> str:
+            out = rep(m) if callable(rep) else m.expand(rep)
+            return out[0].upper() + out[1:] if m.group(0)[0].isupper() else out
+
+        text = re.sub(r"(?:(?<=^)|(?<=[.!?,] ))" + "(?i:" + pat[0] + ")" + pat[1:], sub, text)
+    return _PLACE.sub(lambda m: f"{m.group(1)} une place, il est {ordinal_fr(int(m.group(2)))}.", text)
+
+
 def words_fr(text: str) -> str:
     """Chiffres et sigles en lettres, pour la voix Pocket (« à 39 % » -> « à trente-neuf pour cent »)."""
 
@@ -134,6 +175,8 @@ def words_fr(text: str) -> str:
         w = m.group(0)
         if w in _SIGLES:
             return _SIGLES[w]
+        if len(w) >= 4 and sum(c in "AEIOUY" for c in w) >= 2:
+            return w.capitalize()  # un pseudo en capitales (« PAUL ») se lit, il ne s'épelle pas
         return " ".join(_LETTERS[c] for c in w)
 
     text = re.sub(r"\b(?:[A-Z]{2,5}|[A-Z](?= [A-Z]\b))\b", sigle, text)  # sigles en capitales, lettres seules épelées

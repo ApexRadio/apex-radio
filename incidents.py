@@ -21,6 +21,8 @@ CONFIRM = 1.0  # s : l'incident doit durer un peu (pas un simple passage sur le 
 OFF_LINE = 14.0  # m : vraiment loin de la trajectoire (les dégagements bitumés ne comptent pas sinon)
 COOLDOWN = 25.0  # s : pas deux annonces pour le même virage
 SLOW = 10.0  # m/s : voiture quasi arrêtée
+PARKED_SPD = 3.0  # m/s : au-dessus, la voiture a roulé
+PARKED_AFTER = 20.0  # s : vue tout ce temps sans jamais rouler = garée (stand, abandon)
 YELLOW_AHEAD = 0.22  # tour : un drapeau jaune n'est dit que s'il est à moins de ~1/5 de tour devant toi
 YELLOW_HOLD = 10.0  # s : un jaune n'est dit que s'il dure (les sorties courtes, l'affichage de LMU suffit ; idée d'un joueur, 28/11)
 
@@ -32,6 +34,9 @@ class Incidents:
         self.said = {}  # virage -> heure de la dernière annonce
         self.active = []  # pour la carte : [{"x","z","kind"}]
         self.say = None
+        self.moved = {}  # id voiture -> True si on l'a déjà vue rouler (une voiture garée au stand ne roule jamais)
+        self.first = {}  # id voiture -> première fois qu'on l'a vue
+        self.told = {}  # id voiture -> (x, z) où on l'a annoncée arrêtée (pas de rappel à chaque tour)
 
     def _where(self, f: float) -> str:
         c = self.beh.corner_at(f, ahead=0.015) if self.beh else None
@@ -196,6 +201,10 @@ class Incidents:
 
     def update(self, s) -> None:
         self.yellows(s)
+        key = (getattr(s, "track", ""), getattr(s, "session", ""), getattr(s, "session_code", None))
+        if not s.on_track or key != getattr(self, "_key", None):
+            self._key = key
+            self.moved, self.first, self.told = {}, {}, {}  # nouvelle séance : les numéros de voiture changent
         if not s.on_track or s.game_phase not in (5, 6) or s.in_pits or s.session == "qualif":
             self.since.clear()
             self.active = []
@@ -211,6 +220,14 @@ class Incidents:
         for c in s.cars:
             if c.get("me") or c.get("pits") or "off" not in c:
                 continue
+            cid = c["id"]
+            self.first.setdefault(cid, now)
+            if c["spd"] > PARKED_SPD:
+                self.moved[cid] = True
+            if not self.moved.get(cid) and now - self.first[cid] > PARKED_AFTER:
+                # 21/12 (AC EVO) : jamais vue rouler depuis qu'on est en piste : voiture garée au stand (ou abandon),
+                # pas un accident. Sinon : « voiture arrêtée » à chaque fois qu'on approche des stands.
+                continue
             off = c["off"]
             if off and self.beh and self.beh.map.saved:
                 d = self.beh.map.dist_to_line(c["x"], c["z"], c["f"])
@@ -221,10 +238,13 @@ class Incidents:
                 d = self.beh.map.dist_to_line(c["x"], c["z"], c["f"]) if self.beh and self.beh.map.saved else None
                 if d is None or d < ON_TRACK:
                     kind = "arrêt"
-            cid = c["id"]
             if kind is None:
                 self.since.pop(cid, None)
+                self.told.pop(cid, None)
                 continue
+            w = self.told.get(cid)
+            if w and (c["x"] - w[0]) ** 2 + (c["z"] - w[1]) ** 2 < 15**2:
+                continue  # déjà annoncée arrêtée à cet endroit : une fois suffit (elle est sur la carte)
             start, k0 = self.since.get(cid, (now, kind))
             if k0 != kind and kind == "arrêt":
                 start = now  # une sortie qui se termine à l'arrêt : on repart
@@ -246,6 +266,8 @@ class Incidents:
         if n is not None and n > MAX_CORNERS:
             return  # 13/12 : trop d'annonces (une vingtaine par course) : on attend d'être à 3 virages ou moins
         self.said[where] = self.said["*"] = now
+        if kind == "arrêt":
+            self.told[c["id"]] = (c["x"], c["z"])
         rel = self._rel(me.get("f"), c["f"])  # « dans 2 virages » plutôt que « au virage 9 »
         if kind == "arrêt":
             self.say(None, L(f"Attention, voiture arrêtée {rel} !", f"Caution, car stopped {rel}!"), urgent=True)

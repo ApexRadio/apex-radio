@@ -3,6 +3,7 @@
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
 ## 21/12/2026
+- **AC EVO : « voiture arrêtée » à chaque tour près des stands** (retour de pilotes AC EVO). AC EVO ne dit pas qui est aux stands (seulement les coordonnées). (1) `acevo` retient les cases de 6 m où TU passes quand tu es aux stands (`pit_cells`) : une voiture là est marquée `pits`. (2) `incidents` (tous les jeux) : une voiture jamais vue rouler depuis 20 s est garée, pas annoncée ; une voiture déjà annoncée arrêtée au même endroit (15 m) n'est plus rappelée à chaque tour. `tests/test_voitures_au_stand.py`. Pas testé en jeu.
 - **Plugin Stream Deck livré avec Apex** (Laurent ne savait plus où le télécharger : seulement joint à la v1.5.4). Le workflow Installateur le construit (`npm ci`, `build.mjs`, profils, `streamdeck pack`, étape `continue-on-error`), le met dans `{app}\\streamdeck\\Apex Radio Stream Deck.streamDeckPlugin` et le joint à chaque version (`ApexRadio-StreamDeck-<v>.streamDeckPlugin`). Réglages : bouton « Installer » (`/api/streamdeck` → `install_streamdeck`, ouvre le fichier ; sinon la page des versions). Construit et vérifié sous Linux (5,9 Mo, comme la 0.5.1). Pas encore passé par la CI Windows.
 
 ## 20/12/2026

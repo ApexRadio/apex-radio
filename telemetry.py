@@ -128,6 +128,7 @@ class Snapshot:
     meatball: bool = False  # drapeau noir à rond orange : voiture trop abîmée (AC EVO)
     cut_gain_ms: int = 0  # temps gagné en coupant, à rendre (AC EVO)
     limiter: bool | None = None  # limiteur de vitesse des stands (None : pas de limiteur sur cette voiture)
+    offline: bool | None = None  # séance hors ligne contre l'IA (None : le jeu ne le dit pas)
     speed: float = 0.0  # ta vitesse (m/s)
     gear: int = 0  # rapport engagé : -1 marche arrière, 0 point mort, 1, 2… (Stream Deck)
 
@@ -586,6 +587,11 @@ class LMUSource:
             if s.behind:
                 s.gap_class_behind = gap(sc, same[me + 1])
 
+        # hors ligne contre l'IA (aucun autre humain, mControl 2 = joueur distant) : mode découverte plus rapide
+        try:
+            s.offline = not any(int(getattr(d.scoring.vehScoringInfo[i], "mControl", 1)) == 2 for i in range(n))
+        except Exception:
+            s.offline = None
         # toutes les voitures pour la carte
         ahead_id = same[me - 1].mID if me is not None and me > 0 else None
         behind_id = same[me + 1].mID if me is not None and me + 1 < len(same) else None

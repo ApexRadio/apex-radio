@@ -121,6 +121,10 @@ class State:
         self.demo = False
         self.last_track = ""
         self.fuel = FuelBook()
+        import decouverte
+
+        # mode découverte : activé d'office pour une nouvelle installation, proposé une fois aux joueurs actuels
+        self.disc = decouverte.Decouverte(new_install=not self.radio.cfg.get("last_car"))
 
     def track(self) -> str:
         return self.snap.track or self.last_track
@@ -165,8 +169,21 @@ class State:
     def on_question(self, text: str) -> None:
         from strategy import Plan
 
-        raw = answer(text, self.snap, self.plan or Plan())
         import time as _t
+
+        disc_reply, prefix = (None, "")
+        try:
+            disc_reply, prefix = self.disc.heard(text)
+        except Exception:
+            traceback.print_exc()
+        if disc_reply:  # mode découverte : « qu'est-ce que tu sais faire ? », « arrête le tuto », oui / non…
+            if self.eng is not None:
+                self.eng.radio.appendleft({"t": self.snap.elapsed, "text": f"Toi : {text}", "urgent": False, "me": True, "w": _t.time()})
+                self.eng.radio.appendleft({"t": self.snap.elapsed, "text": disc_reply, "urgent": False, "w": _t.time()})
+            print(f"  [ingé] {disc_reply}")
+            self.voice.say(disc_reply, urgent=True)
+            return
+        raw = answer(text, self.snap, self.plan or Plan())
 
         lost = any(
             k in raw
@@ -185,12 +202,28 @@ class State:
             # tu as appuyé pour la faire taire, pas pour lui parler : pas de « je n'ai pas compris »
             print(f"  [ingé] (radio coupée par le pilote, « {text} » ignoré)")
             return
-        reply = phrases.dress(raw, answer=True)
+        reply = prefix + phrases.dress(raw, answer=True)
         if self.eng is not None:
             self.eng.radio.appendleft({"t": self.snap.elapsed, "text": f"Toi : {text}", "urgent": False, "me": True, "w": _t.time()})
             self.eng.radio.appendleft({"t": self.snap.elapsed, "text": reply, "urgent": False, "w": _t.time()})
         print(f"  [ingé] {reply}")
         self.voice.say(reply, urgent=True)
+
+
+def disc_tick(state, snap, plan, eng, beh, say) -> None:
+    """Mode découverte : dit l'étape suivante quand c'est calme (radio muette, pas de drapeau)."""
+    d = state.disc
+    v = state.voice
+    d.spot_seen = d.spot_seen or getattr(v, "spot_calls", 0) > 0
+    if not d.tip_seen:
+        heads = ("Prochain virage", "Au virage d'après", "Next corner", "The corner after next")
+        d.tip_seen = any(str(r.get("text", "")).startswith(heads) for r in list(eng.radio)[:8])
+    quiet = v.enabled and not v.quiet and v._q.empty() and getattr(v, "_busy", None) is None
+    ov = getattr(state, "ov", None)
+    overlays = bool(ov and any(x is True for x in (getattr(ov, "cfg", None) or {}).values()))
+    text = d.tick(snap, quiet=quiet, plan=plan, issues=bool(getattr(beh, "issues", None)), overlays=overlays)
+    if text:
+        say(None, text)
 
 
 def make_source(demo: bool):
@@ -601,6 +634,10 @@ def loop(state: State, demo: bool) -> None:
             state.snap, state.plan = snap, plan
             if snap.track:
                 state.last_track = snap.track
+            try:  # mode découverte : une fonction présentée au bon moment, au calme
+                disc_tick(state, snap, plan, eng, beh, say)
+            except Exception:
+                traceback.print_exc()
             if snap.session == "qualif" and lmu:
                 state.workshop.set_mode("Qualif")
             elif snap.session == "course" and lmu:
@@ -787,6 +824,25 @@ def make_handler(state: State):
                 body, ctype = json.dumps(data).encode(), "application/json"
                 self.send_response(200)
                 self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            try:  # mode découverte : pages ouvertes
+                pg = self.path.split("?")[0].rstrip("/")
+                name = (
+                    "debrief"
+                    if pg.startswith("/debrief")
+                    else {"/compare": "compare", "/relais": "relais", "/tel": "tel", "/phone": "tel", "/api/setup": "atelier"}.get(pg)
+                )
+                if name:
+                    state.disc.page(name)
+            except Exception:
+                pass
+            if self.path.split("?")[0] == "/api/decouverte":
+                body = json.dumps(state.disc.info()).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
@@ -1127,6 +1183,15 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+            elif self.path == "/api/decouverte":  # mode découverte : on / off / recommencer (Réglages, carte Découvertes)
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}")
+                d = state.disc
+                if req.get("reset"):
+                    d.heard("recommence le tuto")
+                elif "on" in req:
+                    d.on, d.offer = bool(req["on"]), "done"
+                    d.save()
             elif self.path == "/api/coaching":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))

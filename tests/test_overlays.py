@@ -184,3 +184,12 @@ def test_pneus_suspensions():
     t = overlays.tyres(NS(tyre_temp=[80] * 4, susp_dmg=[0.0, 0.223, None, 1.4]))
     assert t["susp"] == [0.0, 0.22, None, 1.0]
     assert overlays.tyres(NS(tyre_temp=[80] * 4))["susp"] is None  # jeu sans l'info : pas de ressorts
+
+
+def test_suspensions_passent_par_le_bloc_degats():
+    """21/12 (Laurent) : pas de ressorts en jeu, les suspensions ne sont pas dans « snap » (asdict)."""
+    import inspect
+
+    import app
+
+    assert "susp_dmg=(d.get(\"damage\") or {}).get(\"susp\")" in inspect.getsource(app)

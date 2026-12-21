@@ -1492,10 +1492,10 @@
    "texte": "Funkcheck, hörst du mich hier?"
   },
   {
-   "fr": "Je télécharge la voix de {0}, {1} prend la radio dans une minute.",
-   "en": "Downloading {0}'s voice, it'll take over the radio in a minute.",
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
    "ou": "app.py:1350",
-   "texte": "Ich lade die Stimme von {0} herunter, {1} übernimmt in einer Minute den Funk."
+   "texte": "Ich lade die Stimme von {1} herunter, {2} übernimmt den Funk in einer Minute."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",

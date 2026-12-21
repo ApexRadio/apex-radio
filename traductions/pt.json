@@ -1492,10 +1492,10 @@
    "texte": "Teste de rádio, está me ouvindo aqui?"
   },
   {
-   "fr": "Je télécharge la voix de {0}, {1} prend la radio dans une minute.",
-   "en": "Downloading {0}'s voice, it'll take over the radio in a minute.",
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
    "ou": "app.py:1350",
-   "texte": "Baixando a voz de {0}, {1} assume o rádio em um minuto."
+   "texte": "Estou a descarregar a voz de {1}, {2} assume o rádio dentro de um minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",

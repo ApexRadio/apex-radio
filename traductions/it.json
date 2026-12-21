@@ -1492,10 +1492,10 @@
    "texte": "Prova radio, mi senti qui?"
   },
   {
-   "fr": "Je télécharge la voix de {0}, {1} prend la radio dans une minute.",
-   "en": "Downloading {0}'s voice, it'll take over the radio in a minute.",
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
    "ou": "app.py:1350",
-   "texte": "Scarico la voce di {0}, {1} prende la radio tra un minuto."
+   "texte": "Scarico la voce di {1}, {2} prende la radio tra un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",

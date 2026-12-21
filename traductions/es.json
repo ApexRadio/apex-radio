@@ -1602,37 +1602,37 @@
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1034",
+   "ou": "app.py:1040",
    "texte": "Prueba de radio, así suena."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1041",
+   "ou": "app.py:1047",
    "texte": "Prueba de radio, nivel de volumen."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1046",
+   "ou": "app.py:1052",
    "texte": "/api/lmu/key"
   },
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1156",
+   "ou": "app.py:1162",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1176",
+   "ou": "app.py:1182",
    "texte": "Recibido, {0}."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1191",
+   "ou": "app.py:1197",
    "texte": "✅ Apex Radio está vinculado a este canal: los tiempos, setups y resúmenes que comparta el equipo llegarán aquí."
   },
   {
@@ -1644,26 +1644,20 @@
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1258",
+   "ou": "app.py:1264",
    "texte": "Setup restaurado a la versión {0}. Recárgalo en el garaje."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1293",
+   "ou": "app.py:1299",
    "texte": "Guardado en {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1300",
+   "ou": "app.py:1306",
    "texte": "Setup {0} actualizado, versión {1}. Recárgalo en el garaje, rehago el análisis."
-  },
-  {
-   "fr": "Radio check, tu m'entends ici ?",
-   "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1328",
-   "texte": "Prueba de radio, ¿me oyes aquí?"
   },
   {
    "fr": "Radio active.",
@@ -1672,15 +1666,21 @@
    "texte": "Radio activada."
   },
   {
+   "fr": "Radio check, tu m'entends ici ?",
+   "en": "Radio check, can you hear me here?",
+   "ou": "app.py:1334",
+   "texte": "Prueba de radio, ¿me oyes aquí?"
+  },
+  {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1348",
+   "ou": "app.py:1354",
    "texte": "Descargo la voz de {1}, {2} toma la radio en un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1355",
+   "ou": "app.py:1361",
    "texte": "Prueba de radio. ¿Me recibes? Estamos listos para correr."
   },
   {
@@ -1710,85 +1710,85 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1731",
+   "ou": "app.py:1737",
    "texte": "Esta carpeta no contiene setups de LMU."
   },
   {
    "fr": "{0} de {1} à {2}, pour {3}",
    "en": "{0} from {1} to {2}, for {3}",
-   "ou": "app.py:301",
+   "ou": "app.py:307",
    "texte": "{0} de {1} a {2}, para {3}"
   },
   {
    "fr": "Pour le setup, je te propose : ",
    "en": "For the setup, I suggest: ",
-   "ou": "app.py:308",
+   "ou": "app.py:314",
    "texte": "Para el setup, te propongo: "
   },
   {
    "fr": ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
    "en": ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-   "ou": "app.py:310",
+   "ou": "app.py:316",
    "texte": ". Está marcado en el taller de setup: haz clic en Crear y vuelve a cargar el setup en el garaje."
   },
   {
    "fr": "J'ai noté des choses à améliorer, mais les réglages qui les corrigent sont déjà au bout de leur plage sur ce setup. Rien de nouveau à changer pour l'instant.",
    "en": "I noted things to improve, but the settings that fix them are already at the end of their range on this setup. Nothing new to change for now.",
-   "ou": "app.py:316",
+   "ou": "app.py:322",
    "texte": "He anotado cosas a mejorar, pero los reglajes que las corrigen ya están al límite en este setup. Nada nuevo que cambiar por ahora."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:373",
+   "ou": "app.py:379",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:428",
+   "ou": "app.py:434",
    "texte": "Tu setup {0} está hecho para el {1}, y vas en el {2}. Sin problema: es el mismo coche, convierto la copia APEX para tu versión."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:439",
+   "ou": "app.py:445",
    "texte": "Cuidado, tu setup {0} está hecho para el {1}, pero vas en el {2}. Mejor carga un setup hecho para este coche."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:608",
+   "ou": "app.py:614",
    "texte": "Cuidado, tienes cargado el setup de clasificación para la carrera. Si quieres el de carrera, cámbialo en el garaje antes de la salida."
   },
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:907",
+   "ou": "app.py:913",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:926",
+   "ou": "app.py:932",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:930",
+   "ou": "app.py:936",
    "texte": "Todavía nada que repetir."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:938",
+   "ou": "app.py:944",
    "texte": "Radio en español."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:966",
+   "ou": "app.py:972",
    "texte": "/api/laps/export"
   },
   {
@@ -9026,6 +9026,12 @@
    "en": "Quiet mode",
    "ou": "ui/index.html:1297",
    "texte": "Modo silencio"
+  },
+  {
+   "fr": "Cacher / montrer les overlays",
+   "en": "Hide / show the overlays",
+   "ou": "ui/index.html:1297",
+   "texte": "Ocultar / mostrar los overlays"
   },
   {
    "fr": "Choisir",

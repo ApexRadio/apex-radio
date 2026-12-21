@@ -399,10 +399,11 @@ class PitCrew:
             print(f"  Menu stand : lecture impossible ({e.__class__.__name__}){', nouvel essai dans 30 s' if not self.dumped else ''}")
 
     def update(self, s, p) -> None:
-        if getattr(s, "game", "lmu") != "lmu":  # menu des stands : seulement Le Mans Ultimate pour l'instant
+        if getattr(s, "game", "lmu") not in ("lmu", "iracing"):  # menu des stands : LMU et iRacing (ordres du SDK)
             return
-        self._calibrate(s)
-        if not self.dumped and s.on_track and not self.demo and time.time() >= getattr(self, "dump_at", 0):
+        if s.game == "lmu":
+            self._calibrate(s)
+        if s.game == "lmu" and not self.dumped and s.on_track and not self.demo and time.time() >= getattr(self, "dump_at", 0):
             self.dumped = True
             threading.Thread(target=self._dump, daemon=True).start()
         # entrée dans la voie des stands en course : on réajuste le menu pour un arrêt MAINTENANT (essence, énergie),
@@ -522,7 +523,7 @@ class PitCrew:
         )
 
     def prepare(self, s, p, asked: bool = False, mark_done: bool = True) -> None:
-        if self.busy or s is None or getattr(s, "game", "lmu") != "lmu":
+        if self.busy or s is None or getattr(s, "game", "lmu") not in ("lmu", "iracing"):
             return
         if getattr(s, "done", False) or (getattr(s, "session", "") == "course" and getattr(s, "game_phase", 0) == 8):
             return  # course finie : plus d'arrêt (13/12 : « je n'arrive pas à régler le menu » après le damier)
@@ -564,6 +565,10 @@ class PitCrew:
                 fuel_total = litres
                 energy_total = min(1.0, litres * s.energy / s.fuel) if s.energy and s.fuel and s.fuel > 0.5 else None
         self.busy = True
+        if getattr(s, "game", "lmu") == "iracing" and not self.demo:
+            add = None if fuel_total is None else max(0.0, fuel_total - (s.fuel or 0.0))
+            threading.Thread(target=self._run_iracing, args=(add, tyres), daemon=True).start()
+            return
         threading.Thread(
             target=self._run,
             args=(
@@ -580,6 +585,29 @@ class PitCrew:
             ),
             daemon=True,
         ).start()
+
+    def _run_iracing(self, fuel_add, tyres) -> None:
+        """iRacing : ordres de stand du SDK (comme #fuel / #lf dans le chat). Pas de réparation rapide
+        automatique : elles sont comptées, le pilote décide lui-même."""
+        try:
+            import iracing
+
+            done = iracing.set_pit(fuel_add, tyres)
+            if done:
+                self.status = L("✓ Réglé : ", "✓ Set: ") + ", ".join(done)
+                self._say(L("Stand réglé : ", "Pit stop set: ") + ", ".join(done) + ".")
+                print(f"  iRacing, ordres de stand : {done}")
+        except Exception as e:
+            self.status = L(f"⚠ Impossible de régler l'arrêt ({e.__class__.__name__})", f"⚠ Couldn't set the stop ({e.__class__.__name__})")
+            print(f"  iRacing, ordres de stand : erreur {e!r}")
+            self._say(
+                L(
+                    "Je n'arrive pas à régler l'arrêt dans iRacing, fais-le à la main cette fois.",
+                    "I can't set the stop in iRacing, do it manually this time.",
+                )
+            )
+        finally:
+            self.busy = False
 
     def _run(self, fuel_total, energy_total, energy_now, tyres, compound, repair, ratio=None) -> None:
         try:

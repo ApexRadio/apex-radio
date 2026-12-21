@@ -75,6 +75,8 @@ PHRASES = {
         "les freins",
         "mon meilleur tour",
         "mes temps",
+        "combien de tours",
+        "il reste combien de tours",
         "qui est devant",
         "qui est derrière",
     ],

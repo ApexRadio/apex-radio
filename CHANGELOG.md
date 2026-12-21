@@ -1,6 +1,12 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.7
+- 🇫🇷 **iRacing (bêta)** : spotter donné par le jeu (avec « deux à gauche / à droite »), neutralisations et voiture de sécurité, limite de vitesse des stands, arrêt réglé à la voix (essence, pneus), lancement d'iRacing. Pas encore essayé en jeu sur cette version.
+- 🇬🇧 **iRacing (beta)**: game spotter (incl. "two left / right"), cautions and pace car, pit speed limit, pit stop set by voice (fuel, tyres), iRacing launcher.
+- 🇫🇷 **AC EVO** : voitures garées aux stands plus annoncées « arrêtées » ; plus de « tour invalidé » sur la grille avant le départ ; « combien de tours » compris même mal entendu.
+- 🇬🇧 **AC EVO**: cars parked in the pits no longer called "stopped"; no "lap invalidated" on the grid; "how many laps" understood even misheard.
+- 🇫🇷 **Réglages plus lisibles** : menus déroulants et parties repliables bien visibles, micro à côté de la sortie du son, ancienne ligne « Overlay OBS » retirée (les adresses sont dans Overlays → Dans OBS).
+- 🇬🇧 **Clearer settings**: visible drop-down menus and folding sections, mic next to the sound output, old "OBS overlay" row removed (addresses are in Overlays → In OBS).
 - 🇫🇷 **Assetto Corsa (2014)** : nouveau jeu, proposé par **AtYpik** (`ac1.py`, application dans le jeu `ac1_app/ApexRadioAC1`, `Installer-app-AC1.bat`, voir README-AC1.md).
 - 🇬🇧 **Assetto Corsa (2014)**: new game, contributed by **AtYpik** (in-game app for spotter and gaps, see README-AC1.md).
 - 🇫🇷 **Relais en équipe** : relais de l'équipier comptés en mode équipier, plus de double compte au changement de pilote, recalage sur le pilote vu au volant.

@@ -37,6 +37,10 @@ def game_of(track: str) -> str:
         if track.endswith("(ACC)")
         else "rf2"
         if track.endswith("(rF2)")
+        else "ac1"
+        if track.endswith("(AC1)")
+        else "iracing"
+        if track.endswith("(iRacing)")
         else "lmu"
     )
 
@@ -772,7 +776,7 @@ document.addEventListener("click", async e => {
         f"<p><label class='muted' for='recgame'>{L('Jeu', 'Game')} </label>"
         f"<select id='recgame' style='font:inherit;padding:4px 8px;border-radius:8px;background:var(--panel);color:inherit;border:1px solid var(--line)'>"
         f"<option value='all'>{L('Tous les jeux', 'All games')}</option><option value='lmu'>Le Mans Ultimate</option>"
-        f"<option value='acevo'>Assetto Corsa EVO</option><option value='ams2'>Automobilista 2</option><option value='r3e'>RaceRoom</option><option value='acc'>ACC</option><option value='rf2'>rFactor 2</option></select></p>"
+        f"<option value='acevo'>Assetto Corsa EVO</option><option value='ams2'>Automobilista 2</option><option value='r3e'>RaceRoom</option><option value='acc'>ACC</option><option value='rf2'>rFactor 2</option><option value='ac1'>Assetto Corsa</option><option value='iracing'>iRacing</option></select></p>"
         f"<p class='muted' id='recnone' hidden>{L('Pas encore de record sur ce jeu.', 'No record on this game yet.')}</p>"
     )
     body = (

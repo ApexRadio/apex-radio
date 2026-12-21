@@ -366,11 +366,12 @@ def beep_pcm(side: str, sr: int = 44100, vol: float = 0.35):
     if side == "clear":
         mono = np.concatenate([tone(660, 0.09), np.zeros(int(sr * 0.02), dtype="float32"), tone(520, 0.12)]) * 0.6
         return np.stack([mono, mono], axis=1)
-    n = 3 if side == "both" else 2
-    mono = np.concatenate([x for _ in range(n) for x in (tone(1000 if side != "both" else 1250, 0.07), gap)])
+    base = side.rstrip("2")  # iRacing : « left2 » / « right2 » = deux voitures du même côté → 3 bips de ce côté
+    n = 3 if base == "both" or side.endswith("2") else 2
+    mono = np.concatenate([x for _ in range(n) for x in (tone(1000 if base != "both" else 1250, 0.07), gap)])
     zero = np.zeros_like(mono)
-    left = mono if side in {"left", "both"} else zero
-    right = mono if side in {"right", "both"} else zero
+    left = mono if base in {"left", "both"} else zero
+    right = mono if base in {"right", "both"} else zero
     return np.stack([left, right], axis=1)
 
 

@@ -36,6 +36,17 @@ def set_coach(on) -> None:
     COACH = bool(on)
 
 
+# AC1: settings are game units, not clicks; avoid numeric advice for disabled assists.
+AC1_MODE = False
+NO_TC = False
+TIPS_NO_AIDS = {
+    ("survirage", "sortie"): (
+        "assouplis la barre antiroulis arrière, ou sois plus progressif à l'accélération",
+        "soften the rear anti-roll bar, or be smoother on the throttle",
+    ),
+    ("patinage", ""): ("sois plus progressif à l'accélération", "be smoother on the throttle"),
+}
+
 COACH_RACE = True  # « tu perds du temps au virage X » aussi en course (réglage : certains pilotes préfèrent pas)
 
 
@@ -178,6 +189,8 @@ def _var(key: str, opts: list) -> str:
 
 
 def _tip(k: str, w: str) -> str:
+    if NO_TC and (k, w) in TIPS_NO_AIDS:
+        return L(*TIPS_NO_AIDS[(k, w)])
     return L(TIPS[(k, w)], TIPS_EN[(k, w)])
 
 
@@ -451,6 +464,9 @@ class Behavior:
     def feed(self, m: dict | None) -> None:
         if not m:
             return
+        global AC1_MODE, NO_TC
+        AC1_MODE = m.get("game") == "ac1"
+        NO_TC = AC1_MODE and not m.get("tc")
         with self.lock:
             if self._lap is None:
                 self._lap = m["lap"]
@@ -557,7 +573,9 @@ class Behavior:
     def _controls(self, m: dict) -> None:
         """Repère quand tu changes un réglage dans la voiture (freins, TC, ABS, barres) et repart de zéro sur ce point."""
         now = time.monotonic()
-        if m.get("pits") or m.get("speed", 0) < 20:
+        # AC1 : les réglages ne sont pas remis à zéro au garage, et la voie des stands est déjà exclue (« pits ») : on suit
+        # les changements dès ~18 km/h au lieu de 72 km/h (sinon un réglage fait en roulant doucement n'est jamais annoncé)
+        if m.get("pits") or m.get("speed", 0) < (5 if AC1_MODE else 20):
             self.ctrl_pending.clear()  # au garage / au stand LMU remet des valeurs à zéro : on ignore
             self.ctrl_rebase = now + 12  # et en ressortant, les valeurs du setup chargé deviennent la référence
             return
@@ -567,7 +585,9 @@ class Behavior:
                 self.bias_start = self.bias_front
         for k in ("bias", "tc", "abs", "tcslip", "tccut", "map"):
             v = m.get(k)
-            if v is None or (v == 0 and k in ("bias", "tc", "abs")) or (k == "bias" and not 0.2 < v < 0.8):
+            # AC1 : un 0 n'est pas une absence de valeur quand on a déjà vu un réglage non nul (= TC / ABS mis sur « off »)
+            off = AC1_MODE and k in ("tc", "abs") and bool(self.ctrl.get(k))
+            if v is None or (v == 0 and k in ("bias", "tc", "abs") and not off) or (k == "bias" and not 0.2 < v < 0.8):
                 continue
             v = round(v, 4) if isinstance(v, float) else v
             if self.ctrl_track != self.map.track:
@@ -578,6 +598,8 @@ class Behavior:
             if old is None or now < getattr(self, "ctrl_rebase", 0):
                 # 1re valeur, ou sortie de garage / de stand : nouveau setup chargé, ce n'est pas le pilote qui a
                 # touché aux réglages (02/12 : 4 annonces « TC / ABS / répartition passés sur… » en sortant du garage)
+                if AC1_MODE and old is not None and v != old:
+                    print(f"  AC1 réglage {k} : {old} -> {v} absorbé sans annonce (stand ou vitesse trop basse juste avant)")
                 self.ctrl[k] = v
                 self.ctrl_pending.pop(k, None)
                 continue
@@ -598,19 +620,25 @@ class Behavior:
                 self.ctrl_said = getattr(self, "ctrl_said", {})
                 # la carto moteur : le pilote sait ce qu'il vient de faire, et LMU la remonte parfois avec du retard
                 # (annonce « passée sur 6 » plusieurs tours après, 29/11) : on la note sans la dire
-                if self.say and k != "map" and now - last > 120:
+                speak = bool(self.say) and k != "map" and now - last > (0 if AC1_MODE else 120)  # AC1 : chaque réglage est annoncé
+                if AC1_MODE:
+                    print(f"  AC1 réglage {k} : {old} -> {v} ({'annoncé' if speak else 'non annoncé'})")
+                if speak:
                     self.ctrl_said[k] = now
-                    if k == "bias":
-                        val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))
+                    if AC1_MODE and k in ("tc", "abs"):  # AC1 : valeur en unités du jeu, pas en crans -> on ne la lit pas
+                        self.say(None, L(f"{CTRL_NAME[k]} modifié, je réévalue.", f"{CTRL_NAME_EN[k]} changed, re-evaluating."))
                     else:
-                        val = L(f"sur {v}", f"{v}")
-                    self.say(
-                        None,
-                        L(
-                            f"{CTRL_NAME[k]} {'passée' if k in ('bias', 'map') else 'passé'} {val}, je réévalue.",
-                            f"{CTRL_NAME_EN[k]} now {val}, re-evaluating.",
-                        ),
-                    )
+                        if k == "bias":
+                            val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))
+                        else:
+                            val = L(f"sur {v}", f"{v}")
+                        self.say(
+                            None,
+                            L(
+                                f"{CTRL_NAME[k]} {'passée' if k in ('bias', 'map') else 'passé'} {val}, je réévalue.",
+                                f"{CTRL_NAME_EN[k]} now {val}, re-evaluating.",
+                            ),
+                        )
 
     def _reset_linked(self, k: str) -> None:
         links = LINKED.get(k, set())
@@ -940,6 +968,8 @@ class Behavior:
                 else L("avance un peu la répartition de freinage", "move the brake bias forward a little")
             )
         if (k, w) == ("survirage", "sortie"):
+            if NO_TC:
+                return L("dose l'accélération en sortie", "be smoother on exit")
             return L(
                 "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
                 "one more click of traction control, and be smoother on exit",

@@ -7,7 +7,7 @@ Créateur : Laurent (pseudo lolotuner), francophone : **réponds-lui en françai
 ## Le projet
 - Python. Lecture de LMU par la mémoire partagée (`vendor/pyLMUSharedMemory`) et l'API REST de LMU (`localhost:6397`,
   ex. `POST /rest/garage/PitMenu/loadPitMenu` pour régler le menu des stands, `GET /rest/garage/summary` pour le setup chargé).
-- Voix Piper au choix (`voice.py`, `VOICES`) : FR Jessica/Pierre (upmc), Siwis ; EN LJ, Kristin, John, Northern.
+- Voix Piper au choix (`voice.py`, `VOICES`) : FR Estelle/Paul (Pocket TTS de Kyutai, `pocket.py`, fichiers sur la version `voix-pocket-1`), Siwis ; Jessica/Pierre (upmc) retirées le 21/12 (licence douteuse) ; EN LJ, Kristin, John, Northern.
   Seulement des licences sans restriction commerciale (pas Ryan/HFC : NC ; pas Tom : AGPL). Reconnaissance faster-whisper,
   tableau de bord HTTP sur le port 8765 (`ui/index.html`, vue téléphone `ui/tel.html` sur `/tel`).
 - Bilingue : `i18n.py` (`L("fr", "en")`), langue dans `config.json`.

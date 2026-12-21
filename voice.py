@@ -43,11 +43,9 @@ POCKET_URL = "https://github.com/ApexRadio/apex-radio/releases/download/voix-poc
 POCKET_FILES = ("flow_main_int8.onnx", "flow_net_int8.onnx", "mimi_decoder.onnx", "text_embed.npy", "tokenizer.json")
 POCKET_RATE = 24000
 VOICES = {
-    # 21/12 : Estelle et Paul remplacent Jessica et Pierre (voix plus naturelles), ceux-ci restent au choix
+    # 21/12 : Estelle et Paul remplacent Jessica et Pierre (enregistrements upmc à la licence douteuse, retirés du choix)
     "estelle": ("fr", POCKET_MODEL, POCKET, "estelle", "Estelle", True, 170),  # Pocket TTS ; voix : enregistrement CC0
     "paul": ("fr", POCKET_MODEL, POCKET, "paul", "Paul", False, 170),  # Pocket TTS ; voix : VCTK p259, CC BY 4.0
-    "jessica": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 0, "Jessica", True, 77),  # CC BY-SA 4.0 (MaryTTS upmc)
-    "pierre": ("fr", "fr_FR-upmc-medium", "fr/fr_FR/upmc/medium/", 1, "Pierre", False, 77),  # même fichier que Jessica
     "siwis": ("fr", "fr_FR-siwis-medium", "fr/fr_FR/siwis/medium/", 0, "Siwis", True, 63),  # CC BY 4.0 (SIWIS, Univ. Édimbourg)
     "lj": ("en", "en_US-ljspeech-high", "en/en_US/ljspeech/high/", 0, "LJ", True, 114),  # domaine public (LJ Speech)
     "kristin": ("en", "en_US-kristin-medium", "en/en_US/kristin/medium/", 0, "Kristin", True, 64),  # domaine public (LibriVox)
@@ -126,19 +124,15 @@ def catalog(lang: str | None = None) -> list[dict]:
     ]
 
 
-OLD_FR = {"jessica": "estelle", "pierre": "paul"}  # 21/12 : nouvelles voix françaises
+OLD_FR = {"jessica": ("estelle", "Jessica"), "pierre": ("paul", "Pierre")}  # 21/12 : voix retirées -> remplaçantes
 
 
-def migrate_choice(choice: dict) -> str | None:
-    """Jessica -> Estelle, Pierre -> Paul, une seule fois (config.json garde « voice_migrated »). Renvoie le nom de
-    la nouvelle voix (pour la présenter), ou None."""
-    if choice.get("_migrated"):
-        return None
-    choice["_migrated"] = True
+def migrate_choice(choice: dict) -> tuple[str, str] | None:
+    """Jessica -> Estelle, Pierre -> Paul (voix retirées). Renvoie (ancien nom, nouveau nom) pour l'annoncer, ou None."""
     old = choice.get("fr")
     if old in OLD_FR:
-        choice["fr"] = OLD_FR[old]
-        return VOICES[OLD_FR[old]][4]
+        choice["fr"] = OLD_FR[old][0]
+        return OLD_FR[old][1], VOICES[OLD_FR[old][0]][4]
     return None
 
 
@@ -425,8 +419,8 @@ class Voice:
             _, name, folder, speaker, shown, _, _ = VOICES[vid]
             onnx, cfg = self._files(vid)[:2]
             if folder == POCKET and not self._pocket_ok(vid):
-                # modèle Pocket introuvable ou illisible : l'ancienne voix (Piper) en attendant, sans changer le choix
-                vid = {v: k for k, v in OLD_FR.items()}.get(vid, DEFAULT["en"])
+                # modèle Pocket introuvable ou illisible : Siwis (Piper) en attendant, sans changer le choix
+                vid = "siwis" if VOICES[vid][0] == "fr" else DEFAULT["en"]
                 _, name, folder, speaker, shown, _, _ = VOICES[vid]
                 onnx, cfg = self._files(vid)[:2]
             if folder == POCKET:

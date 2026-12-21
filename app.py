@@ -102,19 +102,15 @@ class State:
         share.CFG = self.radio.cfg  # webhook de l'équipe (⚙️ Discord)
         i18n.set_lang(self.radio.cfg.get("lang") or system_lang())  # avant la voix : elle charge le modèle de la bonne langue
         voices.CHOICE.update(self.radio.cfg.get("voices") or {})  # voix choisie pour chaque langue
-        old_fr = voices.CHOICE.get("fr")
-        new_fr = voices.migrate_choice(voices.CHOICE)  # 21/12 : Jessica -> Estelle, Pierre -> Paul (une fois)
-        if "_migrated" not in (self.radio.cfg.get("voices") or {}):
+        moved = voices.migrate_choice(voices.CHOICE)  # 21/12 : Jessica -> Estelle, Pierre -> Paul (voix retirées)
+        if moved:
             self.radio.cfg["voices"] = dict(voices.CHOICE)
             save_config(self.radio.cfg)
         self.voice = Voice()
-        if new_fr and voices.voice_lang() == "fr":
-            gone = voices.VOICES[old_fr][4]
-            print(f"  Voix : {new_fr} remplace {gone} (on peut revenir à {gone} dans le menu Voix)")
-            self.voice.say(
-                f"Nouvelle voix d'ingénieur : {new_fr} remplace {gone}. Tu peux revenir à {gone} dans le menu Voix.",
-                urgent=True,
-            )
+        if moved and voices.voice_lang() == "fr":
+            gone, new = moved
+            print(f"  Voix : {new} remplace {gone}")
+            self.voice.say(f"Nouvelle voix d'ingénieur : {new} remplace {gone}. Bonne course !", urgent=True)
         self.radio.on_press = self.voice.hush
         self.radio.on_hold = self.voice.set_hold
         self.radio.on_warn = lambda t: self.voice.say(t)

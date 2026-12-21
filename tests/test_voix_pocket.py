@@ -11,13 +11,12 @@ def test_texte_prepare_comme_pocket_tts():
     assert pocket.prepare("Victoire !")[0] == "Victoire !"
 
 
-def test_migration_une_seule_fois():
+def test_migration_des_voix_retirees():
     c = {"fr": "jessica", "en": "lj"}
-    assert voice.migrate_choice(c) == "Estelle" and c["fr"] == "estelle"
-    c["fr"] = "jessica"  # le pilote revient à Jessica : on ne le force plus
-    assert voice.migrate_choice(c) is None and c["fr"] == "jessica"
+    assert voice.migrate_choice(c) == ("Jessica", "Estelle") and c["fr"] == "estelle"
+    assert voice.migrate_choice(c) is None  # déjà fait
     c = {"fr": "pierre"}
-    assert voice.migrate_choice(c) == "Paul" and c["fr"] == "paul"
+    assert voice.migrate_choice(c) == ("Pierre", "Paul") and c["fr"] == "paul"
     c = {"fr": "siwis"}
     assert voice.migrate_choice(c) is None and c["fr"] == "siwis"
 
@@ -28,4 +27,4 @@ def test_fichiers_pocket():
     assert f[0].parent == voice.Voice._files("estelle")[0].parent  # un seul modèle pour les deux voix
     assert voice.DEFAULT["fr"] == "estelle"
     ids = {v["id"] for v in voice.catalog("fr")}
-    assert {"estelle", "paul", "jessica", "pierre"} <= ids
+    assert {"estelle", "paul", "siwis"} <= ids and not {"jessica", "pierre"} & ids

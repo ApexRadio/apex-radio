@@ -1,5 +1,27 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.7
+- 🇫🇷 **iRacing (bêta)** : spotter donné par le jeu (avec « deux à gauche / à droite »), neutralisations et voiture de sécurité, limite de vitesse des stands, arrêt réglé à la voix (essence, pneus), lancement d'iRacing. Pas encore essayé en jeu sur cette version.
+- 🇬🇧 **iRacing (beta)**: game spotter (incl. "two left / right"), cautions and pace car, pit speed limit, pit stop set by voice (fuel, tyres), iRacing launcher.
+- 🇫🇷 **AC EVO** : voitures garées aux stands plus annoncées « arrêtées » ; plus de « tour invalidé » sur la grille avant le départ ; « combien de tours » compris même mal entendu.
+- 🇬🇧 **AC EVO**: cars parked in the pits no longer called "stopped"; no "lap invalidated" on the grid; "how many laps" understood even misheard.
+- 🇫🇷 **Réglages plus lisibles** : menus déroulants et parties repliables bien visibles, micro à côté de la sortie du son, ancienne ligne « Overlay OBS » retirée (les adresses sont dans Overlays → Dans OBS).
+- 🇬🇧 **Clearer settings**: visible drop-down menus and folding sections, mic next to the sound output, old "OBS overlay" row removed (addresses are in Overlays → In OBS).
+- 🇫🇷 **Assetto Corsa (2014)** : nouveau jeu, proposé par **AtYpik** (`ac1.py`, application dans le jeu `ac1_app/ApexRadioAC1`, `Installer-app-AC1.bat`, voir README-AC1.md).
+- 🇬🇧 **Assetto Corsa (2014)**: new game, contributed by **AtYpik** (in-game app for spotter and gaps, see README-AC1.md).
+- 🇫🇷 **Relais en équipe** : relais de l'équipier comptés en mode équipier, plus de double compte au changement de pilote, recalage sur le pilote vu au volant.
+- 🇬🇧 **Team stints**: teammate's stints counted, no double count at driver change, re-sync on the driver seen in the car.
+- 🇫🇷 **Dégâts** : zones touchées et état en % à la radio, schéma au tableau de bord (aussi l'équipier) et autour des pneus dans l'overlay.
+- 🇬🇧 **Damage**: hit zones and condition in % on the radio, diagram on the dashboard (teammate too) and around the tyres in the overlay.
+- 🇫🇷 **Overlays** : temps restant et tour dans le Delta, relatif selon les temps de passage du tour de référence.
+- 🇬🇧 **Overlays**: time left and lap in Delta, relative based on reference split times.
+- 🇫🇷 **Plugin Stream Deck** livré avec Apex (Réglages → Installer) et joint à chaque version.
+- 🇬🇧 **Stream Deck plugin** shipped with Apex (Settings → Install) and attached to every release.
+- 🇫🇷 **Voix plus légère** (moins de chutes d'images/s), **questions pneus** (4 températures, 4 usures), **moins de bavardage** (catégorie plus rapide derrière, stands de l'équipier).
+- 🇬🇧 **Lighter voice** (fewer FPS drops), **tyre questions** (4 temps, 4 wear values), **less chatter**.
+- 🇫🇷 **Corrections** : plein au dernier arrêt quand un plein suffit, arrêts du débrief hors ligne et tours sans temps gardés, TC Cut / TC Slip repris par l'atelier setup, débrief tous les 10 tours, page Comparer traduite.
+- 🇬🇧 **Fixes**: full tank at the last stop, offline debrief stops and untimed laps, TC Cut / Slip in the setup workshop, Compare page translated.
+
 ## 1.5.6
 - 🇫🇷 **3 nouveaux jeux** : RaceRoom (`raceroom.py`), ACC (`acc.py`, classement par l'API broadcasting) et rFactor 2 (`rf2.py`, module de The Iron Wolf compilé dans l'installateur et installé tout seul).
 - 🇬🇧 **3 new games**: RaceRoom, ACC (standings through the broadcasting API) and rFactor 2 (The Iron Wolf's plugin, built by the installer and set up automatically).

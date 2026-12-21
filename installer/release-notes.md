@@ -2,34 +2,38 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.6
+## 🆕 1.5.7
 🇫🇷
-- **3 nouveaux jeux** : RaceRoom, Assetto Corsa Competizione (classement complet avec les noms des pilotes) et rFactor 2 (Apex installe tout seul ce qu'il faut dans le jeu).
-- **Spotter** : au choix la voix ou des bips (Réglages → Annonces). Il dit aussi « libre » une seule fois quand plusieurs voitures passent, et plus après un dépassement rapide.
-- **Overlays** : nouveau look, nouveau bloc Inputs avec, en pointillés, les courbes du pilote avec qui tu te compares. Carte avec les secteurs et le secteur sous drapeau jaune. Radar avec le sens des voitures sur AMS2 et des flèches sur AC EVO. Adresses prêtes à coller dans OBS.
-- **Débrief : section Pneus** : usure, températures, pressions et freins de chaque roue, tour par tour, et l'usure par tour de chaque relais.
-- **Conseils de pilotage** dits juste avant le virage concerné (« Prochain virage : … »), en essais, avec des phrases plus variées.
-- **« Je perds l'avant / l'arrière », « tu vois du sous-virage ? »** : Apex te dit si ça vient du pilotage ou du réglage, avec ce qu'il a mesuré, et quoi faire.
-- **Relais** : préparation en 3 étapes, indisponibilités des pilotes en cliquant sur une grille, heure de départ en UTC (Race Control) convertie toute seule.
-- **Atelier setup** : enregistre les conseils dans un autre fichier, et garde de côté ceux que tu n'appliques pas pour les tester plus tard.
-- **Volume** : la radio peut descendre beaucoup plus bas (oreilles sensibles).
-- **Mieux compris à la voix** (par exemple « essence » n'est plus pris pour « défense »). Crevaison annoncée une seule fois par roue. Comparer : un tour importé s'affiche bien à côté du tien.
-- 🗺️ **Et ensuite ?** Un mode découverte où Apex te fait découvrir ses fonctions à la voix, iRacing, des dialogues plus naturels… La feuille de route complète arrive bientôt.
-- 💜 Les membres **Patreon** (Pit Wall et Écurie) testent les nouveautés en avant-première, et d'autres avantages arrivent pour eux : nouvelles personnalités d'ingé, voix en plus, analyse de leurs courses… → https://www.patreon.com/lolotuner
+- **Nouveau jeu : Assetto Corsa (2014)**, rendu compatible grâce au travail d'**AtYpik** 🙏 Essence, pneus, freins, chronos, dégâts. Pour le spotter et les écarts : lance `Installer-app-AC1.bat` (dossier d'Apex) puis coche **ApexRadioAC1** dans Content Manager → Paramètres → Python apps.
+- **Nouveau jeu : iRacing (bêta)** : spotter donné par le jeu, neutralisations et voiture de sécurité, limite de vitesse aux stands, arrêt réglé à la voix (essence, pneus). Dis-nous sur Discord si quelque chose cloche.
+- **Dégâts** : la radio dit où la voiture est touchée et son état en %, schéma des dégâts sur le tableau de bord (aussi pour la voiture de ton équipier). L'**overlay Pneus** a été refait : les 4 pneus au centre, entourés du schéma des dégâts de la voiture et des ressorts de suspension en couleur.
+- **Relais en équipe** : Apex compte aussi les relais de ton équipier, ne compte plus deux fois un changement de pilote, et se recale tout seul s'il voit au volant quelqu'un d'autre que prévu.
+- **Overlays** : temps restant et tour en cours dans le bloc Delta ; écarts du relatif plus justes.
+- **Plugin Stream Deck** livré avec Apex : Réglages → Installer.
+- **Réglages plus lisibles** : menus déroulants et parties repliables bien visibles, micro à côté de la sortie du son.
+- **Moins de chutes d'images/s** quand l'ingé parle.
+- **Pneus à la radio** : « température des pneus » et « usure des pneus » donnent les 4 roues.
+- **Moins de bavardage** : « Hypercar derrière » au plus toutes les 3 minutes, arrivées et départs aux stands de l'équipier annoncés une seule fois.
+- **AC EVO** : les voitures garées aux stands ne sont plus annoncées « arrêtées ».
+- **Corrections** : plein complet au dernier arrêt quand un plein suffit, durée de course du briefing prise dans le planning des relais, plus de « tour invalidé » annoncé sur la grille, arrêts au stand bien comptés dans le débrief hors ligne, TC Cut / TC Slip gardés par l'atelier setup, page Comparer traduite dans toutes les langues.
+
+💬 **Un petit mot** : un gros Discord de pilotes AC EVO a découvert Apex Radio et l'a trouvé intéressant, merci à eux ! Je vais donc travailler davantage sur AC EVO, alors que j'étais surtout sur LMU. Mon temps sera partagé entre plus de jeux, donc les mises à jour seront peut-être un peu moins fréquentes. Mais je note tous vos retours et j'avance sur tous les jeux en même temps : je ne laisse rien de côté.
 
 🇬🇧
-- **3 new games**: RaceRoom, Assetto Corsa Competizione (full standings with driver names) and rFactor 2 (Apex sets up the game by itself).
-- **Spotter**: voice or beeps (Settings → Calls). "Clear" said only once when several cars pass, and no longer after a quick overtake.
-- **Overlays**: new look, new Inputs block with the compared driver's traces dotted. Map with sectors and the yellow-flag sector. Radar with car direction on AMS2 and arrows on AC EVO. Addresses ready for OBS.
-- **Debrief: Tyres section**: wear, temperatures, pressures and brakes per wheel, lap by lap, plus wear per lap for each stint.
-- **Driving tips** given just before the corner ("Next corner: …"), in practice, with more varied wording.
-- **"I'm losing the front / rear", "do you see understeer?"**: Apex tells you whether it's driving or setup, with what it measured, and what to do.
-- **Stints**: 3-step planning, driver availability on a clickable grid, UTC start time (Race Control) converted for you.
-- **Setup workshop**: save the tips to another file, and keep the ones you skip to try later.
-- **Volume**: the radio can go much quieter.
-- **Better voice understanding.** Puncture called once per wheel. Compare: an imported lap now shows next to yours.
-- 🗺️ **What's next?** A discovery mode where Apex shows you its features by voice, iRacing, more natural conversations… The full roadmap is coming soon.
-- 💜 **Patreon** members (Pit Wall and Écurie) test new features first, and more perks are coming for them: new engineer personalities, extra voices, race analysis… → https://www.patreon.com/lolotuner
+- **New game: Assetto Corsa (2014)**, made compatible thanks to **AtYpik**'s work 🙏 Fuel, tyres, brakes, lap times, damage. For spotter and gaps: run `Installer-app-AC1.bat` (Apex folder), then tick **ApexRadioAC1** in Content Manager → Settings → Python apps.
+- **New game: iRacing (beta)**: game spotter, cautions and pace car, pit speed limit, pit stop set by voice (fuel, tyres). Tell us on Discord if anything's off.
+- **Damage**: the radio tells you where the car is hit and its condition in %, damage diagram on the dashboard (also for your teammate's car). The **Tyres overlay** was redone: the 4 tyres in the middle, surrounded by the car's damage diagram and coloured suspension springs.
+- **Team stints**: Apex also counts your teammate's stints, no longer counts a driver change twice, and gets back on track by itself if someone else is driving than planned.
+- **Overlays**: time left and current lap in the Delta block; more accurate relative gaps.
+- **Stream Deck plugin** shipped with Apex: Settings → Install.
+- **Clearer settings**: visible drop-down menus and folding sections, mic next to the sound output.
+- **Fewer FPS drops** when the engineer speaks.
+- **Tyres on the radio**: "tyre temperatures" and "tyre wear" give all 4 wheels.
+- **Less chatter**: "Hypercar behind" at most every 3 minutes, teammate pit in/out called once.
+- **AC EVO**: cars parked in the pits are no longer called "stopped".
+- **Fixes**: full tank at the last stop when one tank is enough, race length in the briefing taken from the stint plan, no more "lap invalidated" on the grid, pit stops counted in offline debriefs, TC Cut / TC Slip kept by the setup workshop, Compare page translated in every language.
+
+💬 **A quick word**: a big AC EVO drivers' Discord discovered Apex Radio and found it interesting, thank you! So I'll be working more on AC EVO, when I was mostly on LMU before. My time will be shared across more games, so updates may come a bit less often. But I note all your feedback and keep working on every game at the same time: nothing is left aside.
 
 ## 1.4.5
 🇫🇷

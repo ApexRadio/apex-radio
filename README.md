@@ -26,8 +26,11 @@ no account. Internet is only needed the first time (to download the voice) and t
 | Le Mans Ultimate | ✅ Supported (all features) |
 | Assetto Corsa EVO | ✅ Supported (no pit menu or setup workshop yet) |
 | Automobilista 2 | ✅ Supported (no pit menu or setup workshop yet). In AMS2: Options → System → Shared Memory → "Project CARS 2" |
-| iRacing | 🧪 In testing |
-| Automobilista 2 | 📋 Planned |
+| RaceRoom | ✅ Supported (no pit menu or weather) |
+| ACC | ✅ Supported |
+| rFactor 2 | ✅ Supported (plugin installed automatically) |
+| Assetto Corsa (2014) | ✅ Supported, contributed by AtYpik (in-game app for spotter and gaps, see [README-AC1.md](README-AC1.md)) |
+| iRacing | 🧪 Beta |
 
 Want another sim? Tell us on [Discord](https://discord.gg/ZHg4qXd26g).
 
@@ -99,8 +102,11 @@ pas d'abonnement, pas de compte. Internet sert seulement la première fois (tél
 | Le Mans Ultimate | ✅ Supporté (toutes les fonctions) |
 | Assetto Corsa EVO | ✅ Supporté (sans menu des stands ni atelier setup pour l'instant) |
 | Automobilista 2 | ✅ Supporté (sans menu des stands ni atelier setup pour l'instant). Dans AMS2 : Options → Système → Mémoire partagée → « Project CARS 2 » |
-| iRacing | 🧪 En test |
-| Automobilista 2 | 📋 Prévu |
+| RaceRoom | ✅ Supporté (sans menu des stands ni météo) |
+| ACC | ✅ Supporté |
+| rFactor 2 | ✅ Supporté (module installé tout seul) |
+| Assetto Corsa (2014) | ✅ Supporté, proposé par AtYpik (application dans le jeu pour le spotter et les écarts, voir [README-AC1.md](README-AC1.md)) |
+| iRacing | 🧪 Bêta |
 
 Tu veux un autre simulateur ? Dis-le sur [Discord](https://discord.gg/ZHg4qXd26g).
 

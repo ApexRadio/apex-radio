@@ -356,7 +356,9 @@ def tyres(s: Snapshot, p: Plan) -> str:
     if flats:
         out.append(L(f"Crevaison {_tyre_names(flats)} ! Rentre au stand doucement.", f"Puncture {_tyre_names(flats)}! Bring it in slowly."))
     wear = [w * 100 for w in s.tyre_wear]  # LMU : 100 % = pneu neuf
-    if getattr(s, "game", "lmu") == "acevo":
+    if getattr(s, "game", "lmu") == "iracing":
+        out.append(L("iRacing ne donne l'état des pneus qu'au stand.", "iRacing only gives tyre condition in the pits."))
+    if getattr(s, "game", "lmu") == "acevo" or (getattr(s, "game", "lmu") == "ac1" and not getattr(s, "wear_ok", False)):
         wear = []  # AC EVO ne donne pas l'usure : ne pas dire « comme neufs »
         out.append(L("Ce jeu ne me donne pas l'usure des pneus.", "This game doesn't give me tyre wear."))
     if any(wear):
@@ -1379,7 +1381,7 @@ def _how_are_you(s: Snapshot) -> str | None:
 def _car(s: Snapshot) -> str:
     from alerts import car_sentence
 
-    return car_sentence(s.car_class, s.car)
+    return car_sentence(s.car_class, s.car, game=getattr(s, "game", ""))
 
 
 def _day(s: Snapshot) -> str:

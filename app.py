@@ -48,6 +48,8 @@ from reflap import RefLap
 import annonces
 from alerts import (
     Spotter,
+    Caution,
+    PaceCar,
     Traffic,
     GapTrend,
     TrackLimits,
@@ -239,6 +241,7 @@ def loop(state: State, demo: bool) -> None:
     if getattr(state, "ov", None):
         state.ov.radar = radar
     traffic, trend, limits, damage = Traffic(beh), GapTrend(), TrackLimits(beh), Damage()
+    caution, pacecar = Caution(), PaceCar()  # neutralisations et pace car (iRacing)
     pitlane = PitLane()
     warmup, carinfo, places, morale = WarmUp(), CarInfo(), Places(), Morale()
     set_encourage(state.radio.cfg.get("encourage", "normal"))
@@ -548,6 +551,9 @@ def loop(state: State, demo: bool) -> None:
                     beh.new_session()
                 beh._key = bkey
             pitlane.update(snap, say)
+            if getattr(snap, "game", "lmu") == "iracing":
+                caution.update(snap, plan, say)
+                pacecar.update(snap, say)
             trend.update(snap, say)
             limits.update(snap, say)
             warmup.update(snap, say)
@@ -1649,6 +1655,7 @@ AMS2_STEAM_ID = 1066890  # Automobilista 2
 R3E_STEAM_ID = 211500  # RaceRoom Racing Experience
 ACC_STEAM_ID = 805550  # Assetto Corsa Competizione
 RF2_STEAM_ID = 365960  # rFactor 2
+AC1_STEAM_ID = 244210  # Assetto Corsa
 GAME_NAMES = {
     "lmu": "Le Mans Ultimate",
     "acevo": "Assetto Corsa EVO",
@@ -1656,6 +1663,8 @@ GAME_NAMES = {
     "r3e": "RaceRoom",
     "acc": "Assetto Corsa Competizione",
     "rf2": "rFactor 2",
+    "ac1": "Assetto Corsa",
+    "iracing": "iRacing",
 }
 
 
@@ -1781,6 +1790,24 @@ def sd_state(state) -> dict:
     return out
 
 
+def launch_iracing() -> bool:
+    """Ouvre l'interface d'iRacing (installée hors Steam en général)."""
+    if sys.platform != "win32":
+        return False
+    import os
+    import subprocess
+
+    for root in (os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"), os.environ.get("ProgramFiles", r"C:\Program Files")):
+        exe = Path(root) / "iRacing" / "ui" / "iRacingUI.exe"
+        if exe.exists():
+            try:
+                subprocess.Popen([str(exe)], cwd=str(exe.parent))
+                return True
+            except Exception:
+                pass
+    return launch_steam_game(266410, "iRacing")
+
+
 def launch_lmu(mode: str = "ask", game: str = "lmu") -> bool:
     """Lance Le Mans Ultimate par Steam. mode « ask » : steam.exe -applaunch (Steam propose ses options s'il y en a) ;
     « normal » / « vr » / « openxr » : on demande directement cette option à Steam (steam://launch/<id>/<type>)."""
@@ -1794,6 +1821,10 @@ def launch_lmu(mode: str = "ask", game: str = "lmu") -> bool:
         return launch_steam_game(ACC_STEAM_ID, "Assetto Corsa Competizione")
     if game == "rf2":
         return launch_steam_game(RF2_STEAM_ID, "rFactor 2")
+    if game == "ac1":
+        return launch_steam_game(AC1_STEAM_ID, "Assetto Corsa")
+    if game == "iracing":
+        return launch_iracing()
     url = f"steam://rungameid/{LMU_STEAM_ID}"
     try:
         if sys.platform == "win32":
@@ -2026,7 +2057,11 @@ def main() -> None:
     print("=" * 56)
     print(
         f"  APEX//RADIO {UPD.version} — "
-        + ("MODE DÉMO" if args.demo else "Le Mans Ultimate / Assetto Corsa EVO / Automobilista 2 / RaceRoom / ACC / rFactor 2")
+        + (
+            "MODE DÉMO"
+            if args.demo
+            else "Le Mans Ultimate / Assetto Corsa EVO / Assetto Corsa / Automobilista 2 / RaceRoom / ACC / rFactor 2 / iRacing"
+        )
     )
     print(f"  Tableau de bord : {url}")
     print(f"  Sur téléphone : {PHONE_URL}")

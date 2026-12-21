@@ -10,6 +10,8 @@
 ## 20/12/2026
 - **Briefing « course de 144 minutes » au lieu de 360** (6 h, journal de Paul) : avant le feu vert, la durée venait de la dernière course sur ce circuit. Le planning des relais activé passe maintenant avant (`FuelBook._planned_min`, dans `briefing` et `need`) ; la correction au feu vert reste. Tests dans `tests/test_course_13_12.py`.
 - **Dégâts partout** (demandes d'un pilote) : (1) radio : au contact, Apex dit où la voiture est touchée et son état (« Contact, dégâts légers. Avant gauche, flanc droit. Voiture à 88 %. ») ; « dégâts ? » donne aussi la carrosserie et le %. `overlays.damage_pct`, `damage_where`, `Damage._where_txt`. (2) Tableau de bord : carte « Dégâts » (schéma + liste : zones, crevaisons, roues perdues, aéro et suspensions LMU) ; mode équipier : schéma de la voiture de l'équipier (`team["damage"]`, lu dans telemInfo de la voiture d'équipe). `app.damage_ui`. (3) Overlay pneus : un ressort par coin pour les suspensions LMU (`susp_dmg` mis par `Damage._apply`, gris / orange dès 1 % / rouge dès 15 %, caché si le jeu ne le donne pas) ; les 4 pneus au centre dans le cadre des dégâts (la carrosserie), textes à l'extérieur (Laurent), bloc 360×172.
+- **Branche `ac1` : Assetto Corsa (2014) proposé par AtYpik** (patch + zip relus en entier, zip identique au patch, aucun lien ni téléchargement). Patch appliqué sur main sans conflit ; retiré : `diagnostic_ac1.txt` (fichier de test vide), ligne CHANGELOG mise sous la 1.5.6 déjà publiée. Corrigé : détection du jeu par l'API Windows (`raceroom.game_running`) au lieu de lancer `tasklist` toutes les 5 s ; installateur Windows copie `ac1_app` ; overlay dégâts pour ac1 (ordre ACC) ; README-AC1 réécrit (intégré, crédit AtYpik) ; traductions. **Pas testé** : rien sur le vrai jeu chez Laurent (il n'a pas AC1 ?). À faire avant main : version de test pour AtYpik, ligne CHANGELOG avec crédit.
+- **Dégâts partout** (demandes d'un pilote) : (1) radio : au contact, Apex dit où la voiture est touchée et son état (« Contact, dégâts légers. Avant gauche, flanc droit. Voiture à 88 %. ») ; « dégâts ? » donne aussi la carrosserie et le %. `overlays.damage_pct`, `damage_where`, `Damage._where_txt`. (2) Tableau de bord : carte « Dégâts » (schéma + liste : zones, crevaisons, roues perdues, aéro et suspensions LMU) ; mode équipier : schéma de la voiture de l'équipier (`team["damage"]`, lu dans telemInfo de la voiture d'équipe). `app.damage_ui`. (3) Overlay pneus : les 4 pneus au centre dans le cadre des dégâts (la carrosserie), textes à l'extérieur (Laurent), bloc 360×172.
 - **Overlay pneus : dégâts façon TinyPedal** (demande de Laurent). 8 bords de carrosserie (3 x 3 sans le centre), état général en % au centre ; violet = aileron arrière arraché (`part_off`). Roues retirées du schéma (Laurent : les pneus étaient en double ; crevaison et roue perdue restent sur les grands pneus). **Ordre des zones LMU / rF2 confirmé par le code de TinyPedal** (GPL v3, `lmu_reader.damage_severity`) : mDentSeverity 0 avant, 1 avant gauche, 2 gauche, 3 arrière gauche, 4 arrière, 5 arrière droit, 6 droite, 7 avant droit. `overlays.damage_zones` remet dans l'ordre de l'overlay (ACC / AC EVO et AMS2 / RaceRoom à part).
 - **Page Comparer traduite** (retour OverTake, appli en italien avec AMS2 : page entièrement en français). `ui/compare.html` n'avait que FR/EN : il charge maintenant `/api/traductions` comme le mur des stands (`loadTr`), les libellés passent par `T()` (plus de paires en tableau), noms de virages en anglais hors FR. 20 textes traduits en de/es/it/nl/pt. Atelier setup : LMU seulement (fichiers .svm).
 - **Overlay pneus : nouvelle voiture** (Laurent : « on dirait une saucisse »). Prototype vu de dessus (aileron avant, ailes, pontons, cockpit, aileron arrière, roues) ; les 8 zones de dégâts colorent la carrosserie (découpe `clipPath`), rien quand c'est intact. **Overlay delta : ligne TOUR** (« 87 / ~114 » en course au temps, « 12 / 30 » au nombre de tours ; RESTE donne alors les tours restants), bloc 300×154. `session_left` donne `lap` et `est`.
@@ -51,6 +53,14 @@
 - Correction : Northern n'est PAS concernée (« Finetuned from the rdh base model … CC0 ») : seules Jessica / Pierre.
 - Branche `iracing-v2` (iRacing sur la 1.5.6) et document « Mode découverte et dialogues » validé par Laurent
   (https://claude.ai/artifact/GyrEGd8WGXESAoyRfELyMz) : à coder la semaine prochaine.
+## 18/12/2026 (soir) — branche `iracing-v2`
+- iRacing remis sur la 1.5.6 : fusion de `iracing` dans main (conflits résolus en gardant tout : ACC, rF2 ET iRacing
+  dans les listes de jeux, spotter « libre » de main + « deux à gauche / à droite » d'iRacing). Corrigé au passage :
+  en mode bips, « left2 » / « right2 » ne sonnaient d'aucun côté (3 bips du bon côté maintenant). Traductions
+  reprises de la branche. Tests OK. PAS TESTÉ EN JEU : à sortir en version de test Patreon (branche → `v<VERSION>-test`,
+  annonce #accès-anticipé) quand Laurent donne le feu vert. `iracing` (ancienne) peut être supprimée après.
+- Document à faire valider par Laurent : « Apex Radio — Mode découverte et dialogues (à valider) »
+  (https://claude.ai/artifact/GyrEGd8WGXESAoyRfELyMz) : 20 étapes, commandes, dialogues, questions.
 
 ## 18/12/2026
 - **1.5.6 PUBLIÉE le 18/12 vers 16h15** (release v1.5.6, ApexRadio-Setup-1.5.6.exe, annonce Discord partie). Le module
@@ -138,6 +148,11 @@
   ne bouge plus) -> `alive()` regarde aussi si RRRE64.exe tourne. Aucun tour enregistré (séance courte ?).
 
 ## 14/12/2026
+- **iRacing repris** (branche `iracing`, depuis main) : `iracing.py` de `test-iracing` (test v8 du 23/11, testé en course le
+  18/11, pas de retour sur la v8), spotter « à gauche / à droite » donné par le jeu (+ « deux à gauche »), Caution et
+  PaceCar (neutralisations, free pass, wave-around, relance), limite de vitesse des stands, arrêt réglé à la voix par les
+  ordres du SDK (essence, pneus), lanceur iRacingUI.exe. Pas repris : `quiet_race` / `fixed_setup` de behavior.
+  `test-iracing` (ancienne) peut être supprimée une fois `iracing` fusionnée.
 - **RaceRoom** (nouveau jeu) : `raceroom.py` (R3ESource), structures générées depuis l'API officielle (`vendor/r3e/r3e.h`,
   domaine public, `tools/r3e_gen.py`), noms des voitures / catégories (`r3e_names.json`). Choix du jeu « RaceRoom »
   (lancement Steam 211500). Pas de menu des stands ni de météo. À vérifier au 1er essai : sens gauche/droite du spotter

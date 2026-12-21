@@ -81,3 +81,12 @@ def test_spotter_en_bips():
     pcm = voice.beep_pcm("left", 8000)
     assert pcm.shape[1] == 2 and abs(pcm[:, 0]).max() > 0.1 and abs(pcm[:, 1]).max() == 0
     assert abs(voice.beep_pcm("right", 8000)[:, 0]).max() == 0
+
+
+def test_bips_deux_voitures_du_meme_cote():
+    # iRacing : « deux à gauche » = 3 bips à gauche, rien à droite
+    import voice
+
+    deux, une = voice.beep_pcm("left2", 8000), voice.beep_pcm("left", 8000)
+    assert abs(deux[:, 1]).max() == 0 and abs(deux[:, 0]).max() > 0
+    assert len(deux) > len(une)

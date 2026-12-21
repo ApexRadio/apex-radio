@@ -9,6 +9,10 @@ on:
         description: "Construire seulement le paquet Microsoft Store (pas d'installateur, pas de publication, pas d'annonce)"
         type: boolean
         default: false
+      sans_annonce:
+        description: "Ne pas annoncer sur Discord (version de test annoncée à la main dans un autre salon)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +38,7 @@ jobs:
           # fichiers de l'appli
           $files = Get-ChildItem -File | Where-Object { $_.Name -notin @("Lancer.bat", "Demo.bat", "build_public.py", ".gitignore", ".gitattributes", "CLAUDE.md", "CHANGELOG.md", "STATUS.md", "justfile", "pyproject.toml", "uv.lock", ".python-version", ".git-blame-ignore-revs") }
           Copy-Item $files build\app\
-          Copy-Item -Recurse ui, vendor, traductions build\app\
+          Copy-Item -Recurse ui, vendor, traductions, ac1_app build\app\
           # lanceur ApexRadio.exe (compilateur C# de .NET Framework, présent sur Windows)
           $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
           & $csc /nologo /codepage:65001 /target:winexe /optimize+ /win32icon:apex.ico /r:System.Windows.Forms.dll /out:build\app\ApexRadio.exe launcher\ApexRadio.cs
@@ -218,7 +222,7 @@ jobs:
             dist/*.streamDeckPlugin
 
       - name: Annonce accès anticipé sur Discord (nouvelle version de test seulement)
-        if: (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') && steps.knowntest.outputs.existed == 'false') && !inputs.essai_store
+        if: (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') && steps.knowntest.outputs.existed == 'false') && !inputs.essai_store && !inputs.sans_annonce
         continue-on-error: true
         shell: pwsh
         env:

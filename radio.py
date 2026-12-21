@@ -112,7 +112,7 @@ def key_name(vk: int) -> str:
     return f"Touche {vk}"
 
 
-SHORTCUTS = ("spotter", "radio", "quiet")  # raccourcis : couper/allumer le spotter, la radio, le mode silence
+SHORTCUTS = ("spotter", "radio", "quiet", "overlays")  # raccourcis : spotter, radio, mode silence, cacher les overlays
 
 
 # Phrases que Whisper « entend » dans un silence ou un bruit (apprises sur des sous-titres de vidéos) :

@@ -164,7 +164,13 @@ class State:
             self.voice.say(L("Spotter activé.", "Spotter on.") if sp.enabled else L("Spotter coupé.", "Spotter off."), urgent=True)
 
     def on_shortcut(self, name: str) -> None:
-        {"spotter": self.toggle_spotter, "radio": self.toggle_voice, "quiet": self.toggle_quiet}[name]()
+        {"spotter": self.toggle_spotter, "radio": self.toggle_voice, "quiet": self.toggle_quiet, "overlays": self.toggle_overlays}[name]()
+
+    def toggle_overlays(self) -> None:
+        """Bouton du volant : cacher / montrer tous les overlays d'un coup (comme Ctrl+Maj+O), sans rien dire."""
+        ov = getattr(self, "ov", None)
+        if ov is not None:
+            ov.toggle_hidden()
 
     def on_question(self, text: str) -> None:
         from strategy import Plan

@@ -1315,7 +1315,7 @@ $("coachsel").onchange = e => {
 
 // ---- raccourcis : spotter, radio, mode silence
 const SC = [["spotter", "Spotter on / off", "Spotter on / off"], ["radio", "Radio on / off", "Radio on / off"],
-            ["quiet", "Mode silence", "Quiet mode"]];
+            ["quiet", "Mode silence", "Quiet mode"], ["overlays", "Cacher / montrer les overlays", "Hide / show the overlays"]];
 function renderShortcuts(t) {
   const sc = t.shortcuts || {}, learning = t.learn_target;
   $("sclist").innerHTML = SC.map(([k, fr, en]) => `<div class="row" style="align-items:center;gap:6px">

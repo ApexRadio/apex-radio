@@ -203,6 +203,13 @@
   .phonecard { max-height: 92vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--accent); border-radius: 16px; padding: 18px 20px; width: min(420px, 92vw); box-shadow: 0 0 40px rgba(var(--accent-rgb),.25); }
   #qr { background: #fff; border-radius: 12px; padding: 12px; width: 220px; height: 220px; margin: 6px auto 0; }
   #qr svg { width: 100%; height: 100%; display: block; }
+  /* 21/12 (Laurent) : les parties repliables (« Raccourcis », « Dans OBS »…) se voyaient mal */
+  details:not(#advanced):not(.phonehelp) > summary { color: #DDE6F2 !important; background: #121C2B; border: 1px solid #2E4260; border-radius: 8px;
+    padding: 7px 10px; list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  details:not(#advanced):not(.phonehelp) > summary::-webkit-details-marker { display: none; }
+  details:not(#advanced):not(.phonehelp) > summary::before { content: "▸"; color: var(--accent); font-size: 14px; transition: transform .15s; }
+  details[open]:not(#advanced):not(.phonehelp) > summary::before { transform: rotate(90deg); }
+  details:not(#advanced):not(.phonehelp) > summary:hover { border-color: var(--accent); }
   .phonehelp summary { cursor: pointer; color: var(--accent); font-size: 14px; margin: 6px 0; }
   .phonesteps { padding-left: 20px; margin: 8px 0; font-size: 14px; } .phonesteps li { margin: 4px 0; }
   #set { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 11; display: flex; justify-content: flex-end; }
@@ -498,6 +505,7 @@
       <div class="setrow"><span data-en="Volume">Volume</span><div class="setctl"><input type="range" id="vol" min="0.1" max="1.6" step="0.1" aria-label="Volume de la radio" style="width:90px;padding:0"></div></div>
       <div class="setrow" style="align-items:center"><span data-en="Sound output">Sortie du son</span><select id="outdev" aria-label="Sortie du son"></select></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Where you hear the engineer. Pick your headset if your Discord friends can hear him.">Où tu entends l'ingé. Choisis ton casque si tes amis sur Discord l'entendent.</div>
+      <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
       <div class="setrow"><span data-en="How much he talks">Ce qu'il dit de lui-même</span><div class="setctl"><select id="talk" aria-label="Ce qu'il dit de lui-même" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" id="talknote"></div>
       <div class="setrow"><span data-en="Driving coach">Coach de pilotage</span><div class="setctl"><select id="coachsel" aria-label="Coach" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
@@ -521,7 +529,6 @@
       <div hidden><div class="setrow"><span data-en="Test">Tester</span><div class="setctl"><button id="vtest" title="Tester la voix" data-en-title="Test the voice" data-en="Voice test">Test voix</button></div></div><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
     </section>
     <section class="setsec"><h2>🎮 <span data-en="Wheel &amp; game">Volant et jeu</span></h2>
-      <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
       <div class="setrow"><span data-en="Radio button">Bouton radio</span><div class="setctl"><span id="pttbtn2" style="color:var(--accent)">–</span></div></div>
       <button class="act" id="learn" data-en="CHOOSE THE RADIO BUTTON">CHOISIR LE BOUTON RADIO</button>
       <div class="setrow"><span data-en="Button use">Utilisation du bouton</span><div class="setctl"><select id="pttmode" aria-label="Bouton radio" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
@@ -583,8 +590,6 @@
       <div class="setrow"><span data-en="Radio tone">Ton de la radio</span><div class="setctl"><select id="tone" aria-label="Ton de la radio" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="setrow"><span data-en="Voice recognition">Reconnaissance vocale</span><div class="setctl"><select id="asr" aria-label="Reconnaissance vocale" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" id="asrnote" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).">Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).</div>
-      <div class="setrow"><span data-en="Stream overlay (OBS)">Overlay pour les streams (OBS)</span><div class="setctl"><button id="ovcopy" data-en="Copy the link">Copier le lien</button></div></div>
-      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In OBS: add a « Browser » source, paste the link, size 1920 × 1080. Transparent background: only the engineer's radio messages show up. Add ?info=1 at the end for a small position / gaps bar.">Dans OBS : ajoute une source « Navigateur », colle le lien, taille 1920 × 1080. Fond transparent : seuls les messages radio de l'ingénieur s'affichent. Ajoute ?info=1 à la fin pour une petite barre position / écarts.</div>
       <h3 style="margin:8px 0 0;font-size:14px">💬 <span data-en="Discord (team)">Discord (équipe)</span></h3>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Optional. Paste the webhook of your TEAM channel: Apex will post your lap times, setups and race debriefs there by itself. The link stays on this PC. For the public Apex Radio server, the share buttons copy the message and open Discord.">Facultatif. Colle le webhook du salon de TON ÉQUIPE : Apex y postera tout seul tes chronos, setups et débriefs de course. Le lien reste sur ce PC. Pour le serveur public Apex Radio, les boutons de partage copient le message et ouvrent Discord.</div>
       <div class="setrow"><input id="hook" type="password" autocomplete="off" spellcheck="false" style="flex:1;min-width:0" placeholder="https://discord.com/api/webhooks/…" aria-label="Webhook Discord"></div>
@@ -1208,11 +1213,6 @@ function obsList() {
   });
 }
 obsList();
-$("ovcopy").onclick = async () => {
-  const url = location.origin + "/overlay";
-  try { await navigator.clipboard.writeText(url); } catch (e) { const a = document.createElement("textarea"); a.value = url; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (_) {} a.remove(); }
-  $("ovcopy").textContent = T("Copié ✓", "Copied ✓"); setTimeout(() => $("ovcopy").textContent = T("Copier le lien", "Copy the link"), 2500);
-};
 $("coachrace").onchange = e => fetch("/api/coach_race", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
 $("coaching").onchange = e => fetch("/api/coaching", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
 $("encourage").onchange = e => fetch("/api/encourage", { method: "POST", body: JSON.stringify({ level: e.target.value }) });

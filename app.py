@@ -1340,7 +1340,7 @@ def make_handler(state: State):
                     else:  # l'ancienne voix prévient ; la nouvelle se présentera une fois téléchargée
                         v.say(
                             L(
-                                f"Je télécharge la voix de {name}, {'elle' if voices.engineer_female() else 'il'} prend la radio dans une minute.",
+                                f"Je télécharge la voix {'d' + chr(39) if name[:1].lower() in 'aeiouyéèh' else 'de '}{name}, {'elle' if voices.engineer_female() else 'il'} prend la radio dans une minute.",
                                 f"Downloading {name}'s voice, it'll take over the radio in a minute.",
                             ),
                             urgent=True,
@@ -1941,7 +1941,8 @@ def ov_data(state, need: str | None = None) -> dict:
         except ValueError:
             d = {}
         out = overlays.data(
-            SimpleNamespace(**(d.get("snap") or {})),
+            # 21/12 : les suspensions (lues par Damage dans l'écran Réparation de LMU) ne sont pas dans « snap »
+            SimpleNamespace(**(d.get("snap") or {}), susp_dmg=(d.get("damage") or {}).get("susp")),
             d.get("times") or {},
             d.get("radio") or [],
             cfg,

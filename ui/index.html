@@ -434,6 +434,12 @@
               <div class="row"><span data-en="Track wetness">Piste mouillée</span><span id="wet">–</span></div>
               <div id="fc" class="sub" style="margin-top:6px"></div>
             </section>
+            <section class="card disccard" id="disccard" hidden>
+              <div class="row" style="align-items:baseline"><h2 style="margin:0"><span data-en="Discoveries">Découvertes</span> <span id="disccount" class="muted"></span></h2>
+                <button id="discoff" class="pill" style="min-height:30px;padding:4px 10px" data-en="Turn off">Désactiver</button></div>
+              <div class="bar" style="margin:10px 0 8px"><div id="discbar" style="height:100%;width:0;background:var(--accent)"></div></div>
+              <details style="font-size:13px"><summary data-en="The 20 steps">Les 20 étapes</summary><ol id="disclist" style="padding-left:20px;margin:8px 0;display:flex;flex-direction:column;gap:5px"></ol></details>
+            </section>
           </div>
           <section class="card mapcard hidecard"><button class="cardx" data-hide="map" title="Masquer le circuit" data-en-title="Hide the track">✕</button>
             <div class="row" style="align-items:baseline;flex-wrap:wrap"><h2 style="margin:0"><span data-en="Track">Circuit</span> <span id="trackname"></span></h2><span class="sub" style="margin:0" id="maplegend"></span>
@@ -522,6 +528,7 @@
         <label><input type="checkbox" id="an_ch_course"> <span data-en="Race">Course</span></label></div></div>
           <div class="setrow"><span data-en="Gaps ahead / behind (race)">Écarts devant / derrière (course)</span><div class="setctl"><select id="an_ecarts" aria-label="Écarts" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
           <div class="setrow"><label for="an_trafic" data-en="Slower cars ahead (multiclass)">Voitures plus lentes devant (multiclasse)</label><div class="setctl"><input type="checkbox" id="an_trafic"></div></div>
+          <div class="setrow"><label for="discon" data-en="Discovery mode (the engineer shows you each feature once, when it's useful)">Mode découverte (l'ingé te présente chaque fonction une fois, au bon moment)</label><div class="setctl"><input type="checkbox" id="discon"></div></div>
           <div class="setrow"><label for="an_bip" data-en="Beep when I press the radio button">Bip quand j'appuie sur le bouton radio</label><div class="setctl"><input type="checkbox" id="an_bip"></div></div>
           <div class="setrow"><label for="an_spot" data-en="Spotter: voice or beeps (in the ear on the car's side)">Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)</label><div class="setctl"><select id="an_spot"><option value="voix" data-en="Voice">La voix</option><option value="bips" data-en="Beeps">Des bips</option></select> <button id="an_spot_test" class="pill" data-en="Listen">Écouter</button></div></div>
           <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only what the engineer says on his own. If you ask (&quot;what's my gap?&quot;, &quot;my sectors?&quot;), he always answers.">Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.</div>
@@ -1222,6 +1229,20 @@ $("encourage").onchange = e => fetch("/api/encourage", { method: "POST", body: J
 const AN_SESS = ["essais", "qualif", "course"];
 $("an_ecarts").innerHTML = [["chaque", "À chaque tour", "Every lap"], ["normal", "De temps en temps", "Now and then"],
   ["demande", "Seulement si je demande", "Only when I ask"]].map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
+// mode découverte : carte « Découvertes n / 20 » et case des Réglages
+async function discLoad() {
+  let d;
+  try { d = await (await fetch("/api/decouverte")).json(); } catch (e) { return; }
+  $("discon").checked = !!d.on;
+  $("disccard").hidden = !d.on;
+  $("disccount").textContent = `${d.done} / ${d.total}`;
+  $("discbar").style.width = `${Math.round(d.done * 100 / d.total)}%`;
+  $("disclist").innerHTML = d.steps.map(s => `<li style="color:${s.done ? "var(--good)" : "var(--text)"}">${s.done ? "✓ " : ""}${esc(s.text)}</li>`).join("");
+}
+$("discon").onchange = async e => { await fetch("/api/decouverte", { method: "POST", body: JSON.stringify({ on: e.target.checked }) }); discLoad(); };
+$("discoff").onclick = async () => { await fetch("/api/decouverte", { method: "POST", body: JSON.stringify({ on: false }) }); discLoad(); };
+discLoad();
+setInterval(discLoad, 15000);
 const AN_IDS = ["an_ecarts", "an_trafic", "an_bip", "an_spot", ...AN_SESS.map(x => "an_ch_" + x)];
 let anTouched = 0;
 function paintAnnonces(a) {

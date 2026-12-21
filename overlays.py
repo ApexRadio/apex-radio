@@ -291,6 +291,10 @@ def tyres(snap) -> dict:
         # dégâts (20/12, Laurent : on ne voit pas où la voiture est touchée) : 8 zones de carrosserie (0, 1, 2),
         # crevaison et roue perdue par roue
         "dmg": damage_zones(snap),
+        # suspensions (LMU seulement, de 0 à 1) : un ressort dans chaque coin de l'overlay ; None = le jeu ne le donne pas
+        "susp": [None if v is None else round(max(0.0, min(1.0, float(v))), 2) for v in sd][:4]
+        if (sd := getattr(snap, "susp_dmg", None))
+        else None,
         "flat": [bool(x) for x in (list(getattr(snap, "flat", None) or []) + [False] * 4)[:4]],
         "off": [bool(x) for x in (list(getattr(snap, "wheel_off", None) or []) + [False] * 4)[:4]],
     }

@@ -40,9 +40,32 @@ def test_briefing_ignore_le_compte_a_rebours():
     t.need = lambda s: {"laps": 85, "stop": True, "litres": 230, "cap": 75, "energy": None}
     t._mine = lambda s: {"race_min": 150}
     t._stops = lambda s, n: None
+    t._planned_min = lambda: None  # pas de planning des relais
     t.weather = None
     out = t.briefing(s)
     assert "2 minutes" not in out and "150 minutes" in out
+
+
+def test_briefing_prend_la_duree_du_planning(monkeypatch):
+    """20/12 (6 h de Laurent) : « course de 144 minutes » (la dernière course ici) au lieu des 360 du planning."""
+    from types import SimpleNamespace
+
+    import i18n
+    import relais
+    import tactics
+    from telemetry import Snapshot
+
+    i18n.set_lang("fr")
+    monkeypatch.setattr(relais.Relay, "LAST", SimpleNamespace(cfg={"on": True, "race_min": 360}))
+    t = tactics.FuelBook.__new__(tactics.FuelBook)
+    s = Snapshot()
+    s.session, s.time_left, s.max_laps, s.game_phase = "course", 120.0, None, 3
+    t.need = lambda s: {"laps": 211, "stop": True, "litres": 560, "cap": 75, "energy": None}
+    t._mine = lambda s: {"race_min": 144}
+    t._stops = lambda s, n: None
+    t.weather = None
+    out = t.briefing(s)
+    assert "6 heures" in out and "144" not in out
 
 
 def test_2e_ecriture_par_le_texte():
@@ -86,3 +109,19 @@ def test_scenario_complet_pneus_pluie_evites(monkeypatch):
             assert "mouill" not in it["settings"][it["currentSetting"]]["text"].lower()
             assert "neuf medium" in it["settings"][it["currentSetting"]]["text"].lower()
     assert not any("pas réussi" in x for x in said)
+
+
+def test_tours_selon_le_planning(monkeypatch):
+    from types import SimpleNamespace
+
+    import relais
+    import tactics
+    from telemetry import Snapshot
+
+    monkeypatch.setattr(relais.Relay, "LAST", SimpleNamespace(cfg={"on": True, "race_min": 360}))
+    t = tactics.FuelBook.__new__(tactics.FuelBook)
+    t._mine = lambda s: {"race_min": 144}
+    t._pace = lambda d: (2.6, 100.0)
+    s = Snapshot()
+    s.session, s.time_left, s.max_laps, s.game_phase, s.fuel_capacity = "course", 120.0, None, 3, 75.0
+    assert t.need(s)["laps"] == 216  # 360 min à 1:40, pas 87 (144 min)

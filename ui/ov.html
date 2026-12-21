@@ -151,6 +151,11 @@
         <rect class="dz" x="41" y="98" width="40" height="46" rx="2"/>
         <rect class="dz" x="84" y="98" width="38" height="46" rx="2"/>
       </g>
+      <!-- suspensions (LMU) : un ressort par coin, gris = intact, orange = touché, rouge = abîmé -->
+      <path class="sp" d="M40.0,28.0 L42.0,30.2 L40.6,33.5 L47.4,31.5 L44.6,38.0 L51.4,36.0 L48.6,42.5 L55.4,40.5 L54.0,43.8 L56.0,46.0" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sp" d="M82.0,28.0 L80.0,30.2 L76.6,29.2 L79.4,35.8 L72.6,33.7 L75.4,40.3 L68.6,38.2 L71.4,44.8 L68.0,43.8 L66.0,46.0" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sp" d="M40.0,116.0 L42.0,113.8 L45.4,114.8 L42.6,108.2 L49.4,110.3 L46.6,103.7 L53.4,105.8 L50.6,99.2 L54.0,100.2 L56.0,98.0" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sp" d="M82.0,116.0 L80.0,113.8 L81.4,110.5 L74.6,112.5 L77.4,106.0 L70.6,108.0 L73.4,101.5 L66.6,103.5 L68.0,100.2 L66.0,98.0" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div id="dmgpct">100%</div>
   </div>
@@ -299,6 +304,11 @@ async function tick() {
       // 0 rien, 1 léger, 2 gros, 3 pièce arrachée (aileron arrière dans LMU)
       const dc = ["rgba(160,180,195,.55)", "#f59e0b", "#ef4444", "#d946ef"], dm = t.dmg || [];
       document.querySelectorAll("#dmgcar .dz").forEach((z, k) => z.setAttribute("fill", dc[dm[k] || 0]));
+      document.querySelectorAll("#dmgcar .sp").forEach((z, k) => {
+        const v = (t.susp || [])[k];
+        z.style.display = t.susp && v != null ? "" : "none";
+        z.setAttribute("stroke", v >= 0.15 ? "#ef4444" : v >= 0.01 ? "#f59e0b" : "rgba(160,180,195,.55)");
+      });
       $("dmgpct").textContent = `${Math.round(100 - dm.reduce((a, b) => a + Math.min(b, 2), 0) / 16 * 100)}%`;
     } else if (B === "classement") {
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";

@@ -177,3 +177,10 @@ def test_pneus_avec_degats():
     assert t["dmg"] == [0, 0, 0, 0, 2, 0, 3, 0]  # droite touchée, aileron arrière arraché
     t = overlays.tyres(NS(tyre_temp=[80] * 4))  # jeu sans dégâts : rien de cassé
     assert t["dmg"] == [0] * 8 and t["flat"] == [False] * 4
+
+
+def test_pneus_suspensions():
+    """20/12 (Laurent) : un ressort par coin, coloré selon les dégâts de suspension (LMU)."""
+    t = overlays.tyres(NS(tyre_temp=[80] * 4, susp_dmg=[0.0, 0.223, None, 1.4]))
+    assert t["susp"] == [0.0, 0.22, None, 1.0]
+    assert overlays.tyres(NS(tyre_temp=[80] * 4))["susp"] is None  # jeu sans l'info : pas de ressorts

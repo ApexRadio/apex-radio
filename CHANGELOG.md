@@ -9,6 +9,8 @@
 - 🇬🇧 **Damage**: hit zones and condition in % on the radio, diagram on the dashboard (teammate too) and around the tyres in the overlay.
 - 🇫🇷 **Overlays** : temps restant et tour dans le Delta, relatif selon les temps de passage du tour de référence.
 - 🇬🇧 **Overlays**: time left and lap in Delta, relative based on reference split times.
+- 🇫🇷 **Plugin Stream Deck** livré avec Apex (Réglages → Installer) et joint à chaque version.
+- 🇬🇧 **Stream Deck plugin** shipped with Apex (Settings → Install) and attached to every release.
 - 🇫🇷 **Voix plus légère** (moins de chutes d'images/s), **questions pneus** (4 températures, 4 usures), **moins de bavardage** (catégorie plus rapide derrière, stands de l'équipier).
 - 🇬🇧 **Lighter voice** (fewer FPS drops), **tyre questions** (4 temps, 4 wear values), **less chatter**.
 - 🇫🇷 **Corrections** : plein au dernier arrêt quand un plein suffit, arrêts du débrief hors ligne et tours sans temps gardés, TC Cut / TC Slip repris par l'atelier setup, débrief tous les 10 tours, page Comparer traduite.

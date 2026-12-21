@@ -1534,6 +1534,9 @@ class Damage:
             susp = [v for v in (self.wear.get("susp") or []) if isinstance(v, (int, float))]
             if aero < 0.05 and all(v < 0.05 for v in susp):
                 self.repair = self.all = False
+        # suspensions lues dans LMU (écran Réparation) : l'overlay pneus les montre dans chaque coin (20/12)
+        susp = (self.wear or {}).get("susp") if self.wear else None
+        s.susp_dmg = [v if isinstance(v, (int, float)) else None for v in susp[:4]] if susp else None
         s.repair = self.repair if self.choice is None else self.choice
         s.no_repair = self.choice is False
         s.repair_all = s.repair and (self.choice_all if self.choice is True else self.all)

@@ -642,7 +642,9 @@ class Voice:
     def _render_pocket(self, text: str) -> bytes:
         text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
         if voice_lang() == "fr":
-            text = speakable_fr(text)
+            import pocket
+
+            text = pocket.words_fr(speakable_fr(text))
         pcm = self._pocket.synth(text).tobytes()
         data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _quieter(pcm, self.volume)
         buf = io.BytesIO()

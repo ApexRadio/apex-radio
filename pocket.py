@@ -68,6 +68,79 @@ def prepare(text: str) -> tuple[str, int]:
     return text, after
 
 
+# ------------------------------------------------------------ chiffres et sigles en toutes lettres
+# 21/12 (Laurent, 1er essai en jeu : « des moments on ne comprend pas ») : le modèle 6 couches lit mal les chiffres
+# (« 39 % » -> « par le 300 », « 94 % » -> « Annette Boudourg ») et les sigles (« WEC » -> « Mudd »). On les écrit
+# en lettres avant de les lui donner.
+_UNITS = "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize".split()
+_TENS = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante"}
+
+
+def _under100(n: int) -> str:
+    if n <= 16:
+        return _UNITS[n]
+    if n < 20:
+        return "dix-" + _UNITS[n - 10]
+    t, u = divmod(n, 10)
+    if t in (7, 9):  # soixante-dix, quatre-vingt-dix
+        base = "soixante" if t == 7 else "quatre-vingt"
+        rest = n - (60 if t == 7 else 80)
+        return base + ("-et-" if rest == 11 and t == 7 else "-") + _under100(rest)
+    if t == 8:
+        return "quatre-vingts" if u == 0 else "quatre-vingt-" + _UNITS[u]
+    if u == 0:
+        return _TENS[t]
+    return _TENS[t] + ("-et-" if u == 1 else "-") + _UNITS[u]
+
+
+def number_fr(n: int) -> str:
+    """Entier en toutes lettres (jusqu'au million), orthographe de 1990 (avec des traits d'union)."""
+    if n < 0:
+        return "moins " + number_fr(-n)
+    if n < 100:
+        return _under100(n)
+    if n < 1000:
+        c, r = divmod(n, 100)
+        head = "cent" if c == 1 else _UNITS[c] + "-cent" + ("s" if r == 0 else "")
+        return head + ("-" + _under100(r) if r else "")
+    if n < 1_000_000:
+        k, r = divmod(n, 1000)
+        head = "mille" if k == 1 else number_fr(k).removesuffix("s") + "-mille"
+        return head + ("-" + number_fr(r) if r else "")
+    return str(n)
+
+
+_LETTERS = dict(
+    zip(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "a bé cé dé eu èf gé ache i ji ka èl èm èn o pé ku èr èss té u vé double-vé ixe i-grec zède".split(),
+    )
+)
+_SIGLES = {"WEC": "ouèc", "LMP": "èl èm pé", "IMSA": "imsa", "FIA": "èf i a", "GT": "gé té", "TC": "té cé", "ABS": "a bé èss"}
+
+
+def words_fr(text: str) -> str:
+    """Chiffres et sigles en lettres, pour la voix Pocket (« à 39 % » -> « à trente-neuf pour cent »)."""
+
+    def dec(m: re.Match) -> str:
+        a, b = m.group(1), m.group(2)
+        return number_fr(int(a)) + " virgule " + (" ".join(number_fr(int(c)) for c in b) if b.startswith("0") else number_fr(int(b)))
+
+    text = re.sub(r"(\d+)[,.](\d+)", dec, text)
+    text = re.sub(r"\b1(?= (?:tour|seconde|minute|place|position|fois|voiture|pénalité)s?\b)", "un", text)
+    text = re.sub(r"\d+", lambda m: number_fr(int(m.group(0))), text)
+
+    def sigle(m: re.Match) -> str:
+        w = m.group(0)
+        if w in _SIGLES:
+            return _SIGLES[w]
+        return " ".join(_LETTERS[c] for c in w)
+
+    text = re.sub(r"\b(?:[A-Z]{2,5}|[A-Z](?= [A-Z]\b))\b", sigle, text)  # sigles en capitales, lettres seules épelées
+    text = re.sub(r"\b([A-Z])\b(?!['’])", lambda m: _LETTERS[m.group(1)], text)  # « P 3 », pas « L'arrière »
+    return text
+
+
 def _bounds(tokens: list[int], marks: set[int]) -> list[int]:
     out, prev = [0], False
     for i, t in enumerate(tokens):

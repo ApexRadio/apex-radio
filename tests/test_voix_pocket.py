@@ -28,3 +28,17 @@ def test_fichiers_pocket():
     assert voice.DEFAULT["fr"] == "estelle"
     ids = {v["id"] for v in voice.catalog("fr")}
     assert {"estelle", "paul", "siwis"} <= ids and not {"jessica", "pierre"} & ids
+
+
+def test_chiffres_et_sigles_en_lettres():
+    """21/12 (1er essai en jeu) : le modèle lit mal les chiffres (« 39 % » -> « par le 300 ») et les sigles."""
+    assert pocket.number_fr(39) == "trente-neuf"
+    assert pocket.number_fr(71) == "soixante-et-onze"
+    assert pocket.number_fr(80) == "quatre-vingts"
+    assert pocket.number_fr(94) == "quatre-vingt-quatorze"
+    assert pocket.number_fr(200) == "deux-cents"
+    assert pocket.number_fr(1500) == "mille-cinq-cents"
+    assert pocket.words_fr("Aéro à 39 pour cent, 3,05 litres") == "Aéro à trente-neuf pour cent, trois virgule zéro cinq litres"
+    assert pocket.words_fr("Il te reste 1 tour.") == "Il te reste un tour."
+    assert pocket.words_fr("version WEC, P 3") == "version ouèc, pé trois"
+    assert pocket.words_fr("L'arrière gauche") == "L'arrière gauche"

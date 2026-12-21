@@ -499,6 +499,9 @@ class _Page:
         return cls.from_buffer_copy(C.string_at(self.ptr, C.sizeof(cls)))
 
 
+PIT_CELL = 6.0  # m : taille des cases de la zone des stands apprise sur tes passages
+
+
 def _xz(c) -> tuple[float, float]:
     """Coordonnées AC EVO -> repère d'Apex Radio (celui de LMU). L'axe x d'AC EVO est inversé :
     sans ça, le spotter annonçait « à droite » pour une voiture à gauche."""
@@ -613,6 +616,14 @@ class ACEvoSource:
     def _car_key(g, i):
         return (g.carIds[i][0], g.carIds[i][1]) if i < 60 else i
 
+    def _in_pit_zone(self, x: float, z: float) -> bool:
+        """La voiture est-elle là où tu es passé aux stands (case de 6 m, et ses voisines) ?"""
+        cells = getattr(self, "pit_cells", None)
+        if not cells:
+            return False
+        cx, cz = round(x / PIT_CELL), round(z / PIT_CELL)
+        return any((cx + a, cz + b) in cells for a in (-1, 0, 1) for b in (-1, 0, 1))
+
     def _player_index(self, g) -> int | None:
         me = (g.playerCarIdA, g.playerCarIdB)
         for i in range(60):
@@ -724,6 +735,7 @@ class ACEvoSource:
             self._opt_said = False
             if self.line.track != track:
                 self.line.reset(track)
+                self.pit_cells = set()
         s.elapsed = time.monotonic() - self._t0
 
         ms = g.session.timeLeftMs
@@ -843,6 +855,11 @@ class ACEvoSource:
         now = time.monotonic()
         if pi is not None and not s.in_pits:
             self.line.learn(*_xz(g.carCoords[pi]), s.lap_frac)
+        elif pi is not None:
+            # 21/12 (pilotes AC EVO) : AC EVO ne dit pas qui est aux stands. On retient par où TU passes quand tu es
+            # aux stands (voie des stands, garage) : une voiture arrêtée là n'est pas « arrêtée sur la piste ».
+            px, pz = _xz(g.carCoords[pi])
+            self.__dict__.setdefault("pit_cells", set()).add((round(px / PIT_CELL), round(pz / PIT_CELL)))
         L = s.track_len or 0
         ref = s.best_lap or s.last_lap
         gaps_ahead, gaps_behind = [], []
@@ -871,7 +888,7 @@ class ACEvoSource:
                     "cls": s.car_class,
                     "p": s.position if mine else 0,
                     "me": mine,
-                    "pits": f is None and not mine,
+                    "pits": not mine and (f is None or self._in_pit_zone(x, z)),
                     "rel": "",
                     "best": s.best_lap if mine else None,
                     "name": "",

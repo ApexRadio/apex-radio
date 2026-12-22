@@ -126,6 +126,9 @@ class TrackMap:
         import math
 
         pts = despike([p for p in self.points()])
+        noisy = noise(pts) >= NOISY
+        if noisy:
+            pts = dezigzag(pts)
         n = len(pts)
         head, step = [], []
         for i in range(n):
@@ -165,6 +168,12 @@ class TrackMap:
         for g in merged:
             if len(g) < 3:
                 continue
+            # une courbe courte qui tourne de moins de 20° en tout, c'est une ligne droite un peu bosselée (carte apprise
+            # avec du bruit, Brands Hatch Indy sur AC EVO, 21/12). Une courbe longue et douce reste un virage
+            # (virage 1 d'Indianapolis : 12° sur 20 cases), comme une chicane serrée (23° sur 4 cases).
+            turn = abs(math.degrees(sum((head[(i + 1) % n] - head[i % n] + math.pi) % (2 * math.pi) - math.pi for i in [g[0] - 1, *g])))
+            if noisy and (turn < 10 or (turn < 20 and len(g) < 12)):
+                continue
             mid = g[len(g) // 2]
             p = pts[mid]
             out.append({"id": len(out) + 1, "start": g[0] / n, "end": (g[-1] + 1) / n, "mid": mid / n, "x": p[0], "z": p[1]})
@@ -203,6 +212,53 @@ class TrackMap:
         return {"track": self.track, "version": self.version, "ready": self.saved, "coverage": round(self.coverage() * 100)}
 
 
+def noise(pts: list) -> int:
+    """Nombre de cases où le tracé fait un écart impossible (plus de 50° d'un coup, ou gauche-droite de plus de 20°).
+    Une carte propre en a 0 à 15 ; Brands Hatch Indy (AC EVO, 21/12) : 44, Silverstone National : 98."""
+    import math
+
+    n = len(pts)
+    if n < 20 or any(p is None for p in pts):
+        return 0
+    head = [math.atan2(pts[(i + 1) % n][1] - pts[i][1], pts[(i + 1) % n][0] - pts[i][0]) for i in range(n)]
+    turns = [(head[i] - head[i - 1] + math.pi) % (2 * math.pi) - math.pi for i in range(n)]
+    big = sum(abs(x) > math.radians(50) for x in turns)
+    alt = sum(turns[i] * turns[(i + 1) % n] < 0 and min(abs(turns[i]), abs(turns[(i + 1) % n])) > math.radians(20) for i in range(n))
+    return big + alt
+
+
+NOISY = 40  # au-delà, la carte est nettoyée plus fort (les cartes propres ne changent pas : leurs numéros de virages restent)
+
+
+def dezigzag(pts: list, passes: int = 4) -> list:
+    """Enlève les zigzags : plusieurs cases d'affilée décalées (Brands Hatch Indy sur AC EVO, 21/12 : 12 « virages »
+    pour un tracé de 7, dont un faux « virage 12 » près de la ligne). D'une case à la suivante (~5 m), une voiture ne
+    tourne jamais de plus de 50°, même en épingle ; un pas 3 fois plus long que les autres est aussi un saut."""
+    import math
+
+    n = len(pts)
+    if n < 20 or any(p is None for p in pts):
+        return pts
+    for _ in range(passes):
+        steps = [math.hypot(pts[(i + 1) % n][0] - pts[i][0], pts[(i + 1) % n][1] - pts[i][1]) for i in range(n)]
+        med = max(sorted(steps)[n // 2], 0.5)
+        head = [math.atan2(pts[(i + 1) % n][1] - pts[i][1], pts[(i + 1) % n][0] - pts[i][0]) for i in range(n)]
+        turns = [(head[i] - head[i - 1] + math.pi) % (2 * math.pi) - math.pi for i in range(n)]
+        bad = set()
+        for i in range(n):
+            if abs(turns[i]) > math.radians(50):
+                bad.add(i)
+            nxt = turns[(i + 1) % n]
+            if turns[i] * nxt < 0 and min(abs(turns[i]), abs(nxt)) > math.radians(20):
+                bad.add(i)  # gauche-droite d'une case à l'autre : du bruit, pas une chicane (une chicane prend 10 cases)
+            if steps[i] > 3 * med:
+                bad.update({i, (i + 1) % n})
+        if not bad or len(bad) > n // 4:
+            break
+        pts = _fill(pts, bad)
+    return pts
+
+
 def despike(pts: list) -> list:
     """Remplace les points aberrants par l'interpolation de leurs voisins sains.
 
@@ -225,7 +281,13 @@ def despike(pts: list) -> list:
         elif math.hypot(p[0] - a[0], p[1] - a[1]) < lim / 20:
             bad.add(i)  # même point que le précédent (voiture arrêtée sur la grille) : pas de direction, faux virage
     if not bad or len(bad) > n // 5:
-        return pts
+        return pts if not bad else pts
+    return _fill(pts, bad)
+
+
+def _fill(pts: list, bad: set) -> list:
+    """Remplace les cases de `bad` par l'interpolation entre les cases saines les plus proches."""
+    n = len(pts)
     out = [list(p) for p in pts]
     for i in bad:
         j = next(((i - k) % n for k in range(1, n) if (i - k) % n not in bad), None)

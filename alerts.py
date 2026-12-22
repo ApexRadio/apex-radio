@@ -1248,6 +1248,17 @@ class WarmUp:
         bc = bool(brakes) and self.brake_peak < brake_ok
         return tc, bc
 
+    def ready(self, s) -> bool:
+        """Vraiment prêt pour « tout est chaud » (Laurent, 22/12 : annoncé avec des freins sous 200 °C et des pneus à 75 °C).
+        Pneus à moins de 12 °C de l'idéal, et freins avant encore à la moitié du seuil maintenant : un seul gros
+        freinage fait un pic, mais les freins retombent vite s'ils ne sont pas vraiment chauds."""
+        opt = s.tyre_opt if 40 <= (s.tyre_opt or 0) <= 150 else 80.0
+        tyres = [t for t in s.tyre_temp if t > -50]
+        if tyres and sum(tyres) / len(tyres) < max(self.limits(s)[0], opt - 12.0):
+            return False
+        brakes = [b for b in s.brake_temp[:2] if b > -50]
+        return not brakes or sum(brakes) / len(brakes) >= self.limits(s)[1] * 0.5
+
     def start(self, s) -> None:
         self.watch, self.warned, self.brake_peak = s.elapsed, False, 0.0
 
@@ -1327,6 +1338,8 @@ class WarmUp:
                 self.watch = None  # déjà chaud : rien à dire
             return
         if not tc and not bc:
+            if not self.ready(s):
+                return  # pas encore vraiment chaud : on attend (rien dit si ça n'arrive jamais avant TIMEOUT)
             self.watch = None
             if not any(b > -50 for b in s.brake_temp[:2]):  # jeu sans température de freins
                 say(None, L("Pneus en température. Tu peux attaquer !", "Tyres are up to temperature. You can push now!"))

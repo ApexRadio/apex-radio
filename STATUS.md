@@ -2,9 +2,14 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 22/12/2026
+- « Tout est chaud » seulement quand pneus (idéal − 12 °C) et freins avant (moitié du seuil, maintenant) le sont vraiment (bb3677a, installé).
+- Raccourci volant « cacher / montrer les overlays » (f691a9d, installé).
+- Idées du 2/12 déjà faites (vérifié) : Vmax à la demande, carte en plein écran, port de secours du Stream Deck.
+
 ## 21/12/2026
 - **1.5.7 lancée le 21/12 vers 16h35** (installateur refait à 16h45 avec le plugin Stream Deck ; paquet Microsoft Store envoyé par Laurent à 16h50) (ac1 + iracing-v2 fusionnées dans main, notes validées par Laurent, avec le mot sur AC EVO). Pas testé en jeu : iRacing (bêta), AC1 (seulement chez AtYpik), plugin Stream Deck fabriqué par l'installateur, recalage des relais. Voix Pocket : PAS dans la 1.5.7 (branche voix-pocket, prévue 1.5.8 accès anticipé). Branches à supprimer par Laurent : ac1, iracing-v2, iracing, test-iracing.
-- Essai AC EVO (Brands Hatch Indy) : pas de fausse voiture arrêtée. Corrigé sur main (482fdae, installé) : « Tour invalidé » sur la grille, « combien de toi ». Reste : carte Indy bruitée (zigzags près de la ligne et en haut à gauche) → 12 « virages » au lieu de ~7 ; à revoir (despike + seuil de courbure).
+- Essai AC EVO (Brands Hatch Indy) : pas de fausse voiture arrêtée. Corrigé sur main (482fdae, installé) : « Tour invalidé » sur la grille, « combien de toi ». Carte Indy bruitée corrigée le 22/12 (a3ec7d2, installé) : `trackmap.noise` / `dezigzag`, seulement pour les cartes bruitées (Brands Indy 12 → 5 virages, Silverstone National 21 → 5, les 23 autres cartes de Laurent inchangées).
 - **AC EVO : « voiture arrêtée » à chaque tour près des stands** (retour de pilotes AC EVO). AC EVO ne dit pas qui est aux stands (seulement les coordonnées). (1) `acevo` retient les cases de 6 m où TU passes quand tu es aux stands (`pit_cells`) : une voiture là est marquée `pits`. (2) `incidents` (tous les jeux) : une voiture jamais vue rouler depuis 20 s est garée, pas annoncée ; une voiture déjà annoncée arrêtée au même endroit (15 m) n'est plus rappelée à chaque tour. `tests/test_voitures_au_stand.py`. Pas testé en jeu.
 - **Plugin Stream Deck livré avec Apex** (Laurent ne savait plus où le télécharger : seulement joint à la v1.5.4). Le workflow Installateur le construit (`npm ci`, `build.mjs`, profils, `streamdeck pack`, étape `continue-on-error`), le met dans `{app}\\streamdeck\\Apex Radio Stream Deck.streamDeckPlugin` et le joint à chaque version (`ApexRadio-StreamDeck-<v>.streamDeckPlugin`). Réglages : bouton « Installer » (`/api/streamdeck` → `install_streamdeck`, ouvre le fichier ; sinon la page des versions). Construit et vérifié sous Linux (5,9 Mo, comme la 0.5.1). Pas encore passé par la CI Windows.
 

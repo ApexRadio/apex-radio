@@ -135,6 +135,9 @@ class Engineer:
             return  # course finie : plus de stratégie essence (« pas besoin de rentrer » après le damier, 20/11)
         if key is not None and key in self._said:
             return
+        if getattr(self, "tuto_only", False) and not urgent:
+            print(f"  [radio] (pas dit, tuto en cours) {text}")
+            return  # pendant le tuto, l'ingé ne parle que du tuto (22/12)
         sess = self._session_key[2] if getattr(self, "_session_key", None) else "course"
         if not sobriete.BUDGET.allow(text, urgent=urgent, race=sess == "course"):
             print(f"  [radio] (pas dit, trop bavard) {text}")

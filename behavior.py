@@ -583,8 +583,12 @@ class Behavior:
             self.bias_front = (1 - m["bias"]) * 100
             if self.bias_start is None:
                 self.bias_start = self.bias_front
+        # 22/12 : en quittant la séance, LMU remet tout à zéro un instant (« TC Slip passé sur 0 », « TC Cut passé sur 0 »)
+        all_zero = not any(m.get(x) for x in ("tc", "tcslip", "tccut"))
         for k in ("bias", "tc", "abs", "tcslip", "tccut", "map"):
             v = m.get(k)
+            if all_zero and k in ("tcslip", "tccut") and not AC1_MODE:
+                continue
             # AC1 : un 0 n'est pas une absence de valeur quand on a déjà vu un réglage non nul (= TC / ABS mis sur « off »)
             off = AC1_MODE and k in ("tc", "abs") and bool(self.ctrl.get(k))
             if v is None or (v == 0 and k in ("bias", "tc", "abs") and not off) or (k == "bias" and not 0.2 < v < 0.8):

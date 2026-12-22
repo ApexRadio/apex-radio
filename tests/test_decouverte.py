@@ -91,3 +91,13 @@ def test_pages_et_seances(tmp_path):
     d.tick(_garage(), now=1)  # retour au garage après 3 tours : une séance de plus
     assert d.sessions == 1
     assert d.info()["done"] == 1 and d.info()["total"] == 20
+
+
+def test_proposition_sans_reponse_reposee_une_fois(tmp_path):
+    d = _d(tmp_path, new=False)
+    assert "nouveautés" in d.tick(_garage(), now=100)
+    assert d.tick(_garage(), now=100 + 61) is None  # pas de réponse : on n'insiste pas tout de suite
+    assert d.tick(_garage(), now=300) is None
+    assert "nouveautés" in d.tick(_garage(), now=800)  # reposée une fois, plus tard
+    d.tick(_garage(), now=900)
+    assert d.offer == "done"

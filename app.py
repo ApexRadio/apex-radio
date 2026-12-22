@@ -116,7 +116,7 @@ class State:
         import decouverte
 
         # mode découverte : activé d'office pour une nouvelle installation, proposé une fois aux joueurs actuels
-        self.disc = decouverte.Decouverte(new_install=not self.radio.cfg.get("last_car"))
+        self.disc = decouverte.Decouverte()
 
     def track(self) -> str:
         return self.snap.track or self.last_track
@@ -200,7 +200,8 @@ class State:
             # tu as appuyé pour la faire taire, pas pour lui parler : pas de « je n'ai pas compris »
             print(f"  [ingé] (radio coupée par le pilote, « {text} » ignoré)")
             return
-        reply = prefix + phrases.dress(raw, answer=True)
+        # tuto : « Nickel ! » remplace la petite phrase d'accueil (pas de « Nickel ! Reçu, cinq sur cinq. », 22/12)
+        reply = prefix + raw if prefix else phrases.dress(raw, answer=True)
         if self.eng is not None:
             self.eng.radio.appendleft({"t": self.snap.elapsed, "text": f"Toi : {text}", "urgent": False, "me": True, "w": _t.time()})
             self.eng.radio.appendleft({"t": self.snap.elapsed, "text": reply, "urgent": False, "w": _t.time()})
@@ -209,19 +210,19 @@ class State:
 
 
 def disc_tick(state, snap, plan, eng, beh, say) -> None:
-    """Mode découverte : dit l'étape suivante quand c'est calme (radio muette, pas de drapeau)."""
+    """Tuto : dit l'étape suivante quand la radio se tait. Pendant le tuto, le reste de la radio se tait (sauf l'urgent)."""
     d = state.disc
     v = state.voice
-    d.spot_seen = d.spot_seen or getattr(v, "spot_calls", 0) > 0
-    if not d.tip_seen:
-        heads = ("Prochain virage", "Au virage d'après", "Next corner", "The corner after next")
-        d.tip_seen = any(str(r.get("text", "")).startswith(heads) for r in list(eng.radio)[:8])
-    quiet = v.enabled and not v.quiet and v._q.empty() and getattr(v, "_busy", None) is None
     ov = getattr(state, "ov", None)
-    overlays = bool(ov and any(x is True for x in (getattr(ov, "cfg", None) or {}).values()))
-    text = d.tick(snap, quiet=quiet, plan=plan, issues=bool(getattr(beh, "issues", None)), overlays=overlays)
+    if ov and any(x is True for x in (getattr(ov, "cfg", None) or {}).values()):
+        d.page("overlay")
+    quiet = v.enabled and v._q.empty() and getattr(v, "_busy", None) is None
+    text = d.tick(snap, quiet=quiet)
+    eng.tuto_only = d.on
     if text:
-        say(None, text)
+        eng.radio.appendleft({"t": snap.elapsed, "text": text, "urgent": False, "w": time.time()})
+        print(f"  [tuto] {text}")
+        v.say(text, urgent=True)
 
 
 def make_source(demo: bool):
@@ -838,7 +839,7 @@ def make_handler(state: State):
             except Exception:
                 pass
             if self.path.split("?")[0] == "/api/decouverte":
-                body = json.dumps(state.disc.info()).encode()
+                body = json.dumps(state.disc.info(getattr(state.snap, "game", "lmu") or "lmu")).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(body)))
@@ -1185,11 +1186,12 @@ def make_handler(state: State):
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
                 d = state.disc
-                if req.get("reset"):
-                    d.heard("recommence le tuto")
-                elif "on" in req:
-                    d.on, d.offer = bool(req["on"]), "done"
-                    d.save()
+                if req.get("start") or req.get("reset"):
+                    d.start(reset=bool(req.get("reset")))
+                elif req.get("later"):
+                    d.later()
+                elif req.get("stop") or req.get("on") is False:
+                    d.stop()
             elif self.path == "/api/coaching":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))

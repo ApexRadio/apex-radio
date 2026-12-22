@@ -1,14 +1,16 @@
 """
-Mode découverte : Apex présente chaque fonction une seule fois, au moment où elle sert (document validé par Laurent
-le 18/12, « Apex Radio — Mode découverte et dialogues »).
+Tuto d'Apex (« mode découverte ») : en 5 minutes, l'ingé présente ses 20 fonctions, une par une.
 
-- 20 étapes : 4 au garage, 7 en essais, 3 en course, 6 après les séances.
-- Une étape = une phrase courte, parfois « essaie : dis … ». Si le pilote essaie dans les 30 s : « Parfait, c'est ça ! ».
-- Au calme seulement : une étape au plus toutes les 3 minutes en piste (une par minute hors ligne contre l'IA ou au
-  garage), jamais pendant que la radio parle, sous drapeau jaune ou bleu. Rien en course sauf les étapes 12 à 14.
-- Pas de redite : une fonction déjà utilisée (question posée, page ouverte) saute son étape.
-- Le pilote garde la main : « qu'est-ce que tu sais faire ? », « arrête / reprends / recommence le tuto ».
-- Nouvelle installation : activé d'office. Joueur actuel : proposé une fois (« Tu veux que je te montre les nouveautés ? »).
+22/12, demandé par Laurent après un premier essai :
+- au lancement d'Apex, une fenêtre demande « tu veux faire le tuto ? » (plus tard : il est dans les Réglages) ;
+- le tuto demande d'aller dans un week-end de course et de lancer une course de 5 minutes ;
+- pendant le tuto, l'ingé ne parle QUE du tuto (le reste de la radio se tait, sauf le spotter et l'urgent) ;
+- le tableau de bord montre l'étape en cours (« Étape 9 / 20 ») et ce qu'il faut faire.
+
+Étapes 1 à 4 au garage, 5 à 14 en piste, 15 à 20 de retour au garage après la course.
+Une étape « à essayer » attend que le pilote dise la phrase (30 s au plus), puis on passe à la suivante.
+Une fonction déjà utilisée (question posée, page ouverte) saute son étape.
+Le pilote garde la main : « lance / arrête / reprends / recommence le tuto ».
 
 L'état est gardé dans Documents\\Apex Radio\\decouverte.json.
 """
@@ -23,12 +25,18 @@ from pathlib import Path
 
 from i18n import L
 
-TRY_WINDOW = 30.0  # s : le pilote essaie la phrase proposée -> « Parfait, c'est ça ! »
-GAP_TRACK = 180.0  # s entre deux étapes en piste
-GAP_FAST = 60.0  # s au garage, ou en piste hors ligne contre l'IA
-OFFER_WINDOW = 60.0  # s pour répondre oui / non à la proposition
-WARM = 60.0  # °C : pneus « chauds » pour l'étape 6
+TRY_WINDOW = 30.0  # s pour essayer la phrase proposée, avant de passer à la suite
+GAP = 8.0  # s de silence entre deux étapes
+GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
+WARMUP_GREEN = 20.0  # s après le départ de la course : pas de tuto pendant le premier freinage
 TOTAL = 20
+GARAGE, TRACK, AFTER = range(1, 5), range(5, 15), range(15, 21)
+PRAISE = [
+    ("Parfait, c'est ça ! ", "Perfect, that's it! "),
+    ("Nickel ! ", "Spot on! "),
+    ("Exactement. ", "Exactly. "),
+    ("Voilà, c'est ça. ", "There you go. "),
+]
 
 
 def _norm(t: str) -> str:
@@ -40,6 +48,7 @@ def _norm(t: str) -> str:
 INTENTS = {
     1: r"radio check|tu m'entends|m'entends tu|can you hear|hear me",
     2: r"meteo|pluie|pleuv|weather|\brain\b",
+    3: r"^\W*silence\b|tais.?toi|^\W*quiet\b",
     5: r"essence|carburant|\bfuel\b|\bconso",
     6: r"pneu|\btyre|\btire",
     8: r"perds? du temps|ou je perds|secteur|losing time|where am i (slow|losing)|sector",
@@ -94,16 +103,16 @@ STEPS = {
     6: (
         "essais",
         lambda: L(
-            "Tes pneus sont chauds. Tu peux me demander « comment sont mes pneus ».",
-            'Your tyres are warm. You can ask me "how are my tyres".',
+            "Pour tes pneus, demande-moi « comment sont mes pneus ».",
+            'For your tyres, ask me "how are my tyres".',
         ),
         True,
     ),
     7: (
         "essais",
         lambda: L(
-            "Ça, c'est le spotter. Tu préfères des bips ? Change-le dans les Réglages, Annonces.",
-            "That was the spotter. Prefer beeps? Change it in Settings, Calls.",
+            "Quand une voiture est à côté de toi, mon spotter te prévient. Tu préfères des bips ? Réglages, Annonces.",
+            "When a car is alongside, my spotter tells you. Prefer beeps? Settings, Calls.",
         ),
         False,
     ),
@@ -118,8 +127,8 @@ STEPS = {
     9: (
         "essais",
         lambda: L(
-            "Ces conseils, je ne les donne qu'en essais. En course, je me tais.",
-            "I only give these tips in practice. In the race, I keep quiet.",
+            "En essais, je te donne des conseils de pilotage. En course, je me tais.",
+            "In practice I give you driving tips. In the race, I keep quiet.",
         ),
         False,
     ),
@@ -139,8 +148,8 @@ STEPS = {
     12: (
         "course",
         lambda: L(
-            "C'est la course, je reste discret. Pour un point complet, dis « fais-moi le point ».",
-            "It's the race, I'll keep it short. For a full update, say \"give me an update\".",
+            "En course, je ne dis que l'essentiel, comme un vrai ingénieur.",
+            "In the race, I only say what matters, like a real engineer.",
         ),
         False,
     ),
@@ -153,10 +162,10 @@ STEPS = {
     15: (
         "apres",
         lambda: L(
-            "Ton débrief est prêt sur le tableau de bord, page Débrief : chronos, essence et pneus.",
-            "Your debrief is ready on the dashboard, Debrief page: lap times, fuel and tyres.",
+            "Après chaque séance, ton débrief est sur le tableau de bord, page Débrief : chronos, essence et pneus.",
+            "After each session, your debrief is on the dashboard, Debrief page: lap times, fuel and tyres.",
         ),
-        True,
+        False,
     ),
     16: (
         "apres",
@@ -164,7 +173,7 @@ STEPS = {
             "Tu peux te comparer à un autre pilote : page Comparer, en important son tour.",
             "You can compare yourself with another driver: Compare page, by importing their lap.",
         ),
-        True,
+        False,
     ),
     17: (
         "apres",
@@ -172,7 +181,7 @@ STEPS = {
             "J'ai des conseils de réglage pour toi : page Atelier setup. Je ne touche jamais à tes setups.",
             "I have setup tips for you: Setup workshop page. I never touch your setups.",
         ),
-        True,
+        False,
     ),
     18: (
         "apres",
@@ -180,7 +189,7 @@ STEPS = {
             "Je peux afficher des infos par-dessus le jeu, et dans OBS : Réglages, Overlays.",
             "I can show info on top of the game, and in OBS: Settings, Overlays.",
         ),
-        True,
+        False,
     ),
     19: (
         "apres",
@@ -188,7 +197,7 @@ STEPS = {
             "Pour une endurance à plusieurs, prépare tes relais dans la page Relais.",
             "For a team endurance race, plan your stints on the Stints page.",
         ),
-        True,
+        False,
     ),
     20: (
         "apres",
@@ -226,56 +235,100 @@ class Decouverte:
             st = json.loads(self.path.read_text(encoding="utf-8"))
         except Exception:
             pass
-        first = not st
-        self.on = bool(st.get("on", new_install))
-        self.done: set[int] = set(st.get("done", []))
-        self.shown: set[int] = set(st.get("shown", []))  # étapes déjà dites (pas répétées toutes seules)
-        self.sessions = int(st.get("sessions", 0))  # séances finies (étapes 15, 16, 18)
-        self.long_race = bool(st.get("long_race", False))
-        # joueur actuel (pas une nouvelle installation) : on lui propose une fois
-        self.offer = st.get("offer", "todo" if first and not new_install else "done")
-        self.last_t = -1e9
-        self.asked: dict[int, float] = {}  # étape -> heure où on a proposé d'essayer
-        self.offer_t = None
-        self.spot_seen = False
-        self.tip_seen = False
-        self._sess_key = None
-        self._sess_laps = 0
-        self._race_start = None
-        if first:
+        self.on = bool(st.get("on", False))  # tuto en cours
+        self.done: set[int] = set(st.get("done", []))  # fonctions essayées ou présentées
+        self.shown: set[int] = set(st.get("shown", []))  # étapes déjà dites
+        # « todo » : la fenêtre « tu veux faire le tuto ? » s'ouvre au lancement ; « done » : il a répondu
+        self.offer = st.get("offer", "todo")
+        self.cur: int | None = None  # étape dite, en attente d'essai
+        self.cur_t = -1e9
+        self.last_t = -1e9  # dernière phrase du tuto
+        self.intro = False  # phrase d'accueil à dire
+        self._green = None
+        self._praise = 0
+        self.spot_seen = self.tip_seen = False  # (gardés pour app.py)
+        if not st:
             self.save()
 
     # ------------------------------------------------------------ état
     def save(self) -> None:
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(
-                json.dumps(
-                    {
-                        "on": self.on,
-                        "done": sorted(self.done),
-                        "shown": sorted(self.shown),
-                        "sessions": self.sessions,
-                        "long_race": self.long_race,
-                        "offer": self.offer,
-                    }
-                ),
-                encoding="utf-8",
-            )
+            data = {"on": self.on, "done": sorted(self.done), "shown": sorted(self.shown), "offer": self.offer}
+            self.path.write_text(json.dumps(data), encoding="utf-8")
         except Exception:
             pass
 
-    def info(self) -> dict:
-        """Pour la carte « Découvertes » du tableau de bord."""
+    def _passed(self, n: int) -> bool:
+        return n in self.done or n in self.shown
+
+    def _skip(self, n: int, game: str) -> bool:
+        return n == 17 and game != "lmu"  # l'atelier setup n'existe que pour LMU
+
+    def _next_n(self, game: str = "lmu") -> int | None:
+        for n in range(1, TOTAL + 1):
+            if not self._passed(n) and not self._skip(n, game):
+                return n
+        return None
+
+    def _hint(self, game: str = "lmu") -> str:
+        if self.cur is not None:
+            return L("À toi : appuie sur ton bouton radio et dis la phrase.", "Your turn: press your radio button and say the phrase.")
+        n = self._next_n(game)
+        if n is None:
+            return ""
+        if n in GARAGE:
+            return L("Au garage, écoute l'ingé.", "In the garage, listen to the engineer.")
+        if n in TRACK:
+            return L(
+                "Lance un week-end de course avec une course de 5 minutes, et prends la piste.",
+                "Start a race weekend with a 5-minute race, and go on track.",
+            )
+        return L("Finis la course, puis reviens au garage.", "Finish the race, then go back to the garage.")
+
+    def info(self, game: str = "lmu") -> dict:
+        """Pour la fenêtre du lancement et la carte « Tuto » du tableau de bord."""
         steps = []
         for n in range(1, TOTAL + 1):
-            steps.append({"n": n, "done": n in self.done, "text": _text(n)})
-        return {"on": self.on, "done": len(self.done), "total": TOTAL, "steps": steps}
+            st = "cur" if n == self.cur else "done" if n in self.done else "seen" if n in self.shown else "todo"
+            steps.append({"n": n, "state": st, "text": _text(n, game)})
+        nxt = self.cur or self._next_n(game)
+        passed = sum(1 for n in range(1, TOTAL + 1) if self._passed(n) or self._skip(n, game))
+        return {
+            "on": self.on,
+            "ask": self.offer == "todo",
+            "step": nxt or TOTAL,
+            "passed": passed,
+            "done": len(self.done),
+            "total": TOTAL,
+            "text": _text(nxt, game) if nxt else "",
+            "hint": self._hint(game) if self.on else "",
+            "steps": steps,
+        }
 
     def _check(self, n: int) -> None:
         if n not in self.done:
             self.done.add(n)
             self.save()
+
+    # ------------------------------------------------------------ commandes
+    def start(self, reset: bool = False, now: float | None = None) -> None:
+        """Lance le tuto (fenêtre du lancement, bouton des Réglages, « lance le tuto »)."""
+        now = time.monotonic() if now is None else now
+        if reset or self._next_n() is None:
+            self.done, self.shown = set(), set()
+        self.on, self.offer, self.intro, self.cur = True, "done", True, None
+        self.last_t = now - GAP
+        self.save()
+
+    def later(self) -> None:
+        """« Plus tard » dans la fenêtre du lancement : le tuto attend dans les Réglages."""
+        self.offer = "done"
+        self.save()
+
+    def stop(self) -> None:
+        self.on, self.offer, self.cur = False, "done", None
+        self.save()
 
     # ------------------------------------------------------------ ce que fait le pilote
     def page(self, name: str) -> None:
@@ -288,183 +341,106 @@ class Decouverte:
         """Le pilote a parlé. Renvoie (réponse à la place d'Apex ou None, préfixe à ajouter à la réponse normale)."""
         now = time.monotonic() if now is None else now
         t = _norm(text)
-        # proposition aux joueurs actuels : oui / non
-        if self.offer == "pending" and self.offer_t is not None and now - self.offer_t < OFFER_WINDOW:
-            if re.search(r"^\W*(oui|ouais|vas.?y|d'accord|ok|yes|yeah|sure|go)\b", t):
-                self.offer, self.on = "done", True
-                self.last_t = now - GAP_FAST + 5  # première étape très vite
-                self.save()
-                return L(
-                    "Super, c'est parti. Je te montre tout au fur et à mesure.", "Great, let's go. I'll show you everything as we go."
-                ), ""
-            if re.search(r"^\W*(non|no|nope|pas maintenant|plus tard|later)\b", t):
-                self.offer, self.on = "done", False
-                self.save()
-                return L(
-                    "D'accord. Si tu changes d'avis, dis « qu'est-ce que tu sais faire ».",
-                    'OK. If you change your mind, say "what can you do".',
-                ), ""
-        # commandes du tuto
         if re.search(r"(arrete|stop|coupe).{0,12}(tuto|decouverte|tutorial)", t):
-            self.on, self.offer = False, "done"
-            self.save()
-            return L("D'accord, je ne te présente plus rien.", "OK, I won't introduce anything else."), ""
+            self.stop()
+            return L(
+                "D'accord, j'arrête le tuto. Tu le retrouves dans les Réglages.", "OK, tutorial stopped. You'll find it in Settings."
+            ), ""
         if re.search(r"(recommence|reset|restart|redemarre).{0,12}(tuto|decouverte|tutorial)", t):
-            self.done, self.shown, self.sessions, self.long_race = set(), set(), 0, False
-            self.on, self.offer = True, "done"
-            self.save()
-            return L("C'est reparti de zéro, je te remontre tout.", "Starting over, I'll show you everything again."), ""
-        if re.search(r"(reprends|resume|relance|continue).{0,12}(tuto|decouverte|tutorial)", t):
-            self.on, self.offer = True, "done"
-            self.save()
-            return L("D'accord, je reprends là où on s'était arrêtés.", "OK, picking up where we left off."), ""
+            self.start(reset=True, now=now)
+            return L("C'est reparti de zéro.", "Starting over."), ""
+        if re.search(r"(reprends|resume|relance|continue|lance|commence|start|demarre|fais.?moi).{0,12}(tuto|decouverte|tutorial)", t):
+            self.start(now=now)
+            return L("D'accord, on y va.", "OK, let's go."), ""
         if re.search(r"qu'?est.?ce que tu sais faire|que sais.?tu faire|tu sais faire quoi|what can you do|what do you do", t):
-            nxt = [n for n in range(1, TOTAL) if n not in self.done]
-            if not nxt:
-                return _text(20), ""
-            n = next((k for k in nxt if STEPS[k][2]), nxt[0])  # de préférence une étape à essayer
-            self.shown.add(n)
-            self.asked[n] = now
-            self.save()
-            return _text(n), ""
-        # une fonction utilisée : on coche (et on félicite si on venait de la proposer)
+            if self.on:
+                return None, ""
+            return L(
+                "Plein de choses ! Pour tout voir en 5 minutes, dis « lance le tuto ».",
+                'Lots of things! To see it all in 5 minutes, say "start the tutorial".',
+            ), ""
+        # une fonction utilisée : on coche (et on félicite si c'était l'étape en cours)
         prefix = ""
         for n, pat in INTENTS.items():
             if re.search(pat, t):
-                fresh = n not in self.done and now - self.asked.get(n, -1e9) < TRY_WINDOW
+                was_cur = self.on and n == self.cur
                 self._check(n)
-                if fresh and self.on:
-                    prefix = L("Parfait, c'est ça ! ", "Perfect, that's it! ")
-                    if n == 1:  # radio check réussi : on enchaîne avec l'étape 2, comme prévu
-                        self.last_t = now - GAP_FAST + 3
+                if was_cur:
+                    self.cur = None
+                    self.last_t = now - GAP + GAP_AFTER_TRY  # la suite vient vite, après la réponse
+                    prefix = L(*PRAISE[self._praise % len(PRAISE)])
+                    self._praise += 1
         return None, prefix
 
-    # ------------------------------------------------------------ ce qu'Apex propose
-    def _sessions(self, s) -> None:
-        """Compte les séances roulées (fin de séance ou retour au garage après quelques tours)."""
-        key = (getattr(s, "track", ""), getattr(s, "session_code", 0), getattr(s, "session", ""))
-        if s.on_track and s.track:
-            if key != self._sess_key:
-                self._sess_key, self._sess_laps = key, 0
-                self._race_start = None
-            self._sess_laps = max(self._sess_laps, s.laps_done)
-            if s.session == "course" and s.game_phase == 5 and self._race_start is None:
-                self._race_start = s.elapsed
-            if s.session == "course" and self._race_start is not None and s.elapsed - self._race_start > 3600:
-                if not self.long_race:
-                    self.long_race = True
-                    self.save()
-        elif self._sess_key is not None:
-            if self._sess_laps >= 1:
-                self.sessions += 1
-                self.save()
-            self._sess_key, self._sess_laps = None, 0
-
-    def tick(self, s, now: float | None = None, quiet: bool = True, plan=None, issues: bool = False, overlays: bool = False) -> str | None:
-        """Appelée à chaque lecture du jeu. Renvoie la phrase à dire, ou None."""
+    # ------------------------------------------------------------ ce qu'Apex dit
+    def tick(self, s, now: float | None = None, quiet: bool = True, **_) -> str | None:
+        """Appelée à chaque lecture du jeu. Renvoie la phrase du tuto à dire, ou None."""
         now = time.monotonic() if now is None else now
-        try:
-            self._sessions(s)
-        except Exception:
-            pass
-        if overlays:
-            self.page("overlay")
-        if not getattr(s, "connected", False):
+        if not self.on:
             return None
         import i18n
 
         if i18n.LANG not in ("fr", "en"):
             return None  # les phrases à essayer ne sont reconnues qu'en français et en anglais pour l'instant
-        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
-        if self.offer == "todo" and garage and (self.offer_t is None or now - self.offer_t > 600):
-            self.offer, self.offer_t = "pending", now
-            self.save()
+        game = getattr(s, "game", "lmu")
+        if self.intro and quiet:
+            self.intro = False
+            self.last_t = now
+            n = self._next_n(game)
+            if n is None or n == 1:
+                return L(
+                    "C'est parti pour le tuto, il dure 5 minutes. Lance un week-end de course avec une course de 5 minutes. "
+                    "Pendant le tuto, je ne te parle que de lui.",
+                    "Here we go, the tutorial takes 5 minutes. Start a race weekend with a 5-minute race. "
+                    "During the tutorial, that's all I'll talk about.",
+                )
             return L(
-                "J'ai plein de nouveautés. Tu veux que je te les montre au fur et à mesure ? Dis « oui » ou « non ».",
-                'I have lots of new things. Want me to show them to you as we go? Say "yes" or "no".',
+                f"On reprend le tuto à l'étape {n}. Pendant le tuto, je ne te parle que de lui.",
+                f"Back to the tutorial, step {n}. During the tutorial, that's all I'll talk about.",
             )
-        if self.offer == "pending" and self.offer_t is not None and now - self.offer_t > OFFER_WINDOW:
-            # pas de réponse (22/12 : Laurent n'entendait pas la voix) : on reposera la question une fois, au garage suivant
-            self.offer_tries = getattr(self, "offer_tries", 0) + 1
-            self.offer = "todo" if self.offer_tries < 2 else "done"
-            self.save()
+        if not getattr(s, "connected", False) or not quiet:
             return None
-        if not self.on or not quiet:
+        # en attente d'un essai : on laisse le temps au pilote
+        if self.cur is not None:
+            if now - self.cur_t < TRY_WINDOW:
+                return None
+            self.cur = None  # pas essayé : on passe à la suite
+            self.last_t = now - GAP + 2
+        if now - self.last_t < GAP:
             return None
-        if getattr(s, "yellow", False) or getattr(s, "blue", False) or getattr(s, "yellow_sectors", None):
+        if getattr(s, "blue", False):
             return None
-        offline = getattr(s, "offline", None) is True
-        gap = GAP_FAST if (garage or offline) else GAP_TRACK
-        if now - self.last_t < gap:
-            return None
-        n = self._next(s, garage, plan, issues)
+        n = self._next_n(game)
         if n is None:
             return None
+        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
+        race = getattr(s, "session", "") == "course"
+        if race and getattr(s, "game_phase", 0) == 5 and s.on_track:
+            if self._green is None:
+                self._green = now
+        elif not race or not s.on_track:
+            self._green = None
+        if n in TRACK:
+            if not s.on_track or s.in_pits or s.speed < 15:
+                return None
+            if race and (getattr(s, "game_phase", 0) != 5 or self._green is None or now - self._green < WARMUP_GREEN):
+                return None  # pas pendant le départ
+            if n == 8 and getattr(s, "best_lap", None) is None and s.laps_done < 1:
+                return None  # « où je perds du temps » : il faut un tour complet
+        elif n in AFTER:
+            if not garage:
+                return None
+            if not any(self._passed(k) for k in TRACK):
+                return None
         self.last_t = now
         self.shown.add(n)
         if STEPS[n][2]:
-            self.asked[n] = now
+            self.cur, self.cur_t = n, now
         else:
-            self.done.add(n)  # information seulement : cochée une fois dite
-        if n == 20:
-            self.done.add(20)
+            self.done.add(n)
+        text = _text(n, game)
+        if self._next_n(game) is None:  # dernière étape : fin du tuto, la radio reprend normalement
+            self.on = False
+            text += " " + L("Fin du tuto, je reprends mon travail normal.", "That's the end of the tutorial, back to normal.")
         self.save()
-        return _text(n, getattr(s, "game", "lmu"))
-
-    def _ready(self, n: int) -> bool:
-        return n not in self.done and n not in self.shown
-
-    def _next(self, s, garage: bool, plan, issues: bool) -> int | None:
-        sess = getattr(s, "session", "")
-        race = sess == "course"
-        if garage and not race:
-            for n in (1, 2, 3, 4):
-                if self._ready(n):
-                    if n == 2 and 1 not in self.done and 1 in self.shown:
-                        return None  # on attend le radio check avant la suite
-                    return n
-            after = [
-                (15, self.sessions >= 1),
-                (16, self.sessions >= 2),
-                (17, issues and getattr(s, "game", "lmu") == "lmu"),
-                (18, self.sessions >= 3),
-                (19, self.long_race),
-            ]
-            for n, ok in after:
-                if ok and self._ready(n):
-                    return n
-            if all(k in self.done or k in self.shown for k in range(1, TOTAL)) and self._ready(20):
-                return 20
-            return None
-        if race:
-            if 0 < getattr(s, "game_phase", 0) < 5 and self._ready(12):
-                return 12
-            if not s.on_track or s.in_pits or s.game_phase != 5:
-                return None
-            ga, gb = getattr(s, "gap_class_ahead", None), getattr(s, "gap_class_behind", None)
-            calm = (ga is None or ga > 1.5) and (gb is None or gb > 1.5)
-            if not calm:
-                return None  # jamais pendant une bataille
-            if s.laps_done >= 3 and self._ready(13):
-                return 13
-            lub = getattr(plan, "laps_until_box", None) if plan is not None else None
-            if lub is not None and lub <= 2 and self._ready(14):
-                return 14
-            return None
-        # essais / qualif / warm-up, en piste
-        if not s.on_track or s.in_pits or s.speed < 15:
-            return None
-        temps = [x for x in (getattr(s, "tyre_temp", None) or []) if x]
-        cands = [
-            (5, s.laps_done >= 2),
-            (6, len(temps) == 4 and min(temps) >= WARM),
-            (7, self.spot_seen),
-            (8, getattr(s, "best_lap", None) is not None),
-            (9, self.tip_seen),
-            (10, s.laps_done >= 5),
-            (11, s.laps_done >= 8),
-        ]
-        for n, ok in cands:
-            if ok and self._ready(n):
-                return n
-        return None
+        return text

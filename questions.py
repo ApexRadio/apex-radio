@@ -957,7 +957,16 @@ def penalty(s: Snapshot, p: Plan) -> str:
     )
 
 
+def car_fine(s: Snapshot, p: Plan) -> str:
+    """« La voiture est stable » (22/12, réponse à « un souci avec la voiture ? ») : on garde le réglage."""
+    return L("Parfait, alors on garde ce réglage. Dis-moi si ça change.", "Great, then we keep this setup. Tell me if it changes.")
+
+
 TOPICS[:0] = [
+    (
+        r"^(la )?(voiture|caisse|bagnole|elle) (est|reste|va) (bien |tres |super |plutot |assez )?(stable|bien|equilibree|saine|parfaite?|nickel)\b|^(pas de|aucun) (souci|probleme)|^tout va bien|^(the )?car (is|feels) (stable|good|fine|great|balanced)|^no (problem|issue)s?\b",
+        car_fine,
+    ),
     (
         r"(manque|manquer|manquera|manquerait|faut il|faudra|faudrait|besoin|il me faut).{0,40}(finir|jusqu a la fin|aller au bout|l arrivee|la fin de la course)",
         to_finish,

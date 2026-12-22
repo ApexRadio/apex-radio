@@ -376,7 +376,7 @@ class Decouverte:
         if i18n.LANG not in ("fr", "en"):
             return None  # les phrases à essayer ne sont reconnues qu'en français et en anglais pour l'instant
         garage = not s.on_track or (s.in_pits and s.speed < 1.0)
-        if self.offer == "todo" and garage:
+        if self.offer == "todo" and garage and (self.offer_t is None or now - self.offer_t > 600):
             self.offer, self.offer_t = "pending", now
             self.save()
             return L(
@@ -384,8 +384,11 @@ class Decouverte:
                 'I have lots of new things. Want me to show them to you as we go? Say "yes" or "no".',
             )
         if self.offer == "pending" and self.offer_t is not None and now - self.offer_t > OFFER_WINDOW:
-            self.offer = "done"  # pas de réponse : on n'insiste pas
+            # pas de réponse (22/12 : Laurent n'entendait pas la voix) : on reposera la question une fois, au garage suivant
+            self.offer_tries = getattr(self, "offer_tries", 0) + 1
+            self.offer = "todo" if self.offer_tries < 2 else "done"
             self.save()
+            return None
         if not self.on or not quiet:
             return None
         if getattr(s, "yellow", False) or getattr(s, "blue", False) or getattr(s, "yellow_sectors", None):

@@ -581,6 +581,11 @@ class Voice:
             self._spot_cache[key] = wav
         return wav
 
+    def _has_engine(self) -> bool:
+        """Une voix est chargée : Piper, Kokoro ou Pocket. 22/12 : avec Estelle choisie au démarrage, Piper n'était
+        jamais chargé et aucune phrase ne sortait, jusqu'à ce qu'on passe une fois par Siwis."""
+        return any(getattr(self, a, None) is not None for a in ("_piper", "_kokoro", "_pocket"))
+
     def _warm(self) -> None:
         """Prépare à l'avance les phrases du spotter : elles partent sans délai de calcul."""
         if self._piper is None and getattr(self, "_kokoro", None) is None:
@@ -721,7 +726,7 @@ class Voice:
             if not again:
                 evenements.noter("radio", texte=text, urgent=True if prio <= 0 and not spot else None, spot=True if spot else None)
             try:
-                if self._piper is not None:
+                if self._has_engine():
                     self._cut.clear()
                     self._busy = "spot" if spot else "info"
                     wav = self._wav(text, spot)

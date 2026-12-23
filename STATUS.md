@@ -37,7 +37,18 @@
 - 🇫🇷 **Reconnaissance vocale** : un seul mode (le rapide) ; le mode « précis » était 2 à 3 fois plus lent en course. Son modèle (1,5 Go, dossier `models\whisper` de `%LOCALAPPDATA%\Apex Radio`) peut être supprimé.
 - 🇬🇧 **Speech recognition**: a single mode (the fast one); the "precise" mode was 2–3× slower in races. Its 1.5 GB model can be deleted.
 - 🇬🇧 **"Talk again"** is no longer mistaken for a repair order (French).
+- 🇫🇷 **Plantage corrigé** : Apex se fermait d'un coup quand on appuyait sur le bouton radio pendant que l'ingé parlait (le bip du micro coupait le son de la voix en même temps qu'elle). Et si Apex se ferme encore tout seul, le journal dit maintenant où.
+- 🇬🇧 **Crash fixed**: Apex could close suddenly when you pressed the radio button while the engineer was talking. If Apex ever closes by itself again, the log now says where.
+- 🇫🇷 **Conseil setup au garage** : après la course, « qu'est-ce que tu changerais au setup » répond avec l'analyse de tes tours (avant : « monte dans la voiture »).
+- 🇬🇧 **Setup advice in the garage**: after the race, "what would you change on the setup" answers from your laps (it used to say "get in the car").
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
+
+## 23/12/2026 (soir)
+- Plantage (2 fois aujourd'hui, journaux 18h10 et 19h43) : journal coupé net à l'ouverture du micro pendant que la voix parlait.
+  Cause : le bip du micro jouait avec `sd.play` (flux global de sounddevice) et fermait le flux de la voix pendant que la voix
+  faisait `sd.stop` dans son fil. Chaque son a son propre flux (`voice.play_stream`), verrou `voice.PA_LOCK` autour des
+  ouvertures / fermetures (micro compris), `faulthandler` écrit la pile de chaque fil dans le journal en cas de plantage natif.
+- Tuto : « bips » lu « bipse » (`_SPELL`) ; au garage après la course, conseil setup de la séance (`questions.SETUP_AFTER`).
 
 ## 22/12/2026
 - « Tout est chaud » seulement quand pneus (idéal − 12 °C) et freins avant (moitié du seuil, maintenant) le sont vraiment (bb3677a, installé).

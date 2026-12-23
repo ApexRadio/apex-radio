@@ -50,7 +50,7 @@ def test_tuto_en_entier(tmp_path):
         x = d.tick(_garage(), now=now)
         if x:
             said.append(x)
-    assert len(said) == 4  # le reste du garage, puis on attend la piste
+    assert len(said) == len(GARAGE) - 2  # le reste du garage, puis on attend la piste
     assert "week-end de course" in d.info()["hint"]
     s = _track()
     now += 100
@@ -135,3 +135,22 @@ def test_ordres_du_stand_seulement_sur_lmu(tmp_path):
     s.game = "lmu"
     d2.tick(s, now=1)
     assert "deux avant" in d2.tick(s, now=1 + GAP_TRACK)
+
+
+def test_silence_puis_reparle_et_pages_a_ouvrir(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= {1, 21, 2, 22}
+    d.tick(_garage(), now=1)
+    assert "silence" in d.tick(_garage(), now=1 + GAP)
+    assert d.heard("silence", now=12)[1]  # félicité
+    assert "reparle" in d.tick(_garage(), now=12 + GAP)
+    d.tick(_garage(), now=12 + GAP + TRY_WINDOW + 1)  # jamais dit « reparle » : la radio est rallumée
+    assert d.wake
+    d.shown |= set(TRACK) | {4}
+    t = d.tick(_garage(), now=200)
+    assert "Ouvre la page Débrief" in t
+    d.page("debrief")
+    assert d.cur is None and d._lead
+    t = d.tick(_garage(), now=300)
+    assert t.split(" ")[0] in ("Parfait,", "Nickel", "Exactement.", "Voilà,") and "Comparer" in t

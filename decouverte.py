@@ -7,7 +7,8 @@ Tuto d'Apex (« mode découverte ») : en 5 minutes, l'ingé présente ses 20 fo
 - pendant le tuto, l'ingé ne parle QUE du tuto (le reste de la radio se tait, sauf le spotter et l'urgent) ;
 - le tableau de bord montre l'étape en cours (« Étape 9 / 20 ») et ce qu'il faut faire.
 
-Étapes 1 à 4 au garage, 5 à 14 en piste, 15 à 20 de retour au garage après la course.
+Étapes du garage, puis en piste, puis de retour au garage après la course : le setup d'abord (23/12 au soir,
+Laurent : « vu qu'on vient de finir la course, ça serait logique de passer par le setup avant »), puis les pages.
 Une étape « à essayer » attend que le pilote dise la phrase (30 s au plus), puis on passe à la suivante.
 Une fonction déjà utilisée (question posée, page ouverte) saute son étape.
 Le pilote garde la main : « lance / arrête / reprends / recommence le tuto ».
@@ -39,10 +40,11 @@ GAP_TRACK = 5.0
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
 GAP_AFTER_TRY_TRACK = 1.5  # idem en piste
 WARMUP_GREEN = 10.0  # s après le départ de la course : pas de tuto pendant le premier freinage
-# ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste, le mode setup à la fin
+# ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste ; après la course, le setup
+# tout de suite (atelier, puis « qu'est-ce que tu changerais au setup »), puis débrief, comparer, relais, overlays
 GARAGE = [1, 21, 2, 22, 3, 32, 4]
 TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 31]  # 30, 31 : LMU seulement
-AFTER = [15, 16, 18, 19, 17, 29, 20]
+AFTER = [17, 29, 15, 16, 19, 18, 20]
 ORDER = GARAGE + TRACK + AFTER
 TOTAL = len(ORDER)
 PRAISE = [
@@ -289,8 +291,8 @@ STEPS = {
     29: (
         "apres",
         lambda: L(
-            "Après tes tours, demande-moi « qu'est-ce que tu changerais au setup » : je te dis quoi régler.",
-            'After your laps, ask me "what would you change on the setup": I\'ll tell you what to adjust.',
+            "Demande-moi aussi « qu'est-ce que tu changerais au setup » : je te dis quoi régler d'après tes tours.",
+            'Ask me too "what would you change on the setup": I\'ll tell you what to adjust from your laps.',
         ),
         True,
     ),
@@ -303,14 +305,14 @@ def _text(n: int, game: str = "lmu") -> str:
     if n == 17:
         if game == "lmu":
             return L(
-                "Le mode setup : page Atelier setup du tableau de bord. Après tes tours, je te prépare deux setups, un pour la "
-                "qualif et un pour la course, à charger dans le garage. Je ne touche jamais à tes setups à toi.",
-                "Setup mode: Setup workshop page on the dashboard. After your laps, I prepare two setups, one for qualifying "
-                "and one for the race, to load in the garage. I never touch your own setups.",
+                "Maintenant, le setup : ouvre la page Atelier setup du tableau de bord. D'après tes tours, je te prépare deux "
+                "setups, un pour la qualif et un pour la course, à charger dans le garage. Je ne touche jamais à tes setups à toi.",
+                "Now, the setup: open the Setup workshop page on the dashboard. From your laps, I prepare two setups, one for "
+                "qualifying and one for the race, to load in the garage. I never touch your own setups.",
             )
         return L(
-            "Pour le setup, sur ce jeu je te conseille à la radio. Les fichiers de setup tout prêts, c'est pour l'instant sur Le Mans Ultimate.",
-            "For the setup, in this game I give you advice on the radio. Ready-made setup files are only for Le Mans Ultimate for now.",
+            "Maintenant, le setup : sur ce jeu, je te conseille à la radio. Les fichiers de setup tout prêts, c'est pour l'instant sur Le Mans Ultimate.",
+            "Now, the setup: in this game, I give you advice on the radio. Ready-made setup files are only for Le Mans Ultimate for now.",
         )
     if n == 14:
         if game == "lmu":
@@ -650,9 +652,10 @@ class Decouverte:
         self.last_t = now
         self.last_n = n
         self.shown.add(n)
-        if self._is_try(n, game):
+        if self._is_try(n, game) and not (n in DO_STEPS and n in self.done):
             self.cur, self.cur_t, self.tries, self._wrong = n, now, 0, False  # (sauvé plus bas)
         else:
+            # (une page déjà ouverte, comme l'atelier qui s'ouvre tout seul au drapeau à damier : rien à attendre)
             self.done.add(n)
         text = getattr(self, "_lead", "") + here + _text(n, game)
         self._lead = ""

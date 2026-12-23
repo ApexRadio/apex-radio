@@ -80,7 +80,11 @@ def test_tuto_en_entier(tmp_path):
             said.append(x)
         if d.cur:
             d.skip(now)
-    assert "Atelier setup" in said[-3] and "Fin du tuto" in said[-1] and not d.on
+    # 23/12 au soir (Laurent) : après la course, le setup d'abord, puis débrief, comparer, relais, overlays
+    after = said[len(TRACK) :]
+    assert "Atelier setup" in after[0] and "changerais au setup" in after[1] and "débrief" in after[2]
+    assert "Comparer" in after[3] and "Relais" in after[4] and "Overlays" in after[5]
+    assert "Fin du tuto" in after[-1] and not d.on
     assert d.info()["passed"] == TOTAL
 
 
@@ -161,12 +165,12 @@ def test_silence_puis_reparle_et_pages_a_ouvrir(tmp_path):
     assert "suite" in d.heard("étape suivante", now=120)[0]
     assert d.wake  # « reparle » jamais réussi : la radio est rallumée
     d.shown |= set(TRACK) | {4}
-    t = d.tick(_garage(), now=200)
-    assert "Ouvre la page Débrief" in t and "tableau de bord" in d.info()["hint"]
-    d.page("debrief", now=250)
+    t = d.tick(_garage(), now=200)  # après la course : le setup d'abord (23/12 au soir)
+    assert "ouvre la page Atelier setup" in t and "tableau de bord" in d.info()["hint"]
+    d.page("atelier", now=250)
     assert d.cur is None and d._lead
     t = d.tick(_garage(), now=300)
-    assert t.split(" ")[0] in ("Parfait,", "Nickel", "Exactement.", "Voilà,") and "Comparer" in t
+    assert t.split(" ")[0] in ("Parfait,", "Nickel", "Exactement.", "Voilà,") and "changerais au setup" in t
 
 
 def test_reglages_a_ouvrir_et_texte_affiche(tmp_path):
@@ -226,7 +230,7 @@ def test_course_finie_avant_la_fin_du_tuto(tmp_path):
     assert "radio normale" not in t and "Lance un week-end" not in d.info()["hint"]
     d.skip(now=40)
     t = d.tick(_garage(), now=40 + GAP)
-    assert "Débrief" in t and not t.startswith("On termine")  # puis la fin du tuto, au garage
+    assert "Atelier setup" in t and not t.startswith("On termine")  # puis la fin du tuto au garage, setup d'abord
 
 
 def test_etape_suivante_quand_rien_n_est_en_attente(tmp_path):
@@ -291,3 +295,27 @@ def test_reprise_au_garage_avant_la_piste(tmp_path):
     d2.intro = True
     t = d2.tick(_garage(), now=1)
     assert "On reprend" in t and "lance un week-end de course" in t
+
+
+def test_setup_tout_de_suite_apres_la_course(tmp_path):
+    from decouverte import AFTER
+
+    assert AFTER[:2] == [17, 29] and AFTER[-1] == 20  # 23/12 au soir : « passer par le setup avant »
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | set(TRACK)
+    d.done |= set(GARAGE) | set(TRACK)
+    d.tick(_garage(), now=1)  # (accueil)
+    t = d.tick(_garage(), now=1 + GAP)
+    assert t.startswith("Maintenant, le setup") and d.cur == 17  # on attend qu'il ouvre la page
+
+
+def test_page_deja_ouverte_pas_d_attente(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | set(TRACK)
+    d.page("atelier")  # l'atelier s'est ouvert tout seul au drapeau à damier
+    d.tick(_garage(), now=1)
+    assert "Atelier setup" in d.tick(_garage(), now=1 + GAP)
+    assert d.cur is None  # rien à attendre : la question du setup vient juste après
+    assert "changerais au setup" in d.tick(_garage(), now=1 + 2 * GAP)

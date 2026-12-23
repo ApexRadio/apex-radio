@@ -645,8 +645,10 @@ class Voice:
             with wave.open(io.BytesIO(wav)) as w:
                 rate = w.getframerate() or 22050
                 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype("float32") / 32768.0
-            sd.play(x, rate, device=dev)
-            end = _t.monotonic() + len(x) / float(rate) + 0.05
+            # 23/12 : « elle s'arrête, elle reprend » quand le PC est chargé (jeu + reconnaissance) : la voix a plus de
+            # marge de lecture ; le spotter, lui, garde la lecture la plus rapide
+            sd.play(x, rate, device=dev, latency="low" if getattr(self, "_busy", None) == "spot" else "high")
+            end = _t.monotonic() + len(x) / float(rate) + 0.3
             while _t.monotonic() < end:
                 if self._hush.wait(0.02):
                     sd.stop()

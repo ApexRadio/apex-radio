@@ -1266,7 +1266,8 @@ COMMANDS = [
         "quiet",
     ),
     (
-        r"reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
+        # 23/12 : « reparle » compris « Répare-le » par la reconnaissance (et l'ingé réglait une réparation au stand !)
+        r"reparle|repale|reparler|^\s*repare?s? les?\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
         "talk",
     ),
     (

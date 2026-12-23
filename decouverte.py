@@ -531,9 +531,11 @@ class Decouverte:
             if n is None or n == 1:
                 return L(
                     "C'est parti pour le tuto, il dure 5 minutes. Lance un week-end de course avec une course de 5 minutes. "
-                    "Pendant le tuto, je ne te parle que de lui.",
+                    "Pendant le tuto, je ne te parle que de lui. Pour voir chaque étape par-dessus le jeu, mets le jeu "
+                    "en mode fenêtré sans bordure ; sinon, elles sont sur le tableau de bord d'Apex.",
                     "Here we go, the tutorial takes 5 minutes. Start a race weekend with a 5-minute race. "
-                    "During the tutorial, that's all I'll talk about.",
+                    "During the tutorial, that's all I'll talk about. To see each step on top of the game, set the game "
+                    "to borderless windowed mode; otherwise, they're on the Apex dashboard.",
                 )
             return L(
                 f"On reprend le tuto à l'étape {self._order(game).index(n) + 1}. Pendant le tuto, je ne te parle que de lui.",

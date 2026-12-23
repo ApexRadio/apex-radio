@@ -1,7 +1,7 @@
 """Tuto (mode découverte), version du 22/12 : fenêtre au lancement, course de 5 minutes, rien d'autre que le tuto."""
 
 import i18n
-from decouverte import GAP, TRY_WINDOW, WARMUP_GREEN, Decouverte
+from decouverte import GAP, GAP_TRACK, GARAGE, TOTAL, TRACK, TRY_WINDOW, WARMUP_GREEN, Decouverte
 from telemetry import Snapshot
 
 
@@ -40,55 +40,60 @@ def test_tuto_en_entier(tmp_path):
     t = d.tick(_garage(), now=1 + GAP)
     assert "radio check" in t and d.info()["step"] == 1
     assert "dis la phrase" in d.info()["hint"]
-    reply, prefix = d.heard("radio check", now=12)
-    assert reply is None and prefix  # félicité
-    assert "météo" in d.tick(_garage(), now=12 + GAP)
-    # pas essayé : on passe à la suite après 30 s
-    assert d.tick(_garage(), now=20 + TRY_WINDOW - 5) is None
-    assert d.tick(_garage(), now=20 + TRY_WINDOW + 1) is None
-    assert "silence" in d.tick(_garage(), now=20 + TRY_WINDOW + GAP)
-    now = 100.0
-    for _ in range(3):
-        now += GAP
-        d.tick(_garage(), now=now)
-    # les étapes de piste attendent la piste
-    assert d.tick(_garage(), now=now + 60) is None
+    reply, prefix = d.heard("R2 Tech", now=12)  # « radio check » mal reconnu : compte quand même (23/12)
+    assert reply is None and prefix
+    assert "Réglages" in d.tick(_garage(), now=12 + GAP) and "voix" in d.info()["steps"][1]["text"]
+    now = 30.0
+    said = []
+    for _ in range(12):
+        now += TRY_WINDOW + GAP
+        x = d.tick(_garage(), now=now)
+        if x:
+            said.append(x)
+    assert len(said) == 4  # le reste du garage, puis on attend la piste
     assert "week-end de course" in d.info()["hint"]
     s = _track()
     now += 100
     assert d.tick(s, now=now) is None  # juste après le départ : on laisse piloter
+    assert d.muting()  # pendant le tuto, le reste de la radio se tait
     now += WARMUP_GREEN + 1
     said = []
-    for _ in range(40):
-        now += TRY_WINDOW + GAP
+    for _ in range(60):
+        now += TRY_WINDOW + GAP_TRACK
         x = d.tick(s, now=now)
         if x:
             said.append(x)
-    assert len(said) == 10 and "essence" in said[0]
+    assert len(said) == len(TRACK) and "essence" in said[0] and "radio normale" in said[-1]
+    assert not d.muting()  # fin de course : la radio normale reprend
     assert "reviens au garage" in d.info()["hint"]
     for _ in range(20):
         now += TRY_WINDOW + GAP
         x = d.tick(_garage(), now=now)
         if x:
             said.append(x)
-    assert "Fin du tuto" in said[-1] and not d.on
-    assert d.info()["passed"] == 20
+    assert "Atelier setup" in said[-3] and "Fin du tuto" in said[-1] and not d.on
+    assert d.info()["passed"] == TOTAL
 
 
-def test_pas_de_redite_et_atelier_seulement_lmu(tmp_path):
+def test_toutes_les_etapes_presentees_meme_deja_utilisees(tmp_path):
     d = _d(tmp_path)
-    d.heard("combien d'essence", now=5)  # déjà utilisé : l'étape 5 saute
+    d.heard("combien d'essence", now=5)
+    d.page("atelier")
     d.start(now=0)
-    d.shown |= {1, 2, 3, 4}
+    d.shown |= set(GARAGE)
     d.tick(_garage(), now=1)
-    s = _track()
-    d.tick(s, now=10)
-    assert "pneus" in d.tick(s, now=10 + WARMUP_GREEN + GAP)
-    d.shown |= set(range(5, 17))
+    s = _track(session="essais")
+    assert "essence" in d.tick(s, now=10 + GAP_TRACK)  # 23/12 : présentée quand même
+
+
+def test_setup_selon_le_jeu(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | set(TRACK) | {15, 16, 18, 19}
     g = _garage()
     g.game = "acevo"
-    d.tick(g, now=500)  # l'étape des pneus n'a pas été essayée : on passe
-    assert "par-dessus" in d.tick(g, now=500 + GAP)  # étape 17 (atelier setup) sautée hors LMU
+    d.tick(g, now=1)
+    assert "conseille à la radio" in d.tick(g, now=1 + GAP)
 
 
 def test_jamais_quand_la_radio_parle(tmp_path):
@@ -111,4 +116,4 @@ def test_commandes_du_tuto(tmp_path):
 def test_pages(tmp_path):
     d = _d(tmp_path)
     d.page("debrief")
-    assert 15 in d.done and d.info()["done"] == 1 and d.info()["total"] == 20
+    assert 15 in d.done and d.info()["done"] == 1 and d.info()["total"] == TOTAL

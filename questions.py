@@ -964,7 +964,7 @@ def car_fine(s: Snapshot, p: Plan) -> str:
 
 TOPICS[:0] = [
     (
-        r"^(la )?(voiture|caisse|bagnole|elle) (est|reste|va) (bien |tres |super |plutot |assez )?(stable|bien|equilibree|saine|parfaite?|nickel)\b|^(pas de|aucun) (souci|probleme)|^tout va bien|^(the )?car (is|feels) (stable|good|fine|great|balanced)|^no (problem|issue)s?\b",
+        r"^(la |ma |notre )?(voiture|caisse|bagnole|elle) (est|reste|va) (bien |tres |super |plutot |assez )?(stable|bien|equilibree|saine|parfaite?|nickel)\b|^(pas de|aucun) (souci|probleme)|^tout va bien|^(the )?car (is|feels) (stable|good|fine|great|balanced)|^no (problem|issue)s?\b",
         car_fine,
     ),
     (
@@ -1419,7 +1419,7 @@ def _joke(s: Snapshot) -> str:
 
 CHAT = [
     (
-        r"\bm entends?\b|\bm entendez\b|\bm as t en\b|\bm attends\b|\bmentend|tu m en tends|tu me recois|me recois tu|tu recois|radio check|test radio|\ballo\b|"
+        r"\bm entends?\b|\bm entendez\b|\bm as t en\b|\bm attends\b|\bmentend|tu m en tends|tu me recois|me recois tu|tu recois|radio check|test radio|^\W*(r2|radio|rad?io) ?(tech|tek|chec|check|chek)k?\W*$|\ballo\b|"
         r"can you hear|do you hear|hear me|do you copy|you copy",
         _radio_check,
     ),

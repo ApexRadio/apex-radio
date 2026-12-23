@@ -26,11 +26,16 @@ from pathlib import Path
 from i18n import L
 
 TRY_WINDOW = 30.0  # s pour essayer la phrase proposée, avant de passer à la suite
-GAP = 8.0  # s de silence entre deux étapes
+GAP = 8.0  # s de silence entre deux étapes, au garage
+GAP_TRACK = 14.0  # en piste : les étapes s'étalent sur les 5 minutes de course (23/12 : « elle a quasiment pas parlé »)
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
 WARMUP_GREEN = 20.0  # s après le départ de la course : pas de tuto pendant le premier freinage
-TOTAL = 20
-GARAGE, TRACK, AFTER = range(1, 5), range(5, 15), range(15, 21)
+# ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste, le mode setup à la fin
+GARAGE = [1, 21, 2, 22, 3, 4]
+TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14]
+AFTER = [15, 16, 18, 19, 17, 29, 20]
+ORDER = GARAGE + TRACK + AFTER
+TOTAL = len(ORDER)
 PRAISE = [
     ("Parfait, c'est ça ! ", "Perfect, that's it! "),
     ("Nickel ! ", "Spot on! "),
@@ -46,15 +51,22 @@ def _norm(t: str) -> str:
 
 # ce que le pilote dit qui « coche » une étape (même s'il ne l'a jamais entendue : pas de redite)
 INTENTS = {
-    1: r"radio check|tu m'entends|m'entends tu|can you hear|hear me",
+    1: r"radio check|radio chec|r2 ?tech|radio tech|tu m'entends|m'entends tu|can you hear|hear me",
     2: r"meteo|pluie|pleuv|weather|\brain\b",
     3: r"^\W*silence\b|tais.?toi|^\W*quiet\b",
     5: r"essence|carburant|\bfuel\b|\bconso",
     6: r"pneu|\btyre|\btire",
     8: r"perds? du temps|ou je perds|secteur|losing time|where am i (slow|losing)|sector",
-    10: r"perds? l'avant|perds? l'arriere|sous.?vir|survir|losing the (front|rear)|understeer|oversteer",
+    10: r"perds? l'avant|perds? l'arriere|sous.?vir|survir|losing the (front|rear)|understeer|oversteer|stable|equilibr|pas de souci|aucun souci|tout va bien",
     11: r"le point|fais.?moi le point|\bupdate\b|summary|how are we",
     13: r"ecart|\bgap",
+    23: r"position|\bplace\b|classement|where am i\b|what p\b",
+    24: r"chrono|dernier tour|meilleur tour|temps au tour|lap time|last lap|best lap",
+    25: r"\bfreins?\b|\bbrakes?\b",
+    26: r"degat|dommage|etat de (la|ma) voiture|damage",
+    27: r"\brepete|\bredis\b|say again|repeat",
+    28: r"va.{0,12}pleuvoir|prevision|forecast|going to rain",
+    29: r"chang\w* (au|sur le|dans le) (setup|reglage)|conseil.{0,10}(setup|reglage)|setup advice|change (on|in) the setup",
     14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)",
 }
 
@@ -207,12 +219,65 @@ STEPS = {
         ),
         False,
     ),
+    21: (
+        "garage",
+        lambda: L(
+            "Avant de partir : dans les Réglages d'Apex, tu peux changer ma voix, mon volume, l'effet radio et ton bouton radio.",
+            "Before you go: in Apex's Settings, you can change my voice, my volume, the radio effect and your radio button.",
+        ),
+        False,
+    ),
+    22: (
+        "garage",
+        lambda: L(
+            "Dans les Réglages, tu choisis aussi combien je parle, discret, normal ou motivant, et des bips pour le spotter.",
+            "In Settings you also choose how much I talk, quiet, normal or motivating, and beeps for the spotter.",
+        ),
+        False,
+    ),
+    23: ("course", lambda: L("Pour ta place, dis « quelle position ».", 'For your place, say "what position".'), True),
+    24: ("course", lambda: L("Pour tes chronos, dis « mon dernier tour ».", 'For your lap times, say "my last lap".'), True),
+    25: ("course", lambda: L("Pour tes freins, dis « température des freins ».", 'For your brakes, say "brake temperature".'), True),
+    26: (
+        "course",
+        lambda: L(
+            "Après un contact, dis « état de la voiture » : je te dis les dégâts.",
+            'After contact, say "car damage": I\'ll tell you the damage.',
+        ),
+        True,
+    ),
+    27: ("course", lambda: L("Tu as raté une phrase ? Dis « répète ».", 'Missed something? Say "repeat".'), True),
+    28: (
+        "course",
+        lambda: L("Pour la météo à venir, dis « est-ce qu'il va pleuvoir ».", 'For the forecast, say "is it going to rain".'),
+        True,
+    ),
+    29: (
+        "apres",
+        lambda: L(
+            "Après tes tours, demande-moi « qu'est-ce que tu changerais au setup » : je te dis quoi régler.",
+            'After your laps, ask me "what would you change on the setup": I\'ll tell you what to adjust.',
+        ),
+        True,
+    ),
 }
 
 PAGES = {"tel": 4, "debrief": 15, "compare": 16, "atelier": 17, "overlay": 18, "relais": 19}
 
 
 def _text(n: int, game: str = "lmu") -> str:
+    if n == 17:
+        if game == "lmu":
+            return L(
+                "Le mode setup : page Atelier setup du tableau de bord. Après tes tours, je te prépare deux setups, un pour la "
+                "qualif et un pour la course, à charger dans le garage. Je ne touche jamais à tes setups à toi.",
+                "Setup mode: Setup workshop page on the dashboard. After your laps, I prepare two setups, one for qualifying "
+                "and one for the race, to load in the garage. I never touch your own setups.",
+            )
+        return L(
+            "Pour le setup, sur ce jeu je te conseille à la radio. Les fichiers de setup tout prêts, c'est pour l'instant sur Le Mans Ultimate.",
+            "For the setup, in this game I give you advice on the radio. Ready-made setup files are only for Le Mans Ultimate for now.",
+        )
     if n == 14:
         if game == "lmu":
             return L(
@@ -263,13 +328,21 @@ class Decouverte:
         return n in self.done or n in self.shown
 
     def _skip(self, n: int, game: str) -> bool:
-        return n == 17 and game != "lmu"  # l'atelier setup n'existe que pour LMU
+        return False  # 23/12 : le texte change selon le jeu (_text) plutôt que de sauter une étape
 
     def _next_n(self, game: str = "lmu") -> int | None:
-        for n in range(1, TOTAL + 1):
-            if not self._passed(n) and not self._skip(n, game):
+        # 23/12 : le tuto présente toutes ses étapes, même une fonction déjà utilisée (l'atelier setup n'était jamais présenté)
+        for n in ORDER:
+            if n not in self.shown and not self._skip(n, game):
                 return n
         return None
+
+    def muting(self, game: str = "lmu") -> bool:
+        """Le reste de la radio se tait pendant le tuto, sauf une fois les étapes de piste finies (fin de course normale)."""
+        if not self.on:
+            return False
+        n = self._next_n(game)
+        return n is not None and n not in AFTER
 
     def _hint(self, game: str = "lmu") -> str:
         if self.cur is not None:
@@ -289,15 +362,15 @@ class Decouverte:
     def info(self, game: str = "lmu") -> dict:
         """Pour la fenêtre du lancement et la carte « Tuto » du tableau de bord."""
         steps = []
-        for n in range(1, TOTAL + 1):
+        for n in ORDER:
             st = "cur" if n == self.cur else "done" if n in self.done else "seen" if n in self.shown else "todo"
             steps.append({"n": n, "state": st, "text": _text(n, game)})
         nxt = self.cur or self._next_n(game)
-        passed = sum(1 for n in range(1, TOTAL + 1) if self._passed(n) or self._skip(n, game))
+        passed = sum(1 for n in ORDER if n in self.shown)
         return {
             "on": self.on,
             "ask": self.offer == "todo",
-            "step": nxt or TOTAL,
+            "step": (ORDER.index(nxt) + 1) if nxt else TOTAL,
             "passed": passed,
             "done": len(self.done),
             "total": TOTAL,
@@ -367,7 +440,7 @@ class Decouverte:
                 self._check(n)
                 if was_cur:
                     self.cur = None
-                    self.last_t = now - GAP + GAP_AFTER_TRY  # la suite vient vite, après la réponse
+                    self.last_t = now - (GAP_TRACK if n in TRACK else GAP) + GAP_AFTER_TRY  # la suite vient vite
                     prefix = L(*PRAISE[self._praise % len(PRAISE)])
                     self._praise += 1
         return None, prefix
@@ -395,31 +468,34 @@ class Decouverte:
                     "During the tutorial, that's all I'll talk about.",
                 )
             return L(
-                f"On reprend le tuto à l'étape {n}. Pendant le tuto, je ne te parle que de lui.",
-                f"Back to the tutorial, step {n}. During the tutorial, that's all I'll talk about.",
+                f"On reprend le tuto à l'étape {ORDER.index(n) + 1}. Pendant le tuto, je ne te parle que de lui.",
+                f"Back to the tutorial, step {ORDER.index(n) + 1}. During the tutorial, that's all I'll talk about.",
             )
-        if not getattr(s, "connected", False) or not quiet:
+        if not getattr(s, "connected", False):
             return None
-        # en attente d'un essai : on laisse le temps au pilote
-        if self.cur is not None:
-            if now - self.cur_t < TRY_WINDOW:
-                return None
-            self.cur = None  # pas essayé : on passe à la suite
-            self.last_t = now - GAP + 2
-        if now - self.last_t < GAP:
-            return None
-        if getattr(s, "blue", False):
-            return None
-        n = self._next_n(game)
-        if n is None:
-            return None
-        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
         race = getattr(s, "session", "") == "course"
         if race and getattr(s, "game_phase", 0) == 5 and s.on_track:
             if self._green is None:
                 self._green = now
         elif not race or not s.on_track:
             self._green = None
+        if not quiet:
+            return None
+        n = self._next_n(game)
+        if n is None:
+            return None
+        gap = GAP_TRACK if n in TRACK else GAP
+        # en attente d'un essai : on laisse le temps au pilote
+        if self.cur is not None:
+            if now - self.cur_t < TRY_WINDOW:
+                return None
+            self.cur = None  # pas essayé : on passe à la suite
+            self.last_t = now - gap + 2
+        if now - self.last_t < gap:
+            return None
+        if getattr(s, "blue", False):
+            return None
+        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
         if n in TRACK:
             if not s.on_track or s.in_pits or s.speed < 15:
                 return None
@@ -430,7 +506,7 @@ class Decouverte:
         elif n in AFTER:
             if not garage:
                 return None
-            if not any(self._passed(k) for k in TRACK):
+            if not all(k in self.shown for k in TRACK):
                 return None
         self.last_t = now
         self.shown.add(n)
@@ -439,6 +515,11 @@ class Decouverte:
         else:
             self.done.add(n)
         text = _text(n, game)
+        if n == TRACK[-1]:
+            text += " " + L(
+                "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
+                "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",
+            )
         if self._next_n(game) is None:  # dernière étape : fin du tuto, la radio reprend normalement
             self.on = False
             text += " " + L("Fin du tuto, je reprends mon travail normal.", "That's the end of the tutorial, back to normal.")

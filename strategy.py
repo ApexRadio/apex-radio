@@ -136,8 +136,15 @@ class Engineer:
         if key is not None and key in self._said:
             return
         if getattr(self, "tuto_only", False) and not urgent:
-            print(f"  [radio] (pas dit, tuto en cours) {text}")
-            return  # pendant le tuto, l'ingé ne parle que du tuto (22/12)
+            # pendant le tuto, l'ingé ne parle que du tuto (22/12). 23/12 : noté comme dit (sinon « Damier ! » revenait
+            # à chaque lecture du jeu dans le journal, et serait sorti en retard à la fin du tuto)
+            if key is not None:
+                self._said.add(key)
+            muted = self.__dict__.setdefault("_muted", set())
+            if text not in muted:
+                muted.add(text)
+                print(f"  [radio] (pas dit, tuto en cours) {text}")
+            return
         sess = self._session_key[2] if getattr(self, "_session_key", None) else "course"
         if not sobriete.BUDGET.allow(text, urgent=urgent, race=sess == "course"):
             print(f"  [radio] (pas dit, trop bavard) {text}")

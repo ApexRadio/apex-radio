@@ -22,5 +22,21 @@ def test_voiture_stable_comprise():
     s.connected = s.on_track = True
     r = questions.answer("La voiture est stable.", s, Plan())
     assert "garde ce réglage" in r
+    assert "garde ce réglage" in questions.answer("Ma voiture est stable.", s, Plan())
     r = questions.answer("La voiture est instable", s, Plan())
     assert "garde ce réglage" not in r
+
+
+def test_tuto_note_comme_dit():
+    e = Engineer()
+    e.on_say = lambda text, urgent: None
+    e.tuto_only = True
+    e.say("damier", "Damier !")
+    assert "damier" in e._said  # 23/12 : sinon répété à chaque lecture du jeu
+
+
+def test_radio_check_mal_reconnu():
+    i18n.set_lang("fr")
+    s = Snapshot()
+    s.connected = True
+    assert "pas compris" not in questions.answer("R2 Tech.", s, Plan())

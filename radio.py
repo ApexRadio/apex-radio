@@ -27,6 +27,39 @@ RATE = 16000
 import i18n
 from i18n import L
 
+
+class GameFirst:
+    """Pendant la grande reconnaissance (Whisper : plusieurs secondes sur 4 cœurs), Apex passe en priorité
+    « inférieure à la normale » : le jeu garde le processeur et ses images par seconde (23/12, Laurent : grosses
+    chutes d'images/s dès qu'il parlait). La priorité normale revient juste après. Windows seulement."""
+
+    BELOW_NORMAL, NORMAL = 0x00004000, 0x00000020
+
+    def __enter__(self):
+        self.h = self.old = None
+        if sys.platform == "win32":
+            try:
+                import ctypes
+
+                k = ctypes.windll.kernel32
+                self.h = k.GetCurrentProcess()
+                self.old = k.GetPriorityClass(self.h)
+                k.SetPriorityClass(self.h, self.BELOW_NORMAL)
+            except Exception:
+                self.h = None
+        return self
+
+    def __exit__(self, *exc) -> bool:
+        if self.h is not None:
+            try:
+                import ctypes
+
+                ctypes.windll.kernel32.SetPriorityClass(self.h, self.old or self.NORMAL)
+            except Exception:
+                pass
+        return False
+
+
 PROMPT_EN = (
     "Race car radio. Fuel, consumption, energy, tyres, wear, pit, box, stop, "
     "gap ahead, behind, position, weather, rain, laps left, lap time."
@@ -226,6 +259,10 @@ class Radio:
         except Exception:
             pass
         try:
+            # 23/12 : pas d'attente active des cœurs entre deux calculs (ils restaient à 100 % pour rien, le jeu perdait
+            # des images par seconde) ; à poser avant que la reconnaissance ne charge sa bibliothèque de calcul
+            os.environ.setdefault("KMP_BLOCKTIME", "0")
+            os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
             from faster_whisper import WhisperModel
 
             model = "medium" if self.cfg.get("asr") == "precise" else WHISPER_MODEL
@@ -332,15 +369,16 @@ class Radio:
                 audio = (audio * (0.7 / peak)).astype(audio.dtype)  # micro trop bas : on remonte le volume
         except Exception:
             pass
-        segs, _ = self._whisper.transcribe(
-            audio,
-            language=i18n.LANG,
-            beam_size=3,
-            initial_prompt=PROMPTS.get(i18n.LANG) or (PROMPT_EN if i18n.en() else PROMPT),
-            condition_on_previous_text=False,
-            vad_filter=False,
-        )
-        text = " ".join(s.text.strip() for s in segs).strip()
+        with GameFirst():  # le jeu passe avant la reconnaissance (23/12 : chutes d'images/s dès qu'on parlait)
+            segs, _ = self._whisper.transcribe(
+                audio,
+                language=i18n.LANG,
+                beam_size=3,
+                initial_prompt=PROMPTS.get(i18n.LANG) or (PROMPT_EN if i18n.en() else PROMPT),
+                condition_on_previous_text=False,
+                vad_filter=False,
+            )
+            text = " ".join(s.text.strip() for s in segs).strip()
         self._keep_clip(audio, text)
         if HALLU.search(text):
             print(f"  (phrase inventée par la reconnaissance sur un bruit, ignorée : {text})")

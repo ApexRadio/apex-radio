@@ -79,6 +79,33 @@ PHRASES = {
         "il reste combien de tours",
         "qui est devant",
         "qui est derrière",
+        # 23/12 : les phrases du tuto (Laurent : grosses chutes d'images/s dès qu'il parlait). Comprises ici en ~0,1 s,
+        # elles ne passent plus par la grande reconnaissance (Whisper), qui occupe le processeur plusieurs secondes.
+        "radio check",
+        "quelle météo",
+        "silence",
+        "reparle",
+        "quelle position",
+        "mon dernier tour",
+        "où je perds du temps",
+        "température des freins",
+        "je perds l'avant",
+        "je perds l'arrière",
+        "l'écart devant",
+        "l'écart derrière",
+        "est-ce qu'il va pleuvoir",
+        "état de la voiture",
+        "prépare-moi l'arrêt",
+        "change seulement les deux avant",
+        "change seulement les deux arrière",
+        "change les deux pneus avant",
+        "change les quatre pneus",
+        "garde les pneus",
+        "mets les pneus pluie",
+        "répare la carrosserie",
+        "pas d'essence au prochain arrêt",
+        "qu'est-ce que tu changerais au setup",
+        "la voiture est stable",
     ],
     "en": [
         "fuel",
@@ -128,7 +155,37 @@ PHRASES = {
         "lap times",
         "who is ahead",
         "who is behind",
+        # 23/12 : les phrases du tuto (voir plus haut)
+        "what's the weather",
+        "quiet",
+        "talk again",
+        "what position",
+        "my last lap",
+        "brake temperature",
+        "i'm losing the front",
+        "i'm losing the rear",
+        "give me an update",
+        "car damage",
+        "change only the two fronts",
+        "fit the wet tyres",
+        "fit the wet tires",
+        "fix the bodywork",
+        "no fuel at the next stop",
+        "what would you change on the setup",
     ],
+}
+
+# commandes du tuto (decouverte.py), comprises aussi en un instant
+TUTO = {
+    "fr": [
+        "étape suivante",
+        "lance le tuto",
+        "arrête le tuto",
+        "reprends le tuto",
+        "recommence le tuto",
+        "qu'est-ce que tu sais faire",
+    ],
+    "en": ["next step", "start the tutorial", "stop the tutorial", "resume the tutorial", "restart the tutorial", "what can you do"],
 }
 
 MIN_CONF = 0.92  # confiance mini de chaque mot
@@ -176,7 +233,7 @@ class Quick:
                 tmp.unlink(missing_ok=True)
             self.model = Model(str(d))
             words = set(open(d / "graph" / "words.txt", encoding="utf-8").read().split()) if (d / "graph" / "words.txt").exists() else None
-            phrases = [p for p in PHRASES[lang] if words is None or all(w in words for w in p.split())]
+            phrases = [p for p in PHRASES[lang] + TUTO.get(lang, []) if words is None or all(w in words for w in p.split())]
             self.grammar = json.dumps(phrases + ["[unk]"], ensure_ascii=False)
             self.phrases = set(phrases)
             self.lang = lang

@@ -13,6 +13,10 @@
   restait bloqué au garage. Corrigé : partie piste plus rapide (5 s entre les étapes au lieu de 14, rappel à 20 s,
   départ 10 s), étapes de piste finies au garage après le damier, « où je perds du temps » attend un tour sans tout
   bloquer, « étape suivante » / bouton font toujours avancer.
+- 23/12 soir, 2e essai : « lance la course » dit seulement à la fin du garage (plus dans l'accueil) ; « comment je parle »
+  (pas « combien ») ; « Répare-le » compte pour « reparle » ; accueil plus dit deux fois ; commandes du tuto
+  dans les commandes rapides (avec main : 25 phrases de plus, priorité au jeu pendant Whisper, voix sur casque
+  avec plus de marge ; voix-pocket : Estelle / Paul plus forts sans effet radio).
 - Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; nouvel essai de Laurent en vraie course.
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.
@@ -27,6 +31,10 @@
 - 🇬🇧 **"Everything's warm"** only when tyres and brakes really are.
 - 🇫🇷 **Cartes** : plus de faux virages sur les cartes enregistrées bruitées (Brands Hatch Indy sur AC EVO).
 - 🇬🇧 **Maps**: no more false corners on noisy recorded maps.
+- 🇫🇷 **Moins de chutes d'images/s quand tu parles** : 25 phrases courantes de plus comprises en un instant, et le jeu passe avant la reconnaissance vocale.
+- 🇬🇧 **Fewer FPS drops when you talk**: 25 more common phrases understood instantly, and the game comes before speech recognition.
+- 🇫🇷 **« Reparle »** n'est plus compris « répare-le » (l'ingé réglait une réparation au stand).
+- 🇬🇧 **"Talk again"** is no longer mistaken for a repair order (French).
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
 
 ## 22/12/2026

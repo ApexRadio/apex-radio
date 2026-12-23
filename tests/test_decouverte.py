@@ -36,7 +36,8 @@ def test_fenetre_au_lancement_puis_plus_tard(tmp_path):
 def test_tuto_en_entier(tmp_path):
     d = _d(tmp_path)
     d.start(now=0)
-    assert "course de 5 minutes" in d.tick(_garage(), now=1)
+    t0 = d.tick(_garage(), now=1)
+    assert "au garage" in t0 and "week-end" not in t0  # 23/12 : la course se lance à la fin du garage, pas avant
     t = d.tick(_garage(), now=1 + GAP)
     assert "radio check" in t and d.info()["step"] == 1
     assert "dis la phrase" in d.info()["hint"]
@@ -54,6 +55,7 @@ def test_tuto_en_entier(tmp_path):
         if d.cur:
             d.skip(now)
     assert len(said) == len(GARAGE) - 2  # le reste du garage, puis on attend la piste
+    assert "lance un week-end de course avec une course de 5 minutes" in said[-1]  # dernière étape du garage
     assert "week-end de course" in d.info()["hint"]
     s = _track()
     now += 100
@@ -258,3 +260,34 @@ def test_partie_piste_plus_rapide():
     from decouverte import GAP_AFTER_TRY_TRACK, TRY_WINDOW_TRACK
 
     assert GAP_TRACK <= 6 and GAP_AFTER_TRY_TRACK <= 2 and TRY_WINDOW_TRACK <= 20 and WARMUP_GREEN <= 10
+
+
+def test_accueil_dit_une_seule_fois(tmp_path):
+    """23/12 : deux demandes à la suite (double clic) : « C'est parti pour le tuto » dit deux fois."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    assert "C'est parti" in d.tick(_garage(), now=1)
+    d.start(now=3)
+    assert not (d.tick(_garage(), now=4) or "").startswith("C'est parti")
+
+
+def test_repare_le_compte_pour_reparle(tmp_path):
+    """23/12 : « reparle » compris « Répare-le » : l'étape doit passer quand même."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= {1, 21, 2, 22, 3}
+    d.tick(_garage(), now=1)
+    assert "reparle" in d.tick(_garage(), now=1 + GAP)
+    assert d.heard("Repare-le.", now=20)[1]  # félicité
+    assert d.cur is None and 32 in d.done
+
+
+def test_reprise_au_garage_avant_la_piste(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE)
+    d.save()
+    d2 = Decouverte(tmp_path / "decouverte.json")  # Apex relancé
+    d2.intro = True
+    t = d2.tick(_garage(), now=1)
+    assert "On reprend" in t and "lance un week-end de course" in t

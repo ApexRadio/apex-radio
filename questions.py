@@ -855,6 +855,7 @@ TOPICS = [
 
 LAPTIMES = None  # branché par app.py
 BEHAVIOR = None
+SETUP_AFTER = None  # branché par app.py : conseil setup de la séance terminée (au garage, après tes tours)
 REFLAP = None
 PIT_ACTION = None  # fonction appelée pour régler le menu des stands
 REPAIR_SET = None  # fonction(True/False) : réparer ou pas au prochain arrêt ; renvoie True si le menu est re-réglé
@@ -880,6 +881,31 @@ FEEL_OVER = r"perd\w* (l |de l )?arriere|glisse.{0,20}arriere|arriere.{0,15}(gli
 FEEL_UNDER = r"perd\w* (l |de l )?avant|sous vir|sousvir|tourne pas|pousse|elargi|train avant|l avant (glisse|part|decroche|ne tient)|understeer|won t turn|doesn t turn|plows"
 
 FEEL_ASK = r"\b(tu vois|vois tu|est ce que tu|tu as vu|as tu vu|tu remarques|tu constates|tu detectes|d apres toi|selon toi|do you see|can you see|have you seen)\b"
+
+
+SETUP_ASK = (
+    r"(chang|conseil|modifi|amelior|touch|ajust|propos|regler|faire|ferais).{0,30}\b(setup|reglages?|satope)\b"
+    r"|\b(setup|reglages?|satope)\b.{0,30}(chang|conseil|modifi|amelior|touch|ajust|propos)"
+    r"|setup advice|(change|improve|adjust).{0,20}setup"
+)
+
+
+def setup_after() -> str | None:
+    """Au garage : ce que je changerais au setup d'après la séance qui vient de finir (None : pas de tours analysés)."""
+    if SETUP_AFTER:
+        r = SETUP_AFTER()
+        if r:
+            return r
+    b = BEHAVIOR
+    laps = getattr(b, "laps_seen", 0) if b else 0
+    if not laps:
+        return None
+    if laps < 3:
+        return L(
+            "Je n'ai pas encore assez de tours pour te conseiller un réglage : fais-en au moins trois, puis redemande-moi.",
+            "I don't have enough laps yet to suggest a setup change: do at least three, then ask me again.",
+        )
+    return b.summary()
 
 
 def behavior(s: Snapshot, p: Plan) -> str:
@@ -2204,6 +2230,12 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return k
     if not s.on_track and getattr(s, "team", None):
         r = team_answer(t, s.team)
+        if r:
+            return r
+    if not s.on_track and re.search(SETUP_ASK, t):
+        # 23/12 (tuto) : au garage, après la course, « qu'est-ce que tu changerais au setup » répondait « je n'ai pas
+        # encore de données, monte dans la voiture » : l'analyse des tours qu'on vient de faire est encore là
+        r = setup_after()
         if r:
             return r
     if not s.on_track:

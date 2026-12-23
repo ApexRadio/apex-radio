@@ -451,16 +451,24 @@ class Radio:
         # 2 voies si le micro en a : certains casques / micros USB mettent la voix sur la 2e (on gardait la 1re = silence)
         ch = 2 if info.get("max_input_channels", 1) >= 2 else 1
         print(f"  Écoute sur le micro : {name} ({ch} voie{'s' if ch > 1 else ''})")
-        self._rec = sd.InputStream(samplerate=RATE, channels=ch, dtype="float32", callback=cb, device=dev)
-        self._rec.start()
+        from voice import PA_LOCK
+
+        with PA_LOCK:  # jamais en même temps qu'un son qui démarre ou s'arrête (23/12 : plantage)
+            self._rec = sd.InputStream(samplerate=RATE, channels=ch, dtype="float32", callback=cb, device=dev)
+            self._rec.start()
 
     def _stop_rec(self):
         import numpy as np
 
         if self._rec is None:
             return None
-        self._rec.stop()
-        self._rec.close()
+        from voice import PA_LOCK
+
+        with PA_LOCK:
+            try:
+                self._rec.stop()
+            finally:
+                self._rec.close()
         self._rec = None
         if not self._frames:
             return None
@@ -608,15 +616,23 @@ class Radio:
             if not annonces.get("bip"):
                 return
             import numpy as np
-            import sounddevice as sd
 
             sr = 22050
             t = np.arange(int(sr * 0.07)) / sr
             tone = lambda f: 0.22 * np.sin(2 * np.pi * f * t) * np.minimum(1, np.minimum(t, t[::-1]) / 0.008)
             beep = np.concatenate([tone(1250), np.zeros(int(sr * 0.025)), tone(1650)]).astype("float32")
-            from voice import output_index
+            from voice import output_index, play_stream
 
-            sd.play(beep, sr, device=output_index(self.cfg.get("out_name")))  # sans attendre ; même sortie que la voix
+            # 23/12 : dans son propre flux et son propre fil (sd.play coupait le flux de la voix : Apex se fermait)
+            dev = output_index(self.cfg.get("out_name"))  # même sortie que la voix
+            threading.Thread(target=self._bip_play, args=(play_stream, beep, sr, dev), daemon=True).start()
+        except Exception as e:
+            print(f"  [bip] {e!r}")
+
+    @staticmethod
+    def _bip_play(play, beep, sr, dev) -> None:
+        try:
+            play(beep, sr, dev, latency="low")
         except Exception as e:
             print(f"  [bip] {e!r}")
 

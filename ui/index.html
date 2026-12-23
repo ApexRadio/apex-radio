@@ -507,8 +507,6 @@
       <div class="setrow" style="align-items:center"><span data-en="Sound output">Sortie du son</span><select id="outdev" aria-label="Sortie du son"></select></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Where you hear the engineer. Pick your headset if your Discord friends can hear him.">Où tu entends l'ingé. Choisis ton casque si tes amis sur Discord l'entendent.</div>
       <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
-      <div class="setrow"><span data-en="Voice recognition">Reconnaissance vocale</span><div class="setctl"><select id="asr" aria-label="Reconnaissance vocale" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-      <div class="sub" id="asrnote" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).">Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).</div>
     </section>
     <section class="setsec"><h2>🎙️ <span data-en="Engineer">Ingénieur</span></h2>
       <div class="setrow"><span data-en="How much he talks">Ce qu'il dit de lui-même</span><div class="setctl"><select id="talk" aria-label="Ce qu'il dit de lui-même" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
@@ -892,10 +890,6 @@ function render(d) {
   if (d.tone && document.activeElement !== $("tone")) $("tone").value = d.tone;
   if (d.driver_name !== undefined && document.activeElement !== $("drvname")) $("drvname").value = d.driver_name;
   if (d.ptt_mode && document.activeElement !== $("pttmode")) $("pttmode").value = d.ptt_mode;
-  if (d.asr && document.activeElement !== $("asr")) $("asr").value = d.asr;
-  if (d.asr_loading) $("asrnote").textContent = T("Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)", "Loading speech recognition… (the previous one stays active meanwhile)");
-  else if ($("asrnote").dataset.loading) $("asrnote").textContent = T("Reconnaissance vocale prête.", "Speech recognition ready.");
-  $("asrnote").dataset.loading = d.asr_loading ? "1" : "";
   if (d.lmu_mode && document.activeElement !== $("lmumode")) $("lmumode").value = d.lmu_mode;
   if (d.accent && document.activeElement !== $("accent")) { $("accent").value = d.accent; applyAccent(d.accent); }
   $("heard").textContent = t.heard ? `« ${t.heard} »` : "";
@@ -1179,9 +1173,6 @@ const ENC = [["normal", "Oui", "On"], ["discret", "Non", "Off"]];
 $("encourage").innerHTML = ENC.map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
 $("pttmode").innerHTML = [["hold", "Rester appuyé pour parler", "Hold to talk"], ["toggle", "Appuyer une fois (arrêt tout seul à la fin de la phrase)", "Press once (stops by itself when you finish)"]]
   .map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
-$("asr").innerHTML = [["fast", "Rapide", "Fast"], ["precise", "Précise (plus lente)", "Precise (slower)"]]
-  .map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
-$("asr").onchange = e => fetch("/api/asr", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 $("lmumode").innerHTML = [["ask", "Demander (fenêtre de Steam)", "Ask (Steam window)"], ["normal", "Normal (écran)", "Normal (screen)"],
   ["vr", "VR – SteamVR", "VR – SteamVR"], ["openxr", "VR – OpenXR", "VR – OpenXR"]]
   .map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");

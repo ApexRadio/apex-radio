@@ -265,12 +265,11 @@ class Radio:
             os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
             from faster_whisper import WhisperModel
 
-            model = "medium" if self.cfg.get("asr") == "precise" else WHISPER_MODEL
+            # 23/12 : un seul réglage (Laurent : « moins de complications »). Le mode « précis » (medium) mettait
+            # 2 à 3 fois plus de temps et de processeur : en course, des phrases comprises en 15 à 20 s.
+            model = WHISPER_MODEL
             self.asr_loading = True
-            print(
-                f"  Reconnaissance vocale ({'précise' if model == 'medium' else 'rapide'}) : chargement "
-                f"(la 1re fois télécharge ~{'1,5 Go' if model == 'medium' else '480 Mo'})…"
-            )
+            print("  Reconnaissance vocale : chargement (la 1re fois télécharge ~480 Mo)…")
             root = LOCAL / "models" / "whisper"
             plain_mb = root / f"faster-whisper-{model}" / "model.bin"
             try:
@@ -318,14 +317,6 @@ class Radio:
             print("  " + self.detail)
         finally:
             self.asr_loading = False
-
-    def set_asr(self, mode: str) -> None:
-        """Change la reconnaissance (rapide = small, précise = medium) ; l'ancienne reste active pendant le chargement."""
-        self.cfg["asr"] = "precise" if mode == "precise" else "fast"
-        save_config(self.cfg)
-        want = "medium" if self.cfg["asr"] == "precise" else WHISPER_MODEL
-        if getattr(self, "asr_model", None) != want and not getattr(self, "asr_loading", False):
-            threading.Thread(target=self._load_whisper, daemon=True).start()
 
     def _check_clip(self, audio) -> None:
         """Micro qui sature (son écrêté à 100 %) : la reconnaissance se trompe beaucoup plus. On prévient, une fois."""

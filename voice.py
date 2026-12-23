@@ -236,6 +236,22 @@ def _quieter(pcm16: bytes, volume: float) -> bytes:
     return x.astype(np.int16).tobytes()
 
 
+def _louder(pcm16: bytes, volume: float) -> bytes:
+    """Sans effet radio, pour Estelle et Paul (Pocket) : leur voix sort bien plus bas que celles de Piper (23/12,
+    Laurent : « beaucoup mieux sans le mode radio, mais on ne l'entend pas beaucoup »). On la ramène à un niveau fort
+    et régulier (légère compression, sans couleur radio), puis le réglage de volume s'applique."""
+    import numpy as np
+
+    x = np.frombuffer(pcm16, dtype=np.int16).astype(np.float32) / 32768.0
+    peak = float(np.max(np.abs(x))) if len(x) else 0.0
+    if peak < 1e-4:
+        return pcm16
+    comp = min(max(volume, VOL_QUIET), VOL_MAX)  # 0,6 à 1,6
+    k = 1.2 + 0.8 * comp  # compression douce : 1,7 à 2,5
+    y = np.tanh(k * x / peak) / np.tanh(k) * min(0.97, 0.62 + 0.22 * comp) * quiet_gain(volume)
+    return (y * 32767).astype(np.int16).tobytes()
+
+
 def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     """Effet radio : bande 300–3400 Hz, saturation douce, petit clic de micro."""
     import numpy as np
@@ -651,7 +667,7 @@ class Voice:
 
             text = pocket.words_fr(speakable_fr(pocket.smooth_fr(text)))
         pcm = self._pocket.synth(text).tobytes()
-        data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _quieter(pcm, self.volume)
+        data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _louder(pcm, self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
             w.setnchannels(1)

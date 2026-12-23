@@ -43,7 +43,7 @@ WARMUP_GREEN = 10.0  # s après le départ de la course : pas de tuto pendant le
 # ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste ; après la course, le setup
 # tout de suite (atelier, puis « qu'est-ce que tu changerais au setup »), puis débrief, comparer, relais, overlays
 GARAGE = [1, 21, 2, 22, 3, 32, 4]
-TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 31]  # 30, 31 : LMU seulement
+TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 33, 31]  # 30, 33, 31 : LMU seulement
 AFTER = [17, 29, 15, 16, 19, 18, 20]
 ORDER = GARAGE + TRACK + AFTER
 TOTAL = len(ORDER)
@@ -63,7 +63,8 @@ def _norm(t: str) -> str:
 # ce que le pilote dit qui « coche » une étape (même s'il ne l'a jamais entendue : pas de redite)
 INTENTS = {
     1: r"radio check|radio chec|r2 ?tech|radio tech|tu m'entends|m'entends tu|can you hear|hear me",
-    2: r"meteo|pluie|pleuv|weather|\brain\b",
+    # 23/12 au soir : au garage, la météo n'était pas encore là (« elle ne peut pas nous la donner ») -> le briefing
+    2: r"briefing|\bbriefe?\b|meteo|pluie|pleuv|weather|\brain\b",
     3: r"^\W*silence\b|tais.?toi|^\W*quiet\b",
     # 23/12 : « reparle » compris « Répare-le » par la reconnaissance
     32: r"repar(le|lent|ler)|^\W*repare?s?[\s-]?les?\W*$|parle a nouveau|reveille|talk again|wake up",
@@ -82,6 +83,7 @@ INTENTS = {
     29: r"chang\w* (au|sur le|dans le) (setup|reglage)|conseil.{0,10}(setup|reglage)|setup advice|change (on|in) the setup",
     30: r"(deux|2|quatre|4) (pneus? )?(avant|arriere)|garde (les )?pneus|pneus? (pluie|mouille)|change.{0,20}pneu",
     31: r"repar|carrosserie|pas d'?essence|sans (ravitaill|essence)|no fuel|repair",
+    33: r"^\W*(bon |non |euh |ok )?(annul\w*|a nul|laisse tomber|on oublie|oublie|cancel|forget it|never ?mind|scrap that)\b",
     14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)",
 }
 
@@ -98,8 +100,8 @@ STEPS = {
     2: (
         "garage",
         lambda: L(
-            "Tu peux me demander plein de choses. Essaie : « quelle météo ».",
-            "You can ask me lots of things. Try: \"what's the weather\".",
+            "Tu peux me demander plein de choses. Avant une course, essaie : « fais-moi le briefing ».",
+            "You can ask me lots of things. Before a race, try: \"give me the briefing\".",
         ),
         True,
     ),
@@ -288,6 +290,14 @@ STEPS = {
         ),
         True,
     ),
+    33: (
+        "course",
+        lambda: L(
+            "Tu as changé d'avis ? J'annule aussi. Essaie : « annule le changement de pneus ».",
+            'Changed your mind? I can cancel too. Try: "cancel the tyre change".',
+        ),
+        True,
+    ),
     29: (
         "apres",
         lambda: L(
@@ -384,7 +394,7 @@ class Decouverte:
 
     def _skip(self, n: int, game: str) -> bool:
         # le texte change selon le jeu (_text) ; seuls les ordres pour le menu des stands sont propres à LMU
-        return n in (30, 31) and game != "lmu"
+        return n in (30, 31, 33) and game != "lmu"
 
     def _is_try(self, n: int, game: str) -> bool:
         if n == 17:

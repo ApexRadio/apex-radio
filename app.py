@@ -1932,11 +1932,49 @@ def _boot_time() -> float | None:
     try:
         import ctypes
 
-        k = ctypes.windll.kernel32
+        k = ctypes.WinDLL("kernel32")  # à part : ne touche pas aux réglages ctypes des autres bibliothèques
         k.GetTickCount64.restype = ctypes.c_uint64
         return time.time() - k.GetTickCount64() / 1000.0
     except Exception:
         return None
+
+
+def _session_start() -> float | None:
+    """Heure d'ouverture de la session Windows (lancement de l'Explorateur), sinon du démarrage du PC.
+    Avec le démarrage rapide de Windows, le compteur depuis le démarrage ne repart pas de zéro à chaque allumage,
+    mais la session, elle, est rouverte : l'Explorateur est relancé."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
+        u.GetShellWindow.restype = wintypes.HWND
+        u.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+        u.GetWindowThreadProcessId.restype = wintypes.DWORD
+        k.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k.OpenProcess.restype = wintypes.HANDLE
+        k.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+        k.GetProcessTimes.restype = wintypes.BOOL
+        k.CloseHandle.argtypes = [wintypes.HANDLE]
+        pid = wintypes.DWORD(0)
+        hwnd = u.GetShellWindow()
+        if hwnd:
+            u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+        h = k.OpenProcess(0x1000, False, pid.value) if pid.value else None  # PROCESS_QUERY_LIMITED_INFORMATION
+        if h:
+            try:
+                t = [wintypes.FILETIME() for _ in range(4)]
+                if k.GetProcessTimes(h, *(ctypes.byref(x) for x in t)):
+                    ft = (t[0].dwHighDateTime << 32) | t[0].dwLowDateTime
+                    if ft:
+                        return ft / 1e7 - 11644473600  # FILETIME (depuis 1601, par 100 ns) -> secondes depuis 1970
+            finally:
+                k.CloseHandle(h)
+    except Exception:
+        pass
+    return _boot_time()
 
 
 def _installed_time() -> float | None:
@@ -1949,8 +1987,9 @@ def _installed_time() -> float | None:
 
 def previous_crash(path: Path, boot: float | None = None, updated: float | None = None) -> dict | None:
     """23/12 : Apex s'était fermé deux fois tout seul pendant le tuto, sans rien dire, et il a fallu aller chercher le
-    journal. Le journal d'avant finit-il net (pas de fin normale) ? On ne dit rien si le PC a redémarré depuis
-    (`boot`), ni si Apex a été mis à jour depuis (`updated` : l'installateur ferme Apex, et c'était l'ancienne version)."""
+    journal. Le journal d'avant finit-il net (pas de fin normale) ? On ne dit rien si la session Windows a été rouverte
+    depuis (`boot` : PC éteint avec Apex ouvert, ce qui arrive souvent le soir : 3 journaux sur 4 jours chez Laurent),
+    ni si Apex a été mis à jour depuis (`updated` : l'installateur ferme Apex, et c'était l'ancienne version)."""
     try:
         st = path.stat()
         if st.st_size <= 200:
@@ -1983,7 +2022,7 @@ def keep_previous_journal() -> None:
     src = LOCAL / "journal.txt"
     try:
         if src.exists() and src.stat().st_size > 200:
-            crash = previous_crash(src, _boot_time(), _installed_time())
+            crash = previous_crash(src, _session_start(), _installed_time())
             JOURNAUX.mkdir(parents=True, exist_ok=True)
             stamp = time.strftime("%Y-%m-%d %Hh%M", time.localtime(src.stat().st_mtime))
             dst = JOURNAUX / f"journal Apex {stamp}.txt"

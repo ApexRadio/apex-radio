@@ -66,7 +66,7 @@ def test_lancement_garde_le_journal_et_propose_de_l_envoyer(tmp_path, monkeypatc
     _journal(local, "  Spotter : voiture à gauche.\n")
     monkeypatch.setattr(app, "LOCAL", local)
     monkeypatch.setattr(app, "JOURNAUX", journaux)
-    monkeypatch.setattr(app, "_boot_time", lambda: None)
+    monkeypatch.setattr(app, "_session_start", lambda: None)
     monkeypatch.setattr(app, "_installed_time", lambda: time.time() - 86400)
     monkeypatch.setattr(app, "CRASH_INFO", None)
     app.keep_previous_journal()
@@ -84,3 +84,7 @@ def test_arret_de_windows_ne_retient_pas_le_pc(monkeypatch, capsys):
     monkeypatch.setattr(desktop, "windows_shutting_down", lambda: True)
     assert w._closing() is True and timers
     assert "Fin normale d'Apex" in capsys.readouterr().out
+
+
+def test_heures_de_windows_sans_windows():
+    assert app._session_start() is None and app._boot_time() is None  # la CI tourne sous Linux

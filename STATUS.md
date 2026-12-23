@@ -17,6 +17,10 @@
   (pas « combien ») ; « Répare-le » compte pour « reparle » ; accueil plus dit deux fois ; commandes du tuto
   dans les commandes rapides (avec main : 25 phrases de plus, priorité au jeu pendant Whisper, voix sur casque
   avec plus de marge ; voix-pocket : Estelle / Paul plus forts sans effet radio).
+- 23/12 soir, 3e essai (« c'est pas mal du tout ») : après la course, le setup d'abord (Atelier setup, puis « qu'est-ce
+  que tu changerais au setup »), puis débrief, comparer, relais, overlays ; une page déjà ouverte (l'atelier qui s'ouvre
+  au damier) ne fait plus attendre. Avec main : plantage du bouton radio corrigé, « bips » prononcé « bip », conseil
+  setup au garage ; voix-pocket : le spotter parle avec la voix de l'ingé (plus de Siwis à part, demandé par Laurent).
 - Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; nouvel essai de Laurent en vraie course.
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.

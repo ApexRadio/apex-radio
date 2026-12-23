@@ -43,6 +43,7 @@ def test_tuto_en_entier(tmp_path):
     reply, prefix = d.heard("R2 Tech", now=12)  # « radio check » mal reconnu : compte quand même (23/12)
     assert reply is None and prefix
     assert "Réglages" in d.tick(_garage(), now=12 + GAP + 1) and "voix" in d.info()["steps"][1]["text"]
+    d.skip(30)  # « ouvre les Réglages » (testé à part)
     now = 30.0
     said = []
     for _ in range(12):
@@ -164,3 +165,44 @@ def test_silence_puis_reparle_et_pages_a_ouvrir(tmp_path):
     assert d.cur is None and d._lead
     t = d.tick(_garage(), now=300)
     assert t.split(" ")[0] in ("Parfait,", "Nickel", "Exactement.", "Voilà,") and "Comparer" in t
+
+
+def test_reglages_a_ouvrir_et_texte_affiche(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown.add(1)
+    d.tick(_garage(), now=1)
+    assert d.info()["text"] == ""  # rien d'annoncé encore : pas de phrase sur l'écran
+    assert "roue dentée" in d.tick(_garage(), now=1 + GAP)
+    assert "tableau de bord" in d.info()["hint"] and "Réglages" in d.info()["text"]
+    d.page("reglages")
+    assert d.cur is None
+    assert d.tick(_garage(), now=200).startswith(("Parfait", "Nickel", "Exactement", "Voilà"))
+
+
+def test_tuto_seulement_fr_en(tmp_path):
+    d = _d(tmp_path)
+    i18n.set_lang("de")
+    try:
+        assert not d.info()["ask"] and not d.info()["available"]
+    finally:
+        i18n.set_lang("fr")
+
+
+def test_etape_en_attente_gardee_au_redemarrage(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.tick(_garage(), now=1)
+    d.tick(_garage(), now=1 + GAP)
+    assert d.cur == 1
+    d2 = Decouverte(tmp_path / "decouverte.json")
+    assert d2.cur == 1  # redite tout de suite (« À toi. »), pas sautée
+    assert "radio check" in d2.tick(_garage(), now=5)
+
+
+def test_arret_apres_silence_rallume_la_radio(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.done.add(3)
+    d.stop()
+    assert d.wake

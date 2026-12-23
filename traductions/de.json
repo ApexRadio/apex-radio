@@ -1602,37 +1602,37 @@
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1040",
+   "ou": "app.py:1050",
    "texte": "Funkcheck, so klingt es."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1047",
+   "ou": "app.py:1057",
    "texte": "Funkcheck, Lautstärke."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1052",
+   "ou": "app.py:1062",
    "texte": "/api/lmu/key"
   },
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1162",
+   "ou": "app.py:1169",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1182",
+   "ou": "app.py:1189",
    "texte": "Verstanden, {0}."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1197",
+   "ou": "app.py:1204",
    "texte": "✅ Apex Radio ist mit diesem Kanal verbunden: Die vom Team geteilten Rundenzeiten, Setups und Debriefs kommen hier an."
   },
   {
@@ -1644,19 +1644,19 @@
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1264",
+   "ou": "app.py:1271",
    "texte": "Setup auf Version {0} zurückgesetzt. Lade es in der Box neu."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1299",
+   "ou": "app.py:1306",
    "texte": "Gespeichert in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1306",
+   "ou": "app.py:1313",
    "texte": "Setup {0} aktualisiert, Version {1}. Lade es in der Box neu, ich analysiere noch einmal."
   },
   {
@@ -1668,19 +1668,19 @@
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1334",
+   "ou": "app.py:1341",
    "texte": "Funkcheck, hörst du mich hier?"
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1354",
+   "ou": "app.py:1361",
    "texte": "Ich lade die Stimme von {1} herunter, {2} übernimmt den Funk in einer Minute."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1361",
+   "ou": "app.py:1368",
    "texte": "Funkcheck. Hörst du mich? Wir sind bereit fürs Rennen."
   },
   {
@@ -1710,7 +1710,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1737",
+   "ou": "app.py:1744",
    "texte": "Dieser Ordner enthält keine LMU-Setups."
   },
   {
@@ -1740,55 +1740,55 @@
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:379",
+   "ou": "app.py:391",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:434",
+   "ou": "app.py:446",
    "texte": "Dein Setup {0} ist für den {1} gemacht, und du fährst den {2}. Kein Problem: es ist dasselbe Auto, ich konvertiere die APEX-Kopie für deine Version."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:445",
+   "ou": "app.py:457",
    "texte": "Vorsicht, dein Setup {0} wurde für den {1} gemacht, aber du fährst den {2}. Lade lieber ein Setup für dieses Auto."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:614",
+   "ou": "app.py:626",
    "texte": "Achtung, dein Qualifying-Setup ist für das Rennen geladen. Wenn du das Renn-Setup willst, wechsle es vor dem Start in der Box."
   },
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:913",
+   "ou": "app.py:923",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:932",
+   "ou": "app.py:942",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:936",
+   "ou": "app.py:946",
    "texte": "Noch nichts zu wiederholen."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:944",
+   "ou": "app.py:954",
    "texte": "Funk auf Deutsch."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:972",
+   "ou": "app.py:982",
    "texte": "/api/laps/export"
   },
   {
@@ -3730,94 +3730,82 @@
    "texte": "Ich kann das Boxenmenü nicht einstellen, mach es diesmal von Hand."
   },
   {
-   "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
-   "en": "The {0} is very hot, ease the big stops or open the ducts.",
-   "ou": "questions.py:1003",
-   "texte": "{0} ist sehr heiß, schone die harten Bremszonen oder öffne die Kühlung."
-  },
-  {
-   "fr": "Ils sont froids, appuie fort sur les premiers freinages.",
-   "en": "They're cold, brake hard to warm them.",
-   "ou": "questions.py:1008",
-   "texte": "Sie sind kalt, brems kräftig, um sie aufzuwärmen."
-  },
-  {
-   "fr": "C'est dans la bonne fenêtre.",
-   "en": "That's in the window.",
-   "ou": "questions.py:1010",
-   "texte": "Das ist im richtigen Fenster."
-  },
-  {
-   "fr": "Répartition à {0} % sur l'avant.",
-   "en": "Brake bias at {0}% front.",
-   "ou": "questions.py:1017",
-   "texte": "Bremsbalance bei {0} % vorne."
-  },
-  {
    "fr": "Rien, tu as assez d'énergie pour finir, avec {0} tour de marge.",
    "en": "Nothing, you've got enough energy to finish, with {0} laps to spare.",
    "ou": "questions.py:102",
    "texte": "Nichts, du hast genug Energie bis ins Ziel, mit {0} Runde Reserve."
   },
   {
+   "fr": "Je n'ai pas la température des freins.",
+   "en": "No brake temperature data.",
+   "ou": "questions.py:1021",
+   "texte": "Ich habe keine Bremstemperatur."
+  },
+  {
+   "fr": "Freins à {0} degrés devant et {1} derrière.",
+   "en": "Brakes at {0} degrees front and {1} rear.",
+   "ou": "questions.py:1025",
+   "texte": "Bremsen bei {0} Grad vorne und {1} hinten."
+  },
+  {
+   "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
+   "en": "The {0} is very hot, ease the big stops or open the ducts.",
+   "ou": "questions.py:1029",
+   "texte": "{0} ist sehr heiß, schone die harten Bremszonen oder öffne die Kühlung."
+  },
+  {
+   "fr": "Ils sont froids, appuie fort sur les premiers freinages.",
+   "en": "They're cold, brake hard to warm them.",
+   "ou": "questions.py:1034",
+   "texte": "Sie sind kalt, brems kräftig, um sie aufzuwärmen."
+  },
+  {
+   "fr": "C'est dans la bonne fenêtre.",
+   "en": "That's in the window.",
+   "ou": "questions.py:1036",
+   "texte": "Das ist im richtigen Fenster."
+  },
+  {
+   "fr": "Répartition à {0} % sur l'avant.",
+   "en": "Brake bias at {0}% front.",
+   "ou": "questions.py:1043",
+   "texte": "Bremsbalance bei {0} % vorne."
+  },
+  {
    "fr": "Il me faut encore deux ou trois tours propres pour juger.",
    "en": "I need two or three more clean laps to judge.",
-   "ou": "questions.py:1021",
+   "ou": "questions.py:1047",
    "texte": "Ich brauche noch zwei oder drei saubere Runden, um es zu beurteilen."
   },
   {
    "fr": "Tu bloques l'avant au freinage : recule-la d'un demi-point.",
    "en": "You're locking the fronts: move it back half a point.",
-   "ou": "questions.py:1028",
+   "ou": "questions.py:1054",
    "texte": "Du blockierst vorne beim Bremsen: stell sie einen halben Punkt nach hinten."
   },
   {
    "fr": "Tu bloques l'arrière au freinage : avance-la d'un demi-point.",
    "en": "You're locking the rears: move it forward half a point.",
-   "ou": "questions.py:1030",
+   "ou": "questions.py:1056",
    "texte": "Du blockierst hinten beim Bremsen: stell sie einen halben Punkt nach vorne."
   },
   {
    "fr": "L'arrière bouge à l'entrée des virages : un demi-point vers l'avant le calmera.",
    "en": "The rear moves on corner entry: half a point forward will settle it.",
-   "ou": "questions.py:1032",
+   "ou": "questions.py:1058",
    "texte": "Das Heck bewegt sich beim Einlenken: ein halber Punkt nach vorne beruhigt es."
   },
   {
    "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
    "en": "Understeer on entry: half a point back will help it turn in.",
-   "ou": "questions.py:1037",
+   "ou": "questions.py:1063",
    "texte": "Untersteuern beim Einlenken: ein halber Punkt nach hinten hilft dem Auto einzulenken."
   },
   {
    "fr": "Elle me paraît bonne : pas de blocage qui se répète.",
    "en": "Looks good to me: no repeated lock-ups.",
-   "ou": "questions.py:1042",
+   "ou": "questions.py:1068",
    "texte": "Sieht für mich gut aus: kein wiederholtes Blockieren."
-  },
-  {
-   "fr": "Limites de piste : {0} point{1} sur {2}.",
-   "en": "Track limits: {3} of {4} points.",
-   "ou": "questions.py:1056",
-   "texte": "Tracklimits: {0} {1?Punkte:Punkt} von {2}."
-  },
-  {
-   "fr": "Encore une sortie et c'est la pénalité, reste bien dans les lignes.",
-   "en": "One more and it's a penalty, stay inside the lines.",
-   "ou": "questions.py:1058",
-   "texte": "Noch ein Ausritt und es gibt eine Strafe, bleib schön innerhalb der Linien."
-  },
-  {
-   "fr": "Ce tour est invalidé, il ne comptera pas.",
-   "en": "This lap is invalidated, it won't count.",
-   "ou": "questions.py:1066",
-   "texte": "Diese Runde ist ungültig, sie zählt nicht."
-  },
-  {
-   "fr": "Pour l'instant ton tour est valide.",
-   "en": "Your lap is valid so far.",
-   "ou": "questions.py:1067",
-   "texte": "Deine Runde ist bisher gültig."
   },
   {
    "fr": "C'est l'énergie virtuelle qui limite, pas l'essence. ",
@@ -3826,88 +3814,52 @@
    "texte": "Es ist die virtuelle Energie, die begrenzt, nicht das Benzin. "
   },
   {
+   "fr": "Limites de piste : {0} point{1} sur {2}.",
+   "en": "Track limits: {3} of {4} points.",
+   "ou": "questions.py:1082",
+   "texte": "Tracklimits: {0} {1?Punkte:Punkt} von {2}."
+  },
+  {
+   "fr": "Encore une sortie et c'est la pénalité, reste bien dans les lignes.",
+   "en": "One more and it's a penalty, stay inside the lines.",
+   "ou": "questions.py:1084",
+   "texte": "Noch ein Ausritt und es gibt eine Strafe, bleib schön innerhalb der Linien."
+  },
+  {
+   "fr": "Ce tour est invalidé, il ne comptera pas.",
+   "en": "This lap is invalidated, it won't count.",
+   "ou": "questions.py:1092",
+   "texte": "Diese Runde ist ungültig, sie zählt nicht."
+  },
+  {
+   "fr": "Pour l'instant ton tour est valide.",
+   "en": "Your lap is valid so far.",
+   "ou": "questions.py:1093",
+   "texte": "Deine Runde ist bisher gültig."
+  },
+  {
    "fr": " {0} est à {1}.",
    "en": " {0} is {1} back.",
-   "ou": "questions.py:1075",
+   "ou": "questions.py:1101",
    "texte": " {0} ist {1} hinter dir."
   },
   {
    "fr": "C'est toi qui mènes ta catégorie !",
    "en": "You're leading your class!",
-   "ou": "questions.py:1079",
+   "ou": "questions.py:1105",
    "texte": "Du führst deine Klasse an!"
   },
   {
    "fr": "Je ne vois pas encore le leader de ta catégorie.",
    "en": "I can't see your class leader yet.",
-   "ou": "questions.py:1082",
+   "ou": "questions.py:1108",
    "texte": "Ich sehe den Führenden deiner Klasse noch nicht."
   },
   {
    "fr": "le leader",
    "en": "the leader",
-   "ou": "questions.py:1083",
-   "texte": "der Führende"
-  },
-  {
-   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
-   "en": "The leader, {0}, is in the pits. You're P{1}.",
-   "ou": "questions.py:1086",
-   "texte": "Der Führende, {0}, ist an der Box. Du bist P{1}."
-  },
-  {
-   "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
-   "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
-   "ou": "questions.py:1088",
-   "texte": "Der Führende deiner Klasse ist {0}, mindestens eine Runde vorne. Du bist P{1}."
-  },
-  {
-   "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
-   "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
-   "ou": "questions.py:1092",
-   "texte": "Der Führende deiner Klasse ist {0}, {1} vor dir. Du bist P{2}."
-  },
-  {
-   "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
-   "en": "Nobody ahead in your class, you're leading!",
-   "ou": "questions.py:1101",
-   "texte": "Niemand vor dir in deiner Klasse, du führst!"
-  },
-  {
-   "fr": "Personne derrière toi dans ta catégorie.",
-   "en": "Nobody behind you in your class.",
-   "ou": "questions.py:1103",
-   "texte": "Niemand hinter dir in deiner Klasse."
-  },
-  {
-   "fr": "un pilote",
-   "en": "a driver",
-   "ou": "questions.py:1105",
-   "texte": "ein Fahrer"
-  },
-  {
-   "fr": "devant",
-   "en": "ahead",
-   "ou": "questions.py:1106",
-   "texte": "vor dir"
-  },
-  {
-   "fr": "derrière",
-   "en": "behind",
-   "ou": "questions.py:1106",
-   "texte": "hinter dir"
-  },
-  {
-   "fr": "{0}, c'est {1}",
-   "en": "{0} is {1}",
-   "ou": "questions.py:1107",
-   "texte": "{0} ist {1}"
-  },
-  {
-   "fr": ", en {0}",
-   "en": ", in the {0}",
    "ou": "questions.py:1109",
-   "texte": ", im {0}"
+   "texte": "der Führende"
   },
   {
    "fr": "Il te manque environ {0} % d'énergie pour aller au bout.",
@@ -3916,94 +3868,124 @@
    "texte": "Dir fehlen etwa {0} % Energie bis ins Ziel."
   },
   {
+   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
+   "en": "The leader, {0}, is in the pits. You're P{1}.",
+   "ou": "questions.py:1112",
+   "texte": "Der Führende, {0}, ist an der Box. Du bist P{1}."
+  },
+  {
+   "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
+   "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
+   "ou": "questions.py:1114",
+   "texte": "Der Führende deiner Klasse ist {0}, mindestens eine Runde vorne. Du bist P{1}."
+  },
+  {
+   "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
+   "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
+   "ou": "questions.py:1118",
+   "texte": "Der Führende deiner Klasse ist {0}, {1} vor dir. Du bist P{2}."
+  },
+  {
+   "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
+   "en": "Nobody ahead in your class, you're leading!",
+   "ou": "questions.py:1127",
+   "texte": "Niemand vor dir in deiner Klasse, du führst!"
+  },
+  {
+   "fr": "Personne derrière toi dans ta catégorie.",
+   "en": "Nobody behind you in your class.",
+   "ou": "questions.py:1129",
+   "texte": "Niemand hinter dir in deiner Klasse."
+  },
+  {
+   "fr": "un pilote",
+   "en": "a driver",
+   "ou": "questions.py:1131",
+   "texte": "ein Fahrer"
+  },
+  {
+   "fr": "devant",
+   "en": "ahead",
+   "ou": "questions.py:1132",
+   "texte": "vor dir"
+  },
+  {
+   "fr": "derrière",
+   "en": "behind",
+   "ou": "questions.py:1132",
+   "texte": "hinter dir"
+  },
+  {
+   "fr": "{0}, c'est {1}",
+   "en": "{0} is {1}",
+   "ou": "questions.py:1133",
+   "texte": "{0} ist {1}"
+  },
+  {
+   "fr": ", en {0}",
+   "en": ", in the {0}",
+   "ou": "questions.py:1135",
+   "texte": ", im {0}"
+  },
+  {
    "fr": ", il est aux stands.",
    "en": ", he's in the pits.",
-   "ou": "questions.py:1111",
+   "ou": "questions.py:1137",
    "texte": ", er ist an der Box."
   },
   {
    "fr": ", à {0}",
    "en": ", {0} away",
-   "ou": "questions.py:1113",
+   "ou": "questions.py:1139",
    "texte": ", {0} entfernt"
   },
   {
    "fr": "Tu n'as pas encore fait d'arrêt.",
    "en": "You haven't pitted yet.",
-   "ou": "questions.py:1128",
+   "ou": "questions.py:1154",
    "texte": "Du warst noch nicht an der Box."
   },
   {
    "fr": "Tu as fait {0} arrêt{1}.",
    "en": "You've made {0} stop{1}.",
-   "ou": "questions.py:1129",
+   "ou": "questions.py:1155",
    "texte": "Du hast {0} {1?Stopps:Stopp} gemacht."
   },
   {
    "fr": "Neutralisation en cours, safety car ou full course yellow. Pas de dépassement, respecte la vitesse.",
    "en": "Neutralisation, safety car or full course yellow. No overtaking, watch your speed.",
-   "ou": "questions.py:1134",
+   "ou": "questions.py:1160",
    "texte": "Neutralisierung, Safety Car oder Full Course Yellow. Nicht überholen, halte das Tempo ein."
   },
   {
    "fr": "La course est arrêtée, drapeau rouge.",
    "en": "The race is stopped, red flag.",
-   "ou": "questions.py:1139",
+   "ou": "questions.py:1165",
    "texte": "Das Rennen ist unterbrochen, rote Flagge."
   },
   {
    "fr": "Drapeau à damier, c'est le dernier tour pour toi.",
    "en": "Chequered flag is out, last lap for you.",
-   "ou": "questions.py:1141",
+   "ou": "questions.py:1167",
    "texte": "Die Zielflagge ist draußen, letzte Runde für dich."
   },
   {
    "fr": "Drapeau jaune sur la piste, prudence et pas de dépassement dans la zone.",
    "en": "Yellow flag on track, careful and no overtaking in the zone.",
-   "ou": "questions.py:1143",
+   "ou": "questions.py:1169",
    "texte": "Gelbe Flagge auf der Strecke, Vorsicht und kein Überholen in dem Abschnitt."
   },
   {
    "fr": "Piste libre, drapeau vert.",
    "en": "Track is clear, green flag.",
-   "ou": "questions.py:1147",
+   "ou": "questions.py:1173",
    "texte": "Strecke frei, grüne Flagge."
   },
   {
    "fr": "{0} voitures dans ta catégorie, {1} en tout.",
    "en": "{0} cars in your class, {1} overall.",
-   "ou": "questions.py:1153",
+   "ou": "questions.py:1179",
    "texte": "{0} Autos in deiner Klasse, {1} insgesamt."
-  },
-  {
-   "fr": "{0} voitures en piste.",
-   "en": "{0} cars on track.",
-   "ou": "questions.py:1155",
-   "texte": "{0} Autos auf der Strecke."
-  },
-  {
-   "fr": "Je ne vois pas encore les autres voitures.",
-   "en": "I can't see the other cars yet.",
-   "ou": "questions.py:1156",
-   "texte": "Ich sehe die anderen Autos noch nicht."
-  },
-  {
-   "fr": "Il me faut un tour chrono de toi et des autres pour comparer.",
-   "en": "I need lap times from you and the others to compare.",
-   "ou": "questions.py:1163",
-   "texte": "Ich brauche Rundenzeiten von dir und den anderen, um zu vergleichen."
-  },
-  {
-   "fr": "Tu as le meilleur tour de ta catégorie, {0}. Le plus proche est à {1} seconde.",
-   "en": "You have the fastest lap in your class, {0}. Next best is {1} s slower.",
-   "ou": "questions.py:1168",
-   "texte": "Du hast die schnellste Runde deiner Klasse, {0}. Der Nächste ist {1} Sekunden langsamer."
-  },
-  {
-   "fr": "Ton meilleur tour est le {0}e sur {1} de ta catégorie. Le plus rapide, c'est {2} en {3}, {4} seconde devant toi.",
-   "en": "Your best lap ranks {0} of {1} in class. Fastest is {2} with {3}, {4} s quicker.",
-   "ou": "questions.py:1172",
-   "texte": "Deine beste Runde ist Platz {0} von {1} in deiner Klasse. Am schnellsten ist {2} mit {3}, {4} Sekunden schneller."
   },
   {
    "fr": "Rien, tu as assez d'essence pour finir, avec {0} tour de marge.",
@@ -4012,52 +3994,82 @@
    "texte": "Nichts, du hast genug Benzin bis ins Ziel, mit {0} Runde Reserve."
   },
   {
+   "fr": "{0} voitures en piste.",
+   "en": "{0} cars on track.",
+   "ou": "questions.py:1181",
+   "texte": "{0} Autos auf der Strecke."
+  },
+  {
+   "fr": "Je ne vois pas encore les autres voitures.",
+   "en": "I can't see the other cars yet.",
+   "ou": "questions.py:1182",
+   "texte": "Ich sehe die anderen Autos noch nicht."
+  },
+  {
+   "fr": "Il me faut un tour chrono de toi et des autres pour comparer.",
+   "en": "I need lap times from you and the others to compare.",
+   "ou": "questions.py:1189",
+   "texte": "Ich brauche Rundenzeiten von dir und den anderen, um zu vergleichen."
+  },
+  {
+   "fr": "Tu as le meilleur tour de ta catégorie, {0}. Le plus proche est à {1} seconde.",
+   "en": "You have the fastest lap in your class, {0}. Next best is {1} s slower.",
+   "ou": "questions.py:1194",
+   "texte": "Du hast die schnellste Runde deiner Klasse, {0}. Der Nächste ist {1} Sekunden langsamer."
+  },
+  {
+   "fr": "Ton meilleur tour est le {0}e sur {1} de ta catégorie. Le plus rapide, c'est {2} en {3}, {4} seconde devant toi.",
+   "en": "Your best lap ranks {0} of {1} in class. Fastest is {2} with {3}, {4} s quicker.",
+   "ou": "questions.py:1198",
+   "texte": "Deine beste Runde ist Platz {0} von {1} in deiner Klasse. Am schnellsten ist {2} mit {3}, {4} Sekunden schneller."
+  },
+  {
    "fr": "Le planning de relais n'est pas disponible.",
    "en": "The stint planner isn't available.",
-   "ou": "questions.py:1186",
-   "texte": "Die Stintplanung ist nicht verfügbar."
-  },
-  {
-   "fr": "Pas encore de Vmax, finis un tour d'abord.",
-   "en": "No top speed yet, finish a lap first.",
-   "ou": "questions.py:1195",
-   "texte": "Noch keine Höchstgeschwindigkeit, fahr erst eine Runde zu Ende."
-  },
-  {
-   "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
-   "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
-   "ou": "questions.py:1198",
-   "texte": "Vmax {0} in dieser Runde. Noch kein Vergleichswert, gib mir zwei oder drei saubere Runden."
-  },
-  {
-   "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
-   "en": "Top speed {0}, {1} up on the start, you had a tow.",
-   "ou": "questions.py:1204",
-   "texte": "Vmax {0}, {1} mehr als am Anfang, du hattest Windschatten."
-  },
-  {
-   "fr": "Vmax {0} sur ce tour, comme au départ.",
-   "en": "Top speed {0} this lap, same as at the start.",
-   "ou": "questions.py:1206",
-   "texte": "Vmax {0} in dieser Runde, wie am Anfang."
-  },
-  {
-   "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
-   "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
-   "ou": "questions.py:1208",
-   "texte": "Vmax {0}, {1} weniger als am Anfang. Vielleicht ist die Aerodynamik beschädigt."
-  },
-  {
-   "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
-   "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
    "ou": "questions.py:1212",
-   "texte": "Vmax {0}, {1} weniger als am Anfang. Frag mich nach der Reparaturzeit, wenn du überlegst reinzukommen."
+   "texte": "Die Stintplanung ist nicht verfügbar."
   },
   {
    "fr": "Il te manque environ {0} litres pour aller au bout.",
    "en": "You're about {0} litres short of the finish.",
    "ou": "questions.py:122",
    "texte": "Dir fehlen etwa {0} Liter bis ins Ziel."
+  },
+  {
+   "fr": "Pas encore de Vmax, finis un tour d'abord.",
+   "en": "No top speed yet, finish a lap first.",
+   "ou": "questions.py:1221",
+   "texte": "Noch keine Höchstgeschwindigkeit, fahr erst eine Runde zu Ende."
+  },
+  {
+   "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
+   "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
+   "ou": "questions.py:1224",
+   "texte": "Vmax {0} in dieser Runde. Noch kein Vergleichswert, gib mir zwei oder drei saubere Runden."
+  },
+  {
+   "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
+   "en": "Top speed {0}, {1} up on the start, you had a tow.",
+   "ou": "questions.py:1230",
+   "texte": "Vmax {0}, {1} mehr als am Anfang, du hattest Windschatten."
+  },
+  {
+   "fr": "Vmax {0} sur ce tour, comme au départ.",
+   "en": "Top speed {0} this lap, same as at the start.",
+   "ou": "questions.py:1232",
+   "texte": "Vmax {0} in dieser Runde, wie am Anfang."
+  },
+  {
+   "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
+   "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
+   "ou": "questions.py:1234",
+   "texte": "Vmax {0}, {1} weniger als am Anfang. Vielleicht ist die Aerodynamik beschädigt."
+  },
+  {
+   "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
+   "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
+   "ou": "questions.py:1238",
+   "texte": "Vmax {0}, {1} weniger als am Anfang. Frag mich nach der Reparaturzeit, wenn du überlegst reinzukommen."
   },
   {
    "fr": "Je n'ai pas encore ta consommation, fais un ou deux tours propres.",
@@ -4068,110 +4080,80 @@
   {
    "fr": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
    "en": "quiet",
-   "ou": "questions.py:1264",
+   "ou": "questions.py:1290",
    "texte": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent"
   },
   {
-   "fr": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
+   "fr": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
    "en": "talk",
-   "ou": "questions.py:1268",
-   "texte": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
+   "ou": "questions.py:1294",
+   "texte": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
   },
   {
    "fr": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say",
    "en": "repeat",
-   "ou": "questions.py:1272",
+   "ou": "questions.py:1299",
    "texte": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say"
   },
   {
    "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
    "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
-   "ou": "questions.py:1287",
+   "ou": "questions.py:1314",
    "texte": "Verstanden, ab jetzt nur noch dringende Meldungen. Sag „sprich wieder“, um alles zu hören."
   },
   {
    "fr": "C'est noté, je te redonne toutes les infos.",
    "en": "Copy, back to full info.",
-   "ou": "questions.py:1293",
+   "ou": "questions.py:1320",
    "texte": "Verstanden, wieder alle Infos."
   },
   {
    "fr": "Je répète : {0}",
    "en": "I repeat: {0}",
-   "ou": "questions.py:1298",
+   "ou": "questions.py:1325",
    "texte": "Ich wiederhole: {0}"
   },
   {
    "fr": "Je n'ai encore rien dit.",
    "en": "I haven't said anything yet.",
-   "ou": "questions.py:1298",
+   "ou": "questions.py:1325",
    "texte": "Ich habe noch nichts gesagt."
   },
   {
    "fr": "Oui, je t'entends, cinq sur cinq.",
    "en": "Yes, I hear you loud and clear.",
-   "ou": "questions.py:1308",
+   "ou": "questions.py:1335",
    "texte": "Ja, ich höre dich laut und deutlich."
   },
   {
    "fr": "Cinq sur cinq, je te reçois parfaitement.",
    "en": "Five by five, reading you perfectly.",
-   "ou": "questions.py:1309",
+   "ou": "questions.py:1336",
    "texte": "Fünf von fünf, ich empfange dich perfekt."
   },
   {
    "fr": "Reçu fort et clair.",
    "en": "Loud and clear.",
-   "ou": "questions.py:1310",
+   "ou": "questions.py:1337",
    "texte": "Laut und deutlich."
   },
   {
    "fr": "Je suis là, je t'écoute.",
    "en": "I'm here, go ahead.",
-   "ou": "questions.py:1319",
+   "ou": "questions.py:1346",
    "texte": "Ich bin da, schieß los."
   },
   {
    "fr": "Toujours là, vas-y.",
    "en": "Still here, go ahead.",
-   "ou": "questions.py:1320",
+   "ou": "questions.py:1347",
    "texte": "Immer noch da, schieß los."
   },
   {
    "fr": "Présent, je t'écoute.",
    "en": "Here, listening.",
-   "ou": "questions.py:1321",
+   "ou": "questions.py:1348",
    "texte": "Hier, ich höre."
-  },
-  {
-   "fr": "Salut ! Je suis là, {0} quand tu veux.",
-   "en": "Hi! I'm here, ready when you are.",
-   "ou": "questions.py:1329",
-   "texte": "Hallo! Ich bin da, bereit, wann immer du willst."
-  },
-  {
-   "fr": "Avec plaisir.",
-   "en": "You're welcome.",
-   "ou": "questions.py:1336",
-   "texte": "Gern geschehen."
-  },
-  {
-   "fr": "De rien, c'est mon boulot.",
-   "en": "No problem, that's my job.",
-   "ou": "questions.py:1337",
-   "texte": "Kein Problem, das ist mein Job."
-  },
-  {
-   "fr": "Pas de quoi, on fait équipe.",
-   "en": "Anytime, we're a team.",
-   "ou": "questions.py:1338",
-   "texte": "Jederzeit, wir sind ein Team."
-  },
-  {
-   "fr": "C'est noté.",
-   "en": "Noted.",
-   "ou": "questions.py:1344",
-   "texte": "Notiert."
   },
   {
    "fr": " Si tu veux quand même le plein, dis-moi « fais le plein ».",
@@ -4180,10 +4162,28 @@
    "texte": " Wenn du trotzdem volltanken willst, sag mir „volltanken“."
   },
   {
-   "fr": "Je suis {0}, ton {1} de course.",
-   "en": "I'm {0}, your race engineer.",
-   "ou": "questions.py:1351",
-   "texte": "Ich bin {0}, dein Renningenieur."
+   "fr": "Salut ! Je suis là, {0} quand tu veux.",
+   "en": "Hi! I'm here, ready when you are.",
+   "ou": "questions.py:1356",
+   "texte": "Hallo! Ich bin da, bereit, wann immer du willst."
+  },
+  {
+   "fr": "Avec plaisir.",
+   "en": "You're welcome.",
+   "ou": "questions.py:1363",
+   "texte": "Gern geschehen."
+  },
+  {
+   "fr": "De rien, c'est mon boulot.",
+   "en": "No problem, that's my job.",
+   "ou": "questions.py:1364",
+   "texte": "Kein Problem, das ist mein Job."
+  },
+  {
+   "fr": "Pas de quoi, on fait équipe.",
+   "en": "Anytime, we're a team.",
+   "ou": "questions.py:1365",
+   "texte": "Jederzeit, wir sind ein Team."
   },
   {
    "fr": "Je n'ai pas encore assez de tours pour choisir, je te dis ça dans un ou deux tours.",
@@ -4192,34 +4192,40 @@
    "texte": "Ich habe noch nicht genug Runden, um zu entscheiden, ich sage es dir in ein oder zwei Runden."
   },
   {
+   "fr": "C'est noté.",
+   "en": "Noted.",
+   "ou": "questions.py:1371",
+   "texte": "Notiert."
+  },
+  {
+   "fr": "Je suis {0}, ton {1} de course.",
+   "en": "I'm {0}, your race engineer.",
+   "ou": "questions.py:1378",
+   "texte": "Ich bin {0}, dein Renningenieur."
+  },
+  {
    "fr": "Ça va très bien, merci ! {0} pour la course.",
    "en": "All good, thanks! Ready for the race.",
-   "ou": "questions.py:1375",
+   "ou": "questions.py:1402",
    "texte": "Alles bestens, danke! Bereit fürs Rennen."
   },
   {
    "fr": "Une journée d'IA bien remplie : j'ai compté des tours et surveillé ta conso. Le meilleur moment, c'est maintenant.",
    "en": "A busy AI day: counting laps and watching your fuel. Best part is right now.",
-   "ou": "questions.py:1391",
+   "ou": "questions.py:1418",
    "texte": "Ein voller KI-Tag: Runden gezählt und deinen Verbrauch überwacht. Der beste Moment ist jetzt."
   },
   {
    "fr": "Très bonne, merci ! Je n'ai pas de week-end, mais j'ai des courses. Et toi, prêt à attaquer ?",
    "en": "Great, thanks! No weekends for me, but plenty of races. You ready to push?",
-   "ou": "questions.py:1395",
+   "ou": "questions.py:1422",
    "texte": "Sehr gut, danke! Ich habe kein Wochenende, aber Rennen. Und du, bereit zum Pushen?"
   },
   {
    "fr": "Tranquille, j'ai fait le plein de données. On se concentre sur la tienne de journée !",
    "en": "Easy, I've filled up on data. Let's focus on your day!",
-   "ou": "questions.py:1399",
+   "ou": "questions.py:1426",
    "texte": "Entspannt, ich habe Daten getankt. Konzentrieren wir uns auf deinen Tag!"
-  },
-  {
-   "fr": "Les blagues, c'est après le drapeau à damier. Reste concentré !",
-   "en": "Jokes are for after the chequered flag. Stay focused!",
-   "ou": "questions.py:1408",
-   "texte": "Witze gibt's nach der Zielflagge. Bleib konzentriert!"
   },
   {
    "fr": "Parce qu'avec {0} arrêts, chaque ravitaillement est court et la voiture reste légère. Le plein complet, c'est un arrêt plus long et une voiture plus lourde, pour rien : il faudra s'arrêter quand même.",
@@ -4228,33 +4234,39 @@
    "texte": "Weil bei {0} Stopps jedes Tanken kurz ist und das Auto leicht bleibt. Volltanken heißt längerer Stopp und schwereres Auto, für nichts: Du müsstest trotzdem nochmal rein."
   },
   {
+   "fr": "Les blagues, c'est après le drapeau à damier. Reste concentré !",
+   "en": "Jokes are for after the chequered flag. Stay focused!",
+   "ou": "questions.py:1435",
+   "texte": "Witze gibt's nach der Zielflagge. Bleib konzentriert!"
+  },
+  {
    "fr": "Je ne peux pas changer les réparations pour l'instant.",
    "en": "I can't change the repairs right now.",
-   "ou": "questions.py:1488",
+   "ou": "questions.py:1515",
    "texte": "Ich kann die Reparaturen gerade nicht ändern."
   },
   {
    "fr": "C'est noté, on ne répare pas au prochain arrêt.",
    "en": "Copy, no repairs at the next stop.",
-   "ou": "questions.py:1492",
+   "ou": "questions.py:1519",
    "texte": "Verstanden, keine Reparatur beim nächsten Stopp."
   },
   {
    "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
    "en": "Copy, bodywork only at the next stop.",
-   "ou": "questions.py:1494",
+   "ou": "questions.py:1521",
    "texte": "Verstanden, nur die Karosserie beim nächsten Stopp."
   },
   {
    "fr": "C'est noté, on répare tout au prochain arrêt.",
    "en": "Copy, full repairs at the next stop.",
-   "ou": "questions.py:1496",
+   "ou": "questions.py:1523",
    "texte": "Verstanden, alles reparieren beim nächsten Stopp."
   },
   {
    "fr": " Je corrige le menu des stands.",
    "en": " Updating the pit menu.",
-   "ou": "questions.py:1498",
+   "ou": "questions.py:1525",
    "texte": " Ich passe das Boxenmenü an."
   },
   {
@@ -4266,62 +4278,38 @@
   {
    "fr": "Je ne peux pas changer le menu des stands pour l'instant.",
    "en": "I can't change the pit menu right now.",
-   "ou": "questions.py:1534",
+   "ou": "questions.py:1561",
    "texte": "Ich kann das Boxenmenü gerade nicht ändern."
   },
   {
    "fr": "C'est annulé pour les pneus, je reviens à mon plan.",
    "en": "Tyre change cancelled, back to my plan.",
-   "ou": "questions.py:1536",
+   "ou": "questions.py:1563",
    "texte": "Reifenwechsel gestrichen, zurück zu meinem Plan."
   },
   {
    "fr": "C'est annulé pour l'essence, je reviens à mon plan.",
    "en": "Fuel order cancelled, back to my plan.",
-   "ou": "questions.py:1538",
+   "ou": "questions.py:1565",
    "texte": "Sprit-Anweisung gestrichen, zurück zu meinem Plan."
   },
   {
    "fr": "C'est annulé, je reviens à mon plan pour le prochain arrêt.",
    "en": "Cancelled, back to my plan for the next stop.",
-   "ou": "questions.py:1542",
+   "ou": "questions.py:1569",
    "texte": "Gestrichen, für den nächsten Stopp gilt wieder mein Plan."
   },
   {
    "fr": "Je ne peux pas changer l'essence pour l'instant.",
    "en": "I can't change the fuel right now.",
-   "ou": "questions.py:1562",
+   "ou": "questions.py:1589",
    "texte": "Ich kann den Sprit gerade nicht ändern."
   },
   {
    "fr": "C'est noté, pas d'essence au prochain arrêt.",
    "en": "Copy, no fuel at the next stop.",
-   "ou": "questions.py:1564",
+   "ou": "questions.py:1591",
    "texte": "Verstanden, kein Sprit beim nächsten Stopp."
-  },
-  {
-   "fr": "C'est noté, je choisis la stratégie moi-même.",
-   "en": "Copy, I'll choose the strategy myself.",
-   "ou": "questions.py:1597",
-   "texte": "Verstanden, ich wähle die Strategie selbst."
-  },
-  {
-   "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
-   "en": "Not enough laps yet for the strategy.",
-   "ou": "questions.py:1603",
-   "texte": "Ich habe noch nicht genug Runden für die Strategie."
-  },
-  {
-   "fr": "C'est déjà le plan : {0} arrêt{1}.",
-   "en": "That's already the plan: {0} stop{1}.",
-   "ou": "questions.py:1605",
-   "texte": "Das ist schon der Plan: {0} {1?Stopps:Stopp}."
-  },
-  {
-   "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
-   "en": "{0} stop{1} isn't possible: the plan is {2}.",
-   "ou": "questions.py:1608",
-   "texte": "{0} {1?Stopps:Stopp} geht nicht: der Plan ist {2}."
   },
   {
    "fr": "Parce que tu as déjà de quoi finir : pas besoin de rentrer.",
@@ -4330,34 +4318,40 @@
    "texte": "Weil du schon genug zum Ankommen hast: kein Grund reinzukommen."
   },
   {
+   "fr": "C'est noté, je choisis la stratégie moi-même.",
+   "en": "Copy, I'll choose the strategy myself.",
+   "ou": "questions.py:1624",
+   "texte": "Verstanden, ich wähle die Strategie selbst."
+  },
+  {
+   "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
+   "en": "Not enough laps yet for the strategy.",
+   "ou": "questions.py:1630",
+   "texte": "Ich habe noch nicht genug Runden für die Strategie."
+  },
+  {
+   "fr": "C'est déjà le plan : {0} arrêt{1}.",
+   "en": "That's already the plan: {0} stop{1}.",
+   "ou": "questions.py:1632",
+   "texte": "Das ist schon der Plan: {0} {1?Stopps:Stopp}."
+  },
+  {
+   "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
+   "en": "{0} stop{1} isn't possible: the plan is {2}.",
+   "ou": "questions.py:1635",
+   "texte": "{0} {1?Stopps:Stopp} geht nicht: der Plan ist {2}."
+  },
+  {
    "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
    "en": "Copy, I'll use it as soon as I have the fuel usage.",
-   "ou": "questions.py:1620",
+   "ou": "questions.py:1647",
    "texte": "Verstanden, ich berücksichtige es, sobald ich den Verbrauch habe."
   },
   {
    "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
    "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
-   "ou": "questions.py:1626",
+   "ou": "questions.py:1653",
    "texte": "Wir peilen schon {0} {1?Stopps:Stopp} an: spar {2} Liter pro Runde."
-  },
-  {
-   "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
-   "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
-   "ou": "questions.py:1633",
-   "texte": "Verstanden, wir peilen {0} {1?Stopps:Stopp} an: spar {2} Liter pro Runde, ich tanke bei jedem Stopp voll."
-  },
-  {
-   "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
-   "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
-   "ou": "questions.py:1639",
-   "texte": "Ein Stopp weniger geht nicht, dafür müsstest du viel zu viel sparen. Wir bleiben bei {0} {1?Stopps:Stopp}."
-  },
-  {
-   "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
-   "en": "Copy, no fuel saving, push: {0} stop{1}.",
-   "ou": "questions.py:1645",
-   "texte": "Verstanden, kein Sparen, du pushst: {0} {1?Stopps:Stopp}."
   },
   {
    "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
@@ -4366,28 +4360,28 @@
    "texte": "Keine virtuelle Energie bei diesem Auto, der Sprit zählt."
   },
   {
+   "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
+   "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
+   "ou": "questions.py:1660",
+   "texte": "Verstanden, wir peilen {0} {1?Stopps:Stopp} an: spar {2} Liter pro Runde, ich tanke bei jedem Stopp voll."
+  },
+  {
+   "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
+   "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
+   "ou": "questions.py:1666",
+   "texte": "Ein Stopp weniger geht nicht, dafür müsstest du viel zu viel sparen. Wir bleiben bei {0} {1?Stopps:Stopp}."
+  },
+  {
+   "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
+   "en": "Copy, no fuel saving, push: {0} stop{1}.",
+   "ou": "questions.py:1672",
+   "texte": "Verstanden, kein Sparen, du pushst: {0} {1?Stopps:Stopp}."
+  },
+  {
    "fr": "Énergie à {0} %.",
    "en": "Energy at {0} %.",
    "ou": "questions.py:169",
    "texte": "Energie bei {0} %."
-  },
-  {
-   "fr": "C'est noté, on fait le plein au prochain arrêt.",
-   "en": "Copy, full tank at the next stop.",
-   "ou": "questions.py:1700",
-   "texte": "Notiert, beim nächsten Stopp volltanken."
-  },
-  {
-   "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
-   "en": "Copy, energy to {0} % at the next stop.",
-   "ou": "questions.py:1702",
-   "texte": "Notiert, Energie auf {0} % beim nächsten Stopp."
-  },
-  {
-   "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
-   "en": "Copy, we fill up to {0} litres at the next stop.",
-   "ou": "questions.py:1704",
-   "texte": "Notiert, wir tanken beim nächsten Stopp bis {0} Liter."
   },
   {
    "fr": " {0} % par tour, soit {1} tours.",
@@ -4396,82 +4390,94 @@
    "texte": " {0} % pro Runde, also {1} Runden."
   },
   {
+   "fr": "C'est noté, on fait le plein au prochain arrêt.",
+   "en": "Copy, full tank at the next stop.",
+   "ou": "questions.py:1727",
+   "texte": "Notiert, beim nächsten Stopp volltanken."
+  },
+  {
+   "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
+   "en": "Copy, energy to {0} % at the next stop.",
+   "ou": "questions.py:1729",
+   "texte": "Notiert, Energie auf {0} % beim nächsten Stopp."
+  },
+  {
+   "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
+   "en": "Copy, we fill up to {0} litres at the next stop.",
+   "ou": "questions.py:1731",
+   "texte": "Notiert, wir tanken beim nächsten Stopp bis {0} Liter."
+  },
+  {
    "fr": "Je ne peux pas changer les pneus pour l'instant.",
    "en": "I can't change the tyres right now.",
-   "ou": "questions.py:1727",
+   "ou": "questions.py:1754",
    "texte": "Ich kann die Reifen gerade nicht ändern."
   },
   {
    "fr": "C'est noté, pneus pluie au prochain arrêt.",
    "en": "Copy, wet tyres at the next stop.",
-   "ou": "questions.py:1730",
+   "ou": "questions.py:1757",
    "texte": "Notiert, Regenreifen beim nächsten Stopp."
   },
   {
    "fr": "C'est noté, slicks au prochain arrêt.",
    "en": "Copy, slicks at the next stop.",
-   "ou": "questions.py:1732",
+   "ou": "questions.py:1759",
    "texte": "Notiert, Slicks beim nächsten Stopp."
   },
   {
    "fr": "les quatre pneus",
    "en": "all four tyres",
-   "ou": "questions.py:1747",
+   "ou": "questions.py:1774",
    "texte": "alle vier Reifen"
   },
   {
    "fr": "les deux pneus avant",
    "en": "the two fronts",
-   "ou": "questions.py:1748",
+   "ou": "questions.py:1775",
    "texte": "die beiden Vorderreifen"
   },
   {
    "fr": "les deux pneus arrière",
    "en": "the two rears",
-   "ou": "questions.py:1749",
+   "ou": "questions.py:1776",
    "texte": "die beiden Hinterreifen"
   },
   {
    "fr": "les deux pneus gauches",
    "en": "the two left tyres",
-   "ou": "questions.py:1750",
+   "ou": "questions.py:1777",
    "texte": "die beiden linken Reifen"
   },
   {
    "fr": "les deux pneus droits",
    "en": "the two right tyres",
-   "ou": "questions.py:1751",
+   "ou": "questions.py:1778",
    "texte": "die beiden rechten Reifen"
   },
   {
    "fr": "le pneu {0}",
    "en": "the {0} tyre",
-   "ou": "questions.py:1756",
+   "ou": "questions.py:1783",
    "texte": "den Reifen {0}"
   },
   {
    "fr": "les pneus ",
    "en": "the ",
-   "ou": "questions.py:1758",
+   "ou": "questions.py:1785",
    "texte": "die Reifen "
   },
   {
    "fr": "C'est noté, on garde les pneus au prochain arrêt.",
    "en": "Copy, we keep the tyres at the next stop.",
-   "ou": "questions.py:1824",
+   "ou": "questions.py:1851",
    "texte": "Verstanden, die Reifen bleiben beim nächsten Stopp drauf."
   },
   {
    "fr": "C'est noté, on change {0} au prochain arrêt.",
    "en": "Copy, we change {0} at the next stop.",
-   "ou": "questions.py:1827",
+   "ou": "questions.py:1854",
    "texte": "Verstanden, wir wechseln {0} beim nächsten Stopp."
-  },
-  {
-   "fr": "un",
-   "en": "premier",
-   "ou": "questions.py:1859",
-   "texte": "un"
   },
   {
    "fr": "Il reste {0} tours.",
@@ -4492,82 +4498,64 @@
    "texte": "Nur noch {0} Runden bis ins Ziel."
   },
   {
+   "fr": "un",
+   "en": "premier",
+   "ou": "questions.py:1886",
+   "texte": "un"
+  },
+  {
    "fr": "P{0} est {1} devant toi.",
    "en": "P{0} is {1} ahead of you.",
-   "ou": "questions.py:1884",
+   "ou": "questions.py:1911",
    "texte": "P{0} ist {1} vor dir."
   },
   {
    "fr": "P{0} est {1} derrière toi.",
    "en": "P{0} is {1} behind you.",
-   "ou": "questions.py:1886",
+   "ou": "questions.py:1913",
    "texte": "P{0} ist {1} hinter dir."
   },
   {
    "fr": "Dans ce jeu, je ne vois que la voiture juste devant et juste derrière toi, pas P{0}.",
    "en": "In this game I can only see the car just ahead and just behind you, not P{0}.",
-   "ou": "questions.py:1887",
+   "ou": "questions.py:1914",
    "texte": "In diesem Spiel sehe ich nur das Auto direkt vor und hinter dir, nicht P{0}."
   },
   {
    "fr": "P{0}, c'est toi !",
    "en": "P{0}, that's you!",
-   "ou": "questions.py:1892",
+   "ou": "questions.py:1919",
    "texte": "P{0}, das bist du!"
   },
   {
    "fr": "Je ne vois pas de P{0} dans ta catégorie.",
    "en": "I can't see a P{0} in your class.",
-   "ou": "questions.py:1896",
+   "ou": "questions.py:1923",
    "texte": "Ich sehe keinen P{0} in deiner Klasse."
   },
   {
    "fr": "{0} est aux stands.",
    "en": "{0} is in the pits.",
-   "ou": "questions.py:1902",
+   "ou": "questions.py:1929",
    "texte": "{0} ist an der Box."
   },
   {
    "fr": "{0} est {1} {2} toi.",
    "en": "{0} is {1} {2} you.",
-   "ou": "questions.py:1914",
+   "ou": "questions.py:1941",
    "texte": "{0} ist {1} {2}."
   },
   {
    "fr": "Je n'ai pas encore l'écart avec {0}, il me faut un tour complet.",
    "en": "I don't have the gap to {0} yet, I need a full lap.",
-   "ou": "questions.py:1921",
+   "ou": "questions.py:1948",
    "texte": "Ich habe den Abstand zu {0} noch nicht, ich brauche eine volle Runde."
   },
   {
    "fr": "{0} n'est pas dans le même tour que toi.",
    "en": "{0} isn't on the same lap as you.",
-   "ou": "questions.py:1927",
+   "ou": "questions.py:1954",
    "texte": "{0} ist nicht in derselben Runde wie du."
-  },
-  {
-   "fr": "Vous tournez dans le même rythme.",
-   "en": "You're lapping at the same pace.",
-   "ou": "questions.py:1934",
-   "texte": "Ihr fahrt das gleiche Tempo."
-  },
-  {
-   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
-   "en": "He was {0} s quicker than you last lap.",
-   "ou": "questions.py:1939",
-   "texte": "Er war in der letzten Runde {0} Sekunden schneller als du."
-  },
-  {
-   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
-   "en": "He was {0} s slower than you last lap.",
-   "ou": "questions.py:1946",
-   "texte": "Er war in der letzten Runde {0} Sekunden langsamer als du."
-  },
-  {
-   "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
-   "en": "He's quickest against you in sector {0}, {1} s.",
-   "ou": "questions.py:1958",
-   "texte": "Am meisten Zeit nimmt er dir im Sektor {0} ab, {1} Sekunden."
   },
   {
    "fr": "C'est le dernier tour, donne tout !",
@@ -4576,76 +4564,28 @@
    "texte": "Das ist die letzte Runde, gib alles!"
   },
   {
-   "fr": "Tu es plus rapide que lui dans les trois secteurs.",
-   "en": "You're quicker than him in all three sectors.",
-   "ou": "questions.py:1964",
-   "texte": "Du bist in allen drei Sektoren schneller als er."
+   "fr": "Vous tournez dans le même rythme.",
+   "en": "You're lapping at the same pace.",
+   "ou": "questions.py:1961",
+   "texte": "Ihr fahrt das gleiche Tempo."
   },
   {
-   "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
-   "en": "comment sont mes pneus",
-   "ou": "questions.py:1971",
-   "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
+   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
+   "en": "He was {0} s quicker than you last lap.",
+   "ou": "questions.py:1966",
+   "texte": "Er war in der letzten Runde {0} Sekunden schneller als du."
   },
   {
-   "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
-   "en": "etat des pneus",
-   "ou": "questions.py:1972",
-   "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
-  },
-  {
-   "fr": "\\bon (ne )?repart pas\\b",
-   "en": "on ne repare pas",
+   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
+   "en": "He was {0} s slower than you last lap.",
    "ou": "questions.py:1973",
-   "texte": "\\bon (ne )?repart pas\\b"
+   "texte": "Er war in der letzten Runde {0} Sekunden langsamer als du."
   },
   {
-   "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
-   "en": "arret au stand",
-   "ou": "questions.py:1974",
-   "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
-  },
-  {
-   "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
-   "en": "assez d essence",
-   "ou": "questions.py:1975",
-   "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
-  },
-  {
-   "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
-   "en": "\\1 p1",
-   "ou": "questions.py:1976",
-   "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
-  },
-  {
-   "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
-   "en": "prepare\\2 \\3\\4",
-   "ou": "questions.py:1978",
-   "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
-  },
-  {
-   "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
-   "en": "prepare l arret au stand",
-   "ou": "questions.py:1982",
-   "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
-  },
-  {
-   "fr": "^mes temps$",
-   "en": "mes temps au tour",
-   "ou": "questions.py:1983",
-   "texte": "^mes temps$"
-  },
-  {
-   "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
-   "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:1984",
-   "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
-  },
-  {
-   "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
-   "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:1986",
-   "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
+   "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
+   "en": "He's quickest against you in sector {0}, {1} s.",
+   "ou": "questions.py:1985",
+   "texte": "Am meisten Zeit nimmt er dir im Sektor {0} ab, {1} Sekunden."
   },
   {
    "fr": "Moins d'une minute, encore environ {0} tours.",
@@ -4654,10 +4594,58 @@
    "texte": "Unter einer Minute, noch etwa {0} Runden."
   },
   {
-   "fr": "\\bpenalite d ete\\b",
-   "en": "penalite",
-   "ou": "questions.py:1990",
-   "texte": "\\bpenalite d ete\\b"
+   "fr": "Tu es plus rapide que lui dans les trois secteurs.",
+   "en": "You're quicker than him in all three sectors.",
+   "ou": "questions.py:1991",
+   "texte": "Du bist in allen drei Sektoren schneller als er."
+  },
+  {
+   "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
+   "en": "comment sont mes pneus",
+   "ou": "questions.py:1998",
+   "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
+  },
+  {
+   "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
+   "en": "etat des pneus",
+   "ou": "questions.py:1999",
+   "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
+  },
+  {
+   "fr": "\\bon (ne )?repart pas\\b",
+   "en": "on ne repare pas",
+   "ou": "questions.py:2000",
+   "texte": "\\bon (ne )?repart pas\\b"
+  },
+  {
+   "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
+   "en": "arret au stand",
+   "ou": "questions.py:2001",
+   "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
+  },
+  {
+   "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
+   "en": "assez d essence",
+   "ou": "questions.py:2002",
+   "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
+  },
+  {
+   "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
+   "en": "\\1 p1",
+   "ou": "questions.py:2003",
+   "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
+  },
+  {
+   "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
+   "en": "prepare\\2 \\3\\4",
+   "ou": "questions.py:2005",
+   "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
+  },
+  {
+   "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
+   "en": "prepare l arret au stand",
+   "ou": "questions.py:2009",
+   "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
   },
   {
    "fr": "Moins d'une minute.",
@@ -4666,142 +4654,64 @@
    "texte": "Weniger als eine Minute."
   },
   {
+   "fr": "^mes temps$",
+   "en": "mes temps au tour",
+   "ou": "questions.py:2010",
+   "texte": "^mes temps$"
+  },
+  {
+   "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
+   "en": "est ce que j ai assez d essence pour finir",
+   "ou": "questions.py:2011",
+   "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
+  },
+  {
+   "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
+   "en": "est ce que j ai assez d essence pour finir",
+   "ou": "questions.py:2013",
+   "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
+  },
+  {
+   "fr": "\\bpenalite d ete\\b",
+   "en": "penalite",
+   "ou": "questions.py:2017",
+   "texte": "\\bpenalite d ete\\b"
+  },
+  {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:2017",
+   "ou": "questions.py:2044",
    "texte": "comment sont mes pneus"
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:2018",
+   "ou": "questions.py:2045",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:2019",
+   "ou": "questions.py:2046",
    "texte": "usure des pneus"
   },
   {
    "fr": "temperature des pneus",
    "en": "tyres",
-   "ou": "questions.py:2020",
+   "ou": "questions.py:2047",
    "texte": "temperature des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2021",
+   "ou": "questions.py:2048",
    "texte": "combien d essence"
   },
   {
    "fr": "il me reste combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2022",
+   "ou": "questions.py:2049",
    "texte": "il me reste combien d essence"
-  },
-  {
-   "fr": "assez d essence pour finir",
-   "en": "to_finish",
-   "ou": "questions.py:2023",
-   "texte": "assez d essence pour finir"
-  },
-  {
-   "fr": "quand est ce que je rentre au stand",
-   "en": "pit",
-   "ou": "questions.py:2024",
-   "texte": "quand est ce que je rentre au stand"
-  },
-  {
-   "fr": "a quel tour je m arrete",
-   "en": "pit",
-   "ou": "questions.py:2025",
-   "texte": "a quel tour je m arrete"
-  },
-  {
-   "fr": "prepare l arret au stand",
-   "en": "pit",
-   "ou": "questions.py:2026",
-   "texte": "prepare l arret au stand"
-  },
-  {
-   "fr": "les ecarts",
-   "en": "gaps",
-   "ou": "questions.py:2027",
-   "texte": "les ecarts"
-  },
-  {
-   "fr": "ecart devant",
-   "en": "gaps",
-   "ou": "questions.py:2028",
-   "texte": "ecart devant"
-  },
-  {
-   "fr": "ecart derriere",
-   "en": "gaps",
-   "ou": "questions.py:2029",
-   "texte": "ecart derriere"
-  },
-  {
-   "fr": "ma position",
-   "en": "position",
-   "ou": "questions.py:2030",
-   "texte": "ma position"
-  },
-  {
-   "fr": "je suis combien",
-   "en": "position",
-   "ou": "questions.py:2031",
-   "texte": "je suis combien"
-  },
-  {
-   "fr": "est ce que j ai des degats",
-   "en": "repairs",
-   "ou": "questions.py:2032",
-   "texte": "est ce que j ai des degats"
-  },
-  {
-   "fr": "les degats",
-   "en": "repairs",
-   "ou": "questions.py:2033",
-   "texte": "les degats"
-  },
-  {
-   "fr": "la meteo",
-   "en": "weather",
-   "ou": "questions.py:2034",
-   "texte": "la meteo"
-  },
-  {
-   "fr": "il va pleuvoir",
-   "en": "weather",
-   "ou": "questions.py:2035",
-   "texte": "il va pleuvoir"
-  },
-  {
-   "fr": "mes temps au tour",
-   "en": "laptimes",
-   "ou": "questions.py:2036",
-   "texte": "mes temps au tour"
-  },
-  {
-   "fr": "mon meilleur tour",
-   "en": "record",
-   "ou": "questions.py:2037",
-   "texte": "mon meilleur tour"
-  },
-  {
-   "fr": "dans quel secteur je perds du temps",
-   "en": "sectors",
-   "ou": "questions.py:2038",
-   "texte": "dans quel secteur je perds du temps"
-  },
-  {
-   "fr": "mes freins",
-   "en": "brakes",
-   "ou": "questions.py:2039",
-   "texte": "mes freins"
   },
   {
    "fr": "Il reste {0} minute{1}",
@@ -4810,10 +4720,112 @@
    "texte": "Noch {0} {1?Minuten:Minute}"
   },
   {
+   "fr": "assez d essence pour finir",
+   "en": "to_finish",
+   "ou": "questions.py:2050",
+   "texte": "assez d essence pour finir"
+  },
+  {
+   "fr": "quand est ce que je rentre au stand",
+   "en": "pit",
+   "ou": "questions.py:2051",
+   "texte": "quand est ce que je rentre au stand"
+  },
+  {
+   "fr": "a quel tour je m arrete",
+   "en": "pit",
+   "ou": "questions.py:2052",
+   "texte": "a quel tour je m arrete"
+  },
+  {
+   "fr": "prepare l arret au stand",
+   "en": "pit",
+   "ou": "questions.py:2053",
+   "texte": "prepare l arret au stand"
+  },
+  {
+   "fr": "les ecarts",
+   "en": "gaps",
+   "ou": "questions.py:2054",
+   "texte": "les ecarts"
+  },
+  {
+   "fr": "ecart devant",
+   "en": "gaps",
+   "ou": "questions.py:2055",
+   "texte": "ecart devant"
+  },
+  {
+   "fr": "ecart derriere",
+   "en": "gaps",
+   "ou": "questions.py:2056",
+   "texte": "ecart derriere"
+  },
+  {
+   "fr": "ma position",
+   "en": "position",
+   "ou": "questions.py:2057",
+   "texte": "ma position"
+  },
+  {
+   "fr": "je suis combien",
+   "en": "position",
+   "ou": "questions.py:2058",
+   "texte": "je suis combien"
+  },
+  {
+   "fr": "est ce que j ai des degats",
+   "en": "repairs",
+   "ou": "questions.py:2059",
+   "texte": "est ce que j ai des degats"
+  },
+  {
    "fr": ", environ {0} tours.",
    "en": ", about {0} laps.",
    "ou": "questions.py:206",
    "texte": ", etwa {0} Runden."
+  },
+  {
+   "fr": "les degats",
+   "en": "repairs",
+   "ou": "questions.py:2060",
+   "texte": "les degats"
+  },
+  {
+   "fr": "la meteo",
+   "en": "weather",
+   "ou": "questions.py:2061",
+   "texte": "la meteo"
+  },
+  {
+   "fr": "il va pleuvoir",
+   "en": "weather",
+   "ou": "questions.py:2062",
+   "texte": "il va pleuvoir"
+  },
+  {
+   "fr": "mes temps au tour",
+   "en": "laptimes",
+   "ou": "questions.py:2063",
+   "texte": "mes temps au tour"
+  },
+  {
+   "fr": "mon meilleur tour",
+   "en": "record",
+   "ou": "questions.py:2064",
+   "texte": "mon meilleur tour"
+  },
+  {
+   "fr": "dans quel secteur je perds du temps",
+   "en": "sectors",
+   "ou": "questions.py:2065",
+   "texte": "dans quel secteur je perds du temps"
+  },
+  {
+   "fr": "mes freins",
+   "en": "brakes",
+   "ou": "questions.py:2066",
+   "texte": "mes freins"
   },
   {
    "fr": "Tu as bouclé {0} tours.",
@@ -4824,158 +4836,158 @@
   {
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
-   "ou": "questions.py:2123",
+   "ou": "questions.py:2150",
    "texte": "Verstanden, Kraftstoffverhältnis {0} beim nächsten Stopp."
   },
   {
    "fr": "Je n'ai rien entendu, répète.",
    "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:2137",
+   "ou": "questions.py:2164",
    "texte": "Ich habe nichts gehört, wiederhol bitte."
   },
   {
    "fr": "au bout",
    "en": "at its limit",
-   "ou": "questions.py:2152",
+   "ou": "questions.py:2179",
    "texte": "am Anschlag"
   },
   {
    "fr": "au minimum",
    "en": "at minimum",
-   "ou": "questions.py:2152",
+   "ou": "questions.py:2179",
    "texte": "am Minimum"
   },
   {
    "fr": "au maximum",
    "en": "at maximum",
-   "ou": "questions.py:2152",
+   "ou": "questions.py:2179",
    "texte": "am Maximum"
   },
   {
    "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
    "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:2153",
+   "ou": "questions.py:2180",
    "texte": "Notiert, {0} ist schon {1}. Ich schlage es dir bei diesem Auto nicht mehr vor."
   },
   {
    "fr": "C'est noté, ",
    "en": "Copy, ",
-   "ou": "questions.py:2193",
+   "ou": "questions.py:2220",
    "texte": "Verstanden, "
   },
   {
    "fr": "Et ",
    "en": "And ",
-   "ou": "questions.py:2193",
+   "ou": "questions.py:2220",
    "texte": "Und "
   },
   {
    "fr": " au prochain arrêt",
    "en": " at the next stop",
-   "ou": "questions.py:2195",
+   "ou": "questions.py:2222",
    "texte": " beim nächsten Stopp"
   },
   {
    "fr": "Je n'ai pas encore de données, monte dans la voiture.",
    "en": "No data yet, get in the car.",
-   "ou": "questions.py:2214",
+   "ou": "questions.py:2247",
    "texte": "Noch keine Daten, steig ins Auto."
   },
   {
    "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
    "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:2217",
+   "ou": "questions.py:2250",
    "texte": "Ich höre dich, aber das habe ich nicht verstanden. Sobald du auf der Strecke bist, frag mich nach Sprit, Reifen, Boxenstopp, Abständen, Position oder Wetter."
   },
   {
    "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
    "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:2266",
+   "ou": "questions.py:2299",
    "texte": "Ich habe deine Frage nicht verstanden. Stell sie mir in einem kurzen Satz."
   },
   {
    "fr": "Les pneus ?",
    "en": "Tyres?",
-   "ou": "questions.py:2273",
+   "ou": "questions.py:2306",
    "texte": "Die Reifen?"
   },
   {
    "fr": "L'essence ?",
    "en": "Fuel?",
-   "ou": "questions.py:2274",
+   "ou": "questions.py:2307",
    "texte": "Das Benzin?"
   },
   {
    "fr": "L'essence pour finir ?",
    "en": "Fuel to the end?",
-   "ou": "questions.py:2275",
+   "ou": "questions.py:2308",
    "texte": "Benzin bis zum Ende?"
   },
   {
    "fr": "L'arrêt au stand ?",
    "en": "The pit stop?",
-   "ou": "questions.py:2276",
+   "ou": "questions.py:2309",
    "texte": "Der Boxenstopp?"
-  },
-  {
-   "fr": "Les écarts ?",
-   "en": "The gaps?",
-   "ou": "questions.py:2277",
-   "texte": "Die Abstände?"
-  },
-  {
-   "fr": "Ta position ?",
-   "en": "Your position?",
-   "ou": "questions.py:2278",
-   "texte": "Deine Position?"
-  },
-  {
-   "fr": "Les dégâts ?",
-   "en": "Damage?",
-   "ou": "questions.py:2279",
-   "texte": "Die Schäden?"
-  },
-  {
-   "fr": "Tes temps ?",
-   "en": "Your lap times?",
-   "ou": "questions.py:2281",
-   "texte": "Deine Zeiten?"
-  },
-  {
-   "fr": "Ton record ?",
-   "en": "Your best lap?",
-   "ou": "questions.py:2282",
-   "texte": "Dein Rekord?"
-  },
-  {
-   "fr": "Les secteurs ?",
-   "en": "Sectors?",
-   "ou": "questions.py:2283",
-   "texte": "Die Sektoren?"
-  },
-  {
-   "fr": "Les freins ?",
-   "en": "Brakes?",
-   "ou": "questions.py:2284",
-   "texte": "Die Bremsen?"
-  },
-  {
-   "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
-   "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:2287",
-   "texte": "Nicht sicher, ob ich dich verstanden habe. {0} Wiederhol bitte."
-  },
-  {
-   "fr": "Pas compris, répète ?",
-   "en": "Didn't get that, say again?",
-   "ou": "questions.py:2289",
-   "texte": "Nicht verstanden, wiederholst du?"
   },
   {
    "fr": "Tu as déjà assez d'essence pour finir, pas besoin de t'arrêter.",
    "en": "You already have enough fuel to finish, no need to stop.",
    "ou": "questions.py:231",
    "texte": "Du hast schon genug Sprit bis ins Ziel, kein Stopp nötig."
+  },
+  {
+   "fr": "Les écarts ?",
+   "en": "The gaps?",
+   "ou": "questions.py:2310",
+   "texte": "Die Abstände?"
+  },
+  {
+   "fr": "Ta position ?",
+   "en": "Your position?",
+   "ou": "questions.py:2311",
+   "texte": "Deine Position?"
+  },
+  {
+   "fr": "Les dégâts ?",
+   "en": "Damage?",
+   "ou": "questions.py:2312",
+   "texte": "Die Schäden?"
+  },
+  {
+   "fr": "Tes temps ?",
+   "en": "Your lap times?",
+   "ou": "questions.py:2314",
+   "texte": "Deine Zeiten?"
+  },
+  {
+   "fr": "Ton record ?",
+   "en": "Your best lap?",
+   "ou": "questions.py:2315",
+   "texte": "Dein Rekord?"
+  },
+  {
+   "fr": "Les secteurs ?",
+   "en": "Sectors?",
+   "ou": "questions.py:2316",
+   "texte": "Die Sektoren?"
+  },
+  {
+   "fr": "Les freins ?",
+   "en": "Brakes?",
+   "ou": "questions.py:2317",
+   "texte": "Die Bremsen?"
+  },
+  {
+   "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
+   "en": "Not sure I got that. {0} Say again.",
+   "ou": "questions.py:2320",
+   "texte": "Nicht sicher, ob ich dich verstanden habe. {0} Wiederhol bitte."
+  },
+  {
+   "fr": "Pas compris, répète ?",
+   "en": "Didn't get that, say again?",
+   "ou": "questions.py:2322",
+   "texte": "Nicht verstanden, wiederholst du?"
   },
   {
    "fr": " et tu finis sans autre arrêt.",
@@ -5640,7 +5652,7 @@
   {
    "fr": "Je ne peux pas régler le menu des stands dans ce jeu, fais-le dans le jeu. ",
    "en": "I can't set the pit menu in this game, do it in the game. ",
-   "ou": "questions.py:866",
+   "ou": "questions.py:867",
    "texte": "Ich kann das Boxenmenü in diesem Spiel nicht einstellen, mach es im Spiel. "
   },
   {
@@ -5652,80 +5664,74 @@
   {
    "fr": "Je ne peux pas régler le stand pour l'instant.",
    "en": "I can't set the pit menu right now.",
-   "ou": "questions.py:872",
+   "ou": "questions.py:873",
    "texte": "Ich kann das Boxenmenü gerade nicht einstellen."
   },
   {
    "fr": "Je règle le menu des stands.",
    "en": "Setting up the pit menu.",
-   "ou": "questions.py:874",
+   "ou": "questions.py:875",
    "texte": "Ich stelle das Boxenmenü ein."
+  },
+  {
+   "fr": "Je n'ai pas encore assez de tours pour te conseiller un réglage : fais-en au moins trois, puis redemande-moi.",
+   "en": "I don't have enough laps yet to suggest a setup change: do at least three, then ask me again.",
+   "ou": "questions.py:904",
+   "texte": "Ich habe noch nicht genug Runden, um dir eine Setup-Änderung zu empfehlen: Fahr mindestens drei und frag mich dann noch einmal."
   },
   {
    "fr": "Analyse du comportement indisponible.",
    "en": "Handling analysis unavailable.",
-   "ou": "questions.py:887",
+   "ou": "questions.py:913",
    "texte": "Fahrverhaltensanalyse nicht verfügbar."
   },
   {
    "fr": "Pas de chronos enregistrés.",
    "en": "No lap times recorded.",
-   "ou": "questions.py:901",
+   "ou": "questions.py:927",
    "texte": "Keine Rundenzeiten aufgezeichnet."
   },
   {
    "fr": "Fais quelques tours propres, je te dirai ensuite où tu peux gagner du temps.",
    "en": "Do a few clean laps, then I'll tell you where you can gain time.",
-   "ou": "questions.py:911",
+   "ou": "questions.py:937",
    "texte": "Fahr ein paar saubere Runden, dann sage ich dir, wo du Zeit gewinnen kannst."
   },
   {
    "fr": "Pas de tour de référence.",
    "en": "No reference lap.",
-   "ou": "questions.py:918",
+   "ou": "questions.py:944",
    "texte": "Keine Referenzrunde."
   },
   {
    "fr": "Il me faut un tour complet et valide pour comparer les secteurs.",
    "en": "I need a full valid lap to compare sectors.",
-   "ou": "questions.py:925",
+   "ou": "questions.py:951",
    "texte": "Ich brauche eine volle, gültige Runde, um die Sektoren zu vergleichen."
   },
   {
    "fr": "Pas de voiture à comparer autour de toi pour l'instant.",
    "en": "No car to compare with around you yet.",
-   "ou": "questions.py:927",
+   "ou": "questions.py:953",
    "texte": "Noch kein Auto zum Vergleichen in deiner Nähe."
   },
   {
    "fr": "Pas de comparaison possible avec la voiture devant pour l'instant.",
    "en": "Can't compare with the car ahead yet.",
-   "ou": "questions.py:932",
+   "ou": "questions.py:958",
    "texte": "Noch kein Vergleich mit dem Auto vor dir möglich."
   },
   {
    "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
    "en": "Can't compare with the car behind yet.",
-   "ou": "questions.py:937",
+   "ou": "questions.py:963",
    "texte": "Noch kein Vergleich mit dem Auto hinter dir möglich."
   },
   {
    "fr": "Aucune pénalité en cours.",
    "en": "No penalty pending.",
-   "ou": "questions.py:942",
+   "ou": "questions.py:968",
    "texte": "Keine offene Strafe."
-  },
-  {
-   "fr": "Tu as {0} pénalité{1} à purger. {2}",
-   "en": "You have {0} penalt{1} to serve. {2}",
-   "ou": "questions.py:950",
-   "texte": "Du hast {0} {1?Strafen:Strafe} abzusitzen. {2}"
-  },
-  {
-   "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
-   "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
-   "ou": "questions.py:954",
-   "texte": "Du hast {0} {1?Strafen:Strafe} in der Box abzusitzen. Schau auf den Bildschirm für die Art."
   },
   {
    "fr": "Je calcule encore, donne-moi un ou deux tours propres.",
@@ -5734,16 +5740,16 @@
    "texte": "Ich rechne noch, gib mir ein oder zwei saubere Runden."
   },
   {
-   "fr": "Je n'ai pas la température des freins.",
-   "en": "No brake temperature data.",
-   "ou": "questions.py:995",
-   "texte": "Ich habe keine Bremstemperatur."
+   "fr": "Tu as {0} pénalité{1} à purger. {2}",
+   "en": "You have {0} penalt{1} to serve. {2}",
+   "ou": "questions.py:976",
+   "texte": "Du hast {0} {1?Strafen:Strafe} abzusitzen. {2}"
   },
   {
-   "fr": "Freins à {0} degrés devant et {1} derrière.",
-   "en": "Brakes at {0} degrees front and {1} rear.",
-   "ou": "questions.py:999",
-   "texte": "Bremsen bei {0} Grad vorne und {1} hinten."
+   "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
+   "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
+   "ou": "questions.py:980",
+   "texte": "Du hast {0} {1?Strafen:Strafe} in der Box abzusitzen. Schau auf den Bildschirm für die Art."
   },
   {
    "fr": "vosk-model-small-fr-0.22",
@@ -5760,73 +5766,73 @@
   {
    "fr": "aucun",
    "en": "none",
-   "ou": "radio.py:157",
+   "ou": "radio.py:190",
    "texte": "keine"
   },
   {
    "fr": "clavier · {0}",
    "en": "keyboard · {0}",
-   "ou": "radio.py:159",
+   "ou": "radio.py:192",
    "texte": "Tastatur · {0}"
   },
   {
    "fr": "{0} · bouton {1}",
    "en": "{0} · button {1}",
-   "ou": "radio.py:160",
+   "ou": "radio.py:193",
    "texte": "{0} · Taste {1}"
   },
   {
    "fr": "le fichier model.bin n'arrive pas dans {0}. Souvent l'antivirus le bloque ou le met en quarantaine : autorise ce dossier dans l'antivirus, vérifie la place sur le disque, puis relance Apex.",
    "en": "model.bin never arrives in {0}. Often the antivirus blocks or quarantines it: allow this folder in your antivirus, check disk space, then restart Apex.",
-   "ou": "radio.py:265",
+   "ou": "radio.py:301",
    "texte": "die Datei model.bin kommt nicht in {0} an. Oft blockiert der Virenschutz sie oder stellt sie unter Quarantäne: erlaube diesen Ordner im Virenschutz, prüfe den freien Speicherplatz und starte Apex neu."
   },
   {
    "fr": "Reconnaissance vocale indisponible : {0}",
    "en": "Speech recognition unavailable: {0}",
-   "ou": "radio.py:280",
+   "ou": "radio.py:316",
    "texte": "Spracherkennung nicht verfügbar: {0}"
   },
   {
    "fr": "Ton micro sature, je te comprends moins bien. Baisse son volume dans Windows, Paramètres, Son, Entrée.",
    "en": "Your mic is clipping, I understand you less well. Lower its volume in Windows, Settings, Sound, Input.",
-   "ou": "radio.py:306",
+   "ou": "radio.py:334",
    "texte": "Dein Mikro übersteuert, ich verstehe dich schlechter. Senke seine Lautstärke in Windows, Einstellungen, Sound, Eingabe."
   },
   {
    "fr": "Aucun micro trouvé. Branche ton micro ou ton casque, puis choisis-le dans la liste.",
    "en": "No microphone found. Plug in your mic or headset, then pick it in the list.",
-   "ou": "radio.py:401",
+   "ou": "radio.py:430",
    "texte": "Kein Mikrofon gefunden. Schließ dein Mikrofon oder Headset an und wähle es in der Liste aus."
   },
   {
    "fr": "Le micro n'enregistre que du silence. Vérifie : 1) le bon micro dans la liste ci-dessous (essaie les autres si besoin), 2) le bouton « mute » de ton casque, 3) Paramètres Windows > Son > Entrée : parle, la barre doit bouger et le volume ne pas être à 0, 4) Confidentialité > Microphone : « Autoriser les applications de bureau ».",
    "en": "The mic is only recording silence. Check: 1) the right mic in the list below (try the others if needed), 2) your headset's mute button, 3) Windows Settings > Sound > Input: speak, the bar should move and the volume mustn't be 0, 4) Privacy > Microphone: \"Let desktop apps access\".",
-   "ou": "radio.py:454",
+   "ou": "radio.py:491",
    "texte": "Das Mikro nimmt nur Stille auf. Prüfe: 1) das richtige Mikro in der Liste unten (probiere die anderen, falls nötig), 2) die Stummtaste deines Headsets, 3) Windows-Einstellungen > Sound > Eingabe: sprich, der Balken muss sich bewegen und die Lautstärke darf nicht auf 0 stehen, 4) Datenschutz > Mikrofon: „Desktop-Apps den Zugriff erlauben“."
   },
   {
    "fr": "La reconnaissance vocale se charge encore…",
    "en": "Speech recognition is still loading…",
-   "ou": "radio.py:468",
+   "ou": "radio.py:505",
    "texte": "Die Spracherkennung lädt noch…"
   },
   {
    "fr": "Ce bouton sert déjà à la radio : choisis-en un autre.",
    "en": "That button is already your radio button: pick another one.",
-   "ou": "radio.py:643",
+   "ou": "radio.py:688",
    "texte": "Diese Taste ist schon deine Funktaste: wähle eine andere."
   },
   {
    "fr": "prêt",
    "en": "erreur",
-   "ou": "radio.py:730",
+   "ou": "radio.py:775",
    "texte": "prêt"
   },
   {
    "fr": "Micro indisponible : {0}. Choisis ton micro dans la liste ci-dessous, et vérifie Paramètres Windows > Son > Entrée (micro par défaut) et Confidentialité > Microphone.",
    "en": "Microphone unavailable: {0}. Pick your mic in the list below, and check Windows Settings > Sound > Input (default mic) and Privacy > Microphone.",
-   "ou": "radio.py:750",
+   "ou": "radio.py:795",
    "texte": "Mikrofon nicht verfügbar: {0}. Wähle dein Mikrofon in der Liste unten und prüfe Windows-Einstellungen > Sound > Eingabe (Standardmikrofon) und Datenschutz > Mikrofon."
   },
   {
@@ -8728,849 +8734,825 @@
    "texte": "du gewinnst {0} {1?Zehntel:Zehntel}"
   },
   {
-   "fr": "meilleur",
-   "en": "best",
-   "ou": "ui/index.html:1002",
-   "texte": "beste"
-  },
-  {
-   "fr": "pas encore de record ici",
-   "en": "no record here yet",
-   "ou": "ui/index.html:1003",
-   "texte": "hier noch kein Rekord"
-  },
-  {
    "fr": "Tour idéal (tes meilleurs secteurs) : {0} s à gagner",
    "en": "Ideal lap (your best sectors): {0} s to gain",
-   "ou": "ui/index.html:1007",
+   "ou": "ui/index.html:1001",
    "texte": "Ideale Runde (deine besten Sektoren): {0} s zu holen"
   },
   {
    "fr": "Tour idéal : tes meilleurs secteurs mis bout à bout",
    "en": "Ideal lap: your best sectors put together",
-   "ou": "ui/index.html:1008",
+   "ou": "ui/index.html:1002",
    "texte": "Ideale Runde: deine besten Sektoren zusammengesetzt"
   },
   {
    "fr": "(invalide)",
    "en": "(invalid)",
-   "ou": "ui/index.html:1014",
+   "ou": "ui/index.html:1008",
    "texte": "(ungültig)"
   },
   {
    "fr": "Derniers tours",
    "en": "Last laps",
-   "ou": "ui/index.html:1023",
+   "ou": "ui/index.html:1017",
    "texte": "Letzte Runden"
   },
   {
    "fr": "Après le premier tour complet…",
    "en": "After the first full lap…",
-   "ou": "ui/index.html:1025",
+   "ou": "ui/index.html:1019",
    "texte": "Nach der ersten vollen Runde…"
   },
   {
    "fr": "SAFETY CAR / FCY",
    "en": "SAFETY CAR / FCY",
-   "ou": "ui/index.html:1036",
+   "ou": "ui/index.html:1030",
    "texte": "SAFETY CAR / FCY"
   },
   {
    "fr": "DRAPEAU BLEU",
    "en": "BLUE FLAG",
-   "ou": "ui/index.html:1037",
+   "ou": "ui/index.html:1031",
    "texte": "BLAUE FLAGGE"
   },
   {
    "fr": "Tracé en cours d'apprentissage : {0} % — il sera enregistré pour la prochaine fois.",
    "en": "Learning the track layout: {0} % — it will be saved for next time.",
-   "ou": "ui/index.html:1046",
+   "ou": "ui/index.html:1040",
    "texte": "Streckenverlauf wird gelernt: {0} % — er wird fürs nächste Mal gespeichert."
   },
   {
    "fr": "V",
    "en": "T",
-   "ou": "ui/index.html:1114",
+   "ou": "ui/index.html:1108",
    "texte": "K"
   },
   {
    "fr": "PNEUS",
    "en": "TYRES",
-   "ou": "ui/index.html:1115",
+   "ou": "ui/index.html:1109",
    "texte": "REIFEN"
   },
   {
    "fr": "Voiture équilibrée, rien de répétitif.",
    "en": "Car balanced, nothing recurring.",
-   "ou": "ui/index.html:1116",
+   "ou": "ui/index.html:1110",
    "texte": "Auto ausgewogen, nichts Wiederkehrendes."
   },
   {
    "fr": "devant / derrière",
    "en": "ahead / behind",
-   "ou": "ui/index.html:1118",
+   "ou": "ui/index.html:1112",
    "texte": "vor / hinter dir"
   },
   {
    "fr": "· secteurs : <span class=\"good\">vert</span> tu gagnes, <span class=\"bad\">rose</span> tu perds",
    "en": "· sectors: <span class=\"good\">green</span> you gain, <span class=\"bad\">pink</span> you lose",
-   "ou": "ui/index.html:1120",
+   "ou": "ui/index.html:1114",
    "texte": "· Sektoren: <span class=\"good\">grün</span> du gewinnst, <span class=\"bad\">rosa</span> du verlierst"
   },
   {
    "fr": "Appli arrêtée",
    "en": "App stopped",
-   "ou": "ui/index.html:1125",
+   "ou": "ui/index.html:1119",
    "texte": "App beendet"
   },
   {
    "fr": "Micro par défaut de Windows",
    "en": "Windows default mic",
-   "ou": "ui/index.html:1131",
+   "ou": "ui/index.html:1125",
    "texte": "Windows-Standardmikrofon"
   },
   {
    "fr": "(défaut)",
    "en": "(default)",
-   "ou": "ui/index.html:1132",
+   "ou": "ui/index.html:1126",
    "texte": "(Standard)"
   },
   {
    "fr": "Sortie par défaut de Windows",
    "en": "Windows default output",
-   "ou": "ui/index.html:1140",
+   "ou": "ui/index.html:1134",
    "texte": "Windows-Standardausgabe"
   },
   {
    "fr": "(débranchée)",
    "en": "(unplugged)",
-   "ou": "ui/index.html:1143",
+   "ou": "ui/index.html:1137",
    "texte": "(getrennt)"
   },
   {
    "fr": "Oui",
    "en": "On",
-   "ou": "ui/index.html:1178",
+   "ou": "ui/index.html:1172",
    "texte": "Ja"
   },
   {
    "fr": "Non",
    "en": "Off",
-   "ou": "ui/index.html:1178",
+   "ou": "ui/index.html:1172",
    "texte": "Aus"
   },
   {
    "fr": "Rester appuyé pour parler",
    "en": "Hold to talk",
-   "ou": "ui/index.html:1180",
+   "ou": "ui/index.html:1174",
    "texte": "Gedrückt halten zum Sprechen"
   },
   {
    "fr": "Appuyer une fois (arrêt tout seul à la fin de la phrase)",
    "en": "Press once (stops by itself when you finish)",
-   "ou": "ui/index.html:1180",
+   "ou": "ui/index.html:1174",
    "texte": "Einmal drücken (stoppt von selbst, wenn du fertig bist)"
-  },
-  {
-   "fr": "Rapide",
-   "en": "Fast",
-   "ou": "ui/index.html:1182",
-   "texte": "Schnell"
-  },
-  {
-   "fr": "Précise (plus lente)",
-   "en": "Precise (slower)",
-   "ou": "ui/index.html:1182",
-   "texte": "Präzise (langsamer)"
   },
   {
    "fr": "Demander (fenêtre de Steam)",
    "en": "Ask (Steam window)",
-   "ou": "ui/index.html:1185",
+   "ou": "ui/index.html:1176",
    "texte": "Fragen (Steam-Fenster)"
   },
   {
    "fr": "Normal (écran)",
    "en": "Normal (screen)",
-   "ou": "ui/index.html:1185",
+   "ou": "ui/index.html:1176",
    "texte": "Normal (Bildschirm)"
   },
   {
    "fr": "VR – SteamVR",
    "en": "VR – SteamVR",
-   "ou": "ui/index.html:1186",
+   "ou": "ui/index.html:1177",
    "texte": "VR – SteamVR"
   },
   {
    "fr": "VR – OpenXR",
    "en": "VR – OpenXR",
-   "ou": "ui/index.html:1186",
+   "ou": "ui/index.html:1177",
    "texte": "VR – OpenXR"
   },
   {
    "fr": "Sobre (juste l'info)",
    "en": "Plain (just the info)",
-   "ou": "ui/index.html:1190",
+   "ou": "ui/index.html:1181",
    "texte": "Sachlich (nur die Info)"
   },
   {
    "fr": "Radio d'équipe",
    "en": "Team radio",
-   "ou": "ui/index.html:1190",
+   "ou": "ui/index.html:1181",
    "texte": "Teamfunk"
   },
   {
    "fr": "Détendu",
    "en": "Laid-back",
-   "ou": "ui/index.html:1191",
+   "ou": "ui/index.html:1182",
    "texte": "Locker"
   },
   {
    "fr": "Copier l'adresse",
    "en": "Copy the address",
-   "ou": "ui/index.html:1204",
+   "ou": "ui/index.html:1195",
    "texte": "Adresse kopieren"
   },
   {
    "fr": "Copié ✓",
    "en": "Copied ✓",
-   "ou": "ui/index.html:1207",
+   "ou": "ui/index.html:1198",
    "texte": "Kopiert ✓"
   },
   {
    "fr": "À chaque tour",
    "en": "Every lap",
-   "ou": "ui/index.html:1226",
+   "ou": "ui/index.html:1217",
    "texte": "Jede Runde"
   },
   {
    "fr": "De temps en temps",
    "en": "Now and then",
-   "ou": "ui/index.html:1226",
+   "ou": "ui/index.html:1217",
    "texte": "Ab und zu"
   },
   {
    "fr": "Seulement si je demande",
    "en": "Only when I ask",
-   "ou": "ui/index.html:1227",
+   "ou": "ui/index.html:1218",
    "texte": "Nur wenn ich frage"
   },
   {
    "fr": "Le strict nécessaire : drapeaux jaunes, alertes, stands. Tu lui demandes le reste.",
    "en": "Only the essentials: yellow flags, warnings, pits. Ask him for the rest.",
-   "ou": "ui/index.html:1253",
+   "ou": "ui/index.html:1244",
    "texte": "Nur das Nötigste: gelbe Flaggen, Warnungen, Boxen. Den Rest fragst du ihn."
   },
   {
    "fr": "Comme un vrai ingé : l'utile, sans bavarder. Chrono en essais et qualif, écarts de temps en temps en course.",
    "en": "Like a real engineer: what matters, no chatter. Lap times in practice and quali, gaps now and then in races.",
-   "ou": "ui/index.html:1254",
+   "ou": "ui/index.html:1245",
    "texte": "Wie ein echter Renningenieur: nur das Wichtige, kein Geplapper. Rundenzeit im Training und Qualifying, Abstände ab und zu im Rennen."
   },
   {
    "fr": "Chrono à chaque tour, écarts à chaque tour, encouragements.",
    "en": "Lap time every lap, gaps every lap, encouragement.",
-   "ou": "ui/index.html:1255",
+   "ou": "ui/index.html:1246",
    "texte": "Rundenzeit jede Runde, Abstände jede Runde, Anfeuerung."
   },
   {
    "fr": "Réglé à ta façon (voir « Personnaliser » plus bas).",
    "en": "Your own mix (see « Customise » below).",
-   "ou": "ui/index.html:1256",
+   "ou": "ui/index.html:1247",
    "texte": "Nach deinem Geschmack (siehe „Anpassen“ unten)."
   },
   {
    "fr": "Discret",
    "en": "Quiet",
-   "ou": "ui/index.html:1258",
+   "ou": "ui/index.html:1249",
    "texte": "Zurückhaltend"
   },
   {
    "fr": "Normal",
    "en": "Normal",
-   "ou": "ui/index.html:1258",
+   "ou": "ui/index.html:1249",
    "texte": "Normal"
   },
   {
    "fr": "Bavard",
    "en": "Chatty",
-   "ou": "ui/index.html:1258",
+   "ou": "ui/index.html:1249",
    "texte": "Gesprächig"
   },
   {
    "fr": "Personnalisé",
    "en": "Custom",
-   "ou": "ui/index.html:1259",
+   "ou": "ui/index.html:1250",
    "texte": "Eigene"
   },
   {
    "fr": "En essais et qualif",
    "en": "In practice and quali",
-   "ou": "ui/index.html:1285",
+   "ou": "ui/index.html:1276",
    "texte": "Im Training und Qualifying"
   },
   {
    "fr": "Toujours (aussi en course)",
    "en": "Always (races too)",
-   "ou": "ui/index.html:1286",
+   "ou": "ui/index.html:1277",
    "texte": "Immer (auch im Rennen)"
   },
   {
    "fr": "Spotter on / off",
    "en": "Spotter on / off",
-   "ou": "ui/index.html:1299",
+   "ou": "ui/index.html:1290",
    "texte": "Spotter an / aus"
   },
   {
    "fr": "Radio on / off",
    "en": "Radio on / off",
-   "ou": "ui/index.html:1299",
+   "ou": "ui/index.html:1290",
    "texte": "Funk an / aus"
   },
   {
    "fr": "Mode silence",
    "en": "Quiet mode",
-   "ou": "ui/index.html:1300",
+   "ou": "ui/index.html:1291",
    "texte": "Ruhemodus"
   },
   {
    "fr": "Cacher / montrer les overlays",
    "en": "Hide / show the overlays",
-   "ou": "ui/index.html:1300",
+   "ou": "ui/index.html:1291",
    "texte": "Overlays ein- / ausblenden"
   },
   {
    "fr": "Choisir",
    "en": "Set",
-   "ou": "ui/index.html:1306",
+   "ou": "ui/index.html:1297",
    "texte": "Wählen"
   },
   {
    "fr": "Retirer",
    "en": "Remove",
-   "ou": "ui/index.html:1307",
+   "ou": "ui/index.html:1298",
    "texte": "Entfernen"
   },
   {
    "fr": "À bientôt sur la piste ! 🏁",
    "en": "See you on track! 🏁",
-   "ou": "ui/index.html:1327",
+   "ou": "ui/index.html:1318",
    "texte": "Bis bald auf der Strecke! 🏁"
   },
   {
    "fr": "Apex Radio est fermé. Tu peux fermer cette fenêtre.",
    "en": "Apex Radio is closed. You can close this window.",
-   "ou": "ui/index.html:1328",
+   "ou": "ui/index.html:1319",
    "texte": "Apex Radio ist geschlossen. Du kannst dieses Fenster schließen."
   },
   {
    "fr": "Recherche…",
    "en": "Searching…",
-   "ou": "ui/index.html:1340",
+   "ou": "ui/index.html:1331",
    "texte": "Suche…"
   },
   {
    "fr": "Dossier trouvé : {0}",
    "en": "Folder found: {0}",
-   "ou": "ui/index.html:1342",
+   "ou": "ui/index.html:1333",
    "texte": "Ordner gefunden: {0}"
   },
   {
    "fr": "Aucun dossier choisi.",
    "en": "No folder chosen.",
-   "ou": "ui/index.html:1343",
+   "ou": "ui/index.html:1334",
    "texte": "Kein Ordner gewählt."
   },
   {
    "fr": "Circuit détecté : {0}",
    "en": "Track detected: {0}",
-   "ou": "ui/index.html:1352",
+   "ou": "ui/index.html:1343",
    "texte": "Strecke erkannt: {0}"
   },
   {
    "fr": "Aucun circuit détecté pour l'instant (lance le jeu, ou choisis le dossier).",
    "en": "No track detected yet (start the game, or choose the folder).",
-   "ou": "ui/index.html:1352",
+   "ou": "ui/index.html:1343",
    "texte": "Noch keine Strecke erkannt (starte das Spiel oder wähle den Ordner)."
   },
   {
    "fr": "Dossier des setups LMU introuvable : {0}",
    "en": "LMU setups folder not found: {0}",
-   "ou": "ui/index.html:1353",
+   "ou": "ui/index.html:1344",
    "texte": "LMU-Setup-Ordner nicht gefunden: {0}"
   },
   {
    "fr": "Setup en cours : setup d'usine (pas encore enregistré)",
    "en": "Current setup: default setup (not saved yet)",
-   "ou": "ui/index.html:1367",
+   "ou": "ui/index.html:1358",
    "texte": "Aktuelles Setup: Standard-Setup (noch nicht gespeichert)"
   },
   {
    "fr": "Setup en cours : {0}",
    "en": "Current setup: {0}",
-   "ou": "ui/index.html:1367",
+   "ou": "ui/index.html:1358",
    "texte": "Aktuelles Setup: {0}"
   },
   {
    "fr": "Aucun setup choisi pour ce circuit.",
    "en": "No setup chosen for this track.",
-   "ou": "ui/index.html:1367",
+   "ou": "ui/index.html:1358",
    "texte": "Kein Setup für diese Strecke gewählt."
   },
   {
    "fr": "Ce setup a été fait pour la {0}, mais tu es en {1}.",
    "en": "This setup was made for the {0}, but you're in the {1}.",
-   "ou": "ui/index.html:1370",
+   "ou": "ui/index.html:1361",
    "texte": "Dieses Setup wurde für den {0} gemacht, aber du fährst den {1}."
   },
   {
    "fr": "Même voiture : la copie APEX sera convertie pour ta version.",
    "en": "Same car: the APEX copy will be converted for your version.",
-   "ou": "ui/index.html:1371",
+   "ou": "ui/index.html:1362",
    "texte": "Dasselbe Auto: die APEX-Kopie wird für deine Version konvertiert."
   },
   {
    "fr": "Choisis d'abord le setup chargé dans le jeu (étape 1).",
    "en": "First choose the setup loaded in the game (step 1).",
-   "ou": "ui/index.html:1375",
+   "ou": "ui/index.html:1366",
    "texte": "Wähle zuerst das im Spiel geladene Setup (Schritt 1)."
   },
   {
    "fr": "Fais quelques tours propres : l'analyse en a {0}, il en faut au moins 3.",
    "en": "Do a few clean laps: the analysis has {0}, it needs at least 3.",
-   "ou": "ui/index.html:1378",
+   "ou": "ui/index.html:1369",
    "texte": "Fahr ein paar saubere Runden: die Analyse hat {0}, sie braucht mindestens 3."
   },
   {
    "fr": "Coche les réglages à appliquer :",
    "en": "Tick the changes to apply:",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1370",
    "texte": "Hak die Änderungen an, die übernommen werden sollen:"
   },
   {
    "fr": "Rien à changer pour l'instant : la voiture est équilibrée.",
    "en": "Nothing to change for now: the car is balanced.",
-   "ou": "ui/index.html:1379",
+   "ou": "ui/index.html:1370",
    "texte": "Im Moment nichts zu ändern: das Auto ist ausgewogen."
   },
   {
    "fr": "Réglage",
    "en": "Setting",
-   "ou": "ui/index.html:1380",
+   "ou": "ui/index.html:1371",
    "texte": "Einstellung"
   },
   {
    "fr": "Actuel",
    "en": "Current",
-   "ou": "ui/index.html:1380",
+   "ou": "ui/index.html:1371",
    "texte": "Aktuell"
   },
   {
    "fr": "Proposé",
    "en": "Suggested",
-   "ou": "ui/index.html:1380",
+   "ou": "ui/index.html:1371",
    "texte": "Vorgeschlagen"
   },
   {
    "fr": "FAIT EN PISTE",
    "en": "SET ON TRACK",
-   "ou": "ui/index.html:1382",
+   "ou": "ui/index.html:1373",
    "texte": "AUF DER STRECKE EINGESTELLT"
   },
   {
    "fr": "ESSENCE",
    "en": "FUEL",
-   "ou": "ui/index.html:1382",
+   "ou": "ui/index.html:1373",
    "texte": "SPRIT"
   },
   {
    "fr": "Conseillé",
    "en": "Suggested",
-   "ou": "ui/index.html:1393",
+   "ou": "ui/index.html:1384",
    "texte": "Empfohlen"
   },
   {
    "fr": "v1 · ton setup de départ ({0})",
    "en": "v1 · your starting setup ({0})",
-   "ou": "ui/index.html:1402",
+   "ou": "ui/index.html:1393",
    "texte": "v1 · dein Ausgangs-Setup ({0})"
   },
   {
    "fr": "depuis",
    "en": "from",
-   "ou": "ui/index.html:1402",
+   "ou": "ui/index.html:1393",
    "texte": "seit"
   },
   {
    "fr": "la plus rapide",
    "en": "fastest",
-   "ou": "ui/index.html:1403",
+   "ou": "ui/index.html:1394",
    "texte": "die schnellste"
   },
   {
    "fr": "dans le fichier APEX",
    "en": "in the APEX file",
-   "ou": "ui/index.html:1404",
+   "ou": "ui/index.html:1395",
    "texte": "in der APEX-Datei"
   },
   {
    "fr": "Remettre cette version",
    "en": "Restore this version",
-   "ou": "ui/index.html:1407",
+   "ou": "ui/index.html:1398",
    "texte": "Diese Version wiederherstellen"
   },
   {
    "fr": "setup de départ",
    "en": "starting setup",
-   "ou": "ui/index.html:1409",
+   "ou": "ui/index.html:1400",
    "texte": "Ausgangs-Setup"
   },
   {
    "fr": "Fichier dans LMU : <b>{0}</b> (un seul fichier {1}, mis à jour à chaque version)",
    "en": "File in LMU: <b>{0}</b> (one {1} file, updated with each version)",
-   "ou": "ui/index.html:1410",
+   "ou": "ui/index.html:1401",
    "texte": "Datei in LMU: <b>{0}</b> (eine einzige {1}-Datei, bei jeder Version aktualisiert)"
   },
   {
    "fr": "Bilan",
    "en": "Review",
-   "ou": "ui/index.html:1412",
+   "ou": "ui/index.html:1403",
    "texte": "Bilanz"
   },
   {
    "fr": "Revenir à",
    "en": "Go back to",
-   "ou": "ui/index.html:1413",
+   "ou": "ui/index.html:1404",
    "texte": "Zurück zu"
   },
   {
    "fr": "<br>Pas encore de version créée par Apex Radio sur ce circuit.",
    "en": "<br>No version created by Apex Radio on this track yet.",
-   "ou": "ui/index.html:1415",
+   "ou": "ui/index.html:1406",
    "texte": "<br>Auf dieser Strecke hat Apex Radio noch keine Version erstellt."
   },
   {
    "fr": "<span class=\"good\">{0} remis en {1}</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} restored to {1}</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1418",
+   "ou": "ui/index.html:1409",
    "texte": "<span class=\"good\">{0} auf {1} zurückgesetzt</span> — lade es in der LMU-Box neu."
   },
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1439",
+   "ou": "ui/index.html:1430",
    "texte": "gemessener Verbrauch {0} L/Runde"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1439",
+   "ou": "ui/index.html:1430",
    "texte": "Verbrauch noch nicht gemessen"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1440",
+   "ou": "ui/index.html:1431",
    "texte": "beim Start"
   },
   {
    "fr": "Durée de la qualif",
    "en": "Qualifying length",
-   "ou": "ui/index.html:1441",
+   "ou": "ui/index.html:1432",
    "texte": "Dauer des Qualifyings"
   },
   {
    "fr": "Durée de la qualif en minutes",
    "en": "Qualifying length in minutes",
-   "ou": "ui/index.html:1441",
+   "ou": "ui/index.html:1432",
    "texte": "Dauer des Qualifyings in Minuten"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1441",
+   "ou": "ui/index.html:1432",
    "texte": "Renndauer in Minuten"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1442",
+   "ou": "ui/index.html:1433",
    "texte": "oder"
   },
   {
    "fr": "Nombre de tours lancés",
    "en": "Number of flying laps",
-   "ou": "ui/index.html:1442",
+   "ou": "ui/index.html:1433",
    "texte": "Zahl der fliegenden Runden"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1442",
+   "ou": "ui/index.html:1433",
    "texte": "Anzahl Runden"
   },
   {
    "fr": "tours lancés",
    "en": "flying laps",
-   "ou": "ui/index.html:1442",
+   "ou": "ui/index.html:1433",
    "texte": "fliegende Runden"
   },
   {
    "fr": "Dégâts",
    "en": "Damage",
-   "ou": "ui/index.html:1479",
+   "ou": "ui/index.html:1470",
    "texte": "Schäden"
   },
   {
    "fr": "arraché",
    "en": "off",
-   "ou": "ui/index.html:1480",
+   "ou": "ui/index.html:1471",
    "texte": "ab"
   },
   {
    "fr": "gros dégâts",
    "en": "heavy",
-   "ou": "ui/index.html:1480",
+   "ou": "ui/index.html:1471",
    "texte": "schwer"
   },
   {
    "fr": "léger",
    "en": "light",
-   "ou": "ui/index.html:1480",
+   "ou": "ui/index.html:1471",
    "texte": "leicht"
   },
   {
    "fr": "Crevaison",
    "en": "Puncture",
-   "ou": "ui/index.html:1484",
+   "ou": "ui/index.html:1475",
    "texte": "Reifenschaden"
   },
   {
    "fr": "Roue perdue",
    "en": "Wheel lost",
-   "ou": "ui/index.html:1485",
+   "ou": "ui/index.html:1476",
    "texte": "Rad verloren"
   },
   {
    "fr": "Aéro",
    "en": "Aero",
-   "ou": "ui/index.html:1486",
+   "ou": "ui/index.html:1477",
    "texte": "Aero"
   },
   {
    "fr": "Suspension",
    "en": "Suspension",
-   "ou": "ui/index.html:1487",
+   "ou": "ui/index.html:1478",
    "texte": "Aufhängung"
   },
   {
    "fr": "Voiture intacte",
    "en": "No damage",
-   "ou": "ui/index.html:1488",
+   "ou": "ui/index.html:1479",
    "texte": "Keine Schäden"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1494",
+   "ou": "ui/index.html:1485",
    "texte": "Wähle deine Funktaste (Lenkrad oder Tastatur)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1495",
+   "ou": "ui/index.html:1486",
    "texte": "Teste die Stimme des Ingenieurs"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1496",
+   "ou": "ui/index.html:1487",
    "texte": "Halte deine Funktaste und sag „hörst du mich?“"
   },
   {
    "fr": "Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)",
    "en": "Start your game (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2)",
-   "ou": "ui/index.html:1497",
+   "ou": "ui/index.html:1488",
    "texte": "Starte dein Spiel (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa oder Automobilista 2)"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1503",
+   "ou": "ui/index.html:1494",
    "texte": "▶ Starten"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1503",
+   "ou": "ui/index.html:1494",
    "texte": "Einstellen"
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1534",
+   "ou": "ui/index.html:1525",
    "texte": "⏳ Wird gestartet…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1551",
+   "ou": "ui/index.html:1542",
    "texte": "Wieder anzeigen"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1580",
+   "ou": "ui/index.html:1571",
    "texte": "Füge zuerst den Webhook-Link ein."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1581",
+   "ou": "ui/index.html:1572",
    "texte": "Test läuft…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1583",
+   "ou": "ui/index.html:1574",
    "texte": "✓ Verbunden! Eine Testnachricht ist im Kanal angekommen."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1584",
+   "ou": "ui/index.html:1575",
    "texte": "Dieser Link ist kein Discord-Webhook."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1588",
+   "ou": "ui/index.html:1579",
    "texte": "Webhook entfernt."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1591",
+   "ou": "ui/index.html:1582",
    "texte": "✓ „{0}“ kopiert, Discord öffnet sich im LMU-Setup-Kanal: drück Strg+V."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1592",
+   "ou": "ui/index.html:1583",
    "texte": "Noch kein Setup für diese Strecke: wähle es in Schritt 1 oder erstelle die APEX-Datei."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1593",
+   "ou": "ui/index.html:1584",
    "texte": "Die Datei konnte nicht kopiert werden."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1596",
+   "ou": "ui/index.html:1587",
    "texte": "Wird gesendet…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1598",
+   "ou": "ui/index.html:1589",
    "texte": "✓ „{0}“ an den Team-Kanal gesendet."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1599",
+   "ou": "ui/index.html:1590",
    "texte": "Noch kein Setup für diese Strecke."
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:1604",
+   "ou": "ui/index.html:1595",
    "texte": "Update wird installiert… Apex schließt sich und öffnet sich dann von selbst wieder."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:1610",
+   "ou": "ui/index.html:1601",
    "texte": "Installation nicht möglich, nutze die Schaltfläche HERUNTERLADEN."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:1647",
+   "ou": "ui/index.html:1638",
    "texte": "<span class=\"good\">{0} gespeichert</span> — deine übliche APEX-Datei bleibt unverändert. Lade dieses neue Setup in der LMU-Garage, um es zu testen."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1659",
+   "ou": "ui/index.html:1650",
    "texte": "<span class=\"good\">{0} aktualisiert ({1})</span> — lade es in der LMU-Garage neu."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:1672",
+   "ou": "ui/index.html:1663",
    "texte": "<span class=\"good\">{0} aktualisiert ({1})</span> — lade es in der LMU-Box neu und fahr dann ein paar Runden zum Vergleich."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:1673",
+   "ou": "ui/index.html:1664",
    "texte": "Dein Ausgangs-Setup war {0}: ich habe die APEX-Kopie für den LMP2 {1} konvertiert (dasselbe Auto, Oreca 07). Prüf die Einstellungen in der Box, bevor du fährst."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:1691",
+   "ou": "ui/index.html:1682",
    "texte": "✓ Fertig, fixieren"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:1691",
+   "ou": "ui/index.html:1682",
    "texte": "Overlays platzieren"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:1692",
+   "ou": "ui/index.html:1683",
    "texte": "Alle zeigen"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:1692",
+   "ou": "ui/index.html:1683",
    "texte": "Alle ausblenden"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:1693",
+   "ou": "ui/index.html:1684",
    "texte": "Verfügbar im Apex-Radio-Fenster (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:1694",
+   "ou": "ui/index.html:1685",
    "texte": "Zieh jeden Block mit der Maus, Mausrad (oder − / +) für die Größe, dann klick auf „Fertig“."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:1708",
+   "ou": "ui/index.html:1699",
    "texte": "Das Protokoll konnte nicht kopiert werden."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:1709",
+   "ou": "ui/index.html:1700",
    "texte": "Protokoll kopiert! Füge es (Strg+V) auf Discord im Kanal #bugs ein."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:1710",
+   "ou": "ui/index.html:1701",
    "texte": "Protokoll gespeichert: zieh die im Explorer geöffnete Datei auf Discord."
   },
   {
@@ -9994,1138 +9976,1126 @@
    "texte": "Mikrofon"
   },
   {
-   "fr": "Reconnaissance vocale",
-   "en": "Voice recognition",
-   "ou": "ui/index.html:510",
-   "texte": "Spracherkennung"
-  },
-  {
-   "fr": "Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).",
-   "en": "Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).",
-   "ou": "ui/index.html:511",
-   "texte": "Präzise: versteht dich besser, antwortet aber etwa 2× langsamer (beim ersten Mal 1,5 GB Download)."
-  },
-  {
    "fr": "Ingénieur",
    "en": "Engineer",
-   "ou": "ui/index.html:513",
+   "ou": "ui/index.html:511",
    "texte": "Ingenieur"
   },
   {
    "fr": "Ce qu'il dit de lui-même",
    "en": "How much he talks",
-   "ou": "ui/index.html:514",
+   "ou": "ui/index.html:512",
    "texte": "Was er von sich aus sagt"
   },
   {
    "fr": "Ton de la radio",
    "en": "Radio tone",
-   "ou": "ui/index.html:516",
+   "ou": "ui/index.html:514",
    "texte": "Ton des Funks"
   },
   {
    "fr": "Coach de pilotage",
    "en": "Driving coach",
-   "ou": "ui/index.html:517",
+   "ou": "ui/index.html:515",
    "texte": "Fahrcoach"
   },
   {
    "fr": "Conseils virage par virage (freinage, entrée, sortie) et temps perdu par rapport à ton meilleur tour.",
    "en": "Corner-by-corner tips (braking, entry, exit) and the time lost compared to your best lap.",
-   "ou": "ui/index.html:518",
+   "ou": "ui/index.html:516",
    "texte": "Tipps Kurve für Kurve (Bremsen, Einlenken, Ausgang) und die verlorene Zeit gegenüber deiner besten Runde."
   },
   {
    "fr": "Ton prénom",
    "en": "Your first name",
-   "ou": "ui/index.html:519",
+   "ou": "ui/index.html:517",
    "texte": "Dein Vorname"
   },
   {
    "fr": "ex. Laurent",
    "en": "e.g. Laurent",
-   "ou": "ui/index.html:519",
+   "ou": "ui/index.html:517",
    "texte": "z. B. Laurent"
   },
   {
    "fr": "Personnaliser annonce par annonce",
    "en": "Customise call by call",
-   "ou": "ui/index.html:521",
+   "ou": "ui/index.html:519",
    "texte": "Meldung für Meldung anpassen"
   },
   {
    "fr": "Encouragements",
    "en": "Encouragement",
-   "ou": "ui/index.html:523",
+   "ou": "ui/index.html:521",
    "texte": "Anfeuerung"
   },
   {
    "fr": "Chrono et secteurs à chaque tour",
    "en": "Lap time and sectors",
-   "ou": "ui/index.html:524",
+   "ou": "ui/index.html:522",
    "texte": "Rundenzeit und Sektoren"
   },
   {
    "fr": "Essais",
    "en": "Practice",
-   "ou": "ui/index.html:525",
+   "ou": "ui/index.html:523",
    "texte": "Training"
   },
   {
    "fr": "Écarts devant / derrière (course)",
    "en": "Gaps ahead / behind (race)",
-   "ou": "ui/index.html:528",
+   "ou": "ui/index.html:526",
    "texte": "Abstände vorne / hinten (Rennen)"
   },
   {
    "fr": "Voitures plus lentes devant (multiclasse)",
    "en": "Slower cars ahead (multiclass)",
-   "ou": "ui/index.html:529",
+   "ou": "ui/index.html:527",
    "texte": "Langsamere Autos vor mir (Multiklasse)"
   },
   {
    "fr": "Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)",
    "en": "Spotter: voice or beeps (in the ear on the car's side)",
-   "ou": "ui/index.html:530",
+   "ou": "ui/index.html:528",
    "texte": "Spotter: Stimme oder Pieptöne (im Ohr auf der Seite des Autos)"
   },
   {
    "fr": "La voix",
    "en": "Voice",
-   "ou": "ui/index.html:530",
+   "ou": "ui/index.html:528",
    "texte": "Stimme"
   },
   {
    "fr": "Des bips",
    "en": "Beeps",
-   "ou": "ui/index.html:530",
+   "ou": "ui/index.html:528",
    "texte": "Pieptöne"
   },
   {
    "fr": "Écouter",
    "en": "Listen",
-   "ou": "ui/index.html:530",
+   "ou": "ui/index.html:528",
    "texte": "Anhören"
   },
   {
    "fr": "Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.",
    "en": "Only what the engineer says on his own. If you ask (\"what's my gap?\", \"my sectors?\"), he always answers.",
-   "ou": "ui/index.html:531",
+   "ou": "ui/index.html:529",
    "texte": "Nur was der Ingenieur von sich aus sagt. Wenn du fragst („mein Abstand?“, „meine Sektoren?“), antwortet er immer."
   },
   {
    "fr": "▶ LANCER LE MANS ULTIMATE",
    "en": "▶ LAUNCH LE MANS ULTIMATE",
-   "ou": "ui/index.html:534",
+   "ou": "ui/index.html:532",
    "texte": "▶ LE MANS ULTIMATE STARTEN"
   },
   {
    "fr": "Conseils de pilotage en piste",
    "en": "Driving tips on track",
-   "ou": "ui/index.html:534",
+   "ou": "ui/index.html:532",
    "texte": "Fahrtipps auf der Strecke"
   },
   {
    "fr": "Temps perdu par virage aussi en course",
    "en": "Corner time loss also in races",
-   "ou": "ui/index.html:534",
+   "ou": "ui/index.html:532",
    "texte": "Zeitverlust pro Kurve auch im Rennen"
   },
   {
    "fr": "Volant et jeu",
    "en": "Wheel & game",
-   "ou": "ui/index.html:536",
+   "ou": "ui/index.html:534",
    "texte": "Lenkrad und Spiel"
   },
   {
    "fr": "Bouton radio",
    "en": "Radio button",
-   "ou": "ui/index.html:537",
+   "ou": "ui/index.html:535",
    "texte": "Funktaste"
   },
   {
    "fr": "CHOISIR LE BOUTON RADIO",
    "en": "CHOOSE THE RADIO BUTTON",
-   "ou": "ui/index.html:538",
+   "ou": "ui/index.html:536",
    "texte": "FUNKTASTE WÄHLEN"
   },
   {
    "fr": "Utilisation du bouton",
    "en": "Button use",
-   "ou": "ui/index.html:539",
+   "ou": "ui/index.html:537",
    "texte": "Tastenbedienung"
   },
   {
    "fr": "Bip quand j'appuie sur le bouton radio",
    "en": "Beep when I press the radio button",
-   "ou": "ui/index.html:540",
+   "ou": "ui/index.html:538",
    "texte": "Piepton beim Drücken der Funktaste"
   },
   {
    "fr": "Raccourcis (volant / clavier)",
    "en": "Shortcuts (wheel / keyboard)",
-   "ou": "ui/index.html:542",
+   "ou": "ui/index.html:540",
    "texte": "Kurzbefehle (Lenkrad / Tastatur)"
   },
   {
    "fr": "Plugin Stream Deck (touches, drapeaux sur tout le Stream Deck)",
    "en": "Stream Deck plugin (keys, flags on the whole deck)",
-   "ou": "ui/index.html:545",
+   "ou": "ui/index.html:543",
    "texte": "Stream-Deck-Plugin (Tasten, Flaggen auf dem ganzen Stream Deck)"
   },
   {
    "fr": "Installer",
    "en": "Install",
-   "ou": "ui/index.html:545",
+   "ou": "ui/index.html:543",
    "texte": "Installieren"
   },
   {
    "fr": "Jeu à lancer",
    "en": "Game to launch",
-   "ou": "ui/index.html:546",
+   "ou": "ui/index.html:544",
    "texte": "Zu startendes Spiel"
   },
   {
    "fr": "Lancer mon jeu à l'ouverture d'Apex",
    "en": "Launch my game when Apex opens",
-   "ou": "ui/index.html:547",
+   "ou": "ui/index.html:545",
    "texte": "Mein Spiel beim Öffnen von Apex starten"
   },
   {
    "fr": "Mode de lancement",
    "en": "Launch mode",
-   "ou": "ui/index.html:548",
+   "ou": "ui/index.html:546",
    "texte": "Startmodus"
   },
   {
    "fr": "Langue et apparence",
    "en": "Language & look",
-   "ou": "ui/index.html:550",
+   "ou": "ui/index.html:548",
    "texte": "Sprache und Aussehen"
   },
   {
    "fr": "Langue",
    "en": "Language",
-   "ou": "ui/index.html:551",
+   "ou": "ui/index.html:549",
    "texte": "Sprache"
   },
   {
    "fr": "Couleur",
    "en": "Colour",
-   "ou": "ui/index.html:552",
+   "ou": "ui/index.html:550",
    "texte": "Farbe"
   },
   {
    "fr": "Pour masquer une case du tableau de bord, passe la souris dessus et clique sur sa croix ✕. Les boutons − / + sous le circuit changent sa taille.",
    "en": "To hide a card of the dashboard, hover it and click its ✕. The − / + under the track map change its size.",
-   "ou": "ui/index.html:553",
+   "ou": "ui/index.html:551",
    "texte": "Um eine Kachel auszublenden, fahre mit der Maus darüber und klicke auf ihr ✕. Mit − / + unter der Streckenkarte änderst du ihre Größe."
   },
   {
    "fr": "Taille du circuit",
    "en": "Track map size",
-   "ou": "ui/index.html:554",
+   "ou": "ui/index.html:552",
    "texte": "Größe der Streckenkarte"
   },
   {
    "fr": "Petite",
    "en": "Small",
-   "ou": "ui/index.html:554",
+   "ou": "ui/index.html:552",
    "texte": "Klein"
   },
   {
    "fr": "Normale",
    "en": "Normal",
-   "ou": "ui/index.html:554",
+   "ou": "ui/index.html:552",
    "texte": "Normal"
   },
   {
    "fr": "Grande",
    "en": "Large",
-   "ou": "ui/index.html:554",
+   "ou": "ui/index.html:552",
    "texte": "Groß"
   },
   {
    "fr": "Très grande",
    "en": "Extra large",
-   "ou": "ui/index.html:554",
+   "ou": "ui/index.html:552",
    "texte": "Sehr groß"
   },
   {
    "fr": "Afficher le circuit",
    "en": "Show the track map",
-   "ou": "ui/index.html:555",
+   "ou": "ui/index.html:553",
    "texte": "Streckenkarte anzeigen"
   },
   {
    "fr": "Afficher les pneus",
    "en": "Show tyres",
-   "ou": "ui/index.html:556",
+   "ou": "ui/index.html:554",
    "texte": "Reifen anzeigen"
   },
   {
    "fr": "Afficher la météo",
    "en": "Show weather",
-   "ou": "ui/index.html:557",
+   "ou": "ui/index.html:555",
    "texte": "Wetter anzeigen"
   },
   {
    "fr": "Afficher les chronos",
    "en": "Show lap times",
-   "ou": "ui/index.html:558",
+   "ou": "ui/index.html:556",
    "texte": "Rundenzeiten anzeigen"
   },
   {
    "fr": "Remarques de pilotage sous le circuit",
    "en": "Show driving notes under the map",
-   "ou": "ui/index.html:559",
+   "ou": "ui/index.html:557",
    "texte": "Fahrhinweise unter der Karte"
   },
   {
    "fr": "Overlays en jeu",
    "en": "In-game overlays",
-   "ou": "ui/index.html:561",
+   "ou": "ui/index.html:559",
    "texte": "Overlays im Spiel"
   },
   {
    "fr": "Petites fenêtres posées sur le jeu. Ton jeu doit être en fenêtré sans bordure. Ctrl+Maj+O les cache / les montre toutes.",
    "en": "Small windows on top of the game. Your game must be in borderless windowed mode. Ctrl+Shift+O hides / shows them all.",
-   "ou": "ui/index.html:562",
+   "ou": "ui/index.html:560",
    "texte": "Kleine Fenster über dem Spiel. Dein Spiel muss im randlosen Fenstermodus laufen. Strg+Umschalt+O blendet alle aus / ein."
   },
   {
    "fr": "Choisir les blocs",
    "en": "Choose the blocks",
-   "ou": "ui/index.html:563",
+   "ou": "ui/index.html:561",
    "texte": "Blöcke auswählen"
   },
   {
    "fr": "Radio Apex : la dernière phrase en texte",
    "en": "Apex radio: the last sentence as text",
-   "ou": "ui/index.html:564",
+   "ou": "ui/index.html:562",
    "texte": "Apex-Funk: der letzte Satz als Text"
   },
   {
    "fr": "Delta au meilleur tour, chronos et temps restant",
    "en": "Delta to best lap, lap times and time left",
-   "ou": "ui/index.html:565",
+   "ou": "ui/index.html:563",
    "texte": "Delta zur besten Runde, Rundenzeiten und Restzeit"
   },
   {
    "fr": "Delta : comparé à",
    "en": "Delta: compared with",
-   "ou": "ui/index.html:566",
+   "ou": "ui/index.html:564",
    "texte": "Delta: verglichen mit"
   },
   {
    "fr": "Meilleur tour de la séance",
    "en": "Best lap of the session",
-   "ou": "ui/index.html:566",
+   "ou": "ui/index.html:564",
    "texte": "Beste Runde der Session"
   },
   {
    "fr": "Mon record de toujours",
    "en": "My all-time record",
-   "ou": "ui/index.html:566",
+   "ou": "ui/index.html:564",
    "texte": "Mein Allzeit-Rekord"
   },
   {
    "fr": "Relatif : les voitures juste devant et derrière sur la piste",
    "en": "Relative: the cars just ahead and behind on track",
-   "ou": "ui/index.html:567",
+   "ou": "ui/index.html:565",
    "texte": "Relativ: die Autos direkt vor und hinter dir auf der Strecke"
   },
   {
    "fr": "Essence : ce qui reste, conso, tours restants, arrêt",
    "en": "Fuel: what's left, per lap, laps left, pit lap",
-   "ou": "ui/index.html:568",
+   "ou": "ui/index.html:566",
    "texte": "Sprit: Rest, Verbrauch, Runden übrig, Boxenstopp"
   },
   {
    "fr": "Compteur : rapport, vitesse, régime, pédales, TC / ABS / freins",
    "en": "Dash: gear, speed, revs, pedals, TC / ABS / brake bias",
-   "ou": "ui/index.html:569",
+   "ou": "ui/index.html:567",
    "texte": "Tacho: Gang, Tempo, Drehzahl, Pedale, TC / ABS / Bremsbalance"
   },
   {
    "fr": "Pneus : température, usure et dégâts",
    "en": "Tyres: temperature, wear and damage",
-   "ou": "ui/index.html:570",
+   "ou": "ui/index.html:568",
    "texte": "Reifen: Temperatur, Verschleiß und Schäden"
   },
   {
    "fr": "Classement : chaque catégorie, et toi dans la tienne",
    "en": "Standings: every class, and you in yours",
-   "ou": "ui/index.html:571",
+   "ou": "ui/index.html:569",
    "texte": "Wertung: jede Klasse, und du in deiner"
   },
   {
    "fr": "Carte du circuit avec toutes les voitures",
    "en": "Track map with every car",
-   "ou": "ui/index.html:572",
+   "ou": "ui/index.html:570",
    "texte": "Streckenkarte mit allen Autos"
   },
   {
    "fr": "Radar : les voitures autour de toi, vues de dessus",
    "en": "Radar: the cars around you, seen from above",
-   "ou": "ui/index.html:573",
+   "ou": "ui/index.html:571",
    "texte": "Radar: die Autos um dich herum, von oben gesehen"
   },
   {
    "fr": "Inputs : gaz, frein et volant des dernières secondes",
    "en": "Inputs: throttle, brake and steering over the last seconds",
-   "ou": "ui/index.html:574",
+   "ou": "ui/index.html:572",
    "texte": "Inputs: Gas, Bremse und Lenkung der letzten Sekunden"
   },
   {
    "fr": "Plus de réglages",
    "en": "More settings",
-   "ou": "ui/index.html:576",
+   "ou": "ui/index.html:574",
    "texte": "Weitere Einstellungen"
   },
   {
    "fr": "Opacité",
    "en": "Opacity",
-   "ou": "ui/index.html:577",
+   "ou": "ui/index.html:575",
    "texte": "Deckkraft"
   },
   {
    "fr": "Radar : distance de vue",
    "en": "Radar: viewing distance",
-   "ou": "ui/index.html:578",
+   "ou": "ui/index.html:576",
    "texte": "Radar: Sichtweite"
   },
   {
    "fr": "Radar : sur chaque voiture",
    "en": "Radar: on each car",
-   "ou": "ui/index.html:579",
+   "ou": "ui/index.html:577",
    "texte": "Radar: auf jedem Auto"
   },
   {
    "fr": "Position dans la catégorie",
    "en": "Position in class",
-   "ou": "ui/index.html:579",
+   "ou": "ui/index.html:577",
    "texte": "Position in der Klasse"
   },
   {
    "fr": "Rien",
    "en": "Nothing",
-   "ou": "ui/index.html:579",
+   "ou": "ui/index.html:577",
    "texte": "Nichts"
   },
   {
    "fr": "Radar : couleurs",
    "en": "Radar: colours",
-   "ou": "ui/index.html:580",
+   "ou": "ui/index.html:578",
    "texte": "Radar: Farben"
   },
   {
    "fr": "Couleur de la catégorie",
    "en": "Class colour",
-   "ou": "ui/index.html:580",
+   "ou": "ui/index.html:578",
    "texte": "Farbe der Klasse"
   },
   {
    "fr": "Gris, rose seulement si collée",
    "en": "Grey, pink only when close",
-   "ou": "ui/index.html:580",
+   "ou": "ui/index.html:578",
    "texte": "Grau, rosa nur wenn dicht dran"
   },
   {
    "fr": "Radar : caché quand personne n'est proche",
    "en": "Radar: hide when nobody is near",
-   "ou": "ui/index.html:581",
+   "ou": "ui/index.html:579",
    "texte": "Radar: ausgeblendet, wenn niemand in der Nähe ist"
   },
   {
    "fr": "🥽 En VR (OpenKneeboard)",
    "en": "🥽 In VR (OpenKneeboard)",
-   "ou": "ui/index.html:583",
+   "ou": "ui/index.html:581",
    "texte": "🥽 In VR (OpenKneeboard)"
   },
   {
    "fr": "Dans un casque, on ne voit que le jeu. Le logiciel gratuit OpenKneeboard affiche des pages web en VR : dans OpenKneeboard, Réglages → Onglets → + → « Web Dashboard », colle l'adresse d'un bloc et indique sa taille. Apex doit être lancé.",
    "en": "In a headset you only see the game. Free OpenKneeboard software shows web pages in VR: in OpenKneeboard, Settings → Tabs → + → « Web Dashboard », paste the address of a block and enter its size. Apex must be running.",
-   "ou": "ui/index.html:584",
+   "ou": "ui/index.html:582",
    "texte": "Im Headset sieht man nur das Spiel. Die kostenlose Software OpenKneeboard zeigt Webseiten in VR: in OpenKneeboard Einstellungen → Tabs → + → « Web Dashboard », die Adresse eines Blocks einfügen und seine Größe angeben. Apex muss laufen."
   },
   {
    "fr": "🎥 Dans OBS (stream, vidéos)",
    "en": "🎥 In OBS (stream, videos)",
-   "ou": "ui/index.html:587",
+   "ou": "ui/index.html:585",
    "texte": "🎥 In OBS (Stream, Videos)"
   },
   {
    "fr": "Pour mettre les overlays dans ton stream ou tes vidéos, sans qu'ils soient sur ton écran : dans OBS, + → source « Navigateur », colle l'adresse d'un bloc et indique sa taille. Le fond est transparent. Apex doit être lancé.",
    "en": "To show the overlays in your stream or recordings, without them being on your screen: in OBS, + → « Browser » source, paste the address of a block, enter its size, leave « Custom CSS » as it is. The background is transparent. Apex must be running.",
-   "ou": "ui/index.html:588",
+   "ou": "ui/index.html:586",
    "texte": "Um die Overlays in deinem Stream oder deinen Videos zu zeigen, ohne dass sie auf deinem Bildschirm sind: in OBS + → Quelle « Browser », die Adresse eines Blocks einfügen und seine Größe angeben. Der Hintergrund ist transparent. Apex muss laufen."
   },
   {
    "fr": "Avancé",
    "en": "Advanced",
-   "ou": "ui/index.html:593",
+   "ou": "ui/index.html:591",
    "texte": "Erweitert"
   },
   {
    "fr": "(à régler une fois)",
    "en": "(set once and forget)",
-   "ou": "ui/index.html:593",
+   "ou": "ui/index.html:591",
    "texte": "(einmal einstellen)"
   },
   {
    "fr": "Menu des stands (LMU)",
    "en": "Pit menu (LMU)",
-   "ou": "ui/index.html:595",
+   "ou": "ui/index.html:593",
    "texte": "Boxenmenü (LMU)"
   },
   {
    "fr": "Auto",
    "en": "Auto",
-   "ou": "ui/index.html:595",
+   "ou": "ui/index.html:593",
    "texte": "Auto"
   },
   {
    "fr": "À la demande",
    "en": "On request",
-   "ou": "ui/index.html:595",
+   "ou": "ui/index.html:593",
    "texte": "Auf Anfrage"
   },
   {
    "fr": "Auto : Apex règle l'essence / l'énergie, les pneus et les réparations dans le menu des stands de LMU environ un tour avant ton arrêt. À la demande : seulement quand tu dis « prépare l'arrêt ».",
    "en": "Auto: Apex sets fuel / energy, tyres and repairs in the LMU pit menu about a lap before your stop. On request: only when you say \"prepare the stop\".",
-   "ou": "ui/index.html:596",
+   "ou": "ui/index.html:594",
    "texte": "Auto: Apex stellt Sprit / Energie, Reifen und Reparaturen im LMU-Boxenmenü etwa eine Runde vor deinem Stopp ein. Auf Anfrage: nur wenn du „bereite den Stopp vor“ sagst."
   },
   {
    "fr": "Discord (équipe)",
    "en": "Discord (team)",
-   "ou": "ui/index.html:597",
+   "ou": "ui/index.html:595",
    "texte": "Discord (Team)"
   },
   {
    "fr": "Facultatif. Colle le webhook du salon de TON ÉQUIPE : Apex y postera tout seul tes chronos, setups et débriefs de course. Le lien reste sur ce PC. Pour le serveur public Apex Radio, les boutons de partage copient le message et ouvrent Discord.",
    "en": "Optional. Paste the webhook of your TEAM channel: Apex will post your lap times, setups and race debriefs there by itself. The link stays on this PC. For the public Apex Radio server, the share buttons copy the message and open Discord.",
-   "ou": "ui/index.html:598",
+   "ou": "ui/index.html:596",
    "texte": "Optional. Füge den Webhook des Kanals DEINES TEAMS ein: Apex postet dort von selbst deine Rundenzeiten, Setups und Renn-Debriefs. Der Link bleibt auf diesem PC. Für den öffentlichen Apex-Radio-Server kopieren die Teilen-Schaltflächen die Nachricht und öffnen Discord."
   },
   {
    "fr": "Enregistrer et tester",
    "en": "Save and test",
-   "ou": "ui/index.html:600",
+   "ou": "ui/index.html:598",
    "texte": "Speichern und testen"
   },
   {
    "fr": "Comment avoir un webhook ?",
    "en": "How do I get a webhook?",
-   "ou": "ui/index.html:601",
+   "ou": "ui/index.html:599",
    "texte": "Wie bekomme ich einen Webhook?"
   },
   {
    "fr": "Dans Discord, passe la souris sur le salon de l'équipe et clique sur la roue ⚙️ (Modifier le salon).",
    "en": "In Discord, hover the team channel and click the gear ⚙️ (Edit channel).",
-   "ou": "ui/index.html:603",
+   "ou": "ui/index.html:601",
    "texte": "Fahr in Discord mit der Maus über den Team-Kanal und klicke auf das Zahnrad ⚙️ (Kanal bearbeiten)."
   },
   {
    "fr": "Intégrations → Webhooks → Nouveau webhook.",
    "en": "Integrations → Webhooks → New webhook.",
-   "ou": "ui/index.html:604",
+   "ou": "ui/index.html:602",
    "texte": "Integrationen → Webhooks → Neuer Webhook."
   },
   {
    "fr": "Clique sur le webhook, puis Copier l'URL du webhook, et colle-la ici.",
    "en": "Click the webhook, then Copy webhook URL, and paste it here.",
-   "ou": "ui/index.html:605",
+   "ou": "ui/index.html:603",
    "texte": "Klicke auf den Webhook, dann auf Webhook-URL kopieren, und füge sie hier ein."
   },
   {
    "fr": "Ne poste jamais ce lien en public : n'importe qui qui l'a peut écrire dans le salon.",
    "en": "Never post this link in public: anyone who has it can write in the channel.",
-   "ou": "ui/index.html:606",
+   "ou": "ui/index.html:604",
    "texte": "Poste diesen Link nie öffentlich: jeder, der ihn hat, kann in den Kanal schreiben."
   },
   {
    "fr": "Aide",
    "en": "Help",
-   "ou": "ui/index.html:609",
+   "ou": "ui/index.html:607",
    "texte": "Hilfe"
   },
   {
    "fr": "Version installée",
    "en": "Installed version",
-   "ou": "ui/index.html:610",
+   "ou": "ui/index.html:608",
    "texte": "Installierte Version"
   },
   {
    "fr": "Version Microsoft Store : les mises à jour sont installées par le Store.",
    "en": "Microsoft Store version: updates are installed by the Store.",
-   "ou": "ui/index.html:611",
+   "ou": "ui/index.html:609",
    "texte": "Microsoft-Store-Version: Updates werden vom Store installiert."
   },
   {
    "fr": "Un problème depuis la dernière mise à jour ? Télécharge la version précédente et installe-la par-dessus : tes réglages, records et setups sont gardés.",
    "en": "A problem since the last update? Download the previous version and install it over this one: your settings, records and setups are kept.",
-   "ou": "ui/index.html:612",
+   "ou": "ui/index.html:610",
    "texte": "Ein Problem seit dem letzten Update? Lade die vorherige Version herunter und installiere sie darüber: deine Einstellungen, Rekorde und Setups bleiben erhalten."
   },
   {
    "fr": "Toutes les versions",
    "en": "All versions",
-   "ou": "ui/index.html:615",
+   "ou": "ui/index.html:613",
    "texte": "Alle Versionen"
   },
   {
    "fr": "Un souci pendant ta séance ? Clique sur le bouton : ton journal est copié, colle-le (Ctrl+V) sur Discord, dans #bugs. Les 20 derniers journaux sont aussi gardés dans Documents\\Apex Radio\\journaux.",
    "en": "A problem during your session? Click the button: your log is copied, then paste it (Ctrl+V) on Discord, in #bugs. The last 20 logs are also kept in Documents\\Apex Radio\\journaux.",
-   "ou": "ui/index.html:617",
+   "ou": "ui/index.html:615",
    "texte": "Ein Problem während deiner Session? Klick auf den Button: dein Protokoll wird kopiert, füge es (Strg+V) auf Discord in #bugs ein. Die letzten 20 Protokolle werden auch in Documents\\Apex Radio\\journaux aufbewahrt."
   },
   {
    "fr": "📋 Copier mon journal",
    "en": "📋 Copy my log",
-   "ou": "ui/index.html:619",
+   "ou": "ui/index.html:617",
    "texte": "📋 Mein Protokoll kopieren"
   },
   {
    "fr": "Soutenir Apex Radio",
    "en": "Support Apex Radio",
-   "ou": "ui/index.html:623",
+   "ou": "ui/index.html:621",
    "texte": "Apex Radio unterstützen"
   },
   {
    "fr": "Apex Radio est gratuit et le restera. S'il t'aide, tu peux m'offrir un café ou le soutenir chaque mois.",
    "en": "Apex Radio is free and will stay free. If it helps you, you can buy me a coffee or support it every month.",
-   "ou": "ui/index.html:624",
+   "ou": "ui/index.html:622",
    "texte": "Apex Radio ist kostenlos und bleibt es. Wenn es dir hilft, kannst du mir einen Kaffee spendieren oder es monatlich unterstützen."
   },
   {
    "fr": "☕ M'offrir un café (Ko-fi)",
    "en": "☕ Buy me a coffee (Ko-fi)",
-   "ou": "ui/index.html:626",
+   "ou": "ui/index.html:624",
    "texte": "☕ Spendier mir einen Kaffee (Ko-fi)"
   },
   {
    "fr": "Fichier travaillé",
    "en": "Working file",
-   "ou": "ui/index.html:636",
+   "ou": "ui/index.html:634",
    "texte": "Bearbeitete Datei"
   },
   {
    "fr": "QUALIF",
    "en": "QUALI",
-   "ou": "ui/index.html:637",
+   "ou": "ui/index.html:635",
    "texte": "QUALI"
   },
   {
    "fr": "COURSE",
    "en": "RACE",
-   "ou": "ui/index.html:637",
+   "ou": "ui/index.html:635",
    "texte": "RENNEN"
   },
   {
    "fr": "📁 Choisir le dossier de LMU",
    "en": "📁 Choose the LMU folder",
-   "ou": "ui/index.html:640",
+   "ou": "ui/index.html:638",
    "texte": "📁 LMU-Ordner wählen"
   },
   {
    "fr": "LMU est installé ailleurs ? Choisis le dossier du jeu (Le Mans Ultimate), Apex trouve les setups dedans.",
    "en": "LMU is installed elsewhere? Pick the game folder (Le Mans Ultimate), Apex finds the setups inside.",
-   "ou": "ui/index.html:643",
+   "ou": "ui/index.html:641",
    "texte": "LMU ist woanders installiert? Wähle den Spielordner (Le Mans Ultimate), Apex findet die Setups darin."
   },
   {
    "fr": "1 · Le setup que tu utilises",
    "en": "1 · The setup you're using",
-   "ou": "ui/index.html:646",
+   "ou": "ui/index.html:644",
    "texte": "1 · Das Setup, das du benutzt"
   },
   {
    "fr": "C'EST CE SETUP QUI EST CHARGÉ DANS LE JEU",
    "en": "THIS IS THE SETUP LOADED IN THE GAME",
-   "ou": "ui/index.html:649",
+   "ou": "ui/index.html:647",
    "texte": "DIESES SETUP IST IM SPIEL GELADEN"
   },
   {
    "fr": "2 · Réglages proposés",
    "en": "2 · Suggested changes",
-   "ou": "ui/index.html:653",
+   "ou": "ui/index.html:651",
    "texte": "2 · Vorgeschlagene Änderungen"
   },
   {
    "fr": "APPLIQUER DANS LE FICHIER APEX",
    "en": "APPLY TO THE APEX FILE",
-   "ou": "ui/index.html:657",
+   "ou": "ui/index.html:655",
    "texte": "IN DIE APEX-DATEI ÜBERNEHMEN"
   },
   {
    "fr": "ou dans un autre fichier :",
    "en": "or in another file:",
-   "ou": "ui/index.html:659",
+   "ou": "ui/index.html:657",
    "texte": "oder in einer anderen Datei:"
   },
   {
    "fr": "Enregistrer dans ce fichier",
    "en": "Save to this file",
-   "ou": "ui/index.html:661",
+   "ou": "ui/index.html:659",
    "texte": "In dieser Datei speichern"
   },
   {
    "fr": "Conseils mis de côté",
    "en": "Suggestions set aside",
-   "ou": "ui/index.html:666",
+   "ou": "ui/index.html:664",
    "texte": "Zurückgestellte Tipps"
   },
   {
    "fr": "Ce qu'Apex t'a conseillé et que tu n'as pas appliqué. Coche ceux que tu veux essayer.",
    "en": "What Apex suggested and you didn't apply. Tick the ones you want to try.",
-   "ou": "ui/index.html:667",
+   "ou": "ui/index.html:665",
    "texte": "Was Apex dir empfohlen hat und du nicht angewendet hast. Wähle die aus, die du testen willst."
   },
   {
    "fr": "Appliquer dans le fichier APEX",
    "en": "Apply to the APEX file",
-   "ou": "ui/index.html:670",
+   "ou": "ui/index.html:668",
    "texte": "In der APEX-Datei anwenden"
   },
   {
    "fr": "Dans l'autre fichier",
    "en": "Into the other file",
-   "ou": "ui/index.html:671",
+   "ou": "ui/index.html:669",
    "texte": "In die andere Datei"
   },
   {
    "fr": "Les oublier",
    "en": "Forget them",
-   "ou": "ui/index.html:672",
+   "ou": "ui/index.html:670",
    "texte": "Vergessen"
   },
   {
    "fr": "3 · Historique sur ce circuit",
    "en": "3 · History on this track",
-   "ou": "ui/index.html:677",
+   "ou": "ui/index.html:675",
    "texte": "3 · Verlauf auf dieser Strecke"
   },
   {
    "fr": "4 · Partager ce setup",
    "en": "4 · Share this setup",
-   "ou": "ui/index.html:681",
+   "ou": "ui/index.html:679",
    "texte": "4 · Dieses Setup teilen"
   },
   {
    "fr": "Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:682",
+   "ou": "ui/index.html:680",
    "texte": "Kopiert die Setup-Datei und öffnet den LMU-Setup-Kanal auf Discord: du musst nur noch Strg+V drücken."
   },
   {
    "fr": "📤 PARTAGER SUR DISCORD",
    "en": "📤 SHARE ON DISCORD",
-   "ou": "ui/index.html:683",
+   "ou": "ui/index.html:681",
    "texte": "📤 AUF DISCORD TEILEN"
   },
   {
    "fr": "🚀 Envoyer à mon équipe",
    "en": "🚀 Send to my team",
-   "ou": "ui/index.html:684",
+   "ou": "ui/index.html:682",
    "texte": "🚀 An mein Team senden"
   },
   {
    "fr": "EN ATTENTE",
    "en": "WAITING",
-   "ou": "ui/index.html:774",
+   "ou": "ui/index.html:772",
    "texte": "WARTEN"
   },
   {
    "fr": "Jeu détecté, monte dans ta voiture.",
    "en": "Game detected, get in your car.",
-   "ou": "ui/index.html:774",
+   "ou": "ui/index.html:772",
    "texte": "Spiel erkannt, steig in dein Auto."
   },
   {
    "fr": "Lance ton jeu et monte dans ta voiture.",
    "en": "Start your game and get in your car.",
-   "ou": "ui/index.html:774",
+   "ou": "ui/index.html:772",
    "texte": "Starte dein Spiel und steig in dein Auto."
   },
   {
    "fr": "DRAPEAU JAUNE",
    "en": "FULL COURSE YELLOW",
-   "ou": "ui/index.html:775",
+   "ou": "ui/index.html:773",
    "texte": "FULL COURSE YELLOW"
   },
   {
    "fr": "Drapeau jaune, ralentis.",
    "en": "Yellow flag, slow down.",
-   "ou": "ui/index.html:775",
+   "ou": "ui/index.html:773",
    "texte": "Gelbe Flagge, langsamer."
   },
   {
    "fr": "Rentre ce tour.",
    "en": "Pit this lap.",
-   "ou": "ui/index.html:776",
+   "ou": "ui/index.html:774",
    "texte": "In dieser Runde in die Box."
   },
   {
    "fr": "BOX DANS {0}",
    "en": "BOX IN {0}",
-   "ou": "ui/index.html:777",
+   "ou": "ui/index.html:775",
    "texte": "BOX IN {0}"
   },
   {
    "fr": "Arrêt à la fin du tour {0}.",
    "en": "Stop at the end of lap {0}.",
-   "ou": "ui/index.html:777",
+   "ou": "ui/index.html:775",
    "texte": "Stopp am Ende von Runde {0}."
   },
   {
    "fr": "DAMIER",
    "en": "CHEQUERED",
-   "ou": "ui/index.html:778",
+   "ou": "ui/index.html:776",
    "texte": "ZIELFLAGGE"
   },
   {
    "fr": "Course terminée.",
    "en": "Race over.",
-   "ou": "ui/index.html:778",
+   "ou": "ui/index.html:776",
    "texte": "Rennen beendet."
   },
   {
    "fr": "EN PISTE",
    "en": "ON TRACK",
-   "ou": "ui/index.html:779",
+   "ou": "ui/index.html:777",
    "texte": "AUF DER STRECKE"
   },
   {
    "fr": "RAS, on roule.",
    "en": "All good, keep going.",
-   "ou": "ui/index.html:779",
+   "ou": "ui/index.html:777",
    "texte": "Alles gut, weiterfahren."
   },
   {
    "fr": "DÉMO",
    "en": "DEMO",
-   "ou": "ui/index.html:786",
+   "ou": "ui/index.html:784",
    "texte": "DEMO"
   },
   {
    "fr": "Lancer",
    "en": "Launch",
-   "ou": "ui/index.html:793",
+   "ou": "ui/index.html:791",
    "texte": "Starten"
   },
   {
    "fr": "LANCER",
    "en": "LAUNCH",
-   "ou": "ui/index.html:797",
+   "ou": "ui/index.html:795",
    "texte": "STARTEN"
   },
   {
    "fr": "connecté",
    "en": "connected",
-   "ou": "ui/index.html:799",
+   "ou": "ui/index.html:797",
    "texte": "verbunden"
   },
   {
    "fr": "Jeu détecté",
    "en": "Game detected",
-   "ou": "ui/index.html:799",
+   "ou": "ui/index.html:797",
    "texte": "Spiel erkannt"
   },
   {
    "fr": "En attente du jeu",
    "en": "Waiting for the game",
-   "ou": "ui/index.html:799",
+   "ou": "ui/index.html:797",
    "texte": "Warten auf das Spiel"
   },
   {
    "fr": "femme",
    "en": "female",
-   "ou": "ui/index.html:811",
+   "ou": "ui/index.html:809",
    "texte": "weiblich"
   },
   {
    "fr": "homme",
    "en": "male",
-   "ou": "ui/index.html:811",
+   "ou": "ui/index.html:809",
    "texte": "männlich"
   },
   {
    "fr": "Affichage téléphone : {0} (même Wi-Fi que le PC)",
    "en": "Phone view: {0} (same Wi-Fi as the PC)",
-   "ou": "ui/index.html:821",
+   "ou": "ui/index.html:819",
    "texte": "Handy-Ansicht: {0} (gleiches WLAN wie der PC)"
   },
   {
    "fr": "meilleur tour",
    "en": "best lap",
-   "ou": "ui/index.html:826",
+   "ou": "ui/index.html:824",
    "texte": "beste Runde"
   },
   {
    "fr": "✓ Webhook enregistré (colle un autre lien pour le changer)",
    "en": "✓ Webhook saved (paste another link to change it)",
-   "ou": "ui/index.html:829",
+   "ou": "ui/index.html:827",
    "texte": "✓ Webhook gespeichert (füge einen anderen Link ein, um ihn zu ändern)"
   },
   {
    "fr": "↩ Revenir à la {0}",
    "en": "↩ Go back to {0}",
-   "ou": "ui/index.html:836",
+   "ou": "ui/index.html:834",
    "texte": "↩ Zurück zu {0}"
   },
   {
    "fr": "Nouvelle version {0} téléchargée, prête à installer (tu as la {1})",
    "en": "New version {0} downloaded, ready to install (you have {1})",
-   "ou": "ui/index.html:845",
+   "ou": "ui/index.html:843",
    "texte": "Neue Version {0} heruntergeladen, bereit zur Installation (du hast {1})"
   },
   {
    "fr": "Nouvelle version {0} : téléchargement… {1} %",
    "en": "New version {0}: downloading… {1}%",
-   "ou": "ui/index.html:847",
+   "ou": "ui/index.html:845",
    "texte": "Neue Version {0}: wird heruntergeladen… {1} %"
   },
   {
    "fr": "Nouvelle version {0} disponible (tu as la {1})",
    "en": "New version {0} available (you have {1})",
-   "ou": "ui/index.html:849",
+   "ou": "ui/index.html:847",
    "texte": "Neue Version {0} verfügbar (du hast {1})"
   },
   {
    "fr": "INSTALLER",
    "en": "INSTALL",
-   "ou": "ui/index.html:852",
+   "ou": "ui/index.html:850",
    "texte": "INSTALLIEREN"
   },
   {
    "fr": "TÉLÉCHARGER",
    "en": "DOWNLOAD",
-   "ou": "ui/index.html:855",
+   "ou": "ui/index.html:853",
    "texte": "HERUNTERLADEN"
   },
   {
    "fr": "PÉNALITÉ À PURGER",
    "en": "PENALTY TO SERVE",
-   "ou": "ui/index.html:860",
+   "ou": "ui/index.html:858",
    "texte": "STRAFE ABZUSITZEN"
   },
   {
    "fr": "TOUR",
    "en": "LAP",
-   "ou": "ui/index.html:860",
+   "ou": "ui/index.html:858",
    "texte": "RUNDE"
   },
   {
    "fr": "TOI",
    "en": "YOU",
-   "ou": "ui/index.html:870",
+   "ou": "ui/index.html:868",
    "texte": "DU"
   },
   {
    "fr": "INGÉ",
    "en": "ENGINEER",
-   "ou": "ui/index.html:870",
+   "ou": "ui/index.html:868",
    "texte": "INGENIEUR"
   },
   {
    "fr": "PRÊT",
    "en": "READY",
-   "ou": "ui/index.html:875",
+   "ou": "ui/index.html:873",
    "texte": "BEREIT"
   },
   {
    "fr": "● J'ÉCOUTE…",
    "en": "● LISTENING…",
-   "ou": "ui/index.html:875",
+   "ou": "ui/index.html:873",
    "texte": "● ICH HÖRE…"
   },
   {
    "fr": "JE RÉFLÉCHIS…",
    "en": "THINKING…",
-   "ou": "ui/index.html:875",
+   "ou": "ui/index.html:873",
    "texte": "ICH DENKE NACH…"
   },
   {
    "fr": "APPUIE SUR LE BOUTON VOULU…",
    "en": "PRESS THE BUTTON YOU WANT…",
-   "ou": "ui/index.html:876",
+   "ou": "ui/index.html:874",
    "texte": "DRÜCK DIE GEWÜNSCHTE TASTE…"
   },
   {
    "fr": "PROBLÈME",
    "en": "PROBLEM",
-   "ou": "ui/index.html:876",
+   "ou": "ui/index.html:874",
    "texte": "PROBLEM"
   },
   {
    "fr": "DÉMARRAGE…",
    "en": "STARTING…",
-   "ou": "ui/index.html:876",
+   "ou": "ui/index.html:874",
    "texte": "STARTE…"
   },
   {
    "fr": "J'ÉCOUTE…",
    "en": "LISTENING…",
-   "ou": "ui/index.html:881",
+   "ou": "ui/index.html:879",
    "texte": "ICH HÖRE…"
   },
   {
    "fr": "appuie sur le bouton…",
    "en": "press the button…",
-   "ou": "ui/index.html:883",
+   "ou": "ui/index.html:881",
    "texte": "drück die Taste…"
-  },
-  {
-   "fr": "Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)",
-   "en": "Loading speech recognition… (the previous one stays active meanwhile)",
-   "ou": "ui/index.html:896",
-   "texte": "Spracherkennung wird geladen… (die bisherige bleibt so lange aktiv)"
-  },
-  {
-   "fr": "Reconnaissance vocale prête.",
-   "en": "Speech recognition ready.",
-   "ou": "ui/index.html:897",
-   "texte": "Spracherkennung bereit."
   },
   {
    "fr": "Reconnaissance vocale en cours de chargement…",
    "en": "Speech recognition loading…",
-   "ou": "ui/index.html:902",
+   "ou": "ui/index.html:896",
    "texte": "Spracherkennung wird geladen…"
   },
   {
    "fr": "{0} roule",
    "en": "{0} is driving",
-   "ou": "ui/index.html:912",
+   "ou": "ui/index.html:906",
    "texte": "{0} fährt"
   },
   {
    "fr": "· aux stands",
    "en": "· in the pits",
-   "ou": "ui/index.html:912",
+   "ou": "ui/index.html:906",
    "texte": "· an der Box"
   },
   {
    "fr": "{0} tour{1}",
    "en": "{0} lap{1}",
-   "ou": "ui/index.html:920",
+   "ou": "ui/index.html:914",
    "texte": "{0} Runde{1?n:}"
   },
   {
    "fr": "· drapeau bleu",
    "en": "· blue flag",
-   "ou": "ui/index.html:924",
+   "ou": "ui/index.html:918",
    "texte": "· blaue Flagge"
   },
   {
    "fr": "<b>{0}</b> tour{1} restant{1}",
    "en": "<b>{0}</b> lap{2} to go",
-   "ou": "ui/index.html:935",
+   "ou": "ui/index.html:929",
    "texte": "<b>{0}</b> {1?Runden:Runde} übrig"
   },
   {
    "fr": "P{0} au général · {1} voitures",
    "en": "P{0} overall · {1} cars",
-   "ou": "ui/index.html:936",
+   "ou": "ui/index.html:930",
    "texte": "P{0} gesamt · {1} Autos"
   },
   {
    "fr": "{0} voitures",
    "en": "{0} cars",
-   "ou": "ui/index.html:936",
+   "ou": "ui/index.html:930",
    "texte": "{0} Autos"
   },
   {
    "fr": "calcul…",
    "en": "calculating…",
-   "ou": "ui/index.html:941",
+   "ou": "ui/index.html:935",
    "texte": "Berechnung…"
   },
   {
    "fr": "tour",
    "en": "lap",
-   "ou": "ui/index.html:945",
+   "ou": "ui/index.html:939",
    "texte": "Runde"
   },
   {
    "fr": "Stratégie en course uniquement",
    "en": "Strategy in races only",
-   "ou": "ui/index.html:949",
+   "ou": "ui/index.html:943",
    "texte": "Strategie nur im Rennen"
   },
   {
    "fr": "CALCUL…",
    "en": "CALC…",
-   "ou": "ui/index.html:950",
+   "ou": "ui/index.html:944",
    "texte": "BERECHNUNG…"
   },
   {
    "fr": "Après 2 tours propres",
    "en": "After 2 clean laps",
-   "ou": "ui/index.html:950",
+   "ou": "ui/index.html:944",
    "texte": "Nach 2 sauberen Runden"
   },
   {
    "fr": "AU BOUT",
    "en": "TO THE END",
-   "ou": "ui/index.html:951",
+   "ou": "ui/index.html:945",
    "texte": "BIS ZUM ENDE"
   },
   {
    "fr": "Pas d'arrêt nécessaire",
    "en": "No stop needed",
-   "ou": "ui/index.html:951",
+   "ou": "ui/index.html:945",
    "texte": "Kein Stopp nötig"
   },
   {
    "fr": "CE TOUR",
    "en": "THIS LAP",
-   "ou": "ui/index.html:953",
+   "ou": "ui/index.html:947",
    "texte": "DIESE RUNDE"
   },
   {
    "fr": "4 pneus",
    "en": "4 tyres",
-   "ou": "ui/index.html:954",
+   "ou": "ui/index.html:948",
    "texte": "4 Reifen"
   },
   {
    "fr": "én.",
    "en": "en.",
-   "ou": "ui/index.html:955",
+   "ou": "ui/index.html:949",
    "texte": "En."
   },
   {
    "fr": "Je règle le menu des stands au moment du box.",
    "en": "I'll set the pit menu when you box.",
-   "ou": "ui/index.html:970",
+   "ou": "ui/index.html:964",
    "texte": "Ich stelle das Boxenmenü ein, wenn du an die Box kommst."
   },
   {
    "fr": "Écarts",
    "en": "Gaps",
-   "ou": "ui/index.html:997",
+   "ou": "ui/index.html:991",
    "texte": "Abstände"
   },
   {
    "fr": "Mon rythme",
    "en": "My pace",
-   "ou": "ui/index.html:997",
+   "ou": "ui/index.html:991",
    "texte": "Mein Tempo"
   },
   {
    "fr": "Arrêt",
    "en": "Pit stop",
-   "ou": "ui/index.html:998",
+   "ou": "ui/index.html:992",
    "texte": "Boxenstopp"
   },
   {
    "fr": "Potentiel",
    "en": "Potential",
-   "ou": "ui/index.html:998",
+   "ou": "ui/index.html:992",
    "texte": "Potenzial"
+  },
+  {
+   "fr": "meilleur",
+   "en": "best",
+   "ou": "ui/index.html:996",
+   "texte": "beste"
+  },
+  {
+   "fr": "pas encore de record ici",
+   "en": "no record here yet",
+   "ou": "ui/index.html:997",
+   "texte": "hier noch kein Rekord"
   },
   {
    "fr": "Pneus · freins",
@@ -12169,5 +12139,14 @@
     "hallo|hi|servus|moin|guten tag"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
+  "Rapide": "Schnell",
+  "Précise (plus lente)": "Präzise (langsamer)",
+  "Reconnaissance vocale": "Spracherkennung",
+  "Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).": "Präzise: versteht dich besser, antwortet aber etwa 2× langsamer (beim ersten Mal 1,5 GB Download).",
+  "Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)": "Spracherkennung wird geladen… (die bisherige bleibt so lange aktiv)",
+  "Reconnaissance vocale prête.": "Spracherkennung bereit."
+ }
 }

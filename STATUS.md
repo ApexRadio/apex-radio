@@ -27,6 +27,10 @@
 - 🇬🇧 **"Everything's warm"** only when tyres and brakes really are.
 - 🇫🇷 **Cartes** : plus de faux virages sur les cartes enregistrées bruitées (Brands Hatch Indy sur AC EVO).
 - 🇬🇧 **Maps**: no more false corners on noisy recorded maps.
+- 🇫🇷 **Moins de chutes d'images/s quand tu parles** : 25 phrases courantes de plus comprises en un instant, et le jeu passe avant la reconnaissance vocale.
+- 🇬🇧 **Fewer FPS drops when you talk**: 25 more common phrases understood instantly, and the game comes before speech recognition.
+- 🇫🇷 **« Reparle »** n'est plus compris « répare-le » (l'ingé réglait une réparation au stand).
+- 🇬🇧 **"Talk again"** is no longer mistaken for a repair order (French).
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
 
 ## 22/12/2026

@@ -56,6 +56,11 @@
   #upd button { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
   #upd button.updinst { color: #06070B; background: var(--accent); padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
                         letter-spacing: .04em; min-height: 0; box-shadow: 0 0 14px rgba(var(--accent-rgb),.45); }
+  #crash { display: none; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 0 0 12px; padding: 9px 14px;
+           border: 1px solid var(--alert); border-radius: 10px; background: rgba(255,46,136,.08); color: var(--text); font-weight: 600; }
+  #crash button { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
+  #crash button.crashsend { color: #06070B; background: var(--alert); padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+                            letter-spacing: .04em; min-height: 0; }
   #pen { display: none; margin-top: 6px; background: var(--alert); color: #06070B; font-weight: 700; letter-spacing: .06em; border-radius: 8px; padding: 6px 10px; animation: flash 1s steps(2) infinite; }
   @keyframes flash { 50% { opacity: .55; } }
   #quiet.on { background: var(--warn); color: #06070B; border-color: var(--warn); font-weight: 700; }
@@ -330,6 +335,7 @@
     </div>
   </header>
 
+  <div id="crash" role="status"><span id="crashtxt"></span><button id="crashsend" class="crashsend"></button><button id="crashx" aria-label="Masquer" title="Masquer">×</button></div>
   <div id="upd" role="status"><span id="updtxt"></span><a id="updlink" href="#" target="_blank" rel="noopener"></a><button id="updinst" class="updinst" hidden></button><button id="updx" aria-label="Masquer" title="Masquer">×</button></div>
 
   <div class="layout">
@@ -852,6 +858,12 @@ function render(d) {
     }
     $("updlink").textContent = T("TÉLÉCHARGER", "DOWNLOAD"); $("updlink").href = up.url;
     $("updx").onclick = () => { try { localStorage.setItem("apex-upd-hide", up.latest); } catch (e) {} $("upd").style.display = "none"; };
+  }
+  const cr = d.crash;  // 23/12 : le lancement d'avant s'est arrêté net
+  $("crash").style.display = cr && !window.crashHidden ? "flex" : "none";
+  if (cr && !window.crashSent) {
+    $("crashtxt").textContent = T(`Apex s'est fermé tout seul la dernière fois (vers ${cr.when}). Envoie le journal sur Discord (#bugs) pour qu'on corrige.`, `Apex closed by itself last time (around ${cr.when}). Send the log on Discord (#bugs) so we can fix it.`);
+    $("crashsend").textContent = T("📋 COPIER LE JOURNAL", "📋 COPY THE LOG");
   }
   const pn = d.penalty || {};
   $("pen").style.display = pn.count ? "block" : "none";
@@ -1692,6 +1704,16 @@ const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
 igLoad();
+$("crashsend").onclick = async () => {
+  window.crashSent = true; $("crashtxt").textContent = "…"; $("crashsend").hidden = true;
+  try {
+    const j = await (await fetch("/api/crash/send", { method: "POST" })).json();
+    $("crashtxt").textContent = !j.ok ? T("Impossible de copier le journal.", "Couldn't copy the log.")
+      : j.clip ? T("Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.", "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.")
+      : T("Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.", "Log saved: drag the file shown in Explorer onto Discord.");
+  } catch (e) { $("crashtxt").textContent = T("Impossible de copier le journal.", "Couldn't copy the log."); }
+};
+$("crashx").onclick = () => { window.crashHidden = true; $("crash").style.display = "none"; fetch("/api/crash/hide", { method: "POST" }).catch(() => {}); };
 $("logsend").onclick = async () => {
   const m = $("logmsg"); m.textContent = "…";
   try {

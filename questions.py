@@ -707,8 +707,9 @@ def _forecast_text(fc: list, now: float, total: float | None, label: str) -> str
     )
 
 
-def forecast_answer(t: str, s: Snapshot) -> str:
-    """« Il va pleuvoir ? », « la météo pour la course ? », « c'est pour les qualifs ou la course ? »."""
+def forecast_answer(t: str, s: Snapshot, live: bool = True) -> str:
+    """« Il va pleuvoir ? », « la météo pour la course ? », « c'est pour les qualifs ou la course ? ».
+    live=False (au garage) : pas les prévisions de la séance en cours, qui peuvent dater de la séance d'avant."""
     try:
         from alerts import Weather
     except Exception:
@@ -716,7 +717,7 @@ def forecast_answer(t: str, s: Snapshot) -> str:
     parts = []
     want_q = re.search(r"qualif|calif|kalif|qualy|qualifying", t)
     want_r = re.search(r"\bcourse\b|\brace\b", t)
-    cur = Weather.LAST.forecast if Weather.LAST else []
+    cur = Weather.LAST.forecast if (live and Weather.LAST) else []
     if cur and not (want_q or want_r):
         total = (s.elapsed + s.time_left) if s.time_left else None
         now = s.elapsed / total if total else 0.0
@@ -750,6 +751,22 @@ def weather(s: Snapshot, p: Plan) -> str:
         out += L(" Je te conseille les pneus pluie au prochain arrêt.", " I'd go to wets at the next stop.")
     elif p.tyre_compound == "slicks":
         out += L(" On peut repasser en slicks.", " We can go back to slicks.")
+    return out
+
+
+def weather_garage(s: Snapshot, p: Plan) -> str | None:
+    """Au garage (23/12, tuto : « quelle météo » répondait « monte dans la voiture ») : le jeu donne déjà la météo de
+    la séance et LMU les prévisions, avant même de rouler. None si le jeu ne donne encore rien (menus)."""
+    if not getattr(s, "connected", False) or not (s.air_temp or s.track_temp):
+        return None
+    out = L(
+        f"{p.weather or 'Sec'}. Air {_f(s.air_temp, 0)} degrés, piste {_f(s.track_temp, 0)}.",
+        f"{p.weather or 'Dry'}. Air {_f(s.air_temp, 0)} degrees, track {_f(s.track_temp, 0)}.",
+    )
+    if getattr(s, "game", "lmu") == "lmu":
+        fc = forecast_answer(LAST_TEXT, s, live=False)  # au garage, toujours les prévisions (c'est le moment de choisir)
+        if fc:
+            out += " " + fc
     return out
 
 
@@ -2230,6 +2247,10 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return k
     if not s.on_track and getattr(s, "team", None):
         r = team_answer(t, s.team)
+        if r:
+            return r
+    if not s.on_track and re.search(next(pat for pat, fn in TOPICS if fn is weather), t):
+        r = weather_garage(s, p)
         if r:
             return r
     if not s.on_track and re.search(SETUP_ASK, t):

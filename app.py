@@ -682,6 +682,7 @@ def loop(state: State, demo: bool) -> None:
                 "lang": i18n.LANG,
                 "langs": i18n.available(),
                 "update": UPD.ui(),
+                "crash": {"when": CRASH_INFO["when"]} if CRASH_INFO else None,
                 "share": {"webhook": bool(__import__("share").webhook())},
                 "ptt": state.radio.info(),
                 "times": lt.ui(snap),
@@ -1229,6 +1230,18 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+            elif self.path == "/api/crash/send":  # bandeau après un plantage : le journal du lancement d'avant
+                info = CRASH_INFO or {}
+                res = share_file(Path(info["path"])) if info.get("path") else {"ok": False}
+                body = json.dumps(res).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            elif self.path == "/api/crash/hide":
+                hide_crash()
             elif self.path == "/api/journal":
                 body = json.dumps(send_journal()).encode()
                 self.send_response(200)
@@ -1907,16 +1920,78 @@ def _prune_journaux(keep: int = 20) -> None:
         pass
 
 
+# fins normales d'Apex (bouton Quitter, fenêtre fermée, icône, mise à jour, 2e lancement) : ce qu'elles écrivent au journal
+CLEAN_END = ("Arrêt demandé", "Fenêtre fermée", "Fin normale d'Apex", "Mise à jour : installation")
+CRASH_INFO: dict | None = None  # le lancement d'avant s'est arrêté net : bandeau « envoyer mon journal »
+
+
+def _boot_time() -> float | None:
+    """Heure du démarrage de Windows (None ailleurs)."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+
+        k = ctypes.windll.kernel32
+        k.GetTickCount64.restype = ctypes.c_uint64
+        return time.time() - k.GetTickCount64() / 1000.0
+    except Exception:
+        return None
+
+
+def _installed_time() -> float | None:
+    """Heure où les fichiers d'Apex ont été installés (ou mis à jour)."""
+    try:
+        return Path(__file__).stat().st_mtime
+    except OSError:
+        return None
+
+
+def previous_crash(path: Path, boot: float | None = None, updated: float | None = None) -> dict | None:
+    """23/12 : Apex s'était fermé deux fois tout seul pendant le tuto, sans rien dire, et il a fallu aller chercher le
+    journal. Le journal d'avant finit-il net (pas de fin normale) ? On ne dit rien si le PC a redémarré depuis
+    (`boot`), ni si Apex a été mis à jour depuis (`updated` : l'installateur ferme Apex, et c'était l'ancienne version)."""
+    try:
+        st = path.stat()
+        if st.st_size <= 200:
+            return None
+        with open(path, "rb") as f:
+            f.seek(max(0, st.st_size - 6000))
+            tail = f.read().decode("utf-8", "replace")
+    except OSError:
+        return None
+    if any(m in tail for m in CLEAN_END):
+        return None  # fin normale (une exception attrapée ensuite peut aussi s'écrire en « Windows fatal exception »)
+    if updated is not None and st.st_mtime < updated:
+        return None
+    fatal = "Fatal Python error" in tail or "Windows fatal exception" in tail
+    if not fatal and boot is not None and st.st_mtime < boot:
+        return None  # le PC a été éteint ou redémarré avec Apex ouvert
+    return {"when": time.strftime("%Hh%M", time.localtime(st.st_mtime)), "mtime": st.st_mtime, "fatal": fatal}
+
+
+def hide_crash() -> None:
+    """Bandeau du plantage fermé (×) : on ne le remontre plus pendant ce lancement."""
+    global CRASH_INFO
+    CRASH_INFO = None
+
+
 def keep_previous_journal() -> None:
     """Au lancement, le journal précédent est gardé dans Documents/Apex Radio/journaux (avant, il était effacé :
-    il fallait l'envoyer avant de relancer Apex)."""
+    il fallait l'envoyer avant de relancer Apex). S'il s'est arrêté net, on propose de l'envoyer (CRASH_INFO)."""
+    global CRASH_INFO
     src = LOCAL / "journal.txt"
     try:
         if src.exists() and src.stat().st_size > 200:
+            crash = previous_crash(src, _boot_time(), _installed_time())
             JOURNAUX.mkdir(parents=True, exist_ok=True)
             stamp = time.strftime("%Y-%m-%d %Hh%M", time.localtime(src.stat().st_mtime))
-            shutil.copyfile(src, JOURNAUX / f"journal Apex {stamp}.txt")
+            dst = JOURNAUX / f"journal Apex {stamp}.txt"
+            shutil.copyfile(src, dst)
             _prune_journaux()
+            if crash:
+                crash["path"] = str(dst)
+                CRASH_INFO = crash
     except OSError:
         pass
 
@@ -1933,6 +2008,11 @@ def send_journal() -> dict:
         _prune_journaux()
     except OSError as e:
         return {"ok": False, "error": e.__class__.__name__}
+    return share_file(dst)
+
+
+def share_file(dst: Path) -> dict:
+    """Met un fichier dans le presse-papiers (Ctrl+V dans Discord le colle comme un fichier) et le montre dans l'Explorateur."""
     clip = False
     if sys.platform == "win32":
         import subprocess
@@ -2027,6 +2107,8 @@ def main() -> None:
     except Exception:
         pass
     print(f"Python {sys.version.split()[0]} · {sys.platform}")
+    if CRASH_INFO:
+        print(f"  Le lancement d'avant s'est arrêté net vers {CRASH_INFO['when']} : journal gardé, bandeau « envoyer mon journal ».")
     # (1.2.10 mettait Apex en priorité « inférieure à la normale » : quand le jeu occupe le processeur, la lecture
     # rapide (spotter, analyse du setup) n'était plus assez souvent lue. On reste en priorité normale.)
     ensure_packages()
@@ -2129,7 +2211,7 @@ def main() -> None:
     try:
         threading.Event().wait()  # la radio tourne jusqu'à « Quitter » (bouton ⏻ ou icône)
     except KeyboardInterrupt:
-        pass
+        print("  Fin normale d'Apex (Ctrl+C).")
 
 
 if __name__ == "__main__":

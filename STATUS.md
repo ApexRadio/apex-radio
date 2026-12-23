@@ -25,9 +25,15 @@
 - 🇬🇧 **Setup advice in the garage**: after the race, "what would you change on the setup" answers from your laps (it used to say "get in the car").
 - 🇫🇷 **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Coche-le dans ⚙️ Réglages → Effet radio.
 - 🇬🇧 **Radio effect off by default**: voices sound more natural without it. Like it? Tick it in ⚙️ Settings → Radio effect.
+- 🇫🇷 **Météo au garage** : « quelle météo » répond dès le garage (temps, air, piste) avec les prévisions de la course sur LMU (avant : « monte dans la voiture »).
+- 🇬🇧 **Weather in the garage**: "what's the weather" answers from the garage (conditions, air, track), with the race forecast on LMU.
+- 🇫🇷 **Si Apex s'est fermé tout seul**, un bandeau le dit au lancement suivant et copie le journal en un clic pour Discord (#bugs). Et Apex caché près de l'horloge ne retient plus l'arrêt du PC.
+- 🇬🇧 **If Apex closed by itself**, a banner says so at the next launch and copies the log in one click for Discord (#bugs). And Apex hidden in the tray no longer holds up PC shutdown.
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
 
 ## 23/12/2026 (soir)
+- Météo au garage (`questions.weather_garage`) : temps + températures du jeu dès qu'il les donne (`s.connected` et air/piste non nuls), prévisions LMU de la course (ou des qualifs si demandé) lues à la demande (`Weather.session_forecast`), jamais celles de la séance en cours (peuvent dater de la séance d'avant). Rien de nouveau n'interroge le jeu en boucle.
+- Bandeau plantage : `previous_crash()` lit la fin du journal d'avant. Fin normale = « Arrêt demandé », « Fenêtre fermée », « Fin normale d'Apex », « Mise à jour : installation ». Pas de bandeau si le PC a redémarré depuis (GetTickCount64 ; avec le démarrage rapide de Windows le compteur ne repart pas de zéro, d'où la ligne « Windows s'arrête » écrite par `desktop._closing`) ni si Apex a été réinstallé depuis (installateur `CloseApplications=force`). `desktop._closing` : si `SM_SHUTTINGDOWN`, on laisse fermer (avant, la fenêtre cachée annulait la fermeture et retenait l'arrêt du PC). À vérifier chez Laurent : un arrêt du PC avec Apex ouvert ne doit pas afficher le bandeau.
 - Plantage (2 fois aujourd'hui, journaux 18h10 et 19h43) : journal coupé net à l'ouverture du micro pendant que la voix parlait.
   Cause : le bip du micro jouait avec `sd.play` (flux global de sounddevice) et fermait le flux de la voix pendant que la voix
   faisait `sd.stop` dans son fil. Chaque son a son propre flux (`voice.play_stream`), verrou `voice.PA_LOCK` autour des

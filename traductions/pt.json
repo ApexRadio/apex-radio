@@ -25,7 +25,7 @@
    "fr": "Fais-moi le point",
    "en": "Give me an update",
    "ou": "aide.py:100",
-   "texte": "Faz-me o ponto da situação"
+   "texte": "Me dá um resumo da situação"
   },
   {
    "fr": "Mon dernier tour ?",
@@ -85,13 +85,13 @@
    "fr": "Comportement de la voiture (conseil de réglage)",
    "en": "Car handling (setup advice)",
    "ou": "aide.py:112",
-   "texte": "Comportamento do carro (conselho de afinação)"
+   "texte": "Comportamento do carro (conselho de setup)"
   },
   {
    "fr": "Je perds l'avant au freinage",
    "en": "I lose the front under braking",
    "ou": "aide.py:114",
-   "texte": "Perco a frente na travagem"
+   "texte": "Perco a frente na frenagem"
   },
   {
    "fr": "Je perds l'arrière en sortie de virage",
@@ -115,7 +115,7 @@
    "fr": "En équipe",
    "en": "Team racing",
    "ou": "aide.py:120",
-   "texte": "Em equipa"
+   "texte": "Em equipe"
   },
   {
    "fr": "Qui roule après ?",
@@ -151,7 +151,7 @@
    "fr": "Tu m'entends ?",
    "en": "Can you hear me?",
    "ou": "aide.py:128",
-   "texte": "Ouves-me?"
+   "texte": "Está me ouvindo?"
   },
   {
    "fr": "QUE PUIS-JE DEMANDER ?",
@@ -163,13 +163,13 @@
    "fr": "Appuie sur ton bouton radio et parle normalement : pas besoin de phrases exactes. Quelques exemples :",
    "en": "Press your radio button and talk normally, no exact wording needed. A few examples:",
    "ou": "aide.py:143",
-   "texte": "Carrega no botão do rádio e fala normalmente, não precisas de frases exatas. Alguns exemplos:"
+   "texte": "Aperte o botão do rádio e fale normalmente, não precisa de frases exatas. Alguns exemplos:"
   },
   {
    "fr": "Une phrase pas comprise ? Dis-le sur le Discord, elle sera ajoutée.",
    "en": "A phrase not understood? Tell us on Discord and it will be added.",
    "ou": "aide.py:147",
-   "texte": "Uma frase não é compreendida? Diz no Discord e ela será adicionada."
+   "texte": "Alguma frase não foi entendida? Avise no Discord e ela será adicionada."
   },
   {
    "fr": "Que puis-je demander ?",
@@ -181,7 +181,7 @@
    "fr": "Pose-moi tes questions normalement. Par exemple : combien d'essence, comment sont mes pneus, combien de temps pour réparer, où est P5, il va pleuvoir. Je peux aussi régler le menu des stands : dis on garde les pneus, ou mets 40 litres. Toute la liste est dans le bouton Aide du tableau de bord.",
    "en": "Just ask me normally. For example: how much fuel, how are my tyres, how long to repair, where is P5, is it going to rain. I can also set the pit menu: say keep the tyres, or put 40 litres. The full list is under the Help button on the dashboard.",
    "ou": "aide.py:154",
-   "texte": "Faz-me as tuas perguntas normalmente. Por exemplo: quanto combustível, como estão os meus pneus, quanto tempo para reparar, onde está P5, vai chover. Também posso ajustar o menu das boxes: diz mantemos os pneus, ou põe 40 litros. A lista completa está no botão Ajuda do painel."
+   "texte": "Faça suas perguntas normalmente. Por exemplo: quanto combustível, como estão meus pneus, quanto tempo para reparar, onde está o P5, vai chover. Também posso ajustar o menu dos boxes: diga mantém os pneus, ou coloca 40 litros. A lista completa está no botão Ajuda do painel."
   },
   {
    "fr": "Essence et énergie",
@@ -223,19 +223,19 @@
    "fr": "Quel est mon ratio ? (Hypercar, GT3)",
    "en": "What's my ratio? (Hypercar, GT3)",
    "ou": "aide.py:27",
-   "texte": "Qual é o meu rácio? (Hypercar, GT3)"
+   "texte": "Qual é a minha proporção? (Hypercar, GT3)"
   },
   {
    "fr": "Mets le ratio à 0,96",
    "en": "Set the ratio to 0.96",
    "ou": "aide.py:28",
-   "texte": "Põe o rácio a 0,96"
+   "texte": "Coloca a proporção em 0,96"
   },
   {
    "fr": "Pneus et freins",
    "en": "Tyres and brakes",
    "ou": "aide.py:33",
-   "texte": "Pneus e travões"
+   "texte": "Pneus e freios"
   },
   {
    "fr": "Comment sont mes pneus ?",
@@ -253,13 +253,13 @@
    "fr": "Mes freins ?",
    "en": "My brakes?",
    "ou": "aide.py:37",
-   "texte": "Os meus travões?"
+   "texte": "Meus freios?"
   },
   {
    "fr": "Ma répartition de freinage ?",
    "en": "My brake bias?",
    "ou": "aide.py:38",
-   "texte": "A minha repartição de travagem?"
+   "texte": "Minha distribuição de freio?"
   },
   {
    "fr": "Stands et réparations",
@@ -295,19 +295,19 @@
    "fr": "Combien d'arrêts j'ai fait ?",
    "en": "How many stops have I made?",
    "ou": "aide.py:49",
-   "texte": "Quantas paragens fiz?"
+   "texte": "Quantas paradas eu fiz?"
   },
   {
    "fr": "Ordres pour le prochain arrêt (Apex règle le menu des stands)",
    "en": "Orders for the next stop (Apex sets the pit menu)",
    "ou": "aide.py:54",
-   "texte": "Ordens para a próxima paragem (Apex ajusta o menu das boxes)"
+   "texte": "Ordens para a próxima parada (o Apex ajusta o menu dos boxes)"
   },
   {
    "fr": "Prépare l'arrêt",
    "en": "Prepare the pit stop",
    "ou": "aide.py:56",
-   "texte": "Prepara a paragem"
+   "texte": "Prepara a parada"
   },
   {
    "fr": "On répare tout",
@@ -343,13 +343,13 @@
    "fr": "Mets les pneus pluie",
    "en": "Put the wet tyres on",
    "ou": "aide.py:62",
-   "texte": "Põe os pneus de chuva"
+   "texte": "Coloca os pneus de chuva"
   },
   {
    "fr": "Mets 40 litres",
    "en": "Put 40 litres",
    "ou": "aide.py:63",
-   "texte": "Põe 40 litros"
+   "texte": "Coloca 40 litros"
   },
   {
    "fr": "Pas d'essence",
@@ -367,7 +367,7 @@
    "fr": "Mets 80 % d'énergie",
    "en": "Put 80 % energy",
    "ou": "aide.py:66",
-   "texte": "Põe 80 % de energia"
+   "texte": "Coloca 80 % de energia"
   },
   {
    "fr": "Annule",
@@ -385,7 +385,7 @@
    "fr": "On économise (un arrêt de moins)",
    "en": "Save fuel (one stop less)",
    "ou": "aide.py:74",
-   "texte": "Poupamos (uma paragem a menos)"
+   "texte": "Economizamos (uma parada a menos)"
   },
   {
    "fr": "On pousse, pas d'économie",
@@ -397,7 +397,7 @@
    "fr": "On fait 2 arrêts",
    "en": "We do 2 stops",
    "ou": "aide.py:76",
-   "texte": "Fazemos 2 paragens"
+   "texte": "Fazemos 2 paradas"
   },
   {
    "fr": "Stratégie automatique",
@@ -421,7 +421,7 @@
    "fr": "Il remonte, derrière ?",
    "en": "Is the car behind catching me?",
    "ou": "aide.py:85",
-   "texte": "O de trás está a aproximar-se?"
+   "texte": "O de trás está se aproximando?"
   },
   {
    "fr": "Qui est devant ?",
@@ -745,7 +745,7 @@
    "fr": "Contact ! Gros dégâts à la carrosserie.",
    "en": "Contact! Heavy body damage.",
    "ou": "alerts.py:1479",
-   "texte": "Contacto! Danos graves na carroçaria."
+   "texte": "Contato! Danos graves na carroceria."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
@@ -859,19 +859,19 @@
    "fr": "{0} voiture{1} au stand pendant la caution.",
    "en": "{0} car{1} pitting under the caution.",
    "ou": "alerts.py:1883",
-   "texte": "{0} {1?carros:carro} nas boxes durante a caution."
+   "texte": "{0} {1?carros:carro} nos boxes durante a caution."
   },
   {
    "fr": "Tes pneus ont {0} tours.",
    "en": "Your tyres have {0} laps.",
    "ou": "alerts.py:1895",
-   "texte": "Os teus pneus têm {0} voltas."
+   "texte": "Seus pneus têm {0} voltas."
   },
   {
    "fr": " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
    "en": " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
    "ou": "alerts.py:1898",
-   "texte": " Combustível bom: entra para pneus novos se quiseres, senão fica fora para manter o lugar."
+   "texte": " Combustível ok: entre para pneus novos se quiser, senão fique na pista para manter a posição."
   },
   {
    "fr": " Reste dehors.",
@@ -883,7 +883,7 @@
    "fr": "L'essence suffit jusqu'à l'arrivée.",
    "en": "Fuel is good to the end.",
    "ou": "alerts.py:1911",
-   "texte": "O combustível chega até ao fim."
+   "texte": "O combustível dá até o fim."
   },
   {
    "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
@@ -895,7 +895,7 @@
    "fr": "Il te faudra {0} litres pour finir, prépare-toi à rentrer.",
    "en": "You'll need {0} litres to finish, get ready to pit.",
    "ou": "alerts.py:1919",
-   "texte": "Vais precisar de {0} litros para acabar, prepara-te para entrar."
+   "texte": "Você vai precisar de {0} litros para terminar, prepare-se para entrar."
   },
   {
    "fr": "intérieure",
@@ -931,7 +931,7 @@
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
    "ou": "alerts.py:1956",
-   "texte": "Tens o free pass: recuperas a volta."
+   "texte": "Você tem o free pass: recupera a volta."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
@@ -961,13 +961,13 @@
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
    "ou": "alerts.py:2043",
-   "texte": "Demasiado rápido nas boxes! Limite {0} km/h."
+   "texte": "Rápido demais nos boxes! Limite {0} km/h."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
    "ou": "alerts.py:2051",
-   "texte": "Ainda demasiado rápido, vais ser penalizado!"
+   "texte": "Ainda rápido demais, você vai ser penalizado!"
   },
   {
    "fr": "Limiteur !",
@@ -1831,7 +1831,7 @@
    "fr": "{0} {1}, signalé par toi",
    "en": "{0} {1}, reported by you",
    "ou": "behavior.py:1038",
-   "texte": "{0} {1}, indicado por ti"
+   "texte": "{0} {1}, indicado por você"
   },
   {
    "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
@@ -1855,7 +1855,7 @@
    "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
    "en": "I see it in {0} corners: it's more likely the car setup.",
    "ou": "behavior.py:1070",
-   "texte": "Vejo-o em {0} curvas: vem mais da afinação."
+   "texte": "Vejo isso em {0} curvas: vem mais do setup."
   },
   {
    "fr": " et ",
@@ -1867,7 +1867,7 @@
    "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
    "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
    "ou": "behavior.py:1076",
-   "texte": "Vejo-o sobretudo na curva {0}: em uma ou duas curvas é muitas vezes a condução."
+   "texte": "Vejo isso principalmente na curva {0}: em uma ou duas curvas, muitas vezes é a pilotagem."
   },
   {
    "fr": "sous-virage",
@@ -1879,7 +1879,7 @@
    "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
    "en": "I don't see it in the data yet: try the driving first, I'm watching.",
    "ou": "behavior.py:1081",
-   "texte": "Ainda não o vejo nos dados: experimenta primeiro a condução, eu vigio."
+   "texte": "Ainda não vejo isso nos dados: experimente primeiro na pilotagem, eu fico de olho."
   },
   {
    "fr": "Bien reçu, {0}. ",
@@ -2059,7 +2059,7 @@
    "fr": "au freinage",
    "en": "under braking",
    "ou": "behavior.py:277",
-   "texte": "na travagem"
+   "texte": "na frenagem"
   },
   {
    "fr": "au milieu du virage",
@@ -2539,7 +2539,7 @@
    "fr": "Chaque case : avant gauche · avant droit, puis arrière gauche · arrière droit. Moyennes et maxima mesurés en piste (hors stand) pendant le tour. 🔧 = passage au stand.",
    "en": "Each cell: front left · front right, then rear left · rear right. Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
    "ou": "debrief.py:362",
-   "texte": "Cada casa: dianteira esquerda · dianteira direita, depois traseira esquerda · traseira direita. Médias e máximos medidos em pista (fora das boxes) durante a volta. 🔧 = paragem nas boxes."
+   "texte": "Cada casa: dianteira esquerda · dianteira direita, depois traseira esquerda · traseira direita. Médias e máximos medidos na pista (fora dos boxes) durante a volta. 🔧 = parada nos boxes."
   },
   {
    "fr": "Un relevé tous les {0} tours, plus le dernier tour de chaque relais.",
@@ -2629,7 +2629,7 @@
    "fr": "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides ou sans temps non affichés.",
    "en": "Yellow: best lap · pink dashes: pit visit · invalid or untimed laps not shown.",
    "ou": "debrief.py:458",
-   "texte": "Amarelo: melhor volta · traços rosa: passagem pelas boxes · voltas inválidas ou sem tempo não mostradas."
+   "texte": "Amarelo: melhor volta · traços rosa: passagem pelos boxes · voltas inválidas ou sem tempo não mostradas."
   },
   {
    "fr": "stand",
@@ -2737,7 +2737,7 @@
    "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
    "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
    "ou": "debrief.py:539",
-   "texte": "Copiado! O Discord abre o fórum de tempos: abre o tópico do teu circuito (ou cria-o) e cola (Ctrl+V)"
+   "texte": "Copiado! O Discord abre o fórum de tempos: abra o tópico do seu circuito (ou crie um) e cole (Ctrl+V)"
   },
   {
    "fr": "Débrief {0}",
@@ -3109,13 +3109,13 @@
    "fr": "juste devant toi, avant {0}",
    "en": "just ahead, before {0}",
    "ou": "incidents.py:88",
-   "texte": "mesmo à tua frente, antes de {0}"
+   "texte": "bem na sua frente, antes de {0}"
   },
   {
    "fr": "juste devant toi, avant le prochain virage",
    "en": "just ahead, before the next corner",
    "ou": "incidents.py:89",
-   "texte": "mesmo à tua frente, antes da próxima curva"
+   "texte": "bem na sua frente, antes da próxima curva"
   },
   {
    "fr": "après le prochain virage",
@@ -3541,7 +3541,7 @@
    "fr": "ratio d'essence à {0}",
    "en": "fuel ratio to {0}",
    "ou": "pitmenu.py:150",
-   "texte": "rácio de combustível a {0}"
+   "texte": "proporção de combustível em {0}"
   },
   {
    "fr": "réservoir à {0} litres",
@@ -3607,25 +3607,25 @@
    "fr": "Ta voiture n'a pas d'énergie virtuelle : pas de ratio d'essence à régler.",
    "en": "Your car has no virtual energy: no fuel ratio to set.",
    "ou": "pitmenu.py:488",
-   "texte": "O teu carro não tem energia virtual: não há rácio de combustível a ajustar."
+   "texte": "Seu carro não tem energia virtual: não há proporção de combustível para ajustar."
   },
   {
    "fr": "Je n'ai pas encore de quoi le calculer : il me faut le départ d'un relais avec le plein, puis deux ou trois tours.",
    "en": "I can't work it out yet: I need a stint started with a full load, then two or three laps.",
    "ou": "pitmenu.py:494",
-   "texte": "Ainda não consigo calcular: preciso do início de um stint com o depósito cheio e depois duas ou três voltas."
+   "texte": "Ainda não consigo calcular: preciso do início de um stint com o tanque cheio e depois duas ou três voltas."
   },
   {
    "fr": "Il me faut encore deux ou trois tours propres pour mesurer ta conso.",
    "en": "I need two or three more clean laps to measure your usage.",
    "ou": "pitmenu.py:501",
-   "texte": "Preciso de mais duas ou três voltas limpas para medir o teu consumo."
+   "texte": "Preciso de mais duas ou três voltas limpas para medir o seu consumo."
   },
   {
    "fr": "Ton ratio de {0} est bon : sur un plein, l'essence dure {1} tour de plus que l'énergie.",
    "en": "Your {0} ratio is right: on a full load, fuel lasts {1} lap longer than energy.",
    "ou": "pitmenu.py:512",
-   "texte": "O teu rácio de {0} está bom: com o depósito cheio, o combustível dura {1} volta mais do que a energia."
+   "texte": "Sua proporção de {0} está boa: com o tanque cheio, o combustível dura {1} volta a mais que a energia."
   },
   {
    "fr": "✓ Réglé : ",
@@ -3643,13 +3643,13 @@
    "fr": "⚠ Impossible de régler l'arrêt ({0})",
    "en": "⚠ Couldn't set the stop ({0})",
    "ou": "pitmenu.py:601",
-   "texte": "⚠ Não foi possível ajustar a paragem ({0})"
+   "texte": "⚠ Não foi possível ajustar a parada ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler l'arrêt dans iRacing, fais-le à la main cette fois.",
    "en": "I can't set the stop in iRacing, do it manually this time.",
    "ou": "pitmenu.py:604",
-   "texte": "Não consigo ajustar a paragem no iRacing, faz à mão desta vez."
+   "texte": "Não consigo ajustar a parada no iRacing, faça manualmente desta vez."
   },
   {
    "fr": "pneus neufs",
@@ -3691,7 +3691,7 @@
    "fr": "Attention, le jeu refuse les pneus neufs sur {0}. Vérifie le menu des stands.",
    "en": "Careful, the game refuses new tyres on {0}. Check the pit menu.",
    "ou": "pitmenu.py:680",
-   "texte": "Atenção, o jogo recusa pneus novos em {0}. Verifica o menu das boxes."
+   "texte": "Atenção, o jogo recusa pneus novos em {0}. Confira o menu dos boxes."
   },
   {
    "fr": "⚠ Menu non pris en compte : ",
@@ -4333,13 +4333,13 @@
    "fr": "C'est déjà le plan : {0} arrêt{1}.",
    "en": "That's already the plan: {0} stop{1}.",
    "ou": "questions.py:1632",
-   "texte": "Já é o plano: {0} {1?paragens:paragem}."
+   "texte": "Já é o plano: {0} {1?paradas:parada}."
   },
   {
    "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
    "en": "{0} stop{1} isn't possible: the plan is {2}.",
    "ou": "questions.py:1635",
-   "texte": "{0} {1?paragens:paragem} não é possível: o plano é {2}."
+   "texte": "{0} {1?paradas:parada} não é possível: o plano é {2}."
   },
   {
    "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
@@ -4351,7 +4351,7 @@
    "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
    "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
    "ou": "questions.py:1653",
-   "texte": "Já vamos a {0} {1?paragens:paragem}: poupa {2} litros por volta."
+   "texte": "Já estamos com {0} {1?paradas:parada}: economize {2} litros por volta."
   },
   {
    "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
@@ -4363,19 +4363,19 @@
    "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
    "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
    "ou": "questions.py:1660",
-   "texte": "Entendido, vamos a {0} {1?paragens:paragem}: poupa {2} litros por volta, atesto em cada paragem."
+   "texte": "Entendido, vamos com {0} {1?paradas:parada}: economize {2} litros por volta, encho o tanque em cada parada."
   },
   {
    "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
    "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
    "ou": "questions.py:1666",
-   "texte": "Não dá para tirar uma paragem, seria preciso poupar demasiado. Ficamos com {0} {1?paragens:paragem}."
+   "texte": "Não dá para tirar uma parada, seria preciso economizar demais. Ficamos com {0} {1?paradas:parada}."
   },
   {
    "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
    "en": "Copy, no fuel saving, push: {0} stop{1}.",
    "ou": "questions.py:1672",
-   "texte": "Entendido, sem poupar, ataca: {0} {1?paragens:paragem}."
+   "texte": "Entendido, sem economizar, ataca: {0} {1?paradas:parada}."
   },
   {
    "fr": "Énergie à {0} %.",
@@ -4837,7 +4837,7 @@
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
    "ou": "questions.py:2150",
-   "texte": "Entendido, rácio de combustível a {0} na próxima paragem."
+   "texte": "Entendido, proporção de combustível em {0} na próxima parada."
   },
   {
    "fr": "Je n'ai rien entendu, répète.",
@@ -4933,7 +4933,7 @@
    "fr": "Tu as déjà assez d'essence pour finir, pas besoin de t'arrêter.",
    "en": "You already have enough fuel to finish, no need to stop.",
    "ou": "questions.py:231",
-   "texte": "Já tens combustível suficiente para acabar, não precisas de parar."
+   "texte": "Você já tem combustível suficiente para terminar, não precisa parar."
   },
   {
    "fr": "Les écarts ?",
@@ -4993,13 +4993,13 @@
    "fr": " et tu finis sans autre arrêt.",
    "en": " and you finish with no other stop.",
    "ou": "questions.py:235",
-   "texte": " e acabas sem outra paragem."
+   "texte": " e você termina sem outra parada."
   },
   {
    "fr": " et il faudra encore {0} arrêt{1}.",
    "en": " and you'll need {0} more stop{1}.",
    "ou": "questions.py:237",
-   "texte": " e vais precisar de mais {0} {1?paragens:paragem}."
+   "texte": " e vai precisar de mais {0} {1?paradas:parada}."
   },
   {
    "fr": "Si tu rentres maintenant, on met {0} litres",
@@ -5011,7 +5011,7 @@
    "fr": " Je règle le menu à l'entrée des stands.",
    "en": " I'll set the menu at the pit entry.",
    "ou": "questions.py:245",
-   "texte": " Ajusto o menu à entrada das boxes."
+   "texte": " Ajusto o menu na entrada dos boxes."
   },
   {
    "fr": "On n'est pas en course, pas de stratégie d'arrêt pour l'instant.",
@@ -5149,7 +5149,7 @@
    "fr": "iRacing ne donne l'état des pneus qu'au stand.",
    "en": "iRacing only gives tyre condition in the pits.",
    "ou": "questions.py:360",
-   "texte": "O iRacing só dá o estado dos pneus nas boxes."
+   "texte": "O iRacing só informa o estado dos pneus nos boxes."
   },
   {
    "fr": "Ils sont comme neufs",
@@ -5389,7 +5389,7 @@
    "fr": "carrosserie touchée : {0}, voiture à {1} %",
    "en": "bodywork hit: {0}, car at {1} %",
    "ou": "questions.py:605",
-   "texte": "carroçaria tocada: {0}, carro a {1} %"
+   "texte": "carroceria tocada: {0}, carro a {1} %"
   },
   {
    "fr": "Tu consommes {0} par tour, ça fait {1} tours d'essence.",
@@ -5419,7 +5419,7 @@
    "fr": "Dégâts : {0}. Pas assez pour réparer, mais ça peut te coûter un peu de temps au tour. Dis « on répare » si tu veux réparer au prochain arrêt.",
    "en": "Damage: {0}. Not enough to repair, but it may cost you a bit of lap time. Say \"repair it\" if you want a fix at the next stop.",
    "ou": "questions.py:635",
-   "texte": "Danos: {0}. Não chega para reparar, mas pode custar-te algum tempo por volta. Diz «repara» se quiseres reparar na próxima paragem."
+   "texte": "Danos: {0}. Não vale a pena reparar, mas pode te custar algum tempo por volta. Diga «repara» se quiser reparar na próxima parada."
   },
   {
    "fr": "Ça te laisse {0} tours, avec une conso de {1} par tour.",
@@ -5431,7 +5431,7 @@
    "fr": "Dégâts : {0}. Je prévois les réparations au prochain arrêt. Dis « pas de réparation » si tu n'en veux pas.",
    "en": "Damage: {0}. I'm planning repairs at the next stop. Say \"no repairs\" if you don't want them.",
    "ou": "questions.py:641",
-   "texte": "Danos: {0}. Preparo as reparações na próxima paragem. Diz «sem reparação» se não as quiseres."
+   "texte": "Danos: {0}. Preparo os reparos na próxima parada. Diga «sem reparo» se não quiser."
   },
   {
    "fr": "Tu m'as demandé de ne pas réparer : au prochain arrêt, on ne touche pas à la voiture.",
@@ -5851,13 +5851,13 @@
    "fr": "Virage {0} : tu sors trop large, tu mets les roues dehors en sortie. Patiente un peu avant de remettre les gaz.",
    "en": "Turn {0}: you're running wide on exit, wheels off. Wait a touch before getting on the power.",
    "ou": "reflap.py:418",
-   "texte": "Curva {0}: você sai muito aberto, põe as rodas para fora na saída. Espere um pouco antes de acelerar."
+   "texte": "Curva {0}: você sai muito aberto, coloca as rodas para fora na saída. Espere um pouco antes de acelerar."
   },
   {
    "fr": "Virage {0} : les roues sortent de la piste en sortie. Attends d'avoir redressé pour accélérer fort.",
    "en": "Turn {0}: wheels off on the exit. Wait until the wheel is straighter before full throttle.",
    "ou": "reflap.py:422",
-   "texte": "Curva {0}: as rodas saem da pista na saída. Espera endireitar antes de acelerar forte."
+   "texte": "Curva {0}: as rodas saem da pista na saída. Espere endireitar antes de acelerar forte."
   },
   {
    "fr": "Virage {0} : trop large à la sortie, garde la voiture sur la piste, une demi-seconde de patience aux gaz.",
@@ -5875,13 +5875,13 @@
    "fr": "Virage {0} : à ton meilleur tour tu mordais le vibreur intérieur, reprends-le.",
    "en": "Turn {0}: on your best lap you clipped the inside kerb, use it again.",
    "ou": "reflap.py:441",
-   "texte": "Curva {0}: na tua melhor volta pisavas a zebra interior, volta a usá-la."
+   "texte": "Curva {0}: na sua melhor volta você pisava na zebra interna, volte a usá-la."
   },
   {
    "fr": "Virage {0} : tu peux couper un peu plus, le vibreur à la corde passe bien.",
    "en": "Turn {0}: you can cut a bit more, the apex kerb is fine to use.",
    "ou": "reflap.py:445",
-   "texte": "Curva {0}: podes cortar um pouco mais, a zebra do ápice passa bem."
+   "texte": "Curva {0}: você pode cortar um pouco mais, a zebra do ápice passa bem."
   },
   {
    "fr": "Virage {0} : tu es loin de la corde, resserre ta trajectoire.",
@@ -5893,7 +5893,7 @@
    "fr": "Virage {0} : tu passes trop loin de l'intérieur, rapproche-toi de la corde.",
    "en": "Turn {0}: too far from the inside, get closer to the apex.",
    "ou": "reflap.py:459",
-   "texte": "Curva {0}: passas muito longe do interior, aproxima-te do ápice."
+   "texte": "Curva {0}: você passa muito longe da parte interna, chegue mais perto do ápice."
   },
   {
    "fr": "Virage {0} : corde manquée, vise plus près de l'intérieur.",
@@ -5911,7 +5911,7 @@
    "fr": "Virage {0} : laisse la voiture aller jusqu'au bord en sortie, tu accéléreras plus tôt.",
    "en": "Turn {0}: let the car run out to the edge on exit, you'll be on the power sooner.",
    "ou": "reflap.py:477",
-   "texte": "Curva {0}: deixa o carro ir até ao limite na saída, vais acelerar mais cedo."
+   "texte": "Curva {0}: deixe o carro ir até o limite na saída, você vai acelerar mais cedo."
   },
   {
    "fr": "Virage {0} : il reste de la piste en sortie, sers-t'en pour ouvrir plus tôt.",
@@ -5941,13 +5941,13 @@
    "fr": "Virage {0} : décale ton freinage {1}plus loin, la voiture le supporte.",
    "en": "Turn {0}: move your braking point {1}later, the car can take it.",
    "ou": "reflap.py:505",
-   "texte": "Curva {0}: atrasa {1?bastante :}a travagem, o carro aguenta."
+   "texte": "Curva {0}: atrase {1?bastante :}a frenagem, o carro aguenta."
   },
   {
    "fr": "Virage {0} : tu es sur les freins avant ton repère habituel, garde le pied droit un peu plus longtemps.",
    "en": "Turn {0}: you're on the brakes before your usual marker, stay flat a little longer.",
    "ou": "reflap.py:509",
-   "texte": "Curva {0}: travas antes da tua referência habitual, mantém o pé no acelerador um pouco mais."
+   "texte": "Curva {0}: você freia antes da sua referência de sempre, mantenha o pé no acelerador um pouco mais."
   },
   {
    "fr": "Virage {0} : tu freines trop tard et tu perds de la vitesse au point de corde. Freine un peu plus tôt, tu sortiras plus vite.",
@@ -5965,13 +5965,13 @@
    "fr": "Virage {0} : freinage trop tardif, tu arrives trop vite et tu ressors lentement. Un peu plus tôt, ce sera plus rapide.",
    "en": "Turn {0}: braking too late, you arrive too fast and exit slow. A bit earlier will be quicker.",
    "ou": "reflap.py:527",
-   "texte": "Curva {0}: travagem tardia demais, chegas muito rápido e sais lento. Um pouco antes será mais rápido."
+   "texte": "Curva {0}: frenagem tardia demais, você chega rápido demais e sai lento. Um pouco antes será mais rápido."
   },
   {
    "fr": "Virage {0} : tu plonges trop tard, la voiture ne tourne plus. Anticipe ton freinage.",
    "en": "Turn {0}: you're diving in too late, the car won't turn. Brake a little sooner.",
    "ou": "reflap.py:531",
-   "texte": "Curva {0}: entras tarde demais, o carro já não vira. Antecipa a travagem."
+   "texte": "Curva {0}: você entra tarde demais, o carro não vira mais. Antecipe a frenagem."
   },
   {
    "fr": "Virage {0} : tu passes {1}moins vite qu'à ton meilleur tour. Porte plus de vitesse au point de corde.",
@@ -5995,13 +5995,13 @@
    "fr": "Virage {0} : tu freines trop fort, tu arrives à la corde au ralenti. Garde plus d'élan.",
    "en": "Turn {0}: you're over-braking, you reach the apex crawling. Keep more momentum.",
    "ou": "reflap.py:554",
-   "texte": "Curva {0}: travas demais, chegas ao ápice a passo de caracol. Mantém mais embalo."
+   "texte": "Curva {0}: você freia demais e chega ao ápice a passo de tartaruga. Mantenha mais embalo."
   },
   {
    "fr": "Virage {0} : il manque de la vitesse au point de corde, lâche les freins un peu plus tôt.",
    "en": "Turn {0}: missing speed at the apex, come off the brakes a bit earlier.",
    "ou": "reflap.py:558",
-   "texte": "Curva {0}: falta velocidade no ápice, larga os travões um pouco mais cedo."
+   "texte": "Curva {0}: falta velocidade no ápice, solte o freio um pouco mais cedo."
   },
   {
    "fr": "Virage {0} : tu remets les gaz trop tard. Ouvre plus tôt pour mieux sortir.",
@@ -6019,13 +6019,13 @@
    "fr": "Virage {0} : dès que tu vois la sortie, remets les gaz, tu attends trop.",
    "en": "Turn {0}: as soon as you see the exit, get on the throttle, you're waiting too long.",
    "ou": "reflap.py:576",
-   "texte": "Curva {0}: assim que vires a saída, acelera, estás a esperar demais."
+   "texte": "Curva {0}: assim que enxergar a saída, acelere, você está esperando demais."
   },
   {
    "fr": "Virage {0} : la corde est passée, tu peux déjà accélérer, progressivement.",
    "en": "Turn {0}: once past the apex you can already get on the power, smoothly.",
    "ou": "reflap.py:580",
-   "texte": "Curva {0}: passado o ápice já podes acelerar, progressivamente."
+   "texte": "Curva {0}: depois do ápice você já pode acelerar, progressivamente."
   },
   {
    "fr": "Je n'ai pas encore de tour de référence pour cette voiture ici : fais un tour propre et valide.",
@@ -6799,7 +6799,7 @@
    "fr": "Fais glisser la fin d'un relais (la poignée blanche) pour l'allonger ou le raccourcir : Apex s'y tiendra en course.",
    "en": "Drag the end of a stint (the white handle) to make it longer or shorter: Apex will stick to it in the race.",
    "ou": "relais.py:1507",
-   "texte": "Arrasta o fim de um turno (a pega branca) para o alongar ou encurtar: o Apex vai respeitá-lo na corrida."
+   "texte": "Arraste o fim de um stint (a alça branca) para aumentar ou diminuir: o Apex vai respeitar isso na corrida."
   },
   {
    "fr": "Remettre des relais égaux",
@@ -6817,7 +6817,7 @@
    "fr": "Choisis le pilote de chaque relais dans le tableau (✋ = choisi à la main), par exemple pour faire des doubles ou triples relais.",
    "en": "Pick the driver of each stint in the table (✋ = picked by hand), for example to do double or triple stints.",
    "ou": "relais.py:1513",
-   "texte": "Escolhe o piloto de cada turno na tabela (✋ = escolhido à mão), por exemplo para fazer turnos duplos ou triplos."
+   "texte": "Escolha o piloto de cada stint na tabela (✋ = escolhido manualmente), por exemplo para fazer stints duplos ou triplos."
   },
   {
    "fr": "Remettre pilotes et pneus en automatique",
@@ -6853,7 +6853,7 @@
    "fr": "Facultatif. Apex la mesure tout seul en course sur LMU. Sert à voir qui roule de nuit dans la frise.",
    "en": "Optional. Apex measures it by itself during the race in LMU. Shows who drives at night on the timeline.",
    "ou": "relais.py:1522",
-   "texte": "Opcional. O Apex mede-a sozinho durante a corrida no LMU. Mostra na linha do tempo quem conduz de noite."
+   "texte": "Opcional. O Apex mede isso sozinho durante a corrida no LMU. Mostra na linha do tempo quem pilota à noite."
   },
   {
    "fr": "En jeu",
@@ -7009,7 +7009,7 @@
    "fr": ", avec les pneus déjà utilisés (choisis-les dans le menu des stands)",
    "en": ", on the used tyre set (pick it in the pit menu)",
    "ou": "relais.py:635",
-   "texte": ", com o jogo de pneus usado (escolhe-o no menu das boxes)"
+   "texte": ", com o jogo de pneus usado (escolha no menu dos boxes)"
   },
   {
    "fr": ", avec 4 pneus neufs",
@@ -7027,7 +7027,7 @@
    "fr": "Plan de relais : {0} pour ce premier relais, changement de pilote à l'arrêt{1}. Ordre : {2}.",
    "en": "Stint plan: {0} for this first stint, driver change at the stop{1}. Order: {2}.",
    "ou": "relais.py:702",
-   "texte": "Plano de turnos: {0} para este primeiro turno, troca de piloto na paragem{1}. Ordem: {2}."
+   "texte": "Plano de stints: {0} neste primeiro stint, troca de piloto na parada{1}. Ordem: {2}."
   },
   {
    "fr": "Plan de relais : {0} chacun, changement de pilote à l'arrêt{1}. Ordre : {2}.",
@@ -7063,7 +7063,7 @@
    "fr": "Fin du relais à l'arrêt, dans {0} tour{1} : tu repars pour un relais{2}.",
    "en": "End of stint at the stop, in {0} lap{1}: you go again for another stint{2}.",
    "ou": "relais.py:796",
-   "texte": "Fim do turno na paragem, dentro de {0} {1?voltas:volta}: voltas a sair para outro turno{2}."
+   "texte": "Fim do stint na parada, daqui a {0} {1?voltas:volta}: você sai de novo para outro stint{2}."
   },
   {
    "fr": "Fin de relais dans {0} tour{1}, changement pour {2}.",
@@ -7315,7 +7315,7 @@
    "fr": "Coche d'abord un conseil.",
    "en": "Tick a suggestion first.",
    "ou": "setups.py:1335",
-   "texte": "Marca primeiro um conselho."
+   "texte": "Marque primeiro um conselho."
   },
   {
    "fr": "AVG",
@@ -7363,7 +7363,7 @@
    "fr": "Donne un nom au fichier.",
    "en": "Give the file a name.",
    "ou": "setups.py:1432",
-   "texte": "Dá um nome ao ficheiro."
+   "texte": "Dê um nome ao arquivo."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups.",
@@ -7375,7 +7375,7 @@
    "fr": "autre fichier",
    "en": "separate file",
    "ou": "setups.py:1460",
-   "texte": "outro ficheiro"
+   "texte": "outro arquivo"
   },
   {
    "fr": "Version introuvable.",
@@ -8215,7 +8215,7 @@
    "fr": "On vise {0} arrêts : économise {1} litre par tour, je ferai le plein à chaque arrêt.",
    "en": "We're going for {0} stops: save {1} litres a lap, I'll fill the tank at each stop.",
    "ou": "tactics.py:633",
-   "texte": "Vamos a {0} paragens: poupa {1} litros por volta, atesto o depósito em cada paragem."
+   "texte": "Vamos com {0} paradas: economize {1} litros por volta, encho o tanque em cada parada."
   },
   {
    "fr": "Briefing : course de {0} tours.",
@@ -8257,7 +8257,7 @@
    "fr": "Pars le réservoir plein, premier arrêt vers le tour {0}.",
    "en": "Start with a full tank, first stop around lap {0}.",
    "ou": "tactics.py:697",
-   "texte": "Parte com o depósito cheio, primeira paragem por volta da volta {0}."
+   "texte": "Largue com o tanque cheio, primeira parada lá pela volta {0}."
   },
   {
    "fr": "{0} arrêts prévus, le premier vers le tour {1}. Pars le réservoir plein.",
@@ -9373,7 +9373,7 @@
    "fr": "Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)",
    "en": "Start your game (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2)",
    "ou": "ui/index.html:1488",
-   "texte": "Inicia o teu jogo (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)"
+   "texte": "Inicie o seu jogo (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)"
   },
   {
    "fr": "▶ Lancer",
@@ -9481,7 +9481,7 @@
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
    "ou": "ui/index.html:1638",
-   "texte": "<span class=\"good\">{0} guardado</span> — o teu ficheiro APEX habitual não mudou. Carrega este novo setup na garagem do LMU para o experimentar."
+   "texte": "<span class=\"good\">{0} salvo</span> — o seu arquivo APEX de sempre não mudou. Carregue esse novo setup na garagem do LMU para testá-lo."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
@@ -9571,7 +9571,7 @@
    "fr": "Démarre le jeu par Steam",
    "en": "Starts the game through Steam",
    "ou": "ui/index.html:302",
-   "texte": "Abre o jogo pela Steam"
+   "texte": "Abra o jogo pela Steam"
   },
   {
    "fr": "Changer de jeu",
@@ -9613,13 +9613,13 @@
    "fr": "Écran de l'ingénieur : ta voiture, la carte et le classement détaillé (2e écran, tablette)",
    "en": "Engineer screen: your car, the map and the detailed standings (2nd screen, tablet)",
    "ou": "ui/index.html:323",
-   "texte": "Ecrã do engenheiro: o teu carro, o mapa e a classificação detalhada (2.º ecrã, tablet)"
+   "texte": "Tela do engenheiro: o seu carro, o mapa e a classificação detalhada (2ª tela, tablet)"
   },
   {
    "fr": "Ce que tu peux demander à Apex à la radio",
    "en": "What you can ask Apex on the radio",
    "ou": "ui/index.html:324",
-   "texte": "O que podes perguntar ao Apex pelo rádio"
+   "texte": "O que você pode perguntar ao Apex pelo rádio"
   },
   {
    "fr": "COMPARER",
@@ -10339,13 +10339,13 @@
    "fr": "Radar : les voitures autour de toi, vues de dessus",
    "en": "Radar: the cars around you, seen from above",
    "ou": "ui/index.html:571",
-   "texte": "Radar: os carros à tua volta, vistos de cima"
+   "texte": "Radar: os carros ao seu redor, vistos de cima"
   },
   {
    "fr": "Inputs : gaz, frein et volant des dernières secondes",
    "en": "Inputs: throttle, brake and steering over the last seconds",
    "ou": "ui/index.html:572",
-   "texte": "Inputs: acelerador, travão e volante dos últimos segundos"
+   "texte": "Inputs: acelerador, freio e volante dos últimos segundos"
   },
   {
    "fr": "Plus de réglages",
@@ -10417,7 +10417,7 @@
    "fr": "Dans un casque, on ne voit que le jeu. Le logiciel gratuit OpenKneeboard affiche des pages web en VR : dans OpenKneeboard, Réglages → Onglets → + → « Web Dashboard », colle l'adresse d'un bloc et indique sa taille. Apex doit être lancé.",
    "en": "In a headset you only see the game. Free OpenKneeboard software shows web pages in VR: in OpenKneeboard, Settings → Tabs → + → « Web Dashboard », paste the address of a block and enter its size. Apex must be running.",
    "ou": "ui/index.html:582",
-   "texte": "No headset só se vê o jogo. O programa gratuito OpenKneeboard mostra páginas web em VR: no OpenKneeboard, Definições → Separadores → + → « Web Dashboard », cola o endereço de um bloco e indica o tamanho. O Apex tem de estar aberto."
+   "texte": "No headset, só dá para ver o jogo. O programa gratuito OpenKneeboard mostra páginas web em VR: no OpenKneeboard, Configurações → Abas → + → « Web Dashboard », cole o endereço de um bloco e indique o tamanho. O Apex precisa estar aberto."
   },
   {
    "fr": "🎥 Dans OBS (stream, vidéos)",
@@ -10429,7 +10429,7 @@
    "fr": "Pour mettre les overlays dans ton stream ou tes vidéos, sans qu'ils soient sur ton écran : dans OBS, + → source « Navigateur », colle l'adresse d'un bloc et indique sa taille. Le fond est transparent. Apex doit être lancé.",
    "en": "To show the overlays in your stream or recordings, without them being on your screen: in OBS, + → « Browser » source, paste the address of a block, enter its size, leave « Custom CSS » as it is. The background is transparent. Apex must be running.",
    "ou": "ui/index.html:586",
-   "texte": "Para pôr os overlays no teu stream ou vídeos, sem estarem no teu ecrã: no OBS, + → fonte « Navegador », cola o endereço de um bloco e indica o tamanho. O fundo é transparente. O Apex tem de estar aberto."
+   "texte": "Para colocar os overlays na sua live ou nos seus vídeos, sem que apareçam na sua tela: no OBS, + → fonte « Navegador », cole o endereço de um bloco e indique o tamanho. O fundo é transparente. O Apex precisa estar aberto."
   },
   {
    "fr": "Avancé",
@@ -10633,13 +10633,13 @@
    "fr": "ou dans un autre fichier :",
    "en": "or in another file:",
    "ou": "ui/index.html:657",
-   "texte": "ou noutro ficheiro:"
+   "texte": "ou em outro arquivo:"
   },
   {
    "fr": "Enregistrer dans ce fichier",
    "en": "Save to this file",
    "ou": "ui/index.html:659",
-   "texte": "Guardar neste ficheiro"
+   "texte": "Salvar neste arquivo"
   },
   {
    "fr": "Conseils mis de côté",
@@ -10651,25 +10651,25 @@
    "fr": "Ce qu'Apex t'a conseillé et que tu n'as pas appliqué. Coche ceux que tu veux essayer.",
    "en": "What Apex suggested and you didn't apply. Tick the ones you want to try.",
    "ou": "ui/index.html:665",
-   "texte": "O que o Apex te aconselhou e não aplicaste. Marca os que queres experimentar."
+   "texte": "O que o Apex te aconselhou e você não aplicou. Marque os que quer testar."
   },
   {
    "fr": "Appliquer dans le fichier APEX",
    "en": "Apply to the APEX file",
    "ou": "ui/index.html:668",
-   "texte": "Aplicar no ficheiro APEX"
+   "texte": "Aplicar no arquivo APEX"
   },
   {
    "fr": "Dans l'autre fichier",
    "en": "Into the other file",
    "ou": "ui/index.html:669",
-   "texte": "No outro ficheiro"
+   "texte": "No outro arquivo"
   },
   {
    "fr": "Les oublier",
    "en": "Forget them",
    "ou": "ui/index.html:670",
-   "texte": "Esquecê-los"
+   "texte": "Esquecer esses"
   },
   {
    "fr": "3 · Historique sur ce circuit",
@@ -11101,7 +11101,7 @@
    "fr": "Pneus · freins",
    "en": "Tyres · brakes",
    "ou": "ui/pitwall.html:101",
-   "texte": "Pneus · travões"
+   "texte": "Pneus · freios"
   },
   {
    "fr": "Voiture",
@@ -11323,7 +11323,7 @@
    "fr": "Prochain arrêt",
    "en": "Next stop",
    "ou": "ui/pitwall.html:259",
-   "texte": "Próxima paragem"
+   "texte": "Próxima parada"
   },
   {
    "fr": "Essence à mettre",
@@ -11353,7 +11353,7 @@
    "fr": "au bout sans arrêt",
    "en": "no stop needed",
    "ou": "ui/pitwall.html:263",
-   "texte": "até ao fim sem paragem"
+   "texte": "até o fim sem parada"
   },
   {
    "fr": "À économiser",
@@ -11371,7 +11371,7 @@
    "fr": "frein",
    "en": "brake",
    "ou": "ui/pitwall.html:276",
-   "texte": "travão"
+   "texte": "freio"
   },
   {
    "fr": "Gommes {0}",
@@ -11443,7 +11443,7 @@
    "fr": "pâle = aux stands",
    "en": "faded = in the pits",
    "ou": "ui/pitwall.html:344",
-   "texte": "pálido = nas boxes"
+   "texte": "pálido = nos boxes"
   },
   {
    "fr": "voitures",
@@ -11485,7 +11485,7 @@
    "fr": "Toi : écart avec toi (− devant, + derrière). Tend. : évolution de l'écart par tour sur les 3 derniers tours (▼ il se réduit). Rythme : moyenne des 3 derniers tours propres. Relais : tours depuis son dernier arrêt. Violet : meilleur tour de la catégorie. LMU ne donne pas l'essence ni les pneus des autres voitures.",
    "en": "To you: gap to you (− ahead, + behind). Trend: gap change per lap over the last 3 laps (▼ shrinking). Pace: average of the last 3 clean laps. Stint: laps since their last stop. Purple: class best lap. LMU doesn't share other cars' fuel or tyres.",
    "ou": "ui/pitwall.html:370",
-   "texte": "Tu: diferença para ti (− à frente, + atrás). Tend.: evolução da diferença por volta nas 3 últimas voltas (▼ está a diminuir). Ritmo: média das 3 últimas voltas limpas. Turno: voltas desde a última paragem. Roxo: melhor volta da categoria. O LMU não dá o combustível nem os pneus dos outros carros."
+   "texte": "Você: diferença para você (− à frente, + atrás). Tend.: evolução da diferença por volta nas 3 últimas voltas (▼ diminuindo). Ritmo: média das 3 últimas voltas limpas. Stints: voltas desde a última parada. Roxo: melhor volta da categoria. O LMU não informa o combustível nem os pneus dos outros carros."
   },
   {
    "fr": "Apex injoignable",
@@ -11509,7 +11509,7 @@
    "fr": "Ouvrir le pitwall dans une autre fenêtre, pour un 2e écran",
    "en": "Open the pitwall in another window, for a 2nd screen",
    "ou": "ui/pitwall.html:86",
-   "texte": "Abrir o pitwall noutra janela, para um 2.º ecrã"
+   "texte": "Abrir o pitwall em outra janela, para uma 2ª tela"
   },
   {
    "fr": "En attente du jeu…",

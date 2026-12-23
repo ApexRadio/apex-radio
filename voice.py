@@ -728,55 +728,13 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
-    def _spot_voice(self):
-        """Voix du spotter quand l'ingé parle avec Estelle ou Paul : Siwis, si elle est déjà sur le PC.
-        21/12 : Pocket mâche les appels très courts (« À gauche ! » compris « Auguste », « À droite ! » « Au revoir »),
-        même rallongés. Siwis les dit nettement, et plus vite. Comme une vraie équipe : le spotter n'est pas l'ingé."""
-        sv = getattr(self, "_spotter", None)
-        if sv is not None or getattr(self, "_spotter_failed", False):
-            return sv
-        try:
-            from piper import PiperVoice
-
-            onnx, cfg = self._files("siwis")[:2]
-            if not (onnx.exists() and cfg.exists()):
-                # pas encore sur le PC : on la télécharge sans bruit (63 Mo) ; d'ici là, Estelle fait le spotter
-                if not getattr(self, "_spotter_dl", False):
-                    self._spotter_dl = True
-                    threading.Thread(target=self._fetch_spotter, args=(onnx, cfg), daemon=True).start()
-                return None
-            sv = PiperVoice.load(onnx, config_path=cfg)
-            try:
-                sv.session = light_session(onnx)
-            except Exception:
-                pass
-        except Exception as e:
-            print(f"  Voix du spotter indisponible ({e!r}) : la voix de l'ingé fait le spotter.")
-            sv = None
-        self._spotter = sv
-        self._spotter_failed = sv is None
-        return sv
-
-    def _fetch_spotter(self, onnx, cfg) -> None:
-        url = BASE_URL + VOICES["siwis"][2] + VOICES["siwis"][1]
-        try:
-            if not cfg.exists():
-                _download(url + ".onnx.json", cfg)
-            if not onnx.exists():
-                _download(url + ".onnx", onnx)
-            self._spot_cache.clear()  # les appels déjà prêts étaient dans la voix de l'ingé
-        except Exception as e:
-            print(f"  Téléchargement de la voix du spotter impossible : {e!r}")
-
     def _wav(self, text: str, spot: bool) -> bytes:
         key = (self.loaded, self.volume, RADIO_EFFECT, text)
         if spot and key in self._spot_cache:
             return self._spot_cache[key]
         kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
-        sv = self._spot_voice() if spot and kind == POCKET and voice_lang() == "fr" else None
-        if sv is not None:
-            wav = self._render_piper(spoken(text), sv, 0)
-        elif kind == POCKET and getattr(self, "_pocket", None):
+        # 23/12 au soir (Laurent) : le spotter parle avec la voix choisie pour l'ingé (avant, Siwis à part avec Estelle / Paul)
+        if kind == POCKET and getattr(self, "_pocket", None):
             wav = self._render_pocket(spoken(text))
         elif kind == KOKORO and getattr(self, "_kokoro", None):
             wav = self._render_kokoro(spoken(text))

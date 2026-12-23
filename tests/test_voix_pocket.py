@@ -64,17 +64,18 @@ def test_pseudo_en_capitales_lu_pas_epele():
     assert "èl èm" in pocket.words_fr("ELMS")
 
 
-def test_spotter_en_siwis_avec_pocket(tmp_path, monkeypatch):
+def test_spotter_avec_la_voix_de_l_inge(tmp_path, monkeypatch):
+    """23/12 au soir (Laurent) : « la voix du spotter en raccord avec la voix de l'ingénieur » (plus de Siwis à part)."""
     import voice
 
     v = voice.Voice.__new__(voice.Voice)
     v._spot_cache, v.volume, v.loaded = {}, 1.0, ("fr", "estelle")
     monkeypatch.setattr(voice, "voice_lang", lambda: "fr")
     used = []
-    v._spot_voice = lambda: "siwis"
-    v._render_piper = lambda text, piper=None, speaker=None: used.append(piper) or b"s"
+    v._render_piper = lambda text, piper=None, speaker=None: used.append("piper") or b"s"
     v._render_pocket = lambda text: used.append("pocket") or b"p"
     v._pocket = object()
-    assert v._wav("À gauche !", True) == b"s"
+    assert v._wav("À gauche !", True) == b"p"
     assert v._wav("Box, box !", False) == b"p"
-    assert used == ["siwis", "pocket"]
+    assert used == ["pocket", "pocket"]
+    assert not hasattr(v, "_spot_voice")

@@ -9,7 +9,11 @@
 - Réglages à ouvrir, silence / reparle, 6 questions de plus en piste, ordres de stand (LMU), mode setup à la fin.
 - Radio normale coupée pendant le tuto, sauf l'urgent et le spotter ; elle revient après les étapes de piste.
 - Étape en attente gardée si Apex redémarre ; tuto proposé seulement en FR/EN.
-- Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; essai complet de Laurent en vraie course.
+- 23/12 soir, 1er essai complet de Laurent : la course de 5 min s'est finie avant les dernières étapes de piste et le tuto
+  restait bloqué au garage. Corrigé : partie piste plus rapide (5 s entre les étapes au lieu de 14, rappel à 20 s,
+  départ 10 s), étapes de piste finies au garage après le damier, « où je perds du temps » attend un tour sans tout
+  bloquer, « étape suivante » / bouton font toujours avancer.
+- Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; nouvel essai de Laurent en vraie course.
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.
 ## Pour le CHANGELOG de la prochaine version (le CI exige que le 1er titre soit la VERSION : à poser au moment de la publier)

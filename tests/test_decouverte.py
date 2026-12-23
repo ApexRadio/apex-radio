@@ -206,3 +206,55 @@ def test_arret_apres_silence_rallume_la_radio(tmp_path):
     d.done.add(3)
     d.stop()
     assert d.wake
+
+
+def test_course_finie_avant_la_fin_du_tuto(tmp_path):
+    """23/12 (2e essai) : la course de 5 minutes s'est finie avant les dernières étapes de piste, le tuto restait bloqué."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | set(TRACK[:-2])
+    d.tick(_garage(), now=1)  # « on reprend le tuto »
+    s = _track()
+    s.finish_status, s.speed = 1, 50.0  # drapeau à damier : tour de rentrée, au ralenti
+    assert s.done
+    assert d.tick(s, now=1 + GAP_TRACK) and d.cur == TRACK[-2]
+    d.skip(now=10)
+    t = d.tick(_garage(), now=10 + GAP_TRACK)  # rentré au garage (ou session quittée) : on finit ici
+    assert t.startswith("On termine les dernières étapes ici") and d.cur == TRACK[-1]
+    assert "radio normale" not in t and "Lance un week-end" not in d.info()["hint"]
+    d.skip(now=40)
+    t = d.tick(_garage(), now=40 + GAP)
+    assert "Débrief" in t and not t.startswith("On termine")  # puis la fin du tuto, au garage
+
+
+def test_etape_suivante_quand_rien_n_est_en_attente(tmp_path):
+    """« Étape suivante » sans étape en attente : la suivante est dite tout de suite, même hors de son moment."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE)
+    d.tick(_garage(), now=1)
+    assert d.tick(_garage(), now=100) is None  # étape de piste : on attend la piste
+    assert "suite" in d.heard("étape suivante", now=101)[0]
+    assert "essence" in d.tick(_garage(), now=102)
+
+
+def test_ou_je_perds_du_temps_attend_un_tour(tmp_path):
+    """Sans tour complet, « où je perds du temps » attend : les étapes d'après passent avant (au lieu de tout bloquer)."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | set(TRACK[: TRACK.index(8)])
+    d.tick(_garage(), now=1)
+    s = _track(laps=0)
+    s.best_lap = None
+    assert d.tick(s, now=2) is None  # départ : on laisse piloter
+    t = d.tick(s, now=2 + WARMUP_GREEN + GAP_TRACK)
+    assert "conseils" in t and 8 not in d.shown
+    s.laps_done, s.best_lap = 1, 110.0
+    assert "où je perds du temps" in d.tick(s, now=40)
+
+
+def test_partie_piste_plus_rapide():
+    """23/12 (2e essai) : « on peut aller un peu plus vite dans les explications pendant la course »."""
+    from decouverte import GAP_AFTER_TRY_TRACK, TRY_WINDOW_TRACK
+
+    assert GAP_TRACK <= 6 and GAP_AFTER_TRY_TRACK <= 2 and TRY_WINDOW_TRACK <= 20 and WARMUP_GREEN <= 10

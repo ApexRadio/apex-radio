@@ -465,7 +465,7 @@ class Decouverte:
         self.save()
 
     # ------------------------------------------------------------ ce que fait le pilote
-    def page(self, name: str) -> None:
+    def page(self, name: str, now: float | None = None) -> None:
         """Une page du tableau de bord est ouverte (débrief, comparer, atelier, relais, téléphone) ou un overlay activé."""
         n = PAGES.get(name)
         if n:
@@ -473,7 +473,7 @@ class Decouverte:
                 self.cur = None
                 self._lead = L(*PRAISE[self._praise % len(PRAISE)])
                 self._praise += 1
-                self.last_t = time.monotonic() - GAP + GAP_AFTER_TRY
+                self.last_t = (time.monotonic() if now is None else now) - GAP + GAP_AFTER_TRY
                 self.save()
             self._check(n)
 

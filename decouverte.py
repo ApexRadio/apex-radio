@@ -25,7 +25,11 @@ from pathlib import Path
 
 from i18n import L
 
-TRY_WINDOW = 30.0  # s pour essayer la phrase proposée, avant de passer à la suite
+TRY_WINDOW = (
+    30.0  # s pour essayer la phrase proposée ; sans réussite, l'ingé redit la consigne (on ne passe pas tant que ce n'est pas fait)
+)
+RETRY_SOON = 4.0  # s : après un essai raté, la consigne revient vite
+DO_STEPS = (15, 16, 17, 18, 19)  # à faire sur le tableau de bord (pas à dire)
 GAP = 8.0  # s de silence entre deux étapes, au garage
 GAP_TRACK = 14.0  # en piste : les étapes s'étalent sur les 5 minutes de course (23/12 : « elle a quasiment pas parlé »)
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
@@ -337,6 +341,8 @@ class Decouverte:
         self._praise = 0
         self._lead = ""
         self.wake = False
+        self.tries = 0
+        self._wrong = False
         self.spot_seen = self.tip_seen = False  # (gardés pour app.py)
         if not st:
             self.save()
@@ -380,6 +386,8 @@ class Decouverte:
         return n is not None and n not in AFTER
 
     def _hint(self, game: str = "lmu") -> str:
+        if self.cur in DO_STEPS:
+            return L("À toi : fais-le sur le tableau de bord.", "Your turn: do it on the dashboard.")
         if self.cur is not None:
             return L("À toi : appuie sur ton bouton radio et dis la phrase.", "Your turn: press your radio button and say the phrase.")
         n = self._next_n(game)
@@ -435,6 +443,14 @@ class Decouverte:
         self.offer = "done"
         self.save()
 
+    def skip(self, now: float | None = None) -> None:
+        """« Étape suivante » : le pilote n'y arrive pas, on passe quand même."""
+        now = time.monotonic() if now is None else now
+        if self.cur == 32:
+            self.wake = True  # « reparle » jamais réussi : app.py rallume la radio
+        self.cur = None
+        self.last_t = now - GAP + GAP_AFTER_TRY
+
     def stop(self) -> None:
         self.on, self.offer, self.cur = False, "done", None
         self.save()
@@ -466,6 +482,13 @@ class Decouverte:
         if re.search(r"(reprends|resume|relance|continue|lance|commence|start|demarre|fais.?moi).{0,12}(tuto|decouverte|tutorial)", t):
             self.start(now=now)
             return L("D'accord, on y va.", "OK, let's go."), ""
+        if (
+            self.on
+            and self.cur is not None
+            and re.search(r"etape suivante|passe (a la suite|a l'?etape|l'?etape)|saute (l'?etape|ca)|next step|skip( (it|this))?$", t)
+        ):
+            self.skip(now)
+            return L("D'accord, on passe à la suite.", "OK, moving on."), ""
         if re.search(r"qu'?est.?ce que tu sais faire|que sais.?tu faire|tu sais faire quoi|what can you do|what do you do", t):
             if self.on:
                 return None, ""
@@ -475,6 +498,7 @@ class Decouverte:
             ), ""
         # une fonction utilisée : on coche (et on félicite si c'était l'étape en cours)
         prefix = ""
+        waiting = self.on and self.cur is not None and self.cur not in DO_STEPS
         for n, pat in INTENTS.items():
             if re.search(pat, t):
                 was_cur = self.on and n == self.cur
@@ -484,6 +508,9 @@ class Decouverte:
                     self.last_t = now - (GAP_TRACK if n in TRACK else GAP) + GAP_AFTER_TRY  # la suite vient vite
                     prefix = L(*PRAISE[self._praise % len(PRAISE)])
                     self._praise += 1
+        if waiting and self.cur is not None:  # il a parlé, mais pas la bonne phrase : la consigne revient tout de suite
+            self._wrong = True
+            self.cur_t = now - TRY_WINDOW + RETRY_SOON
         return None, prefix
 
     # ------------------------------------------------------------ ce qu'Apex dit
@@ -527,13 +554,22 @@ class Decouverte:
             return None
         gap = GAP_TRACK if n in TRACK else GAP
         # en attente d'un essai : on laisse le temps au pilote
+        # 23/12 : on ne passe pas tant que ce n'est pas fait ; l'ingé redit la consigne (plus vite après un essai raté)
         if self.cur is not None:
             if now - self.cur_t < TRY_WINDOW:
                 return None
-            if self.cur == 32:
-                self.wake = True  # « reparle » jamais dit : app.py rallume la radio (sinon elle resterait muette)
-            self.cur = None  # pas essayé : on passe à la suite
-            self.last_t = now - gap + 2
+            c = self.cur
+            self.cur_t = self.last_t = now
+            self.tries += 1
+            lead = L("Pas tout à fait. ", "Not quite. ") if self._wrong else L("À toi. ", "Your turn. ")
+            self._wrong = False
+            text = lead + _text(c, game)
+            if self.tries >= 2:
+                text += " " + L(
+                    "Si ça ne marche pas, dis « étape suivante », ou clique sur Étape suivante.",
+                    'If it doesn\'t work, say "next step", or click Next step.',
+                )
+            return text
         if now - self.last_t < gap:
             return None
         if getattr(s, "blue", False):
@@ -554,7 +590,7 @@ class Decouverte:
         self.last_t = now
         self.shown.add(n)
         if self._is_try(n, game):
-            self.cur, self.cur_t = n, now
+            self.cur, self.cur_t, self.tries, self._wrong = n, now, 0, False
         else:
             self.done.add(n)
         text = getattr(self, "_lead", "") + _text(n, game)

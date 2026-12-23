@@ -42,7 +42,7 @@ def test_tuto_en_entier(tmp_path):
     assert "dis la phrase" in d.info()["hint"]
     reply, prefix = d.heard("R2 Tech", now=12)  # « radio check » mal reconnu : compte quand même (23/12)
     assert reply is None and prefix
-    assert "Réglages" in d.tick(_garage(), now=12 + GAP) and "voix" in d.info()["steps"][1]["text"]
+    assert "Réglages" in d.tick(_garage(), now=12 + GAP + 1) and "voix" in d.info()["steps"][1]["text"]
     now = 30.0
     said = []
     for _ in range(12):
@@ -50,6 +50,8 @@ def test_tuto_en_entier(tmp_path):
         x = d.tick(_garage(), now=now)
         if x:
             said.append(x)
+        if d.cur:
+            d.skip(now)
     assert len(said) == len(GARAGE) - 2  # le reste du garage, puis on attend la piste
     assert "week-end de course" in d.info()["hint"]
     s = _track()
@@ -63,6 +65,8 @@ def test_tuto_en_entier(tmp_path):
         x = d.tick(s, now=now)
         if x:
             said.append(x)
+        if d.cur:
+            d.skip(now)
     assert len(said) == len(TRACK) and "essence" in said[0] and "radio normale" in said[-1]
     assert not d.muting()  # fin de course : la radio normale reprend
     assert "reviens au garage" in d.info()["hint"]
@@ -71,6 +75,8 @@ def test_tuto_en_entier(tmp_path):
         x = d.tick(_garage(), now=now)
         if x:
             said.append(x)
+        if d.cur:
+            d.skip(now)
     assert "Atelier setup" in said[-3] and "Fin du tuto" in said[-1] and not d.on
     assert d.info()["passed"] == TOTAL
 
@@ -145,11 +151,15 @@ def test_silence_puis_reparle_et_pages_a_ouvrir(tmp_path):
     assert "silence" in d.tick(_garage(), now=1 + GAP)
     assert d.heard("silence", now=12)[1]  # félicité
     assert "reparle" in d.tick(_garage(), now=12 + GAP)
-    d.tick(_garage(), now=12 + GAP + TRY_WINDOW + 1)  # jamais dit « reparle » : la radio est rallumée
-    assert d.wake
+    assert "À toi" in d.tick(_garage(), now=12 + GAP + TRY_WINDOW + 1)  # pas fait : la consigne revient
+    d.heard("quelle météo", now=60)  # mauvaise phrase
+    assert "Pas tout à fait" in d.tick(_garage(), now=60 + 5)
+    assert "étape suivante" in d.tick(_garage(), now=60 + 5 + TRY_WINDOW + 1)  # 2e rappel : on peut passer
+    assert "suite" in d.heard("étape suivante", now=120)[0]
+    assert d.wake  # « reparle » jamais réussi : la radio est rallumée
     d.shown |= set(TRACK) | {4}
     t = d.tick(_garage(), now=200)
-    assert "Ouvre la page Débrief" in t
+    assert "Ouvre la page Débrief" in t and "tableau de bord" in d.info()["hint"]
     d.page("debrief")
     assert d.cur is None and d._lead
     t = d.tick(_garage(), now=300)

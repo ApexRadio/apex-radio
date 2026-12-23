@@ -436,7 +436,7 @@
             </section>
             <section class="card disccard" id="disccard" hidden>
               <div class="row" style="align-items:baseline"><h2 style="margin:0"><span data-en="Tutorial">Tuto</span> · <span data-en="step">étape</span> <span id="discstep"></span> / <span id="disctotal">20</span></h2>
-                <button id="discoff" class="pill" style="min-height:30px;padding:4px 10px" data-en="Stop">Arrêter</button></div>
+                <span style="display:flex;gap:6px"><button id="discnext" class="pill" style="min-height:30px;padding:4px 10px" data-en="Next step">Étape suivante</button><button id="discoff" class="pill" style="min-height:30px;padding:4px 10px" data-en="Stop">Arrêter</button></span></div>
               <div class="bar" style="margin:10px 0 8px"><div id="discbar" style="height:100%;width:0;background:var(--accent)"></div></div>
               <div id="disctext" style="font-size:16px;font-weight:600;margin:6px 0"></div>
               <div id="dischint" class="sub" style="font-family:inherit;color:var(--accent)"></div>
@@ -1271,6 +1271,7 @@ $("tutolater").onclick = () => {
 $("discgo").onclick = () => discPost({ start: true });
 $("discreset").onclick = () => discPost({ reset: true });
 $("discoff").onclick = () => discPost({ stop: true });
+$("discnext").onclick = () => discPost({ next: true });
 discLoad();
 setInterval(discLoad, 3000);
 const AN_IDS = ["an_ecarts", "an_trafic", "an_bip", "an_spot", ...AN_SESS.map(x => "an_ch_" + x)];

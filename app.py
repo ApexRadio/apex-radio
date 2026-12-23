@@ -1191,6 +1191,8 @@ def make_handler(state: State):
                 d = state.disc
                 if req.get("start") or req.get("reset"):
                     d.start(reset=bool(req.get("reset")))
+                elif req.get("next"):
+                    d.skip()
                 elif req.get("later"):
                     d.later()
                 elif req.get("stop") or req.get("on") is False:

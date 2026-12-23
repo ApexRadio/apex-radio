@@ -139,7 +139,9 @@ def migrate_choice(choice: dict) -> tuple[str, str] | None:
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 SPEAKER = 0
 SPEED = 0.92  # < 1 = plus rapide
-RADIO_EFFECT = True  # effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio
+# effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio. Coupé par défaut depuis le 23/12
+# (Laurent : « les voix sont beaucoup mieux sans l'effet radio ; si les gens veulent le mettre, ils le cocheront »)
+RADIO_EFFECT = False
 
 
 def spoken(text: str) -> str:

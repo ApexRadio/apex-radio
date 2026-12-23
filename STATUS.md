@@ -45,6 +45,8 @@
 - 🇬🇧 **Crash fixed**: Apex could close suddenly when you pressed the radio button while the engineer was talking. If Apex ever closes by itself again, the log now says where.
 - 🇫🇷 **Conseil setup au garage** : après la course, « qu'est-ce que tu changerais au setup » répond avec l'analyse de tes tours (avant : « monte dans la voiture »).
 - 🇬🇧 **Setup advice in the garage**: after the race, "what would you change on the setup" answers from your laps (it used to say "get in the car").
+- 🇫🇷 **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Coche-le dans ⚙️ Réglages → Effet radio.
+- 🇬🇧 **Radio effect off by default**: voices sound more natural without it. Like it? Tick it in ⚙️ Settings → Radio effect.
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
 
 ## 23/12/2026 (soir)

@@ -131,7 +131,6 @@ _SMOOTH = [
     [r"contact, pas de dégâts\.", "petit contact, mais pas de dégâts."],
     [r"pas compris, répète \?", "je n'ai pas compris, tu peux répéter ?"],
     [r"box, box !", "box, box, tu rentres !"],
-    [r"c'est libre !", "c'est libre, plus personne !"],
     [r"tu es en ([^.,!?]{1,12})\.", r"tu roules en \1 aujourd'hui."],
     # 23/12 : les phrases en style télégraphique deviennent des phrases complètes (Estelle et Paul : 30-45 % de mots
     # mal compris -> 0-20 %, mesuré sans effet radio)
@@ -147,6 +146,12 @@ _SMOOTH = [
     [r"limiteur !", "mets le limiteur !"],
     [r"limiteur, tu vas prendre", "mets le limiteur, tu vas prendre"],
     [r"reste dehors\.", "tu restes en piste."],
+    # spotter (sa voix est celle de l'ingé depuis le 23/12) : « À droite » était compris « À d'où ? » 5 fois sur 6 avec
+    # Paul ; « À ta droite » 6 fois sur 6 (Estelle : 5/6 les deux). « C'est libre ! » seul passe mieux que rallongé.
+    [r"à gauche !", "à ta gauche !"],
+    [r"à droite !", "à ta droite !"],
+    [r"deux à gauche !", "deux sur ta gauche !"],
+    [r"deux à droite !", "deux sur ta droite !"],
 ]
 _ANYWHERE = [(re.compile(r", je réévalue\."), ", je regarde ce que ça donne.")]
 _PLACE = re.compile(r"\b(gagne|perd) une place, P(\d+)\.")

@@ -102,8 +102,22 @@ def test_phrases_completes_pour_pocket():
     assert f("Stands ouverts. Il reste 12 tours.") == "Les stands sont ouverts. Il reste 12 tours."
     assert f("Limiteur !") == "Mets le limiteur !"
     assert f("Limiteur, tu vas prendre une pénalité !") == "Mets le limiteur, tu vas prendre une pénalité !"
+    # spotter : mesuré sur 6 essais par phrase et par voix
+    assert [f(t) for t in ("À gauche !", "À droite !", "Deux à gauche !", "Deux à droite !")] == [
+        "À ta gauche !",
+        "À ta droite !",
+        "Deux sur ta gauche !",
+        "Deux sur ta droite !",
+    ]
     # rien ne change ailleurs
-    for t in ("Jaune devant !", "Le stand est réglé.", "Pneus froids : 34 degrés.", "Tu es P2 : bien joué.".replace("P2", "deuxième")):
+    for t in (
+        "C'est libre !",
+        "Des deux côtés !",
+        "Jaune devant !",
+        "Le stand est réglé.",
+        "Pneus froids : 34 degrés.",
+        "Tu es P2 : bien joué.".replace("P2", "deuxième"),
+    ):
         assert f(t) == t
 
 

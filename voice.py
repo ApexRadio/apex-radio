@@ -700,9 +700,9 @@ class Voice:
             return
         fr = voice_lang() == "fr"
         for t in (
-            ["À gauche !", "À droite !", "Des deux côtés !", "C'est libre !"]
+            ["À gauche !", "À droite !", "Des deux côtés !", "C'est libre !", "Deux à gauche !", "Deux à droite !"]
             if fr
-            else ["Car left!", "Car right!", "Three wide!", "Clear."]
+            else ["Car left!", "Car right!", "Three wide!", "Clear.", "Two cars left!", "Two cars right!"]
         ):
             try:
                 self._wav(t, True)

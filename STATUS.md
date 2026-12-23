@@ -21,6 +21,8 @@
   que tu changerais au setup »), puis débrief, comparer, relais, overlays ; une page déjà ouverte (l'atelier qui s'ouvre
   au damier) ne fait plus attendre. Avec main : plantage du bouton radio corrigé, « bips » prononcé « bip », conseil
   setup au garage ; voix-pocket : le spotter parle avec la voix de l'ingé (plus de Siwis à part, demandé par Laurent).
+- Puis : au garage, « fais-moi le briefing » au lieu de « quelle météo » (pas de réponse au garage) ; nouvelle étape en
+  piste juste après le changement de pneus : « annule le changement de pneus » (montrer qu'Apex sait annuler).
 - Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; nouvel essai de Laurent en vraie course.
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.

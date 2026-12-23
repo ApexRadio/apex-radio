@@ -1,5 +1,7 @@
 """Tuto (mode découverte), version du 22/12 : fenêtre au lancement, course de 5 minutes, rien d'autre que le tuto."""
 
+import re
+
 import i18n
 from decouverte import GAP, GAP_TRACK, GARAGE, TOTAL, TRACK, TRY_WINDOW, WARMUP_GREEN, Decouverte
 from telemetry import Snapshot
@@ -141,7 +143,7 @@ def test_ordres_du_stand_seulement_sur_lmu(tmp_path):
     d.tick(s, now=1)
     t = d.tick(s, now=1 + GAP_TRACK)
     assert "quand est-ce que je rentre" in t and "radio normale" in t  # 30 et 31 sautées hors LMU
-    assert d.info("acevo")["total"] == TOTAL - 2
+    assert d.info("acevo")["total"] == TOTAL - 3  # 30, 33 et 31 : ordres du menu des stands, LMU seulement
     d2 = _d(tmp_path / "b")
     d2.start(now=0)
     d2.shown |= set(GARAGE) | (set(TRACK) - {30, 31})
@@ -319,3 +321,32 @@ def test_page_deja_ouverte_pas_d_attente(tmp_path):
     assert "Atelier setup" in d.tick(_garage(), now=1 + GAP)
     assert d.cur is None  # rien à attendre : la question du setup vient juste après
     assert "changerais au setup" in d.tick(_garage(), now=1 + 2 * GAP)
+
+
+def test_briefing_au_garage(tmp_path):
+    """23/12 au soir : au garage, « quelle météo » n'avait pas encore de réponse -> « fais-moi le briefing »."""
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= {1, 21}
+    d.tick(_garage(), now=1)
+    assert "fais-moi le briefing" in d.tick(_garage(), now=1 + GAP) and d.cur == 2
+    assert d.heard("Fais-moi le briefing.", now=20)[1] and 2 in d.done
+
+
+def test_annuler_juste_apres_le_changement_de_pneus(tmp_path):
+    """23/12 au soir (Laurent) : après « change les pneus », l'étape d'après montre qu'on peut aussi annuler."""
+    assert TRACK.index(33) == TRACK.index(30) + 1
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | (set(TRACK) - {30, 33, 31})
+    s = _track(session="essais")
+    d.tick(s, now=1)
+    assert "deux avant" in d.tick(s, now=1 + GAP_TRACK)
+    assert d.heard("change les deux pneus avant", now=10)[1]
+    t = d.tick(s, now=10 + GAP_TRACK)
+    assert "annule le changement de pneus" in t and d.cur == 33
+    assert d.heard("annule le changement de pneus", now=20)[1] and 33 in d.done
+    import questions
+
+    assert re.search(questions.CANCEL, questions._norm("annule le changement de pneus"))  # la phrase proposée marche
+    assert re.search(questions.CANCEL, questions._norm("cancel the tyre change"))

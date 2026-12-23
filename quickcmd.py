@@ -184,8 +184,20 @@ TUTO = {
         "reprends le tuto",
         "recommence le tuto",
         "qu'est-ce que tu sais faire",
+        # phrases proposées par le tuto (23/12 au soir)
+        "fais-moi le briefing",
+        "annule le changement de pneus",
     ],
-    "en": ["next step", "start the tutorial", "stop the tutorial", "resume the tutorial", "restart the tutorial", "what can you do"],
+    "en": [
+        "next step",
+        "start the tutorial",
+        "stop the tutorial",
+        "resume the tutorial",
+        "restart the tutorial",
+        "what can you do",
+        "give me the briefing",
+        "cancel the tyre change",
+    ],
 }
 
 MIN_CONF = 0.92  # confiance mini de chaque mot

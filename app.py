@@ -364,6 +364,18 @@ def loop(state: State, demo: bool) -> None:
             )
         return None
 
+    def setup_after() -> str | None:
+        """Au garage, après la séance : « qu'est-ce que tu changerais au setup » (23/12, tuto : la réponse était
+        « je n'ai pas encore de données »). Même conseil qu'au drapeau à damier ; l'atelier s'ouvre comme à ce moment-là."""
+        sn = state.snap
+        lmu = sn is not None and getattr(sn, "game", "lmu") == "lmu"
+        msg = (setup_summary(sn) if lmu and sn.track else None) or state.beh.end_of_session()
+        if msg and lmu:
+            session_end["prompt"] += 1
+        return msg
+
+    questions.SETUP_AFTER = setup_after
+
     def apply_now() -> bool:
         """Ordre du pilote pour le prochain arrêt : on règle le menu des stands tout de suite (sans attendre l'approche
         de l'arrêt), sans marquer l'arrêt comme préparé : la préparation automatique pourra encore ajuster l'essence."""
@@ -496,7 +508,7 @@ def loop(state: State, demo: bool) -> None:
     inc = Incidents(beh)
     inc.say = lambda key, text, urgent=False: eng.say(key, text, urgent=urgent, elapsed=state.snap.elapsed)
     state.voice.volume = float(state.radio.cfg.get("volume", 1.3))
-    voices.RADIO_EFFECT = bool(state.radio.cfg.get("radio_fx", True))  # effet radio (réglable)
+    voices.RADIO_EFFECT = bool(state.radio.cfg.get("radio_fx", False))  # effet radio (réglable, coupé par défaut)
     state.voice.out_name = state.radio.cfg.get("out_name")
     if demo:
         demo_dir = make_demo_setups()
@@ -691,8 +703,6 @@ def loop(state: State, demo: bool) -> None:
                 "tone": state.radio.cfg.get("tone", "radio"),
                 "driver_name": state.radio.cfg.get("driver_name", ""),
                 "ptt_mode": state.radio.cfg.get("ptt_mode", "hold"),
-                "asr": state.radio.cfg.get("asr", "fast"),
-                "asr_loading": bool(getattr(state.radio, "asr_loading", False)),
                 "lmu_mode": state.radio.cfg.get("lmu_mode", "ask"),
                 "autolaunch_lmu": bool(state.radio.cfg.get("autolaunch_lmu")),
                 "game": state.radio.cfg.get("game", "lmu"),
@@ -1135,9 +1145,6 @@ def make_handler(state: State):
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.cfg["autolaunch_lmu"] = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
                 save_config(state.radio.cfg)
-            elif self.path == "/api/asr":
-                n = int(self.headers.get("Content-Length") or 0)
-                state.radio.set_asr(json.loads(self.rfile.read(n) or b"{}").get("mode", "fast"))
             elif self.path == "/api/pttmode":
                 n = int(self.headers.get("Content-Length") or 0)
                 m = json.loads(self.rfile.read(n) or b"{}").get("mode", "hold")
@@ -2091,6 +2098,12 @@ def main() -> None:
     log = open(LOCAL / "journal.txt", "w", encoding="utf-8")
     sys.stdout = _Tee(sys.stdout, log)
     sys.stderr = _Tee(sys.stderr, log)
+    try:  # 23/12 : si Apex se ferme d'un coup (plantage dans une bibliothèque), ce que faisait chaque fil va au journal
+        import faulthandler
+
+        faulthandler.enable(file=log, all_threads=True)
+    except Exception:
+        pass
     print(f"Python {sys.version.split()[0]} · {sys.platform}")
     # (1.2.10 mettait Apex en priorité « inférieure à la normale » : quand le jeu occupe le processeur, la lecture
     # rapide (spotter, analyse du setup) n'était plus assez souvent lue. On reste en priorité normale.)

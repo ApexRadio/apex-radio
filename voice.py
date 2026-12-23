@@ -119,7 +119,9 @@ def catalog(lang: str | None = None) -> list[dict]:
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 SPEAKER = 0
 SPEED = 0.92  # < 1 = plus rapide
-RADIO_EFFECT = True  # effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio
+# effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio. Coupé par défaut depuis le 23/12
+# (Laurent : « les voix sont beaucoup mieux sans l'effet radio ; si les gens veulent le mettre, ils le cocheront »)
+RADIO_EFFECT = False
 
 
 def spoken(text: str) -> str:
@@ -159,6 +161,8 @@ _FEM = {"place", "seconde", "minute", "pénalité", "voiture", "fois", "position
 _WORDS = ("tour", "seconde", "minute", "litre", "arrêt", "place", "pénalité", "degré", "dixième", "voiture", "position")
 _PL_RE = re.compile(r"(?<![\d,.])(\d+(?:[.,]\d+)?)\s(" + "|".join(_WORDS) + r")s?\b")
 _SPELL = [
+    # 23/12 (tuto) : « des bips » était lu « bipse » ; au pluriel, le s ne se prononce pas
+    (re.compile(r"\b(b)ips\b", re.I), r"\1ip"),
     (re.compile(r"\bsetups\b", re.I), "sétups"),
     (re.compile(r"\bsetup\b", re.I), "sétup"),
     # lettres seules : écrites comme on les dit (un « é » seul était lu « e accent aigu », « E » seul disparaissait)
@@ -355,6 +359,59 @@ def beep_pcm(side: str, sr: int = 44100, vol: float = 0.35):
     return np.stack([left, right], axis=1)
 
 
+# 23/12 : Apex se fermait d'un coup, sans message, quand le pilote appuyait sur le bouton radio pendant que l'ingé
+# parlait : le bip du micro (sd.play) fermait le flux de la voix au moment où la voix l'arrêtait elle-même (sd.stop),
+# deux fils sur le même flux PortAudio. Maintenant chaque son a son propre flux, et deux fils n'ouvrent, ne démarrent,
+# n'arrêtent ou ne ferment jamais un flux en même temps.
+PA_LOCK = threading.RLock()
+
+
+def play_stream(x, rate: int, dev=None, stop=None, latency="high") -> bool:
+    """Joue x (float32, mono ou stéréo) sur la sortie dev (None = sortie par défaut), dans un flux à lui.
+    stop() renvoie True : on coupe tout de suite. Renvoie False si le son a été coupé."""
+    import time as _t
+
+    import numpy as np
+    import sounddevice as sd
+
+    x = np.ascontiguousarray(x, dtype="float32")
+    if x.ndim == 1:
+        x = x[:, None]
+    pos, done = [0], threading.Event()
+
+    def cb(outdata, frames, t, status):
+        i = pos[0]
+        chunk = x[i : i + frames]
+        outdata[: len(chunk)] = chunk
+        if len(chunk) < frames:
+            outdata[len(chunk) :] = 0
+            raise sd.CallbackStop
+        pos[0] = i + frames
+
+    with PA_LOCK:
+        st = sd.OutputStream(
+            samplerate=rate, channels=x.shape[1], dtype="float32", device=dev, latency=latency, callback=cb, finished_callback=done.set
+        )
+        st.start()
+    cut = False
+    try:
+        end = _t.monotonic() + len(x) / float(rate) + 3.0  # sécurité : jamais bloqué si la sortie ne répond plus
+        while not done.wait(0.02):
+            if stop is not None and stop():
+                cut = True
+                break
+            if _t.monotonic() > end:
+                break
+    finally:
+        with PA_LOCK:
+            try:
+                if not done.is_set():
+                    st.abort()
+            finally:
+                st.close()
+    return not cut
+
+
 def output_index(name: str | None):
     """Numéro sounddevice de la sortie choisie (par son nom, car les numéros changent quand on branche un casque).
     None = sortie par défaut de Windows, ou sortie débranchée."""
@@ -512,13 +569,10 @@ class Voice:
     def _beep(self, side: str) -> None:
         try:
             import numpy as np
-            import sounddevice as sd
 
             sr = 44100
             data = beep_pcm(side, sr, min(1.0, 0.35 * self.volume))
-            dev = output_index(self.out_name)
-            with sd.OutputStream(samplerate=sr, channels=2, dtype="float32", device=dev) as st:
-                st.write(np.ascontiguousarray(data))
+            play_stream(np.ascontiguousarray(data), sr, output_index(self.out_name), latency="low")
         except Exception as e:
             print(f"  [bip spotter] {e!r}")
 
@@ -640,25 +694,20 @@ class Voice:
     def _play_device(self, wav: bytes, dev: int):
         """Lecture sur une sortie précise (casque…). Renvoie None si ça échoue : on repasse par la sortie par défaut."""
         try:
-            import time as _t
             import numpy as np
-            import sounddevice as sd
 
             with wave.open(io.BytesIO(wav)) as w:
                 rate = w.getframerate() or 22050
                 x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype("float32") / 32768.0
             # 23/12 : « elle s'arrête, elle reprend » quand le PC est chargé (jeu + reconnaissance) : la voix a plus de
             # marge de lecture ; le spotter, lui, garde la lecture la plus rapide
-            sd.play(x, rate, device=dev, latency="low" if getattr(self, "_busy", None) == "spot" else "high")
-            end = _t.monotonic() + len(x) / float(rate) + 0.3
-            while _t.monotonic() < end:
-                if self._hush.wait(0.02):
-                    sd.stop()
-                    print("  [radio] coupée par le pilote")
-                    break
-                if self._cut.is_set():
-                    sd.stop()
-                    return False
+            lat = "low" if getattr(self, "_busy", None) == "spot" else "high"
+            play_stream(x, rate, dev, stop=lambda: self._hush.is_set() or self._cut.is_set(), latency=lat)
+            if self._hush.is_set():
+                print("  [radio] coupée par le pilote")
+                return True
+            if self._cut.is_set():
+                return False
             return True
         except Exception as e:
             print(f"  [voix] sortie choisie impossible ({e!r}) : sortie par défaut de Windows")

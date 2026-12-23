@@ -2,6 +2,17 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## Pour le CHANGELOG de la prochaine version (le CI exige que le 1er titre soit la VERSION : à poser au moment de la publier)
+- 🇫🇷 **Voix** : Estelle et Paul parlent dès le démarrage (il fallait passer une fois par Siwis).
+- 🇬🇧 **Voice**: Estelle and Paul speak right from startup.
+- 🇫🇷 **Raccourci volant** : cacher / montrer tous les overlays d'un bouton.
+- 🇬🇧 **Wheel shortcut**: hide / show all overlays with one button.
+- 🇫🇷 **« Tout est chaud »** seulement quand les pneus et les freins le sont vraiment.
+- 🇬🇧 **"Everything's warm"** only when tyres and brakes really are.
+- 🇫🇷 **Cartes** : plus de faux virages sur les cartes enregistrées bruitées (Brands Hatch Indy sur AC EVO).
+- 🇬🇧 **Maps**: no more false corners on noisy recorded maps.
+- (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
+
 ## 22/12/2026
 - « Tout est chaud » seulement quand pneus (idéal − 12 °C) et freins avant (moitié du seuil, maintenant) le sont vraiment (bb3677a, installé).
 - Raccourci volant « cacher / montrer les overlays » (f691a9d, installé).

@@ -122,7 +122,7 @@ def test_commandes_du_tuto(tmp_path):
 
 def test_pages(tmp_path):
     d = _d(tmp_path)
-    d.page("debrief")
+    d.page("debrief", now=250)
     assert 15 in d.done and d.info()["done"] == 1 and d.info()["total"] == TOTAL
 
 
@@ -161,7 +161,7 @@ def test_silence_puis_reparle_et_pages_a_ouvrir(tmp_path):
     d.shown |= set(TRACK) | {4}
     t = d.tick(_garage(), now=200)
     assert "Ouvre la page Débrief" in t and "tableau de bord" in d.info()["hint"]
-    d.page("debrief")
+    d.page("debrief", now=250)
     assert d.cur is None and d._lead
     t = d.tick(_garage(), now=300)
     assert t.split(" ")[0] in ("Parfait,", "Nickel", "Exactement.", "Voilà,") and "Comparer" in t
@@ -175,7 +175,7 @@ def test_reglages_a_ouvrir_et_texte_affiche(tmp_path):
     assert d.info()["text"] == ""  # rien d'annoncé encore : pas de phrase sur l'écran
     assert "roue dentée" in d.tick(_garage(), now=1 + GAP)
     assert "tableau de bord" in d.info()["hint"] and "Réglages" in d.info()["text"]
-    d.page("reglages")
+    d.page("reglages", now=150)
     assert d.cur is None
     assert d.tick(_garage(), now=200).startswith(("Parfait", "Nickel", "Exactement", "Voilà"))
 

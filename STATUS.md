@@ -15,6 +15,8 @@
 ## Pour le CHANGELOG de la prochaine version (le CI exige que le 1er titre soit la VERSION : à poser au moment de la publier)
 - 🇫🇷 **Voix** : Estelle et Paul parlent dès le démarrage (il fallait passer une fois par Siwis).
 - 🇬🇧 **Voice**: Estelle and Paul speak right from startup.
+- 🇫🇷 **Overlay delta** : comparé au meilleur tour de la séance (comme la ligne MEILLEUR) ; au choix, à ton record (Réglages → Overlays).
+- 🇬🇧 **Delta overlay**: compared with the session best (like the BEST line); or with your record (Settings → Overlays).
 - 🇫🇷 **Raccourci volant** : cacher / montrer tous les overlays d'un bouton.
 - 🇬🇧 **Wheel shortcut**: hide / show all overlays with one button.
 - 🇫🇷 **« Tout est chaud »** seulement quand les pneus et les freins le sont vraiment.

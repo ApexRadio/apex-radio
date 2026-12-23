@@ -471,7 +471,7 @@ def loop(state: State, demo: bool) -> None:
     inc = Incidents(beh)
     inc.say = lambda key, text, urgent=False: eng.say(key, text, urgent=urgent, elapsed=state.snap.elapsed)
     state.voice.volume = float(state.radio.cfg.get("volume", 1.3))
-    voices.RADIO_EFFECT = bool(state.radio.cfg.get("radio_fx", True))  # effet radio (réglable)
+    voices.RADIO_EFFECT = bool(state.radio.cfg.get("radio_fx", False))  # effet radio (réglable, coupé par défaut)
     state.voice.out_name = state.radio.cfg.get("out_name")
     if demo:
         demo_dir = make_demo_setups()

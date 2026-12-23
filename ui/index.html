@@ -520,15 +520,20 @@
 <div id="set" hidden>
   <div class="wsbox setbox">
     <div class="row" style="align-items:center"><div class="logo" style="font-size:20px" data-en="SETTINGS">RÉGLAGES</div><button id="setclose" aria-label="Fermer">✕</button></div>
-    <section class="setsec"><h2>🎙️ <span data-en="Engineer">Ingénieur</span></h2>
-      <div class="setrow"><span data-en="Engineer's voice">Voix de l'ingénieur</span><div class="setctl"><select id="vchoice" aria-label="Voix" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+    <section class="setsec"><h2>🔊 <span data-en="Sound &amp; mic">Son et micro</span></h2>
+      <div class="setrow"><span data-en="Engineer's voice">Voix de l'ingénieur</span><div class="setctl"><select id="vchoice" aria-label="Voix" style="max-width:none;border:0;padding:2px 4px"></select><button id="vtest" class="pill" style="min-height:30px;padding:4px 10px" title="Tester la voix" data-en-title="Test the voice" data-en="Test">Tester</button></div></div>
       <div class="setrow"><label for="vfx" data-en="Radio effect (filtered sound, mic click)">Effet radio (son filtré, clic du micro)</label><div class="setctl"><input type="checkbox" id="vfx"></div></div>
       <div class="setrow"><span data-en="Volume">Volume</span><div class="setctl"><input type="range" id="vol" min="0.1" max="1.6" step="0.1" aria-label="Volume de la radio" style="width:90px;padding:0"></div></div>
       <div class="setrow" style="align-items:center"><span data-en="Sound output">Sortie du son</span><select id="outdev" aria-label="Sortie du son"></select></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Where you hear the engineer. Pick your headset if your Discord friends can hear him.">Où tu entends l'ingé. Choisis ton casque si tes amis sur Discord l'entendent.</div>
       <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
+      <div class="setrow"><span data-en="Voice recognition">Reconnaissance vocale</span><div class="setctl"><select id="asr" aria-label="Reconnaissance vocale" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="sub" id="asrnote" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).">Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).</div>
+    </section>
+    <section class="setsec"><h2>🎙️ <span data-en="Engineer">Ingénieur</span></h2>
       <div class="setrow"><span data-en="How much he talks">Ce qu'il dit de lui-même</span><div class="setctl"><select id="talk" aria-label="Ce qu'il dit de lui-même" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" id="talknote"></div>
+      <div class="setrow"><span data-en="Radio tone">Ton de la radio</span><div class="setctl"><select id="tone" aria-label="Ton de la radio" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="setrow"><span data-en="Driving coach">Coach de pilotage</span><div class="setctl"><select id="coachsel" aria-label="Coach" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Corner-by-corner tips (braking, entry, exit) and the time lost compared to your best lap.">Conseils virage par virage (freinage, entrée, sortie) et temps perdu par rapport à ton meilleur tour.</div>
       <div class="setrow"><span data-en="Your first name">Ton prénom</span><div class="setctl"><input id="drvname" maxlength="24" placeholder="ex. Laurent" data-en-placeholder="e.g. Laurent" aria-label="Ton prénom" style="max-width:160px"></div></div>
@@ -542,18 +547,17 @@
         <label><input type="checkbox" id="an_ch_course"> <span data-en="Race">Course</span></label></div></div>
           <div class="setrow"><span data-en="Gaps ahead / behind (race)">Écarts devant / derrière (course)</span><div class="setctl"><select id="an_ecarts" aria-label="Écarts" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
           <div class="setrow"><label for="an_trafic" data-en="Slower cars ahead (multiclass)">Voitures plus lentes devant (multiclasse)</label><div class="setctl"><input type="checkbox" id="an_trafic"></div></div>
-          <div class="setrow"><span data-en="Tutorial (5 minutes: the engineer shows you everything he can do)">Tuto (5 minutes : l'ingé te montre tout ce qu'il sait faire)</span><div class="setctl" style="gap:6px"><button id="discgo" class="pill" data-en="Start the tutorial">Lancer le tuto</button><button id="discreset" class="pill" data-en="From the start">Depuis le début</button></div></div>
-          <div class="setrow"><label for="an_bip" data-en="Beep when I press the radio button">Bip quand j'appuie sur le bouton radio</label><div class="setctl"><input type="checkbox" id="an_bip"></div></div>
           <div class="setrow"><label for="an_spot" data-en="Spotter: voice or beeps (in the ear on the car's side)">Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)</label><div class="setctl"><select id="an_spot"><option value="voix" data-en="Voice">La voix</option><option value="bips" data-en="Beeps">Des bips</option></select> <button id="an_spot_test" class="pill" data-en="Listen">Écouter</button></div></div>
           <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only what the engineer says on his own. If you ask (&quot;what's my gap?&quot;, &quot;my sectors?&quot;), he always answers.">Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.</div>
         </div>
       </details>
-      <div hidden><div class="setrow"><span data-en="Test">Tester</span><div class="setctl"><button id="vtest" title="Tester la voix" data-en-title="Test the voice" data-en="Voice test">Test voix</button></div></div><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
+      <div hidden><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
     </section>
     <section class="setsec"><h2>🎮 <span data-en="Wheel &amp; game">Volant et jeu</span></h2>
       <div class="setrow"><span data-en="Radio button">Bouton radio</span><div class="setctl"><span id="pttbtn2" style="color:var(--accent)">–</span></div></div>
       <button class="act" id="learn" data-en="CHOOSE THE RADIO BUTTON">CHOISIR LE BOUTON RADIO</button>
       <div class="setrow"><span data-en="Button use">Utilisation du bouton</span><div class="setctl"><select id="pttmode" aria-label="Bouton radio" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="setrow"><label for="an_bip" data-en="Beep when I press the radio button">Bip quand j'appuie sur le bouton radio</label><div class="setctl"><input type="checkbox" id="an_bip"></div></div>
       <details id="shortcuts" style="font-size:13px">
             <summary style="cursor:pointer;color:var(--muted)" data-en="Shortcuts (wheel / keyboard)">Raccourcis (volant / clavier)</summary>
             <div id="sclist" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
@@ -563,9 +567,9 @@
       <div class="setrow"><label for="autolmu" data-en="Launch my game when Apex opens">Lancer mon jeu à l'ouverture d'Apex</label><div class="setctl"><input type="checkbox" id="autolmu"></div></div>
       <div class="setrow" id="lmumoderow"><span data-en="Launch mode">Mode de lancement</span><div class="setctl"><select id="lmumode" aria-label="Mode de lancement" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
     </section>
-    <section class="setsec"><h2>🎨 <span data-en="Look">Apparence</span></h2>
-      <div class="setrow"><span data-en="Colour">Couleur</span><div class="setctl"><select id="accent" aria-label="Couleur" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+    <section class="setsec"><h2>🎨 <span data-en="Language &amp; look">Langue et apparence</span></h2>
       <div class="setrow"><span data-en="Language">Langue</span><div class="setctl"><select id="lang" title="Langue / Language" aria-label="Langue / Language" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="setrow"><span data-en="Colour">Couleur</span><div class="setctl"><select id="accent" aria-label="Couleur" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="To hide a card of the dashboard, hover it and click its ✕. The − / + under the track map change its size.">Pour masquer une case du tableau de bord, passe la souris dessus et clique sur sa croix ✕. Les boutons − / + sous le circuit changent sa taille.</div>
       <div hidden><div class="setrow"><span data-en="Track map size">Taille du circuit</span><div class="setctl"><select id="lay_map" aria-label="Taille du circuit" style="max-width:none;border:0;padding:2px 4px"><option value="s" data-en="Small">Petite</option><option value="n" data-en="Normal">Normale</option><option value="l" data-en="Large">Grande</option><option value="xl" data-en="Extra large">Très grande</option></select></div></div>
 <div class="setrow"><span data-en="Show the track map">Afficher le circuit</span><div class="setctl"><input type="checkbox" id="lay_mapon" checked></div></div>
@@ -610,9 +614,6 @@
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="setrow"><span data-en="Pit menu (LMU)">Menu des stands (LMU)</span><div class="setctl"><select id="pitmode" aria-label="Menu des stands" style="max-width:none;border:0;padding:2px 4px"><option value="auto" data-en="Auto">Auto</option><option value="demande" data-en="On request">À la demande</option><option value="off" data-en="Off">Off</option></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Auto: Apex sets fuel / energy, tyres and repairs in the LMU pit menu about a lap before your stop. On request: only when you say &quot;prepare the stop&quot;.">Auto : Apex règle l'essence / l'énergie, les pneus et les réparations dans le menu des stands de LMU environ un tour avant ton arrêt. À la demande : seulement quand tu dis « prépare l'arrêt ».</div>
-      <div class="setrow"><span data-en="Radio tone">Ton de la radio</span><div class="setctl"><select id="tone" aria-label="Ton de la radio" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-      <div class="setrow"><span data-en="Voice recognition">Reconnaissance vocale</span><div class="setctl"><select id="asr" aria-label="Reconnaissance vocale" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-      <div class="sub" id="asrnote" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Precise: understands you better, but answers ~2× slower (1.5 GB download the first time).">Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).</div>
       <h3 style="margin:8px 0 0;font-size:14px">💬 <span data-en="Discord (team)">Discord (équipe)</span></h3>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Optional. Paste the webhook of your TEAM channel: Apex will post your lap times, setups and race debriefs there by itself. The link stays on this PC. For the public Apex Radio server, the share buttons copy the message and open Discord.">Facultatif. Colle le webhook du salon de TON ÉQUIPE : Apex y postera tout seul tes chronos, setups et débriefs de course. Le lien reste sur ce PC. Pour le serveur public Apex Radio, les boutons de partage copient le message et ouvrent Discord.</div>
       <div class="setrow"><input id="hook" type="password" autocomplete="off" spellcheck="false" style="flex:1;min-width:0" placeholder="https://discord.com/api/webhooks/…" aria-label="Webhook Discord"></div>
@@ -626,6 +627,7 @@
       </div></details>
     </section>
     <section class="setsec"><h2>🧰 <span data-en="Help">Aide</span></h2>
+      <div class="setrow"><span data-en="Tutorial (5 minutes: the engineer shows you everything he can do)">Tuto (5 minutes : l'ingé te montre tout ce qu'il sait faire)</span><div class="setctl" style="gap:6px"><button id="discgo" class="pill" data-en="Start the tutorial">Lancer le tuto</button><button id="discreset" class="pill" data-en="From the start">Depuis le début</button></div></div>
       <div class="setrow"><span data-en="Installed version">Version installée</span><div class="setctl"><b id="vernow">–</b></div></div>
       <div id="verstore" class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" hidden data-en="Microsoft Store version: updates are installed by the Store.">Version Microsoft Store : les mises à jour sont installées par le Store.</div>
       <div id="vergit" class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="A problem since the last update? Download the previous version and install it over this one: your settings, records and setups are kept.">Un problème depuis la dernière mise à jour ? Télécharge la version précédente et installe-la par-dessus : tes réglages, records et setups sont gardés.</div>

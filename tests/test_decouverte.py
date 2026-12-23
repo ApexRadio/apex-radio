@@ -117,3 +117,21 @@ def test_pages(tmp_path):
     d = _d(tmp_path)
     d.page("debrief")
     assert 15 in d.done and d.info()["done"] == 1 and d.info()["total"] == TOTAL
+
+
+def test_ordres_du_stand_seulement_sur_lmu(tmp_path):
+    d = _d(tmp_path)
+    d.start(now=0)
+    d.shown |= set(GARAGE) | (set(TRACK) - {14, 30, 31})
+    s = _track(session="essais")
+    s.game = "acevo"
+    d.tick(s, now=1)
+    t = d.tick(s, now=1 + GAP_TRACK)
+    assert "quand est-ce que je rentre" in t and "radio normale" in t  # 30 et 31 sautées hors LMU
+    assert d.info("acevo")["total"] == TOTAL - 2
+    d2 = _d(tmp_path / "b")
+    d2.start(now=0)
+    d2.shown |= set(GARAGE) | (set(TRACK) - {30, 31})
+    s.game = "lmu"
+    d2.tick(s, now=1)
+    assert "deux avant" in d2.tick(s, now=1 + GAP_TRACK)

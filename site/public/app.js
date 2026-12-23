@@ -94,7 +94,11 @@ export function parametres() {
 export function garderParametres(p) {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(p)) if (v) q.set(k, v);
-  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  try {
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  } catch {
+    /* adresse non modifiable (page dans un cadre) : sans gravité */
+  }
 }
 
 // ------------------------------------------------------------------ au chargement de chaque page

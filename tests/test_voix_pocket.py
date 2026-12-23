@@ -57,6 +57,70 @@ def test_phrases_courtes_rallongees_pour_pocket():
     assert [pocket.ordinal_fr(n) for n in (1, 5, 9, 21)] == ["premier", "cinquième", "neuvième", "vingt-et-unième"]
 
 
+def test_phrases_completes_pour_pocket():
+    """23/12 : le style télégraphique (« Stand réglé : … », « tu es P8 ») était souvent mal prononcé par Estelle et Paul."""
+    import pocket
+
+    f = pocket.smooth_fr
+    assert f("Attention, pneus froids et freins froids. Doucement au premier freinage.") == (
+        "Attention, les pneus et les freins sont froids. Doucement au premier freinage."
+    )
+    assert f("Attention, freins froids. Freine plus tôt les premiers virages.") == (
+        "Attention, les freins sont froids. Freine plus tôt dans les premiers virages."
+    )
+    assert f("Attention, pneus froids. Fais-les monter en température avant d'attaquer.").startswith("Attention, les pneus sont froids.")
+    assert (
+        f("Tour invalidé au virage 12. Attention aux limites de piste.")
+        == "Ton tour est invalidé au virage 12. Attention aux limites de piste."
+    )
+    assert f("Tour invalidé, attention aux limites de piste.") == "Ton tour est invalidé, attention aux limites de piste."
+    assert f("Stand réglé : réservoir à 53 litres, 4 pneus neufs.") == "Le stand est réglé : réservoir à 53 litres, 4 pneus neufs."
+    assert (
+        f("Setup course mis à jour, version 8. Recharge-le au garage.")
+        == "Le setup course est mis à jour, version 8. Recharge-le au garage."
+    )
+    # positions : en toutes lettres
+    assert f("Premier tour bouclé, tu es P10.") == "Premier tour bouclé, tu es dixième."
+    assert f("Une place de plus, tu es P8. Bien joué !") == "Une place de plus, tu es huitième. Bien joué !"
+    assert f("Le leader, Mateos, est aux stands. Tu es P3.") == "Le leader, Mateos, est aux stands. Tu es troisième."
+    assert f("Mateos est maintenant P1.") == "Mateos est maintenant en tête."
+    assert f("Tu es P1 dans ta catégorie.") == "Tu es en tête de ta catégorie."
+    assert f("Personne gagne une place, P1.") == "Personne gagne une place, il est en tête."
+    assert (
+        f("Mode équipier : c'est Paul qui roule, P7 dans sa catégorie.")
+        == "Mode équipier : c'est Paul qui roule, septième dans sa catégorie."
+    )
+    assert f("P5 Hessdoerfer arrive pour te prendre un tour, 5 secondes derrière.") == (
+        "Le cinquième, Hessdoerfer, arrive pour te prendre un tour, 5 secondes derrière."
+    )
+    assert (
+        f("P5 arrive pour te prendre un tour, 5 secondes derrière.") == "Le cinquième arrive pour te prendre un tour, 5 secondes derrière."
+    )
+    assert f("P3, tu es sur le podium, garde la tête froide !") == "Troisième, tu es sur le podium, garde la tête froide !"
+    assert f("TC Cut passé sur 3, je réévalue.") == "TC Cut passé sur 3, je regarde ce que ça donne."
+    assert f("Tes pneus ont 12 tours. Reste dehors.") == "Tes pneus ont 12 tours. Tu restes en piste."
+    assert f("Stands ouverts. Il reste 12 tours.") == "Les stands sont ouverts. Il reste 12 tours."
+    assert f("Limiteur !") == "Mets le limiteur !"
+    assert f("Limiteur, tu vas prendre une pénalité !") == "Mets le limiteur, tu vas prendre une pénalité !"
+    # spotter : mesuré sur 6 essais par phrase et par voix
+    assert [f(t) for t in ("À gauche !", "À droite !", "Deux à gauche !", "Deux à droite !")] == [
+        "À ta gauche !",
+        "À ta droite !",
+        "Deux sur ta gauche !",
+        "Deux sur ta droite !",
+    ]
+    # rien ne change ailleurs
+    for t in (
+        "C'est libre !",
+        "Des deux côtés !",
+        "Jaune devant !",
+        "Le stand est réglé.",
+        "Pneus froids : 34 degrés.",
+        "Tu es P2 : bien joué.".replace("P2", "deuxième"),
+    ):
+        assert f(t) == t
+
+
 def test_pseudo_en_capitales_lu_pas_epele():
     import pocket
 
@@ -79,3 +143,30 @@ def test_spotter_avec_la_voix_de_l_inge(tmp_path, monkeypatch):
     assert v._wav("Box, box !", False) == b"p"
     assert used == ["pocket", "pocket"]
     assert not hasattr(v, "_spot_voice")
+
+
+def test_phrases_completes_bien_envoyees_a_pocket(monkeypatch):
+    """23/12 : smooth_fr passait après spoken() (« ! » -> « . », « P10 » -> « P 10 ») : les règles avec « ! » ou une
+    position ne servaient jamais. On vérifie le texte vraiment envoyé à la voix."""
+    import voice
+
+    v = voice.Voice.__new__(voice.Voice)
+    v._spot_cache, v.volume, v.loaded = {}, 1.0, ("fr", "estelle")
+    monkeypatch.setattr(voice, "voice_lang", lambda: "fr")
+    monkeypatch.setattr(voice, "RADIO_EFFECT", False)
+    sent = []
+
+    class FakePocket:
+        def synth(self, text):
+            import numpy as np
+
+            sent.append(text)
+            return np.zeros(10, np.int16)
+
+    v._pocket = FakePocket()
+    v._wav("Premier tour bouclé, tu es P10.", False)
+    v._wav("Box, box !", False)
+    v._wav("Stand réglé : réservoir à 53 litres.", False)
+    assert "dixième" in sent[0] and "P 10" not in sent[0] and "P10" not in sent[0]
+    assert "tu rentres" in sent[1]
+    assert sent[2].startswith("Le stand est réglé")

@@ -63,7 +63,8 @@ INTENTS = {
     1: r"radio check|radio chec|r2 ?tech|radio tech|tu m'entends|m'entends tu|can you hear|hear me",
     2: r"meteo|pluie|pleuv|weather|\brain\b",
     3: r"^\W*silence\b|tais.?toi|^\W*quiet\b",
-    32: r"repar(le|lent|ler)|parle a nouveau|reveille|talk again|wake up",
+    # 23/12 : « reparle » compris « Répare-le » par la reconnaissance
+    32: r"repar(le|lent|ler)|^\W*repare?s?[\s-]?les?\W*$|parle a nouveau|reveille|talk again|wake up",
     5: r"essence|carburant|\bfuel\b|\bconso",
     6: r"pneu|\btyre|\btire",
     8: r"perds? du temps|ou je perds|secteur|losing time|where am i (slow|losing)|sector",
@@ -242,8 +243,8 @@ STEPS = {
     22: (
         "garage",
         lambda: L(
-            "Dans les Réglages, tu choisis aussi combien je parle, discret, normal ou motivant, et des bips pour le spotter.",
-            "In Settings you also choose how much I talk, quiet, normal or motivating, and beeps for the spotter.",
+            "Dans les Réglages, tu choisis aussi comment je parle, discret, normal ou motivant, et des bips pour le spotter.",
+            "In Settings you also choose how I talk, quiet, normal or motivating, and beeps for the spotter.",
         ),
         False,
     ),
@@ -321,6 +322,14 @@ def _text(n: int, game: str = "lmu") -> str:
     return STEPS[n][1]()
 
 
+def _go_race() -> str:
+    """23/12 : dit à la fin du garage, plus dans l'accueil (lancé tout de suite, la course arrivait trop tôt)."""
+    return L(
+        "Maintenant, lance un week-end de course avec une course de 5 minutes, et prends la piste.",
+        "Now start a race weekend with a 5-minute race, and go on track.",
+    )
+
+
 class Decouverte:
     def __init__(self, path: Path | None = None, new_install: bool = False) -> None:
         if path is None:
@@ -348,6 +357,7 @@ class Decouverte:
         self._force = False  # « étape suivante » sans étape en attente : la suivante vient tout de suite, où qu'on soit
         self._here_said = False  # « on termine les dernières étapes ici » (étapes de piste finies au garage) : dit une fois
         self._late = False  # étapes de piste faites après la course (pour l'indice du tableau de bord)
+        self._start_t = -1e9  # dernier lancement (pour ne pas redire l'accueil)
         self._praise = 0
         self._lead = ""
         self.wake = False
@@ -451,6 +461,9 @@ class Decouverte:
     def start(self, reset: bool = False, now: float | None = None) -> None:
         """Lance le tuto (fenêtre du lancement, bouton des Réglages, « lance le tuto »)."""
         now = time.monotonic() if now is None else now
+        if self.on and now - self._start_t < 15 and not (reset and self.shown):
+            return  # 23/12 : deux demandes à la suite (double clic…) : l'accueil était dit deux fois
+        self._start_t = now
         if reset or self._next_n() is None:
             self.done, self.shown = set(), set()
         self.on, self.offer, self.intro, self.cur = True, "done", True, None
@@ -556,17 +569,20 @@ class Decouverte:
             n = self._next_n(game)
             if n is None or n == 1:
                 return L(
-                    "C'est parti pour le tuto, il dure 5 minutes. Lance un week-end de course avec une course de 5 minutes. "
+                    "C'est parti pour le tuto, il dure 5 minutes. On commence ici, au garage : je te dirai quand lancer la course. "
                     "Pendant le tuto, je ne te parle que de lui. Pour voir chaque étape par-dessus le jeu, mets le jeu "
                     "en mode fenêtré sans bordure ; sinon, elles sont sur le tableau de bord d'Apex.",
-                    "Here we go, the tutorial takes 5 minutes. Start a race weekend with a 5-minute race. "
+                    "Here we go, the tutorial takes 5 minutes. We start here, in the garage: I'll tell you when to start the race. "
                     "During the tutorial, that's all I'll talk about. To see each step on top of the game, set the game "
                     "to borderless windowed mode; otherwise, they're on the Apex dashboard.",
                 )
-            return L(
+            text = L(
                 f"On reprend le tuto à l'étape {self._order(game).index(n) + 1}. Pendant le tuto, je ne te parle que de lui.",
                 f"Back to the tutorial, step {self._order(game).index(n) + 1}. During the tutorial, that's all I'll talk about.",
             )
+            if n in TRACK and not getattr(s, "on_track", False):
+                text += " " + _go_race()
+            return text
         if not getattr(s, "connected", False):
             return None
         race = getattr(s, "session", "") == "course"
@@ -640,6 +656,8 @@ class Decouverte:
             self.done.add(n)
         text = getattr(self, "_lead", "") + here + _text(n, game)
         self._lead = ""
+        if n in GARAGE and self._next_n(game) in TRACK and not s.on_track:  # dernière étape du garage
+            text += " " + _go_race()
         if n in TRACK and self._next_n(game) not in TRACK:  # dernière étape de piste
             if not (late or force):
                 text += " " + L(

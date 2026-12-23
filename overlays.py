@@ -54,7 +54,8 @@ DEFAULT = {
     "radar_range": 30,  # m : distance de vue
     "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
     "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
-    "radar_colors": "cls",  # « cls » : couleur de la catégorie ; « danger » : gris, rose seulement les voitures collées
+    "radar_colors": "cls",
+    "delta_ref": "session",  # delta au meilleur tour de la séance (« session ») ou au record (« record »), 23/12  # « cls » : couleur de la catégorie ; « danger » : gris, rose seulement les voitures collées
     "scale": 1.0,
     "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
@@ -94,6 +95,8 @@ def clean(cfg: dict | None) -> dict:
             c["radar_label"] = cfg["radar_label"]
         if cfg.get("radar_colors") in {"cls", "danger"}:
             c["radar_colors"] = cfg["radar_colors"]
+        if cfg.get("delta_ref") in {"session", "record"}:
+            c["delta_ref"] = cfg["delta_ref"]
         try:
             c["scale"] = min(1.6, max(0.7, float(cfg.get("scale", c["scale"]))))
             c["alpha"] = min(1.0, max(0.4, float(cfg.get("alpha", c["alpha"]))))

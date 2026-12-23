@@ -24,6 +24,10 @@ from paths import DATA  # noqa: E402
 RECORDS = DATA / "records.json"
 TRACES = DATA / "traces"  # temps de passage du tour record (pour le delta en direct)
 BINS = 200
+# delta de l'overlay : par rapport au meilleur tour de la SÉANCE (comme dans les jeux, et comme la ligne MEILLEUR de
+# l'overlay), ou au RECORD de toujours sur ce circuit et cette voiture. 23/12, Laurent : « l'information n'est pas bonne »
+# (le delta était calculé sur le record alors que l'overlay affiche le meilleur de la séance). Réglé par app.py.
+DELTA_REF = "session"
 COMPARE_EVERY = 5  # annonce de comparaison tous les 5 tours
 MAX_SECTOR_GAP = 2.5  # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
 NOTABLE = 0.25  # écart de secteur (s) jugé important
@@ -88,8 +92,10 @@ class LapTimes:
         self._lap_count = 0
         self.last = {}  # dernière analyse pour l'UI / les questions
         self.trace = [None] * BINS  # tour en cours : temps de passage par case
-        self.ref = None  # tour de référence (record, sinon meilleur tour de la session)
+        self.ref = None  # tour de référence choisi (DELTA_REF), sinon l'autre
         self.ref_kind = ""
+        self.rec_ref = None  # temps de passage du record (fichier traces)
+        self.ses_ref = None  # temps de passage du meilleur tour de la séance
         self.ref_key = None
         self.session_best = None
         self.delta = None
@@ -116,11 +122,20 @@ class LapTimes:
         if key == self.ref_key:
             return
         self.ref_key, self.ref, self.ref_kind, self.session_best = key, None, "", None
+        self.rec_ref = self.ses_ref = None
         try:
-            self.ref = json.loads(self._trace_file(key).read_text(encoding="utf-8"))["t"]
-            self.ref_kind = "record"
+            self.rec_ref = json.loads(self._trace_file(key).read_text(encoding="utf-8"))["t"]
         except Exception:
             pass
+        self._pick_ref()
+
+    def _pick_ref(self) -> None:
+        """Référence du delta selon le réglage ; l'autre en secours (pas encore de tour dans la séance, pas de record)."""
+        if DELTA_REF == "record":
+            pick = [(self.rec_ref, "record"), (self.ses_ref, "session")]
+        else:
+            pick = [(self.ses_ref, "session"), (self.rec_ref, "record")]
+        self.ref, self.ref_kind = next(((r, k) for r, k in pick if r), (None, ""))
 
     @staticmethod
     def _at(tr: list, f: float) -> float | None:
@@ -139,6 +154,7 @@ class LapTimes:
         if s.lap_time is None or s.in_pits:
             self.delta = None
             return
+        self._pick_ref()  # le réglage a pu changer
         i = min(BINS - 1, int(s.lap_frac * BINS))
         if self.trace[i] is None:
             self.trace[i] = s.lap_time
@@ -162,11 +178,11 @@ class LapTimes:
         if is_record:
             TRACES.mkdir(parents=True, exist_ok=True)
             self._trace_file(self.key(s)).write_text(json.dumps({"lap": lap, "t": [round(x, 3) for x in tr]}), encoding="utf-8")
-            self.ref, self.ref_kind = tr, "record"
-        elif self.ref_kind != "record" and (self.session_best is None or lap < self.session_best):
-            self.ref, self.ref_kind = tr, "session"
+            self.rec_ref = tr
         if self.session_best is None or lap < self.session_best:
             self.session_best = lap
+            self.ses_ref = tr
+        self._pick_ref()
 
     def key(self, s: Snapshot) -> str:
         # un record par circuit, catégorie ET voiture : une Ferrari qu'on ne conduit jamais n'est pas comparée au

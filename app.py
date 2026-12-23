@@ -2091,11 +2091,17 @@ def main() -> None:
     def _save_ov(c: dict) -> None:
         state.radio.cfg["overlays"] = c
         save_config(state.radio.cfg)
+        import laptimes
+
+        laptimes.DELTA_REF = c.get("delta_ref", "session")  # delta de l'overlay : séance ou record
 
     state.ov = overlays.Overlays(
         url, state.radio.cfg.get("overlays"), _save_ov, lambda: (state.snap, list(state.eng.radio) if state.eng else [])
     )
     state.ov.radar = getattr(state, "radar", None)
+    import laptimes
+
+    laptimes.DELTA_REF = state.ov.cfg.get("delta_ref", "session")
     desktop.ON_SHOWN.append(state.ov.start)  # overlays : une fois la fenêtre Apex ouverte (boucle pywebview lancée)
     win = desktop.AppWindow(url, hide_on_close=tray_ok, on_hidden=tray.hint if tray_ok else None)
     if not args.no_browser and win.available():

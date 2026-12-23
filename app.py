@@ -2074,6 +2074,10 @@ def ov_data(state, need: str | None = None) -> dict:
     if cfg.get("radar"):
         out["radar"] = rd.view(ci, cfg.get("radar_range", 30)) if rd else {"cars": [], "live": False}
     out["moving"] = bool(ov and ov.moving)
+    d_ = getattr(state, "disc", None)
+    if d_ is not None and d_.on:
+        snap_ = getattr(state, "snap", None)
+        out["tuto"] = d_.info(getattr(snap_, "game", "lmu") or "lmu")
     fast = getattr(state, "fast", None)
     if out.get("dash") is not None and fast and time.monotonic() - getattr(state, "fast_t", 0) < 0.5:
         out["dash"] = overlays.dash_fast(out["dash"], fast)  # compteur fluide (50 fois/s)
@@ -2176,6 +2180,7 @@ def main() -> None:
         url, state.radio.cfg.get("overlays"), _save_ov, lambda: (state.snap, list(state.eng.radio) if state.eng else [])
     )
     state.ov.radar = getattr(state, "radar", None)
+    state.ov.tuto = lambda: bool(getattr(state, "disc", None) and state.disc.on)
     desktop.ON_SHOWN.append(state.ov.start)  # overlays : une fois la fenêtre Apex ouverte (boucle pywebview lancée)
     win = desktop.AppWindow(url, hide_on_close=tray_ok, on_hidden=tray.hint if tray_ok else None)
     if not args.no_browser and win.available():

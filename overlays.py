@@ -37,6 +37,7 @@ BLOCKS = {
     "classement": (340, 300),
     "carte": (300, 300),
     "radar": (260, 260),
+    "tuto": (640, 120),  # étape du tuto en cours (23/12, Laurent : « un pop-up par-dessus l'écran ») ; pas de case
     "inputs": (320, 116),  # courbes gaz / frein / volant des dernières secondes (17/12, demande de Laurent)
 }
 RADAR_RANGES = (20, 30, 50)
@@ -83,7 +84,7 @@ def clean(cfg: dict | None) -> dict:
     c["sizes"] = {}
     if isinstance(cfg, dict):
         for k in (*BLOCKS, "track_only", "radar_hide"):
-            if k in cfg:
+            if k in cfg and k != "tuto":
                 c[k] = bool(cfg[k])
         try:
             r = int(cfg.get("radar_range", c["radar_range"]))
@@ -515,6 +516,7 @@ class Overlays:
         self.started = False
         self._lock = threading.Lock()
         self.radar = None  # radar.Radar (app.py) : pour cacher le radar quand personne n'est proche
+        self.tuto = None  # () -> bool (app.py) : le tuto est en cours, on montre son bloc par-dessus le jeu
 
     # ------------------------------------------------------------ réglages
     def ui(self) -> dict:
@@ -576,6 +578,8 @@ class Overlays:
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             cw = int(BLOCKS["compteur"][0] * s)
             return [sw // 2 - cw - int(30 * s) - w, sh - int(200 * s)]
+        if name == "tuto":  # en haut au centre, sous le delta
+            return [sw // 2 - w // 2, int(200 * s)]
         if name == "radar":  # au centre, sous ta voiture
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             return [sw // 2 - w // 2, sh // 2 + int(40 * s)]
@@ -709,6 +713,8 @@ class Overlays:
         """Crée les fenêtres des blocs cochés, cache les autres ; applique taille et transparence."""
         with self._lock:
             for name in BLOCKS:
+                if name == "tuto":
+                    continue  # pas de case : il suit le tuto (_loop)
                 if not self.cfg.get(name) and name in self.wins:
                     # bloc décoché : on ferme sa fenêtre pour de bon (10/12 : des rectangles noirs restaient à l'écran)
                     rec = self.wins.pop(name)
@@ -744,9 +750,20 @@ class Overlays:
             try:
                 snap, radio = self._state()
                 on_track = bool(getattr(snap, "on_track", False))
+                tuto = bool(self.tuto and self.tuto())
+                if tuto and "tuto" not in self.wins:
+                    with self._lock:
+                        try:
+                            self._create("tuto")
+                            time.sleep(0.5)
+                            self._style("tuto")
+                        except Exception as e:
+                            print(f"  Overlay tuto : {e.__class__.__name__}: {e}")
                 for name in list(self.wins):
                     want = bool(self.cfg.get(name)) and not self.hidden
-                    if self.moving:
+                    if name == "tuto":
+                        want = tuto and (self.moving or not self.hidden)  # au garage aussi
+                    elif self.moving:
                         want = bool(self.cfg.get(name))
                     elif self.cfg["track_only"] and not on_track:
                         want = False

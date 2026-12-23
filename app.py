@@ -226,6 +226,9 @@ def disc_tick(state, snap, plan, eng, beh, say) -> None:
         d.page("overlay")
     quiet = v.enabled and v._q.empty() and getattr(v, "_busy", None) is None
     text = d.tick(snap, quiet=quiet)
+    if getattr(d, "wake", False):
+        d.wake = False
+        v.quiet = False
     eng.tuto_only = d.muting(getattr(snap, "game", "lmu") or "lmu")
     if text:
         eng.radio.appendleft({"t": snap.elapsed, "text": text, "urgent": False, "w": time.time()})

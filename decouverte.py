@@ -31,7 +31,7 @@ GAP_TRACK = 14.0  # en piste : les étapes s'étalent sur les 5 minutes de cours
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
 WARMUP_GREEN = 20.0  # s après le départ de la course : pas de tuto pendant le premier freinage
 # ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste, le mode setup à la fin
-GARAGE = [1, 21, 2, 22, 3, 4]
+GARAGE = [1, 21, 2, 22, 3, 32, 4]
 TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 31]  # 30, 31 : LMU seulement
 AFTER = [15, 16, 18, 19, 17, 29, 20]
 ORDER = GARAGE + TRACK + AFTER
@@ -54,6 +54,7 @@ INTENTS = {
     1: r"radio check|radio chec|r2 ?tech|radio tech|tu m'entends|m'entends tu|can you hear|hear me",
     2: r"meteo|pluie|pleuv|weather|\brain\b",
     3: r"^\W*silence\b|tais.?toi|^\W*quiet\b",
+    32: r"repar(le|lent|ler)|parle a nouveau|reveille|talk again|wake up",
     5: r"essence|carburant|\bfuel\b|\bconso",
     6: r"pneu|\btyre|\btire",
     8: r"perds? du temps|ou je perds|secteur|losing time|where am i (slow|losing)|sector",
@@ -93,10 +94,10 @@ STEPS = {
     3: (
         "garage",
         lambda: L(
-            "Si je parle trop, dis « silence ». Pour me réveiller, dis « reparle ».",
-            'If I talk too much, say "quiet". To wake me up, say "talk again".',
+            "Si je parle trop, tu peux me faire taire. Essaie : dis « silence ».",
+            'If I talk too much, you can make me quiet. Try it: say "quiet".',
         ),
-        False,
+        True,
     ),
     4: (
         "garage",
@@ -176,18 +177,18 @@ STEPS = {
     15: (
         "apres",
         lambda: L(
-            "Après chaque séance, ton débrief est sur le tableau de bord, page Débrief : chronos, essence et pneus.",
-            "After each session, your debrief is on the dashboard, Debrief page: lap times, fuel and tyres.",
+            "Après chaque séance, je fais ton débrief : chronos, essence et pneus. Ouvre la page Débrief du tableau de bord.",
+            "After each session, I do your debrief: lap times, fuel and tyres. Open the Debrief page on the dashboard.",
         ),
-        False,
+        True,
     ),
     16: (
         "apres",
         lambda: L(
-            "Tu peux te comparer à un autre pilote : page Comparer, en important son tour.",
-            "You can compare yourself with another driver: Compare page, by importing their lap.",
+            "Tu peux comparer tes tours, et te comparer à un autre pilote en important son tour. Ouvre la page Comparer.",
+            "You can compare your laps, and compare yourself with another driver by importing their lap. Open the Compare page.",
         ),
-        False,
+        True,
     ),
     17: (
         "apres",
@@ -200,18 +201,18 @@ STEPS = {
     18: (
         "apres",
         lambda: L(
-            "Je peux afficher des infos par-dessus le jeu, et dans OBS : Réglages, Overlays.",
-            "I can show info on top of the game, and in OBS: Settings, Overlays.",
+            "Je peux afficher des infos par-dessus le jeu, et dans OBS. Va dans les Réglages, Overlays, et active-en un.",
+            "I can show info on top of the game, and in OBS. Go to Settings, Overlays, and turn one on.",
         ),
-        False,
+        True,
     ),
     19: (
         "apres",
         lambda: L(
-            "Pour une endurance à plusieurs, prépare tes relais dans la page Relais.",
-            "For a team endurance race, plan your stints on the Stints page.",
+            "Pour une endurance à plusieurs, je prépare vos relais. Ouvre la page Relais.",
+            "For a team endurance race, I plan your stints. Open the Stints page.",
         ),
-        False,
+        True,
     ),
     20: (
         "apres",
@@ -236,6 +237,11 @@ STEPS = {
             "In Settings you also choose how much I talk, quiet, normal or motivating, and beeps for the spotter.",
         ),
         False,
+    ),
+    32: (
+        "garage",
+        lambda: L("Et pour me réveiller, dis « reparle ».", 'And to wake me up, say "talk again".'),
+        True,
     ),
     23: ("course", lambda: L("Pour ta place, dis « quelle position ».", 'For your place, say "what position".'), True),
     24: ("course", lambda: L("Pour tes chronos, dis « mon dernier tour ».", 'For your lap times, say "my last lap".'), True),
@@ -329,6 +335,8 @@ class Decouverte:
         self.intro = False  # phrase d'accueil à dire
         self._green = None
         self._praise = 0
+        self._lead = ""
+        self.wake = False
         self.spot_seen = self.tip_seen = False  # (gardés pour app.py)
         if not st:
             self.save()
@@ -348,6 +356,11 @@ class Decouverte:
     def _skip(self, n: int, game: str) -> bool:
         # le texte change selon le jeu (_text) ; seuls les ordres pour le menu des stands sont propres à LMU
         return n in (30, 31) and game != "lmu"
+
+    def _is_try(self, n: int, game: str) -> bool:
+        if n == 17:
+            return game == "lmu"  # la page Atelier setup n'existe que pour LMU
+        return STEPS[n][2]
 
     def _order(self, game: str = "lmu") -> list[int]:
         return [n for n in ORDER if not self._skip(n, game)]
@@ -431,6 +444,11 @@ class Decouverte:
         """Une page du tableau de bord est ouverte (débrief, comparer, atelier, relais, téléphone) ou un overlay activé."""
         n = PAGES.get(name)
         if n:
+            if self.on and n == self.cur:  # étape « ouvre la page » réussie : on félicite et la suite vient vite
+                self.cur = None
+                self._lead = L(*PRAISE[self._praise % len(PRAISE)])
+                self._praise += 1
+                self.last_t = time.monotonic() - GAP + GAP_AFTER_TRY
             self._check(n)
 
     def heard(self, text: str, now: float | None = None) -> tuple[str | None, str]:
@@ -512,6 +530,8 @@ class Decouverte:
         if self.cur is not None:
             if now - self.cur_t < TRY_WINDOW:
                 return None
+            if self.cur == 32:
+                self.wake = True  # « reparle » jamais dit : app.py rallume la radio (sinon elle resterait muette)
             self.cur = None  # pas essayé : on passe à la suite
             self.last_t = now - gap + 2
         if now - self.last_t < gap:
@@ -533,11 +553,12 @@ class Decouverte:
                 return None
         self.last_t = now
         self.shown.add(n)
-        if STEPS[n][2]:
+        if self._is_try(n, game):
             self.cur, self.cur_t = n, now
         else:
             self.done.add(n)
-        text = _text(n, game)
+        text = getattr(self, "_lead", "") + _text(n, game)
+        self._lead = ""
         if n in TRACK and self._next_n(game) not in TRACK:  # dernière étape de piste
             text += " " + L(
                 "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",

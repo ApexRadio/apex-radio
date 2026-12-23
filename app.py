@@ -699,8 +699,6 @@ def loop(state: State, demo: bool) -> None:
                 "tone": state.radio.cfg.get("tone", "radio"),
                 "driver_name": state.radio.cfg.get("driver_name", ""),
                 "ptt_mode": state.radio.cfg.get("ptt_mode", "hold"),
-                "asr": state.radio.cfg.get("asr", "fast"),
-                "asr_loading": bool(getattr(state.radio, "asr_loading", False)),
                 "lmu_mode": state.radio.cfg.get("lmu_mode", "ask"),
                 "autolaunch_lmu": bool(state.radio.cfg.get("autolaunch_lmu")),
                 "game": state.radio.cfg.get("game", "lmu"),
@@ -1143,9 +1141,6 @@ def make_handler(state: State):
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.cfg["autolaunch_lmu"] = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
                 save_config(state.radio.cfg)
-            elif self.path == "/api/asr":
-                n = int(self.headers.get("Content-Length") or 0)
-                state.radio.set_asr(json.loads(self.rfile.read(n) or b"{}").get("mode", "fast"))
             elif self.path == "/api/pttmode":
                 n = int(self.headers.get("Content-Length") or 0)
                 m = json.loads(self.rfile.read(n) or b"{}").get("mode", "hold")

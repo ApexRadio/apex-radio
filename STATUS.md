@@ -34,6 +34,8 @@
 - 🇫🇷 **Moins de chutes d'images/s quand tu parles** : 25 phrases courantes de plus comprises en un instant, et le jeu passe avant la reconnaissance vocale.
 - 🇬🇧 **Fewer FPS drops when you talk**: 25 more common phrases understood instantly, and the game comes before speech recognition.
 - 🇫🇷 **« Reparle »** n'est plus compris « répare-le » (l'ingé réglait une réparation au stand).
+- 🇫🇷 **Reconnaissance vocale** : un seul mode (le rapide) ; le mode « précis » était 2 à 3 fois plus lent en course. Son modèle (1,5 Go, dossier `models\whisper` de `%LOCALAPPDATA%\Apex Radio`) peut être supprimé.
+- 🇬🇧 **Speech recognition**: a single mode (the fast one); the "precise" mode was 2–3× slower in races. Its 1.5 GB model can be deleted.
 - 🇬🇧 **"Talk again"** is no longer mistaken for a repair order (French).
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
 

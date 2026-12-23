@@ -29,12 +29,16 @@ from i18n import L
 TRY_WINDOW = (
     30.0  # s pour essayer la phrase proposée ; sans réussite, l'ingé redit la consigne (on ne passe pas tant que ce n'est pas fait)
 )
+TRY_WINDOW_TRACK = 20.0  # s, en piste : la consigne revient plus vite (23/12, 2e essai : la course finissait avant le tuto)
 RETRY_SOON = 4.0  # s : après un essai raté, la consigne revient vite
 DO_STEPS = (21, 15, 16, 17, 18, 19)  # à faire sur le tableau de bord (pas à dire)
 GAP = 8.0  # s de silence entre deux étapes, au garage
-GAP_TRACK = 14.0  # en piste : les étapes s'étalent sur les 5 minutes de course (23/12 : « elle a quasiment pas parlé »)
+# en piste : 14 s entre les étapes, c'était trop lent (23/12, 2e essai : la course de 5 minutes s'est finie avant le tuto,
+# « on peut aller un peu plus vite dans les explications pendant la course »)
+GAP_TRACK = 5.0
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
-WARMUP_GREEN = 20.0  # s après le départ de la course : pas de tuto pendant le premier freinage
+GAP_AFTER_TRY_TRACK = 1.5  # idem en piste
+WARMUP_GREEN = 10.0  # s après le départ de la course : pas de tuto pendant le premier freinage
 # ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste, le mode setup à la fin
 GARAGE = [1, 21, 2, 22, 3, 32, 4]
 TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 31]  # 30, 31 : LMU seulement
@@ -341,6 +345,9 @@ class Decouverte:
         self.last_t = -1e9  # dernière phrase du tuto
         self.intro = False  # phrase d'accueil à dire
         self._green = None
+        self._force = False  # « étape suivante » sans étape en attente : la suivante vient tout de suite, où qu'on soit
+        self._here_said = False  # « on termine les dernières étapes ici » (étapes de piste finies au garage) : dit une fois
+        self._late = False  # étapes de piste faites après la course (pour l'indice du tableau de bord)
         self._praise = 0
         self._lead = ""
         self.wake = False
@@ -372,6 +379,10 @@ class Decouverte:
             return game == "lmu"  # la page Atelier setup n'existe que pour LMU
         return STEPS[n][2]
 
+    @staticmethod
+    def _window(n: int | None) -> float:
+        return TRY_WINDOW_TRACK if n in TRACK else TRY_WINDOW
+
     def _order(self, game: str = "lmu") -> list[int]:
         return [n for n in ORDER if not self._skip(n, game)]
 
@@ -400,6 +411,8 @@ class Decouverte:
         if n in GARAGE:
             return L("Au garage, écoute l'ingé.", "In the garage, listen to the engineer.")
         if n in TRACK:
+            if getattr(self, "_late", False):
+                return L("Écoute l'ingé : on termine les dernières étapes ici.", "Listen to the engineer: we finish the last steps here.")
             return L(
                 "Lance un week-end de course avec une course de 5 minutes, et prends la piste.",
                 "Start a race weekend with a 5-minute race, and go on track.",
@@ -441,6 +454,7 @@ class Decouverte:
         if reset or self._next_n() is None:
             self.done, self.shown = set(), set()
         self.on, self.offer, self.intro, self.cur = True, "done", True, None
+        self._force = self._here_said = False
         self.last_t = now - GAP
         self.save()
 
@@ -454,6 +468,10 @@ class Decouverte:
         now = time.monotonic() if now is None else now
         if self.cur == 32:
             self.wake = True  # « reparle » jamais réussi : app.py rallume la radio
+        if self.cur is None:
+            # rien en attente (23/12 : course finie avant les dernières étapes de piste, tuto bloqué au garage) :
+            # l'étape suivante est dite tout de suite, même si ce n'est pas son moment (piste, garage)
+            self._force = True
         self.cur = None
         self.last_t = now - GAP + GAP_AFTER_TRY
         self.save()
@@ -492,10 +510,8 @@ class Decouverte:
         if re.search(r"(reprends|resume|relance|continue|lance|commence|start|demarre|fais.?moi).{0,12}(tuto|decouverte|tutorial)", t):
             self.start(now=now)
             return L("D'accord, on y va.", "OK, let's go."), ""
-        if (
-            self.on
-            and self.cur is not None
-            and re.search(r"etape suivante|passe (a la suite|a l'?etape|l'?etape)|saute (l'?etape|ca)|next step|skip( (it|this))?$", t)
+        if self.on and re.search(
+            r"etape suivante|passe (a la suite|a l'?etape|l'?etape)|saute (l'?etape|ca)|next step|skip( (it|this))?$", t
         ):
             self.skip(now)
             return L("D'accord, on passe à la suite.", "OK, moving on."), ""
@@ -515,13 +531,14 @@ class Decouverte:
                 self._check(n)
                 if was_cur:
                     self.cur = None
-                    self.last_t = now - (GAP_TRACK if n in TRACK else GAP) + GAP_AFTER_TRY  # la suite vient vite
+                    gap, after = (GAP_TRACK, GAP_AFTER_TRY_TRACK) if n in TRACK else (GAP, GAP_AFTER_TRY)
+                    self.last_t = now - gap + after  # la suite vient vite
                     prefix = L(*PRAISE[self._praise % len(PRAISE)])
                     self._praise += 1
                     self.save()
         if waiting and self.cur is not None:  # il a parlé, mais pas la bonne phrase : la consigne revient tout de suite
             self._wrong = True
-            self.cur_t = now - TRY_WINDOW + RETRY_SOON
+            self.cur_t = now - self._window(self.cur) + RETRY_SOON
         return None, prefix
 
     # ------------------------------------------------------------ ce qu'Apex dit
@@ -567,7 +584,7 @@ class Decouverte:
         # en attente d'un essai : on laisse le temps au pilote
         # 23/12 : on ne passe pas tant que ce n'est pas fait ; l'ingé redit la consigne (plus vite après un essai raté)
         if self.cur is not None:
-            if now - self.cur_t < TRY_WINDOW:
+            if now - self.cur_t < self._window(self.cur):
                 return None
             c = self.cur
             self.cur_t = self.last_t = now
@@ -581,23 +598,39 @@ class Decouverte:
                     'If it doesn\'t work, say "next step", or click Next step.',
                 )
             return text
-        if now - self.last_t < gap:
-            return None
-        if getattr(s, "blue", False):
-            return None
-        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
-        if n in TRACK:
-            if not s.on_track or s.in_pits or s.speed < 15:
+        force = self._force  # « étape suivante » : tout de suite, où qu'on soit
+        if not force:
+            if now - self.last_t < gap:
                 return None
-            if race and (getattr(s, "game_phase", 0) != 5 or self._green is None or now - self._green < WARMUP_GREEN):
-                return None  # pas pendant le départ
-            if n == 8 and getattr(s, "best_lap", None) is None and s.laps_done < 1:
-                return None  # « où je perds du temps » : il faut un tour complet
-        elif n in AFTER:
+            if getattr(s, "blue", False):
+                return None
+        garage = not s.on_track or (s.in_pits and s.speed < 1.0)
+        # 23/12 (2e essai) : la course s'est finie avant les dernières étapes de piste et le tuto restait bloqué au
+        # garage. Après le drapeau à damier, ou au garage / au menu une fois la partie piste commencée, on continue.
+        late = bool(getattr(s, "done", False)) or (not s.on_track and any(k in self.shown for k in TRACK))
+        self._late = late
+        if s.on_track and not getattr(s, "done", False):
+            self._here_said = False
+        here = ""
+        if n in TRACK and not force:
+            if late:
+                if not s.on_track and not self._here_said:
+                    self._here_said = True
+                    here = L("On termine les dernières étapes ici. ", "Let's finish the last steps here. ")
+            else:
+                if not s.on_track or s.in_pits or s.speed < 15:
+                    return None
+                if race and (getattr(s, "game_phase", 0) != 5 or self._green is None or now - self._green < WARMUP_GREEN):
+                    return None  # pas pendant le départ
+                if n == 8 and getattr(s, "best_lap", None) is None and s.laps_done < 1:
+                    # « où je perds du temps » : il faut un tour complet ; en attendant, on passe aux étapes d'après
+                    n = next((m for m in TRACK[TRACK.index(8) + 1 :] if m not in self.shown and not self._skip(m, game)), None)
+                    if n is None:
+                        return None
+        elif n in AFTER and not force:
             if not garage:
                 return None
-            if not all(k in self.shown for k in TRACK if not self._skip(k, game)):
-                return None
+        self._force = False
         self.last_t = now
         self.last_n = n
         self.shown.add(n)
@@ -605,13 +638,16 @@ class Decouverte:
             self.cur, self.cur_t, self.tries, self._wrong = n, now, 0, False  # (sauvé plus bas)
         else:
             self.done.add(n)
-        text = getattr(self, "_lead", "") + _text(n, game)
+        text = getattr(self, "_lead", "") + here + _text(n, game)
         self._lead = ""
         if n in TRACK and self._next_n(game) not in TRACK:  # dernière étape de piste
-            text += " " + L(
-                "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
-                "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",
-            )
+            if not (late or force):
+                text += " " + L(
+                    "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
+                    "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",
+                )
+            elif s.on_track:
+                text += " " + L("Rentre au garage pour la fin du tuto.", "Head back to the garage for the end of the tutorial.")
         if self._next_n(game) is None:  # dernière étape : fin du tuto, la radio reprend normalement
             self.on = False
             text += " " + L("Fin du tuto, je reprends mon travail normal.", "That's the end of the tutorial, back to normal.")

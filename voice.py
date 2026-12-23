@@ -663,7 +663,7 @@ class Voice:
         if voice_lang() == "fr":
             import pocket
 
-            text = pocket.words_fr(speakable_fr(pocket.smooth_fr(text)))
+            text = pocket.words_fr(speakable_fr(text))
         pcm = self._pocket.synth(text).tobytes()
         data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _louder(pcm, self.volume)
         buf = io.BytesIO()
@@ -681,6 +681,10 @@ class Voice:
         kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
         # 23/12 au soir (Laurent) : le spotter parle avec la voix choisie pour l'ingé (avant, Siwis à part avec Estelle / Paul)
         if kind == POCKET and getattr(self, "_pocket", None):
+            if voice_lang() == "fr":  # 23/12 : avant spoken(), qui change « ! » en « . » et « P8 » en « P 8 » (les phrases
+                import pocket  # rallongées du 21/12 avec « ! » ou une position ne servaient donc jamais)
+
+                text = pocket.smooth_fr(text)
             wav = self._render_pocket(spoken(text))
         elif kind == KOKORO and getattr(self, "_kokoro", None):
             wav = self._render_kokoro(spoken(text))

@@ -133,8 +133,28 @@ _SMOOTH = [
     [r"box, box !", "box, box, tu rentres !"],
     [r"c'est libre !", "c'est libre, plus personne !"],
     [r"tu es en ([^.,!?]{1,12})\.", r"tu roules en \1 aujourd'hui."],
+    # 23/12 : les phrases en style télégraphique deviennent des phrases complètes (Estelle et Paul : 30-45 % de mots
+    # mal compris -> 0-20 %, mesuré sans effet radio)
+    [r"attention, pneus froids et freins froids\.", "attention, les pneus et les freins sont froids."],
+    [r"attention, pneus froids\.", "attention, les pneus sont froids."],
+    [r"attention, freins froids\.", "attention, les freins sont froids."],
+    [r"freine plus tôt les premiers virages\.", "freine plus tôt dans les premiers virages."],
+    [r"tour invalidé(?=[ ,.])", "ton tour est invalidé"],
+    [r"stand réglé :", "le stand est réglé :"],
+    [r"setup (\w+) mis à jour", r"le setup \1 est mis à jour"],
+    [r"stands ouverts\.", "les stands sont ouverts."],
+    [r"stands fermés pour l'instant\.", "les stands sont fermés pour l'instant."],
+    [r"limiteur !", "mets le limiteur !"],
+    [r"limiteur, tu vas prendre", "mets le limiteur, tu vas prendre"],
+    [r"reste dehors\.", "tu restes en piste."],
 ]
+_ANYWHERE = [(re.compile(r", je réévalue\."), ", je regarde ce que ça donne.")]
 _PLACE = re.compile(r"\b(gagne|perd) une place, P(\d+)\.")
+# « P8 » se lit « pé huit », souvent mal prononcé : « tu es huitième », « en tête » pour P1 (premier ou première ?)
+_POS = re.compile(r"\b([Tt]u es|est maintenant|[Ii]l est) P(\d+)( dans [ts]a catégorie)?\b")
+_POS_CLASS = re.compile(r", P(\d+) dans sa catégorie")
+_LAPPER = re.compile(r"(?:(?<=^)|(?<=[.!?] ))P(\d+) (?:([^,.!?]+?) )?arrive pour te prendre un tour")
+_PODIUM = re.compile(r"(?:(?<=^)|(?<=[.!?] ))P([23]), tu es sur le podium")
 
 
 def ordinal_fr(n: int) -> str:
@@ -157,7 +177,28 @@ def smooth_fr(text: str) -> str:
             return out[0].upper() + out[1:] if m.group(0)[0].isupper() else out
 
         text = re.sub(r"(?:(?<=^)|(?<=[.!?,] ))" + "(?i:" + pat[0] + ")" + pat[1:], sub, text)
-    return _PLACE.sub(lambda m: f"{m.group(1)} une place, il est {ordinal_fr(int(m.group(2)))}.", text)
+    text = _PLACE.sub(lambda m: f"{m.group(1)} une place, il est {_rank(int(m.group(2)))}.", text)
+
+    def pos(m: re.Match) -> str:
+        n, cls = int(m.group(2)), m.group(3) or ""
+        if n == 1:
+            return f"{m.group(1)} en tête" + (cls.replace(" dans", " de") if cls else "")
+        return f"{m.group(1)} {ordinal_fr(n)}{cls}"
+
+    for pat, rep in _ANYWHERE:
+        text = pat.sub(rep, text)
+    text = _POS.sub(pos, text)
+    text = _PODIUM.sub(lambda m: ordinal_fr(int(m.group(1))).capitalize() + ", tu es sur le podium", text)
+    text = _POS_CLASS.sub(
+        lambda m: ", en tête de sa catégorie" if m.group(1) == "1" else f", {ordinal_fr(int(m.group(1)))} dans sa catégorie", text
+    )
+    return _LAPPER.sub(
+        lambda m: f"Le {ordinal_fr(int(m.group(1)))}" + (f", {m.group(2)}," if m.group(2) else "") + " arrive pour te prendre un tour", text
+    )
+
+
+def _rank(n: int) -> str:
+    return "en tête" if n == 1 else ordinal_fr(n)
 
 
 def words_fr(text: str) -> str:

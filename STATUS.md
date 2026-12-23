@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 23/12/2026
+- **Estelle et Paul : phrases complètes** (`pocket.smooth_fr`, Pocket seulement) : « Attention, les pneus et les freins sont froids », « Ton tour est invalidé », « Le stand est réglé : … », « Le setup course est mis à jour », « Les stands sont ouverts », « Mets le limiteur ! », « Tu restes en piste », « je regarde ce que ça donne » (au lieu de « je réévalue »), positions en toutes lettres (« tu es huitième », « en tête » pour P1, « Le cinquième, X, arrive pour te prendre un tour », « Troisième, tu es sur le podium »). Mesuré sans effet radio (whisper small, 2-3 essais) : Estelle 43 -> 17 % de mots mal compris, Paul 44 -> 36 % sur la 1re série ; « Drapeau jaune devant » et « Voiture à droite » ne font pas mieux : pas changés.
+- **Corrigé : `smooth_fr` passait après `spoken()`**, qui change « ! » en « . » et « P8 » en « P 8 » : les règles du 21/12 avec « ! » (« Box, box, tu rentres ! », « C'est libre, plus personne ! ») ou une position (« il est onzième ») ne servaient jamais. `smooth_fr` est maintenant appelé dans `_wav`, avant `spoken()` (test `test_phrases_completes_bien_envoyees_a_pocket`).
+- Pour le CHANGELOG : 🇫🇷 **Estelle et Paul plus clairs** : les phrases courtes sont dites en phrases complètes (« Le stand est réglé », « tu es huitième »). Rien ne change avec Siwis. / 🇬🇧 **Clearer Estelle and Paul** (French): short telegraphic radio calls are now full sentences.
+
 ## 21/12/2026
 - **1.5.7 lancée le 21/12 vers 16h35** (installateur refait à 16h45 avec le plugin Stream Deck ; paquet Microsoft Store envoyé par Laurent à 16h50) (ac1 + iracing-v2 fusionnées dans main, notes validées par Laurent, avec le mot sur AC EVO). Pas testé en jeu : iRacing (bêta), AC1 (seulement chez AtYpik), plugin Stream Deck fabriqué par l'installateur, recalage des relais. Voix Pocket : PAS dans la 1.5.7 (branche voix-pocket, prévue 1.5.8 accès anticipé). Branches à supprimer par Laurent : ac1, iracing-v2, iracing, test-iracing.
 - Essai AC EVO (Brands Hatch Indy) : pas de fausse voiture arrêtée. Corrigé sur main (482fdae, installé) : « Tour invalidé » sur la grille, « combien de toi ». Reste : carte Indy bruitée (zigzags près de la ligne et en haut à gauche) → 12 « virages » au lieu de ~7 ; à revoir (despike + seuil de courbure).

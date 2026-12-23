@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="My account · Apex Radio">Mon compte · Apex Radio</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/compte.js"></script>
+</head>
+<body>
+<header class="haut">
+  <a class="marque" href="/"><img src="/logo.svg" alt=""><span>APEX<i>//</i>RADIO</span></a>
+  <nav>
+    <a href="/classement" data-en="Leaderboard">Classement</a>
+    <a href="/setups">Setups</a>
+    <a href="/compte" id="nav-compte" class="compte" data-en="My account">Mon compte</a>
+    <button id="langue" class="petit creux" type="button">EN</button>
+  </nav>
+</header>
+
+<main class="page">
+  <h1 data-en="My account">Mon compte</h1>
+
+  <div id="deconnecte" class="carte" hidden>
+    <p data-en="Log in with your Discord account: no password to create. The site only keeps your Discord ID and your name.">Connecte-toi avec ton compte Discord : pas de mot de passe à créer. Le site ne garde que ton identifiant Discord et ton pseudo.</p>
+    <a class="bouton discord" href="/connexion?retour=/compte" data-en="Log in with Discord">Se connecter avec Discord</a>
+    <p id="pas-de-discord" class="message erreur" hidden data-en="Discord login isn't set up on this site yet.">La connexion avec Discord n'est pas encore réglée sur ce site.</p>
+  </div>
+
+  <div id="connecte" hidden>
+    <h2 data-en="Your name on the site">Ton pseudo sur le site</h2>
+    <form id="form-pseudo" class="carte profil">
+      <label class="large"><input id="pseudo" name="pseudo" minlength="2" maxlength="32" required></label>
+      <button type="submit" data-en="Save">Enregistrer</button>
+      <p id="msg-pseudo" class="message" role="status"></p>
+    </form>
+
+    <h2 data-en="Link Apex">Relier Apex</h2>
+    <div class="carte">
+      <ol class="etapes">
+        <li data-en="In Apex: ⚙️ Settings → Apex website → « Link my account ».">Dans Apex : ⚙️ Réglages → Site Apex → « Relier mon compte ».</li>
+        <li data-en="Apex opens this site: click « Link ».">Apex ouvre ce site : clique sur « Relier ».</li>
+        <li data-en="Back in Apex, tick « Share my best laps » if you want to appear on the leaderboard.">De retour dans Apex, coche « Partager mes meilleurs tours » si tu veux apparaître dans le classement.</li>
+      </ol>
+      <p id="apex-etat" class="message"></p>
+      <button id="delier" class="petit creux" type="button" hidden data-en="Unlink all my Apex">Délier tous mes Apex</button>
+    </div>
+
+    <h2 data-en="My lap times">Mes chronos</h2>
+    <p id="tours-vide" class="vide" hidden data-en="No lap shared yet.">Aucun tour partagé pour l'instant.</p>
+    <div id="tours-bloc" class="tableau" hidden>
+      <table>
+        <thead><tr><th data-en="Game">Jeu</th><th data-en="Track">Circuit</th><th class="masquer-mobile" data-en="Car">Voiture</th><th data-en="Lap">Tour</th><th></th></tr></thead>
+        <tbody id="tours"></tbody>
+      </table>
+    </div>
+
+    <h2 data-en="My setups">Mes setups</h2>
+    <p id="setups-vide" class="vide" hidden data-en="No setup shared yet.">Aucun setup partagé pour l'instant.</p>
+    <div id="setups" class="liste"></div>
+
+    <h2 data-en="Leave">Partir</h2>
+    <div class="carte zone-danger">
+      <p data-en="Log out of this browser, or delete everything the site keeps about you: account, lap times, setups, links with Apex. Deleting is immediate and final.">Te déconnecter de ce navigateur, ou effacer tout ce que le site garde sur toi : compte, chronos, setups, liaisons avec Apex. L'effacement est immédiat et définitif.</p>
+      <div class="rangee">
+        <button id="sortir" class="creux" type="button" data-en="Log out">Se déconnecter</button>
+        <button id="effacer" class="danger" type="button" data-en="Delete all my data">Effacer toutes mes données</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span data-en="Apex Radio is free and open source (GPL v3).">Apex Radio est gratuit et open source (GPL v3).</span>
+  <a href="https://github.com/ApexRadio/apex-radio" data-en="Code on GitHub">Code sur GitHub</a> ·
+  <a href="https://discord.gg/ZHg4qXd26g">Discord</a> ·
+  <a href="/donnees" data-en="Personal data">Données personnelles</a>
+</footer>
+</body>
+</html>

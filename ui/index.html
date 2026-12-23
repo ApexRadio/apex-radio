@@ -1249,6 +1249,7 @@ async function discLoad() {
   let d;
   try { d = await (await fetch("/api/decouverte")).json(); } catch (e) { return; }
   if (d.ask && !discAsked) { discAsked = true; $("tutobox").hidden = false; }
+  $("discgo").closest(".setrow").hidden = !d.available;  // tuto en français et en anglais seulement pour l'instant
   $("disccard").hidden = !d.on;
   $("discgo").textContent = d.passed > 0 && d.passed < d.total ? T("Reprendre le tuto", "Resume the tutorial") : T("Lancer le tuto", "Start the tutorial");
   $("discstep").textContent = d.step;
@@ -1584,7 +1585,10 @@ $("gamesel").onchange = e => setGame(e.target.value);
 function launchLMU() { lmuClicked = Date.now(); fetch("/api/lmu/launch", { method: "POST" }); $("lmulaunch").textContent = T("⏳ Lancement…", "⏳ Launching…"); }
 $("lmulaunch").onclick = launchLMU; $("lmulaunch2").onclick = launchLMU;
 $("autolmu").onchange = e => fetch("/api/lmu/autolaunch", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
-$("setopen").onclick = () => { $("set").hidden = false; };
+$("setopen").onclick = () => {
+  $("set").hidden = false;
+  fetch("/api/decouverte", { method: "POST", body: JSON.stringify({ page: "reglages" }) }).catch(() => {});  // étape du tuto
+};
 // --- affichage personnalisé, gardé dans ce navigateur
 function layLoad() { try { return JSON.parse(localStorage.getItem("apex-layout") || "{}"); } catch (e) { return {}; } }
 function layApply() {

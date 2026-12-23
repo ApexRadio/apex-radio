@@ -1201,6 +1201,8 @@ def make_handler(state: State):
                     d.start(reset=bool(req.get("reset")))
                 elif req.get("next"):
                     d.skip()
+                elif req.get("page"):
+                    d.page(str(req["page"]))
                 elif req.get("later"):
                     d.later()
                 elif req.get("stop") or req.get("on") is False:

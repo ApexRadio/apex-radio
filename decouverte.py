@@ -23,13 +23,14 @@ import time
 import unicodedata
 from pathlib import Path
 
+import i18n
 from i18n import L
 
 TRY_WINDOW = (
     30.0  # s pour essayer la phrase proposée ; sans réussite, l'ingé redit la consigne (on ne passe pas tant que ce n'est pas fait)
 )
 RETRY_SOON = 4.0  # s : après un essai raté, la consigne revient vite
-DO_STEPS = (15, 16, 17, 18, 19)  # à faire sur le tableau de bord (pas à dire)
+DO_STEPS = (21, 15, 16, 17, 18, 19)  # à faire sur le tableau de bord (pas à dire)
 GAP = 8.0  # s de silence entre deux étapes, au garage
 GAP_TRACK = 14.0  # en piste : les étapes s'étalent sur les 5 minutes de course (23/12 : « elle a quasiment pas parlé »)
 GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
@@ -90,8 +91,8 @@ STEPS = {
     2: (
         "garage",
         lambda: L(
-            "Parfait ! Tu peux me demander plein de choses. Essaie : « quelle météo ».",
-            "Great! You can ask me lots of things. Try: \"what's the weather\".",
+            "Tu peux me demander plein de choses. Essaie : « quelle météo ».",
+            "You can ask me lots of things. Try: \"what's the weather\".",
         ),
         True,
     ),
@@ -229,10 +230,10 @@ STEPS = {
     21: (
         "garage",
         lambda: L(
-            "Avant de partir : dans les Réglages d'Apex, tu peux changer ma voix, mon volume, l'effet radio et ton bouton radio.",
-            "Before you go: in Apex's Settings, you can change my voice, my volume, the radio effect and your radio button.",
+            "Avant de partir, ouvre les Réglages d'Apex, la roue dentée : tu peux y changer ma voix, mon volume, l'effet radio et ton bouton radio.",
+            "Before you go, open Apex's Settings, the cog: there you can change my voice, my volume, the radio effect and your radio button.",
         ),
-        False,
+        True,
     ),
     22: (
         "garage",
@@ -290,7 +291,7 @@ STEPS = {
     ),
 }
 
-PAGES = {"tel": 4, "debrief": 15, "compare": 16, "atelier": 17, "overlay": 18, "relais": 19}
+PAGES = {"reglages": 21, "tel": 4, "debrief": 15, "compare": 16, "atelier": 17, "overlay": 18, "relais": 19}
 
 
 def _text(n: int, game: str = "lmu") -> str:
@@ -333,7 +334,9 @@ class Decouverte:
         self.shown: set[int] = set(st.get("shown", []))  # étapes déjà dites
         # « todo » : la fenêtre « tu veux faire le tuto ? » s'ouvre au lancement ; « done » : il a répondu
         self.offer = st.get("offer", "todo")
-        self.cur: int | None = None  # étape dite, en attente d'essai
+        # étape dite, en attente d'essai : gardée si Apex redémarre (sinon on la sautait), redite tout de suite
+        cur = st.get("cur")
+        self.cur: int | None = cur if self.on and cur in STEPS else None
         self.cur_t = -1e9
         self.last_t = -1e9  # dernière phrase du tuto
         self.intro = False  # phrase d'accueil à dire
@@ -341,6 +344,7 @@ class Decouverte:
         self._praise = 0
         self._lead = ""
         self.wake = False
+        self.last_n: int | None = None
         self.tries = 0
         self._wrong = False
         self.spot_seen = self.tip_seen = False  # (gardés pour app.py)
@@ -351,7 +355,7 @@ class Decouverte:
     def save(self) -> None:
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            data = {"on": self.on, "done": sorted(self.done), "shown": sorted(self.shown), "offer": self.offer}
+            data = {"on": self.on, "done": sorted(self.done), "shown": sorted(self.shown), "offer": self.offer, "cur": self.cur}
             self.path.write_text(json.dumps(data), encoding="utf-8")
         except Exception:
             pass
@@ -410,15 +414,17 @@ class Decouverte:
             st = "cur" if n == self.cur else "done" if n in self.done else "seen" if n in self.shown else "todo"
             steps.append({"n": n, "state": st, "text": _text(n, game)})
         nxt = self.cur or self._next_n(game)
+        shown_n = self.cur or getattr(self, "last_n", None)
         passed = sum(1 for n in order if n in self.shown)
         return {
             "on": self.on,
-            "ask": self.offer == "todo",
+            "ask": self.offer == "todo" and i18n.LANG in ("fr", "en"),
             "step": (order.index(nxt) + 1) if nxt else len(order),
             "passed": passed,
             "done": len(self.done),
             "total": len(order),
-            "text": _text(nxt, game) if nxt else "",
+            "text": _text(shown_n, game) if shown_n else "",
+            "available": i18n.LANG in ("fr", "en"),  # les phrases à dire ne sont reconnues qu'en français et en anglais
             "hint": self._hint(game) if self.on else "",
             "steps": steps,
         }
@@ -450,8 +456,11 @@ class Decouverte:
             self.wake = True  # « reparle » jamais réussi : app.py rallume la radio
         self.cur = None
         self.last_t = now - GAP + GAP_AFTER_TRY
+        self.save()
 
     def stop(self) -> None:
+        if 3 in self.done and 32 not in self.done:
+            self.wake = True  # arrêté après « silence », sans « reparle » : app.py rallume la radio
         self.on, self.offer, self.cur = False, "done", None
         self.save()
 
@@ -465,6 +474,7 @@ class Decouverte:
                 self._lead = L(*PRAISE[self._praise % len(PRAISE)])
                 self._praise += 1
                 self.last_t = time.monotonic() - GAP + GAP_AFTER_TRY
+                self.save()
             self._check(n)
 
     def heard(self, text: str, now: float | None = None) -> tuple[str | None, str]:
@@ -508,6 +518,7 @@ class Decouverte:
                     self.last_t = now - (GAP_TRACK if n in TRACK else GAP) + GAP_AFTER_TRY  # la suite vient vite
                     prefix = L(*PRAISE[self._praise % len(PRAISE)])
                     self._praise += 1
+                    self.save()
         if waiting and self.cur is not None:  # il a parlé, mais pas la bonne phrase : la consigne revient tout de suite
             self._wrong = True
             self.cur_t = now - TRY_WINDOW + RETRY_SOON
@@ -519,8 +530,6 @@ class Decouverte:
         now = time.monotonic() if now is None else now
         if not self.on:
             return None
-        import i18n
-
         if i18n.LANG not in ("fr", "en"):
             return None  # les phrases à essayer ne sont reconnues qu'en français et en anglais pour l'instant
         game = getattr(s, "game", "lmu")
@@ -590,9 +599,10 @@ class Decouverte:
             if not all(k in self.shown for k in TRACK if not self._skip(k, game)):
                 return None
         self.last_t = now
+        self.last_n = n
         self.shown.add(n)
         if self._is_try(n, game):
-            self.cur, self.cur_t, self.tries, self._wrong = n, now, 0, False
+            self.cur, self.cur_t, self.tries, self._wrong = n, now, 0, False  # (sauvé plus bas)
         else:
             self.done.add(n)
         text = getattr(self, "_lead", "") + _text(n, game)

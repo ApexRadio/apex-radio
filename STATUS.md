@@ -2,6 +2,17 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 23/12/2026 — tuto (branche `decouverte`, installé chez Laurent via `essai-laurent`)
+- Tuto en 5 minutes : fenêtre au lancement, carte « Tuto · étape n / N » + overlay par-dessus le jeu, 32 étapes sur LMU
+  (30 ailleurs : pas d'ordres de stand). Chaque consigne est une étape : on ne passe que si c'est fait/dit
+  (rappel toutes les 30 s, « Pas tout à fait » après une mauvaise phrase, « étape suivante » ou bouton pour passer).
+- Réglages à ouvrir, silence / reparle, 6 questions de plus en piste, ordres de stand (LMU), mode setup à la fin.
+- Radio normale coupée pendant le tuto, sauf l'urgent et le spotter ; elle revient après les étapes de piste.
+- Étape en attente gardée si Apex redémarre ; tuto proposé seulement en FR/EN.
+- Reste : traduire les nouvelles phrases (de, es, it, nl, pt) ; essai complet de Laurent en vraie course.
+- Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
+  (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.
+
 ## 22/12/2026
 - « Tout est chaud » seulement quand pneus (idéal − 12 °C) et freins avant (moitié du seuil, maintenant) le sont vraiment (bb3677a, installé).
 - Raccourci volant « cacher / montrer les overlays » (f691a9d, installé).

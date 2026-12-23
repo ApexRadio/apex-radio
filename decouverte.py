@@ -32,7 +32,7 @@ GAP_AFTER_TRY = 3.0  # s après la réponse quand le pilote a bien essayé
 WARMUP_GREEN = 20.0  # s après le départ de la course : pas de tuto pendant le premier freinage
 # ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste, le mode setup à la fin
 GARAGE = [1, 21, 2, 22, 3, 4]
-TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14]
+TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 31]  # 30, 31 : LMU seulement
 AFTER = [15, 16, 18, 19, 17, 29, 20]
 ORDER = GARAGE + TRACK + AFTER
 TOTAL = len(ORDER)
@@ -67,6 +67,8 @@ INTENTS = {
     27: r"\brepete|\bredis\b|say again|repeat",
     28: r"va.{0,12}pleuvoir|prevision|forecast|going to rain",
     29: r"chang\w* (au|sur le|dans le) (setup|reglage)|conseil.{0,10}(setup|reglage)|setup advice|change (on|in) the setup",
+    30: r"(deux|2|quatre|4) (pneus? )?(avant|arriere)|garde (les )?pneus|pneus? (pluie|mouille)|change.{0,20}pneu",
+    31: r"repar|carrosserie|pas d'?essence|sans (ravitaill|essence)|no fuel|repair",
     14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)",
 }
 
@@ -252,6 +254,22 @@ STEPS = {
         lambda: L("Pour la météo à venir, dis « est-ce qu'il va pleuvoir ».", 'For the forecast, say "is it going to rain".'),
         True,
     ),
+    30: (
+        "course",
+        lambda: L(
+            "Pour l'arrêt, tu peux tout me demander : « change seulement les deux avant », « garde les pneus », ou « mets les pneus pluie ».",
+            'For the stop, you can ask me anything: "change only the two fronts", "keep the tyres", or "fit the wet tyres".',
+        ),
+        True,
+    ),
+    31: (
+        "course",
+        lambda: L(
+            "Pareil pour les réparations et l'essence : « répare la carrosserie », ou « pas d'essence au prochain arrêt ». Je règle le menu des stands tout seul.",
+            'Same for repairs and fuel: "fix the bodywork", or "no fuel at the next stop". I set the pit menu myself.',
+        ),
+        True,
+    ),
     29: (
         "apres",
         lambda: L(
@@ -328,7 +346,11 @@ class Decouverte:
         return n in self.done or n in self.shown
 
     def _skip(self, n: int, game: str) -> bool:
-        return False  # 23/12 : le texte change selon le jeu (_text) plutôt que de sauter une étape
+        # le texte change selon le jeu (_text) ; seuls les ordres pour le menu des stands sont propres à LMU
+        return n in (30, 31) and game != "lmu"
+
+    def _order(self, game: str = "lmu") -> list[int]:
+        return [n for n in ORDER if not self._skip(n, game)]
 
     def _next_n(self, game: str = "lmu") -> int | None:
         # 23/12 : le tuto présente toutes ses étapes, même une fonction déjà utilisée (l'atelier setup n'était jamais présenté)
@@ -362,18 +384,19 @@ class Decouverte:
     def info(self, game: str = "lmu") -> dict:
         """Pour la fenêtre du lancement et la carte « Tuto » du tableau de bord."""
         steps = []
-        for n in ORDER:
+        order = self._order(game)
+        for n in order:
             st = "cur" if n == self.cur else "done" if n in self.done else "seen" if n in self.shown else "todo"
             steps.append({"n": n, "state": st, "text": _text(n, game)})
         nxt = self.cur or self._next_n(game)
-        passed = sum(1 for n in ORDER if n in self.shown)
+        passed = sum(1 for n in order if n in self.shown)
         return {
             "on": self.on,
             "ask": self.offer == "todo",
-            "step": (ORDER.index(nxt) + 1) if nxt else TOTAL,
+            "step": (order.index(nxt) + 1) if nxt else len(order),
             "passed": passed,
             "done": len(self.done),
-            "total": TOTAL,
+            "total": len(order),
             "text": _text(nxt, game) if nxt else "",
             "hint": self._hint(game) if self.on else "",
             "steps": steps,
@@ -468,8 +491,8 @@ class Decouverte:
                     "During the tutorial, that's all I'll talk about.",
                 )
             return L(
-                f"On reprend le tuto à l'étape {ORDER.index(n) + 1}. Pendant le tuto, je ne te parle que de lui.",
-                f"Back to the tutorial, step {ORDER.index(n) + 1}. During the tutorial, that's all I'll talk about.",
+                f"On reprend le tuto à l'étape {self._order(game).index(n) + 1}. Pendant le tuto, je ne te parle que de lui.",
+                f"Back to the tutorial, step {self._order(game).index(n) + 1}. During the tutorial, that's all I'll talk about.",
             )
         if not getattr(s, "connected", False):
             return None
@@ -506,7 +529,7 @@ class Decouverte:
         elif n in AFTER:
             if not garage:
                 return None
-            if not all(k in self.shown for k in TRACK):
+            if not all(k in self.shown for k in TRACK if not self._skip(k, game)):
                 return None
         self.last_t = now
         self.shown.add(n)
@@ -515,7 +538,7 @@ class Decouverte:
         else:
             self.done.add(n)
         text = _text(n, game)
-        if n == TRACK[-1]:
+        if n in TRACK and self._next_n(game) not in TRACK:  # dernière étape de piste
             text += " " + L(
                 "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
                 "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",

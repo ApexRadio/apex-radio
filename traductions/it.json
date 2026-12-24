@@ -2094,26 +2094,20 @@
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-   "ou": "app.py:1444",
+   "ou": "app.py:1449",
    "texte": "L'officina AC EVO non è pronta."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1453",
+   "ou": "app.py:1458",
    "texte": "Questo setup non esiste più."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1466",
+   "ou": "app.py:1471",
    "texte": "Salvato in {0}. Caricalo nel garage."
-  },
-  {
-   "fr": "Setup remis en version {0}. Recharge-le au garage.",
-   "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1498",
-   "texte": "Setup ripristinato alla versione {0}. Ricaricalo ai box."
   },
   {
    "fr": "Radio active.",
@@ -2122,22 +2116,22 @@
    "texte": "Radio attiva."
   },
   {
+   "fr": "Setup remis en version {0}. Recharge-le au garage.",
+   "en": "Setup restored to version {0}. Reload it in the garage.",
+   "ou": "app.py:1503",
+   "texte": "Setup ripristinato alla versione {0}. Ricaricalo ai box."
+  },
+  {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1533",
+   "ou": "app.py:1538",
    "texte": "Salvato in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1540",
+   "ou": "app.py:1545",
    "texte": "Setup {0} aggiornato, versione {1}. Ricaricalo ai box, rifaccio l'analisi."
-  },
-  {
-   "fr": "Radio check, tu m'entends ici ?",
-   "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1568",
-   "texte": "Prova radio, mi senti qui?"
   },
   {
    "fr": "Mode silence : je ne te dis plus que l'urgent.",
@@ -2146,10 +2140,10 @@
    "texte": "Modalità silenziosa: solo chiamate urgenti."
   },
   {
-   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
-   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1588",
-   "texte": "Scarico la voce di {1}, {2} prende la radio tra un minuto."
+   "fr": "Radio check, tu m'entends ici ?",
+   "en": "Radio check, can you hear me here?",
+   "ou": "app.py:1573",
+   "texte": "Prova radio, mi senti qui?"
   },
   {
    "fr": "Fin du silence, je te redonne toutes les infos.",
@@ -2158,9 +2152,15 @@
    "texte": "Modalità silenziosa disattivata, di nuovo tutte le info."
   },
   {
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
+   "ou": "app.py:1593",
+   "texte": "Scarico la voce di {1}, {2} prende la radio tra un minuto."
+  },
+  {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1595",
+   "ou": "app.py:1600",
    "texte": "Prova radio. Mi ricevi? Siamo pronti per la gara."
   },
   {
@@ -2178,7 +2178,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1983",
+   "ou": "app.py:1988",
    "texte": "Questa cartella non contiene setup LMU."
   },
   {
@@ -9376,328 +9376,376 @@
    "texte": "Avvertimento della direzione gara, bandiera bianca e nera. Attenzione, la prossima volta è penalità."
   },
   {
+   "fr": "Voitures différentes",
+   "en": "Different cars",
+   "ou": "trophees.py:100",
+   "texte": "Auto diverse"
+  },
+  {
    "fr": "Podiums en course",
    "en": "Race podiums",
-   "ou": "trophees.py:100",
+   "ou": "trophees.py:101",
    "texte": "Podi in gara"
   },
   {
    "fr": "Victoires",
    "en": "Wins",
-   "ou": "trophees.py:101",
+   "ou": "trophees.py:102",
    "texte": "Vittorie"
   },
   {
    "fr": "Places gagnées dans une même course",
    "en": "Places gained in one race",
-   "ou": "trophees.py:102",
+   "ou": "trophees.py:103",
    "texte": "Posizioni guadagnate in una sola gara"
   },
   {
    "fr": "Durée d'une course, en heures",
    "en": "Length of one race, in hours",
-   "ou": "trophees.py:103",
+   "ou": "trophees.py:104",
    "texte": "Durata di una gara, in ore"
   },
   {
    "fr": "Arrêts au stand",
    "en": "Pit stops",
-   "ou": "trophees.py:104",
+   "ou": "trophees.py:105",
    "texte": "Pit stop"
   },
   {
    "fr": "Setups faits par l'atelier",
    "en": "Setups made by the workshop",
-   "ou": "trophees.py:105",
+   "ou": "trophees.py:106",
    "texte": "Setup creati dall'officina"
   },
   {
    "fr": "Tours, courses ou setups partagés",
    "en": "Laps, races or setups shared",
-   "ou": "trophees.py:106",
+   "ou": "trophees.py:107",
    "texte": "Giri, gare o setup condivisi"
   },
   {
    "fr": "Records perso battus",
    "en": "Personal bests beaten",
-   "ou": "trophees.py:107",
+   "ou": "trophees.py:108",
    "texte": "Record personali battuti"
   },
   {
    "fr": "Courses sans contact ni tête-à-queue",
    "en": "Races without contact or spin",
-   "ou": "trophees.py:108",
+   "ou": "trophees.py:109",
    "texte": "Gare senza contatti né testacoda"
   },
   {
    "fr": "Relais en équipe",
    "en": "Team stints",
-   "ou": "trophees.py:109",
+   "ou": "trophees.py:110",
    "texte": "Stint in squadra"
   },
   {
    "fr": "Questions posées à l'ingé",
    "en": "Questions asked to the engineer",
-   "ou": "trophees.py:110",
+   "ou": "trophees.py:111",
    "texte": "Domande all'ingegnere"
   },
   {
    "fr": "Jeux différents avec Apex",
    "en": "Different games with Apex",
-   "ou": "trophees.py:111",
+   "ou": "trophees.py:112",
    "texte": "Giochi diversi con Apex"
+  },
+  {
+   "fr": "prochain : {0} à {1} trophées",
+   "en": "next: {0} at {1} trophies",
+   "ou": "trophees.py:397",
+   "texte": "prossimo: {0} a {1} trofei"
+  },
+  {
+   "fr": "Trophées de {0}",
+   "en": "{0}'s trophies",
+   "ou": "trophees.py:403",
+   "texte": "Trofei di {0}"
+  },
+  {
+   "fr": "Mes trophées",
+   "en": "My trophies",
+   "ou": "trophees.py:403",
+   "texte": "I miei trofei"
+  },
+  {
+   "fr": "Je prépare l'image…",
+   "en": "Preparing the image…",
+   "ou": "trophees.py:404",
+   "texte": "Preparo l'immagine…"
+  },
+  {
+   "fr": "Image prête et copiée : colle-la dans Discord avec Ctrl+V.",
+   "en": "Image ready and copied: paste it in Discord with Ctrl+V.",
+   "ou": "trophees.py:405",
+   "texte": "Immagine pronta e copiata: incollala su Discord con Ctrl+V."
+  },
+  {
+   "fr": "Image prête : l'Explorateur te montre le fichier.",
+   "en": "Image ready: Explorer shows you the file.",
+   "ou": "trophees.py:408",
+   "texte": "Immagine pronta: Esplora file ti mostra il file."
+  },
+  {
+   "fr": "Impossible de faire l'image.",
+   "en": "Couldn't make the image.",
+   "ou": "trophees.py:409",
+   "texte": "Impossibile creare l'immagine."
   },
   {
    "fr": "Obtenu",
    "en": "Unlocked",
-   "ou": "trophees.py:376",
+   "ou": "trophees.py:510",
    "texte": "Ottenuto"
   },
   {
    "fr": "Pas encore",
    "en": "Not yet",
-   "ou": "trophees.py:376",
+   "ou": "trophees.py:510",
    "texte": "Non ancora"
   },
   {
    "fr": "tout débloqué",
    "en": "all unlocked",
-   "ou": "trophees.py:383",
+   "ou": "trophees.py:517",
    "texte": "tutto sbloccato"
   },
   {
    "fr": "pas encore de rôle",
    "en": "no role yet",
-   "ou": "trophees.py:395",
+   "ou": "trophees.py:529",
    "texte": "ancora nessun ruolo"
   },
   {
    "fr": "Vainqueur",
    "en": "Winner",
-   "ou": "trophees.py:398",
+   "ou": "trophees.py:532",
    "texte": "Vincitore"
   },
   {
    "fr": "Marathonien (100 h)",
    "en": "Marathon runner (100 h)",
-   "ou": "trophees.py:399",
+   "ou": "trophees.py:533",
    "texte": "Maratoneta (100 h)"
   },
   {
    "fr": "Trophées",
    "en": "Trophies",
-   "ou": "trophees.py:402",
+   "ou": "trophees.py:536",
    "texte": "Trofei"
   },
   {
    "fr": "Rôle Discord",
    "en": "Discord role",
-   "ou": "trophees.py:404",
+   "ou": "trophees.py:538",
    "texte": "Ruolo Discord"
-  },
-  {
-   "fr": "prochain : {0} à {1} trophées",
-   "en": "next: {0} at {1} trophies",
-   "ou": "trophees.py:405",
-   "texte": "prossimo: {0} a {1} trofei"
   },
   {
    "fr": "Rôle à part",
    "en": "Extra role",
-   "ou": "trophees.py:408",
+   "ou": "trophees.py:542",
    "texte": "Ruolo speciale"
   },
   {
    "fr": "obtenu",
    "en": "unlocked",
-   "ou": "trophees.py:409",
+   "ou": "trophees.py:543",
    "texte": "ottenuto"
   },
   {
    "fr": "pas encore",
    "en": "not yet",
-   "ou": "trophees.py:409",
+   "ou": "trophees.py:543",
    "texte": "non ancora"
   },
   {
    "fr": "Comptés avec ce qu’Apex garde sur ce PC, passé compris. Chaque niveau (bronze, argent, or) compte pour un trophée.",
    "en": "Counted from what Apex keeps on this PC, past included. Each level (bronze, silver, gold) counts as one trophy.",
-   "ou": "trophees.py:423",
+   "ou": "trophees.py:557",
    "texte": "Contati con ciò che Apex conserva su questo PC, passato compreso. Ogni livello (bronzo, argento, oro) vale un trofeo."
+  },
+  {
+   "fr": "📤 Image à partager",
+   "en": "📤 Image to share",
+   "ou": "trophees.py:559",
+   "texte": "📤 Immagine da condividere"
+  },
+  {
+   "fr": "Une image de tes trophées, à coller sur Discord.",
+   "en": "An image of your trophies, to paste on Discord.",
+   "ou": "trophees.py:560",
+   "texte": "Un'immagine dei tuoi trofei, da incollare su Discord."
   },
   {
    "fr": "Trophées · Apex Radio",
    "en": "Trophies · Apex Radio",
-   "ou": "trophees.py:427",
+   "ou": "trophees.py:565",
    "texte": "Trofei · Apex Radio"
   },
   {
    "fr": "Contact radio",
    "en": "Radio check",
-   "ou": "trophees.py:67",
+   "ou": "trophees.py:68",
    "texte": "Contatto radio"
   },
   {
    "fr": "Tuto bouclé",
    "en": "Tutorial done",
-   "ou": "trophees.py:68",
+   "ou": "trophees.py:69",
    "texte": "Tutorial completato"
   },
   {
    "fr": "Première course",
    "en": "First race",
-   "ou": "trophees.py:69",
+   "ou": "trophees.py:70",
    "texte": "Prima gara"
   },
   {
    "fr": "Rouleur",
    "en": "Lap runner",
-   "ou": "trophees.py:70",
+   "ou": "trophees.py:71",
    "texte": "Macinachilometri"
   },
   {
    "fr": "Heures de vol",
    "en": "Flight hours",
-   "ou": "trophees.py:71",
+   "ou": "trophees.py:72",
    "texte": "Ore di volo"
   },
   {
    "fr": "Habitué",
    "en": "Regular",
-   "ou": "trophees.py:72",
+   "ou": "trophees.py:73",
    "texte": "Assiduo"
   },
   {
    "fr": "Globe-trotter",
    "en": "Globetrotter",
-   "ou": "trophees.py:73",
+   "ou": "trophees.py:74",
    "texte": "Giramondo"
   },
   {
    "fr": "Collectionneur",
    "en": "Collector",
-   "ou": "trophees.py:74",
+   "ou": "trophees.py:75",
    "texte": "Collezionista"
   },
   {
    "fr": "Podium",
    "en": "Podium",
-   "ou": "trophees.py:75",
+   "ou": "trophees.py:76",
    "texte": "Podio"
   },
   {
    "fr": "Victoire",
    "en": "Winner",
-   "ou": "trophees.py:76",
+   "ou": "trophees.py:77",
    "texte": "Vittoria"
   },
   {
    "fr": "Remontada",
    "en": "Comeback",
-   "ou": "trophees.py:77",
+   "ou": "trophees.py:78",
    "texte": "Rimonta"
   },
   {
    "fr": "Endurance",
    "en": "Endurance",
-   "ou": "trophees.py:78",
+   "ou": "trophees.py:79",
    "texte": "Endurance"
   },
   {
    "fr": "Box box",
    "en": "Box box",
-   "ou": "trophees.py:79",
+   "ou": "trophees.py:80",
    "texte": "Box box"
   },
   {
    "fr": "Atelier setup",
    "en": "Setup workshop",
-   "ou": "trophees.py:80",
+   "ou": "trophees.py:81",
    "texte": "Officina setup"
   },
   {
    "fr": "Partageur",
    "en": "Sharer",
-   "ou": "trophees.py:81",
+   "ou": "trophees.py:82",
    "texte": "Generoso"
   },
   {
    "fr": "Chrono",
    "en": "Stopwatch",
-   "ou": "trophees.py:82",
+   "ou": "trophees.py:83",
    "texte": "Cronometro"
   },
   {
    "fr": "Course propre",
    "en": "Clean race",
-   "ou": "trophees.py:83",
+   "ou": "trophees.py:84",
    "texte": "Gara pulita"
   },
   {
    "fr": "Relayeur",
    "en": "Stint driver",
-   "ou": "trophees.py:84",
+   "ou": "trophees.py:85",
    "texte": "Staffettista"
   },
   {
    "fr": "Bavard",
    "en": "Chatterbox",
-   "ou": "trophees.py:85",
+   "ou": "trophees.py:86",
    "texte": "Loquace"
   },
   {
    "fr": "Multi-jeux",
    "en": "Multi-game",
-   "ou": "trophees.py:86",
+   "ou": "trophees.py:87",
    "texte": "Multigioco"
   },
   {
    "fr": "Une première séance avec Apex",
    "en": "A first session with Apex",
-   "ou": "trophees.py:92",
+   "ou": "trophees.py:93",
    "texte": "Una prima sessione con Apex"
   },
   {
    "fr": "Finir le tuto de 5 minutes",
    "en": "Finish the 5-minute tutorial",
-   "ou": "trophees.py:93",
+   "ou": "trophees.py:94",
    "texte": "Finire il tutorial di 5 minuti"
   },
   {
    "fr": "Finir une course avec Apex",
    "en": "Finish a race with Apex",
-   "ou": "trophees.py:94",
+   "ou": "trophees.py:95",
    "texte": "Finire una gara con Apex"
   },
   {
    "fr": "Tours bouclés",
    "en": "Laps completed",
-   "ou": "trophees.py:95",
+   "ou": "trophees.py:96",
    "texte": "Giri completati"
   },
   {
    "fr": "Heures au volant",
    "en": "Hours at the wheel",
-   "ou": "trophees.py:96",
+   "ou": "trophees.py:97",
    "texte": "Ore al volante"
   },
   {
    "fr": "Courses terminées",
    "en": "Races finished",
-   "ou": "trophees.py:97",
+   "ou": "trophees.py:98",
    "texte": "Gare concluse"
   },
   {
    "fr": "Circuits différents",
    "en": "Different tracks",
-   "ou": "trophees.py:98",
-   "texte": "Circuiti diversi"
-  },
-  {
-   "fr": "Voitures différentes",
-   "en": "Different cars",
    "ou": "trophees.py:99",
-   "texte": "Auto diverse"
+   "texte": "Circuiti diversi"
   },
   {
    "fr": "downloading",

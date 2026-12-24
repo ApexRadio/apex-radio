@@ -27,6 +27,7 @@ SETUPS = DATA / "setups_history.json"
 SHARED = (DATA / "tours partagés", DATA / "courses partagées")
 TUTO = DATA / "decouverte.json"
 COUNTERS = DATA / "trophees.json"
+IMAGE = DATA / "Trophees Apex Radio.png"  # image à partager (bouton de la page Trophées)
 TUTO_END = 20  # dernière étape du tuto (« Tu as fait le tour de ce que je sais faire »)
 
 # (id, icône, seuils) ; un seul seuil = trophée simple (compte pour 1), trois = bronze / argent / or (comptent pour 3)
@@ -350,6 +351,139 @@ def compute(st: dict | None = None) -> dict:
     }
 
 
+# ------------------------------------------------------------------ image à partager
+def save_image(data_url: str):
+    """Enregistre l'image des trophées faite par la page (PNG en base64). None si ce n'est pas un vrai PNG."""
+    import base64
+
+    head = "data:image/png;base64,"
+    if not isinstance(data_url, str) or not data_url.startswith(head) or len(data_url) > 12_000_000:
+        return None
+    try:
+        raw = base64.b64decode(data_url[len(head) :], validate=True)
+    except Exception:
+        return None
+    if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        return None
+    IMAGE.parent.mkdir(parents=True, exist_ok=True)
+    IMAGE.write_bytes(raw)
+    return IMAGE
+
+
+def _share_data(r: dict) -> dict:
+    """Ce que la page dessine sur l'image : total, rôle, médailles, les 20 trophées."""
+    import phrases
+
+    name = phrases.DRIVER
+    medals = {"or": 0, "argent": 0, "bronze": 0, "seuls": 0}
+    for it in r["items"]:
+        if len(it["levels"]) == 1:
+            medals["seuls"] += it["level"]
+        elif it["level"]:
+            medals[("bronze", "argent", "or")[it["level"] - 1]] += 1
+    nxt = r["next_role"]
+    extra = [
+        t
+        for t, ok in (
+            ("🏆 " + L("Vainqueur", "Winner"), r["vainqueur"]),
+            ("🌙 " + L("Marathonien (100 h)", "Marathon runner (100 h)"), r["marathonien"]),
+        )
+        if ok
+    ]
+    return {
+        "total": r["total"],
+        "max": r["max"],
+        "role": r["role"] or L("pas encore de rôle", "no role yet"),
+        "next": L(f"prochain : {nxt[1]} à {nxt[0]} trophées", f"next: {nxt[1]} at {nxt[0]} trophies") if nxt else "",
+        "medals": medals,
+        "extra": extra,
+        "items": [{"icon": it["icon"], "level": it["level"], "n": len(it["levels"])} for it in r["items"]],
+        "date": time.strftime("%d/%m/%Y"),
+        "t": {
+            "title": L(f"Trophées de {name}", f"{name}'s trophies") if name else L("Mes trophées", "My trophies"),
+            "busy": L("Je prépare l'image…", "Preparing the image…"),
+            "done": L(
+                "Image prête et copiée : colle-la dans Discord avec Ctrl+V.", "Image ready and copied: paste it in Discord with Ctrl+V."
+            ),
+            "file": L("Image prête : l'Explorateur te montre le fichier.", "Image ready: Explorer shows you the file."),
+            "fail": L("Impossible de faire l'image.", "Couldn't make the image."),
+        },
+    }
+
+
+_SHARE_JS = r"""<script>
+(() => {
+const D = TRO_DATA;
+const btn = document.getElementById("troshare"), msg = document.getElementById("troshmsg"), img = document.getElementById("troimg");
+function logo(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s / 100, s / 100);
+  const gA = g.createLinearGradient(10, 15, 95, 90); gA.addColorStop(0, "#00E5FF"); gA.addColorStop(.5, "#5FB8FF"); gA.addColorStop(1, "#FF2E88");
+  const gB = g.createLinearGradient(0, 0, 100, 100); gB.addColorStop(0, "#00E5FF"); gB.addColorStop(1, "#FF2E88");
+  g.fillStyle = "#0B1118"; g.beginPath(); g.roundRect(0, 0, 100, 100, 22); g.fill();
+  g.strokeStyle = gB; g.lineWidth = 3.5; g.beginPath(); g.roundRect(2.5, 2.5, 95, 95, 19.5); g.stroke();
+  g.fillStyle = gA; g.fill(new Path2D("M10 84 L42 22 Q50 8 58 22 L90 84 H71 L50 42 L29 84 Z"));
+  g.fillStyle = "#0B1118"; g.fill(new Path2D("M5 83 C 28 63, 58 52, 93 45.5 L93 53.5 C 62 59, 34 70, 11 90 Z"));
+  g.fillStyle = gA; g.fill(new Path2D("M7 82 C 30 63, 60 52, 92 47.5 C 64 56, 38 67, 14 86 Z"));
+  g.restore();
+}
+async function draw() {
+  try { await Promise.all(["900 34px Orbitron", "700 120px 'JetBrains Mono'", "600 22px Inter"].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  g.fillStyle = "#06070B"; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = .035; g.strokeStyle = "#ffffff"; g.lineWidth = 7;
+  for (let x = -H; x < W; x += 26) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.stroke(); }
+  g.restore();
+  const glow = g.createRadialGradient(980, 120, 10, 980, 120, 560); glow.addColorStop(0, "rgba(255,46,136,.20)"); glow.addColorStop(1, "rgba(255,46,136,0)");
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  logo(g, 64, 50, 80);
+  g.textBaseline = "alphabetic"; g.font = "900 34px Orbitron, sans-serif"; g.fillStyle = "#F4F7FB"; g.fillText("APEX", 164, 104);
+  g.fillStyle = "#00E5FF"; g.fillText("//RADIO", 164 + g.measureText("APEX").width, 104);
+  g.font = "600 22px Inter, sans-serif"; g.fillStyle = "#9AA6B8"; g.fillText(D.t.title.toUpperCase(), 64, 196);
+  g.font = "700 120px 'JetBrains Mono', monospace"; g.fillStyle = "#F4F7FB"; g.fillText(String(D.total), 58, 318);
+  const w = g.measureText(String(D.total)).width;
+  g.font = "700 46px 'JetBrains Mono', monospace"; g.fillStyle = "#9AA6B8"; g.fillText(" / " + D.max, 58 + w, 318);
+  const gr = g.createLinearGradient(64, 0, 560, 0); gr.addColorStop(0, "#00E5FF"); gr.addColorStop(.5, "#9D6BFF"); gr.addColorStop(1, "#FF2E88");
+  g.font = "900 32px Orbitron, sans-serif"; g.fillStyle = gr; g.fillText(D.role.toUpperCase(), 64, 382);
+  if (D.next) { g.font = "600 18px Inter, sans-serif"; g.fillStyle = "#9AA6B8"; g.fillText(D.next, 64, 416); }
+  const m = D.medals; g.font = "600 28px Inter, sans-serif"; g.fillStyle = "#F4F7FB";
+  g.fillText(`🥇 ${m.or}    🥈 ${m.argent}    🥉 ${m.bronze}    ✅ ${m.seuls}`, 64, 492);
+  if (D.extra.length) { g.font = "600 21px Inter, sans-serif"; g.fillStyle = "#FFD23F"; g.fillText(D.extra.join("   ·   "), 64, 544); }
+  g.font = "600 16px Inter, sans-serif"; g.fillStyle = "#6F7B8E"; g.fillText("apex-radio.lolotuner.workers.dev  ·  " + D.date, 64, 600);
+  const x0 = 612, y0 = 150, cs = 100, gap = 12;
+  D.items.forEach((it, i) => {
+    const x = x0 + (i % 5) * (cs + gap), y = y0 + Math.floor(i / 5) * (cs + gap), got = it.level > 0;
+    g.fillStyle = got ? "rgba(255,210,63,.07)" : "#0B0F16"; g.beginPath(); g.roundRect(x, y, cs, cs, 16); g.fill();
+    g.strokeStyle = got ? "rgba(255,210,63,.65)" : "#1A2330"; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, cs, cs, 16); g.stroke();
+    // (une émoji en couleur prend l'opacité du pinceau : pinceau opaque, puis un voile sur les trophées pas encore obtenus)
+    g.save(); g.fillStyle = "#ffffff"; g.font = "46px 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(it.icon, x + cs / 2, y + cs / 2 + 4);
+    if (got) {
+      g.font = "22px 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+      g.fillText(it.n === 1 ? "✅" : ["🥉", "🥈", "🥇"][it.level - 1], x + cs - 16, y + 17);
+    } else {
+      g.fillStyle = "rgba(11,15,22,.78)"; g.beginPath(); g.roundRect(x + 1, y + 1, cs - 2, cs - 2, 15); g.fill();
+    }
+    g.restore();
+  });
+  const bar = g.createLinearGradient(0, 0, W, 0); bar.addColorStop(0, "#00E5FF"); bar.addColorStop(.5, "#9D6BFF"); bar.addColorStop(1, "#FF2E88");
+  g.fillStyle = bar; g.fillRect(0, H - 8, W, 8); g.fillStyle = "#FFD43B"; g.fillRect(64, H - 8, 72, 8);
+  return c.toDataURL("image/png");
+}
+btn.onclick = async () => {
+  btn.disabled = true; msg.textContent = D.t.busy;
+  try {
+    const url = await draw();
+    img.src = url; img.hidden = false;
+    const r = await (await fetch("/api/share/trophees", { method: "POST", body: JSON.stringify({ png: url }) })).json();
+    msg.textContent = !r.ok ? D.t.fail : r.clip ? D.t.done : D.t.file;
+  } catch (e) { msg.textContent = D.t.fail; }
+  btn.disabled = false;
+};
+})();
+</script>"""
+
+
 # ------------------------------------------------------------------ page « Trophées »
 def _num(v: float, tid: str) -> str:
     if tid in {"heures", "endurance"}:  # (un ensemble : un tuple de 2 textes passerait pour une traduction)
@@ -422,6 +556,10 @@ def page() -> str:
         + f"<h1>🏆 {L('TROPHÉES', 'TROPHIES')}</h1>"
         + f'<p class="muted">{L("Comptés avec ce qu’Apex garde sur ce PC, passé compris. Chaque niveau (bronze, argent, or) compte pour un trophée.", "Counted from what Apex keeps on this PC, past included. Each level (bronze, silver, gold) counts as one trophy.")}</p>'
         + head
+        + f'<div style="margin:14px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button id="troshare">{L("📤 Image à partager", "📤 Image to share")}</button>'
+        + f'<span id="troshmsg" class="muted">{L("Une image de tes trophées, à coller sur Discord.", "An image of your trophies, to paste on Discord.")}</span></div>'
+        + '<img id="troimg" hidden alt="" style="max-width:600px;width:100%;border-radius:12px;border:1px solid var(--line);margin-top:8px">'
         + f'<div class="trogrid">{"".join(cards)}</div>'
+        + _SHARE_JS.replace("TRO_DATA", json.dumps(_share_data(r), ensure_ascii=False).replace("</", "<\\/"))
     )
     return _page(L("Trophées · Apex Radio", "Trophies · Apex Radio"), body)

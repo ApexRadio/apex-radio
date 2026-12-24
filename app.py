@@ -1383,6 +1383,11 @@ def make_handler(state: State):
                             )
                         )
                         out = {"ok": sent, "set": True, "why": why}
+                elif what == "trophees":  # image de la page Trophées : enregistrée, presse-papiers (Ctrl+V dans Discord), Explorateur
+                    import trophees
+
+                    f = trophees.save_image(req.get("png"))
+                    out = share_file(f) if f else {"ok": False}
                 elif what == "text":  # message de chronos / débrief : vers l'équipe
                     sent, why = share.post(str(req.get("text", ""))[:1900])
                     out = {"ok": sent, "why": why}

@@ -2094,26 +2094,20 @@
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-   "ou": "app.py:1444",
+   "ou": "app.py:1449",
    "texte": "De AC EVO-werkplaats is niet klaar."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1453",
+   "ou": "app.py:1458",
    "texte": "Deze setup bestaat niet meer."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1466",
+   "ou": "app.py:1471",
    "texte": "Opgeslagen in {0}. Laad het in de garage."
-  },
-  {
-   "fr": "Setup remis en version {0}. Recharge-le au garage.",
-   "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1498",
-   "texte": "Setup teruggezet naar versie {0}. Laad het opnieuw in de garage."
   },
   {
    "fr": "Radio active.",
@@ -2122,22 +2116,22 @@
    "texte": "Radio aan."
   },
   {
+   "fr": "Setup remis en version {0}. Recharge-le au garage.",
+   "en": "Setup restored to version {0}. Reload it in the garage.",
+   "ou": "app.py:1503",
+   "texte": "Setup teruggezet naar versie {0}. Laad het opnieuw in de garage."
+  },
+  {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1533",
+   "ou": "app.py:1538",
    "texte": "Opgeslagen in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1540",
+   "ou": "app.py:1545",
    "texte": "Setup {0} bijgewerkt, versie {1}. Laad het opnieuw in de garage, ik analyseer opnieuw."
-  },
-  {
-   "fr": "Radio check, tu m'entends ici ?",
-   "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1568",
-   "texte": "Radiocheck, hoor je me hier?"
   },
   {
    "fr": "Mode silence : je ne te dis plus que l'urgent.",
@@ -2146,10 +2140,10 @@
    "texte": "Stille modus: alleen nog dringende meldingen."
   },
   {
-   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
-   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1588",
-   "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
+   "fr": "Radio check, tu m'entends ici ?",
+   "en": "Radio check, can you hear me here?",
+   "ou": "app.py:1573",
+   "texte": "Radiocheck, hoor je me hier?"
   },
   {
    "fr": "Fin du silence, je te redonne toutes les infos.",
@@ -2158,9 +2152,15 @@
    "texte": "Stille modus uit, weer alle info."
   },
   {
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
+   "ou": "app.py:1593",
+   "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
+  },
+  {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1595",
+   "ou": "app.py:1600",
    "texte": "Radiocheck. Hoor je me? We zijn klaar om te racen."
   },
   {
@@ -2178,7 +2178,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1983",
+   "ou": "app.py:1988",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -9376,328 +9376,376 @@
    "texte": "Waarschuwing van de wedstrijdleiding, zwart-witte vlag. Let op, de volgende keer is het een straf."
   },
   {
+   "fr": "Voitures différentes",
+   "en": "Different cars",
+   "ou": "trophees.py:100",
+   "texte": "Verschillende auto's"
+  },
+  {
    "fr": "Podiums en course",
    "en": "Race podiums",
-   "ou": "trophees.py:100",
+   "ou": "trophees.py:101",
    "texte": "Podiumplaatsen in races"
   },
   {
    "fr": "Victoires",
    "en": "Wins",
-   "ou": "trophees.py:101",
+   "ou": "trophees.py:102",
    "texte": "Overwinningen"
   },
   {
    "fr": "Places gagnées dans une même course",
    "en": "Places gained in one race",
-   "ou": "trophees.py:102",
+   "ou": "trophees.py:103",
    "texte": "Gewonnen plaatsen in één race"
   },
   {
    "fr": "Durée d'une course, en heures",
    "en": "Length of one race, in hours",
-   "ou": "trophees.py:103",
+   "ou": "trophees.py:104",
    "texte": "Duur van één race, in uren"
   },
   {
    "fr": "Arrêts au stand",
    "en": "Pit stops",
-   "ou": "trophees.py:104",
+   "ou": "trophees.py:105",
    "texte": "Pitstops"
   },
   {
    "fr": "Setups faits par l'atelier",
    "en": "Setups made by the workshop",
-   "ou": "trophees.py:105",
+   "ou": "trophees.py:106",
    "texte": "Setups uit de werkplaats"
   },
   {
    "fr": "Tours, courses ou setups partagés",
    "en": "Laps, races or setups shared",
-   "ou": "trophees.py:106",
+   "ou": "trophees.py:107",
    "texte": "Gedeelde ronden, races of setups"
   },
   {
    "fr": "Records perso battus",
    "en": "Personal bests beaten",
-   "ou": "trophees.py:107",
+   "ou": "trophees.py:108",
    "texte": "Verbeterde persoonlijke records"
   },
   {
    "fr": "Courses sans contact ni tête-à-queue",
    "en": "Races without contact or spin",
-   "ou": "trophees.py:108",
+   "ou": "trophees.py:109",
    "texte": "Races zonder contact of spin"
   },
   {
    "fr": "Relais en équipe",
    "en": "Team stints",
-   "ou": "trophees.py:109",
+   "ou": "trophees.py:110",
    "texte": "Stints in een team"
   },
   {
    "fr": "Questions posées à l'ingé",
    "en": "Questions asked to the engineer",
-   "ou": "trophees.py:110",
+   "ou": "trophees.py:111",
    "texte": "Vragen aan de engineer"
   },
   {
    "fr": "Jeux différents avec Apex",
    "en": "Different games with Apex",
-   "ou": "trophees.py:111",
+   "ou": "trophees.py:112",
    "texte": "Verschillende games met Apex"
+  },
+  {
+   "fr": "prochain : {0} à {1} trophées",
+   "en": "next: {0} at {1} trophies",
+   "ou": "trophees.py:397",
+   "texte": "volgende: {0} bij {1} trofeeën"
+  },
+  {
+   "fr": "Trophées de {0}",
+   "en": "{0}'s trophies",
+   "ou": "trophees.py:403",
+   "texte": "Trofeeën van {0}"
+  },
+  {
+   "fr": "Mes trophées",
+   "en": "My trophies",
+   "ou": "trophees.py:403",
+   "texte": "Mijn trofeeën"
+  },
+  {
+   "fr": "Je prépare l'image…",
+   "en": "Preparing the image…",
+   "ou": "trophees.py:404",
+   "texte": "Ik maak de afbeelding klaar…"
+  },
+  {
+   "fr": "Image prête et copiée : colle-la dans Discord avec Ctrl+V.",
+   "en": "Image ready and copied: paste it in Discord with Ctrl+V.",
+   "ou": "trophees.py:405",
+   "texte": "Afbeelding klaar en gekopieerd: plak hem in Discord met Ctrl+V."
+  },
+  {
+   "fr": "Image prête : l'Explorateur te montre le fichier.",
+   "en": "Image ready: Explorer shows you the file.",
+   "ou": "trophees.py:408",
+   "texte": "Afbeelding klaar: de Verkenner toont je het bestand."
+  },
+  {
+   "fr": "Impossible de faire l'image.",
+   "en": "Couldn't make the image.",
+   "ou": "trophees.py:409",
+   "texte": "De afbeelding kon niet worden gemaakt."
   },
   {
    "fr": "Obtenu",
    "en": "Unlocked",
-   "ou": "trophees.py:376",
+   "ou": "trophees.py:510",
    "texte": "Behaald"
   },
   {
    "fr": "Pas encore",
    "en": "Not yet",
-   "ou": "trophees.py:376",
+   "ou": "trophees.py:510",
    "texte": "Nog niet"
   },
   {
    "fr": "tout débloqué",
    "en": "all unlocked",
-   "ou": "trophees.py:383",
+   "ou": "trophees.py:517",
    "texte": "alles ontgrendeld"
   },
   {
    "fr": "pas encore de rôle",
    "en": "no role yet",
-   "ou": "trophees.py:395",
+   "ou": "trophees.py:529",
    "texte": "nog geen rol"
   },
   {
    "fr": "Vainqueur",
    "en": "Winner",
-   "ou": "trophees.py:398",
+   "ou": "trophees.py:532",
    "texte": "Winnaar"
   },
   {
    "fr": "Marathonien (100 h)",
    "en": "Marathon runner (100 h)",
-   "ou": "trophees.py:399",
+   "ou": "trophees.py:533",
    "texte": "Marathonrijder (100 h)"
   },
   {
    "fr": "Trophées",
    "en": "Trophies",
-   "ou": "trophees.py:402",
+   "ou": "trophees.py:536",
    "texte": "Trofeeën"
   },
   {
    "fr": "Rôle Discord",
    "en": "Discord role",
-   "ou": "trophees.py:404",
+   "ou": "trophees.py:538",
    "texte": "Discord-rol"
-  },
-  {
-   "fr": "prochain : {0} à {1} trophées",
-   "en": "next: {0} at {1} trophies",
-   "ou": "trophees.py:405",
-   "texte": "volgende: {0} bij {1} trofeeën"
   },
   {
    "fr": "Rôle à part",
    "en": "Extra role",
-   "ou": "trophees.py:408",
+   "ou": "trophees.py:542",
    "texte": "Extra rol"
   },
   {
    "fr": "obtenu",
    "en": "unlocked",
-   "ou": "trophees.py:409",
+   "ou": "trophees.py:543",
    "texte": "behaald"
   },
   {
    "fr": "pas encore",
    "en": "not yet",
-   "ou": "trophees.py:409",
+   "ou": "trophees.py:543",
    "texte": "nog niet"
   },
   {
    "fr": "Comptés avec ce qu’Apex garde sur ce PC, passé compris. Chaque niveau (bronze, argent, or) compte pour un trophée.",
    "en": "Counted from what Apex keeps on this PC, past included. Each level (bronze, silver, gold) counts as one trophy.",
-   "ou": "trophees.py:423",
+   "ou": "trophees.py:557",
    "texte": "Geteld met wat Apex op deze pc bewaart, ook van vroeger. Elk niveau (brons, zilver, goud) telt als één trofee."
+  },
+  {
+   "fr": "📤 Image à partager",
+   "en": "📤 Image to share",
+   "ou": "trophees.py:559",
+   "texte": "📤 Afbeelding om te delen"
+  },
+  {
+   "fr": "Une image de tes trophées, à coller sur Discord.",
+   "en": "An image of your trophies, to paste on Discord.",
+   "ou": "trophees.py:560",
+   "texte": "Een afbeelding van je trofeeën, om in Discord te plakken."
   },
   {
    "fr": "Trophées · Apex Radio",
    "en": "Trophies · Apex Radio",
-   "ou": "trophees.py:427",
+   "ou": "trophees.py:565",
    "texte": "Trofeeën · Apex Radio"
   },
   {
    "fr": "Contact radio",
    "en": "Radio check",
-   "ou": "trophees.py:67",
+   "ou": "trophees.py:68",
    "texte": "Radiocontact"
   },
   {
    "fr": "Tuto bouclé",
    "en": "Tutorial done",
-   "ou": "trophees.py:68",
+   "ou": "trophees.py:69",
    "texte": "Tutorial voltooid"
   },
   {
    "fr": "Première course",
    "en": "First race",
-   "ou": "trophees.py:69",
+   "ou": "trophees.py:70",
    "texte": "Eerste race"
   },
   {
    "fr": "Rouleur",
    "en": "Lap runner",
-   "ou": "trophees.py:70",
+   "ou": "trophees.py:71",
    "texte": "Kilometervreter"
   },
   {
    "fr": "Heures de vol",
    "en": "Flight hours",
-   "ou": "trophees.py:71",
+   "ou": "trophees.py:72",
    "texte": "Vlieguren"
   },
   {
    "fr": "Habitué",
    "en": "Regular",
-   "ou": "trophees.py:72",
+   "ou": "trophees.py:73",
    "texte": "Vaste gast"
   },
   {
    "fr": "Globe-trotter",
    "en": "Globetrotter",
-   "ou": "trophees.py:73",
+   "ou": "trophees.py:74",
    "texte": "Wereldreiziger"
   },
   {
    "fr": "Collectionneur",
    "en": "Collector",
-   "ou": "trophees.py:74",
+   "ou": "trophees.py:75",
    "texte": "Verzamelaar"
   },
   {
    "fr": "Podium",
    "en": "Podium",
-   "ou": "trophees.py:75",
+   "ou": "trophees.py:76",
    "texte": "Podium"
   },
   {
    "fr": "Victoire",
    "en": "Winner",
-   "ou": "trophees.py:76",
+   "ou": "trophees.py:77",
    "texte": "Overwinning"
   },
   {
    "fr": "Remontada",
    "en": "Comeback",
-   "ou": "trophees.py:77",
+   "ou": "trophees.py:78",
    "texte": "Inhaalrace"
   },
   {
    "fr": "Endurance",
    "en": "Endurance",
-   "ou": "trophees.py:78",
+   "ou": "trophees.py:79",
    "texte": "Endurance"
   },
   {
    "fr": "Box box",
    "en": "Box box",
-   "ou": "trophees.py:79",
+   "ou": "trophees.py:80",
    "texte": "Box box"
   },
   {
    "fr": "Atelier setup",
    "en": "Setup workshop",
-   "ou": "trophees.py:80",
+   "ou": "trophees.py:81",
    "texte": "Setup-werkplaats"
   },
   {
    "fr": "Partageur",
    "en": "Sharer",
-   "ou": "trophees.py:81",
+   "ou": "trophees.py:82",
    "texte": "Gulle gever"
   },
   {
    "fr": "Chrono",
    "en": "Stopwatch",
-   "ou": "trophees.py:82",
+   "ou": "trophees.py:83",
    "texte": "Stopwatch"
   },
   {
    "fr": "Course propre",
    "en": "Clean race",
-   "ou": "trophees.py:83",
+   "ou": "trophees.py:84",
    "texte": "Schone race"
   },
   {
    "fr": "Relayeur",
    "en": "Stint driver",
-   "ou": "trophees.py:84",
+   "ou": "trophees.py:85",
    "texte": "Stintrijder"
   },
   {
    "fr": "Bavard",
    "en": "Chatterbox",
-   "ou": "trophees.py:85",
+   "ou": "trophees.py:86",
    "texte": "Spraakzaam"
   },
   {
    "fr": "Multi-jeux",
    "en": "Multi-game",
-   "ou": "trophees.py:86",
+   "ou": "trophees.py:87",
    "texte": "Multi-game"
   },
   {
    "fr": "Une première séance avec Apex",
    "en": "A first session with Apex",
-   "ou": "trophees.py:92",
+   "ou": "trophees.py:93",
    "texte": "Een eerste sessie met Apex"
   },
   {
    "fr": "Finir le tuto de 5 minutes",
    "en": "Finish the 5-minute tutorial",
-   "ou": "trophees.py:93",
+   "ou": "trophees.py:94",
    "texte": "De tutorial van 5 minuten afmaken"
   },
   {
    "fr": "Finir une course avec Apex",
    "en": "Finish a race with Apex",
-   "ou": "trophees.py:94",
+   "ou": "trophees.py:95",
    "texte": "Een race uitrijden met Apex"
   },
   {
    "fr": "Tours bouclés",
    "en": "Laps completed",
-   "ou": "trophees.py:95",
+   "ou": "trophees.py:96",
    "texte": "Gereden ronden"
   },
   {
    "fr": "Heures au volant",
    "en": "Hours at the wheel",
-   "ou": "trophees.py:96",
+   "ou": "trophees.py:97",
    "texte": "Uren achter het stuur"
   },
   {
    "fr": "Courses terminées",
    "en": "Races finished",
-   "ou": "trophees.py:97",
+   "ou": "trophees.py:98",
    "texte": "Uitgereden races"
   },
   {
    "fr": "Circuits différents",
    "en": "Different tracks",
-   "ou": "trophees.py:98",
-   "texte": "Verschillende circuits"
-  },
-  {
-   "fr": "Voitures différentes",
-   "en": "Different cars",
    "ou": "trophees.py:99",
-   "texte": "Verschillende auto's"
+   "texte": "Verschillende circuits"
   },
   {
    "fr": "downloading",

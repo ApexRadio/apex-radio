@@ -109,6 +109,7 @@ PHRASES = {
         "quand s'arrête la voiture devant",
         "quand s'arrête la voiture derrière",
         "la stratégie des rivaux",
+        "où je ressors si je rentre maintenant",
     ],
     "en": [
         "fuel",
@@ -140,6 +141,7 @@ PHRASES = {
         "am i losing speed",
         "when will the car ahead pit",
         "when will the car behind pit",
+        "where do i rejoin if i pit now",
         "repair everything",
         "keep the tyres",
         "keep the tires",

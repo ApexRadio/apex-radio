@@ -319,6 +319,109 @@ class RivalStops:
 STOPS = RivalStops()
 
 
+class PitLoss:
+    """Temps perdu par un arrêt au stand, appris sur les arrêts vus en course : les tiens et ceux des autres.
+    Pour une voiture : (tour d'entrée + tour de sortie) - 2 x son tour habituel juste avant (médiane des tours propres).
+    Gardé par circuit et catégorie (Documents\\Apex Radio\\stands.json) pour le savoir dès la prochaine course.
+    Sert à la question « où je ressors si je rentre maintenant ? » ; rien n'est dit de soi-même."""
+
+    FILE = DATA / "stands.json"
+    MIN, MAX = 10.0, 120.0  # s : hors de ça (passage par le stand pour une pénalité, longue réparation…), on ignore
+
+    def __init__(self) -> None:
+        self.key = None
+        self.cars: dict = {}  # voiture -> {"lap", "pit", "fcy", "hist": [(temps, stand, neutralisation, n° du tour)], "cls", "me"}
+        self.samples: list[dict] = []  # {"cls", "me", "loss"}
+        self.saved: dict | None = None  # « circuit|catégorie » -> {"loss", "n"}
+
+    def _load(self) -> dict:
+        if self.saved is None:
+            try:
+                self.saved = json.loads(self.FILE.read_text(encoding="utf-8"))
+            except Exception:
+                self.saved = {}
+        return self.saved
+
+    def update(self, s) -> None:
+        if s.session != "course" or not s.cars:
+            return
+        key = (s.track, s.session_code)
+        if key != self.key:
+            self.key, self.cars, self.samples = key, {}, []
+        fcy = getattr(s, "game_phase", 5) != 5  # neutralisation, départ, drapeau rouge : tours à part
+        for c in s.cars:
+            k = RivalStops.car_key(c)
+            if k is None or c.get("laps") is None:
+                continue
+            n = int(c.get("laps") or 0)
+            rec = self.cars.get(k)
+            if rec is None:
+                self.cars[k] = {"lap": n, "pit": bool(c.get("pits")), "fcy": fcy, "hist": [], "cls": c.get("cls"), "me": bool(c.get("me"))}
+                continue
+            rec["pit"] = rec["pit"] or bool(c.get("pits"))
+            rec["fcy"] = rec["fcy"] or fcy
+            if n <= rec["lap"]:
+                continue
+            t = c.get("last")
+            if n == rec["lap"] + 1 and t and t > 0:
+                rec["hist"].append((float(t), rec["pit"], rec["fcy"], rec["lap"] + 1))
+                del rec["hist"][:-12]
+                self._sample(s, rec)
+            rec["lap"], rec["pit"], rec["fcy"] = n, bool(c.get("pits")), fcy
+
+    def _sample(self, s, rec: dict) -> None:
+        h = rec["hist"]
+        if len(h) < 4 or h[-1][1] or h[-1][2]:
+            return  # on mesure quand un tour propre suit le ou les tours passés par le stand
+        i = len(h) - 1
+        while i > 0 and h[i - 1][1]:
+            i -= 1
+        block = h[i : len(h) - 1]
+        if not block or len(block) > 3 or any(x[2] for x in block):
+            return  # pas d'arrêt juste avant, ou arrêt sous neutralisation (il coûte moins : on ne le compte pas)
+        base = [x[0] for x in h[:i] if not x[1] and not x[2] and x[3] >= 2][-5:]
+        if len(base) < 2:
+            return
+        loss = sum(x[0] for x in block) - len(block) * statistics.median(base)
+        if not (self.MIN <= loss <= self.MAX):
+            return
+        self.samples.append({"cls": rec["cls"], "me": rec["me"], "loss": loss})
+        self._remember(s, rec["cls"])
+
+    def _remember(self, s, cls) -> None:
+        vals = [x["loss"] for x in self.samples if x["cls"] == cls]
+        if not vals or not s.track:
+            return
+        saved = self._load()
+        k = f"{s.track}|{cls}"
+        v = round(statistics.median(vals), 1)
+        if abs((saved.get(k) or {}).get("loss", -99) - v) < 0.2:
+            return
+        saved[k] = {"loss": v, "n": len(vals)}
+        try:
+            self.FILE.parent.mkdir(parents=True, exist_ok=True)
+            self.FILE.write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+
+    def estimate(self, s, cls) -> float | None:
+        """Ce que coûte un arrêt : tes arrêts d'abord, sinon ceux de ta catégorie, sinon la dernière course ici."""
+        for vals in (
+            [x["loss"] for x in self.samples if x["me"]],
+            [x["loss"] for x in self.samples if x["cls"] == cls],
+        ):
+            if vals:
+                return float(statistics.median(vals))
+        old = self._load().get(f"{s.track}|{cls}") or {}
+        if old.get("loss"):
+            return float(old["loss"])
+        vals = [x["loss"] for x in self.samples]
+        return float(statistics.median(vals)) if vals else None
+
+
+PITS = PitLoss()
+
+
 # ===================================================================== undercut / overcut
 class Undercut:
     def __init__(self) -> None:
@@ -337,6 +440,7 @@ class Undercut:
 
     def update(self, s, plan, say) -> None:
         STOPS.update(s)  # arrêts des rivaux, pour la question « quand s'arrête la voiture devant ? »
+        PITS.update(s)  # temps perdu au stand, pour la question « où je ressors ? »
         if not s.on_track or s.session != "course" or s.game_phase != 5:
             self.prev = {"ahead": (None, False), "behind": (None, False)}
             return

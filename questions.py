@@ -1312,6 +1312,101 @@ TOPICS[:0] = [
 ]
 
 
+REJOIN_RX = (
+    r"\b(ou|derriere qui|devant qui|en quelle position|a quelle place|quelle place|quelle position)\b.{0,30}\bressor\w*"
+    r"|\bressor\w*\b.{0,25}\b(ou|derriere|devant|quelle (place|position)|trafic|air libre)\b"
+    r"|\bsi (je|j|on) (rentre|rentrais|m arrete|m arretais|s arrete|box\w*)\b.{0,40}\b(ou|place|places|position|derriere|devant|trafic)\b"
+    r"|position (a|en) la sortie des stands|apres (mon|l|un) arret.{0,20}\b(place|position|ou je)\b"
+    r"|where (will|would|do|did|am) i (rejoin|come out|exit|be)|\brejoin\w*|position after (my|the|a) (stop|pit)"
+    r"|if i (pit|box|stop) (now|this lap).{0,30}(where|position|traffic|behind|ahead)"
+)
+HYPOTHETICAL_RX = r"\bsi (je|j|on)\b|\bif i\b|\bwhat if\b"
+
+
+def _wrap(x: float) -> float:
+    """Écart sur la piste, en fraction de tour, ramené entre -0,5 et 0,5 (devant / derrière, peu importe les tours)."""
+    return (x + 0.5) % 1.0 - 0.5
+
+
+def rejoin(s: Snapshot, p: Plan) -> str:
+    """« Où je ressors si je rentre maintenant ? » (Simulator Controller, PITWALL ONE) : avec le temps perdu au stand
+    (tactics.PITS, appris sur les arrêts vus), ta place à la sortie, qui sera devant et derrière, et s'il y a du trafic.
+    Seulement quand on le demande."""
+    from alerts import _driver
+    from tactics import PITS
+
+    if s.session != "course":
+        return L("Je calcule où tu ressors seulement en course.", "I only work out where you'd rejoin in the race.")
+    if s.in_pits:
+        return L("Tu es déjà aux stands.", "You're already in the pits.")
+    me = next((c for c in s.cars or [] if c.get("me")), None)
+    if me is None or me.get("laps") is None:
+        return L(
+            "Dans ce jeu, je ne vois pas assez bien les autres voitures pour savoir où tu ressors.",
+            "In this game I can't see the other cars well enough to tell where you'd rejoin.",
+        )
+    loss = PITS.estimate(s, me.get("cls"))
+    if loss is None and not any(c.get("last") for c in s.cars):
+        return L(  # ACC, iRacing : pas de temps au tour des autres voitures, donc pas de temps perdu au stand à apprendre
+            "Dans ce jeu, je ne vois pas assez bien les autres voitures pour savoir où tu ressors.",
+            "In this game I can't see the other cars well enough to tell where you'd rejoin.",
+        )
+    if loss is None:
+        return L(
+            "Je ne sais pas encore combien de temps on perd au stand ici. Je le saurai au premier arrêt, le tien ou celui d'un autre.",
+            "I don't know yet how much time a stop costs here. I'll know after the first stop, yours or someone else's.",
+        )
+    lap = p.avg_lap or s.last_lap or s.best_lap
+    if not lap:
+        return L("Donne-moi un tour complet, je n'ai pas encore ton rythme.", "Give me a full lap, I don't have your pace yet.")
+    mine = float(me["laps"])
+    after = mine - loss / lap  # ta place sur la piste, une fois l'arrêt payé
+    others = [c for c in s.cars if not c.get("me") and c.get("laps") is not None and not c.get("dnf")]
+    same = [c for c in others if c.get("cls") == me.get("cls")]
+    passed = [c for c in same if after < float(c["laps"]) < mine]
+    out = [
+        L(
+            f"Si tu rentres maintenant, l'arrêt te coûte environ {round(loss)} secondes.",
+            f"If you pit now, the stop costs you about {round(loss)} seconds.",
+        )
+    ]
+    if s.class_position:
+        out.append(L(f"Tu ressors P{s.class_position + len(passed)}.", f"You rejoin P{s.class_position + len(passed)}."))
+    ahead = min((c for c in same if float(c["laps"]) > after), key=lambda c: float(c["laps"]), default=None)
+    behind = max((c for c in same if float(c["laps"]) <= after), key=lambda c: float(c["laps"]), default=None)
+    if ahead and (float(ahead["laps"]) - after) * lap < 60:
+        g = (float(ahead["laps"]) - after) * lap
+        out.append(
+            L(
+                f"Devant toi à la sortie : {_driver(ahead.get('name'))}, à {_sec(g)}.",
+                f"Ahead when you rejoin: {_driver(ahead.get('name'))}, {_sec(g)} up the road.",
+            )
+        )
+    if behind and (after - float(behind["laps"])) * lap < 60:
+        g = (after - float(behind["laps"])) * lap
+        out.append(
+            L(f"Derrière toi : {_driver(behind.get('name'))}, à {_sec(g)}.", f"Behind you: {_driver(behind.get('name'))}, {_sec(g)} back.")
+        )
+    near = [c for c in others if not c.get("pits") and abs(_wrap(float(c["laps"]) - after)) * lap < 2.0]
+    if not near:
+        out.append(L("Tu ressors en air libre.", "You rejoin in clean air."))
+    elif len(near) == 1:
+        out.append(
+            L("Tu ressors dans le trafic, avec une voiture à moins de 2 secondes.", "You rejoin in traffic, with one car within 2 seconds.")
+        )
+    else:
+        out.append(
+            L(
+                f"Tu ressors dans le trafic, avec {len(near)} voitures à moins de 2 secondes.",
+                f"You rejoin in traffic, with {len(near)} cars within 2 seconds.",
+            )
+        )
+    return " ".join(out)
+
+
+TOPICS[:0] = [(REJOIN_RX, rejoin)]
+
+
 def flags(s: Snapshot, p: Plan) -> str:
     if s.game_phase == 6:
         return L(
@@ -2380,6 +2475,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     LAST_TEXT = t
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
+    if s.on_track and re.search(REJOIN_RX, t) and re.search(HYPOTHETICAL_RX, t):
+        return rejoin(s, p)  # « si je rentre maintenant, je ressors où / dans le trafic ? » : avant le trafic et les ordres
     if TRAFFIC_INFO and re.search(r"\b(trafic|traffic|bouchon)\b", t):
         return TRAFFIC_INFO()  # « il y a beaucoup de trafic ? » (13/12, joueur)
     if re.search(r"ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
@@ -2463,6 +2560,10 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
                 continue
             if fn is pit and any(r[0] is stops_count for r in replies):
                 continue
+            if fn in (pit, gaps, stops_count, who_ahead, who_behind, rival_stops, position) and any(r[0] is rejoin for r in replies):
+                continue  # « où je ressors si je rentre ? » : la réponse dit déjà la place et les voitures autour
+            if fn is pit_command and any(r[0] is rejoin for r in replies) and re.search(HYPOTHETICAL_RX, t):
+                continue  # « si je rentre maintenant… » : une question, pas un ordre
             if fn in (pit, gaps, stops_count, who_ahead, who_behind) and any(r[0] is rival_stops for r in replies):
                 continue  # « quand s'arrête la voiture devant ? » : la réponse des rivaux suffit
             if fn is laptimes and any(r[0] in (pace_rank, lap_valid) for r in replies):

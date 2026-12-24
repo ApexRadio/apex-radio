@@ -41,6 +41,25 @@ def fmt_lap(t: float | None) -> str:
     return f"{int(m)}:{r:06.3f}"
 
 
+def _pb_mood() -> str:
+    """Hors course, un mot selon la personnalité de l'ingé après un record perso (rien pour l'ingé pro)."""
+    from phrases import persona
+
+    m = persona(
+        "pb",
+        [],
+        chaleureux=[
+            ("Bravo, c'est magnifique !", "Well done, that's beautiful!"),
+            ("Superbe, tu progresses !", "Superb, you're improving!"),
+        ],
+        taquin=[
+            ("Le chrono n'en revient pas.", "The stopwatch can't believe it."),
+            ("On va devoir racheter un chrono.", "We'll need a new stopwatch."),
+        ],
+    )
+    return " " + m if m else ""
+
+
 def _say_lap(t: float) -> str:
     m, r = divmod(t, 60)
     return dec(f"{int(m)} minute {r:.2f}") if m else dec(tr(f"{r:.2f} secondes", f"{r:.2f} seconds"))
@@ -395,6 +414,7 @@ class LapTimes:
                             f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
                             f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
                         )
+                        + _pb_mood()
                     )
                     + (self._sector_bits(vs_old) if s.session != "course" and talk else ""),
                     elapsed=et,

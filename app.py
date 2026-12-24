@@ -316,7 +316,9 @@ def loop(state: State, demo: bool) -> None:
 
     _bh.set_coach(state.radio.cfg.get("coaching", True))
     _bh.set_coach_race(state.radio.cfg.get("coach_race", True))
-    phrases.set_tone(state.radio.cfg.get("tone", "radio"))
+    tone = state.radio.cfg.get("tone", "radio")
+    state.radio.cfg["tone"] = phrases.ALIASES.get(tone, tone)  # « detente » (avant le 24/12) -> « chaleureux »
+    phrases.set_tone(state.radio.cfg["tone"])
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()

@@ -25,6 +25,7 @@ import urllib.request
 from types import SimpleNamespace
 
 from i18n import L, dec
+from phrases import persona
 
 L_ = L
 
@@ -912,16 +913,31 @@ class Places:
                 )
             )
             if how == "pass":
-                pep = random.choice(
-                    [L("Bien joué !", "Nice one!"), L("Superbe dépassement !", "Great move!"), L("Continue !", "Keep going!")]
+                pep = persona(
+                    "pass",
+                    [("Bien joué !", "Nice one!"), ("Superbe dépassement !", "Great move!"), ("Continue !", "Keep going!")],
+                    chaleureux=[
+                        ("Magnifique dépassement, bravo !", "Beautiful move, well done!"),
+                        ("Superbe, tu l'as bien préparé !", "Superb, you set that up nicely!"),
+                    ],
+                    taquin=[
+                        ("Et hop, un de moins !", "And that's one less!"),
+                        ("Il ne t'a même pas vu arriver.", "He never saw you coming."),
+                    ],
                 )
             else:  # on ne sait pas comment (pas de nom, plusieurs places) : pas de « dépassement »
-                pep = random.choice(
+                pep = persona(
+                    "up",
                     [
-                        L("Bien joué !", "Nice one!"),
-                        L("Continue !", "Keep going!"),
-                        L("C'est bien, garde ce rythme.", "Good, keep this pace."),
-                    ]
+                        ("Bien joué !", "Nice one!"),
+                        ("Continue !", "Keep going!"),
+                        ("C'est bien, garde ce rythme.", "Good, keep this pace."),
+                    ],
+                    chaleureux=[
+                        ("Super, continue comme ça !", "Great, keep it up!"),
+                        ("C'est un plaisir de te voir remonter.", "Love seeing you climb."),
+                    ],
+                    taquin=[("Je prends, merci !", "I'll take it, thanks!"), ("Ça monte, ça monte !", "Up we go!")],
                 )
             if ENCOURAGE == "motivant":
                 pep += " " + more_pep()
@@ -934,12 +950,21 @@ class Places:
                     f"Tu perds {k if k > 1 else 'une'} place{'s' if k > 1 else ''}, P{pos}. ",
                     f"You lose {k} place{'s' if k > 1 else ''}, P{pos}. ",
                 )
-                + random.choice(
+                + persona(
+                    "down",
                     [
-                        L("Accroche-toi, on va la reprendre.", "Hang on, we'll get it back."),
-                        L("Pas grave, reste concentré.", "No worries, stay focused."),
-                        L("Respire, la course est longue.", "Breathe, it's a long race."),
-                    ]
+                        ("Accroche-toi, on va la reprendre.", "Hang on, we'll get it back."),
+                        ("Pas grave, reste concentré.", "No worries, stay focused."),
+                        ("Respire, la course est longue.", "Breathe, it's a long race."),
+                    ],
+                    chaleureux=[
+                        ("Ce n'est rien, tu vas la reprendre.", "It's nothing, you'll get it back."),
+                        ("On garde le moral, la course est longue.", "Chin up, it's a long race."),
+                    ],
+                    taquin=[
+                        ("Il te l'a empruntée, on va la récupérer.", "He borrowed it, we'll take it back."),
+                        ("Laisse-le croire qu'il est plus rapide.", "Let him think he's quicker."),
+                    ],
                 ),
             )
 
@@ -972,12 +997,24 @@ class Places:
                 f"Good start, you gained {d} place{'s' if d > 1 else ''}, you're P{pos}.",
             )
             if not disc:
-                msg += " " + random.choice(
+                msg += " " + persona(
+                    "start_up",
                     [
-                        L("Superbe !", "Superb!"),
-                        L("Continue comme ça !", "Keep it up!"),
-                        L("Excellent premier tour !", "Excellent first lap!"),
-                    ]
+                        ("Superbe !", "Superb!"),
+                        ("Continue comme ça !", "Keep it up!"),
+                        ("Excellent premier tour !", "Excellent first lap!"),
+                    ],
+                    chaleureux=[
+                        ("Magnifique départ, bravo !", "Beautiful start, well done!"),
+                        ("Quel départ, continue !", "What a start, keep going!"),
+                    ],
+                    taquin=[
+                        ("Ils dorment encore derrière.", "They're still asleep back there."),
+                        (
+                            "Départ canon, les autres cherchent encore leur première.",
+                            "Rocket start, the others are still looking for first gear.",
+                        ),
+                    ],
                 )
         elif d < 0:
             msg = L(
@@ -985,11 +1022,20 @@ class Places:
                 f"Tough first lap, you lost {-d} place{'s' if d < -1 else ''}, you're P{pos}.",
             )
             if not disc:
-                msg += " " + random.choice(
+                msg += " " + persona(
+                    "start_down",
                     [
-                        L("Pas grave, on va les reprendre.", "No worries, we'll get them back."),
-                        L("La course est longue, reste calme.", "It's a long race, stay calm."),
-                    ]
+                        ("Pas grave, on va les reprendre.", "No worries, we'll get them back."),
+                        ("La course est longue, reste calme.", "It's a long race, stay calm."),
+                    ],
+                    chaleureux=[
+                        ("Ce n'est que le début, on va remonter ensemble.", "It's only the start, we'll climb back together."),
+                        ("Respire, tu as tout le temps de les reprendre.", "Breathe, you've got all the time to get them back."),
+                    ],
+                    taquin=[
+                        ("Tu leur as laissé de l'avance, c'est gentil.", "You gave them a head start, that's kind."),
+                        ("Bon, on va dire que c'était un échauffement.", "Right, let's call that a warm-up."),
+                    ],
                 )
         elif evenements.incidents_depuis(getattr(self, "t0", time.monotonic())):
             # 08/12 : « premier tour propre » juste après un tête-à-queue. Propre = sans sortie, sans contact
@@ -997,7 +1043,12 @@ class Places:
         else:
             msg = L(f"Premier tour propre, tu gardes ta place, P{pos}.", f"Clean first lap, you hold your place, P{pos}.")
             if not disc:
-                msg += " " + L("Maintenant, on attaque !", "Now let's attack!")
+                msg += " " + persona(
+                    "start_clean",
+                    [("Maintenant, on attaque !", "Now let's attack!")],
+                    chaleureux=[("Parfait, maintenant on attaque !", "Perfect, now let's attack!")],
+                    taquin=[("Bon, les présentations sont faites, on attaque.", "Right, introductions done, let's attack.")],
+                )
         say(None, msg)
 
 
@@ -1050,23 +1101,45 @@ class Morale:
             ds = dec(f"{d:.1f}")
             sec = "secondes" if d >= 2 else "seconde"
             lines.append(
-                var(
+                persona(
                     "lap",
                     [
                         (f"Super tour, {ds} {sec} de mieux que le précédent !", f"Great lap, {d:.1f} seconds quicker than the last one!"),
                         (f"Gros tour ! {ds} {sec} de mieux.", f"Big lap! {d:.1f} seconds quicker."),
                         (f"Excellent, tu as gagné {ds} {sec} sur ce tour.", f"Excellent, you found {d:.1f} seconds on that lap."),
                     ],
+                    chaleureux=[
+                        (
+                            f"Superbe tour, {ds} de mieux que le précédent, bravo !",
+                            f"Superb lap, {d:.1f} better than the last one, well done!",
+                        ),
+                        (f"Quel tour ! {ds} de mieux, c'est magnifique.", f"What a lap! {d:.1f} better, beautiful."),
+                    ],
+                    taquin=[
+                        (f"{ds} de mieux, le chrono commence à avoir peur.", f"{d:.1f} quicker, the stopwatch is getting scared."),
+                        (
+                            f"Tiens, {ds} de mieux, tu avais oublié le frein à main ?",
+                            f"Oh, {d:.1f} quicker, had you left the handbrake on?",
+                        ),
+                    ],
                 )
             )
         elif prev and abs(last - prev) < 0.4:
             lines.append(
-                var(
+                persona(
                     "reg",
                     [
                         ("Belle régularité, continue sur ce rythme.", "Nice and consistent, keep this pace."),
                         ("Très régulier, c'est parfait.", "Very consistent, that's perfect."),
                         ("Même chrono que le tour d'avant, super régularité.", "Same time as last lap, great consistency."),
+                    ],
+                    chaleureux=[
+                        ("Quelle régularité, c'est un vrai plaisir.", "Such consistency, a real pleasure."),
+                        ("Régulier comme une horloge, bravo.", "Steady as clockwork, well done."),
+                    ],
+                    taquin=[
+                        ("Même chrono, tu as un métronome dans le baquet ?", "Same time again, got a metronome in the seat?"),
+                        ("Régulier, on pourrait régler les montres sur toi.", "So consistent we could set our watches by you."),
                     ],
                 )
             )
@@ -1077,29 +1150,70 @@ class Morale:
         ):
             self._trouble_said = self.trouble_lap  # une fois par incident (avant : 4 fois de suite, 23/11)
             lines.append(
-                random.choice(
+                persona(
+                    "trouble",
                     [
-                        L(
+                        (
                             "On a eu un coup dur, mais tu remontes. Continue comme ça !",
                             "We had a tough moment, but you're coming back. Keep it up!",
                         ),
-                        L(
+                        (
                             "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
                             "Forget the incident, look ahead, you're quicker than them.",
                         ),
-                        L(
+                        (
                             "Belle réaction après le pépin, je sens que tu vas remonter.",
                             "Great reaction after the trouble, I can feel you climbing back.",
                         ),
-                    ]
+                    ],
+                    chaleureux=[
+                        ("Malgré le coup dur, tu remontes, continue !", "Despite the setback, you're climbing, keep going!"),
+                        (
+                            "L'incident est derrière toi, tu fais une belle course.",
+                            "The incident's behind you, you're having a great race.",
+                        ),
+                    ],
+                    taquin=[
+                        ("Le pépin ? Quel pépin ? Tu remontes déjà.", "The trouble? What trouble? You're already climbing."),
+                        ("Tu as décidé de faire le spectacle, j'aime bien.", "You decided to put on a show, I like it."),
+                    ],
                 )
             )
         if pos != getattr(self, "podium_said", None):  # « P3, tu es sur le podium » : une fois par place, pas à chaque fois
             if pos == 1:
-                lines.append(L("Tu es en tête, garde la tête froide !", "You're leading, stay cool!"))
+                lines.append(
+                    persona(
+                        "lead",
+                        [("Tu es en tête, garde la tête froide !", "You're leading, stay cool!")],
+                        chaleureux=[("Tu es en tête, magnifique, garde la tête froide !", "You're leading, wonderful, stay cool!")],
+                        taquin=[
+                            (
+                                "Tu es en tête, tout le monde regarde tes feux arrière.",
+                                "You're leading, everyone's looking at your tail lights.",
+                            )
+                        ],
+                    )
+                )
                 self.podium_said = pos
             elif pos and pos <= 3:
-                lines.append(L(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!"))
+                lines.append(
+                    persona(
+                        "podium",
+                        [(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!")],
+                        chaleureux=[
+                            (
+                                f"P{pos}, tu es sur le podium, bravo, on garde ça !",
+                                f"P{pos}, you're on the podium, well done, let's keep it!",
+                            )
+                        ],
+                        taquin=[
+                            (
+                                f"P{pos}, sur le podium, mets le champagne au frais, mais pas trop vite.",
+                                f"P{pos}, on the podium, chill the champagne, but not too fast.",
+                            )
+                        ],
+                    )
+                )
                 self.podium_said = pos
             else:
                 self.podium_said = None
@@ -1197,28 +1311,111 @@ def finish_line(pos: int | None) -> str | None:
                 pass
     head = L(f"Drapeau à damier ! Tu finis P{pos}.", f"Chequered flag! You finish P{pos}.")
     if pos == 1:
-        return L("Drapeau à damier ! Victoire, bravo, superbe course !", "Chequered flag! You win it, superb race!")
-    podium = L(" Sur le podium !", " On the podium!") if pos <= 3 else ""
+        return persona(
+            "win",
+            [("Drapeau à damier ! Victoire, bravo, superbe course !", "Chequered flag! You win it, superb race!")],
+            chaleureux=[
+                (
+                    "Drapeau à damier ! Victoire ! Quelle course, toute l'équipe est fière de toi !",
+                    "Chequered flag! You win! What a race, the whole team is proud of you!",
+                )
+            ],
+            taquin=[
+                (
+                    "Drapeau à damier ! Victoire ! Les autres ont regardé ta course de derrière.",
+                    "Chequered flag! You win! The others watched your race from behind.",
+                )
+            ],
+        )
+    podium = (
+        persona(
+            "podium_end",
+            [(" Sur le podium !", " On the podium!")],
+            chaleureux=[(" Sur le podium, bravo !", " On the podium, well done!")],
+            taquin=[(" Sur le podium, pense à sourire pour la photo !", " On the podium, remember to smile for the photo!")],
+        )
+        if pos <= 3
+        else ""
+    )
     if not start:
         return head + (podium or L(" Bien joué.", " Well done."))
     d = start - pos
     if d >= 3:
-        tail = L(f" {d} places de gagnées, belle remontée !", f" {d} places gained, great comeback!")
+        tail = persona(
+            "end_up3",
+            [(f" {d} places de gagnées, belle remontée !", f" {d} places gained, great comeback!")],
+            chaleureux=[(f" {d} places de gagnées, quelle remontée, bravo !", f" {d} places gained, what a comeback, well done!")],
+            taquin=[(f" {d} places de gagnées, ils ne t'ont pas vu passer.", f" {d} places gained, they never saw you go by.")],
+        )
     elif d == 1:
-        tail = L(" Une place de gagnée, bien joué.", " One place gained, well done.")
+        tail = persona(
+            "end_up1",
+            [(" Une place de gagnée, bien joué.", " One place gained, well done.")],
+            chaleureux=[(" Une place de gagnée, très bien joué !", " One place gained, really well done!")],
+            taquin=[(" Une place de gagnée, c'est toujours ça de pris.", " One place gained, always worth having.")],
+        )
     elif d > 0:
-        tail = L(f" {d} places de gagnées, bien joué.", f" {d} places gained, well done.")
+        tail = persona(
+            "end_up2",
+            [(f" {d} places de gagnées, bien joué.", f" {d} places gained, well done.")],
+            chaleureux=[(f" {d} places de gagnées, superbe !", f" {d} places gained, superb!")],
+            taquin=[(f" {d} places de gagnées, tu as fait tes courses.", f" {d} places gained, you did your shopping.")],
+        )
+    elif d == 0 and rough:
+        tail = persona(
+            "end_held_rough",
+            [(" Place conservée malgré les accrochages.", " Place held despite the incidents.")],
+            chaleureux=[
+                (
+                    " Place conservée malgré les accrochages, bravo pour le sang-froid.",
+                    " Place held despite the incidents, well done keeping cool.",
+                )
+            ],
+            taquin=[(" Place conservée, et la carrosserie a souffert pour toi.", " Place held, and the bodywork took one for the team.")],
+        )
     elif d == 0:
-        tail = L(" Place conservée", " Place held") + (
-            L(" malgré les accrochages.", " despite the incidents.") if rough else L(", course solide.", ", solid race.")
+        tail = persona(
+            "end_held",
+            [(" Place conservée, course solide.", " Place held, solid race.")],
+            chaleureux=[(" Place conservée, belle course solide.", " Place held, a nice solid race.")],
+            taquin=[(" Place conservée, mission accomplie sans faire de vagues.", " Place held, mission done without making waves.")],
         )
     elif rough:
-        tail = L(
-            " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
-            " Tough race, but you brought it home. We'll go over it in the debrief.",
+        tail = persona(
+            "end_down_rough",
+            [
+                (
+                    " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
+                    " Tough race, but you brought it home. We'll go over it in the debrief.",
+                )
+            ],
+            chaleureux=[
+                (
+                    " Course compliquée, mais tu as tenu jusqu'au bout. On en reparle au débrief.",
+                    " Tough race, but you held on to the end. We'll talk it over in the debrief.",
+                )
+            ],
+            taquin=[
+                (
+                    " Course agitée, on en reparle au débrief, avec un café.",
+                    " Eventful race, we'll go over it in the debrief, with a coffee.",
+                )
+            ],
         )
     else:
-        tail = L(" Pas notre meilleure course, on regardera ça au débrief.", " Not our best race, we'll look at it in the debrief.")
+        tail = persona(
+            "end_down",
+            [(" Pas notre meilleure course, on regardera ça au débrief.", " Not our best race, we'll look at it in the debrief.")],
+            chaleureux=[
+                (
+                    " Pas notre meilleure course, mais on apprend, on regarde ça ensemble au débrief.",
+                    " Not our best race, but we learn, we'll look at it together in the debrief.",
+                )
+            ],
+            taquin=[
+                (" Pas la course du siècle, on regardera ça au débrief.", " Not the race of the century, we'll look at it in the debrief.")
+            ],
+        )
     return head + tail + podium
 
 

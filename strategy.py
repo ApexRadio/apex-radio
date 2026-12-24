@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 from telemetry import Snapshot
 from i18n import L, dec
-from phrases import pick, dress
+from phrases import pick, dress, persona
 
 ENERGY_MARGIN_LAPS = 1.0  # marge pour l'énergie virtuelle au stand (en tours)
 MARGIN_LAPS = 0.5  # marge de sécurité en tours d'essence / énergie (quantité à mettre, arrêts nécessaires)
@@ -858,7 +858,7 @@ class Engineer:
         elif s.done:
             self.say(
                 "once:finish",
-                pick(
+                persona(
                     "finish",
                     [
                         ("Drapeau à damier ! Bien joué.", "Chequered flag! Well done."),
@@ -871,6 +871,26 @@ class Engineer:
                             "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
                         ),
                         ("C'est fini ! Beau travail, toute l'équipe est contente.", "That's it! Great job, the whole team is happy."),
+                    ],
+                    chaleureux=[
+                        (
+                            "Drapeau à damier ! Merci pour cette course, c'était un plaisir.",
+                            "Chequered flag! Thanks for that race, it was a pleasure.",
+                        ),
+                        (
+                            "Damier ! Superbe boulot, toute l'équipe est fière de toi.",
+                            "Chequered flag! Superb work, the whole team is proud of you.",
+                        ),
+                    ],
+                    taquin=[
+                        (
+                            "Drapeau à damier ! Tu peux lâcher le volant, c'est fini.",
+                            "Chequered flag! You can let go of the wheel now, it's over.",
+                        ),
+                        (
+                            "Damier ! Tour de décélération, et pas de burn-out devant les stands.",
+                            "Chequered flag! Cool-down lap, and no burnouts in front of the pits.",
+                        ),
                     ],
                 ),
                 elapsed=s.elapsed,

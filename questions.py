@@ -15,7 +15,7 @@ import unicodedata
 from strategy import Plan
 from telemetry import Snapshot
 from i18n import L, dec
-from phrases import pick
+from phrases import pick, persona
 
 
 def _norm(t: str) -> str:
@@ -1379,22 +1379,42 @@ def _here(s: Snapshot) -> str:
 def _hello(s: Snapshot) -> str:
     import voice
 
-    return L(f"Salut ! Je suis là, {'prête' if voice.engineer_female() else 'prêt'} quand tu veux.", "Hi! I'm here, ready when you are.")
+    return persona(
+        "a_hello",
+        [],
+        chaleureux=[
+            ("Salut ! Ça fait plaisir de t'entendre, on roule quand tu veux.", "Hi! Great to hear you, we roll whenever you're ready.")
+        ],
+        taquin=[("Salut ! Tu m'as manqué. Enfin, presque.", "Hi! I missed you. Well, almost.")],
+    ) or L(f"Salut ! Je suis là, {'prête' if voice.engineer_female() else 'prêt'} quand tu veux.", "Hi! I'm here, ready when you are.")
 
 
 def _thanks(s: Snapshot) -> str:
-    return pick(
+    return persona(
         "a_thanks",
         [
             ("Avec plaisir.", "You're welcome."),
             ("De rien, c'est mon boulot.", "No problem, that's my job."),
             ("Pas de quoi, on fait équipe.", "Anytime, we're a team."),
         ],
+        chaleureux=[
+            ("Avec grand plaisir !", "My pleasure!"),
+            ("Merci à toi, c'est toi qui pilotes.", "Thank you, you're the one driving."),
+        ],
+        taquin=[
+            ("De rien, je mets ça sur ta note.", "No problem, I'll put it on your tab."),
+            ("Pas de quoi, on me paie en chronos.", "Don't mention it, I'm paid in lap times."),
+        ],
     )
 
 
 def _ack(s: Snapshot) -> str:
-    return pick("a_ack", [("Reçu.", "Copy."), ("Bien reçu.", "Copy that."), ("C'est noté.", "Noted.")])
+    return persona(
+        "a_ack",
+        [("Reçu.", "Copy."), ("Bien reçu.", "Copy that."), ("C'est noté.", "Noted.")],
+        chaleureux=[("Bien reçu, merci !", "Copy that, thanks!"), ("C'est noté, merci.", "Noted, thanks.")],
+        taquin=[("Reçu, cinq sur cinq.", "Loud and clear."), ("C'est noté, en gros et en rouge.", "Noted, in big red letters.")],
+    )
 
 
 def _who(s: Snapshot) -> str:
@@ -1425,7 +1445,14 @@ def _how_are_you(s: Snapshot) -> str | None:
         return None
     import voice
 
-    return L(
+    return persona(
+        "a_how",
+        [],
+        chaleureux=[
+            ("Ça va très bien, merci ! Et de ton côté, on est bons pour la course ?", "All good, thanks! And you, all set for the race?")
+        ],
+        taquin=[("Ça va, à part que tu ne me laisses jamais le volant.", "Fine, except you never let me drive.")],
+    ) or L(
         f"Ça va très bien, merci ! {'Prête' if voice.engineer_female() else 'Prêt'} pour la course.",
         "All good, thanks! Ready for the race.",
     )

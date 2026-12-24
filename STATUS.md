@@ -2,6 +2,29 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 — pack de voix et intonation (branche `voix-intonation`, sur `reglages-plus`, pas poussée)
+- Laurent : « travaille sur les autres voix ou les intonations ». **Pack de 18 voix** : les autres voix libres du
+  catalogue Pocket TTS (même modèle français, ~3 Mo chacune), rangées à part dans le menu (« Pack de voix (léger accent
+  anglais) »), taille à télécharger juste (`voice._size_mb`). Licences vérifiées sur le README de kyutai/tts-voices :
+  VCTK et alba-mackenna CC BY 4.0, voice-zero et voice-donations CC0 ; Cosette (Expresso) et Jean (EARS) écartées (NC).
+  Crédits dans THIRD_PARTY_LICENSES. Fichiers à joindre à `voix-pocket-1` par le workflow `voix-pocket-pack.yml`
+  (**pas lancé : attendre l'accord de Laurent**).
+- **Intonation** : 0,2 s de pause entre deux phrases (`pocket.PAUSE`), « ! » gardés pour Pocket (`voice.EXCLAIM`,
+  `spoken(exclaim=True)` ; avant, « Victoire ! » devenait « Victoire . »), spotter et alertes urgentes de 5 mots au plus
+  8 % plus vite pour toutes les voix (`voice.FAST`, `voice.debit`, `pocket.tempo` = WSOLA sans changer la hauteur ;
+  Piper par `length_scale`, Kokoro par `speed`). Les réponses aux questions (urgentes mais longues) gardent leur débit.
+- **Mesures** (whisper medium, 12 phrases types, moteur de l'appli) : nouvelle intonation Estelle 84 -> 87 % de mots
+  compris, Paul 65 -> 76 %. Pack (réglages d'avant) : Stuart 93, Javert / Charles / Michael 87, Éponine 87, Caro 84,
+  Peter 83, Anna 82, Bill 79, Jane 78, Alba / Fantine / George 77, Vera 76, Eve 73, Azelma 68, Marius 67, Mary 62.
+  **Paul est la voix d'homme la moins bien comprise** : proposer Stuart, Javert, Charles ou Michael. Phrases dures pour
+  toutes les voix : « Pneus froids et freins froids » sans « Attention » (dans l'appli, smooth_fr la réécrit déjà),
+  « Victoire ! » en début de phrase, « six tours » compris « si tôt ». Banc d'essai : /home/claude/voix/pack (bench.py).
+- Page d'écoute : https://claude.ai/artifact/ThM4KGQhNj4Kcif37mcgTR (avant / après + 18 voix avec leur score).
+- **Installé chez Laurent le 24/12 vers 15h** (tuto31 : voice.py, pocket.py, ui/index.html, THIRD_PARTY_LICENSES,
+  traductions ; 18 .npz copiés dans models/pocket-fr/voix ; sauvegarde `_sauvegarde_avant_tuto31`). Pas encore entendu en jeu.
+- Idée d'un membre relayée par Laurent : fiches d'ingé avec portrait au choix de la voix. Prompts ChatGPT donnés à Laurent
+  (portraits illustrés, style néon Apex, 24 personnages en 4 planches de 6) ; il envoie les planches, on les découpe.
+
 ## 24/12/2026 — atelier setup plus complet (branche `reglages-plus`, sur `version-1.5.9`)
 - Laurent : « je veux qu'elle soit au top ». Relevé des réglages : GT3 25 réglables sur 28 utilisés (restent pneus,
   carte moteur, angle de braquage : pas de l'équilibre) ; LMP2 26 sur 32 (manquaient le 3e élément) ; Hypercar 26 sur

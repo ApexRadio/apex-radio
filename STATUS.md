@@ -20,6 +20,23 @@
 - Patreon : « remerciements » retiré de l'offre (décision de Laurent, rien à coder).
 - **Installé chez Laurent le 24/12 au soir** (tuto35 : 17 fichiers, sauvegarde `_sauvegarde_avant_tuto35`, md5 ok).
   Pas encore essayé en jeu.
+- **Tour des autres applis** (Crew Chief, PITWALL ONE, Simulator Controller, trophi.ai, Track Titan, Delta, GO Fast,
+  RaceLab, TinyPedal, SimHub) : doc https://claude.ai/artifact/W5RCe93b7vztws74a1yWPw (et `claude/etude-autres-applis.md`
+  dans le projet). Nouveau concurrent payant : PITWALL ONE (03/12/2026, LMU + F1 25, anglais seulement, 24,99 $).
+  Laurent a choisi : « où je ressors », « 3 virages qui coûtent », statut Discord, clips OBS. Pas choisis : son du jeu
+  baissé quand l'ingé parle, bip au point de freinage.
+- **Où je ressors** (4e2d42e) : `tactics.PitLoss` (temps perdu au stand appris sur les arrêts vus, `stands.json`),
+  `questions.rejoin` ; au conditionnel (« si je rentre… ») jamais d'ordre au stand. LMU, rF2, AMS2, RaceRoom.
+- **Virages qui coûtent** (04f8e15, ca42aa5) : `reflap` chronomètre chaque virage (tours propres et calmes), débrief
+  « Où tu perds du temps », « où je perds du temps ? », briefing suivant (`virages.json`).
+- **Statut Discord** (eb0dfea) : `discordrpc.py`, coupé par défaut, section des réglages **cachée tant que `APP_ID` est
+  vide** : Laurent doit créer l'application Discord « Apex Radio » (portail développeur, icône = logo) et donner son
+  numéro. Sans numéro avant la sortie : retirer la ligne du CHANGELOG.
+- **Clips OBS** (2cfd915) : `obsclips.py` (WebSocket + OBS v5 sans bibliothèque), moments via `evenements.ECOUTEURS`,
+  commande « garde ce moment ». Testé seulement avec un faux OBS : **à essayer chez Laurent** (mot de passe dans
+  ⚙️ Réglages → Clips OBS).
+- **Installé chez Laurent le 24/12 vers 19h30** (tuto36 : 17 fichiers dont 2 nouveaux, sauvegarde
+  `_sauvegarde_avant_tuto36`, md5 ok). Apex et LMU étaient ouverts (Laurent absent) : **relancer Apex** pour tout avoir.
 
 ## 24/12/2026 — pack de voix et intonation (branche `voix-intonation`, sur `reglages-plus`, pas poussée)
 - Laurent : « travaille sur les autres voix ou les intonations ». **Pack de 18 voix** : les autres voix libres du

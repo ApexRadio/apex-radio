@@ -31,6 +31,7 @@ DELTA_REF = "session"
 COMPARE_EVERY = 5  # annonce de comparaison tous les 5 tours
 MAX_SECTOR_GAP = 2.5  # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
 NOTABLE = 0.25  # écart de secteur (s) jugé important
+RECORD_HOOKS: list = []  # appelés après l'enregistrement d'un nouveau record perso (envoi au site, siteapex.kick)
 
 
 def fmt_lap(t: float | None) -> str:
@@ -371,7 +372,8 @@ class LapTimes:
         valid = not invalid and not in_pits
 
         # --- record perso (pas sur un tour mi-sec mi-mouillé : il ne vaut ni pour l'un ni pour l'autre)
-        if valid and not self._mixed and (rec is None or lap < rec["lap"]):
+        new_record = valid and not self._mixed and (rec is None or lap < rec["lap"])
+        if new_record:
             old = rec["lap"] if rec else None
             new = {
                 "lap": lap,
@@ -415,6 +417,12 @@ class LapTimes:
             rec["best_sectors"] = [min(a, b) for a, b in zip(best, sec)]
         if valid:
             self._save()
+        if new_record:
+            for hook in RECORD_HOOKS:
+                try:
+                    hook()
+                except Exception:
+                    pass
 
         # --- comparaison devant / derrière
         d_ahead = self.compare(sec, s.ahead) if valid else None

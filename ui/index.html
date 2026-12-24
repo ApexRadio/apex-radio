@@ -22,6 +22,7 @@
   .demo { color: var(--warn); font-family: var(--title); font-size: 15px; letter-spacing: .1em; text-shadow: none; margin-left: 10px; }
   .hright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line2); border-radius: 999px; }
+  .pill[hidden] { display: none; }  /* sinon display:inline-flex gagne sur hidden (« Envoyer à mon équipe » toujours visible) */
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--alert); }
   .live .dot { background: var(--good); box-shadow: 0 0 10px var(--good); }
   button { font: inherit; color: var(--text); background: #0D1219; border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
@@ -615,6 +616,13 @@
       </div></details>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
+    <section class="setsec" id="sitesec"><h2>🌐 <span data-en="Apex Radio website">Site Apex Radio</span></h2>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Lap time leaderboard and setup sharing, with your Discord account.">Classement des chronos et partage de setups, avec ton compte Discord.</div>
+      <div class="setrow"><span id="sitestate"></span><div class="setctl" style="gap:6px"><button id="sitelink" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><button id="sitecancel" class="pill" hidden data-en="Cancel">Annuler</button><button id="siteunlink" class="pill" hidden data-en="Unlink">Délier</button></div></div>
+      <div class="setrow"><label for="sitelaps" data-en="Send my personal bests to the leaderboard">Envoyer mes records perso au classement</label><div class="setctl"><input type="checkbox" id="sitelaps"></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only your best valid laps on a dry track, under your Discord name. You can delete them on the website (My account).">Seulement tes meilleurs tours valides sur le sec, sous ton pseudo Discord. Tu peux les effacer sur le site (Mon compte).</div>
+      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;align-items:center"><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="Open the website">Ouvrir le site</a><span id="sitemsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
+    </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="setrow"><span data-en="Pit menu (LMU)">Menu des stands (LMU)</span><div class="setctl"><select id="pitmode" aria-label="Menu des stands" style="max-width:none;border:0;padding:2px 4px"><option value="auto" data-en="Auto">Auto</option><option value="demande" data-en="On request">À la demande</option><option value="off" data-en="Off">Off</option></select></div></div>
@@ -708,6 +716,10 @@
       <div class="sub" style="font-family:inherit;letter-spacing:0" data-en="Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.">Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.</div>
       <button class="act" id="wsshare" style="margin-top:10px;width:100%" data-en="📤 SHARE ON DISCORD">📤 PARTAGER SUR DISCORD</button>
       <button id="wsteam" class="pill" style="margin-top:8px;width:100%" hidden data-en="🚀 Send to my team">🚀 Envoyer à mon équipe</button>
+      <div id="wssite" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <input id="wssitetitle" type="text" maxlength="60" style="flex:1;min-width:160px" placeholder="Titre (ex. : course stable)" data-en-placeholder="Title (e.g. stable race setup)" aria-label="Titre du setup" data-en-aria="Setup title">
+        <button id="wssitego" class="pill" data-en="🌐 Share on the website">🌐 Partager sur le site</button>
+      </div>
       <div class="sub" id="wssharemsg" style="font-family:inherit;letter-spacing:0"></div>
     </section>
   </div>
@@ -852,6 +864,15 @@ function render(d) {
     $("delta").innerHTML = `${dlt > 0 ? "+" : dlt < 0 ? "−" : "±"}${Math.abs(dlt).toFixed(2)}<small>vs ${tmD.delta_ref === "record" ? "record" : T("meilleur tour", "best lap")}</small>`;
   }
   $("wsteam").hidden = !(d.share && d.share.webhook);
+  const site = d.site || {};  // site Apex : compte relié, records envoyés
+  $("sitestate").textContent = site.waiting ? T("En attente : confirme sur la page qui vient de s'ouvrir.", "Waiting: confirm on the page that just opened.")
+    : site.linked ? T(`Relié au compte ${site.pseudo || "?"}.`, `Linked to the ${site.pseudo || "?"} account.`) : T("Pas encore relié.", "Not linked yet.");
+  $("sitelink").hidden = !!(site.linked || site.waiting);
+  $("sitecancel").hidden = !site.waiting;
+  $("siteunlink").hidden = !site.linked;
+  $("sitelaps").disabled = !site.linked;
+  if (document.activeElement !== $("sitelaps")) $("sitelaps").checked = !!site.laps;
+  if (!(window.siteMsgUntil > Date.now())) $("sitemsg").textContent = site.error ? siteError(site.error) : site.sent ? T(`Chronos envoyés au classement : ${site.sent}.`, `Lap times sent to the leaderboard: ${site.sent}.`) : "";
   $("hook").placeholder = d.share && d.share.webhook ? T("✓ Webhook enregistré (colle un autre lien pour le changer)", "✓ Webhook saved (paste another link to change it)") : "https://discord.com/api/webhooks/…";
   const up = d.update || {};
   if (up.version) $("vernow").textContent = up.version;
@@ -1658,6 +1679,48 @@ $("wsteam").onclick = async () => {
   const j = await sharePost("setup", { team: true });
   $("wssharemsg").textContent = j.ok ? T(`✓ « ${j.file} » envoyé dans le salon de l'équipe.`, `✓ "${j.file}" sent to the team channel.`)
     : j.why === "no-file" ? T("Pas encore de setup pour ce circuit.", "No setup for this track yet.") : T("Envoi impossible (" + j.why + ").", "Couldn't send (" + j.why + ").");
+};
+// --- site Apex Radio (classement, setups)
+async function sitePost(what, data) {
+  try { const r = await fetch("/api/site/" + what, { method: "POST", body: JSON.stringify(data || {}) }); return await r.json(); }
+  catch (e) { return { ok: false, why: "réseau" }; }
+}
+function siteError(code) {
+  if (code === "delai") return T("Pas de confirmation reçue : relance la liaison.", "No confirmation received: start the link again.");
+  if (code === "lien") return T("Le site a refusé la liaison : relance-la.", "The website refused the link: start it again.");
+  if (code === "delie") return T("Apex a été délié depuis le site.", "Apex was unlinked from the website.");
+  if (code === "reseau") return T("Site injoignable pour l'instant : Apex réessaiera tout seul.", "Website unreachable for now: Apex will try again by itself.");
+  if (code === "navigateur") return T("Impossible d'ouvrir le navigateur.", "Couldn't open the browser.");
+  if (code === "fichier") return T("Liaison gardée pour cette séance seulement : Windows refuse l'enregistrement.", "Link kept for this session only: Windows refused to save it.");
+  return T(`Souci avec le site (${code}).`, `Problem with the website (${code}).`);
+}
+function siteSay(t) { $("sitemsg").textContent = t; window.siteMsgUntil = Date.now() + 8000; }
+$("sitelink").onclick = async () => {
+  const j = await sitePost("relier");
+  siteSay(j.ok ? T("Une page du site s'ouvre dans ton navigateur : connecte-toi avec Discord, puis clique sur « Relier ».", "A website page opens in your browser: log in with Discord, then click \"Link\".")
+    : T("Impossible de lancer la liaison.", "Couldn't start the link."));
+};
+$("sitecancel").onclick = () => { sitePost("annuler"); window.siteMsgUntil = 0; };
+$("siteunlink").onclick = async () => { await sitePost("delier"); siteSay(T("Apex n'est plus relié au site.", "Apex is no longer linked to the website.")); };
+$("sitelaps").onchange = async e => {
+  const on = e.target.checked;
+  await sitePost("tours", { on });
+  siteSay(on ? T("Tes records partent au classement dans quelques secondes.", "Your personal bests go to the leaderboard in a few seconds.")
+    : T("Tes prochains records ne seront plus envoyés.", "Your next personal bests won't be sent."));
+};
+$("wssitego").onclick = async () => {
+  $("wssharemsg").textContent = T("Envoi…", "Sending…");
+  const j = await sitePost("setup", { titre: $("wssitetitle").value });
+  $("wssharemsg").textContent = j.ok ? T("✓ Setup en ligne sur le site.", "✓ Setup is online on the website.")
+    : j.why === "not-linked" ? T("Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.", "Link Apex to the website first: ⚙️ Settings → Apex Radio website.")
+    : j.why === "no-file" ? T("Pas encore de setup pour ce circuit.", "No setup for this track yet.")
+    : T(`Envoi impossible (${j.why}).`, `Couldn't send (${j.why}).`);
+  if (j.ok && j.url) {
+    const a = document.createElement("a");
+    a.href = j.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = T("Voir sur le site", "View on the website");
+    $("wssharemsg").append(" ", a);
+    $("wssitetitle").value = "";
+  }
 };
 $("updinst").onclick = async () => {
   window.updInstalling = true;

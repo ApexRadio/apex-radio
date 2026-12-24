@@ -1,0 +1,63 @@
+// Tables de la base D1. Créées au premier passage (CREATE ... IF NOT EXISTS) : rien à lancer à la main.
+export const SCHEMA = [
+  // un joueur = un compte Discord (on ne garde que son identifiant et le pseudo affiché)
+  `CREATE TABLE IF NOT EXISTS joueurs (
+    id TEXT PRIMARY KEY,
+    pseudo TEXT NOT NULL,
+    cree_le INTEGER NOT NULL,
+    vu_le INTEGER NOT NULL
+  )`,
+  // connexion au site (cookie) : on garde l'empreinte du jeton, jamais le jeton
+  `CREATE TABLE IF NOT EXISTS sessions (
+    hash TEXT PRIMARY KEY,
+    joueur TEXT NOT NULL,
+    expire INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS sessions_joueur ON sessions(joueur)`,
+  // un Apex relié à un compte (un par PC) : empreinte du jeton
+  `CREATE TABLE IF NOT EXISTS jetons (
+    hash TEXT PRIMARY KEY,
+    joueur TEXT NOT NULL,
+    cree_le INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS jetons_joueur ON jetons(joueur)`,
+  // liaison Apex en cours : le joueur a dit oui sur le site, Apex vient chercher son jeton (10 min)
+  `CREATE TABLE IF NOT EXISTS liaisons (
+    hash TEXT PRIMARY KEY,
+    joueur TEXT NOT NULL,
+    expire INTEGER NOT NULL
+  )`,
+  // meilleur tour d'un joueur, par jeu, circuit et groupe (la catégorie, sinon la voiture)
+  `CREATE TABLE IF NOT EXISTS tours (
+    joueur TEXT NOT NULL,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    groupe TEXT NOT NULL,
+    voiture TEXT NOT NULL,
+    classe TEXT,
+    temps_ms INTEGER NOT NULL,
+    secteurs TEXT,
+    quand INTEGER NOT NULL,
+    version TEXT,
+    PRIMARY KEY (joueur, jeu, circuit, groupe)
+  )`,
+  `CREATE INDEX IF NOT EXISTS tours_classement ON tours(jeu, circuit, groupe, temps_ms)`,
+  `CREATE TABLE IF NOT EXISTS setups (
+    id TEXT PRIMARY KEY,
+    joueur TEXT NOT NULL,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    voiture TEXT NOT NULL,
+    classe TEXT,
+    titre TEXT NOT NULL,
+    note TEXT,
+    nom_fichier TEXT NOT NULL,
+    contenu TEXT NOT NULL,
+    taille INTEGER NOT NULL,
+    temps_ms INTEGER,
+    quand INTEGER NOT NULL,
+    telechargements INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE INDEX IF NOT EXISTS setups_liste ON setups(jeu, circuit, quand)`,
+  `CREATE INDEX IF NOT EXISTS setups_joueur ON setups(joueur)`,
+];

@@ -102,6 +102,9 @@ class State:
         import share
 
         share.CFG = self.radio.cfg  # webhook de l'équipe (⚙️ Discord)
+        import siteapex
+
+        siteapex.CFG = self.radio.cfg  # site Apex : envoyer ses records (⚙️ Réglages)
         i18n.set_lang(self.radio.cfg.get("lang") or system_lang())  # avant la voix : elle charge le modèle de la bonne langue
         voices.CHOICE.update(self.radio.cfg.get("voices") or {})  # voix choisie pour chaque langue
         self.voice = Voice()
@@ -684,6 +687,7 @@ def loop(state: State, demo: bool) -> None:
                 "update": UPD.ui(),
                 "crash": {"when": CRASH_INFO["when"]} if CRASH_INFO else None,
                 "share": {"webhook": bool(__import__("share").webhook())},
+                "site": __import__("siteapex").ui(),
                 "ptt": state.radio.info(),
                 "times": lt.ui(snap),
                 "map": state.map.info(),
@@ -1188,6 +1192,52 @@ def make_handler(state: State):
                 phrases.set_driver(nm)
                 if nm:
                     v.say(L(f"Bien reçu, {nm}.", f"Copy that, {nm}."))
+            elif self.path.startswith("/api/site/"):  # site Apex : relier son compte, envoyer ses records, un setup
+                import siteapex
+
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}") if n else {}
+                what = self.path.rsplit("/", 1)[-1]
+                origin = self.headers.get("Origin")
+                ws = state.workshop
+                if self.client_address[0] not in ("127.0.0.1", "::1") or (origin and origin.split("//", 1)[-1] != self.headers.get("Host")):
+                    out = {"ok": False, "why": "refused"}  # seulement depuis la fenêtre d'Apex, sur ce PC (pas une autre page web)
+                elif what == "relier":
+                    out = {"ok": siteapex.start_link()}
+                elif what == "annuler":
+                    siteapex.cancel_link()
+                    out = {"ok": True}
+                elif what == "delier":
+                    siteapex.unlink()
+                    out = {"ok": True}
+                elif what == "tours":
+                    siteapex.set_laps(bool(req.get("on")))
+                    out = {"ok": True}
+                elif what == "setup":
+                    import share
+
+                    f, _text = share.setup_file(ws, state.track())
+                    out = (
+                        siteapex.share_setup(
+                            f,
+                            state.track(),
+                            getattr(ws, "model", "") or getattr(ws, "car", ""),
+                            str(req.get("titre") or ""),
+                            str(req.get("note") or ""),
+                            getattr(ws, "car_class", "") or "",
+                        )
+                        if f
+                        else {"ok": False, "why": "no-file"}
+                    )
+                else:
+                    out = {"ok": False}
+                body = json.dumps(out).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             elif self.path.startswith("/api/share/"):
                 import share
 
@@ -2193,6 +2243,12 @@ def main() -> None:
     if not args.demo:
         threading.Thread(target=autolaunch_lmu, args=(state,), daemon=True).start()
     UPD.start()
+    if not args.demo:  # site Apex : records à envoyer (si le joueur l'a choisi), vérification du compte relié
+        import laptimes
+        import siteapex
+
+        laptimes.RECORD_HOOKS.append(siteapex.kick)
+        siteapex.start()
     url = f"http://localhost:{PORT}"
     print("=" * 56)
     print(

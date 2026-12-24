@@ -30,6 +30,17 @@
 - 🇫🇷 **Si Apex s'est fermé tout seul**, un bandeau le dit au lancement suivant et copie le journal en un clic pour Discord (#bugs). Et Apex caché près de l'horloge ne retient plus l'arrêt du PC.
 - 🇬🇧 **If Apex closed by itself**, a banner says so at the next launch and copies the log in one click for Discord (#bugs). And Apex hidden in the tray no longer holds up PC shutdown.
 - (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
+- 🇫🇷 **Site Apex Radio** (https://apex-radio.lolotuner.workers.dev) : ⚙️ Réglages → Site Apex Radio pour relier Apex à ton compte (connexion avec Discord), envoyer tes records perso au classement (si tu coches la case) et partager un setup de l'atelier en un clic.
+- 🇬🇧 **Apex Radio website**: ⚙️ Settings → Apex Radio website to link Apex to your account (Discord login), send your personal bests to the leaderboard (if you tick the box) and share a workshop setup in one click.
+- 🇫🇷 **Atelier** : « Envoyer à mon équipe » ne s'affiche plus sans webhook d'équipe.
+- 🇬🇧 **Workshop**: "Send to my team" no longer shows without a team webhook.
+
+## 24/12/2026 — site en ligne, Apex relié au site (branche `site-apex`)
+- Site en ligne : https://apex-radio.lolotuner.workers.dev (compte Cloudflare de Laurent, Worker `apex-radio`, base D1 `apex-radio`, déployé par Workers Builds à chaque push sur `main`, dossier `/site`). Application Discord « Apex Radio » (redirection `/connexion/retour`). Réglés dans Cloudflare, jamais dans le dépôt : `DISCORD_CLIENT_SECRET` (secret, collé par Laurent) et `ADMIN_IDS` (Laurent modérateur ; `keep_vars` les garde aux déploiements). Connexion Discord essayée par Laurent : OK, 1er inscrit.
+- Côté Apex (`siteapex.py`) : ⚙️ Réglages → Site Apex Radio (relier / délier, case « Envoyer mes records perso », désactivée par défaut), atelier → « Partager sur le site » (fichier de `share.setup_file`). Jeton dans `%LOCALAPPDATA%\Apex Radio\site.json` (pas dans Documents). Routes locales `/api/site/*` acceptées seulement depuis ce PC et la page d'Apex (adresse 127.0.0.1, Origin = Host). Records : tours valides sur le sec seulement (pas « | pluie », pas le circuit de démo), jeu d'après la fin du nom du circuit (`(AC EVO)`…, LMU sans rien), numéro de livrée retiré, anciens records LMP2 de LMU → « Oreca 07 », secteurs envoyés seulement s'ils tiennent debout (AMS2 donne un 1er secteur de 0,1 s). Envoi en arrière-plan : au démarrage (30 s), après chaque nouveau record (`laptimes.RECORD_HOOKS`) et toutes les 30 min ; rien en mode démo ; cocher la case renvoie tout (le site ne garde que le meilleur).
+- Aussi : `.pill[hidden]` (le bouton « Envoyer à mon équipe » restait visible sans webhook).
+- À essayer chez Laurent : relier son compte, cocher la case (ses records partent), partager un setup de l'atelier.
+- Plus tard : rôles Discord automatiques (Linked Roles, trophées) ; Workers Builds « watch paths » `site/*` pour ne pas reconstruire le site à chaque commit Python.
 
 ## 23/12/2026 (nuit) — site Apex (branche `site`)
 - Laurent veut un site Apex (23/12) : adresse gratuite Cloudflare (`apex-radio.<compte>.workers.dev`), 1re version = accueil + classement des chronos (public) + connexion Discord + partage de setups. Plus tard sur le même site : rôles Discord automatiques (trophées).

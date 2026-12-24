@@ -68,6 +68,7 @@ import debrief
 import discordrpc
 import evenements
 import obsclips
+import pilotes
 from pitmenu import PitCrew
 from radio import save_config
 from radio import Radio
@@ -330,6 +331,8 @@ def loop(state: State, demo: bool) -> None:
     )
     if obsclips.CLIPS.event not in evenements.ECOUTEURS:
         evenements.ECOUTEURS.append(obsclips.CLIPS.event)
+    if pilotes.PILOTES.on_event not in evenements.ECOUTEURS:
+        evenements.ECOUTEURS.append(pilotes.PILOTES.on_event)  # contact : on retient qui t'a touché (« note ce pilote »)
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()
@@ -485,6 +488,7 @@ def loop(state: State, demo: bool) -> None:
     questions.RACE_FUEL = lambda: state.fuel.brief(state.snap) if state.snap else None
     questions.BRIEFING = lambda: state.fuel.briefing(state.snap) if state.snap else None
     state.fuel.corners_hint = reflap.last_time_text  # briefing : là où tu perdais le plus la dernière fois ici
+    state.fuel.drivers_hint = pilotes.PILOTES.briefing  # briefing : les pilotes notés dangereux dans le plateau
     state.fuel.weather = lambda s: questions._forecast_text(
         Weather.LAST.forecast if Weather.LAST else [], 0.0, s.time_left, i18n.L("Météo", "Weather")
     )
@@ -644,6 +648,7 @@ def loop(state: State, demo: bool) -> None:
             spotter.session = snap.session
             inc.update(snap)
             traffic.update(snap, plan, say)
+            pilotes.PILOTES.update(snap, say)  # pilotes notés : « attention, Dupont juste derrière »
             beh.game = getattr(snap, "game", "lmu")
             if snap.on_track and snap.track:
                 bkey = (beh.game, snap.track, snap.car)
@@ -752,6 +757,7 @@ def loop(state: State, demo: bool) -> None:
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),
                 "brake_beep": bool(state.radio.cfg.get("brake_beep")),
+                "pilotes_rev": pilotes.PILOTES.rev,  # la liste des pilotes notés a changé : la page la recharge
                 "tone": state.radio.cfg.get("tone", "radio"),
                 "obs": {
                     "on": bool(state.radio.cfg.get("obs_on")),
@@ -916,6 +922,14 @@ def make_handler(state: State):
                     state.disc.page(name)
             except Exception:
                 pass
+            if self.path.split("?")[0] == "/api/pilotes":  # ⚙️ Réglages → Pilotes notés
+                body = json.dumps({"pilotes": pilotes.PILOTES.liste(), "rev": pilotes.PILOTES.rev}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if self.path.split("?")[0] == "/api/decouverte":
                 body = json.dumps(state.disc.info(getattr(state.snap, "game", "lmu") or "lmu")).encode()
                 self.send_response(200)
@@ -1332,6 +1346,17 @@ def make_handler(state: State):
                 obsclips.CLIPS.configure(cfg["obs_on"], cfg["obs_port"], cfg.get("obs_password") or "")
                 if cfg["obs_on"]:
                     obsclips.CLIPS.test()
+            elif self.path == "/api/pilotes":  # ajouter, changer ou oublier un pilote noté (note vide : oublié)
+                n = int(self.headers.get("Content-Length") or 0)
+                o = json.loads(self.rfile.read(n) or b"{}")
+                pilotes.PILOTES.set(str(o.get("nom") or ""), str(o.get("note") or "") or None)
+                body = json.dumps({"pilotes": pilotes.PILOTES.liste(), "rev": pilotes.PILOTES.rev}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             elif self.path == "/api/discord":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))

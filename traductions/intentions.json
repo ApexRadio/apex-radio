@@ -86,6 +86,31 @@
    "en": "who's behind"
   },
   {
+   "id": "pilote_dangereux",
+   "groupe": "Course",
+   "fr": "note ce pilote dangereux",
+   "en": "mark this driver as dangerous"
+  },
+  {
+   "id": "pilote_propre",
+   "groupe": "Course",
+   "fr": "note ce pilote propre",
+   "en": "mark this driver as clean"
+  },
+  {
+   "id": "pilote_oublie",
+   "groupe": "Course",
+   "fr": "oublie ce pilote",
+   "en": "forget this driver",
+   "ordre": true
+  },
+  {
+   "id": "pilote_infos",
+   "groupe": "Course",
+   "fr": "qu'est-ce que je sais de ce pilote",
+   "en": "what do I know about this driver"
+  },
+  {
    "id": "leader",
    "groupe": "Course",
    "fr": "qui est le leader",

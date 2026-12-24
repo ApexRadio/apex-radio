@@ -586,6 +586,7 @@ class FuelBook:
         self._race_key = None
         self.weather = None  # fonction(s) -> phrase météo pour le briefing (branchée par app.py)
         self.corners_hint = None  # fonction(s) -> « la dernière fois ici, tu perdais le plus au virage 5 » (app.py)
+        self.drivers_hint = None  # fonction(s) -> « dans le plateau, tu as noté Dupont dangereux » (app.py)
         self._last_save = 0.0
 
     def _save(self) -> None:
@@ -890,14 +891,14 @@ class FuelBook:
                 w = ""
             if w:
                 parts.append(w)
-        hint = getattr(self, "corners_hint", None)
-        if hint:
-            try:
-                c = hint(s)
-            except Exception:
-                c = ""
-            if c:
-                parts.append(c)
+        for hint in (getattr(self, "corners_hint", None), getattr(self, "drivers_hint", None)):
+            if hint:
+                try:
+                    c = hint(s)
+                except Exception:
+                    c = ""
+                if c:
+                    parts.append(c)
         return " ".join(parts)
 
     def pre_race(self, s, say) -> None:

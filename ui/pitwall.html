@@ -69,6 +69,7 @@
   .purple { color: var(--purple) !important; font-weight: 700; } .better { color: var(--good); } .worse { color: var(--alert); }
   .tag { font-family: Inter, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; border-radius: 6px; padding: 2px 5px; }
   .tag.pit { background: #2A3646; color: var(--text); } .tag.slow { background: var(--warn); color: #06070B; } .tag.out { background: #3a1020; color: var(--alert); }
+  .tag.pnd { background: var(--alert); color: #06070B; } .tag.pnp { background: var(--good); color: #06070B; }
   .scroll { max-height: calc(100vh - 140px); overflow: auto; }
   #wait { text-align: center; margin-top: 30vh; color: var(--muted); font-size: 18px; }
   .legend { color: var(--muted); font-size: 11px; margin-top: 6px; }
@@ -344,6 +345,12 @@ function drawMap(d) {
   $("maplegend").innerHTML = `<span style="color:var(--accent)">●</span> ${T("toi", "you")} · ` + classes.map(c => `<span style="color:${clsCol(c)}">●</span> ${esc(c)}`).join(" · ") + ` · ${T("pâle = aux stands", "faded = in the pits")}`;
 }
 
+// pilote noté dans ⚙️ Réglages → Pilotes notés (ou « note ce pilote dangereux » à la radio)
+function noteTag(n) {
+  if (n === "dangereux") return ` <span class="tag pnd" title="${T("Tu l'as noté dangereux", "You marked him as dangerous")}">⚠</span>`;
+  if (n === "propre") return ` <span class="tag pnp" title="${T("Tu l'as noté propre", "You marked him as clean")}">✓</span>`;
+  return "";
+}
 function gapTxt(g) { if (!g) return "–"; return g.laps ? `+${g.laps} ${T(g.laps > 1 ? "tours" : "tour", g.laps > 1 ? "laps" : "lap")}` : `+${g.s.toFixed(1)}`; }
 function renderStand() {
   if (!PW) return;
@@ -360,7 +367,7 @@ function renderStand() {
       const lastCls = r.last && r.best && Math.abs(r.last - r.best) < 1e-3 ? (r.fastest ? "purple" : "better") : r.last && r.pace && r.last > r.pace * 1.02 ? "worse" : "";
       h += `<tr class="${r.me ? "me" : ""}${r.pits ? " pits" : ""}${r.dnf ? " dnf" : ""}">`
         + `<td class="l">${r.p}</td><td class="l" style="color:${clsCol(g.cls)}">${r.cp}</td>`
-        + `<td class="l nm" title="${esc(r.name)} · ${esc(r.car)}">${esc(r.name)}<small>${esc(r.car)}</small></td>`
+        + `<td class="l nm" title="${esc(r.name)} · ${esc(r.car)}">${esc(r.name)}${noteTag(r.note)}<small>${esc(r.car)}</small></td>`
         + `<td>${r.laps}</td><td>${r.cp === 1 ? T("leader", "leader") : gapTxt(r.leader)}</td><td>${r.cp === 1 ? "" : gapTxt(r.interval)}</td>`
         + `<td>${gm}</td><td>${trend}</td><td class="${lastCls}">${lt(r.last)}</td><td class="${r.fastest ? "purple" : ""}">${lt(r.best)}</td>`
         + `<td>${lt(r.pace)}</td><td>${r.stops ?? "–"}</td><td>${r.stint != null ? r.stint + " " + T("t.", "l.") : "–"}</td><td class="l">${status}</td></tr>`;

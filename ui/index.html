@@ -585,6 +585,11 @@
       </details>
       <div hidden><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
     </section>
+    <section class="setsec" id="pilsec"><h2>👥 <span data-en="Marked drivers">Pilotes notés</span></h2>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In the race, tell the engineer « mark this driver as dangerous » (or « clean »): the one who just hit you, otherwise the closest car, or « the driver ahead » / « behind ». He warns you when you meet him again, in this race or another.">En course, dis à l'ingé « note ce pilote dangereux » (ou « propre ») : celui qui vient de te toucher, sinon la voiture la plus proche, ou « le pilote devant » / « derrière ». Il te prévient quand tu le recroises, dans cette course ou une autre.</div>
+      <div id="pillist" style="display:flex;flex-direction:column;gap:6px"></div>
+      <div class="setrow"><input id="pilnom" maxlength="60" spellcheck="false" autocomplete="off" placeholder="Nom du pilote, comme dans le jeu" data-en-placeholder="Driver name, as in the game" aria-label="Nom du pilote" data-en-aria="Driver name" style="max-width:230px;min-width:0"><div class="setctl" style="gap:6px"><select id="pilnote" aria-label="Note" style="max-width:none;padding:2px 4px"><option value="dangereux" data-en="Dangerous">Dangereux</option><option value="propre" data-en="Clean">Propre</option></select><button id="piladd" class="pill" data-en="Add">Ajouter</button></div></div>
+    </section>
     <section class="setsec"><h2>🎮 <span data-en="Wheel &amp; game">Volant et jeu</span></h2>
       <div class="setrow"><span data-en="Radio button">Bouton radio</span><div class="setctl"><span id="pttbtn2" style="color:var(--accent)">–</span></div></div>
       <button class="act" id="learn" data-en="CHOOSE THE RADIO BUTTON">CHOISIR LE BOUTON RADIO</button>
@@ -1029,6 +1034,7 @@ function render(d) {
   if (typeof paintTalk === "function") { paintTalk(); paintCoach(); }
   if (d.tone && document.activeElement !== $("tone")) $("tone").value = d.tone;
   if (document.activeElement !== $("brakebeep")) $("brakebeep").checked = !!d.brake_beep;
+  if (d.pilotes_rev !== undefined && d.pilotes_rev !== pilRev) { pilRev = d.pilotes_rev; pilLoad(); }  // « note ce pilote » à la radio
   if (d.obs) {
     if (document.activeElement !== $("obson")) $("obson").checked = !!d.obs.on;
     if (document.activeElement !== $("obsport")) $("obsport").value = d.obs.port || 4455;
@@ -1343,6 +1349,55 @@ const obsSave = () => {
 $("obssave").onclick = obsSave;
 $("obson").onchange = obsSave;
 $("brakebeep").onchange = e => fetch("/api/brake_beep", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
+// ⚙️ Pilotes notés (pilotes.py) : la liste, changer la note, oublier un pilote, en ajouter un à la main
+var pilRev = null;  // (var : render() peut tourner avant cette ligne)
+function pilWhen(p) {
+  let t = "";
+  try { t = T("noté le", "marked on") + " " + new Date(p.jour + "T12:00:00").toLocaleDateString(LANG || "fr"); } catch (e) {}
+  if (p.circuit) t += " · " + p.circuit;
+  if (p.vu === 1) t += " · " + T("croisé 1 fois depuis", "met once since");
+  else if (p.vu > 1) t += " · " + T(`croisé ${p.vu} fois depuis`, `met ${p.vu} times since`);
+  return t;
+}
+function pilShow(list) {
+  const box = $("pillist");
+  box.textContent = "";
+  if (!list.length) {
+    const e = document.createElement("div");
+    e.className = "sub"; e.style.cssText = "font-size:13px;font-family:inherit;letter-spacing:0;margin:0";
+    e.textContent = T("Aucun pilote noté pour l'instant.", "No marked driver yet.");
+    box.appendChild(e);
+    return;
+  }
+  const names = { dangereux: T("Dangereux", "Dangerous"), propre: T("Propre", "Clean") };
+  list.forEach(p => {
+    const row = document.createElement("div"); row.className = "setrow";
+    const who = document.createElement("span");
+    const b = document.createElement("b"); b.textContent = p.nom; who.appendChild(b);
+    const when = document.createElement("small"); when.style.cssText = "color:var(--muted);margin-left:6px"; when.textContent = pilWhen(p); who.appendChild(when);
+    const ctl = document.createElement("div"); ctl.className = "setctl"; ctl.style.gap = "6px";
+    const sel = document.createElement("select"); sel.style.cssText = "max-width:none;padding:2px 4px"; sel.setAttribute("aria-label", T("Note", "Note"));
+    Object.keys(names).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = names[k]; sel.appendChild(o); });
+    sel.value = p.note;
+    sel.onchange = () => pilSend(p.nom, sel.value);
+    const del = document.createElement("button"); del.className = "pill"; del.textContent = "✕"; del.title = T("Oublier ce pilote", "Forget this driver");
+    del.onclick = () => pilSend(p.nom, "");
+    ctl.appendChild(sel); ctl.appendChild(del);
+    row.appendChild(who); row.appendChild(ctl);
+    box.appendChild(row);
+  });
+}
+async function pilLoad() {
+  try { pilShow((await (await fetch("/api/pilotes", { cache: "no-store" })).json()).pilotes || []); } catch (e) {}
+}
+async function pilSend(nom, note) {
+  try {
+    const d = await (await fetch("/api/pilotes", { method: "POST", body: JSON.stringify({ nom, note }) })).json();
+    pilRev = d.rev; pilShow(d.pilotes || []);
+  } catch (e) {}
+}
+$("piladd").onclick = () => { const n = $("pilnom").value.trim(); if (n) { pilSend(n, $("pilnote").value); $("pilnom").value = ""; } };
+$("pilnom").onkeydown = e => { if (e.key === "Enter") $("piladd").click(); };
 $("dstat").onchange = e => fetch("/api/discord", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
 $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.stringify({ tone: e.target.value }) });
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });

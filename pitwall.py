@@ -120,11 +120,23 @@ class Pitwall:
                         "pits": bool(c.get("pits")),
                         "slow": slow,
                         "dnf": bool(c.get("dnf")),
+                        "note": _note(c),  # pilote noté dangereux / propre (pilotes.py)
                     }
                 )
             out.append({"cls": cls, "c": cars[0].get("c", 0), "mine": bool(me and me.get("cls") == cls), "rows": rows})
         out.sort(key=lambda g: not g["mine"])  # ta catégorie d'abord
         return {"classes": out, "ts": time.time()}
+
+
+def _note(c) -> str | None:
+    if c.get("me"):
+        return None
+    try:
+        from pilotes import PILOTES
+
+        return PILOTES.note_of(c.get("name"))
+    except Exception:
+        return None
 
 
 def _gap(c, ref, lap_ref) -> dict | None:

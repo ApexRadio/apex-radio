@@ -239,6 +239,18 @@
   .setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; }
   .setrow select, .setrow input[type=range] { max-width: 230px; }
   .setctl { display: flex; align-items: center; gap: 8px; }
+  /* 24/12 : fiches des ingés (portrait + prénom) au lieu du menu déroulant des voix */
+  .vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; max-height: 390px; overflow-y: auto; padding: 2px; }
+  .vcard { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; padding: 8px 4px 6px; height: 118px; border: 1px solid var(--line2); border-radius: 12px; background: transparent; color: var(--text); font: inherit; cursor: pointer; min-width: 0; }
+  .vcard:hover { border-color: rgba(var(--accent-rgb), .5); }
+  .vcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vcard.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), 0 0 12px rgba(var(--accent-rgb), .25); }
+  .vcard img, .vcard .ini { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+  .vcard .ini { display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--alert)); color: #06070B; font-weight: 900; font-size: 24px; font-family: var(--title); }
+  .vcard > * { flex: none; }  /* le bouton ne calcule pas bien sa hauteur : taille fixe, rien ne se tasse */
+  .vcard b { display: block; width: 100%; text-align: center; font-size: 13px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .vcard small { display: block; font-size: 11px; line-height: 1.2; color: var(--muted); }
+  .vgrp { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: 4px; }
   .racebtns { display: flex; gap: 6px; }
   .tog { border-radius: 999px; opacity: .55; }
   .tog.on { opacity: 1; border-color: var(--accent); background: rgba(var(--accent-rgb),.14); color: var(--text); box-shadow: 0 0 12px rgba(var(--accent-rgb),.25); }
@@ -537,7 +549,8 @@
   <div class="wsbox setbox">
     <div class="row" style="align-items:center"><div class="logo" style="font-size:20px" data-en="SETTINGS">RÉGLAGES</div><button id="setclose" aria-label="Fermer">✕</button></div>
     <section class="setsec"><h2>🔊 <span data-en="Sound &amp; mic">Son et micro</span></h2>
-      <div class="setrow"><span data-en="Engineer's voice">Voix de l'ingénieur</span><div class="setctl"><select id="vchoice" aria-label="Voix" style="max-width:none;border:0;padding:2px 4px"></select><button id="vtest" class="pill" style="min-height:30px;padding:4px 10px" title="Tester la voix" data-en-title="Test the voice" data-en="Test">Tester</button></div></div>
+      <div class="setrow"><span data-en="Engineer's voice">Voix de l'ingénieur</span><div class="setctl"><select id="vchoice" aria-label="Voix" style="max-width:none;border:0;padding:2px 4px" hidden></select><button id="vtest" class="pill" style="min-height:30px;padding:4px 10px" title="Tester la voix" data-en-title="Test the voice" data-en="Test">Tester</button></div></div>
+      <div id="vcards" class="vcards" role="radiogroup" aria-label="Voix de l'ingénieur"></div>
       <div class="setrow"><label for="vfx" data-en="Radio effect (filtered sound, mic click)">Effet radio (son filtré, clic du micro)</label><div class="setctl"><input type="checkbox" id="vfx"></div></div>
       <div class="setrow"><span data-en="Volume">Volume</span><div class="setctl"><input type="range" id="vol" min="0.1" max="1.6" step="0.1" aria-label="Volume de la radio" style="width:90px;padding:0"></div></div>
       <div class="setrow" style="align-items:center"><span data-en="Sound output">Sortie du son</span><select id="outdev" aria-label="Sortie du son"></select></div>
@@ -886,6 +899,15 @@ function render(d) {
     const base = d.voice.list.filter(o => !o.pack), pack = d.voice.list.filter(o => o.pack);
     const opts = base.map(opt).join("") + (pack.length ? `<optgroup label="${esc(T("Pack de voix (léger accent anglais)", "Voice pack (slight English accent)"))}">${pack.map(opt).join("")}</optgroup>` : "");
     if ($("vchoice").innerHTML !== opts) $("vchoice").innerHTML = opts;
+    const card = o => {
+      const tag = o.female ? T("femme", "female") : T("homme", "male");
+      const extra = dl && dl.name === o.name ? `${dl.pct} %` : (o.ready ? tag : `${o.mb} Mo`);
+      const face = o.portrait ? `<img src="/portraits/${encodeURIComponent(o.id)}.webp" alt="" loading="lazy">` : `<span class="ini">${esc((o.name || "?").slice(0, 1))}</span>`;
+      const on = o.id === d.voice.choice;
+      return `<button type="button" class="vcard${on ? " on" : ""}" role="radio" aria-checked="${on}" data-id="${esc(o.id)}">${face}<b>${esc(o.name)}</b><small>${esc(extra)}</small></button>`;
+    };
+    const cards = base.map(card).join("") + (pack.length ? `<div class="vgrp">${esc(T("Pack de voix (léger accent anglais)", "Voice pack (slight English accent)"))}</div>${pack.map(card).join("")}` : "");
+    if ($("vcards").dataset.html !== cards) { $("vcards").innerHTML = cards; $("vcards").dataset.html = cards; }
   }
   if (d.voice) { $("quiet").classList.toggle("on", !!d.voice.quiet); $("quiet").setAttribute("aria-pressed", !!d.voice.quiet); }
   // le bouton Spotter s'allume même hors piste (avant, il restait éteint tant qu'on n'était pas dans la voiture)
@@ -1452,6 +1474,13 @@ $("vol").onchange = () => fetch("/api/voice/volume", { method: "POST", body: JSO
 $("vtoggle").onclick = () => fetch("/api/voice/toggle", { method: "POST" });
 $("quiet").onclick = () => fetch("/api/voice/quiet", { method: "POST" });
 $("vtest").onclick = () => fetch("/api/voice/test", { method: "POST" });
+$("vcards").addEventListener("click", e => {
+  const b = e.target.closest(".vcard");
+  if (!b || b.dataset.id === $("vchoice").value) return;
+  $("vchoice").value = b.dataset.id;
+  $("vchoice").dispatchEvent(new Event("change"));
+  $("vcards").querySelectorAll(".vcard").forEach(c => { c.classList.toggle("on", c === b); c.setAttribute("aria-checked", c === b); });
+});
 $("vchoice").onchange = () => { fetch("/api/voice/choose", { method: "POST", body: JSON.stringify({ id: $("vchoice").value }) }); $("vchoice").blur(); };
 // ------------------------------------------------------------ atelier setup
 let WS = null, wsTimer = null, wsSeen = new Set(), wsPick = null;   // wsPick : dossier / fichier choisis, pas encore validés

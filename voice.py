@@ -143,6 +143,15 @@ def engineer_female() -> bool:
 
 
 PACK = {k for k, v in VOICES.items() if v[2] == POCKET and k not in ("estelle", "paul")}  # le pack de voix du 24/12
+# 24/12 (idée d'un membre, relayée par Laurent) : un portrait par ingé dans le choix de la voix, une image par voix :
+# ui/portraits/<id de la voix>.webp (personnages inventés, images générées par IA pour Apex Radio).
+PORTRAITS = Path(__file__).resolve().parent / "ui" / "portraits"
+
+
+def portrait(k: str) -> Path | None:
+    """Le portrait de la voix k, s'il y en a un (sinon le tableau de bord montre l'initiale)."""
+    f = PORTRAITS / f"{k}.webp"
+    return f if re.fullmatch(r"[a-z_]+", k) and f.is_file() else None
 
 
 def _size_mb(k: str) -> int:
@@ -165,6 +174,7 @@ def catalog(lang: str | None = None) -> list[dict]:
             "mb": _size_mb(k),
             "ready": all(f.exists() for f in Voice._files(k)),
             "pack": k in PACK,
+            "portrait": portrait(k) is not None,
         }
         for k, v in VOICES.items()
         if v[0] == lang

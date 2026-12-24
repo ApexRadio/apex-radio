@@ -44,7 +44,7 @@ WARMUP_GREEN = 10.0  # s après le départ de la course : pas de tuto pendant le
 # tout de suite (atelier, puis « qu'est-ce que tu changerais au setup »), puis débrief, comparer, relais, overlays
 GARAGE = [1, 21, 2, 22, 3, 32, 4]
 TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 33, 31]  # 30, 33, 31 : LMU seulement
-AFTER = [17, 29, 15, 16, 19, 18, 20]
+AFTER = [17, 29, 15, 16, 19, 18, 34, 20]  # 34 : le site Apex Radio (24/12), sautée si Apex y est déjà relié
 ORDER = GARAGE + TRACK + AFTER
 TOTAL = len(ORDER)
 PRAISE = [
@@ -86,6 +86,17 @@ INTENTS = {
     33: r"^\W*(bon |non |euh |ok )?(annul\w*|a nul|laisse tomber|on oublie|oublie|cancel|forget it|never ?mind|scrap that)\b",
     14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)",
 }
+
+
+def _site_linked() -> bool:
+    """Apex déjà relié au site Apex Radio (⚙️ Réglages) : l'étape 34 n'a plus rien à apprendre au pilote."""
+    try:
+        import siteapex
+
+        return siteapex.linked()
+    except Exception:
+        return False
+
 
 # étape : (moment, texte, essai à faire ?)
 STEPS = {
@@ -227,6 +238,16 @@ STEPS = {
             "For a team endurance race, I plan your stints. Open the Stints page.",
         ),
         True,
+    ),
+    34: (
+        "apres",
+        lambda: L(
+            "Encore une chose : sur le site Apex Radio, tes chronos peuvent aller au classement et tu peux partager tes setups. "
+            "Dans les Réglages, partie Site Apex Radio, clique sur « Relier mon compte ».",
+            "One more thing: on the Apex Radio website, your lap times can go on the leaderboard and you can share your setups. "
+            'In Settings, Apex Radio website section, click "Link my account".',
+        ),
+        False,  # dite une fois, sans insister : la liaison demande un compte Discord
     ),
     20: (
         "apres",
@@ -394,7 +415,7 @@ class Decouverte:
 
     def _skip(self, n: int, game: str) -> bool:
         # le texte change selon le jeu (_text) ; seuls les ordres pour le menu des stands sont propres à LMU
-        return n in (30, 31, 33) and game != "lmu"
+        return (n in (30, 31, 33) and game != "lmu") or (n == 34 and _site_linked())
 
     def _is_try(self, n: int, game: str) -> bool:
         if n == 17:

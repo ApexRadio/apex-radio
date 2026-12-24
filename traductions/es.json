@@ -2902,255 +2902,267 @@
    "texte": "Mejores vueltas"
   },
   {
+   "fr": "Salut, je suis ton ingénieur de course. Pour me parler, appuie sur ton bouton radio, parle, puis relâche. Essaie : dis « radio check ».",
+   "en": "Hi, I'm your race engineer. To talk to me, press your radio button, speak, then let go. Try it: say \"radio check\".",
+   "ou": "decouverte.py:105",
+   "texte": "Hola, soy tu ingeniero de carrera. Para hablar conmigo, pulsa tu botón de radio, habla y suéltalo. Prueba: di «radio check»."
+  },
+  {
    "fr": "Tu peux me demander plein de choses. Avant une course, essaie : « fais-moi le briefing ».",
    "en": "You can ask me lots of things. Before a race, try: \"give me the briefing\".",
-   "ou": "decouverte.py:102",
+   "ou": "decouverte.py:113",
    "texte": "Puedes preguntarme muchas cosas. Antes de una carrera, prueba: «dame el briefing»."
   },
   {
    "fr": "Si je parle trop, tu peux me faire taire. Essaie : dis « silence ».",
    "en": "If I talk too much, you can make me quiet. Try it: say \"quiet\".",
-   "ou": "decouverte.py:110",
+   "ou": "decouverte.py:121",
    "texte": "Si hablo demasiado, puedes hacerme callar. Prueba: di «silencio»."
   },
   {
    "fr": "Mon tableau de bord est aussi sur ton téléphone : l'adresse est dans la fenêtre d'Apex.",
    "en": "My dashboard is on your phone too: the address is in the Apex window.",
-   "ou": "decouverte.py:118",
+   "ou": "decouverte.py:129",
    "texte": "Mi panel también está en tu teléfono: encontrarás la dirección en la ventana de Apex."
   },
   {
    "fr": "Demande-moi ton essence quand tu veux. Essaie : « combien d'essence ».",
    "en": "Ask me about your fuel any time. Try: \"how much fuel\".",
-   "ou": "decouverte.py:126",
+   "ou": "decouverte.py:137",
    "texte": "Pregúntame por tu combustible cuando quieras. Prueba: «¿cuánto combustible tengo?»."
   },
   {
    "fr": "Pour tes pneus, demande-moi « comment sont mes pneus ».",
    "en": "For your tyres, ask me \"how are my tyres\".",
-   "ou": "decouverte.py:134",
+   "ou": "decouverte.py:145",
    "texte": "Para tus neumáticos, pregúntame: «¿Cómo están mis neumáticos?»"
   },
   {
    "fr": "Quand une voiture est à côté de toi, mon spotter te prévient. Tu préfères des bips ? Réglages, Annonces.",
    "en": "When a car is alongside, my spotter tells you. Prefer beeps? Settings, Calls.",
-   "ou": "decouverte.py:142",
+   "ou": "decouverte.py:153",
    "texte": "Cuando un coche está a tu lado, mi spotter te avisa. ¿Prefieres pitidos? Ajustes, Avisos."
   },
   {
    "fr": "Je compare chaque tour à ton meilleur. Demande-moi « où je perds du temps ».",
    "en": "I compare every lap to your best. Ask me \"where am I losing time\".",
-   "ou": "decouverte.py:150",
+   "ou": "decouverte.py:161",
    "texte": "Comparo cada vuelta con tu mejor tiempo. Pregúntame: «¿Dónde pierdo tiempo?»"
   },
   {
    "fr": "En essais, je te donne des conseils de pilotage. En course, je me tais.",
    "en": "In practice I give you driving tips. In the race, I keep quiet.",
-   "ou": "decouverte.py:158",
+   "ou": "decouverte.py:169",
    "texte": "En los entrenamientos te doy consejos de pilotaje. En carrera, guardo silencio."
   },
   {
    "fr": "Un souci avec la voiture ? Dis « je perds l'avant » ou « je perds l'arrière » : je te dis si c'est le pilotage ou le réglage.",
    "en": "Trouble with the car? Say \"I'm losing the front\" or \"I'm losing the rear\": I'll tell you if it's driving or setup.",
-   "ou": "decouverte.py:166",
+   "ou": "decouverte.py:177",
    "texte": "¿Problemas con el coche? Di «pierdo el tren delantero» o «pierdo la parte trasera»: te diré si es por tu conducción o por el setup."
   },
   {
    "fr": "Pour tout savoir d'un coup, dis « fais-moi le point ».",
    "en": "To hear everything at once, say \"give me an update\".",
-   "ou": "decouverte.py:174",
+   "ou": "decouverte.py:185",
    "texte": "Para saberlo todo de una vez, di «dame un resumen»."
   },
   {
    "fr": "En course, je ne dis que l'essentiel, comme un vrai ingénieur.",
    "en": "In the race, I only say what matters, like a real engineer.",
-   "ou": "decouverte.py:179",
+   "ou": "decouverte.py:190",
    "texte": "En carrera solo digo lo esencial, como un auténtico ingeniero de pista."
   },
   {
    "fr": "Pour les écarts, dis « l'écart devant » ou « l'écart derrière ».",
    "en": "For gaps, say \"gap ahead\" or \"gap behind\".",
-   "ou": "decouverte.py:187",
+   "ou": "decouverte.py:198",
    "texte": "Para conocer las diferencias, di «distancia con el de delante» o «distancia con el de detrás»."
   },
   {
    "fr": "Après chaque séance, je fais ton débrief : chronos, essence et pneus. Ouvre la page Débrief du tableau de bord.",
    "en": "After each session, I do your debrief: lap times, fuel and tyres. Open the Debrief page on the dashboard.",
-   "ou": "decouverte.py:193",
+   "ou": "decouverte.py:204",
    "texte": "Después de cada sesión, hago tu resumen: tiempos, combustible y neumáticos. Abre la página Resumen del panel."
   },
   {
    "fr": "Tu peux comparer tes tours, et te comparer à un autre pilote en important son tour. Ouvre la page Comparer.",
    "en": "You can compare your laps, and compare yourself with another driver by importing their lap. Open the Compare page.",
-   "ou": "decouverte.py:201",
+   "ou": "decouverte.py:212",
    "texte": "Puedes comparar tus vueltas y compararte con otro piloto importando su vuelta. Abre la página Comparar."
   },
   {
    "fr": "J'ai des conseils de réglage pour toi : page Atelier setup. Je ne touche jamais à tes setups.",
    "en": "I have setup tips for you: Setup workshop page. I never touch your setups.",
-   "ou": "decouverte.py:209",
+   "ou": "decouverte.py:220",
    "texte": "Tengo consejos de setup para ti: en la página Taller de setup. Nunca modifico tus setups."
   },
   {
    "fr": "Je peux afficher des infos par-dessus le jeu, et dans OBS. Va dans les Réglages, Overlays, et active-en un.",
    "en": "I can show info on top of the game, and in OBS. Go to Settings, Overlays, and turn one on.",
-   "ou": "decouverte.py:217",
+   "ou": "decouverte.py:228",
    "texte": "Puedo mostrar información encima del juego y en OBS. Ve a Ajustes, Overlays, y activa uno."
   },
   {
    "fr": "Pour une endurance à plusieurs, je prépare vos relais. Ouvre la page Relais.",
    "en": "For a team endurance race, I plan your stints. Open the Stints page.",
-   "ou": "decouverte.py:225",
+   "ou": "decouverte.py:236",
    "texte": "Para una carrera de resistencia por equipos, preparo vuestros relevos. Abre la página Relevos."
+  },
+  {
+   "fr": "Encore une chose : sur le site Apex Radio, tes chronos peuvent aller au classement et tu peux partager tes setups. Dans les Réglages, partie Site Apex Radio, clique sur « Relier mon compte ».",
+   "en": "One more thing: on the Apex Radio website, your lap times can go on the leaderboard and you can share your setups. In Settings, Apex Radio website section, click \"Link my account\".",
+   "ou": "decouverte.py:244",
+   "texte": "Una cosa más: en la web de Apex Radio, tus tiempos pueden ir a la clasificación y puedes compartir tus setups. En Ajustes, sección Web de Apex Radio, haz clic en «Vincular mi cuenta»."
   },
   {
    "fr": "Tu as fait le tour de ce que je sais faire. Une idée pour m'améliorer ? Viens sur le Discord. Et si tu veux soutenir Apex, il y a Patreon et Ko-fi.",
    "en": "You've seen everything I can do. An idea to make me better? Come to the Discord. And if you want to support Apex, there's Patreon and Ko-fi.",
-   "ou": "decouverte.py:233",
+   "ou": "decouverte.py:254",
    "texte": "Ya conoces todo lo que puedo hacer. ¿Tienes alguna idea para mejorarme? Ven a Discord. Y si quieres apoyar a Apex, tienes Patreon y Ko-fi."
   },
   {
    "fr": "Avant de partir, ouvre les Réglages d'Apex, la roue dentée : tu peux y changer ma voix, mon volume, l'effet radio et ton bouton radio.",
    "en": "Before you go, open Apex's Settings, the cog: there you can change my voice, my volume, the radio effect and your radio button.",
-   "ou": "decouverte.py:241",
+   "ou": "decouverte.py:262",
    "texte": "Antes de salir, abre los Ajustes de Apex, la rueda dentada: ahí puedes cambiar mi voz, mi volumen, el efecto de radio y tu botón de radio."
   },
   {
    "fr": "Dans les Réglages, tu choisis aussi comment je parle, discret, normal ou motivant, et des bips pour le spotter.",
    "en": "In Settings you also choose how I talk, quiet, normal or motivating, and beeps for the spotter.",
-   "ou": "decouverte.py:249",
+   "ou": "decouverte.py:270",
    "texte": "En Ajustes también eliges cómo hablo, discreto, normal o motivador, y pitidos para el spotter."
   },
   {
    "fr": "Et pour me réveiller, dis « reparle ».",
    "en": "And to wake me up, say \"talk again\".",
-   "ou": "decouverte.py:257",
+   "ou": "decouverte.py:278",
    "texte": "Y para despertarme, di «vuelve a hablar»."
   },
   {
    "fr": "Pour ta place, dis « quelle position ».",
    "en": "For your place, say \"what position\".",
-   "ou": "decouverte.py:260",
+   "ou": "decouverte.py:281",
    "texte": "Para tu posición, di «qué posición»."
   },
   {
    "fr": "Pour tes chronos, dis « mon dernier tour ».",
    "en": "For your lap times, say \"my last lap\".",
-   "ou": "decouverte.py:261",
+   "ou": "decouverte.py:282",
    "texte": "Para tus tiempos, di «mi última vuelta»."
   },
   {
    "fr": "Pour tes freins, dis « température des freins ».",
    "en": "For your brakes, say \"brake temperature\".",
-   "ou": "decouverte.py:262",
+   "ou": "decouverte.py:283",
    "texte": "Para tus frenos, di «temperatura de los frenos»."
   },
   {
    "fr": "Après un contact, dis « état de la voiture » : je te dis les dégâts.",
    "en": "After contact, say \"car damage\": I'll tell you the damage.",
-   "ou": "decouverte.py:265",
+   "ou": "decouverte.py:286",
    "texte": "Después de un contacto, di «estado del coche»: te digo los daños."
   },
   {
    "fr": "Tu as raté une phrase ? Dis « répète ».",
    "en": "Missed something? Say \"repeat\".",
-   "ou": "decouverte.py:271",
+   "ou": "decouverte.py:292",
    "texte": "¿Te has perdido una frase? Di «repite»."
   },
   {
    "fr": "Pour la météo à venir, dis « est-ce qu'il va pleuvoir ».",
    "en": "For the forecast, say \"is it going to rain\".",
-   "ou": "decouverte.py:274",
+   "ou": "decouverte.py:295",
    "texte": "Para el tiempo que viene, di «va a llover»."
   },
   {
    "fr": "Pour l'arrêt, tu peux tout me demander : « change seulement les deux avant », « garde les pneus », ou « mets les pneus pluie ».",
    "en": "For the stop, you can ask me anything: \"change only the two fronts\", \"keep the tyres\", or \"fit the wet tyres\".",
-   "ou": "decouverte.py:279",
+   "ou": "decouverte.py:300",
    "texte": "Para la parada, puedes pedirme de todo: «cambia solo los dos delanteros», «mantén los neumáticos» o «pon los de lluvia»."
   },
   {
    "fr": "Pareil pour les réparations et l'essence : « répare la carrosserie », ou « pas d'essence au prochain arrêt ». Je règle le menu des stands tout seul.",
    "en": "Same for repairs and fuel: \"fix the bodywork\", or \"no fuel at the next stop\". I set the pit menu myself.",
-   "ou": "decouverte.py:287",
+   "ou": "decouverte.py:308",
    "texte": "Lo mismo para las reparaciones y el combustible: «repara la carrocería» o «sin combustible en la próxima parada». Ajusto el menú de boxes yo solo."
   },
   {
    "fr": "Tu as changé d'avis ? J'annule aussi. Essaie : « annule le changement de pneus ».",
    "en": "Changed your mind? I can cancel too. Try: \"cancel the tyre change\".",
-   "ou": "decouverte.py:295",
+   "ou": "decouverte.py:316",
    "texte": "¿Has cambiado de opinión? También puedo anular. Prueba: «anula el cambio de neumáticos»."
   },
   {
    "fr": "Demande-moi aussi « qu'est-ce que tu changerais au setup » : je te dis quoi régler d'après tes tours.",
    "en": "Ask me too \"what would you change on the setup\": I'll tell you what to adjust from your laps.",
-   "ou": "decouverte.py:303",
+   "ou": "decouverte.py:324",
    "texte": "Pregúntame también «qué cambiarías del setup»: te digo qué ajustar según tus vueltas."
   },
   {
    "fr": "Maintenant, le setup : ouvre la page Atelier setup du tableau de bord. D'après tes tours, je te prépare deux setups, un pour la qualif et un pour la course, à charger dans le garage. Je ne touche jamais à tes setups à toi.",
    "en": "Now, the setup: open the Setup workshop page on the dashboard. From your laps, I prepare two setups, one for qualifying and one for the race, to load in the garage. I never touch your own setups.",
-   "ou": "decouverte.py:317",
+   "ou": "decouverte.py:338",
    "texte": "Ahora, el setup: abre la página Taller de setup del panel. Según tus vueltas, te preparo dos setups, uno para la clasificación y otro para la carrera, para cargar en el garaje. Nunca toco tus propios setups."
   },
   {
    "fr": "Maintenant, le setup : sur ce jeu, je te conseille à la radio. Les fichiers de setup tout prêts, c'est pour l'instant sur Le Mans Ultimate.",
    "en": "Now, the setup: in this game, I give you advice on the radio. Ready-made setup files are only for Le Mans Ultimate for now.",
-   "ou": "decouverte.py:323",
+   "ou": "decouverte.py:344",
    "texte": "Ahora, el setup: en este juego te aconsejo por radio. Los archivos de setup ya preparados, por ahora, son solo para Le Mans Ultimate."
   },
   {
    "fr": "Pour ton arrêt, dis « prépare-moi l'arrêt » : je règle le menu des stands.",
    "en": "For your stop, say \"prepare the pit stop\": I'll set the pit menu.",
-   "ou": "decouverte.py:329",
+   "ou": "decouverte.py:350",
    "texte": "Para tu parada, di «prepárame la parada»: configuraré el menú de boxes."
   },
   {
    "fr": "Pour savoir quand rentrer, dis « quand est-ce que je rentre ».",
    "en": "To know when to pit, say \"when do I pit\".",
-   "ou": "decouverte.py:333",
+   "ou": "decouverte.py:354",
    "texte": "Para saber cuándo entrar en boxes, di «¿cuándo tengo que entrar en boxes?»."
   },
   {
    "fr": "Maintenant, lance un week-end de course avec une course de 5 minutes, et prends la piste.",
    "en": "Now start a race weekend with a 5-minute race, and go on track.",
-   "ou": "decouverte.py:339",
+   "ou": "decouverte.py:360",
    "texte": "Ahora inicia un fin de semana de carreras con una carrera de 5 minutos y sal a pista."
   },
   {
    "fr": "À toi : fais-le sur le tableau de bord.",
    "en": "Your turn: do it on the dashboard.",
-   "ou": "decouverte.py:427",
+   "ou": "decouverte.py:448",
    "texte": "Te toca: hazlo en el panel."
   },
   {
    "fr": "À toi : appuie sur ton bouton radio et dis la phrase.",
    "en": "Your turn: press your radio button and say the phrase.",
-   "ou": "decouverte.py:429",
+   "ou": "decouverte.py:450",
    "texte": "Ahora te toca a ti: pulsa tu botón de radio y di la frase."
   },
   {
    "fr": "Au garage, écoute l'ingé.",
    "en": "In the garage, listen to the engineer.",
-   "ou": "decouverte.py:434",
+   "ou": "decouverte.py:455",
    "texte": "En el garaje, escucha al ingeniero."
   },
   {
    "fr": "Écoute l'ingé : on termine les dernières étapes ici.",
    "en": "Listen to the engineer: we finish the last steps here.",
-   "ou": "decouverte.py:437",
+   "ou": "decouverte.py:458",
    "texte": "Escucha al ingeniero: terminamos los últimos pasos aquí."
   },
   {
    "fr": "Lance un week-end de course avec une course de 5 minutes, et prends la piste.",
    "en": "Start a race weekend with a 5-minute race, and go on track.",
-   "ou": "decouverte.py:438",
+   "ou": "decouverte.py:459",
    "texte": "Inicia un fin de semana de carreras con una carrera de 5 minutos y sal a pista."
   },
   {
    "fr": "Finis la course, puis reviens au garage.",
    "en": "Finish the race, then go back to the garage.",
-   "ou": "decouverte.py:442",
+   "ou": "decouverte.py:463",
    "texte": "Termina la carrera y vuelve al garaje."
   },
   {
@@ -3166,28 +3178,10 @@
    "texte": "¡Genial! "
   },
   {
-   "fr": "D'accord, j'arrête le tuto. Tu le retrouves dans les Réglages.",
-   "en": "OK, tutorial stopped. You'll find it in Settings.",
-   "ou": "decouverte.py:529",
-   "texte": "De acuerdo, detengo el tutorial. Lo encontrarás en Ajustes."
-  },
-  {
    "fr": "Exactement. ",
    "en": "Exactly. ",
    "ou": "decouverte.py:53",
    "texte": "Exactamente. "
-  },
-  {
-   "fr": "C'est reparti de zéro.",
-   "en": "Starting over.",
-   "ou": "decouverte.py:534",
-   "texte": "Empezamos de nuevo desde cero."
-  },
-  {
-   "fr": "D'accord, on y va.",
-   "en": "OK, let's go.",
-   "ou": "decouverte.py:537",
-   "texte": "De acuerdo, vamos allá."
   },
   {
    "fr": "Voilà, c'est ça. ",
@@ -3196,82 +3190,94 @@
    "texte": "Eso es, así es. "
   },
   {
+   "fr": "D'accord, j'arrête le tuto. Tu le retrouves dans les Réglages.",
+   "en": "OK, tutorial stopped. You'll find it in Settings.",
+   "ou": "decouverte.py:550",
+   "texte": "De acuerdo, detengo el tutorial. Lo encontrarás en Ajustes."
+  },
+  {
+   "fr": "C'est reparti de zéro.",
+   "en": "Starting over.",
+   "ou": "decouverte.py:555",
+   "texte": "Empezamos de nuevo desde cero."
+  },
+  {
+   "fr": "D'accord, on y va.",
+   "en": "OK, let's go.",
+   "ou": "decouverte.py:558",
+   "texte": "De acuerdo, vamos allá."
+  },
+  {
    "fr": "D'accord, on passe à la suite.",
    "en": "OK, moving on.",
-   "ou": "decouverte.py:542",
+   "ou": "decouverte.py:563",
    "texte": "De acuerdo, pasamos a lo siguiente."
   },
   {
    "fr": "Plein de choses ! Pour tout voir en 5 minutes, dis « lance le tuto ».",
    "en": "Lots of things! To see it all in 5 minutes, say \"start the tutorial\".",
-   "ou": "decouverte.py:546",
+   "ou": "decouverte.py:567",
    "texte": "¡Un montón de cosas! Para verlo todo en 5 minutos, di «inicia el tutorial»."
   },
   {
    "fr": "fr",
    "en": "en",
-   "ou": "decouverte.py:575",
+   "ou": "decouverte.py:596",
    "texte": "fr"
   },
   {
    "fr": "C'est parti pour le tuto, il dure 5 minutes. On commence ici, au garage : je te dirai quand lancer la course. Pendant le tuto, je ne te parle que de lui. Pour voir chaque étape par-dessus le jeu, mets le jeu en mode fenêtré sans bordure ; sinon, elles sont sur le tableau de bord d'Apex.",
    "en": "Here we go, the tutorial takes 5 minutes. We start here, in the garage: I'll tell you when to start the race. During the tutorial, that's all I'll talk about. To see each step on top of the game, set the game to borderless windowed mode; otherwise, they're on the Apex dashboard.",
-   "ou": "decouverte.py:583",
+   "ou": "decouverte.py:604",
    "texte": "Empezamos el tutorial, dura 5 minutos. Comenzamos aquí, en el garaje: te diré cuándo iniciar la carrera. Durante el tutorial, solo te hablo de él. Para ver cada paso encima del juego, pon el juego en modo ventana sin bordes; si no, están en el panel de Apex."
   },
   {
    "fr": "On reprend le tuto à l'étape {0}. Pendant le tuto, je ne te parle que de lui.",
    "en": "Back to the tutorial, step {0}. During the tutorial, that's all I'll talk about.",
-   "ou": "decouverte.py:591",
+   "ou": "decouverte.py:612",
    "texte": "Retomamos el tutorial en el paso {0}. Durante el tutorial, solo hablaré de él."
   },
   {
    "fr": "Pas tout à fait. ",
    "en": "Not quite. ",
-   "ou": "decouverte.py:620",
+   "ou": "decouverte.py:641",
    "texte": "No del todo. "
   },
   {
    "fr": "À toi. ",
    "en": "Your turn. ",
-   "ou": "decouverte.py:620",
+   "ou": "decouverte.py:641",
    "texte": "Te toca. "
   },
   {
    "fr": "Si ça ne marche pas, dis « étape suivante », ou clique sur Étape suivante.",
    "en": "If it doesn't work, say \"next step\", or click Next step.",
-   "ou": "decouverte.py:624",
+   "ou": "decouverte.py:645",
    "texte": "Si no funciona, di «siguiente paso» o haz clic en Siguiente paso."
   },
   {
    "fr": "On termine les dernières étapes ici. ",
    "en": "Let's finish the last steps here. ",
-   "ou": "decouverte.py:647",
+   "ou": "decouverte.py:668",
    "texte": "Terminamos los últimos pasos aquí. "
   },
   {
    "fr": "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
    "en": "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",
-   "ou": "decouverte.py:676",
+   "ou": "decouverte.py:697",
    "texte": "Te dejo terminar la carrera, vuelvo a la radio normal. Después de la bandera a cuadros, vuelve al garaje para el final del tutorial."
   },
   {
    "fr": "Rentre au garage pour la fin du tuto.",
    "en": "Head back to the garage for the end of the tutorial.",
-   "ou": "decouverte.py:681",
+   "ou": "decouverte.py:702",
    "texte": "Vuelve al garaje para el final del tutorial."
   },
   {
    "fr": "Fin du tuto, je reprends mon travail normal.",
    "en": "That's the end of the tutorial, back to normal.",
-   "ou": "decouverte.py:684",
+   "ou": "decouverte.py:705",
    "texte": "Fin del tutorial, vuelvo a mi funcionamiento habitual."
-  },
-  {
-   "fr": "Salut, je suis ton ingénieur de course. Pour me parler, appuie sur ton bouton radio, parle, puis relâche. Essaie : dis « radio check ».",
-   "en": "Hi, I'm your race engineer. To talk to me, press your radio button, speak, then let go. Try it: say \"radio check\".",
-   "ou": "decouverte.py:94",
-   "texte": "Hola, soy tu ingeniero de carrera. Para hablar conmigo, pulsa tu botón de radio, habla y suéltalo. Prueba: di «radio check»."
   },
   {
    "fr": "Ouvrir le tableau de bord",
@@ -12607,15 +12613,5 @@
     "hola|buenas|buenos dias"
    ]
   }
- ],
- "_anciennes": {
-  "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio": "reparle|repale|reparler|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
-  "Rapide": "Rápido",
-  "Précise (plus lente)": "Preciso (más lento)",
-  "Les 20 étapes": "Los 20 pasos",
-  "Reconnaissance vocale": "Reconocimiento de voz",
-  "Précise : te comprend mieux, mais répond environ 2 fois moins vite (1,5 Go à télécharger la première fois).": "Preciso: te entiende mejor, pero responde ~2× más lento (1,5 GB de descarga la primera vez).",
-  "Chargement de la reconnaissance vocale… (l'ancienne reste active en attendant)": "Cargando el reconocimiento de voz… (el anterior sigue activo mientras tanto)",
-  "Reconnaissance vocale prête.": "Reconocimiento de voz listo."
- }
+ ]
 }

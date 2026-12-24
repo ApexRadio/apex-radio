@@ -86,6 +86,7 @@ def test_tuto_en_entier(tmp_path):
     after = said[len(TRACK) :]
     assert "Atelier setup" in after[0] and "changerais au setup" in after[1] and "débrief" in after[2]
     assert "Comparer" in after[3] and "Relais" in after[4] and "Overlays" in after[5]
+    assert "site Apex Radio" in after[6] and "Relier mon compte" in after[6]  # 24/12 : faire connaître le site
     assert "Fin du tuto" in after[-1] and not d.on
     assert d.info()["passed"] == TOTAL
 
@@ -350,3 +351,12 @@ def test_annuler_juste_apres_le_changement_de_pneus(tmp_path):
 
     assert re.search(questions.CANCEL, questions._norm("annule le changement de pneus"))  # la phrase proposée marche
     assert re.search(questions.CANCEL, questions._norm("cancel the tyre change"))
+
+
+def test_etape_du_site_sautee_si_deja_relie(tmp_path, monkeypatch):
+    import decouverte
+
+    d = _d(tmp_path)
+    assert 34 in decouverte.AFTER and d.info()["total"] == TOTAL
+    monkeypatch.setattr(decouverte, "_site_linked", lambda: True)
+    assert d.info()["total"] == TOTAL - 1 and 34 not in [x["n"] for x in d.info()["steps"]]

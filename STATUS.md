@@ -15,9 +15,12 @@
   (`/api/apex/trophees`), les montre dans « Mon compte » et à côté du pseudo au classement, et les redit à Discord pour les
   rôles liés (`/roles-discord` = adresse de vérification, clés Discord chiffrées, critères : palier, trophées, heures,
   victoires, relais ; bouton des modérateurs pour les envoyer à Discord). Un débrief n'est relu que s'il a changé.
-- Reste : déployer le site (push sur `main`, avec l'accord de Laurent), puis avec lui dans le Developer Portal : adresse de
-  vérification, bot ajouté au serveur, secret `DISCORD_BOT_TOKEN` dans Cloudflare (il le colle lui-même), bouton
-  « Envoyer les critères à Discord », création des rôles sur le serveur. Puis une version d'Apex avec les trophées.
+- Site déployé le 24/12 (push sur `main` avec l'accord de Laurent). Discord réglé le même jour : adresse de vérification
+  et politique de confidentialité dans l'appli, bot privé (lien d'installation « Aucune ») ajouté au serveur,
+  `DISCORD_BOT_TOKEN` collé par Laurent dans Cloudflare, 5 critères envoyés, 7 rôles liés créés
+  (Rookie / Pilote / Pilote confirmé / Pro / Légende = palier 1 à 5, Vainqueur = victoires ≥ 1, Marathonien = heures ≥ 100).
+  Installé chez Laurent (tuto27) : 31 trophées reçus, rôle Pilote confirmé obtenu par les rôles liés.
+- Reste : une version d'Apex avec les trophées et la case (les autres membres en ont besoin pour leurs rôles).
 ## 23/12/2026 — tuto (branche `decouverte`, installé chez Laurent via `essai-laurent`)
 - Tuto en 5 minutes : fenêtre au lancement, carte « Tuto · étape n / N » + overlay par-dessus le jeu, 32 étapes sur LMU
   (30 ailleurs : pas d'ordres de stand). Chaque consigne est une étape : on ne passe que si c'est fait/dit

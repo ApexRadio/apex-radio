@@ -1300,7 +1300,9 @@ def make_handler(state: State):
 
                     f, _text = share.setup_file(ws, state.track())
                     out = (
-                        siteapex.share_setup(
+                        {"ok": False, "why": "no-track"}  # le jeu n'est pas lancé : Apex ne sait pas sur quel circuit tu es
+                        if not state.track()
+                        else siteapex.share_setup(
                             f,
                             state.track(),
                             getattr(ws, "model", "") or getattr(ws, "car", ""),
@@ -1348,7 +1350,7 @@ def make_handler(state: State):
                 elif what == "setup":  # fichier setup : presse-papiers, ou équipe
                     f, text = share.setup_file(state.workshop, state.track())
                     if not f:
-                        out = {"ok": False, "why": "no-file"}
+                        out = {"ok": False, "why": "no-file" if state.track() else "no-track"}
                     elif req.get("team"):
                         sent, why = share.post(text, f)
                         out = {"ok": sent, "why": why, "file": f.name}

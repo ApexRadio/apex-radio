@@ -1656,7 +1656,7 @@
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1337",
+   "ou": "app.py:1339",
    "texte": "✅ Apex Radio is gekoppeld aan dit kanaal: de rondetijden, setups en debriefs die het team deelt komen hier binnen."
   },
   {
@@ -1668,19 +1668,19 @@
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1416",
+   "ou": "app.py:1418",
    "texte": "Setup teruggezet naar versie {0}. Laad het opnieuw in de garage."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1451",
+   "ou": "app.py:1453",
    "texte": "Opgeslagen in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1458",
+   "ou": "app.py:1460",
    "texte": "Setup {0} bijgewerkt, versie {1}. Laad het opnieuw in de garage, ik analyseer opnieuw."
   },
   {
@@ -1692,19 +1692,19 @@
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1486",
+   "ou": "app.py:1488",
    "texte": "Radiocheck, hoor je me hier?"
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1506",
+   "ou": "app.py:1508",
    "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1513",
+   "ou": "app.py:1515",
    "texte": "Radiocheck. Hoor je me? We zijn klaar om te racen."
   },
   {
@@ -1734,7 +1734,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1889",
+   "ou": "app.py:1891",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -9952,219 +9952,225 @@
    "texte": "✓ '{0}' gekopieerd, Discord opent het LMU-setupkanaal: druk op Ctrl+V."
   },
   {
+   "fr": "Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.",
+   "en": "No track detected: start the game and go to the track (the garage is enough), then try again.",
+   "ou": "ui/index.html:1693",
+   "texte": "Geen circuit herkend: start het spel en ga naar het circuit (de garage is genoeg), en probeer het dan opnieuw."
+  },
+  {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1693",
+   "ou": "ui/index.html:1694",
    "texte": "Nog geen setup voor dit circuit: kies hem in stap 1 of maak het APEX-bestand."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1694",
+   "ou": "ui/index.html:1695",
    "texte": "Kan het bestand niet kopiëren."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1697",
+   "ou": "ui/index.html:1698",
    "texte": "Versturen…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1699",
+   "ou": "ui/index.html:1700",
    "texte": "✓ '{0}' verstuurd naar het teamkanaal."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1700",
+   "ou": "ui/index.html:1702",
    "texte": "Nog geen setup voor dit circuit."
   },
   {
    "fr": "Pas de confirmation reçue : relance la liaison.",
    "en": "No confirmation received: start the link again.",
-   "ou": "ui/index.html:1708",
+   "ou": "ui/index.html:1710",
    "texte": "Geen bevestiging ontvangen: start het koppelen opnieuw."
   },
   {
    "fr": "Le site a refusé la liaison : relance-la.",
    "en": "The website refused the link: start it again.",
-   "ou": "ui/index.html:1709",
+   "ou": "ui/index.html:1711",
    "texte": "De website heeft het koppelen geweigerd: start het opnieuw."
   },
   {
    "fr": "Apex a été délié depuis le site.",
    "en": "Apex was unlinked from the website.",
-   "ou": "ui/index.html:1710",
+   "ou": "ui/index.html:1712",
    "texte": "Apex is via de website ontkoppeld."
   },
   {
    "fr": "Site injoignable pour l'instant : Apex réessaiera tout seul.",
    "en": "Website unreachable for now: Apex will try again by itself.",
-   "ou": "ui/index.html:1711",
+   "ou": "ui/index.html:1713",
    "texte": "Website nu niet bereikbaar: Apex probeert het zelf opnieuw."
   },
   {
    "fr": "Impossible d'ouvrir le navigateur.",
    "en": "Couldn't open the browser.",
-   "ou": "ui/index.html:1712",
+   "ou": "ui/index.html:1714",
    "texte": "De browser kan niet worden geopend."
   },
   {
    "fr": "Liaison gardée pour cette séance seulement : Windows refuse l'enregistrement.",
    "en": "Link kept for this session only: Windows refused to save it.",
-   "ou": "ui/index.html:1713",
+   "ou": "ui/index.html:1715",
    "texte": "Koppeling alleen voor deze sessie: Windows weigert het opslaan."
   },
   {
    "fr": "Souci avec le site ({0}).",
    "en": "Problem with the website ({0}).",
-   "ou": "ui/index.html:1714",
+   "ou": "ui/index.html:1716",
    "texte": "Probleem met de website ({0})."
   },
   {
    "fr": "Une page du site s'ouvre dans ton navigateur : connecte-toi avec Discord, puis clique sur « Relier ».",
    "en": "A website page opens in your browser: log in with Discord, then click \"Link\".",
-   "ou": "ui/index.html:1719",
+   "ou": "ui/index.html:1721",
    "texte": "Er opent een pagina van de website in je browser: log in met Discord en klik daarna op ‘Link’."
   },
   {
    "fr": "Impossible de lancer la liaison.",
    "en": "Couldn't start the link.",
-   "ou": "ui/index.html:1720",
+   "ou": "ui/index.html:1722",
    "texte": "Het koppelen kan niet worden gestart."
   },
   {
    "fr": "Apex n'est plus relié au site.",
    "en": "Apex is no longer linked to the website.",
-   "ou": "ui/index.html:1723",
+   "ou": "ui/index.html:1725",
    "texte": "Apex is niet meer aan de website gekoppeld."
   },
   {
    "fr": "Tes records partent au classement dans quelques secondes.",
    "en": "Your personal bests go to the leaderboard in a few seconds.",
-   "ou": "ui/index.html:1727",
+   "ou": "ui/index.html:1729",
    "texte": "Je persoonlijke records gaan over een paar seconden naar het klassement."
   },
   {
    "fr": "Tes prochains records ne seront plus envoyés.",
    "en": "Your next personal bests won't be sent.",
-   "ou": "ui/index.html:1728",
+   "ou": "ui/index.html:1730",
    "texte": "Je volgende records worden niet meer verstuurd."
   },
   {
    "fr": "✓ Setup en ligne sur le site.",
    "en": "✓ Setup is online on the website.",
-   "ou": "ui/index.html:1733",
+   "ou": "ui/index.html:1735",
    "texte": "✓ Setup staat online op de website."
   },
   {
    "fr": "Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.",
    "en": "Link Apex to the website first: ⚙️ Settings → Apex Radio website.",
-   "ou": "ui/index.html:1734",
+   "ou": "ui/index.html:1736",
    "texte": "Koppel Apex eerst aan de website: ⚙️ Instellingen → Apex Radio-website."
   },
   {
    "fr": "Envoi impossible ({0}).",
    "en": "Couldn't send ({0}).",
-   "ou": "ui/index.html:1736",
+   "ou": "ui/index.html:1739",
    "texte": "Versturen niet mogelijk ({0})."
   },
   {
    "fr": "Voir sur le site",
    "en": "View on the website",
-   "ou": "ui/index.html:1739",
+   "ou": "ui/index.html:1742",
    "texte": "Bekijk op de website"
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:1747",
+   "ou": "ui/index.html:1750",
    "texte": "Update wordt geïnstalleerd… Apex sluit en opent daarna vanzelf weer."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:1753",
+   "ou": "ui/index.html:1756",
    "texte": "Installeren lukt niet, gebruik de knop DOWNLOADEN."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:1790",
+   "ou": "ui/index.html:1793",
    "texte": "<span class=\"good\">{0} opgeslagen</span> — je gewone APEX-bestand is niet veranderd. Laad deze nieuwe setup in de LMU-garage om hem te proberen."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1802",
+   "ou": "ui/index.html:1805",
    "texte": "<span class=\"good\">{0} bijgewerkt ({1})</span> — laad hem opnieuw in de LMU-garage."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:1815",
+   "ou": "ui/index.html:1818",
    "texte": "<span class=\"good\">{0} bijgewerkt ({1})</span> — laad het opnieuw in de LMU-garage en rij dan een paar ronden om te vergelijken."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:1816",
+   "ou": "ui/index.html:1819",
    "texte": "Je basissetup was {0}: ik heb de APEX-kopie omgezet voor de LMP2 {1} (zelfde auto, Oreca 07). Controleer de instellingen in de garage voor je gaat rijden."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:1834",
+   "ou": "ui/index.html:1837",
    "texte": "✓ Klaar, vastzetten"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:1834",
+   "ou": "ui/index.html:1837",
    "texte": "Overlays plaatsen"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:1835",
+   "ou": "ui/index.html:1838",
    "texte": "Alles tonen"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:1835",
+   "ou": "ui/index.html:1838",
    "texte": "Alles verbergen"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:1836",
+   "ou": "ui/index.html:1839",
    "texte": "Beschikbaar in het Apex Radio-venster (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:1837",
+   "ou": "ui/index.html:1840",
    "texte": "Sleep elk blok met de muis, scrollwiel (of − / +) voor de grootte en klik dan op „Klaar”."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:1851",
+   "ou": "ui/index.html:1854",
    "texte": "Kan het logboek niet kopiëren."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:1852",
+   "ou": "ui/index.html:1855",
    "texte": "Logboek gekopieerd! Plak het (Ctrl+V) op Discord, kanaal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:1853",
+   "ou": "ui/index.html:1856",
    "texte": "Logboek opgeslagen: sleep het bestand dat in de Verkenner is geopend naar Discord."
   },
   {

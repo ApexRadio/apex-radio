@@ -277,6 +277,8 @@ def loop(state: State, demo: bool) -> None:
     questions.BEHAVIOR = beh
     reflap = RefLap(beh)
     state.reflap = reflap  # overlay « inputs » : courbes du tour de référence
+    reflap.brake_beep = bool(state.radio.cfg.get("brake_beep"))  # bip au point de freinage en essais : coupé par défaut
+    reflap.beep = state.voice.brake_beep
     from suspension import SuspLog
 
     from pitwall import Pitwall
@@ -749,6 +751,7 @@ def loop(state: State, demo: bool) -> None:
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),
+                "brake_beep": bool(state.radio.cfg.get("brake_beep")),
                 "tone": state.radio.cfg.get("tone", "radio"),
                 "obs": {
                     "on": bool(state.radio.cfg.get("obs_on")),
@@ -1287,6 +1290,13 @@ def make_handler(state: State):
                 import behavior as _bh
 
                 _bh.set_coach(on)
+            elif self.path == "/api/brake_beep":
+                n = int(self.headers.get("Content-Length") or 0)
+                on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                state.radio.cfg["brake_beep"] = on
+                save_config(state.radio.cfg)
+                if getattr(state, "reflap", None) is not None:
+                    state.reflap.brake_beep = on
             elif self.path == "/api/coach_race":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))

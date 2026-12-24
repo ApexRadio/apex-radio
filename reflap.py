@@ -26,6 +26,7 @@ RECENT = 10  # derniers tours propres gardés
 COSTLY = DATA / "virages.json"  # par voiture et circuit : les virages où tu perdais le plus, pour le briefing suivant
 COSTLY_LAPS = 4  # tours propres (calmes) avant de classer les virages
 COSTLY_MIN = 0.05  # s : en dessous, rien à signaler
+BEEP_LEAD = 0.12  # s : bip de freinage joué un peu avant le point, le temps que le son arrive au casque
 
 
 def _extra(trace, extra) -> dict:
@@ -138,6 +139,12 @@ class RefLap:
         self.stats_t0 = time.time()
         self.lap_calm = True
         self.pending_calm = False
+        # bip au point de freinage (essais, coupé par défaut) : réglé par app.py
+        self.brake_beep = False
+        self.beep = None  # fonction qui joue le bip (voice.Voice.brake_beep)
+        self.beeped: set[str] = set()
+        self.prev_f = None
+        self._bp = (None, [])
 
     # ------------------------------------------------------------- fichiers
     @staticmethod
@@ -265,6 +272,7 @@ class RefLap:
                     self.pending_calm = self.lap_calm
                 self.lap, self.trace, self.extra, self.done = m["lap"], [], [], set()
                 self.lap_calm = True
+                self.beeped = set()
                 self.clean, self.lap_t0 = not m["pits"], time.monotonic()
             # « tour invalide » du jeu : lu 5 fois/s, il traîne un instant après la ligne (c'était l'ancien tour)
             if m["pits"] or (s.lap_invalid and time.monotonic() - getattr(self, "lap_t0", 0) > 1.5):
@@ -295,6 +303,8 @@ class RefLap:
             calm = not s.yellow and s.game_phase != 6 and not (s.session == "course" and s.laps_done < 2)
             if not calm:
                 self.lap_calm = False  # drapeau jaune, neutralisation, premier tour : pas compté dans les virages qui coûtent
+            if self.brake_beep and self.beep and s.session not in {"course", "qualif"} and not s.yellow:
+                self._brake_cue(m["f"], m["speed"], L_m)
             import behavior
 
             if self.ref and self.clean and calm and behavior.COACH:
@@ -602,6 +612,38 @@ class RefLap:
                 ],
             )
         return None
+
+    # ------------------------------------------------------------- bip au point de freinage (essais)
+    def _brake_points(self) -> list[tuple[float, str]]:
+        """Où tu commençais à freiner sur ton meilleur tour, virage par virage (position dans le tour)."""
+        if self._bp[0] is not self.ref:
+            pts = []
+            ref = self.ref or {}
+            L_ref = ref.get("L") or 0
+            for cid, c in (ref.get("corners") or {}).items():
+                if c.get("b") is not None and c.get("s") is not None and L_ref:
+                    pts.append(((c["s"] + c["b"] / L_ref) % 1, str(cid)))
+            self._bp = (self.ref, sorted(pts))
+        return self._bp[1]
+
+    def _brake_cue(self, f: float, speed: float, L_m: float) -> None:
+        """Un petit bip quand tu arrives au point où tu freinais sur ton meilleur tour (une fois par virage et par tour)."""
+        prev, self.prev_f = self.prev_f, f
+        pts = self._brake_points()
+        if not pts or prev is None or not L_m or speed < 15:
+            return
+        step = (f - prev) % 1
+        if step > 0.02:
+            return  # saut (retour au stand, téléportation) : pas de bip
+        lead = speed * BEEP_LEAD / L_m
+        for fb, cid in pts:
+            target = (fb - lead) % 1
+            if cid not in self.beeped and 0 < (target - prev) % 1 <= step:
+                self.beeped.add(cid)
+                try:
+                    self.beep()
+                except Exception:
+                    pass
 
     # ------------------------------------------------------------- virages qui coûtent
     def _sync(self, s) -> None:

@@ -455,6 +455,9 @@ def beep_pcm(side: str, sr: int = 44100, vol: float = 0.35):
         return (vol * np.sin(2 * np.pi * f * t) * env).astype("float32")
 
     gap = np.zeros(int(sr * 0.05), dtype="float32")
+    if side == "brake":  # bip au point de freinage (essais) : un seul bip aigu dans les deux oreilles
+        mono = tone(1500, 0.07)
+        return np.stack([mono, mono], axis=1)
     if side == "clear":
         mono = np.concatenate([tone(660, 0.09), np.zeros(int(sr * 0.02), dtype="float32"), tone(520, 0.12)]) * 0.6
         return np.stack([mono, mono], axis=1)
@@ -724,6 +727,10 @@ class Voice:
         import threading
 
         threading.Thread(target=self._beep, args=(side,), daemon=True).start()
+
+    def brake_beep(self) -> None:
+        """Essais : bip au point de freinage de ton meilleur tour (reflap.RefLap._brake_cue)."""
+        self.spot_beep("brake")
 
     def _beep(self, side: str) -> None:
         try:

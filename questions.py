@@ -1181,6 +1181,137 @@ def stops_count(s: Snapshot, p: Plan) -> str:
     return L(f"Tu as fait {n} arrêt{'s' if n > 1 else ''}.", f"You've made {n} stop{'s' if n > 1 else ''}.")
 
 
+def _rival_lines(front: bool, short: str, d: int, n: int) -> str:
+    """Ses arrêts par rapport aux tiens (une phrase par cas : rien de français glissé dans une autre langue)."""
+    if front:
+        if n == 0:
+            return L(f"Devant, {short} ne s'est pas encore arrêté.", f"Ahead, {short} hasn't pitted yet.")
+        if d == 0:
+            return L(f"Devant, {short} s'est arrêté autant de fois que toi.", f"Ahead, {short} has pitted as many times as you.")
+        if d == 1:
+            return L(f"Devant, {short} s'est arrêté une fois de plus que toi.", f"Ahead, {short} has pitted once more than you.")
+        if d > 1:
+            return L(f"Devant, {short} s'est arrêté {d} fois de plus que toi.", f"Ahead, {short} has pitted {d} more times than you.")
+        if d == -1:
+            return L(f"Devant, {short} s'est arrêté une fois de moins que toi.", f"Ahead, {short} has pitted once less than you.")
+        k = -d
+        return L(f"Devant, {short} s'est arrêté {k} fois de moins que toi.", f"Ahead, {short} has pitted {k} fewer times than you.")
+    if n == 0:
+        return L(f"Derrière, {short} ne s'est pas encore arrêté.", f"Behind, {short} hasn't pitted yet.")
+    if d == 0:
+        return L(f"Derrière, {short} s'est arrêté autant de fois que toi.", f"Behind, {short} has pitted as many times as you.")
+    if d == 1:
+        return L(f"Derrière, {short} s'est arrêté une fois de plus que toi.", f"Behind, {short} has pitted once more than you.")
+    if d > 1:
+        return L(f"Derrière, {short} s'est arrêté {d} fois de plus que toi.", f"Behind, {short} has pitted {d} more times than you.")
+    if d == -1:
+        return L(f"Derrière, {short} s'est arrêté une fois de moins que toi.", f"Behind, {short} has pitted once less than you.")
+    k = -d
+    return L(f"Derrière, {short} s'est arrêté {k} fois de moins que toi.", f"Behind, {short} has pitted {k} fewer times than you.")
+
+
+def rival_stops(s: Snapshot, p: Plan) -> str:
+    """« Quand s'arrête la voiture devant ? », « les rivaux se sont arrêtés ? », « j'avance mon arrêt ? » (idée de Frank) :
+    les arrêts des voitures juste devant et juste derrière dans ta catégorie (ou de la position demandée), quand elles
+    devraient rentrer, et ce que ça change pour ton arrêt. Seulement quand on le demande : rien de plus à la radio."""
+    from tactics import STOPS
+
+    if s.session != "course":
+        return L("Je suis la stratégie des rivaux seulement en course.", "I only follow the rivals' strategy in the race.")
+    if not any(c.get("stops") is not None for c in s.cars or [] if not c.get("me")):
+        return L("Dans ce jeu, je ne vois pas les arrêts des autres voitures.", "In this game I can't see the other cars' pit stops.")
+    me = s.pit_stops or 0
+    mine = p.laps_until_box if p.ready and p.stops_needed else None
+    others = [c for c in s.cars if not c.get("me")]
+
+    def find(rel=None, name=None, cid=None):
+        """La voiture dans la liste du jeu : par son id, sinon devant / derrière dans ta catégorie, sinon par le nom."""
+        for ok in (
+            lambda c: cid is not None and c.get("id") == cid,
+            lambda c: rel is not None and c.get("rel") == rel,
+            lambda c: name and c.get("name") == name,
+        ):
+            c = next((c for c in others if ok(c)), None)
+            if c:
+                return c
+        return None
+
+    targets = []
+    want = _wanted_place(QUESTION_TEXT)
+    if want is not None:
+        car = next((r for r in s.rivals if r.get("place") == want), None) or next((r for r in s.rivals if r.get("cpos") == want), None)
+        if car:
+            front = (car.get("gap") or 0) > 0
+            near = car.get("name") in ((s.ahead or {}).get("name"), (s.behind or {}).get("name"))
+            gap = (s.gap_class_ahead if front else s.gap_class_behind) if near else None
+            targets.append((front, find(cid=car.get("id"), name=car.get("name")), gap))
+    if not targets:
+        front_t = (True, find(rel="ahead", name=(s.ahead or {}).get("name")) if s.ahead else None, s.gap_class_ahead)
+        back_t = (False, find(rel="behind", name=(s.behind or {}).get("name")) if s.behind else None, s.gap_class_behind)
+        q = QUESTION_TEXT
+        only_front = re.search(r"devant|ahead|in front", q) and not re.search(r"derriere|behind", q)
+        only_back = re.search(r"derriere|behind", q) and not re.search(r"devant|ahead|in front", q)
+        targets = [front_t] if only_front else [back_t] if only_back else [front_t, back_t]
+    out, advice, known = [], None, False
+    for front, c, gap in targets:
+        if not c or not c.get("name") or c.get("stops") is None:
+            continue
+        n = int(c.get("stops") or 0)
+        out.append(_rival_lines(front, _last_name(c), n - me, n))
+        if c.get("pits"):
+            out.append(L("Il est aux stands en ce moment.", "He's in the pits right now."))
+            continue
+        nxt = STOPS.next_in(STOPS.car_key(c), c.get("laps") or 0)
+        if nxt is None:
+            continue
+        known = True
+        if p.laps_to_finish is not None and nxt > p.laps_to_finish + 1:
+            out.append(L("Il ne devrait plus s'arrêter.", "He shouldn't stop again."))
+            continue
+        if nxt <= 0:
+            out.append(L("Il devrait rentrer d'un moment à l'autre.", "He should pit any moment now."))
+        elif nxt == 1:
+            out.append(L("Il devrait rentrer au prochain tour.", "He should pit next lap."))
+        else:
+            out.append(L(f"Il devrait rentrer dans {nxt} tours.", f"He should pit in {nxt} laps."))
+        # ce que ça change pour ton arrêt : seulement si on sait quand vous vous arrêtez tous les deux, et qu'il est proche
+        if advice is None and mine is not None and mine <= 6:
+            if front and gap is not None and gap < 3 and nxt > mine:
+                advice = L(
+                    "Rentre comme prévu : avec des pneus neufs, tu peux le passer à l'undercut.",
+                    "Pit as planned: on new tyres you can undercut him.",
+                )
+            elif front and nxt < mine:
+                advice = L(
+                    "Il rentre avant toi : reste dehors et pousse pendant qu'il ressort avec des pneus froids.",
+                    "He pits before you: stay out and push while he's on cold tyres.",
+                )
+            elif not front and gap is not None and gap < 3 and nxt < mine:
+                advice = L(
+                    "Attention à l'undercut : avance ton arrêt d'un tour pour le couvrir.",
+                    "Watch the undercut: bring your stop forward a lap to cover it.",
+                )
+    if not out:
+        return L("Je n'ai pas encore assez d'infos sur les arrêts des autres.", "I don't have enough on the others' stops yet.")
+    if p.ready and p.stops_needed == 0:
+        advice = advice or L("Toi, tu vas au bout sans t'arrêter.", "You go to the end without stopping.")
+    elif advice is None and known and mine is not None:
+        advice = L("Ton arrêt prévu tient.", "Your planned stop holds.")
+    return " ".join(out + ([advice] if advice else []))
+
+
+TOPICS[:0] = [
+    (
+        r"(quand|a quel tour|dans combien de tours)\b(?!.*\b(je|j|on|me|moi|mon|ma|nous|nos)\b).{0,60}(arret|rentr|box|stand)"
+        r"|\b(rivaux|adversaires|concurrents)\b.{0,40}(arret|rentr|stand|box|strateg)|strateg\w* (des |de mes )?(rivaux|adversaires|concurrents|autres)"
+        r"|(les autres|ceux devant|ceux derriere).{0,30}(arrete|rentre|stand|box)|\b(avancer?|reculer?|retarder?|decaler?)\b.{0,15}\b(mon |l |cet )?(arret|stand|box)\b"
+        r"|\bundercut\b|\bovercut\b|when (will|does|is) (he|she|the car (ahead|in front|behind)|p ?\d+|my rivals?).{0,20}(pit|stop|box)"
+        r"|\brivals?\b.{0,20}(pit|stop|strateg)|(bring|move) (my )?(stop|pit) (forward|earlier|later)|should i (pit|box|stop) (earlier|later)",
+        rival_stops,
+    ),
+]
+
+
 def flags(s: Snapshot, p: Plan) -> str:
     if s.game_phase == 6:
         return L(
@@ -1950,6 +2081,8 @@ def rival(t: str, s: Snapshot) -> str | None:
         r"distance|ecart|loin|combien|seconde|derriere|devant|rattrap|avance|retard", t
     ):
         return None  # « je suis P8 ? » = ma position ; « je suis à quelle distance de P8 ? » = la voiture P8
+    if re.search(r"\b(quand|a quel tour|dans combien de tours|when)\b", t) and re.search(r"arret|rentr|box|stand|pit|stop", t):
+        return None  # « quand P5 va s'arrêter ? » : la stratégie des rivaux (rival_stops)
     n = _wanted_place(t)
     if n is None:
         return None
@@ -2330,6 +2463,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
                 continue
             if fn is pit and any(r[0] is stops_count for r in replies):
                 continue
+            if fn in (pit, gaps, stops_count, who_ahead, who_behind) and any(r[0] is rival_stops for r in replies):
+                continue  # « quand s'arrête la voiture devant ? » : la réponse des rivaux suffit
             if fn is laptimes and any(r[0] in (pace_rank, lap_valid) for r in replies):
                 continue
             if fn is position and any(r[0] in (leader, field_size) for r in replies):

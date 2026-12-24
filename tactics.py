@@ -264,6 +264,61 @@ class Penalties:
         return {"count": s.penalties, "laps_left": left}
 
 
+# ===================================================================== arrêts des rivaux (idée de Frank, 28/11)
+class RivalStops:
+    """Retient à quel tour chaque voiture s'arrête (le nombre d'arrêts donné par le jeu) pour estimer son prochain arrêt.
+    Rien n'est dit de soi-même : ça sert à la question « quand s'arrête la voiture devant ? »."""
+
+    def __init__(self) -> None:
+        self.key = None
+        self.cars: dict = {}  # voiture -> {"stops": n, "base": n à l'arrivée, "laps": [tours des arrêts vus]}
+
+    @staticmethod
+    def car_key(c: dict):
+        """La voiture, pas le pilote : en endurance le nom change à chaque relais, le numéro de voiture (id) non."""
+        return c.get("id") if c.get("id") is not None else c.get("name")
+
+    def update(self, s) -> None:
+        if s.session != "course" or not s.cars:
+            return
+        key = (s.track, s.session_code)
+        if key != self.key:
+            self.key, self.cars = key, {}
+        for c in s.cars:
+            k = self.car_key(c)
+            if k is None or c.get("me") or c.get("stops") is None:
+                continue  # sans nombre d'arrêts (ACC, AMS2, iRacing…), rien à suivre
+            n = int(c.get("stops") or 0)
+            rec = self.cars.get(k)
+            if rec is None:
+                self.cars[k] = {"stops": n, "base": n, "laps": []}  # arrêts d'avant notre arrivée : on ne sait pas quand
+                continue
+            while rec["stops"] < n:
+                rec["stops"] += 1
+                rec["laps"].append(int(c.get("laps") or 0))
+
+    def stint(self, k) -> float | None:
+        """Longueur habituelle d'un relais de cette voiture (tours), d'après ses arrêts vus."""
+        rec = self.cars.get(k) or {}
+        laps = rec.get("laps") or []
+        if len(laps) >= 2:
+            return float(statistics.median(b - a for a, b in zip(laps, laps[1:])))
+        if len(laps) == 1 and rec.get("base") == 0 and laps[0] >= 5:
+            return float(laps[0])  # son premier relais, depuis le départ
+        return None
+
+    def next_in(self, k, laps_now: float) -> int | None:
+        """Dans combien de tours cette voiture devrait s'arrêter (None : on ne sait pas encore)."""
+        st = self.stint(k)
+        if st is None:
+            return None
+        laps = (self.cars.get(k) or {}).get("laps") or []
+        return int(round((laps[-1] if laps else 0) + st - laps_now))
+
+
+STOPS = RivalStops()
+
+
 # ===================================================================== undercut / overcut
 class Undercut:
     def __init__(self) -> None:
@@ -281,6 +336,7 @@ class Undercut:
         say(None, text)
 
     def update(self, s, plan, say) -> None:
+        STOPS.update(s)  # arrêts des rivaux, pour la question « quand s'arrête la voiture devant ? »
         if not s.on_track or s.session != "course" or s.game_phase != 5:
             self.prev = {"ahead": (None, False), "behind": (None, False)}
             return

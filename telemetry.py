@@ -559,6 +559,7 @@ class LMUSource:
 
         def other(v):
             return {
+                "id": v.mID,
                 "name": _txt(v.mDriverName),
                 "car": _txt(v.mVehicleName),
                 "laps": v.mTotalLaps,

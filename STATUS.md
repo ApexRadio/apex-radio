@@ -2,6 +2,22 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 (nuit) — mémoire des pilotes et démo (branche `nouveautes`, pas poussée)
+- Livrée Oreca v11 vue sur 2 photos de Laurent (15h15) : APEX//RADIO en grand sur le ponton et nez en dégradé, comme
+  demandé. Pas de réponse à « je la finis pour la partager ? » : laissée telle quelle sur son PC.
+- Laurent a choisi « Mémoire des pilotes, Démo avec les nouveautés ».
+- **Mémoire des pilotes** (a964195) : `pilotes.py`. « note ce pilote dangereux / propre » vise celui qui vient de te
+  toucher (contact < 45 s), sinon la voiture la plus proche (< 3 s), ou « devant / derrière / P5 ». Rappel en course
+  quand on le recroise (2 s dangereux, 1,2 s propre, 2 fois max par course), aussi dans « c'est qui devant ? » et au
+  briefing. `Documents\Apex Radio\pilotes.json`, ⚙️ Réglages → Pilotes notés (`/api/pilotes`), ⚠ / ✓ sur le Pitwall.
+  4 questions dans les 5 langues ; en portugais « esquece » seul veut dire « annule » : `pilote_oublie` est un ordre
+  pour passer avant. AC EVO ne donne pas les noms : Apex le dit.
+- **Démo** (0dae954) : `telemetry.DemoSource` refait avec un vrai plateau (`DEMO_FIELD`, 16 voitures inventées) : les
+  autres s'arrêtent vraiment, classement d'après les tours, ton arrêt coûte du temps, un virage qui coûte. Weber
+  (propre) et Keller (dangereux) déjà notés et temps au stand connu, en mémoire seulement. Vérifié en démo :
+  « Weber juste devant : tu l'as noté propre… », « Attention, Keller juste devant… », « où je ressors » (34 s),
+  « où je perds du temps » (virage 2), le badge sur le Pitwall.
+
 ## 24/12/2026 (soir) — nouveautés (branche `nouveautes`, sur `voix-intonation`, pas poussée)
 - Laurent : « il faut que tu code tous ce que tu peut coder dans l'application ». Tour du tableau d'idées et des
   fiches : la plupart était déjà fait (glisser des relais, suspension / vibreurs, Vmax, carte plein écran, durées

@@ -27,37 +27,11 @@
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.
 ## Pour le CHANGELOG de la prochaine version (le CI exige que le 1er titre soit la VERSION : à poser au moment de la publier)
-- 🇫🇷 **Voix** : Estelle et Paul parlent dès le démarrage (il fallait passer une fois par Siwis).
-- 🇬🇧 **Voice**: Estelle and Paul speak right from startup.
-- 🇫🇷 **Overlay delta** : comparé au meilleur tour de la séance (comme la ligne MEILLEUR) ; au choix, à ton record (Réglages → Overlays).
-- 🇬🇧 **Delta overlay**: compared with the session best (like the BEST line); or with your record (Settings → Overlays).
-- 🇫🇷 **Raccourci volant** : cacher / montrer tous les overlays d'un bouton.
-- 🇬🇧 **Wheel shortcut**: hide / show all overlays with one button.
-- 🇫🇷 **« Tout est chaud »** seulement quand les pneus et les freins le sont vraiment.
-- 🇬🇧 **"Everything's warm"** only when tyres and brakes really are.
-- 🇫🇷 **Cartes** : plus de faux virages sur les cartes enregistrées bruitées (Brands Hatch Indy sur AC EVO).
-- 🇬🇧 **Maps**: no more false corners on noisy recorded maps.
-- 🇫🇷 **Moins de chutes d'images/s quand tu parles** : 25 phrases courantes de plus comprises en un instant, et le jeu passe avant la reconnaissance vocale.
-- 🇬🇧 **Fewer FPS drops when you talk**: 25 more common phrases understood instantly, and the game comes before speech recognition.
-- 🇫🇷 **« Reparle »** n'est plus compris « répare-le » (l'ingé réglait une réparation au stand).
-- 🇫🇷 **Reconnaissance vocale** : un seul mode (le rapide) ; le mode « précis » était 2 à 3 fois plus lent en course. Son modèle (1,5 Go, dossier `models\whisper` de `%LOCALAPPDATA%\Apex Radio`) peut être supprimé.
-- 🇬🇧 **Speech recognition**: a single mode (the fast one); the "precise" mode was 2–3× slower in races. Its 1.5 GB model can be deleted.
-- 🇬🇧 **"Talk again"** is no longer mistaken for a repair order (French).
-- 🇫🇷 **Plantage corrigé** : Apex se fermait d'un coup quand on appuyait sur le bouton radio pendant que l'ingé parlait (le bip du micro coupait le son de la voix en même temps qu'elle). Et si Apex se ferme encore tout seul, le journal dit maintenant où.
-- 🇬🇧 **Crash fixed**: Apex could close suddenly when you pressed the radio button while the engineer was talking. If Apex ever closes by itself again, the log now says where.
-- 🇫🇷 **Conseil setup au garage** : après la course, « qu'est-ce que tu changerais au setup » répond avec l'analyse de tes tours (avant : « monte dans la voiture »).
-- 🇬🇧 **Setup advice in the garage**: after the race, "what would you change on the setup" answers from your laps (it used to say "get in the car").
-- 🇫🇷 **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Coche-le dans ⚙️ Réglages → Effet radio.
-- 🇬🇧 **Radio effect off by default**: voices sound more natural without it. Like it? Tick it in ⚙️ Settings → Radio effect.
-- 🇫🇷 **Météo au garage** : « quelle météo » répond dès le garage (temps, air, piste) avec les prévisions de la course sur LMU (avant : « monte dans la voiture »).
-- 🇬🇧 **Weather in the garage**: "what's the weather" answers from the garage (conditions, air, track), with the race forecast on LMU.
-- 🇫🇷 **Si Apex s'est fermé tout seul**, un bandeau le dit au lancement suivant et copie le journal en un clic pour Discord (#bugs). Et Apex caché près de l'horloge ne retient plus l'arrêt du PC.
-- 🇬🇧 **If Apex closed by itself**, a banner says so at the next launch and copies the log in one click for Discord (#bugs). And Apex hidden in the tray no longer holds up PC shutdown.
-- (si la branche `decouverte` part avec) 🇫🇷 **Tuto en 5 minutes** proposé au lancement ; 🇬🇧 **5-minute tutorial** offered at startup.
-- 🇫🇷 **Site Apex Radio** (https://apex-radio.lolotuner.workers.dev) : ⚙️ Réglages → Site Apex Radio pour relier Apex à ton compte (connexion avec Discord), envoyer tes records perso au classement (si tu coches la case) et partager un setup de l'atelier en un clic.
-- 🇬🇧 **Apex Radio website**: ⚙️ Settings → Apex Radio website to link Apex to your account (Discord login), send your personal bests to the leaderboard (if you tick the box) and share a workshop setup in one click.
-- 🇫🇷 **Atelier** : « Envoyer à mon équipe » ne s'affiche plus sans webhook d'équipe.
-- 🇬🇧 **Workshop**: "Send to my team" no longer shows without a team webhook.
+- (vide : les lignes d'avant sont dans la 1.5.8)
+
+## 24/12/2026 — version 1.5.8 préparée (branche `version-1.5.8`, pas encore publiée)
+- Contenu = ce qui est installé chez Laurent (`essai-laurent` : main + voix-pocket + decouverte + site-apex) + numéro, CHANGELOG, notes de version FR/EN, PRIVACY.md (site facultatif, voix téléchargées aussi depuis GitHub), pages du site avec les vrais noms des réglages d'Apex. Textes à faire valider par Laurent (notes = annonce Discord automatique). À décider avec lui : accès anticipé d'abord (branche → v1.5.8-test, #accès-anticipé) ou publique tout de suite (main → v1.5.8, #annonces-news) ; puis paquet Microsoft Store par Laurent.
+- Pas essayé chez Laurent au moment de la préparation : voix Estelle / Paul améliorées (il roule avec Siwis), partage d'un setup sur le site, carte « Nouveau » et étape 34 du tuto (vues en simulation), liaison par un autre compte, bandeau de plantage en vrai, message « Aucun circuit détecté ».
 
 ## 24/12/2026 — site en ligne, Apex relié au site (branche `site-apex`)
 - Site en ligne : https://apex-radio.lolotuner.workers.dev (compte Cloudflare de Laurent, Worker `apex-radio`, base D1 `apex-radio`, déployé par Workers Builds à chaque push sur `main`, dossier `/site`). Application Discord « Apex Radio » (redirection `/connexion/retour`). Réglés dans Cloudflare, jamais dans le dépôt : `DISCORD_CLIENT_SECRET` (secret, collé par Laurent) et `ADMIN_IDS` (Laurent modérateur ; `keep_vars` les garde aux déploiements). Connexion Discord essayée par Laurent : OK, 1er inscrit.

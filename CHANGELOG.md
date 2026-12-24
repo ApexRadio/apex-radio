@@ -1,5 +1,25 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.8
+- 🇫🇷 **Tuto en 5 minutes** : proposé au premier lancement, l'ingé te montre tout ce qu'il sait faire, au garage puis en course (à refaire dans ⚙️ Réglages → Aide). En français et en anglais.
+- 🇬🇧 **5-minute tutorial**: offered at first launch, the engineer shows you everything he can do, in the garage then in a race (again from ⚙️ Settings → Help). In French and English.
+- 🇫🇷 **Nouvelles voix françaises : Estelle et Paul** (Pocket TTS de Kyutai), à la place de Jessica et Pierre (retirées : leur licence n'était pas claire). Si tu avais Jessica ou Pierre, Apex passe tout seul à Estelle ou Paul (téléchargement unique d'environ 170 Mo). Phrases radio complètes pour être bien comprises, et le spotter parle avec la voix de l'ingé.
+- 🇬🇧 **New French voices: Estelle and Paul** (Kyutai Pocket TTS), replacing Jessica and Pierre (removed: unclear licence). If you had Jessica or Pierre, Apex switches to Estelle or Paul by itself (one-time download, about 170 MB). Full-sentence radio calls so they're well understood, and the spotter uses the engineer's voice.
+- 🇫🇷 **Site Apex Radio** (https://apex-radio.lolotuner.workers.dev) : classement des chronos et partage de setups, avec ton compte Discord. ⚙️ Réglages → Site Apex Radio pour relier Apex, envoyer tes records perso au classement (si tu coches la case) et partager un setup de l'atelier en un clic.
+- 🇬🇧 **Apex Radio website**: lap time leaderboard and setup sharing, with your Discord account. ⚙️ Settings → Apex Radio website to link Apex, send your personal bests to the leaderboard (if you tick the box) and share a workshop setup in one click.
+- 🇫🇷 **Météo au garage** : « quelle météo » répond dès le garage (temps, air, piste) avec les prévisions de la course sur LMU. **Conseil setup au garage** : après la course, « qu'est-ce que tu changerais au setup » répond avec l'analyse de tes tours.
+- 🇬🇧 **Weather in the garage**: "what's the weather" answers from the garage (conditions, air, track), with the race forecast on LMU. **Setup advice in the garage**: after the race, "what would you change on the setup" answers from your laps.
+- 🇫🇷 **Moins de chutes d'images/s quand tu parles** : 25 phrases courantes de plus comprises en un instant, et le jeu passe avant la reconnaissance vocale. Reconnaissance vocale en un seul mode, le rapide (le mode « précis » était 2 à 3 fois plus lent en course ; son modèle de 1,5 Go, dossier `models\whisper` de `%LOCALAPPDATA%\Apex Radio`, peut être supprimé).
+- 🇬🇧 **Fewer FPS drops when you talk**: 25 more common phrases understood instantly, and the game comes before speech recognition. A single speech recognition mode, the fast one (the "precise" mode was 2–3× slower in races; its 1.5 GB model can be deleted).
+- 🇫🇷 **Plantage corrigé** : Apex se fermait d'un coup quand on appuyait sur le bouton radio pendant que l'ingé parlait. Si Apex se ferme encore tout seul, le journal dit où, et un bandeau le dit au lancement suivant avec le journal à copier en un clic pour Discord (#bugs). Apex caché près de l'horloge ne retient plus l'arrêt du PC.
+- 🇬🇧 **Crash fixed**: Apex could close suddenly when you pressed the radio button while the engineer was talking. If Apex ever closes by itself again, the log says where, and a banner says so at the next launch with the log to copy in one click for Discord (#bugs). Apex hidden in the tray no longer holds up PC shutdown.
+- 🇫🇷 **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Coche-le dans ⚙️ Réglages → Effet radio.
+- 🇬🇧 **Radio effect off by default**: voices sound more natural without it. Like it? Tick it in ⚙️ Settings → Radio effect.
+- 🇫🇷 **Overlay delta** : comparé au meilleur tour de la séance (comme la ligne MEILLEUR) ; au choix, à ton record (Réglages → Overlays). **Raccourci volant** pour cacher / montrer tous les overlays.
+- 🇬🇧 **Delta overlay**: compared with the session best (like the BEST line); or with your record (Settings → Overlays). **Wheel shortcut** to hide / show all overlays.
+- 🇫🇷 **Corrections** : « tout est chaud » seulement quand les pneus et les freins le sont vraiment ; plus de faux virages sur les cartes enregistrées bruitées ; « reparle » n'est plus compris « répare-le » ; atelier : « Envoyer à mon équipe » caché sans webhook, et un message clair quand aucun circuit n'est détecté.
+- 🇬🇧 **Fixes**: "everything's warm" only when tyres and brakes really are; no more false corners on noisy recorded maps; "talk again" no longer mistaken for a repair order (French); workshop: "Send to my team" hidden without a webhook, and a clear message when no track is detected.
+
 ## 1.5.7
 - 🇫🇷 **iRacing (bêta)** : spotter donné par le jeu (avec « deux à gauche / à droite »), neutralisations et voiture de sécurité, limite de vitesse des stands, arrêt réglé à la voix (essence, pneus), lancement d'iRacing. Pas encore essayé en jeu sur cette version.
 - 🇬🇧 **iRacing (beta)**: game spotter (incl. "two left / right"), cautions and pace car, pit speed limit, pit stop set by voice (fuel, tyres), iRacing launcher.

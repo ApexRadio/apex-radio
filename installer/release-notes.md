@@ -2,38 +2,32 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.7
+## 🆕 1.5.8
 🇫🇷
-- **Nouveau jeu : Assetto Corsa (2014)**, rendu compatible grâce au travail d'**AtYpik** 🙏 Essence, pneus, freins, chronos, dégâts. Pour le spotter et les écarts : lance `Installer-app-AC1.bat` (dossier d'Apex) puis coche **ApexRadioAC1** dans Content Manager → Paramètres → Python apps.
-- **Nouveau jeu : iRacing (bêta)** : spotter donné par le jeu, neutralisations et voiture de sécurité, limite de vitesse aux stands, arrêt réglé à la voix (essence, pneus). Dis-nous sur Discord si quelque chose cloche.
-- **Dégâts** : la radio dit où la voiture est touchée et son état en %, schéma des dégâts sur le tableau de bord (aussi pour la voiture de ton équipier). L'**overlay Pneus** a été refait : les 4 pneus au centre, entourés du schéma des dégâts de la voiture et des ressorts de suspension en couleur.
-- **Relais en équipe** : Apex compte aussi les relais de ton équipier, ne compte plus deux fois un changement de pilote, et se recale tout seul s'il voit au volant quelqu'un d'autre que prévu.
-- **Overlays** : temps restant et tour en cours dans le bloc Delta ; écarts du relatif plus justes.
-- **Plugin Stream Deck** livré avec Apex : Réglages → Installer.
-- **Réglages plus lisibles** : menus déroulants et parties repliables bien visibles, micro à côté de la sortie du son.
-- **Moins de chutes d'images/s** quand l'ingé parle.
-- **Pneus à la radio** : « température des pneus » et « usure des pneus » donnent les 4 roues.
-- **Moins de bavardage** : « Hypercar derrière » au plus toutes les 3 minutes, arrivées et départs aux stands de l'équipier annoncés une seule fois.
-- **AC EVO** : les voitures garées aux stands ne sont plus annoncées « arrêtées ».
-- **Corrections** : plein complet au dernier arrêt quand un plein suffit, durée de course du briefing prise dans le planning des relais, plus de « tour invalidé » annoncé sur la grille, arrêts au stand bien comptés dans le débrief hors ligne, TC Cut / TC Slip gardés par l'atelier setup, page Comparer traduite dans toutes les langues.
+- **Tuto en 5 minutes** 🎓 : Apex te le propose au lancement. L'ingé te montre tout ce qu'il sait faire, au garage puis en course. Tu peux le refaire quand tu veux : ⚙️ Réglages → Aide.
+- **Nouvelles voix françaises : Estelle et Paul**, plus naturelles, à la place de Jessica et Pierre (retirées : leur licence n'était pas claire). Si tu avais Jessica ou Pierre, Apex passe tout seul à Estelle ou Paul (un téléchargement d'environ 170 Mo, une seule fois). Le spotter parle avec la même voix que l'ingé.
+- **Site Apex Radio** 🌐 : classement des chronos et partage de setups, avec ton compte Discord : https://apex-radio.lolotuner.workers.dev. Dans ⚙️ Réglages → Site Apex Radio, relie ton compte, coche « Envoyer mes records perso au classement » si tu veux y apparaître, et partage un setup depuis l'atelier en un clic. C'est facultatif.
+- **Au garage**, l'ingé répond aussi à « quelle météo » (avec les prévisions de la course sur LMU) et, après la course, à « qu'est-ce que tu changerais au setup ».
+- **Moins de chutes d'images/s quand tu parles**, et un seul mode de reconnaissance vocale, le rapide.
+- **Plantage corrigé** quand on appuyait sur le bouton radio pendant que l'ingé parlait. Et si Apex se ferme tout seul, un bandeau te propose de copier le journal pour Discord (#bugs).
+- **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Recoche-le dans ⚙️ Réglages.
+- **Overlays** : le delta se compare au meilleur tour de la séance (ou à ton record, au choix), et un raccourci volant cache ou montre tous les overlays.
+- **Corrections** : « tout est chaud » seulement quand c'est vrai, plus de faux virages sur certaines cartes, « reparle » n'est plus compris « répare-le ».
 
-💬 **Un petit mot** : un gros Discord de pilotes AC EVO a découvert Apex Radio et l'a trouvé intéressant, merci à eux ! Je vais donc travailler davantage sur AC EVO, alors que j'étais surtout sur LMU. Mon temps sera partagé entre plus de jeux, donc les mises à jour seront peut-être un peu moins fréquentes. Mais je note tous vos retours et j'avance sur tous les jeux en même temps : je ne laisse rien de côté.
+💬 **Un petit mot** : joyeux Noël à tous 🎄 Merci pour vos retours : c'est grâce à vous qu'Apex avance aussi vite.
 
 🇬🇧
-- **New game: Assetto Corsa (2014)**, made compatible thanks to **AtYpik**'s work 🙏 Fuel, tyres, brakes, lap times, damage. For spotter and gaps: run `Installer-app-AC1.bat` (Apex folder), then tick **ApexRadioAC1** in Content Manager → Settings → Python apps.
-- **New game: iRacing (beta)**: game spotter, cautions and pace car, pit speed limit, pit stop set by voice (fuel, tyres). Tell us on Discord if anything's off.
-- **Damage**: the radio tells you where the car is hit and its condition in %, damage diagram on the dashboard (also for your teammate's car). The **Tyres overlay** was redone: the 4 tyres in the middle, surrounded by the car's damage diagram and coloured suspension springs.
-- **Team stints**: Apex also counts your teammate's stints, no longer counts a driver change twice, and gets back on track by itself if someone else is driving than planned.
-- **Overlays**: time left and current lap in the Delta block; more accurate relative gaps.
-- **Stream Deck plugin** shipped with Apex: Settings → Install.
-- **Clearer settings**: visible drop-down menus and folding sections, mic next to the sound output.
-- **Fewer FPS drops** when the engineer speaks.
-- **Tyres on the radio**: "tyre temperatures" and "tyre wear" give all 4 wheels.
-- **Less chatter**: "Hypercar behind" at most every 3 minutes, teammate pit in/out called once.
-- **AC EVO**: cars parked in the pits are no longer called "stopped".
-- **Fixes**: full tank at the last stop when one tank is enough, race length in the briefing taken from the stint plan, no more "lap invalidated" on the grid, pit stops counted in offline debriefs, TC Cut / TC Slip kept by the setup workshop, Compare page translated in every language.
+- **5-minute tutorial** 🎓: Apex offers it at launch. The engineer shows you everything he can do, in the garage then in a race. Do it again anytime: ⚙️ Settings → Help.
+- **New French voices: Estelle and Paul**, more natural, replacing Jessica and Pierre (removed: unclear licence). If you had Jessica or Pierre, Apex switches to Estelle or Paul by itself (one-time download, about 170 MB). The spotter uses the engineer's voice.
+- **Apex Radio website** 🌐: lap time leaderboard and setup sharing, with your Discord account: https://apex-radio.lolotuner.workers.dev. In ⚙️ Settings → Apex Radio website, link your account, tick « Send my personal bests to the leaderboard » to appear there, and share a setup from the workshop in one click. Optional.
+- **In the garage**, the engineer also answers "what's the weather" (with the race forecast on LMU) and, after the race, "what would you change on the setup".
+- **Fewer FPS drops when you talk**, and a single speech recognition mode, the fast one.
+- **Crash fixed** when pressing the radio button while the engineer was talking. If Apex ever closes by itself, a banner offers to copy the log for Discord (#bugs).
+- **Radio effect off by default**: voices sound more natural without it. Like it? Tick it again in ⚙️ Settings.
+- **Overlays**: the delta compares with the session best (or your record, your choice), and a wheel shortcut hides or shows all overlays.
+- **Fixes**: "everything's warm" only when it's true, no more false corners on some maps.
 
-💬 **A quick word**: a big AC EVO drivers' Discord discovered Apex Radio and found it interesting, thank you! So I'll be working more on AC EVO, when I was mostly on LMU before. My time will be shared across more games, so updates may come a bit less often. But I note all your feedback and keep working on every game at the same time: nothing is left aside.
+💬 **A quick word**: Merry Christmas everyone 🎄 Thanks for your feedback: it's thanks to you that Apex moves so fast.
 
 ## 1.4.5
 🇫🇷
@@ -84,6 +78,6 @@ Download **ApexRadio-Setup.exe** below, run it, click Next. That's it: Python an
 Windows may show "Windows protected your PC" (the app isn't signed yet): click **More info**, then **Run anyway**.
 On first launch, the voice and speech recognition download (a few minutes, only once).
 
-Licence: GNU GPL v3 · Voices: MaryTTS upmc (CC BY-SA 4.0), LJ Speech (public domain).
+Licence: GNU GPL v3 · Voix / Voices: Kyutai Pocket TTS (CC BY 4.0), SIWIS (CC BY 4.0), LJ Speech (public domain) · détail / details: THIRD_PARTY_LICENSES.txt
 
 Historique complet / full changelog : [CHANGELOG.md](https://github.com/ApexRadio/apex-radio/blob/main/CHANGELOG.md)

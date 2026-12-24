@@ -2022,211 +2022,211 @@
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:1033",
+   "ou": "app.py:1044",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:1052",
+   "ou": "app.py:1063",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:1056",
+   "ou": "app.py:1067",
    "texte": "Nada para repetir ainda."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:1064",
+   "ou": "app.py:1075",
    "texte": "Rádio em português."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:1092",
+   "ou": "app.py:1103",
    "texte": "/api/laps/export"
   },
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1160",
+   "ou": "app.py:1171",
    "texte": "Teste de rádio, é este o som."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1167",
+   "ou": "app.py:1178",
    "texte": "Teste de rádio, nível de volume."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1172",
+   "ou": "app.py:1183",
    "texte": "/api/lmu/key"
   },
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1293",
+   "ou": "app.py:1310",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1313",
+   "ou": "app.py:1330",
    "texte": "Entendido, {0}."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1380",
+   "ou": "app.py:1397",
    "texte": "✅ O Apex Radio está ligado a este canal: os tempos, setups e resumos compartilhados pela equipe vão chegar aqui."
   },
   {
    "fr": "Radio coupée.",
    "en": "Radio off.",
-   "ou": "app.py:142",
+   "ou": "app.py:143",
    "texte": "Rádio desligado."
   },
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-   "ou": "app.py:1451",
+   "ou": "app.py:1468",
    "texte": "A oficina do AC EVO não está pronta."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1460",
+   "ou": "app.py:1477",
    "texte": "Esse setup não existe mais."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1473",
+   "ou": "app.py:1490",
    "texte": "Salvo em {0}. Carregue-o na garagem."
   },
   {
    "fr": "Radio active.",
    "en": "Radio on.",
-   "ou": "app.py:150",
+   "ou": "app.py:151",
    "texte": "Rádio ligado."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1505",
+   "ou": "app.py:1522",
    "texte": "Setup restaurado para a versão {0}. Recarregue na garagem."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1540",
+   "ou": "app.py:1557",
    "texte": "Guardado em {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1547",
+   "ou": "app.py:1564",
    "texte": "Setup {0} atualizado, versão {1}. Recarregue na garagem, eu refaço a análise."
   },
   {
    "fr": "Mode silence : je ne te dis plus que l'urgent.",
    "en": "Quiet mode: urgent calls only.",
-   "ou": "app.py:157",
+   "ou": "app.py:158",
    "texte": "Modo silencioso: só avisos urgentes."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1575",
+   "ou": "app.py:1592",
    "texte": "Teste de rádio, está me ouvindo aqui?"
   },
   {
    "fr": "Fin du silence, je te redonne toutes les infos.",
    "en": "Quiet mode off, back to full info.",
-   "ou": "app.py:159",
+   "ou": "app.py:160",
    "texte": "Modo silencioso desligado, de volta com todas as informações."
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1595",
+   "ou": "app.py:1612",
    "texte": "Estou a descarregar a voz de {1}, {2} assume o rádio dentro de um minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1602",
+   "ou": "app.py:1619",
    "texte": "Teste de rádio. Na escuta? Estamos prontos para correr."
   },
   {
    "fr": "Spotter activé.",
    "en": "Spotter on.",
-   "ou": "app.py:169",
+   "ou": "app.py:170",
    "texte": "Spotter ligado."
   },
   {
    "fr": "Spotter coupé.",
    "en": "Spotter off.",
-   "ou": "app.py:169",
+   "ou": "app.py:170",
    "texte": "Spotter desligado."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1990",
+   "ou": "app.py:2007",
    "texte": "Esta pasta não contém setups do LMU."
   },
   {
    "fr": "{0} de {1} à {2}, pour {3}",
    "en": "{0} from {1} to {2}, for {3}",
-   "ou": "app.py:367",
+   "ou": "app.py:369",
    "texte": "{0} de {1} para {2}, para {3}"
   },
   {
    "fr": "Pour le setup, je te propose : ",
    "en": "For the setup, I suggest: ",
-   "ou": "app.py:374",
+   "ou": "app.py:376",
    "texte": "Para o setup, eu sugiro: "
   },
   {
    "fr": ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
    "en": ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-   "ou": "app.py:376",
+   "ou": "app.py:378",
    "texte": ". Está marcado na oficina de setup: clique em Criar e depois recarregue o setup na garagem."
   },
   {
    "fr": "J'ai noté des choses à améliorer, mais les réglages qui les corrigent sont déjà au bout de leur plage sur ce setup. Rien de nouveau à changer pour l'instant.",
    "en": "I noted things to improve, but the settings that fix them are already at the end of their range on this setup. Nothing new to change for now.",
-   "ou": "app.py:382",
+   "ou": "app.py:384",
    "texte": "Anotei coisas para melhorar, mas os ajustes que corrigem isso já estão no limite neste setup. Nada novo para mudar por enquanto."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:455",
+   "ou": "app.py:457",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:511",
+   "ou": "app.py:513",
    "texte": "Seu setup {0} foi feito para o {1}, e você está no {2}. Sem problema: é o mesmo carro, eu converto a cópia APEX para a sua versão."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:522",
+   "ou": "app.py:524",
    "texte": "Cuidado, seu setup {0} foi feito para o {1}, mas você está no {2}. Melhor carregar um setup feito para este carro."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:704",
+   "ou": "app.py:710",
    "texte": "Cuidado, o setup de classificação está carregado para a corrida. Se quiser o de corrida, troque na garagem antes da largada."
   },
   {
@@ -3794,6 +3794,30 @@
    "en": "Apex Radio keeps running here. Click this icon to reopen the dashboard, right-click to quit.",
    "ou": "desktop.py:270",
    "texte": "O Apex Radio continua rodando aqui. Clique neste ícone para reabrir o painel, clique com o botão direito para sair."
+  },
+  {
+   "fr": "Au garage",
+   "en": "In the garage",
+   "ou": "discordrpc.py:102",
+   "texte": "Na garagem"
+  },
+  {
+   "fr": "Apex Radio (gratuit)",
+   "en": "Apex Radio (free)",
+   "ou": "discordrpc.py:113",
+   "texte": "Apex Radio (grátis)"
+  },
+  {
+   "fr": "Discord Apex Radio",
+   "en": "Apex Radio Discord",
+   "ou": "discordrpc.py:114",
+   "texte": "Discord do Apex Radio"
+  },
+  {
+   "fr": "Apex Radio, ingé de course vocal",
+   "en": "Apex Radio, voice race engineer",
+   "ou": "discordrpc.py:118",
+   "texte": "Apex Radio, engenheiro de corrida por voz"
   },
   {
    "fr": "le carrossage",
@@ -10450,1155 +10474,1173 @@
    "texte": "você ganha {0} {1?décimos:décimo}"
   },
   {
+   "fr": "J'ÉCOUTE…",
+   "en": "LISTENING…",
+   "ou": "ui/index.html:1003",
+   "texte": "OUVINDO…"
+  },
+  {
    "fr": "appuie sur le bouton…",
    "en": "press the button…",
-   "ou": "ui/index.html:1000",
+   "ou": "ui/index.html:1005",
    "texte": "aperte o botão…"
+  },
+  {
+   "fr": "Relié à Discord.",
+   "en": "Connected to Discord.",
+   "ou": "ui/index.html:1019",
+   "texte": "Conectado ao Discord."
+  },
+  {
+   "fr": "Discord n'est pas ouvert sur ce PC : j'essaie toutes les minutes.",
+   "en": "Discord isn't open on this PC: I try every minute.",
+   "ou": "ui/index.html:1020",
+   "texte": "O Discord não está aberto neste PC: tento a cada minuto."
   },
   {
    "fr": "Reconnaissance vocale en cours de chargement…",
    "en": "Speech recognition loading…",
-   "ou": "ui/index.html:1016",
+   "ou": "ui/index.html:1027",
    "texte": "Carregando o reconhecimento de voz…"
   },
   {
    "fr": "{0} roule",
    "en": "{0} is driving",
-   "ou": "ui/index.html:1027",
+   "ou": "ui/index.html:1038",
    "texte": "{0} está pilotando"
   },
   {
    "fr": "· aux stands",
    "en": "· in the pits",
-   "ou": "ui/index.html:1027",
+   "ou": "ui/index.html:1038",
    "texte": "· nos boxes"
   },
   {
    "fr": "{0} tour{1}",
    "en": "{0} lap{1}",
-   "ou": "ui/index.html:1035",
+   "ou": "ui/index.html:1046",
    "texte": "{0} volta{1?s:}"
   },
   {
    "fr": "· drapeau bleu",
    "en": "· blue flag",
-   "ou": "ui/index.html:1039",
+   "ou": "ui/index.html:1050",
    "texte": "· bandeira azul"
   },
   {
    "fr": "<b>{0}</b> tour{1} restant{1}",
    "en": "<b>{0}</b> lap{2} to go",
-   "ou": "ui/index.html:1050",
+   "ou": "ui/index.html:1061",
    "texte": "Falta{1?m:} <b>{0}</b> {1?voltas:volta}"
   },
   {
    "fr": "P{0} au général · {1} voitures",
    "en": "P{0} overall · {1} cars",
-   "ou": "ui/index.html:1051",
+   "ou": "ui/index.html:1062",
    "texte": "P{0} na geral · {1} carros"
   },
   {
    "fr": "{0} voitures",
    "en": "{0} cars",
-   "ou": "ui/index.html:1051",
+   "ou": "ui/index.html:1062",
    "texte": "{0} carros"
   },
   {
    "fr": "calcul…",
    "en": "calculating…",
-   "ou": "ui/index.html:1056",
+   "ou": "ui/index.html:1067",
    "texte": "calculando…"
   },
   {
    "fr": "tour",
    "en": "lap",
-   "ou": "ui/index.html:1060",
+   "ou": "ui/index.html:1071",
    "texte": "volta"
   },
   {
    "fr": "Stratégie en course uniquement",
    "en": "Strategy in races only",
-   "ou": "ui/index.html:1064",
+   "ou": "ui/index.html:1075",
    "texte": "Estratégia só na corrida"
   },
   {
    "fr": "CALCUL…",
    "en": "CALC…",
-   "ou": "ui/index.html:1065",
+   "ou": "ui/index.html:1076",
    "texte": "CALCULANDO…"
   },
   {
    "fr": "Après 2 tours propres",
    "en": "After 2 clean laps",
-   "ou": "ui/index.html:1065",
+   "ou": "ui/index.html:1076",
    "texte": "Depois de 2 voltas limpas"
   },
   {
    "fr": "AU BOUT",
    "en": "TO THE END",
-   "ou": "ui/index.html:1066",
+   "ou": "ui/index.html:1077",
    "texte": "ATÉ O FIM"
   },
   {
    "fr": "Pas d'arrêt nécessaire",
    "en": "No stop needed",
-   "ou": "ui/index.html:1066",
+   "ou": "ui/index.html:1077",
    "texte": "Sem parada necessária"
   },
   {
    "fr": "CE TOUR",
    "en": "THIS LAP",
-   "ou": "ui/index.html:1068",
+   "ou": "ui/index.html:1079",
    "texte": "ESTA VOLTA"
   },
   {
    "fr": "4 pneus",
    "en": "4 tyres",
-   "ou": "ui/index.html:1069",
+   "ou": "ui/index.html:1080",
    "texte": "4 pneus"
   },
   {
    "fr": "én.",
    "en": "en.",
-   "ou": "ui/index.html:1070",
+   "ou": "ui/index.html:1081",
    "texte": "en."
   },
   {
    "fr": "Je règle le menu des stands au moment du box.",
    "en": "I'll set the pit menu when you box.",
-   "ou": "ui/index.html:1085",
+   "ou": "ui/index.html:1096",
    "texte": "Vou ajustar o menu de boxes quando você parar."
   },
   {
    "fr": "Écarts",
    "en": "Gaps",
-   "ou": "ui/index.html:1112",
+   "ou": "ui/index.html:1123",
    "texte": "Diferenças"
   },
   {
    "fr": "Mon rythme",
    "en": "My pace",
-   "ou": "ui/index.html:1112",
+   "ou": "ui/index.html:1123",
    "texte": "Meu ritmo"
   },
   {
    "fr": "Arrêt",
    "en": "Pit stop",
-   "ou": "ui/index.html:1113",
+   "ou": "ui/index.html:1124",
    "texte": "Pit stop"
   },
   {
    "fr": "Potentiel",
    "en": "Potential",
-   "ou": "ui/index.html:1113",
+   "ou": "ui/index.html:1124",
    "texte": "Potencial"
   },
   {
    "fr": "meilleur",
    "en": "best",
-   "ou": "ui/index.html:1117",
+   "ou": "ui/index.html:1128",
    "texte": "melhor"
   },
   {
    "fr": "pas encore de record ici",
    "en": "no record here yet",
-   "ou": "ui/index.html:1118",
+   "ou": "ui/index.html:1129",
    "texte": "ainda sem recorde aqui"
   },
   {
    "fr": "Tour idéal (tes meilleurs secteurs) : {0} s à gagner",
    "en": "Ideal lap (your best sectors): {0} s to gain",
-   "ou": "ui/index.html:1122",
+   "ou": "ui/index.html:1133",
    "texte": "Volta ideal (seus melhores setores): {0} s a ganhar"
   },
   {
    "fr": "Tour idéal : tes meilleurs secteurs mis bout à bout",
    "en": "Ideal lap: your best sectors put together",
-   "ou": "ui/index.html:1123",
+   "ou": "ui/index.html:1134",
    "texte": "Volta ideal: seus melhores setores somados"
   },
   {
    "fr": "(invalide)",
    "en": "(invalid)",
-   "ou": "ui/index.html:1129",
+   "ou": "ui/index.html:1140",
    "texte": "(inválida)"
   },
   {
    "fr": "Derniers tours",
    "en": "Last laps",
-   "ou": "ui/index.html:1138",
+   "ou": "ui/index.html:1149",
    "texte": "Últimas voltas"
   },
   {
    "fr": "Après le premier tour complet…",
    "en": "After the first full lap…",
-   "ou": "ui/index.html:1140",
+   "ou": "ui/index.html:1151",
    "texte": "Depois da primeira volta completa…"
   },
   {
    "fr": "SAFETY CAR / FCY",
    "en": "SAFETY CAR / FCY",
-   "ou": "ui/index.html:1151",
+   "ou": "ui/index.html:1162",
    "texte": "SAFETY CAR / FCY"
   },
   {
    "fr": "DRAPEAU BLEU",
    "en": "BLUE FLAG",
-   "ou": "ui/index.html:1152",
+   "ou": "ui/index.html:1163",
    "texte": "BANDEIRA AZUL"
   },
   {
    "fr": "Tracé en cours d'apprentissage : {0} % — il sera enregistré pour la prochaine fois.",
    "en": "Learning the track layout: {0} % — it will be saved for next time.",
-   "ou": "ui/index.html:1161",
+   "ou": "ui/index.html:1172",
    "texte": "Aprendendo o traçado: {0} % — ele será salvo para a próxima vez."
   },
   {
    "fr": "V",
    "en": "T",
-   "ou": "ui/index.html:1229",
+   "ou": "ui/index.html:1240",
    "texte": "C"
   },
   {
    "fr": "PNEUS",
    "en": "TYRES",
-   "ou": "ui/index.html:1230",
+   "ou": "ui/index.html:1241",
    "texte": "PNEUS"
   },
   {
    "fr": "Voiture équilibrée, rien de répétitif.",
    "en": "Car balanced, nothing recurring.",
-   "ou": "ui/index.html:1231",
+   "ou": "ui/index.html:1242",
    "texte": "Carro equilibrado, nada recorrente."
   },
   {
    "fr": "devant / derrière",
    "en": "ahead / behind",
-   "ou": "ui/index.html:1233",
+   "ou": "ui/index.html:1244",
    "texte": "à frente / atrás"
   },
   {
    "fr": "· secteurs : <span class=\"good\">vert</span> tu gagnes, <span class=\"bad\">rose</span> tu perds",
    "en": "· sectors: <span class=\"good\">green</span> you gain, <span class=\"bad\">pink</span> you lose",
-   "ou": "ui/index.html:1235",
+   "ou": "ui/index.html:1246",
    "texte": "· setores: <span class=\"good\">verde</span> você ganha, <span class=\"bad\">rosa</span> você perde"
   },
   {
    "fr": "Appli arrêtée",
    "en": "App stopped",
-   "ou": "ui/index.html:1240",
+   "ou": "ui/index.html:1251",
    "texte": "App encerrado"
   },
   {
    "fr": "Micro par défaut de Windows",
    "en": "Windows default mic",
-   "ou": "ui/index.html:1246",
+   "ou": "ui/index.html:1257",
    "texte": "Microfone padrão do Windows"
   },
   {
    "fr": "(défaut)",
    "en": "(default)",
-   "ou": "ui/index.html:1247",
+   "ou": "ui/index.html:1258",
    "texte": "(padrão)"
   },
   {
    "fr": "Sortie par défaut de Windows",
    "en": "Windows default output",
-   "ou": "ui/index.html:1255",
+   "ou": "ui/index.html:1266",
    "texte": "Saída padrão do Windows"
   },
   {
    "fr": "(débranchée)",
    "en": "(unplugged)",
-   "ou": "ui/index.html:1258",
+   "ou": "ui/index.html:1269",
    "texte": "(desconectada)"
   },
   {
    "fr": "Oui",
    "en": "On",
-   "ou": "ui/index.html:1293",
+   "ou": "ui/index.html:1304",
    "texte": "Sim"
   },
   {
    "fr": "Non",
    "en": "Off",
-   "ou": "ui/index.html:1293",
+   "ou": "ui/index.html:1304",
    "texte": "Não"
   },
   {
    "fr": "Rester appuyé pour parler",
    "en": "Hold to talk",
-   "ou": "ui/index.html:1295",
+   "ou": "ui/index.html:1306",
    "texte": "Segure para falar"
   },
   {
    "fr": "Appuyer une fois (arrêt tout seul à la fin de la phrase)",
    "en": "Press once (stops by itself when you finish)",
-   "ou": "ui/index.html:1295",
+   "ou": "ui/index.html:1306",
    "texte": "Aperte uma vez (para sozinho quando você termina)"
   },
   {
    "fr": "Demander (fenêtre de Steam)",
    "en": "Ask (Steam window)",
-   "ou": "ui/index.html:1297",
+   "ou": "ui/index.html:1308",
    "texte": "Perguntar (janela da Steam)"
   },
   {
    "fr": "Normal (écran)",
    "en": "Normal (screen)",
-   "ou": "ui/index.html:1297",
+   "ou": "ui/index.html:1308",
    "texte": "Normal (tela)"
   },
   {
    "fr": "VR – SteamVR",
    "en": "VR – SteamVR",
-   "ou": "ui/index.html:1298",
+   "ou": "ui/index.html:1309",
    "texte": "VR – SteamVR"
   },
   {
    "fr": "VR – OpenXR",
    "en": "VR – OpenXR",
-   "ou": "ui/index.html:1298",
+   "ou": "ui/index.html:1309",
    "texte": "VR – OpenXR"
   },
   {
    "fr": "Sobre (juste l'info)",
    "en": "Plain (just the info)",
-   "ou": "ui/index.html:1302",
+   "ou": "ui/index.html:1313",
    "texte": "Direto (só a informação)"
   },
   {
    "fr": "Pro (radio d'équipe)",
    "en": "Pro (team radio)",
-   "ou": "ui/index.html:1302",
+   "ou": "ui/index.html:1313",
    "texte": "Pro (rádio da equipe)"
   },
   {
    "fr": "Chaleureux",
    "en": "Warm",
-   "ou": "ui/index.html:1303",
+   "ou": "ui/index.html:1314",
    "texte": "Caloroso"
   },
   {
    "fr": "Taquin",
    "en": "Cheeky",
-   "ou": "ui/index.html:1303",
+   "ou": "ui/index.html:1314",
    "texte": "Brincalhão"
   },
   {
    "fr": "Copier l'adresse",
    "en": "Copy the address",
-   "ou": "ui/index.html:1316",
+   "ou": "ui/index.html:1328",
    "texte": "Copiar o endereço"
   },
   {
    "fr": "Copié ✓",
    "en": "Copied ✓",
-   "ou": "ui/index.html:1319",
+   "ou": "ui/index.html:1331",
    "texte": "Copiado ✓"
   },
   {
    "fr": "À chaque tour",
    "en": "Every lap",
-   "ou": "ui/index.html:1338",
+   "ou": "ui/index.html:1350",
    "texte": "A cada volta"
   },
   {
    "fr": "De temps en temps",
    "en": "Now and then",
-   "ou": "ui/index.html:1338",
+   "ou": "ui/index.html:1350",
    "texte": "De vez em quando"
   },
   {
    "fr": "Seulement si je demande",
    "en": "Only when I ask",
-   "ou": "ui/index.html:1339",
+   "ou": "ui/index.html:1351",
    "texte": "Só quando eu pedir"
   },
   {
    "fr": "Reprendre le tuto",
    "en": "Resume the tutorial",
-   "ou": "ui/index.html:1348",
+   "ou": "ui/index.html:1360",
    "texte": "Retomar o tutorial"
   },
   {
    "fr": "Lancer le tuto",
    "en": "Start the tutorial",
-   "ou": "ui/index.html:1348",
+   "ou": "ui/index.html:1360",
    "texte": "Iniciar o tutorial"
   },
   {
    "fr": "D'accord !",
    "en": "OK!",
-   "ou": "ui/index.html:1362",
+   "ou": "ui/index.html:1374",
    "texte": "Está bem!"
   },
   {
    "fr": "Tu retrouveras le tuto dans ⚙️ Réglages, quand tu veux.",
    "en": "You'll find the tutorial in ⚙️ Settings, whenever you like.",
-   "ou": "ui/index.html:1363",
+   "ou": "ui/index.html:1375",
    "texte": "O tutorial fica em ⚙️ Configurações, quando você quiser."
   },
   {
    "fr": "Le strict nécessaire : drapeaux jaunes, alertes, stands. Tu lui demandes le reste.",
    "en": "Only the essentials: yellow flags, warnings, pits. Ask him for the rest.",
-   "ou": "ui/index.html:1398",
+   "ou": "ui/index.html:1410",
    "texte": "Só o essencial: bandeiras amarelas, alertas, pits. O resto você pergunta."
   },
   {
    "fr": "Comme un vrai ingé : l'utile, sans bavarder. Chrono en essais et qualif, écarts de temps en temps en course.",
    "en": "Like a real engineer: what matters, no chatter. Lap times in practice and quali, gaps now and then in races.",
-   "ou": "ui/index.html:1399",
+   "ou": "ui/index.html:1411",
    "texte": "Como um engenheiro de verdade: só o útil, sem tagarelar. Tempo de volta nos treinos e na classificação, diferenças de vez em quando na corrida."
   },
   {
    "fr": "Chrono à chaque tour, écarts à chaque tour, encouragements.",
    "en": "Lap time every lap, gaps every lap, encouragement.",
-   "ou": "ui/index.html:1400",
+   "ou": "ui/index.html:1412",
    "texte": "Tempo a cada volta, diferenças a cada volta, incentivo."
   },
   {
    "fr": "Réglé à ta façon (voir « Personnaliser » plus bas).",
    "en": "Your own mix (see « Customise » below).",
-   "ou": "ui/index.html:1401",
+   "ou": "ui/index.html:1413",
    "texte": "Do seu jeito (veja « Personalizar » mais abaixo)."
   },
   {
    "fr": "Discret",
    "en": "Quiet",
-   "ou": "ui/index.html:1403",
+   "ou": "ui/index.html:1415",
    "texte": "Discreto"
   },
   {
    "fr": "Normal",
    "en": "Normal",
-   "ou": "ui/index.html:1403",
+   "ou": "ui/index.html:1415",
    "texte": "Normal"
   },
   {
    "fr": "Personnalisé",
    "en": "Custom",
-   "ou": "ui/index.html:1404",
+   "ou": "ui/index.html:1416",
    "texte": "Personalizado"
   },
   {
    "fr": "En essais et qualif",
    "en": "In practice and quali",
-   "ou": "ui/index.html:1430",
+   "ou": "ui/index.html:1442",
    "texte": "Nos treinos e na classificação"
   },
   {
    "fr": "Toujours (aussi en course)",
    "en": "Always (races too)",
-   "ou": "ui/index.html:1431",
+   "ou": "ui/index.html:1443",
    "texte": "Sempre (também em corrida)"
   },
   {
    "fr": "Spotter on / off",
    "en": "Spotter on / off",
-   "ou": "ui/index.html:1444",
+   "ou": "ui/index.html:1456",
    "texte": "Spotter liga / desliga"
   },
   {
    "fr": "Radio on / off",
    "en": "Radio on / off",
-   "ou": "ui/index.html:1444",
+   "ou": "ui/index.html:1456",
    "texte": "Rádio liga / desliga"
   },
   {
    "fr": "Mode silence",
    "en": "Quiet mode",
-   "ou": "ui/index.html:1445",
+   "ou": "ui/index.html:1457",
    "texte": "Modo silencioso"
   },
   {
    "fr": "Cacher / montrer les overlays",
    "en": "Hide / show the overlays",
-   "ou": "ui/index.html:1445",
+   "ou": "ui/index.html:1457",
    "texte": "Ocultar / mostrar os overlays"
   },
   {
    "fr": "Choisir",
    "en": "Set",
-   "ou": "ui/index.html:1451",
+   "ou": "ui/index.html:1463",
    "texte": "Escolher"
   },
   {
    "fr": "Retirer",
    "en": "Remove",
-   "ou": "ui/index.html:1452",
+   "ou": "ui/index.html:1464",
    "texte": "Remover"
   },
   {
    "fr": "À bientôt sur la piste ! 🏁",
    "en": "See you on track! 🏁",
-   "ou": "ui/index.html:1472",
+   "ou": "ui/index.html:1484",
    "texte": "Até logo na pista! 🏁"
   },
   {
    "fr": "Apex Radio est fermé. Tu peux fermer cette fenêtre.",
    "en": "Apex Radio is closed. You can close this window.",
-   "ou": "ui/index.html:1473",
+   "ou": "ui/index.html:1485",
    "texte": "O Apex Radio está fechado. Pode fechar esta janela."
   },
   {
    "fr": "Recherche…",
    "en": "Searching…",
-   "ou": "ui/index.html:1492",
+   "ou": "ui/index.html:1504",
    "texte": "Procurando…"
   },
   {
    "fr": "Dossier trouvé : {0}",
    "en": "Folder found: {0}",
-   "ou": "ui/index.html:1494",
+   "ou": "ui/index.html:1506",
    "texte": "Pasta encontrada: {0}"
   },
   {
    "fr": "Aucun dossier choisi.",
    "en": "No folder chosen.",
-   "ou": "ui/index.html:1495",
+   "ou": "ui/index.html:1507",
    "texte": "Nenhuma pasta escolhida."
   },
   {
    "fr": "Voiture : {0} · circuit : {1}",
    "en": "Car: {0} · track: {1}",
-   "ou": "ui/index.html:1503",
+   "ou": "ui/index.html:1515",
    "texte": "Carro: {0} · circuito: {1}"
   },
   {
    "fr": "Setup en cours : {0}",
    "en": "Current setup: {0}",
-   "ou": "ui/index.html:1511",
+   "ou": "ui/index.html:1523",
    "texte": "Setup atual: {0}"
   },
   {
    "fr": "Aucun setup choisi pour ce circuit.",
    "en": "No setup chosen for this track.",
-   "ou": "ui/index.html:1511",
+   "ou": "ui/index.html:1523",
    "texte": "Nenhum setup escolhido para esta pista."
   },
   {
    "fr": "Choisis d'abord le setup chargé dans le jeu (étape 1).",
    "en": "First choose the setup loaded in the game (step 1).",
-   "ou": "ui/index.html:1514",
+   "ou": "ui/index.html:1526",
    "texte": "Primeiro escolha o setup carregado no jogo (passo 1)."
   },
   {
    "fr": "Fais quelques tours propres : l'analyse en a {0}, il en faut au moins 3.",
    "en": "Do a few clean laps: the analysis has {0}, it needs at least 3.",
-   "ou": "ui/index.html:1515",
+   "ou": "ui/index.html:1527",
    "texte": "Dê algumas voltas limpas: a análise tem {0}, precisa de pelo menos 3."
   },
   {
    "fr": "Coche les réglages à appliquer :",
    "en": "Tick the changes to apply:",
-   "ou": "ui/index.html:1516",
+   "ou": "ui/index.html:1528",
    "texte": "Marque as mudanças a aplicar:"
   },
   {
    "fr": "Rien à changer pour l'instant : la voiture est équilibrée.",
    "en": "Nothing to change for now: the car is balanced.",
-   "ou": "ui/index.html:1516",
+   "ou": "ui/index.html:1528",
    "texte": "Nada para mudar por enquanto: o carro está equilibrado."
   },
   {
    "fr": "Réglage",
    "en": "Setting",
-   "ou": "ui/index.html:1518",
+   "ou": "ui/index.html:1530",
    "texte": "Ajuste"
   },
   {
    "fr": "Actuel",
    "en": "Current",
-   "ou": "ui/index.html:1518",
+   "ou": "ui/index.html:1530",
    "texte": "Atual"
   },
   {
    "fr": "Proposé",
    "en": "Suggested",
-   "ou": "ui/index.html:1518",
+   "ou": "ui/index.html:1530",
    "texte": "Sugerido"
   },
   {
    "fr": "CRÉER {0}",
    "en": "CREATE {0}",
-   "ou": "ui/index.html:1524",
+   "ou": "ui/index.html:1536",
    "texte": "CRIAR {0}"
   },
   {
    "fr": "<span class=\"good\">✓ {0} créé</span> — charge-le au garage dans AC EVO et vérifie les valeurs.",
    "en": "<span class=\"good\">✓ {0} created</span> — load it in the AC EVO garage and check the values.",
-   "ou": "ui/index.html:1543",
+   "ou": "ui/index.html:1555",
    "texte": "<span class=\"good\">✓ {0} criado</span> — carregue-o na garagem do AC EVO e confira os valores."
   },
   {
    "fr": "Copie le fichier du setup et ouvre le forum setups AC EVO sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the AC EVO setups forum on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:1554",
+   "ou": "ui/index.html:1566",
    "texte": "Copia o arquivo do setup e abre o fórum de setups do AC EVO no Discord: é só apertar Ctrl+V."
   },
   {
    "fr": "Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:1555",
+   "ou": "ui/index.html:1567",
    "texte": "Copia o arquivo do setup e abre o canal de setups LMU no Discord: só falta apertar Ctrl+V."
   },
   {
    "fr": "Circuit détecté : {0}",
    "en": "Track detected: {0}",
-   "ou": "ui/index.html:1557",
+   "ou": "ui/index.html:1569",
    "texte": "Pista detectada: {0}"
   },
   {
    "fr": "Aucun circuit détecté pour l'instant (lance le jeu, ou choisis le dossier).",
    "en": "No track detected yet (start the game, or choose the folder).",
-   "ou": "ui/index.html:1564",
+   "ou": "ui/index.html:1576",
    "texte": "Nenhuma pista detectada ainda (inicie o jogo ou escolha a pasta)."
   },
   {
    "fr": "Dossier des setups LMU introuvable : {0}",
    "en": "LMU setups folder not found: {0}",
-   "ou": "ui/index.html:1565",
+   "ou": "ui/index.html:1577",
    "texte": "Pasta de setups do LMU não encontrada: {0}"
   },
   {
    "fr": "Setup en cours : setup d'usine (pas encore enregistré)",
    "en": "Current setup: default setup (not saved yet)",
-   "ou": "ui/index.html:1579",
+   "ou": "ui/index.html:1591",
    "texte": "Setup atual: setup padrão (ainda não salvo)"
   },
   {
    "fr": "Ce setup a été fait pour la {0}, mais tu es en {1}.",
    "en": "This setup was made for the {0}, but you're in the {1}.",
-   "ou": "ui/index.html:1582",
+   "ou": "ui/index.html:1594",
    "texte": "Este setup foi feito para o {0}, mas você está no {1}."
   },
   {
    "fr": "Même voiture : la copie APEX sera convertie pour ta version.",
    "en": "Same car: the APEX copy will be converted for your version.",
-   "ou": "ui/index.html:1583",
+   "ou": "ui/index.html:1595",
    "texte": "Mesmo carro: a cópia APEX será convertida para a sua versão."
   },
   {
    "fr": "FAIT EN PISTE",
    "en": "SET ON TRACK",
-   "ou": "ui/index.html:1594",
+   "ou": "ui/index.html:1606",
    "texte": "AJUSTADO NA PISTA"
   },
   {
    "fr": "ESSENCE",
    "en": "FUEL",
-   "ou": "ui/index.html:1594",
+   "ou": "ui/index.html:1606",
    "texte": "COMBUSTÍVEL"
   },
   {
    "fr": "Conseillé",
    "en": "Suggested",
-   "ou": "ui/index.html:1605",
+   "ou": "ui/index.html:1617",
    "texte": "Aconselhado"
   },
   {
    "fr": "v1 · ton setup de départ ({0})",
    "en": "v1 · your starting setup ({0})",
-   "ou": "ui/index.html:1614",
+   "ou": "ui/index.html:1626",
    "texte": "v1 · seu setup inicial ({0})"
   },
   {
    "fr": "depuis",
    "en": "from",
-   "ou": "ui/index.html:1614",
+   "ou": "ui/index.html:1626",
    "texte": "a partir de"
   },
   {
    "fr": "la plus rapide",
    "en": "fastest",
-   "ou": "ui/index.html:1615",
+   "ou": "ui/index.html:1627",
    "texte": "a mais rápida"
   },
   {
    "fr": "dans le fichier APEX",
    "en": "in the APEX file",
-   "ou": "ui/index.html:1616",
+   "ou": "ui/index.html:1628",
    "texte": "no arquivo APEX"
   },
   {
    "fr": "Remettre cette version",
    "en": "Restore this version",
-   "ou": "ui/index.html:1619",
+   "ou": "ui/index.html:1631",
    "texte": "Restaurar esta versão"
   },
   {
    "fr": "setup de départ",
    "en": "starting setup",
-   "ou": "ui/index.html:1621",
+   "ou": "ui/index.html:1633",
    "texte": "setup inicial"
   },
   {
    "fr": "Fichier dans LMU : <b>{0}</b> (un seul fichier {1}, mis à jour à chaque version)",
    "en": "File in LMU: <b>{0}</b> (one {1} file, updated with each version)",
-   "ou": "ui/index.html:1622",
+   "ou": "ui/index.html:1634",
    "texte": "Arquivo no LMU: <b>{0}</b> (um único arquivo {1}, atualizado a cada versão)"
   },
   {
    "fr": "Bilan",
    "en": "Review",
-   "ou": "ui/index.html:1624",
+   "ou": "ui/index.html:1636",
    "texte": "Balanço"
   },
   {
    "fr": "Revenir à",
    "en": "Go back to",
-   "ou": "ui/index.html:1625",
+   "ou": "ui/index.html:1637",
    "texte": "Voltar para"
   },
   {
    "fr": "<br>Pas encore de version créée par Apex Radio sur ce circuit.",
    "en": "<br>No version created by Apex Radio on this track yet.",
-   "ou": "ui/index.html:1627",
+   "ou": "ui/index.html:1639",
    "texte": "<br>O Apex Radio ainda não criou nenhuma versão nesta pista."
   },
   {
    "fr": "<span class=\"good\">{0} remis en {1}</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} restored to {1}</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1630",
+   "ou": "ui/index.html:1642",
    "texte": "<span class=\"good\">{0} restaurado para {1}</span> — recarregue na garagem do LMU."
   },
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1651",
+   "ou": "ui/index.html:1663",
    "texte": "consumo medido {0} L/volta"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1651",
+   "ou": "ui/index.html:1663",
    "texte": "consumo ainda não medido"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1652",
+   "ou": "ui/index.html:1664",
    "texte": "na largada"
   },
   {
    "fr": "Durée de la qualif",
    "en": "Qualifying length",
-   "ou": "ui/index.html:1653",
+   "ou": "ui/index.html:1665",
    "texte": "Duração da classificação"
   },
   {
    "fr": "Durée de la qualif en minutes",
    "en": "Qualifying length in minutes",
-   "ou": "ui/index.html:1653",
+   "ou": "ui/index.html:1665",
    "texte": "Duração da classificação em minutos"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1653",
+   "ou": "ui/index.html:1665",
    "texte": "Duração da corrida em minutos"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1654",
+   "ou": "ui/index.html:1666",
    "texte": "ou"
   },
   {
    "fr": "Nombre de tours lancés",
    "en": "Number of flying laps",
-   "ou": "ui/index.html:1654",
+   "ou": "ui/index.html:1666",
    "texte": "Número de voltas lançadas"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1654",
+   "ou": "ui/index.html:1666",
    "texte": "Número de voltas"
   },
   {
    "fr": "tours lancés",
    "en": "flying laps",
-   "ou": "ui/index.html:1654",
+   "ou": "ui/index.html:1666",
    "texte": "voltas lançadas"
   },
   {
    "fr": "Dégâts",
    "en": "Damage",
-   "ou": "ui/index.html:1691",
+   "ou": "ui/index.html:1703",
    "texte": "Danos"
   },
   {
    "fr": "arraché",
    "en": "off",
-   "ou": "ui/index.html:1692",
+   "ou": "ui/index.html:1704",
    "texte": "arrancado"
   },
   {
    "fr": "gros dégâts",
    "en": "heavy",
-   "ou": "ui/index.html:1692",
+   "ou": "ui/index.html:1704",
    "texte": "danos graves"
   },
   {
    "fr": "léger",
    "en": "light",
-   "ou": "ui/index.html:1692",
+   "ou": "ui/index.html:1704",
    "texte": "ligeiro"
   },
   {
    "fr": "Crevaison",
    "en": "Puncture",
-   "ou": "ui/index.html:1696",
+   "ou": "ui/index.html:1708",
    "texte": "Furo"
   },
   {
    "fr": "Roue perdue",
    "en": "Wheel lost",
-   "ou": "ui/index.html:1697",
+   "ou": "ui/index.html:1709",
    "texte": "Roda perdida"
   },
   {
    "fr": "Aéro",
    "en": "Aero",
-   "ou": "ui/index.html:1698",
+   "ou": "ui/index.html:1710",
    "texte": "Aero"
   },
   {
    "fr": "Suspension",
    "en": "Suspension",
-   "ou": "ui/index.html:1699",
+   "ou": "ui/index.html:1711",
    "texte": "Suspensão"
   },
   {
    "fr": "Voiture intacte",
    "en": "No damage",
-   "ou": "ui/index.html:1700",
+   "ou": "ui/index.html:1712",
    "texte": "Carro intacto"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1706",
+   "ou": "ui/index.html:1718",
    "texte": "Escolha seu botão de rádio (volante ou teclado)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1707",
+   "ou": "ui/index.html:1719",
    "texte": "Teste a voz do engenheiro"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1708",
+   "ou": "ui/index.html:1720",
    "texte": "Segure seu botão de rádio e diga \"está me ouvindo?\""
   },
   {
    "fr": "Lance ton jeu",
    "en": "Start your game",
-   "ou": "ui/index.html:1709",
+   "ou": "ui/index.html:1721",
    "texte": "Abra seu jogo"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1715",
+   "ou": "ui/index.html:1727",
    "texte": "▶ Iniciar"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1715",
+   "ou": "ui/index.html:1727",
    "texte": "Configurar"
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1759",
+   "ou": "ui/index.html:1771",
    "texte": "⏳ Iniciando…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1779",
+   "ou": "ui/index.html:1791",
    "texte": "Mostrar de novo"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1808",
+   "ou": "ui/index.html:1820",
    "texte": "Cole primeiro o link do webhook."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1809",
+   "ou": "ui/index.html:1821",
    "texte": "Testando…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1811",
+   "ou": "ui/index.html:1823",
    "texte": "✓ Ligado! Uma mensagem de teste chegou no canal."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1812",
+   "ou": "ui/index.html:1824",
    "texte": "Este link não é um webhook do Discord."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1816",
+   "ou": "ui/index.html:1828",
    "texte": "Webhook removido."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le forum setups AC EVO : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the AC EVO setups forum: press Ctrl+V.",
-   "ou": "ui/index.html:1820",
+   "ou": "ui/index.html:1832",
    "texte": "✓ «{0}» copiado, o Discord abre no fórum de setups do AC EVO: aperte Ctrl+V."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1821",
+   "ou": "ui/index.html:1833",
    "texte": "✓ «{0}» copiado, o Discord abre no canal de setups LMU: aperte Ctrl+V."
   },
   {
    "fr": "Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.",
    "en": "No track detected: start the game and go to the track (the garage is enough), then try again.",
-   "ou": "ui/index.html:1822",
+   "ou": "ui/index.html:1834",
    "texte": "Nenhum circuito detectado: abra o jogo e vá para o circuito (a garagem basta), depois tente de novo."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1823",
+   "ou": "ui/index.html:1835",
    "texte": "Ainda sem setup para este circuito: escolha no passo 1 ou crie o arquivo APEX."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1824",
+   "ou": "ui/index.html:1836",
    "texte": "Não foi possível copiar o arquivo."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1827",
+   "ou": "ui/index.html:1839",
    "texte": "Enviando…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1829",
+   "ou": "ui/index.html:1841",
    "texte": "✓ «{0}» enviado para o canal da equipe."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1831",
+   "ou": "ui/index.html:1843",
    "texte": "Ainda sem setup para este circuito."
   },
   {
    "fr": "Pas de confirmation reçue : relance la liaison.",
    "en": "No confirmation received: start the link again.",
-   "ou": "ui/index.html:1839",
+   "ou": "ui/index.html:1851",
    "texte": "Nenhuma confirmação recebida: comece a vinculação de novo."
   },
   {
    "fr": "Le site a refusé la liaison : relance-la.",
    "en": "The website refused the link: start it again.",
-   "ou": "ui/index.html:1840",
+   "ou": "ui/index.html:1852",
    "texte": "O site recusou a vinculação: comece de novo."
   },
   {
    "fr": "Apex a été délié depuis le site.",
    "en": "Apex was unlinked from the website.",
-   "ou": "ui/index.html:1841",
+   "ou": "ui/index.html:1853",
    "texte": "O Apex foi desvinculado pelo site."
   },
   {
    "fr": "Site injoignable pour l'instant : Apex réessaiera tout seul.",
    "en": "Website unreachable for now: Apex will try again by itself.",
-   "ou": "ui/index.html:1842",
+   "ou": "ui/index.html:1854",
    "texte": "Site fora do ar no momento: o Apex vai tentar de novo sozinho."
   },
   {
    "fr": "Impossible d'ouvrir le navigateur.",
    "en": "Couldn't open the browser.",
-   "ou": "ui/index.html:1843",
+   "ou": "ui/index.html:1855",
    "texte": "Não foi possível abrir o navegador."
   },
   {
    "fr": "Liaison gardée pour cette séance seulement : Windows refuse l'enregistrement.",
    "en": "Link kept for this session only: Windows refused to save it.",
-   "ou": "ui/index.html:1844",
+   "ou": "ui/index.html:1856",
    "texte": "Vinculação mantida só nesta sessão: o Windows recusa salvar."
   },
   {
    "fr": "Souci avec le site ({0}).",
    "en": "Problem with the website ({0}).",
-   "ou": "ui/index.html:1845",
+   "ou": "ui/index.html:1857",
    "texte": "Problema com o site ({0})."
   },
   {
    "fr": "Une page du site s'ouvre dans ton navigateur : connecte-toi avec Discord, puis clique sur « Relier ».",
    "en": "A website page opens in your browser: log in with Discord, then click \"Link\".",
-   "ou": "ui/index.html:1850",
+   "ou": "ui/index.html:1862",
    "texte": "Uma página do site abre no seu navegador: entre com o Discord e depois clique em “Link”."
   },
   {
    "fr": "Impossible de lancer la liaison.",
    "en": "Couldn't start the link.",
-   "ou": "ui/index.html:1851",
+   "ou": "ui/index.html:1863",
    "texte": "Não foi possível iniciar a vinculação."
   },
   {
    "fr": "Apex n'est plus relié au site.",
    "en": "Apex is no longer linked to the website.",
-   "ou": "ui/index.html:1854",
+   "ou": "ui/index.html:1866",
    "texte": "O Apex não está mais vinculado ao site."
   },
   {
    "fr": "Tes records partent au classement dans quelques secondes.",
    "en": "Your personal bests go to the leaderboard in a few seconds.",
-   "ou": "ui/index.html:1858",
+   "ou": "ui/index.html:1870",
    "texte": "Seus recordes vão para a classificação em alguns segundos."
   },
   {
    "fr": "Tes prochains records ne seront plus envoyés.",
    "en": "Your next personal bests won't be sent.",
-   "ou": "ui/index.html:1859",
+   "ou": "ui/index.html:1871",
    "texte": "Seus próximos recordes não serão mais enviados."
   },
   {
    "fr": "Tes trophées partent sur le site dans quelques secondes.",
    "en": "Your trophies go to the website in a few seconds.",
-   "ou": "ui/index.html:1864",
+   "ou": "ui/index.html:1876",
    "texte": "Seus troféus vão para o site em alguns segundos."
   },
   {
    "fr": "Tes trophées sont retirés du site.",
    "en": "Your trophies are removed from the website.",
-   "ou": "ui/index.html:1865",
+   "ou": "ui/index.html:1877",
    "texte": "Seus troféus são retirados do site."
   },
   {
    "fr": "✓ Setup en ligne sur le site.",
    "en": "✓ Setup is online on the website.",
-   "ou": "ui/index.html:1870",
+   "ou": "ui/index.html:1882",
    "texte": "✓ Setup publicado no site."
   },
   {
    "fr": "Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.",
    "en": "Link Apex to the website first: ⚙️ Settings → Apex Radio website.",
-   "ou": "ui/index.html:1871",
+   "ou": "ui/index.html:1883",
    "texte": "Primeiro vincule o Apex ao site: ⚙️ Configurações → Site do Apex Radio."
   },
   {
    "fr": "Envoi impossible ({0}).",
    "en": "Couldn't send ({0}).",
-   "ou": "ui/index.html:1874",
+   "ou": "ui/index.html:1886",
    "texte": "Não foi possível enviar ({0})."
   },
   {
    "fr": "Voir sur le site",
    "en": "View on the website",
-   "ou": "ui/index.html:1877",
+   "ou": "ui/index.html:1889",
    "texte": "Ver no site"
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:1885",
+   "ou": "ui/index.html:1897",
    "texte": "Instalando a atualização… O Apex vai fechar e reabrir sozinho."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:1891",
+   "ou": "ui/index.html:1903",
    "texte": "Não foi possível instalar, use o botão BAIXAR."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:1928",
+   "ou": "ui/index.html:1940",
    "texte": "<span class=\"good\">{0} salvo</span> — o seu arquivo APEX de sempre não mudou. Carregue esse novo setup na garagem do LMU para testá-lo."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1940",
+   "ou": "ui/index.html:1952",
    "texte": "<span class=\"good\">{0} atualizado ({1})</span> — recarrega-o na garagem do LMU."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:1953",
+   "ou": "ui/index.html:1965",
    "texte": "<span class=\"good\">{0} atualizado ({1})</span> — recarregue na garagem do LMU e dê algumas voltas para comparar."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:1954",
+   "ou": "ui/index.html:1966",
    "texte": "Seu setup base era {0}: converti a cópia APEX para o LMP2 {1} (mesmo carro, Oreca 07). Confira os ajustes na garagem antes de pilotar."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:1972",
+   "ou": "ui/index.html:1984",
    "texte": "✓ Pronto, fixar"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:1972",
+   "ou": "ui/index.html:1984",
    "texte": "Posicionar os overlays"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:1973",
+   "ou": "ui/index.html:1985",
    "texte": "Mostrar tudo"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:1973",
+   "ou": "ui/index.html:1985",
    "texte": "Ocultar tudo"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:1974",
+   "ou": "ui/index.html:1986",
    "texte": "Disponível na janela do Apex Radio (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:1975",
+   "ou": "ui/index.html:1987",
    "texte": "Arraste cada bloco com o mouse, roda (ou − / +) para o tamanho e clique em “Pronto”."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:1989",
+   "ou": "ui/index.html:2001",
    "texte": "Não foi possível copiar o registro."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:1990",
+   "ou": "ui/index.html:2002",
    "texte": "Registro copiado! Cole (Ctrl+V) no Discord, canal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:1991",
+   "ou": "ui/index.html:2003",
    "texte": "Registro salvo: arraste para o Discord o arquivo aberto no Explorador."
   },
   {
@@ -12634,610 +12676,622 @@
    "texte": "Abrir o site"
   },
   {
+   "fr": "Statut Discord",
+   "en": "Discord status",
+   "ou": "ui/index.html:652",
+   "texte": "Status do Discord"
+  },
+  {
+   "fr": "Afficher ma course sur mon profil Discord",
+   "en": "Show my race on my Discord profile",
+   "ou": "ui/index.html:653",
+   "texte": "Mostrar minha corrida no meu perfil do Discord"
+  },
+  {
+   "fr": "Tes amis voient « Apex Radio », le jeu, le circuit, la séance et ta place, avec un lien vers le site et vers le Discord. Discord doit être ouvert sur ce PC.",
+   "en": "Your friends see « Apex Radio », the game, the track, the session and your place, with a link to the website and to the Discord. Discord must be open on this PC.",
+   "ou": "ui/index.html:654",
+   "texte": "Seus amigos veem « Apex Radio », o jogo, o circuito, a sessão e a sua posição, com um link para o site e para o Discord. O Discord precisa estar aberto neste PC."
+  },
+  {
    "fr": "Avancé",
    "en": "Advanced",
-   "ou": "ui/index.html:652",
+   "ou": "ui/index.html:657",
    "texte": "Avançado"
   },
   {
    "fr": "(à régler une fois)",
    "en": "(set once and forget)",
-   "ou": "ui/index.html:652",
+   "ou": "ui/index.html:657",
    "texte": "(ajuste uma vez)"
   },
   {
    "fr": "Menu des stands (LMU)",
    "en": "Pit menu (LMU)",
-   "ou": "ui/index.html:654",
+   "ou": "ui/index.html:659",
    "texte": "Menu de pit (LMU)"
   },
   {
    "fr": "Auto",
    "en": "Auto",
-   "ou": "ui/index.html:654",
+   "ou": "ui/index.html:659",
    "texte": "Auto"
   },
   {
    "fr": "À la demande",
    "en": "On request",
-   "ou": "ui/index.html:654",
+   "ou": "ui/index.html:659",
    "texte": "A pedido"
   },
   {
    "fr": "Auto : Apex règle l'essence / l'énergie, les pneus et les réparations dans le menu des stands de LMU environ un tour avant ton arrêt. À la demande : seulement quand tu dis « prépare l'arrêt ».",
    "en": "Auto: Apex sets fuel / energy, tyres and repairs in the LMU pit menu about a lap before your stop. On request: only when you say \"prepare the stop\".",
-   "ou": "ui/index.html:655",
+   "ou": "ui/index.html:660",
    "texte": "Auto: o Apex ajusta combustível / energia, pneus e reparos no menu de pit do LMU cerca de uma volta antes da parada. A pedido: só quando você diz \"prepara a parada\"."
   },
   {
    "fr": "Discord (équipe)",
    "en": "Discord (team)",
-   "ou": "ui/index.html:656",
+   "ou": "ui/index.html:661",
    "texte": "Discord (equipe)"
   },
   {
    "fr": "Facultatif. Colle le webhook du salon de TON ÉQUIPE : Apex y postera tout seul tes chronos, setups et débriefs de course. Le lien reste sur ce PC. Pour le serveur public Apex Radio, les boutons de partage copient le message et ouvrent Discord.",
    "en": "Optional. Paste the webhook of your TEAM channel: Apex will post your lap times, setups and race debriefs there by itself. The link stays on this PC. For the public Apex Radio server, the share buttons copy the message and open Discord.",
-   "ou": "ui/index.html:657",
+   "ou": "ui/index.html:662",
    "texte": "Opcional. Cole o webhook do canal da SUA EQUIPE: o Apex vai postar lá sozinho seus tempos, setups e resumos de corrida. O link fica neste PC. Para o servidor público do Apex Radio, os botões de compartilhar copiam a mensagem e abrem o Discord."
   },
   {
    "fr": "Enregistrer et tester",
    "en": "Save and test",
-   "ou": "ui/index.html:659",
+   "ou": "ui/index.html:664",
    "texte": "Salvar e testar"
   },
   {
    "fr": "Comment avoir un webhook ?",
    "en": "How do I get a webhook?",
-   "ou": "ui/index.html:660",
+   "ou": "ui/index.html:665",
    "texte": "Como consigo um webhook?"
   },
   {
    "fr": "Dans Discord, passe la souris sur le salon de l'équipe et clique sur la roue ⚙️ (Modifier le salon).",
    "en": "In Discord, hover the team channel and click the gear ⚙️ (Edit channel).",
-   "ou": "ui/index.html:662",
+   "ou": "ui/index.html:667",
    "texte": "No Discord, passe o mouse no canal da equipe e clique na engrenagem ⚙️ (Editar canal)."
   },
   {
    "fr": "Intégrations → Webhooks → Nouveau webhook.",
    "en": "Integrations → Webhooks → New webhook.",
-   "ou": "ui/index.html:663",
+   "ou": "ui/index.html:668",
    "texte": "Integrações → Webhooks → Novo webhook."
   },
   {
    "fr": "Clique sur le webhook, puis Copier l'URL du webhook, et colle-la ici.",
    "en": "Click the webhook, then Copy webhook URL, and paste it here.",
-   "ou": "ui/index.html:664",
+   "ou": "ui/index.html:669",
    "texte": "Clique no webhook, depois em Copiar URL do webhook, e cole aqui."
   },
   {
    "fr": "Ne poste jamais ce lien en public : n'importe qui qui l'a peut écrire dans le salon.",
    "en": "Never post this link in public: anyone who has it can write in the channel.",
-   "ou": "ui/index.html:665",
+   "ou": "ui/index.html:670",
    "texte": "Nunca poste este link em público: qualquer um que tiver ele pode escrever no canal."
   },
   {
    "fr": "Aide",
    "en": "Help",
-   "ou": "ui/index.html:668",
+   "ou": "ui/index.html:673",
    "texte": "Ajuda"
   },
   {
    "fr": "Tuto (5 minutes : l'ingé te montre tout ce qu'il sait faire)",
    "en": "Tutorial (5 minutes: the engineer shows you everything he can do)",
-   "ou": "ui/index.html:669",
+   "ou": "ui/index.html:674",
    "texte": "Tutorial (5 minutos: o seu engenheiro mostra tudo o que sabe fazer)"
   },
   {
    "fr": "Depuis le début",
    "en": "From the start",
-   "ou": "ui/index.html:669",
+   "ou": "ui/index.html:674",
    "texte": "Desde o início"
   },
   {
    "fr": "Version installée",
    "en": "Installed version",
-   "ou": "ui/index.html:670",
+   "ou": "ui/index.html:675",
    "texte": "Versão instalada"
   },
   {
    "fr": "Version Microsoft Store : les mises à jour sont installées par le Store.",
    "en": "Microsoft Store version: updates are installed by the Store.",
-   "ou": "ui/index.html:671",
+   "ou": "ui/index.html:676",
    "texte": "Versão Microsoft Store: as atualizações são instaladas pela Store."
   },
   {
    "fr": "Un problème depuis la dernière mise à jour ? Télécharge la version précédente et installe-la par-dessus : tes réglages, records et setups sont gardés.",
    "en": "A problem since the last update? Download the previous version and install it over this one: your settings, records and setups are kept.",
-   "ou": "ui/index.html:672",
+   "ou": "ui/index.html:677",
    "texte": "Um problema desde a última atualização? Baixe a versão anterior e instale por cima: suas configurações, recordes e setups são mantidos."
   },
   {
    "fr": "Toutes les versions",
    "en": "All versions",
-   "ou": "ui/index.html:675",
+   "ou": "ui/index.html:680",
    "texte": "Todas as versões"
   },
   {
    "fr": "Un souci pendant ta séance ? Clique sur le bouton : ton journal est copié, colle-le (Ctrl+V) sur Discord, dans #bugs. Les 20 derniers journaux sont aussi gardés dans Documents\\Apex Radio\\journaux.",
    "en": "A problem during your session? Click the button: your log is copied, then paste it (Ctrl+V) on Discord, in #bugs. The last 20 logs are also kept in Documents\\Apex Radio\\journaux.",
-   "ou": "ui/index.html:677",
+   "ou": "ui/index.html:682",
    "texte": "Algum problema na sua sessão? Clique no botão: seu registro é copiado, cole (Ctrl+V) no Discord, em #bugs. Os 20 últimos registros também ficam em Documents\\Apex Radio\\journaux."
   },
   {
    "fr": "📋 Copier mon journal",
    "en": "📋 Copy my log",
-   "ou": "ui/index.html:679",
+   "ou": "ui/index.html:684",
    "texte": "📋 Copiar meu registro"
   },
   {
    "fr": "Soutenir Apex Radio",
    "en": "Support Apex Radio",
-   "ou": "ui/index.html:683",
+   "ou": "ui/index.html:688",
    "texte": "Apoiar o Apex Radio"
   },
   {
    "fr": "Apex Radio est gratuit et le restera. S'il t'aide, tu peux m'offrir un café ou le soutenir chaque mois.",
    "en": "Apex Radio is free and will stay free. If it helps you, you can buy me a coffee or support it every month.",
-   "ou": "ui/index.html:684",
+   "ou": "ui/index.html:689",
    "texte": "O Apex Radio é gratuito e vai continuar sendo. Se ele te ajuda, você pode me pagar um café ou apoiar todo mês."
   },
   {
    "fr": "☕ M'offrir un café (Ko-fi)",
    "en": "☕ Buy me a coffee (Ko-fi)",
-   "ou": "ui/index.html:686",
+   "ou": "ui/index.html:691",
    "texte": "☕ Me pague um café (Ko-fi)"
   },
   {
    "fr": "Fichier travaillé",
    "en": "Working file",
-   "ou": "ui/index.html:696",
+   "ou": "ui/index.html:701",
    "texte": "Arquivo de trabalho"
   },
   {
    "fr": "QUALIF",
    "en": "QUALI",
-   "ou": "ui/index.html:697",
+   "ou": "ui/index.html:702",
    "texte": "CLASSIF."
   },
   {
    "fr": "COURSE",
    "en": "RACE",
-   "ou": "ui/index.html:697",
+   "ou": "ui/index.html:702",
    "texte": "CORRIDA"
   },
   {
    "fr": "📁 Choisir le dossier de LMU",
    "en": "📁 Choose the LMU folder",
-   "ou": "ui/index.html:700",
+   "ou": "ui/index.html:705",
    "texte": "📁 Escolher a pasta do LMU"
   },
   {
    "fr": "LMU est installé ailleurs ? Choisis le dossier du jeu (Le Mans Ultimate), Apex trouve les setups dedans.",
    "en": "LMU is installed elsewhere? Pick the game folder (Le Mans Ultimate), Apex finds the setups inside.",
-   "ou": "ui/index.html:703",
+   "ou": "ui/index.html:708",
    "texte": "O LMU está instalado em outro lugar? Escolha a pasta do jogo (Le Mans Ultimate), o Apex encontra os setups lá dentro."
   },
   {
    "fr": "1 · Le setup AC EVO que tu utilises",
    "en": "1 · The AC EVO setup you're using",
-   "ou": "ui/index.html:707",
+   "ou": "ui/index.html:712",
    "texte": "1 · O setup do AC EVO que você usa"
   },
   {
    "fr": "C'EST CE SETUP QUI EST CHARGÉ DANS LE JEU",
    "en": "THIS IS THE SETUP LOADED IN THE GAME",
-   "ou": "ui/index.html:710",
+   "ou": "ui/index.html:715",
    "texte": "ESTE É O SETUP CARREGADO NO JOGO"
   },
   {
    "fr": "2 · Réglages proposés",
    "en": "2 · Suggested changes",
-   "ou": "ui/index.html:715",
+   "ou": "ui/index.html:720",
    "texte": "2 · Mudanças sugeridas"
   },
   {
    "fr": "CRÉER LE FICHIER APEX",
    "en": "CREATE THE APEX FILE",
-   "ou": "ui/index.html:718",
+   "ou": "ui/index.html:723",
    "texte": "CRIAR O ARQUIVO APEX"
   },
   {
    "fr": "Apex ne touche jamais à ton setup : il écrit une copie « APEX … » à côté. AC EVO ne donne pas les limites de chaque réglage : vérifie les valeurs dans le garage.",
    "en": "Apex never changes your setup: it writes a copy « APEX … » next to it. AC EVO doesn't give each setting's limits: check the values in the garage.",
-   "ou": "ui/index.html:720",
+   "ou": "ui/index.html:725",
    "texte": "O Apex nunca mexe no seu setup: ele grava uma cópia «APEX …» ao lado. O AC EVO não informa os limites de cada ajuste: confira os valores na garagem."
   },
   {
    "fr": "3 · Ton setup, lu par Apex",
    "en": "3 · Your setup, as Apex reads it",
-   "ou": "ui/index.html:723",
+   "ou": "ui/index.html:728",
    "texte": "3 · Seu setup, lido pelo Apex"
   },
   {
    "fr": "1 · Le setup que tu utilises",
    "en": "1 · The setup you're using",
-   "ou": "ui/index.html:728",
+   "ou": "ui/index.html:733",
    "texte": "1 · O setup que você usa"
   },
   {
    "fr": "APPLIQUER DANS LE FICHIER APEX",
    "en": "APPLY TO THE APEX FILE",
-   "ou": "ui/index.html:739",
+   "ou": "ui/index.html:744",
    "texte": "APLICAR AO ARQUIVO APEX"
   },
   {
    "fr": "ou dans un autre fichier :",
    "en": "or in another file:",
-   "ou": "ui/index.html:741",
+   "ou": "ui/index.html:746",
    "texte": "ou em outro arquivo:"
   },
   {
    "fr": "Enregistrer dans ce fichier",
    "en": "Save to this file",
-   "ou": "ui/index.html:743",
+   "ou": "ui/index.html:748",
    "texte": "Salvar neste arquivo"
   },
   {
    "fr": "Conseils mis de côté",
    "en": "Suggestions set aside",
-   "ou": "ui/index.html:748",
+   "ou": "ui/index.html:753",
    "texte": "Conselhos guardados"
   },
   {
    "fr": "Ce qu'Apex t'a conseillé et que tu n'as pas appliqué. Coche ceux que tu veux essayer.",
    "en": "What Apex suggested and you didn't apply. Tick the ones you want to try.",
-   "ou": "ui/index.html:749",
+   "ou": "ui/index.html:754",
    "texte": "O que o Apex te aconselhou e você não aplicou. Marque os que quer testar."
   },
   {
    "fr": "Appliquer dans le fichier APEX",
    "en": "Apply to the APEX file",
-   "ou": "ui/index.html:752",
+   "ou": "ui/index.html:757",
    "texte": "Aplicar no arquivo APEX"
   },
   {
    "fr": "Dans l'autre fichier",
    "en": "Into the other file",
-   "ou": "ui/index.html:753",
+   "ou": "ui/index.html:758",
    "texte": "No outro arquivo"
   },
   {
    "fr": "Les oublier",
    "en": "Forget them",
-   "ou": "ui/index.html:754",
+   "ou": "ui/index.html:759",
    "texte": "Esquecer esses"
   },
   {
    "fr": "3 · Historique sur ce circuit",
    "en": "3 · History on this track",
-   "ou": "ui/index.html:759",
+   "ou": "ui/index.html:764",
    "texte": "3 · Histórico nesta pista"
   },
   {
    "fr": "4 · Partager ce setup",
    "en": "4 · Share this setup",
-   "ou": "ui/index.html:763",
+   "ou": "ui/index.html:768",
    "texte": "4 · Compartilhar este setup"
   },
   {
    "fr": "📤 PARTAGER SUR DISCORD",
    "en": "📤 SHARE ON DISCORD",
-   "ou": "ui/index.html:765",
+   "ou": "ui/index.html:770",
    "texte": "📤 COMPARTILHAR NO DISCORD"
   },
   {
    "fr": "🚀 Envoyer à mon équipe",
    "en": "🚀 Send to my team",
-   "ou": "ui/index.html:766",
+   "ou": "ui/index.html:771",
    "texte": "🚀 Enviar para minha equipe"
   },
   {
    "fr": "Titre (ex. : course stable)",
    "en": "Title (e.g. stable race setup)",
-   "ou": "ui/index.html:768",
+   "ou": "ui/index.html:773",
    "texte": "Título (ex.: corrida estável)"
   },
   {
    "fr": "Titre du setup",
    "en": "Setup title",
-   "ou": "ui/index.html:768",
+   "ou": "ui/index.html:773",
    "texte": "Título do setup"
   },
   {
    "fr": "🌐 Partager sur le site",
    "en": "🌐 Share on the website",
-   "ou": "ui/index.html:769",
+   "ou": "ui/index.html:774",
    "texte": "🌐 Compartilhar no site"
   },
   {
    "fr": "EN ATTENTE",
    "en": "WAITING",
-   "ou": "ui/index.html:860",
+   "ou": "ui/index.html:865",
    "texte": "AGUARDANDO"
   },
   {
    "fr": "Jeu détecté, monte dans ta voiture.",
    "en": "Game detected, get in your car.",
-   "ou": "ui/index.html:860",
+   "ou": "ui/index.html:865",
    "texte": "Jogo detectado, entre no seu carro."
   },
   {
    "fr": "Lance ton jeu et monte dans ta voiture.",
    "en": "Start your game and get in your car.",
-   "ou": "ui/index.html:860",
+   "ou": "ui/index.html:865",
    "texte": "Abra seu jogo e entre no carro."
   },
   {
    "fr": "DRAPEAU JAUNE",
    "en": "FULL COURSE YELLOW",
-   "ou": "ui/index.html:861",
+   "ou": "ui/index.html:866",
    "texte": "FULL COURSE YELLOW"
   },
   {
    "fr": "Drapeau jaune, ralentis.",
    "en": "Yellow flag, slow down.",
-   "ou": "ui/index.html:861",
+   "ou": "ui/index.html:866",
    "texte": "Bandeira amarela, reduza."
   },
   {
    "fr": "Rentre ce tour.",
    "en": "Pit this lap.",
-   "ou": "ui/index.html:862",
+   "ou": "ui/index.html:867",
    "texte": "Box nesta volta."
   },
   {
    "fr": "BOX DANS {0}",
    "en": "BOX IN {0}",
-   "ou": "ui/index.html:863",
+   "ou": "ui/index.html:868",
    "texte": "BOX EM {0}"
   },
   {
    "fr": "Arrêt à la fin du tour {0}.",
    "en": "Stop at the end of lap {0}.",
-   "ou": "ui/index.html:863",
+   "ou": "ui/index.html:868",
    "texte": "Parada no fim da volta {0}."
   },
   {
    "fr": "DAMIER",
    "en": "CHEQUERED",
-   "ou": "ui/index.html:864",
+   "ou": "ui/index.html:869",
    "texte": "BANDEIRA QUADRICULADA"
   },
   {
    "fr": "Course terminée.",
    "en": "Race over.",
-   "ou": "ui/index.html:864",
+   "ou": "ui/index.html:869",
    "texte": "Corrida encerrada."
   },
   {
    "fr": "EN PISTE",
    "en": "ON TRACK",
-   "ou": "ui/index.html:865",
+   "ou": "ui/index.html:870",
    "texte": "NA PISTA"
   },
   {
    "fr": "RAS, on roule.",
    "en": "All good, keep going.",
-   "ou": "ui/index.html:865",
+   "ou": "ui/index.html:870",
    "texte": "Tudo certo, continue."
   },
   {
    "fr": "DÉMO",
    "en": "DEMO",
-   "ou": "ui/index.html:872",
+   "ou": "ui/index.html:877",
    "texte": "DEMO"
   },
   {
    "fr": "Lancer",
    "en": "Launch",
-   "ou": "ui/index.html:879",
+   "ou": "ui/index.html:884",
    "texte": "Abrir"
   },
   {
    "fr": "LANCER",
    "en": "LAUNCH",
-   "ou": "ui/index.html:883",
+   "ou": "ui/index.html:888",
    "texte": "ABRIR"
   },
   {
    "fr": "connecté",
    "en": "connected",
-   "ou": "ui/index.html:885",
+   "ou": "ui/index.html:890",
    "texte": "conectado"
   },
   {
    "fr": "Jeu détecté",
    "en": "Game detected",
-   "ou": "ui/index.html:885",
+   "ou": "ui/index.html:890",
    "texte": "Jogo detectado"
   },
   {
    "fr": "En attente du jeu",
    "en": "Waiting for the game",
-   "ou": "ui/index.html:885",
+   "ou": "ui/index.html:890",
    "texte": "Aguardando o jogo"
   },
   {
    "fr": "femme",
    "en": "female",
-   "ou": "ui/index.html:897",
+   "ou": "ui/index.html:902",
    "texte": "feminina"
   },
   {
    "fr": "homme",
    "en": "male",
-   "ou": "ui/index.html:897",
+   "ou": "ui/index.html:902",
    "texte": "masculina"
   },
   {
    "fr": "Pack de voix (léger accent anglais)",
    "en": "Voice pack (slight English accent)",
-   "ou": "ui/index.html:903",
+   "ou": "ui/index.html:908",
    "texte": "Pacote de vozes (leve sotaque inglês)"
   },
   {
    "fr": "Affichage téléphone : {0} (même Wi-Fi que le PC)",
    "en": "Phone view: {0} (same Wi-Fi as the PC)",
-   "ou": "ui/index.html:919",
+   "ou": "ui/index.html:924",
    "texte": "Visão no celular: {0} (mesmo Wi-Fi do PC)"
   },
   {
    "fr": "meilleur tour",
    "en": "best lap",
-   "ou": "ui/index.html:924",
+   "ou": "ui/index.html:929",
    "texte": "melhor volta"
   },
   {
    "fr": "En attente : confirme sur la page qui vient de s'ouvrir.",
    "en": "Waiting: confirm on the page that just opened.",
-   "ou": "ui/index.html:928",
+   "ou": "ui/index.html:933",
    "texte": "Aguardando: confirme na página que acabou de abrir."
   },
   {
    "fr": "Relié au compte {0}.",
    "en": "Linked to the {0} account.",
-   "ou": "ui/index.html:929",
+   "ou": "ui/index.html:934",
    "texte": "Vinculado à conta {0}."
   },
   {
    "fr": "Pas encore relié.",
    "en": "Not linked yet.",
-   "ou": "ui/index.html:929",
+   "ou": "ui/index.html:934",
    "texte": "Ainda não vinculado."
   },
   {
    "fr": "Chronos envoyés au classement : {0}.",
    "en": "Lap times sent to the leaderboard: {0}.",
-   "ou": "ui/index.html:938",
+   "ou": "ui/index.html:943",
    "texte": "Tempos enviados para a classificação: {0}."
   },
   {
    "fr": "Trophées sur le site : {0} / 54{1}.",
    "en": "Trophies on the website: {0} / 54{1}.",
-   "ou": "ui/index.html:939",
+   "ou": "ui/index.html:944",
    "texte": "Troféus no site: {0} / 54{1}."
   },
   {
    "fr": "✓ Webhook enregistré (colle un autre lien pour le changer)",
    "en": "✓ Webhook saved (paste another link to change it)",
-   "ou": "ui/index.html:940",
+   "ou": "ui/index.html:945",
    "texte": "✓ Webhook salvo (cole outro link para trocar)"
   },
   {
    "fr": "↩ Revenir à la {0}",
    "en": "↩ Go back to {0}",
-   "ou": "ui/index.html:947",
+   "ou": "ui/index.html:952",
    "texte": "↩ Voltar para {0}"
   },
   {
    "fr": "Nouvelle version {0} téléchargée, prête à installer (tu as la {1})",
    "en": "New version {0} downloaded, ready to install (you have {1})",
-   "ou": "ui/index.html:956",
+   "ou": "ui/index.html:961",
    "texte": "Nova versão {0} baixada, pronta para instalar (você tem a {1})"
   },
   {
    "fr": "Nouvelle version {0} : téléchargement… {1} %",
    "en": "New version {0}: downloading… {1}%",
-   "ou": "ui/index.html:958",
+   "ou": "ui/index.html:963",
    "texte": "Nova versão {0}: baixando… {1} %"
   },
   {
    "fr": "Nouvelle version {0} disponible (tu as la {1})",
    "en": "New version {0} available (you have {1})",
-   "ou": "ui/index.html:960",
+   "ou": "ui/index.html:965",
    "texte": "Nova versão {0} disponível (você tem a {1})"
   },
   {
    "fr": "INSTALLER",
    "en": "INSTALL",
-   "ou": "ui/index.html:963",
+   "ou": "ui/index.html:968",
    "texte": "INSTALAR"
   },
   {
    "fr": "TÉLÉCHARGER",
    "en": "DOWNLOAD",
-   "ou": "ui/index.html:966",
+   "ou": "ui/index.html:971",
    "texte": "BAIXAR"
   },
   {
    "fr": "Apex s'est fermé tout seul la dernière fois (vers {0}). Envoie le journal sur Discord (#bugs) pour qu'on corrige.",
    "en": "Apex closed by itself last time (around {0}). Send the log on Discord (#bugs) so we can fix it.",
-   "ou": "ui/index.html:972",
+   "ou": "ui/index.html:977",
    "texte": "O Apex fechou sozinho da última vez (por volta das {0}). Envie o registro no Discord (#bugs) para a gente corrigir."
   },
   {
    "fr": "📋 COPIER LE JOURNAL",
    "en": "📋 COPY THE LOG",
-   "ou": "ui/index.html:973",
+   "ou": "ui/index.html:978",
    "texte": "📋 COPIAR O REGISTRO"
   },
   {
    "fr": "PÉNALITÉ À PURGER",
    "en": "PENALTY TO SERVE",
-   "ou": "ui/index.html:977",
+   "ou": "ui/index.html:982",
    "texte": "PUNIÇÃO A CUMPRIR"
   },
   {
    "fr": "TOUR",
    "en": "LAP",
-   "ou": "ui/index.html:977",
+   "ou": "ui/index.html:982",
    "texte": "VOLTA"
   },
   {
    "fr": "TOI",
    "en": "YOU",
-   "ou": "ui/index.html:987",
+   "ou": "ui/index.html:992",
    "texte": "VOCÊ"
   },
   {
    "fr": "INGÉ",
    "en": "ENGINEER",
-   "ou": "ui/index.html:987",
+   "ou": "ui/index.html:992",
    "texte": "ENGENHEIRO"
   },
   {
    "fr": "PRÊT",
    "en": "READY",
-   "ou": "ui/index.html:992",
+   "ou": "ui/index.html:997",
    "texte": "PRONTO"
   },
   {
    "fr": "● J'ÉCOUTE…",
    "en": "● LISTENING…",
-   "ou": "ui/index.html:992",
+   "ou": "ui/index.html:997",
    "texte": "● OUVINDO…"
   },
   {
    "fr": "JE RÉFLÉCHIS…",
    "en": "THINKING…",
-   "ou": "ui/index.html:992",
+   "ou": "ui/index.html:997",
    "texte": "PENSANDO…"
   },
   {
    "fr": "APPUIE SUR LE BOUTON VOULU…",
    "en": "PRESS THE BUTTON YOU WANT…",
-   "ou": "ui/index.html:993",
+   "ou": "ui/index.html:998",
    "texte": "APERTE O BOTÃO QUE QUISER…"
   },
   {
    "fr": "PROBLÈME",
    "en": "PROBLEM",
-   "ou": "ui/index.html:993",
+   "ou": "ui/index.html:998",
    "texte": "PROBLEMA"
   },
   {
    "fr": "DÉMARRAGE…",
    "en": "STARTING…",
-   "ou": "ui/index.html:993",
-   "texte": "INICIANDO…"
-  },
-  {
-   "fr": "J'ÉCOUTE…",
-   "en": "LISTENING…",
    "ou": "ui/index.html:998",
-   "texte": "OUVINDO…"
+   "texte": "INICIANDO…"
   },
   {
    "fr": "Pneus · freins",

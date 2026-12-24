@@ -65,6 +65,7 @@ from alerts import (
     PitLane,
 )
 import debrief
+import discordrpc
 from pitmenu import PitCrew
 from radio import save_config
 from radio import Radio
@@ -319,6 +320,7 @@ def loop(state: State, demo: bool) -> None:
     tone = state.radio.cfg.get("tone", "radio")
     state.radio.cfg["tone"] = phrases.ALIASES.get(tone, tone)  # « detente » (avant le 24/12) -> « chaleureux »
     phrases.set_tone(state.radio.cfg["tone"])
+    discordrpc.PRESENCE.set_on(bool(state.radio.cfg.get("discord_status")))  # statut Discord : coupé par défaut
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()
@@ -610,6 +612,10 @@ def loop(state: State, demo: bool) -> None:
         try:
             snap = source.read()
             pitwall.feed(snap)
+            try:  # statut Discord (coupé par défaut) : jeu, circuit, séance, place
+                discordrpc.PRESENCE.update(snap, GAME_NAMES.get(getattr(snap, "game", "lmu"), ""))
+            except Exception:
+                pass
             damage.update(snap, say)
             plan = eng.update(snap)
             relay.update(snap, plan, say)
@@ -738,6 +744,11 @@ def loop(state: State, demo: bool) -> None:
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),
                 "tone": state.radio.cfg.get("tone", "radio"),
+                "discord": {
+                    "ready": bool(discordrpc.APP_ID),
+                    "on": bool(state.radio.cfg.get("discord_status")),
+                    "status": discordrpc.PRESENCE.status,
+                },
                 "driver_name": state.radio.cfg.get("driver_name", ""),
                 "ptt_mode": state.radio.cfg.get("ptt_mode", "hold"),
                 "lmu_mode": state.radio.cfg.get("lmu_mode", "ask"),
@@ -1283,6 +1294,12 @@ def make_handler(state: State):
                     state.radio.cfg["encourage"] = lv
                     save_config(state.radio.cfg)
                     set_encourage(lv)
+            elif self.path == "/api/discord":
+                n = int(self.headers.get("Content-Length") or 0)
+                on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                state.radio.cfg["discord_status"] = on
+                save_config(state.radio.cfg)
+                discordrpc.PRESENCE.set_on(on)
             elif self.path == "/api/tone":
                 n = int(self.headers.get("Content-Length") or 0)
                 tn = json.loads(self.rfile.read(n) or b"{}").get("tone", "radio")

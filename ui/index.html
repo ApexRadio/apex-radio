@@ -649,6 +649,11 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Your 🏆 trophies show on your account and next to your name on the leaderboard. On the Apex Radio Discord, your role follows them: click the server name → « Linked Roles ».">Tes 🏆 trophées s'affichent dans ton compte et à côté de ton pseudo au classement. Sur le Discord Apex Radio, ton rôle les suit : clique sur le nom du serveur → « Rôles liés ».</div>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;align-items:center"><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="Open the website">Ouvrir le site</a><span id="sitemsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
+    <section class="setsec" id="dsec" hidden><h2>🎮 <span data-en="Discord status">Statut Discord</span></h2>
+      <div class="setrow"><label for="dstat" data-en="Show my race on my Discord profile">Afficher ma course sur mon profil Discord</label><div class="setctl"><input type="checkbox" id="dstat"></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Your friends see « Apex Radio », the game, the track, the session and your place, with a link to the website and to the Discord. Discord must be open on this PC.">Tes amis voient « Apex Radio », le jeu, le circuit, la séance et ta place, avec un lien vers le site et vers le Discord. Discord doit être ouvert sur ce PC.</div>
+      <div id="dmsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></div>
+    </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="setrow"><span data-en="Pit menu (LMU)">Menu des stands (LMU)</span><div class="setctl"><select id="pitmode" aria-label="Menu des stands" style="max-width:none;border:0;padding:2px 4px"><option value="auto" data-en="Auto">Auto</option><option value="demande" data-en="On request">À la demande</option><option value="off" data-en="Off">Off</option></select></div></div>
@@ -1008,6 +1013,12 @@ function render(d) {
   if (d.annonces) paintAnnonces(d.annonces);
   if (typeof paintTalk === "function") { paintTalk(); paintCoach(); }
   if (d.tone && document.activeElement !== $("tone")) $("tone").value = d.tone;
+  if (d.discord) {
+    $("dsec").hidden = !d.discord.ready;
+    if (document.activeElement !== $("dstat")) $("dstat").checked = !!d.discord.on;
+    $("dmsg").textContent = !d.discord.on ? "" : d.discord.status === "ok" ? T("Relié à Discord.", "Connected to Discord.")
+      : d.discord.status === "closed" ? T("Discord n'est pas ouvert sur ce PC : j'essaie toutes les minutes.", "Discord isn't open on this PC: I try every minute.") : "";
+  }
   if (d.driver_name !== undefined && document.activeElement !== $("drvname")) $("drvname").value = d.driver_name;
   if (d.ptt_mode && document.activeElement !== $("pttmode")) $("pttmode").value = d.ptt_mode;
   if (d.lmu_mode && document.activeElement !== $("lmumode")) $("lmumode").value = d.lmu_mode;
@@ -1301,6 +1312,7 @@ $("lmumode").onchange = e => fetch("/api/lmu/mode", { method: "POST", body: JSON
 $("pttmode").onchange = e => fetch("/api/pttmode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 $("tone").innerHTML = [["sobre", "Sobre (juste l'info)", "Plain (just the info)"], ["radio", "Pro (radio d'équipe)", "Pro (team radio)"],
   ["chaleureux", "Chaleureux", "Warm"], ["taquin", "Taquin", "Cheeky"]].map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
+$("dstat").onchange = e => fetch("/api/discord", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
 $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.stringify({ tone: e.target.value }) });
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });
 $("pitmode").onchange = e => fetch("/api/pit/mode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });

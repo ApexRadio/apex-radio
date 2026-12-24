@@ -850,19 +850,50 @@ def demo_track(f: float) -> tuple[float, float]:
     return x, z
 
 
+# Course de démo (24/12) : un vrai plateau, inventé. Pour chaque voiture : nom, catégorie, avance au départ sur toi (s),
+# temps au tour (s), tours où elle s'arrête au stand, temps perdu par l'arrêt (s). Weber (juste devant, un peu plus lent)
+# et Dupont (juste derrière, un peu plus rapide) se battent avec toi ; Tanaka et Novak font deux arrêts, les autres un.
+# Les LMGT3, plus lentes, sont devant toi sur la piste mais un tour derrière au classement : tu les rattrapes une à une.
+DEMO_FIELD = [
+    ["M. Rossi", "Hypercar", 9.0, 97.7, [21], 34.0],
+    ["K. Tanaka", "Hypercar", 6.0, 97.9, [9, 18], 32.0],
+    ["S. Weber", "Hypercar", 2.6, 98.6, [20], 34.0],
+    ["J. Dupont", "Hypercar", -1.6, 98.0, [19], 33.0],
+    ["A. García", "Hypercar", -5.0, 98.3, [21], 34.0],
+    ["T. Novak", "Hypercar", -9.0, 98.6, [10, 20], 33.0],
+    ["E. Moreau", "Hypercar", -14.0, 98.9, [22], 35.0],
+    ["R. Silva", "Hypercar", -18.0, 99.2, [20], 34.0],
+    ["L. Bianchi", "LMGT3", 20.0, 110.4, [12], 38.0],
+    ["P. Jansen", "LMGT3", 29.0, 110.9, [11], 39.0],
+    ["C. Evans", "LMGT3", 38.0, 111.3, [12], 38.0],
+    ["H. Sato", "LMGT3", 47.0, 111.6, [11], 38.0],
+    ["F. Keller", "LMGT3", 56.0, 110.7, [13], 40.0],
+    ["N. Petit", "LMGT3", 65.0, 112.0, [12], 39.0],
+    ["D. Costa", "LMGT3", 74.0, 111.1, [13], 38.0],
+]
+DEMO_SPLIT = [0.326, 0.392, 0.282]  # part de chaque secteur dans le tour du circuit de démo
+DEMO_CORNERS = [[0.172, 0.25], [0.466, 0.512], [0.757, 0.826]]  # virages du tracé de démo (là où il tourne fort)
+DEMO_COSTLY = 2  # le virage qui ne passe pas pareil à chaque tour (« où je perds du temps ? »)
+
+
 class DemoSource:
     """Course simulée (accélérée x10) pour tester l'appli sans lancer le jeu.
 
-    Hypercar, 45 minutes, réservoir 90 L, énergie virtuelle ~22 tours,
-    la pluie arrive vers la mi-course. La voiture rentre au stand quand
-    l'ingénieur annonce "box".
+    Hypercar, 45 minutes, réservoir 90 L, énergie virtuelle ~22 tours, la pluie arrive vers la mi-course. La voiture
+    rentre au stand quand l'ingénieur annonce "box". 24/12 : un vrai plateau (DEMO_FIELD) pour montrer les nouveautés :
+    les autres s'arrêtent vraiment (stratégie des rivaux, « où je ressors »), Weber (noté propre) qu'on rattrape,
+    Keller en LMGT3 (noté dangereux) qu'on prend un tour, un virage qui ne passe pas pareil à chaque tour (virages qui
+    coûtent) ; ton arrêt au stand coûte enfin du temps, comme dans le jeu.
     """
 
     SPEED = 10.0  # 1 seconde réelle = 10 secondes de course
     LAP = 98.0  # temps au tour de base (s)
+    PIT = 34.0  # s perdues par ton arrêt
+    NOTED = {"dangereux": ["F. Keller"], "propre": ["S. Weber"]}  # pilotes déjà notés dans la démo (pilotes.py)
 
     def __init__(self) -> None:
-        self.t0 = time.monotonic()
+        self.clock = time.monotonic  # les tests le remplacent pour faire avancer la course
+        self.t0 = self.clock()
         self.race_len = 45 * 60
         self.fuel = 90.0
         self.energy = 1.0
@@ -870,27 +901,53 @@ class DemoSource:
         self.wet_tyres = False
         self.laps = 0
         self.lap_start = 0.0
-        self.lap_time = self._lap_time()
+        self.pause = 0.0  # temps passé arrêté au stand pendant ce tour
+        self.lap_time = self._lap_time()  # temps à rouler pour boucler ce tour (sans l'arrêt)
         self.last_lap = None
         self.best_lap = None
+        self.pit_t0 = 0.0
         self.pit_until = None
         self.pit_requested = False
         self.stops = 0
-        self.pos = 4
-        self.gap_ahead = 3.4
         self.last_et = 0.0
         self.pending_fuel = 0.0
         self.pending_energy = 1.0
         self.pending_tyres = True
         self.my_sec = None
-        self.rivals = {"ahead": ["M. Rossi", [31.9, 38.6, 27.4], None], "behind": ["J. Dupont", [32.4, 38.1, 27.9], None]}
         self.invalid = False
-        # autres voitures : (catégorie, avance en tour, vitesse relative)
-        self.others = [("Hypercar", 0.04 * k + random.uniform(0, 0.02), random.uniform(0.98, 1.02)) for k in range(1, 9)]
-        self.others += [("LMGT3", 0.07 * k + 0.3, random.uniform(0.86, 0.9)) for k in range(1, 8)]
+        self.field = []
+        for i, (name, cls, ahead, lap, stops, loss) in enumerate(DEMO_FIELD):
+            self.field.append(
+                {
+                    "name": name,
+                    "cls": cls,
+                    "lap": lap,
+                    "stops_at": list(stops),
+                    "loss": loss,
+                    # tours parcourus (négatif : derrière la ligne au départ ; LMGT3 : un tour de moins)
+                    "prog": ahead / self.LAP - (0 if cls == "Hypercar" else 1),
+                    "pit_left": 0.0,
+                    "stops": 0,
+                    "last": None,
+                    "best": None,
+                    "sec": None,
+                    "t_line": 0.0,
+                    "noise": 0.0,
+                    "id": 100 + i,
+                    "car": f"{cls} #{i + 2}",
+                }
+            )
+
+    def _et(self) -> float:
+        return (self.clock() - self.t0) * self.SPEED
 
     def _lap_time(self) -> float:
         return self.LAP + random.uniform(-0.6, 0.9)
+
+    def _run(self, et: float) -> float:
+        """Temps passé à rouler dans ce tour (l'arrêt au stand ne compte pas)."""
+        stop = (min(et, self.pit_until) - self.pit_t0) if self.pit_until is not None else 0.0
+        return max(0.0, et - self.lap_start - self.pause - stop)
 
     def _rain(self, et: float) -> float:
         # pluie entre 40 % et 75 % de la course
@@ -914,8 +971,8 @@ class DemoSource:
 
     def spot_sample(self) -> dict | None:
         """Démo : une voiture vient se mettre à côté de toi de temps en temps (gauche puis droite)."""
-        et = (time.monotonic() - self.t0) * self.SPEED
-        f = ((et - self.lap_start) / self.lap_time) % 1
+        et = self._et()
+        f = (self._run(et) / self.lap_time) % 1
         x, z = demo_track(f)
         x2, z2 = demo_track(f + 0.001)
         n = math.hypot(x2 - x, z2 - z) or 1
@@ -932,8 +989,8 @@ class DemoSource:
         return {"me": (x, z), "others": others, "t": et}
 
     def fast_sample(self) -> dict | None:
-        et = (time.monotonic() - self.t0) * self.SPEED
-        if self.pit_until is not None:
+        et = self._et()
+        if self.pit_until is not None and et < self.pit_until:
             return {
                 "lap": self.laps,
                 "f": 0.0,
@@ -954,7 +1011,7 @@ class DemoSource:
                 "farb": 4,
                 "rarb": 3,
             }
-        f = min(0.999, (et - self.lap_start) / self.lap_time)
+        f = min(0.999, self._run(et) / self.lap_time)
         # courbure du tracé de démo -> virages
         x0, z0 = demo_track(f - 0.003)
         x1, z1 = demo_track(f)
@@ -965,6 +1022,10 @@ class DemoSource:
         curv = abs(dh) / ds
         cornering = curv > 1 / 300
         speed = 45 if cornering else 75
+        if cornering:  # chaque virage passe un peu différemment à chaque tour ; DEMO_COSTLY beaucoup plus
+            k = next((i for i, (a, b) in enumerate(DEMO_CORNERS) if a <= f <= b), None)
+            if k is not None:
+                speed *= 1 - random.Random(self.laps * 10 + k).uniform(0, 0.12 if k == DEMO_COSTLY else 0.02)
         lat = min(25, speed * speed * curv) if cornering else 0.5
         thr, brk = (0.15, 0.0) if cornering else (1.0, 0.0)
         a = [0.07 + random.uniform(-0.01, 0.01) for _ in range(4)] if cornering else [0.01] * 4
@@ -1003,40 +1064,71 @@ class DemoSource:
             "rarb": 3,
         }
 
+    def _move(self, r: dict, et: float, dt: float, rain: float) -> None:
+        """Fait rouler une autre voiture pendant dt secondes : passages de la ligne (tour, secteurs), arrêts au stand."""
+        while dt > 1e-9:
+            if r["pit_left"] > 0:
+                used = min(dt, r["pit_left"])
+                r["pit_left"] -= used
+                dt -= used
+                continue
+            lap_eff = r["lap"] * (1.0 + 0.04 * rain) + r["noise"]
+            k = math.floor(r["prog"]) + 1  # prochaine ligne
+            need = (k - r["prog"]) * lap_eff
+            if need > dt:
+                r["prog"] += dt / lap_eff
+                return
+            r["prog"], dt = float(k), dt - need
+            t_line = et - dt
+            if k >= 1:
+                last = t_line - r["t_line"]
+                r["last"] = round(last, 3)
+                if k >= 2 and not r.get("out"):  # pas le 1er tour (départ lancé), pas le tour de l'arrêt
+                    r["best"] = min(r["best"] or 9e9, r["last"])
+                rr = random.Random(f"{r['name']}|{k}")
+                raw = [last * b + rr.uniform(-0.25, 0.25) for b in DEMO_SPLIT]
+                r["sec"] = [round(x * last / sum(raw), 3) for x in raw]
+            r["t_line"], r["out"] = t_line, False
+            r["noise"] = random.Random(f"{r['name']}#{k}").uniform(-0.3, 0.4)
+            if r["stops_at"] and k >= r["stops_at"][0]:  # il rentre au stand en passant la ligne
+                r["stops_at"].pop(0)
+                r["stops"] += 1
+                r["pit_left"], r["out"] = r["loss"], True
+
     def read(self) -> Snapshot:
-        et = (time.monotonic() - self.t0) * self.SPEED
-        dt = et - self.last_et
+        et = self._et()
+        dt = max(0.0, et - self.last_et)
         self.last_et = et
         rain = self._rain(et)
 
-        if self.pit_until is not None:
-            if et >= self.pit_until:
-                self.pit_until = None
-        else:
+        if self.pit_until is not None and et >= self.pit_until:
+            self.pause += self.pit_until - self.pit_t0
+            self.pit_until = None
+        if self.pit_until is None:
             frac_dt = dt / self.lap_time
             wet_penalty = 1.0 + (0.6 * rain if not self.wet_tyres else 0.15 * (0.4 - rain))
             self.fuel -= 3.6 * frac_dt
             self.energy -= 0.045 * frac_dt
             for i in range(4):
                 self.wear[i] -= (0.022 if i < 2 else 0.018) * frac_dt * wet_penalty
-            self.gap_ahead = max(0.3, self.gap_ahead + random.uniform(-0.05, 0.04))
+        for r in self.field:
+            self._move(r, et, dt, rain)
 
-        lap_frac = (et - self.lap_start) / self.lap_time
+        lap_frac = self._run(et) / self.lap_time
         if lap_frac >= 1.0 and self.pit_until is None:
             self.laps += 1
-            self.last_lap = self.lap_time
-            base = [0.326, 0.392, 0.282]
+            end = self.lap_start + self.pause + self.lap_time  # l'instant exact du passage de la ligne
+            self.last_lap = round(end - self.lap_start, 3)  # le vrai temps du tour, arrêt au stand compris
             jit = [random.uniform(-0.25, 0.25) for _ in range(3)]
-            raw = [self.lap_time * b + j for b, j in zip(base, jit)]
-            k = self.lap_time / sum(raw)
+            raw = [self.last_lap * b + j for b, j in zip(DEMO_SPLIT, jit)]
+            k = self.last_lap / sum(raw)
             self.my_sec = [r * k for r in raw]
-            for r in self.rivals.values():
-                r[2] = [x + random.uniform(-0.3, 0.3) for x in r[1]]
             self.invalid = random.random() < 0.1
-            self.best_lap = min(self.best_lap or 999, self.lap_time)
-            self.lap_start = et
+            if not self.pause:  # le tour de ton arrêt ne compte pas pour le meilleur tour
+                self.best_lap = min(self.best_lap or 999, self.last_lap)
+            self.lap_start, self.pause = end, 0.0
             self.lap_time = self._lap_time() * (1 + 0.08 * rain * (0 if self.wet_tyres else 1))
-            lap_frac = 0.0
+            lap_frac = self._run(et) / self.lap_time
             if self.pit_requested:
                 self.pit_requested = False
                 self.stops += 1
@@ -1045,10 +1137,8 @@ class DemoSource:
                 if self.pending_tyres:
                     self.wear = [1.0] * 4
                     self.wet_tyres = rain > 0.25
-                self.pit_until = et + 34
-                self.pos = min(12, self.pos + 2)
-            elif random.random() < 0.15 and self.pos > 1:
-                self.pos -= 1
+                self.pit_t0, self.pit_until = end, end + self.PIT
+                lap_frac = 0.0
 
         s = Snapshot(connected=True, on_track=True)
         s.track, s.car, s.car_class = "Circuit de démo", "Hypercar démo", "Hypercar"
@@ -1059,9 +1149,6 @@ class DemoSource:
         s.laps_done = self.laps
         s.lap_frac = min(1.0, lap_frac)
         s.last_lap, s.best_lap = self.last_lap, self.best_lap
-        s.position = s.class_position = self.pos
-        s.num_cars = 18
-        s.gap_ahead, s.gap_behind = self.gap_ahead, 2.1
         s.fuel, s.fuel_capacity = max(0.0, self.fuel), 90.0
         s.energy = max(0.0, self.energy)
         s.tyre_wear = [max(0.0, w) for w in self.wear]
@@ -1080,92 +1167,106 @@ class DemoSource:
         s.wetness = min(1.0, rain * 1.2)
         s.air_temp, s.track_temp = 21.0 - 4 * rain, 31.0 - 10 * rain
         s.sectors = self.my_sec
-        my_total = self.laps + (0.0 if self.pit_until is not None else min(1.0, lap_frac))
+        my_total = self.laps + min(1.0, lap_frac)
         mx, mz = demo_track(my_total % 1)
-        s.cars = [
-            {
-                "x": mx,
-                "z": mz,
-                "f": my_total % 1,
-                "s": min(2, int((my_total % 1) * 3)),
-                "c": 0,
-                "cls": "Hypercar",
-                "p": self.pos,
-                "me": True,
-                "pits": s.in_pits,
-                "rel": "",
-                "id": 1,
-                "spd": 60,
-                "off": False,
-                "best": self.best_lap,
-                "name": "Toi",
-            }
-        ]
-        hyper = sorted([o for o in self.others if o[0] == "Hypercar"], key=lambda o: -o[1])
-        for i, (cls, off, spd) in enumerate(self.others):
-            tot = (et / self.LAP) * spd + off
-            f = tot % 1
+        me = {
+            "x": mx,
+            "z": mz,
+            "f": my_total % 1,
+            "s": min(2, int((my_total % 1) * 3)),
+            "c": 0,
+            "cls": "Hypercar",
+            "me": True,
+            "pits": s.in_pits,
+            "rel": "",
+            "id": 1,
+            "spd": 15 if s.in_pits else 60,
+            "off": False,
+            "best": self.best_lap,
+            "name": "Toi",
+            "laps": my_total,
+            "stops": self.stops,
+            "last": self.last_lap,
+            "car": "Hypercar #1",
+        }
+        s.cars = [me]
+        for i, r in enumerate(self.field):
+            f = r["prog"] % 1
             x, z = demo_track(f)
-            rel = "ahead" if (cls, off, spd) == hyper[0] else "behind" if (cls, off, spd) == hyper[-1] else ""
             # démo : de temps en temps une voiture part à la faute pendant ~3 s de course
-            off = int(et / 45) % len(self.others) == i and (et % 45) < 12
+            off = int(et / 45) % len(self.field) == i and (et % 45) < 12 and r["pit_left"] <= 0
             s.cars.append(
                 {
                     "x": x,
                     "z": z,
                     "f": f,
                     "s": min(2, int(f * 3)),
-                    "c": 0 if cls == "Hypercar" else 1,
-                    "cls": cls,
-                    "p": i + 1,
+                    "c": 0 if r["cls"] == "Hypercar" else 1,
+                    "cls": r["cls"],
                     "me": False,
-                    "pits": False,
-                    "rel": rel,
-                    "id": 100 + i,
-                    "spd": 8 if off else 60,
+                    "pits": r["pit_left"] > 0,
+                    "rel": "",
+                    "id": r["id"],
+                    "spd": 15 if r["pit_left"] > 0 else 8 if off else 60,
                     "off": off,
-                    "best": self.LAP if cls == "Hypercar" else self.LAP * 1.1,
-                    "name": f"Pilote {i + 1}",
-                    "car": f"{cls} #{10 + i}",
-                    "laps": tot,
-                    "stops": int(tot // 14),
-                    "last": self.LAP / spd * (1.0 + 0.004 * ((int(tot) * 7 + i) % 5)),
+                    "best": r["best"] or r["lap"],
+                    "name": r["name"],
+                    "car": r["car"],
+                    "laps": r["prog"],
+                    "stops": r["stops"],
+                    "last": r["last"],
+                    "sec": r["sec"],
                 }
             )
-        # démo : classement du mode pitwall (places, écarts au leader, tours de retard)
-        s.cars[0].update({"laps": my_total, "stops": self.stops, "last": s.last_lap, "car": "Hypercar #1"})
-        lead = max(c["laps"] for c in s.cars)
-        for k, c in enumerate(sorted(s.cars, key=lambda c: -c["laps"])):
+        # classement : au général et dans ta catégorie, d'après les tours parcourus
+        order = sorted(s.cars, key=lambda c: -c["laps"])
+        lead = order[0]["laps"]
+        for k, c in enumerate(order):
             c["p"] = k + 1
             c["lbl"] = int(lead - c["laps"])
             c["tbl"] = round(((lead - c["laps"]) % 1) * self.LAP, 3)
+        hyper = [c for c in order if c["cls"] == "Hypercar"]
+        mine = hyper.index(me)
+        ref = self.last_lap or self.LAP
+        s.position, s.class_position, s.num_cars = me["p"], mine + 1, len(s.cars)
+
+        def other(c, cpos):
+            r = self.field[c["id"] - 100]
+            return {
+                "id": c["id"],
+                "name": c["name"],
+                "car": c["car"],
+                "laps": int(c["laps"]),
+                "place": c["p"],
+                "cpos": cpos,
+                "last_lap": r["last"],
+                "sectors": r["sec"],
+                "in_pits": c["pits"],
+            }
+
+        s.rivals = []
+        for k, c in enumerate(hyper):
+            if c is not me:
+                s.rivals.append(dict(other(c, k + 1), gap=round((c["laps"] - my_total) * ref, 3), best=c["best"]))
+        ahead = hyper[mine - 1] if mine > 0 else None
+        behind = hyper[mine + 1] if mine + 1 < len(hyper) else None
+        s.ahead = other(ahead, mine) if ahead else None
+        s.behind = other(behind, mine + 2) if behind else None
+        if ahead:
+            ahead["rel"] = "ahead"
+        if behind:
+            behind["rel"] = "behind"
+        s.gap_class_ahead = round((ahead["laps"] - my_total) * ref, 3) if ahead else None
+        s.gap_class_behind = round((my_total - behind["laps"]) * ref, 3) if behind else None
+        s.gap_ahead, s.gap_behind = s.gap_class_ahead, s.gap_class_behind
         # démo : données pour les alertes
         s.session_code, s.track_len, s.driver = 10, 5200.0, "Toi"
         s.tl_per_penalty = 4
         s.tl_steps = min(4, int(et // 400))
         s.dents = [1, 0, 0, 0, 0, 0, 0, 1] if et > 700 else [0] * 8
-        s.gap_class_ahead = self.gap_ahead
-        s.gap_class_behind = max(0.4, 2.1 - et / 900)
         s.lap_invalid = self.invalid and lap_frac > 0.5
         s.lap_time = None if s.in_pits else et - self.lap_start
         s.penalties = 1 if 900 < et < 1150 else 0  # démo : une pénalité à purger
-        if 1300 < et < 1400:  # démo : la voiture devant rentre au stand
-            self.rivals["ahead"][2] = None
-        for key in ("ahead", "behind"):
-            name, _, sec = self.rivals[key]
-            setattr(
-                s,
-                key,
-                {
-                    "name": name,
-                    "car": "Hypercar démo",
-                    "laps": self.laps,
-                    "in_pits": key == "ahead" and 1300 < et < 1400,
-                    "place": max(1, self.pos - 1) if key == "ahead" else self.pos + 1,
-                    "last_lap": sum(sec) if sec else None,
-                    "sectors": sec,
-                },
-            )
         if s.time_left <= 0:
             s.game_phase = 8
             s.finish_status = 1

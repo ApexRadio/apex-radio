@@ -132,10 +132,17 @@ class Memoire:
         except Exception as e:
             print(f"  Pilotes notés : écriture impossible ({e.__class__.__name__})")
 
-    def demo(self, nom: str) -> None:
-        """Course de démo : un pilote déjà noté dangereux, en mémoire seulement (rien n'est écrit chez le joueur)."""
+    def demo(self, notes: dict) -> None:
+        """Course de démo : des pilotes déjà notés ({note: [noms]}), en mémoire seulement : rien n'est écrit chez le
+        joueur, et ses vrais pilotes notés ne sont pas touchés."""
         self.file = None
-        self.data = {cle(nom): {"nom": nom, "note": "dangereux", "jour": date.today().isoformat(), "circuit": ""}}
+        jour = date.today().isoformat()
+        self.data = {
+            cle(nom): {"nom": nom, "note": note, "jour": jour, "circuit": "Circuit de démo", "vu": 0}
+            for note, noms in notes.items()
+            if note in NOTES
+            for nom in noms
+        }
         self.rev += 1
 
     # --------------------------------------------------------------- notes

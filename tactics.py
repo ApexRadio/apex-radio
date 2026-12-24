@@ -398,11 +398,18 @@ class PitLoss:
         if abs((saved.get(k) or {}).get("loss", -99) - v) < 0.2:
             return
         saved[k] = {"loss": v, "n": len(vals)}
+        if self.FILE is None:
+            return  # démo : rien n'est écrit chez le joueur
         try:
             self.FILE.parent.mkdir(parents=True, exist_ok=True)
             self.FILE.write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
+
+    def demo(self, losses: dict) -> None:
+        """Course de démo : le temps perdu au stand est déjà connu (« la dernière course ici »), en mémoire seulement."""
+        self.FILE = None
+        self.saved = {k: {"loss": float(v), "n": 3} for k, v in losses.items()}
 
     def estimate(self, s, cls) -> float | None:
         """Ce que coûte un arrêt : tes arrêts d'abord, sinon ceux de ta catégorie, sinon la dernière course ici."""

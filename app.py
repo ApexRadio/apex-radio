@@ -554,6 +554,11 @@ def loop(state: State, demo: bool) -> None:
     if demo:
         demo_dir = make_demo_setups()
         state.workshop = Workshop({**state.radio.cfg, "setups_dir": str(demo_dir), "setup_folder_for": {}})
+        # démo : des pilotes déjà notés et le temps perdu au stand déjà connu, en mémoire seulement (24/12)
+        pilotes.PILOTES.demo(DemoSource.NOTED)
+        import tactics as _tactics  # (nom à part : un « import tactics » ici masquerait le module dans toute la boucle)
+
+        _tactics.PITS.demo({"Circuit de démo|Hypercar": DemoSource.PIT, "Circuit de démo|LMGT3": 39.0})
     else:
         state.workshop = Workshop(state.radio.cfg)
         # dernière voiture connue : l'atelier montre le bon historique (ELMS / WEC) même jeu fermé

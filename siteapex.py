@@ -495,10 +495,14 @@ def share_setup(path: Path, track: str, car: str, title: str = "", note: str = "
         return {"ok": False, "why": "no-file"}
     if len(raw) > 64 * 1024:
         return {"ok": False, "why": "too-big"}
-    try:
-        text = raw.decode("utf-8")
-    except UnicodeDecodeError:
-        text = raw.decode("cp1252", errors="replace")
+    binary = p.suffix.lower() == ".carsetup"  # AC EVO : fichier binaire, envoyé en base64
+    if binary:
+        text = ""
+    else:
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
     jeu, circuit = _game(track)
     titre = re.sub(r"\s+", " ", str(title or "")).strip()[:60]
     if len(titre) < 2:
@@ -511,8 +515,13 @@ def share_setup(path: Path, track: str, car: str, title: str = "", note: str = "
         "titre": titre,
         "note": re.sub(r"\s+", " ", str(note or "")).strip()[:300] or None,
         "nom_fichier": p.name,
-        "contenu": text,
     }
+    if binary:
+        import base64
+
+        body["contenu_b64"] = base64.b64encode(raw).decode("ascii")
+    else:
+        body["contenu"] = text
     code, res = _call("POST", "/api/setups", body, tok, timeout=20)
     if code == 200 and res.get("ok"):
         try:

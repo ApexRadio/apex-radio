@@ -84,20 +84,26 @@ async function deposer(ev) {
   bouton.disabled = true;
   msg.textContent = "…";
   try {
-    await api("/api/setups", {
-      method: "POST",
-      body: {
-        jeu: f.jeu.value,
-        circuit: f.circuit.value,
-        voiture: f.voiture.value,
-        classe: f.classe.value,
-        titre: f.titre.value,
-        note: f.note.value,
-        temps_ms: temps,
-        nom_fichier: fichier.name,
-        contenu: await fichier.text(),
-      },
-    });
+    const corps = {
+      jeu: f.jeu.value,
+      circuit: f.circuit.value,
+      voiture: f.voiture.value,
+      classe: f.classe.value,
+      titre: f.titre.value,
+      note: f.note.value,
+      temps_ms: temps,
+      nom_fichier: fichier.name,
+    };
+    if (/\.carsetup$/i.test(fichier.name)) {
+      // setup d'AC EVO : un fichier binaire, envoyé en base64
+      const b = new Uint8Array(await fichier.arrayBuffer());
+      let bin = "";
+      for (const x of b) bin += String.fromCharCode(x);
+      corps.contenu_b64 = btoa(bin);
+    } else {
+      corps.contenu = await fichier.text();
+    }
+    await api("/api/setups", { method: "POST", body: corps });
     msg.textContent = T("Setup partagé, merci !", "Setup shared, thanks!");
     msg.classList.add("ok");
     etat = { jeu: f.jeu.value, circuit: f.circuit.value.trim() };

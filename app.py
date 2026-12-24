@@ -40,6 +40,7 @@ from laptimes import LapTimes
 from trackmap import TrackMap
 from behavior import Behavior
 from setups import Workshop
+import acevo_setup
 from incidents import Incidents
 from lmu_probe import Probe
 import phrases
@@ -120,6 +121,7 @@ class State:
         self.radio.on_hold = self.voice.set_hold
         self.radio.on_warn = lambda t: self.voice.say(t)
         self.workshop = None
+        self.acevo_ws = None  # atelier setup d'AC EVO (fichiers .carsetup)
         self.beh = None
         self.demo = False
         self.last_track = ""
@@ -540,6 +542,9 @@ def loop(state: State, demo: bool) -> None:
         # dernière voiture connue : l'atelier montre le bon historique (ELMS / WEC) même jeu fermé
         state.workshop.car_class = state.radio.cfg.get("last_car_class", "")
         state.workshop.car = state.radio.cfg.get("last_car", "")
+        state.acevo_ws = acevo_setup.Workshop()
+        state.acevo_ws.car = state.radio.cfg.get("last_acevo_car", "")
+        state.acevo_ws.track = state.radio.cfg.get("last_acevo_track", "")
     state.workshop.scan(force=True)
     try:
         import behavior as _bh_mod
@@ -643,6 +648,12 @@ def loop(state: State, demo: bool) -> None:
                 state.workshop.car_class, state.workshop.car = snap.car_class, snap.car
                 if state.radio.cfg.get("last_car_class") != snap.car_class or state.radio.cfg.get("last_car") != snap.car:
                     state.radio.cfg["last_car_class"], state.radio.cfg["last_car"] = snap.car_class, snap.car
+                    save_config(state.radio.cfg)
+            aw = state.acevo_ws  # AC EVO : l'atelier cherche les setups de cette voiture sur ce circuit
+            if aw is not None and getattr(snap, "game", "") == "acevo" and snap.car and snap.track:
+                if (aw.car, aw.track) != (snap.car, snap.track):
+                    aw.car, aw.track = snap.car, snap.track
+                    state.radio.cfg["last_acevo_car"], state.radio.cfg["last_acevo_track"] = snap.car, snap.track
                     save_config(state.radio.cfg)
             weather.update(snap, say)
             crew.update(snap, plan)
@@ -928,6 +939,7 @@ def make_handler(state: State):
                         "fuel": fuel,
                         "parked": ws.parked(tr),
                         "variant_name": ws.variant_name(tr),
+                        "acevo": acevo_info(state),
                     }
                 body = json.dumps(data, default=lambda o: None).encode()
                 self.send_response(200)
@@ -1316,17 +1328,18 @@ def make_handler(state: State):
                 elif what == "setup":
                     import share
 
-                    f, _text = share.setup_file(ws, state.track())
+                    f, _text = share.setup_file(ws, state.track(), state.acevo_ws)
+                    evo = state.track().endswith("(AC EVO)")
                     out = (
                         {"ok": False, "why": "no-track"}  # le jeu n'est pas lancé : Apex ne sait pas sur quel circuit tu es
                         if not state.track()
                         else siteapex.share_setup(
                             f,
                             state.track(),
-                            getattr(ws, "model", "") or getattr(ws, "car", ""),
+                            (state.acevo_ws.car if evo and state.acevo_ws else "") or getattr(ws, "model", "") or getattr(ws, "car", ""),
                             str(req.get("titre") or ""),
                             str(req.get("note") or ""),
-                            getattr(ws, "car_class", "") or "",
+                            "" if evo else getattr(ws, "car_class", "") or "",
                         )
                         if f
                         else {"ok": False, "why": "no-file"}
@@ -1366,7 +1379,7 @@ def make_handler(state: State):
                     sent, why = share.post(str(req.get("text", ""))[:1900])
                     out = {"ok": sent, "why": why}
                 elif what == "setup":  # fichier setup : presse-papiers, ou équipe
-                    f, text = share.setup_file(state.workshop, state.track())
+                    f, text = share.setup_file(state.workshop, state.track(), state.acevo_ws)
                     if not f:
                         out = {"ok": False, "why": "no-file" if state.track() else "no-track"}
                     elif req.get("team"):
@@ -1374,7 +1387,7 @@ def make_handler(state: State):
                         out = {"ok": sent, "why": why, "file": f.name}
                     else:
                         out = {"ok": share.copy_file(f), "file": f.name, "text": text}
-                        share.open_discord("setups", "lmu")
+                        share.open_discord("setups", "acevo" if state.track().endswith("(AC EVO)") else "lmu")
                     if out.get("ok"):
                         import trophees
 
@@ -1415,6 +1428,40 @@ def make_handler(state: State):
             elif self.path == "/api/shortcut/clear":
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.clear_shortcut(json.loads(self.rfile.read(n) or b"{}").get("target", ""))
+            elif self.path in {"/api/setup/acevo/select", "/api/setup/acevo/create"}:
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}")
+                aw = state.acevo_ws
+                if aw is None:
+                    out = {"ok": False, "error": L("L'atelier AC EVO n'est pas prêt.", "The AC EVO workshop isn't ready.")}
+                elif self.path.endswith("select"):
+                    prev = aw.current()
+                    try:
+                        aw.select(str(req.get("file") or ""))
+                        out = {"ok": True}
+                        if prev and prev != req.get("file"):
+                            state.beh.reset_analysis()  # autre setup : l'analyse repart de zéro pour juger celui-là
+                    except FileNotFoundError:
+                        out = {"ok": False, "error": L("Ce setup n'existe plus.", "This setup no longer exists.")}
+                else:
+                    out = aw.create(
+                        req.get("ids") or [], state.beh.issues, state.beh.setup_findings(), getattr(state.workshop, "mode", "Course")
+                    )
+                    if out.get("ok"):
+                        state.beh.reset_analysis()
+                        name = out["file"][: -len(".carsetup")]
+                        state.eng.say(
+                            None,
+                            L(f"C'est enregistré dans {name}. Charge-le au garage.", f"Saved as {name}. Load it in the garage."),
+                            elapsed=state.snap.elapsed,
+                        )
+                body = json.dumps(out).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             elif self.path in ("/api/setup/select", "/api/setup/create", "/api/setup/restore", "/api/setup/mode", "/api/setup/parked"):
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
@@ -1622,6 +1669,18 @@ def find_running() -> int | None:
         if is_apex(port):
             return port
     return None
+
+
+def acevo_info(state) -> dict | None:
+    """L'atelier d'AC EVO (setups .carsetup) quand le circuit en cours (ou le dernier) est d'AC EVO, sinon None."""
+    aw = getattr(state, "acevo_ws", None)
+    tr = state.track() or ""
+    if aw is None or not tr.endswith("(AC EVO)"):
+        return None
+    try:
+        return aw.state(state.beh.issues, state.beh.setup_findings(), getattr(state.workshop, "mode", "Course"))
+    except Exception as e:  # un fichier abîmé ne doit pas casser la page de l'atelier
+        return {"ok": False, "game": "acevo", "error": str(e)[:200], "files": [], "values": [], "changes": []}
 
 
 def live_team(state) -> dict | None:

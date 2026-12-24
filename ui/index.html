@@ -169,6 +169,7 @@
   .good { color: var(--good); } .warn { color: var(--warn); } .bad { color: var(--alert); }
   #ws { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 10; display: flex; justify-content: flex-end; }
   #ws[hidden] { display: none; }
+  #wsdirbox[hidden] { display: none; }  /* sinon .row (display:flex) gagne : le choix du dossier LMU restait affiché */
   .oblist { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
   .oblist li { display: flex; align-items: center; gap: 10px; }
   .oblist .ck { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line2, #1E2A38); display: grid; place-items: center; flex: none; font-size: 12px; }
@@ -244,11 +245,12 @@
   #quiet.tog.on { border-color: var(--warn); background: rgba(255,181,71,.14); color: var(--warn); box-shadow: none; }
   .wsbox { width: min(640px, 100%); height: 100%; overflow-y: auto; background: var(--bg); border-left: 1px solid var(--accent); box-shadow: 0 0 40px rgba(var(--accent-rgb),.2); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
   .wsbox select { max-width: 70%; }
-  #wstable td, #wstable th { font-size: 13px; vertical-align: top; }
-  #wstable td:first-child { width: 28px; }
-  #wstable td:nth-child(2), #wstable th:nth-child(2) { text-align: left; font-family: Inter, sans-serif; color: var(--text); }
+  #wstable td, #wstable th, #wsevotable td, #wsevotable th { font-size: 13px; vertical-align: top; }
+  #wstable td:first-child, #wsevotable td:first-child { width: 28px; }
+  #wstable td:nth-child(2), #wstable th:nth-child(2), #wsevotable td:nth-child(2), #wsevotable th:nth-child(2) { text-align: left; font-family: Inter, sans-serif; color: var(--text); }
+  #wsevotable td:nth-child(n+3), #wsevovals td:nth-child(n+2), #wsevovals th:nth-child(n+2) { white-space: nowrap; padding-left: 10px; }
   #wstable .livetag { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--bg, #000); background: var(--good); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
-  #wstable .why { font-family: Inter, sans-serif; color: var(--muted); font-size: 12px; }
+  #wstable .why, #wsevotable .why { font-family: Inter, sans-serif; color: var(--muted); font-size: 12px; }
   .act:disabled { opacity: .4; cursor: default; box-shadow: none; }
   .wsmode.on { background: var(--accent); color: #06070B; border-color: var(--accent); font-weight: 700; }
   .pitm, #pitnow { min-height: 26px; padding: 2px 8px; font-size: 11px; font-family: var(--mono); }
@@ -684,14 +686,36 @@
       <button id="wsdirok" class="pill">OK</button>
       <div class="sub" style="font-size:13px;width:100%;font-family:inherit;letter-spacing:0" id="wsdirmsg" data-en="LMU is installed elsewhere? Pick the game folder (Le Mans Ultimate), Apex finds the setups inside.">LMU est installé ailleurs ? Choisis le dossier du jeu (Le Mans Ultimate), Apex trouve les setups dedans.</div>
     </div>
-    <section class="card">
+    <div id="wsevo" hidden>
+      <section class="card">
+        <h2 data-en="1 · The AC EVO setup you're using">1 · Le setup AC EVO que tu utilises</h2>
+        <div class="sub" id="wsevocar" style="font-family:inherit;letter-spacing:0"></div>
+        <div class="row" style="align-items:center;margin-top:6px"><span>Setup</span><select id="wsevofile" aria-label="Setup AC EVO"></select></div>
+        <button class="act" id="wsevouse" style="margin-top:10px;width:100%" data-en="THIS IS THE SETUP LOADED IN THE GAME">C'EST CE SETUP QUI EST CHARGÉ DANS LE JEU</button>
+        <div class="sub" id="wsevocur"></div>
+        <div class="warn" id="wsevoerr" style="font-size:14px"></div>
+      </section>
+      <section class="card">
+        <h2 data-en="2 · Suggested changes">2 · Réglages proposés</h2>
+        <div class="sub" id="wsevostatus"></div>
+        <div class="scroll"><table id="wsevotable"></table></div>
+        <button class="act" id="wsevocreate" style="margin-top:10px;width:100%" disabled data-en="CREATE THE APEX FILE">CRÉER LE FICHIER APEX</button>
+        <div class="sub" id="wsevores"></div>
+        <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Apex never changes your setup: it writes a copy « APEX … » next to it. AC EVO doesn't give each setting's limits: check the values in the garage.">Apex ne touche jamais à ton setup : il écrit une copie « APEX … » à côté. AC EVO ne donne pas les limites de chaque réglage : vérifie les valeurs dans le garage.</div>
+      </section>
+      <section class="card">
+        <h2 data-en="3 · Your setup, as Apex reads it">3 · Ton setup, lu par Apex</h2>
+        <div class="scroll"><table id="wsevovals"></table></div>
+      </section>
+    </div>
+    <section class="card lmuonly">
       <h2 data-en="1 · The setup you're using">1 · Le setup que tu utilises</h2>
       <div class="row" style="align-items:center"><span data-en="Track">Circuit</span><select id="wsfolder" aria-label="Dossier du circuit"></select></div>
       <div class="row" style="align-items:center;margin-top:6px"><span>Setup</span><select id="wsfile" aria-label="Setup"></select></div>
       <button class="act" id="wsuse" style="margin-top:10px;width:100%" data-en="THIS IS THE SETUP LOADED IN THE GAME">C'EST CE SETUP QUI EST CHARGÉ DANS LE JEU</button>
       <div class="sub" id="wscurrent"></div>
     </section>
-    <section class="card">
+    <section class="card lmuonly">
       <h2 data-en="2 · Suggested changes">2 · Réglages proposés</h2>
       <div id="wsrace" class="sub"></div>
       <div class="sub" id="wsstatus"></div>
@@ -704,7 +728,7 @@
       </div>
       <div class="sub" id="wsresult"></div>
     </section>
-    <section class="card" id="wsparkcard" hidden>
+    <section class="card lmuonly" id="wsparkcard" hidden>
       <h2 data-en="Suggestions set aside">Conseils mis de côté</h2>
       <div class="sub" style="font-family:inherit;letter-spacing:0" data-en="What Apex suggested and you didn't apply. Tick the ones you want to try.">Ce qu'Apex t'a conseillé et que tu n'as pas appliqué. Coche ceux que tu veux essayer.</div>
       <div class="scroll"><table id="wspark"></table></div>
@@ -715,13 +739,13 @@
       </div>
       <div class="sub" id="wsparkres"></div>
     </section>
-    <section class="card">
+    <section class="card lmuonly">
       <h2 data-en="3 · History on this track">3 · Historique sur ce circuit</h2>
       <div id="wshist" class="sub"></div>
     </section>
     <section class="card">
       <h2 data-en="4 · Share this setup">4 · Partager ce setup</h2>
-      <div class="sub" style="font-family:inherit;letter-spacing:0" data-en="Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.">Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.</div>
+      <div class="sub" id="wssharetxt" style="font-family:inherit;letter-spacing:0" data-en="Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.">Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.</div>
       <button class="act" id="wsshare" style="margin-top:10px;width:100%" data-en="📤 SHARE ON DISCORD">📤 PARTAGER SUR DISCORD</button>
       <button id="wsteam" class="pill" style="margin-top:8px;width:100%" hidden data-en="🚀 Send to my team">🚀 Envoyer à mon équipe</button>
       <div id="wssite" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
@@ -1438,9 +1462,69 @@ document.addEventListener("click", e => {
   if (e.target.id === "wspick") wsSetDir("");
   if (e.target.id === "wsdirok" && $("wsdir").value.trim()) wsSetDir($("wsdir").value.trim());
 });
+let evoSeen = new Set(), evoPick = null;
+function renderEvo(E, checks) {
+  $("wsevocar").textContent = E.car ? T(`Voiture : ${E.car} · circuit : ${E.track}`, `Car: ${E.car} · track: ${E.track}`) : "";
+  const files = E.files || [];
+  const busy = document.activeElement === $("wsevofile") || ($("wsevofile")._fsel && document.activeElement === $("wsevofile")._fsel);
+  if (!busy) {
+    const want = evoPick && files.includes(evoPick) ? evoPick : E.current;
+    $("wsevofile").innerHTML = files.map(n => `<option value="${esc(n)}" ${n === want ? "selected" : ""}>${esc(n.replace(/\.carsetup$/i, ""))}</option>`).join("");
+  }
+  $("wsevouse").disabled = !files.length;
+  $("wsevocur").textContent = E.current ? T(`Setup en cours : ${E.current.replace(/\.carsetup$/i, "")}`, `Current setup: ${E.current.replace(/\.carsetup$/i, "")}`) : T("Aucun setup choisi pour ce circuit.", "No setup chosen for this track.");
+  $("wsevoerr").textContent = E.error || "";
+  const ch = E.changes || [];
+  $("wsevostatus").textContent = !E.current ? T("Choisis d'abord le setup chargé dans le jeu (étape 1).", "First choose the setup loaded in the game (step 1).")
+    : (WS.analysis_laps || 0) < 3 ? T(`Fais quelques tours propres : l'analyse en a ${WS.analysis_laps || 0}, il en faut au moins 3.`, `Do a few clean laps: the analysis has ${WS.analysis_laps || 0}, it needs at least 3.`)
+    : ch.length ? T("Coche les réglages à appliquer :", "Tick the changes to apply:") : T("Rien à changer pour l'instant : la voiture est équilibrée.", "Nothing to change for now: the car is balanced.");
+  const show = (WS.analysis_laps || 0) >= 3 ? ch : [];
+  $("wsevotable").innerHTML = show.length ? `<tr><th></th><th>${T("Réglage", "Setting")}</th><th>${T("Actuel", "Current")}</th><th>${T("Proposé", "Suggested")}</th></tr>` + show.map(c => {
+    const on = checks && evoSeen.has(c.id) ? checks.has(c.id) : true;
+    return `<tr><td><input type="checkbox" class="evochk" value="${esc(c.id)}" ${on ? "checked" : ""} aria-label="${esc(c.label)}"></td><td>${esc(c.label)}<div class="why">${esc(c.why)}</div></td><td>${esc(c.from_disp)}</td><td style="color:var(--accent)">${esc(c.to_disp)}</td></tr>`;
+  }).join("") : "";
+  evoSeen = new Set(show.map(c => c.id));
+  $("wsevocreate").disabled = !show.length;
+  $("wsevocreate").textContent = T(`CRÉER ${(E.apex_file || "APEX").replace(/\.carsetup$/i, "").toUpperCase()}`, `CREATE ${(E.apex_file || "APEX").replace(/\.carsetup$/i, "").toUpperCase()}`);
+  const vals = E.values || [];
+  $("wsevovals").innerHTML = vals.length ? `<tr><th>${T("Réglage", "Setting")}</th>${(E.wheels || WHEELS).map(w => `<th>${esc(w)}</th>`).join("")}</tr>` + vals.map(v => v.wheels
+      ? `<tr><td>${esc(v.label)}</td>${v.wheels.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`
+      : `<tr><td>${esc(v.label)}</td><td colspan="4">${esc(v.value)}</td></tr>`).join("") : "";
+}
+$("wsevofile").onchange = () => { evoPick = $("wsevofile").value; };
+$("wsevouse").onclick = async () => {
+  const file = $("wsevofile").value;
+  if (!file) return;
+  const r = await (await fetch("/api/setup/acevo/select", { method: "POST", body: JSON.stringify({ file }) })).json();
+  $("wsevores").innerHTML = r.ok ? "" : `<span class="bad">${esc(r.error || "")}</span>`;
+  evoPick = null;
+  wsLoad(false);
+};
+$("wsevocreate").onclick = async () => {
+  const ids = [...document.querySelectorAll(".evochk:checked")].map(c => c.value);
+  if (!ids.length) return;
+  const r = await (await fetch("/api/setup/acevo/create", { method: "POST", body: JSON.stringify({ ids }) })).json();
+  $("wsevores").innerHTML = r.ok ? T(`<span class="good">✓ ${esc(r.file.replace(/\.carsetup$/i, ""))} créé</span> — charge-le au garage dans AC EVO et vérifie les valeurs.`, `<span class="good">✓ ${esc(r.file.replace(/\.carsetup$/i, ""))} created</span> — load it in the AC EVO garage and check the values.`)
+    : `<span class="bad">${esc(r.error || "")}</span>`;
+  wsLoad(false);
+};
 async function wsLoad(keepChecks) {
   const checks = keepChecks ? new Set([...document.querySelectorAll(".wschk:checked")].map(c => c.value)) : null;
+  const evoChecks = keepChecks ? new Set([...document.querySelectorAll(".evochk:checked")].map(c => c.value)) : null;
   WS = await (await fetch("/api/setup")).json();
+  const evo = WS.acevo;
+  $("wsevo").hidden = !evo;
+  document.querySelectorAll("#ws .lmuonly").forEach(x => { x.hidden = !!evo || (x.id === "wsparkcard" && !(WS.parked || []).length); });
+  $("wssharetxt").textContent = evo ? T("Copie le fichier du setup et ouvre le forum setups AC EVO sur Discord : il ne reste qu'à faire Ctrl+V.", "Copies the setup file and opens the AC EVO setups forum on Discord: just press Ctrl+V.")
+    : T("Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.", "Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.");
+  if (evo) {
+    $("wstrack").textContent = WS.track ? T(`Circuit détecté : ${WS.track}`, `Track detected: ${WS.track}`) : "";
+    $("wserr").textContent = "";
+    $("wsdirbox").hidden = true;
+    document.querySelectorAll(".wsmode").forEach(b => b.classList.toggle("on", b.dataset.m === WS.mode));
+    renderEvo(evo, evoChecks);
+    return;
+  }
   $("wstrack").textContent = WS.track ? T(`Circuit détecté : ${WS.track}`, `Track detected: ${WS.track}`) : T("Aucun circuit détecté pour l'instant (lance le jeu, ou choisis le dossier).", "No track detected yet (start the game, or choose the folder).");
   $("wserr").textContent = WS.ok === false ? T(`Dossier des setups LMU introuvable : ${WS.dir || ""}`, `LMU setups folder not found: ${WS.dir || ""}`) : "";
   $("wsdirbox").hidden = WS.ok !== false;
@@ -1696,7 +1780,9 @@ $("hooksave").onclick = async () => {
 $("hookdel").onclick = async () => { await sharePost("webhook", { url: "" }); $("hook").value = ""; $("hookmsg").textContent = T("Webhook retiré.", "Webhook removed."); };
 $("wsshare").onclick = async () => {
   const j = await sharePost("setup", {});
-  $("wssharemsg").textContent = j.ok ? T(`✓ « ${j.file} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.`, `✓ "${j.file}" copied, Discord opens the LMU setups channel: press Ctrl+V.`)
+  const evoShare = !!(WS && WS.acevo);
+  $("wssharemsg").textContent = j.ok ? (evoShare ? T(`✓ « ${j.file} » copié, Discord s'ouvre sur le forum setups AC EVO : fais Ctrl+V.`, `✓ "${j.file}" copied, Discord opens the AC EVO setups forum: press Ctrl+V.`)
+      : T(`✓ « ${j.file} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.`, `✓ "${j.file}" copied, Discord opens the LMU setups channel: press Ctrl+V.`))
     : j.why === "no-track" ? T("Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.", "No track detected: start the game and go to the track (the garage is enough), then try again.")
     : j.why === "no-file" ? T("Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.", "No setup for this track yet: pick it in step 1 or create the APEX file.")
     : T("Impossible de copier le fichier.", "Couldn't copy the file.");

@@ -22,7 +22,8 @@ const LIAISON_MIN = 10;
 const MAX_SETUP = 64 * 1024; // un setup LMU fait environ 6 Ko
 const MAX_SETUPS_JOUEUR = 300;
 const MAX_TOURS_JOUEUR = 2000;
-const EXT_SETUP = [".svm", ".json", ".ini"];
+const EXT_SETUP = [".svm", ".json", ".ini", ".carsetup"]; // .carsetup : AC EVO (binaire, envoyé en base64)
+const BINAIRE = "b64:"; // contenu binaire gardé en base64 dans la colonne texte
 const DISCORD_API = "https://discord.com/api/v10";
 const MAX_CHIFFRE = 1000000;
 
@@ -102,9 +103,27 @@ export function nomFichier(v) {
   return n.length > ext.length && EXT_SETUP.includes(ext) ? n : null;
 }
 
+/** Setup binaire d'AC EVO (.carsetup, protobuf) envoyé en base64 : gardé tel quel s'il en a l'air, sinon null. */
+export function contenuBinaire(v) {
+  if (typeof v !== "string" || !v.length || v.length > Math.ceil(MAX_SETUP / 3) * 4 + 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(v)) return null;
+  let b;
+  try {
+    b = Uint8Array.from(atob(v), (c) => c.charCodeAt(0));
+  } catch {
+    return null;
+  }
+  if (b.length < 16 || b.length > MAX_SETUP) return null;
+  // pas un programme ni une archive déguisés en setup (MZ, PK, ELF, %PDF, #!)
+  const debut = String.fromCharCode(...b.slice(0, 4));
+  if (/^(MZ|PK|\x7fELF|%PDF|#!)/.test(debut)) return null;
+  if (b[0] !== 0x0a) return null; // un setup d'AC EVO commence par son 1er champ (protobuf, champ 1)
+  return { texte: BINAIRE + v, taille: b.length };
+}
+
 /** Contenu d'un setup : du texte (pas de fichier binaire), sans le nom du compte Windows dans les chemins. */
 export function contenuSetup(v) {
   if (typeof v !== "string" || !v.length || v.includes("\u0000")) return null;
+  if (v.startsWith(BINAIRE)) return null; // réservé aux .carsetup : un texte ne doit pas pouvoir se faire passer pour du binaire
   if (enc.encode(v).length > MAX_SETUP) return null;
   return v.replace(/([A-Za-z]:[\\/]+Users[\\/]+)[^\\/\r\n]+/gi, "$1…");
 }
@@ -799,10 +818,12 @@ async function deposerSetup(req, env) {
   const titre = texte(d.titre, 60, 2);
   const note = d.note == null || d.note === "" ? null : texte(d.note, 300);
   const fichier = nomFichier(d.nom_fichier);
-  const contenu = contenuSetup(d.contenu);
+  const binaire = !!fichier && fichier.toLowerCase().endsWith(".carsetup");
+  const bin = binaire ? contenuBinaire(d.contenu_b64) : null;
+  const contenu = binaire ? bin && bin.texte : contenuSetup(d.contenu);
   const t = Number.isInteger(d.temps_ms) && d.temps_ms >= 20000 && d.temps_ms <= 3600000 ? d.temps_ms : null;
-  if (!jeu || !circuit || !voiture || !titre || !fichier) return erreur(400, "donnees", "Il manque le jeu, le circuit, la voiture, un titre ou un fichier .svm, .json ou .ini");
-  if (!contenu) return erreur(400, "fichier", "Le fichier doit être un setup en texte de 64 Ko au plus");
+  if (!jeu || !circuit || !voiture || !titre || !fichier) return erreur(400, "donnees", "Il manque le jeu, le circuit, la voiture, un titre ou un fichier .svm, .json, .ini ou .carsetup");
+  if (!contenu) return erreur(400, "fichier", binaire ? "Ce fichier n'a pas l'air d'un setup d'AC EVO (64 Ko au plus)" : "Le fichier doit être un setup en texte de 64 Ko au plus");
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM setups WHERE joueur = ?").bind(j.id).first("n");
   if (n >= MAX_SETUPS_JOUEUR) return erreur(429, "limite", "Trop de setups pour un seul joueur : efface les anciens");
   const id = aleatoire(9);
@@ -810,7 +831,7 @@ async function deposerSetup(req, env) {
     `INSERT INTO setups (id, joueur, jeu, circuit, voiture, classe, titre, note, nom_fichier, contenu, taille, temps_ms, quand)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, j.id, jeu, circuit, voiture, classe, titre, note, fichier, contenu, enc.encode(contenu).length, t, Date.now())
+    .bind(id, j.id, jeu, circuit, voiture, classe, titre, note, fichier, contenu, bin ? bin.taille : enc.encode(contenu).length, t, Date.now())
     .run();
   return json({ ok: true, id });
 }
@@ -820,7 +841,9 @@ async function telecharger(env, id) {
   if (!s) return pageMessage("Ce setup n'existe plus.", "This setup no longer exists.", 404);
   await env.DB.prepare("UPDATE setups SET telechargements = telechargements + 1 WHERE id = ?").bind(id).run();
   const ascii = s.nom_fichier.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
-  return new Response(s.contenu, {
+  const binaire = s.contenu.startsWith(BINAIRE) && /\.carsetup$/i.test(s.nom_fichier); // seulement les setups d'AC EVO
+  const corps = binaire ? Uint8Array.from(atob(s.contenu.slice(BINAIRE.length)), (c) => c.charCodeAt(0)) : s.contenu;
+  return new Response(corps, {
     headers: {
       "content-type": "application/octet-stream",
       "content-disposition": `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(s.nom_fichier)}`,

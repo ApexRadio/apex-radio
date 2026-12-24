@@ -2,6 +2,20 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 — setups AC EVO (branche `trophees`, pas encore dans une version)
+- `acevo_setup.py` : lit les setups d'AC EVO (`Parties sauvegardées\ACE\Car Setups\<voiture>\<circuit>\*.carsetup`,
+  protobuf). 19 réglages relevés avec les captures du garage de Laurent (BMW M4 GT3 Evo, Brands Hatch, setup
+  « test pour apex radio », copié dans `tests/data/`) : pressions, carrossage, pincement, ressorts, butées, amortisseurs
+  lents, barres antiroulis, freinage, précharge, direction, TC1, ABS, hauteurs, aileron, carburant.
+- Atelier setup sur AC EVO : choisir le setup chargé dans le jeu, voir ses réglages, réglages proposés d'après l'analyse
+  (mêmes règles que LMU, petits pas), « CRÉER APEX <circuit> Course/Qualif » : une copie où seuls ces nombres changent
+  (4 octets chacun, le reste du fichier à l'identique). Le setup du joueur n'est jamais modifié ; le fichier APEX est
+  mis à jour seulement s'il a été créé par Apex (`acevo_setups.json`, liste « mine »), ancienne version gardée dans
+  `setup_backups\acevo`. Les bornes des réglages ne sont pas dans le fichier : le joueur vérifie au garage.
+- Partage : Discord (forum setups AC EVO, fichier copié pour Ctrl+V) et site (`.carsetup` envoyé en base64, rendu à
+  l'octet près ; le site refuse ce qui ressemble à un programme ou une archive). La partie site demande un push sur `main`.
+- Reste : essai de Laurent en jeu (créer le fichier APEX, le charger au garage, vérifier les valeurs), puis la version.
+
 ## 24/12/2026 — trophées (branche `trophees`, pas encore dans une version)
 - `trophees.py` : 20 trophées bronze / argent / or choisis avec Laurent (54 niveaux), calculés avec ce qu'Apex garde
   déjà sur le PC (débriefs, historique des setups, tours / courses partagés, tuto), passé compris. Page `/trophees`

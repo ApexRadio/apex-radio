@@ -2,6 +2,15 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 — trophées (branche `trophees`, pas encore dans une version)
+- `trophees.py` : 20 trophées bronze / argent / or choisis avec Laurent (54 niveaux), calculés avec ce qu'Apex garde
+  déjà sur le PC (débriefs, historique des setups, tours / courses partagés, tuto), passé compris. Page `/trophees`
+  (bouton « 🏆 TROPHÉES » en haut du tableau de bord, lien dans le menu des pages débrief).
+- Compteurs neufs dans `Documents\Apex Radio\trophees.json` (comptés à partir de cette version) : questions à l'ingé,
+  courses propres (damier sans contact ni tête-à-queue), relais en équipe, setups partagés (Discord, équipe, site).
+- Rôles Discord prévus selon le nombre de trophées : Rookie 3, Pilote 12, Pilote confirmé 25, Pro 40, Légende 54 ;
+  rôles à part Vainqueur (1 victoire) et Marathonien (100 h). Chez Laurent (vraies données) : 31 / 54, Pilote confirmé.
+- Reste : essai de Laurent ; envoi au site (case à cocher, coupée par défaut) et rôles Discord liés (Linked Roles).
 ## 23/12/2026 — tuto (branche `decouverte`, installé chez Laurent via `essai-laurent`)
 - Tuto en 5 minutes : fenêtre au lancement, carte « Tuto · étape n / N » + overlay par-dessus le jeu, 32 étapes sur LMU
   (30 ailleurs : pas d'ordres de stand). Chaque consigne est une étape : on ne passe que si c'est fait/dit
@@ -27,7 +36,8 @@
 - Ménage chez Laurent : 133 anciennes sauvegardes et les archives de mise à jour rangées dans `_a_supprimer`
   (Programs\Apex Radio et Local\Apex Radio), à supprimer quand il veut.
 ## Pour le CHANGELOG de la prochaine version (le CI exige que le 1er titre soit la VERSION : à poser au moment de la publier)
-- (vide : les lignes d'avant sont dans la 1.5.8)
+- 🇫🇷 **Trophées** : 20 trophées bronze, argent et or (tours, heures, courses, victoires, remontadas, circuits, voitures, records…), comptés avec tout ce qu'Apex garde déjà sur ton PC, passé compris. Bouton « 🏆 TROPHÉES » en haut du tableau de bord.
+- 🇬🇧 **Trophies**: 20 bronze, silver and gold trophies (laps, hours, races, wins, comebacks, tracks, cars, records…), counted from everything Apex already keeps on your PC, past included. "🏆 TROPHIES" button at the top of the dashboard.
 
 ## 24/12/2026 — version 1.5.8 publiée (vers 9h30, pour tout le monde)
 - Décision de Laurent : publique tout de suite (pas d'accès anticipé), textes validés (« go » à 9h23). `main` avancé sur `version-1.5.8`, workflow Installateur Windows OK (5 min) : release v1.5.8 « latest » (installateur 132 Mo + plugin Stream Deck), annonce #annonces-news envoyée, site redéployé (pages avec les vrais noms des réglages). Paquet Microsoft Store (artefact ApexRadio-Store-1.5.8) envoyé par Laurent à 9h34. Fait aussi : mise à jour OverTake.gg postée (texte validé par Laurent) et fiche passée en version 1.5.8 avec un nouveau petit fichier de liens validé (ApexRadio-1.5.8-overtake.zip : GitHub, Microsoft Store, site, vidéo, Discord), branches voix-pocket, decouverte, site, site-apex, version-1.5.8, ac1, iracing, iracing-v2 supprimées par Laurent (toutes déjà dans main ; seule `main` reste, la version `voix-pocket-1` des fichiers de voix est gardée). Le tuto refait après la dernière correction tournait encore avec l'ancienne version (Apex pas quitté) : étapes de l'arrêt au début et prononciation de « setup » / « débrief » pas encore entendues chez lui.

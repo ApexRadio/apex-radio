@@ -60,9 +60,9 @@ INCIDENTS = ("sortie_piste", "tete_a_queue", "contact")
 _recents: list = []  # (time.monotonic(), type) : pour que l'ingé sache si un tour a été agité
 
 
-def incidents_depuis(t0: float) -> int:
-    """Nombre de sorties de piste, tête-à-queue et contacts de TA voiture depuis t0 (time.monotonic())."""
-    return sum(1 for t, k in list(_recents) if t >= t0 and k in INCIDENTS)
+def incidents_depuis(t0: float, kinds=INCIDENTS) -> int:
+    """Nombre de sorties de piste, tête-à-queue et contacts de TA voiture depuis t0 (time.monotonic()) ; `kinds` : lesquels."""
+    return sum(1 for t, k in list(_recents) if t >= t0 and k in kinds)
 
 
 def noter(type_evenement: str, decalage: float = 0.0, **infos) -> None:

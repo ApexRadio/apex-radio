@@ -1012,6 +1012,12 @@ class Relay:
     def _next_stint(self, s, d, say, renamed: bool = False) -> None:
         old_target = self.target
         self.done += 1
+        try:  # trophée « Relayeur »
+            import trophees
+
+            trophees.count("relais")
+        except Exception:
+            pass
         self.change_e = s.elapsed
         prev = self.cur
         # le nom dans le jeu donne le nouveau pilote ; sinon (nom inchangé, ou inconnu) on suit l'ordre prévu

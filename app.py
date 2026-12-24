@@ -180,6 +180,13 @@ class State:
 
         import time as _t
 
+        try:  # trophée « Bavard » : questions posées à l'ingé
+            import trophees
+
+            trophees.count("questions")
+        except Exception:
+            pass
+
         disc_reply, prefix = (None, "")
         try:
             disc_reply, prefix = self.disc.heard(text)
@@ -876,8 +883,12 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            if self.path.startswith("/debrief") or self.path.rstrip("/") in ("/records", "/relais", "/aide"):
-                if self.path.rstrip("/") == "/aide":
+            if self.path.startswith("/debrief") or self.path.rstrip("/") in ("/records", "/relais", "/aide", "/trophees"):
+                if self.path.rstrip("/") == "/trophees":
+                    import trophees
+
+                    body = trophees.page().encode()
+                elif self.path.rstrip("/") == "/aide":
                     import aide
 
                     body = aide.page().encode()
@@ -1361,6 +1372,10 @@ def make_handler(state: State):
                     else:
                         out = {"ok": share.copy_file(f), "file": f.name, "text": text}
                         share.open_discord("setups", "lmu")
+                    if out.get("ok"):
+                        import trophees
+
+                        trophees.count("partages")  # trophée « Partageur »
                 body = json.dumps(out).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")

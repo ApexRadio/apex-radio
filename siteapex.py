@@ -433,6 +433,12 @@ def share_setup(path: Path, track: str, car: str, title: str = "", note: str = "
     }
     code, res = _call("POST", "/api/setups", body, tok, timeout=20)
     if code == 200 and res.get("ok"):
+        try:
+            import trophees
+
+            trophees.count("partages")  # trophée « Partageur »
+        except Exception:
+            pass
         return {"ok": True, "id": res.get("id"), "url": f"{SITE}/setups?jeu={jeu}&circuit={quote(circuit)}"}
     if code == 401:
         _forget("delie")

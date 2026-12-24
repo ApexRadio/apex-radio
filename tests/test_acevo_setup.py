@@ -122,6 +122,10 @@ def test_conseils_comme_l_atelier_lmu():
     assert a.propose(s, over_exit, [])[0]["id"] == "tc"
     fast_under = [{"kind": "sous-virage", "where": "milieu", "corner": 2, "text": "x", "fast": True}]
     assert a.propose(s, fast_under, [])[0]["id"] == "aileron"
+    # aileron déjà changé : l'arrière un peu plus haut (assiette), et pour le survirage rapide l'avant plus haut
+    assert [(c["id"], c["to"]) for c in a.propose(s, fast_under, [], done={"aileron": 1})] == [("hauteur_ar", 73)]
+    fast_over = [{"kind": "survirage", "where": "milieu", "corner": 2, "text": "x", "fast": True}]
+    assert [(c["id"], c["to"]) for c in a.propose(s, fast_over, [], done={"aileron": 1})] == [("hauteur_av", 55)]
     tyres = a.propose(s, [], [("pressure_down", 0), ("camber_less", 2)])
     assert [(c["id"], c["to"]) for c in tyres] == [("pression.FL", 25.5), ("carrossage.RL", -3.0)]
     assert tyres[0]["from_disp"] == "26,0 psi" and tyres[0]["to_disp"] == "25,5 psi"

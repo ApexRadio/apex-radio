@@ -7,6 +7,7 @@
 - **Trophées** 🏆 : 20 trophées bronze, argent et or à gagner en roulant avec Apex (courses, victoires, heures, records, relais, setups partagés…). Bouton « 🏆 TROPHÉES » en haut du tableau de bord : tes courses passées comptent déjà.
 - **Rôles Discord automatiques** : coche « Envoyer mes trophées » dans ⚙️ Réglages → Site Apex Radio, puis sur Discord : nom du serveur → **Rôles liés**. Rookie, Pilote, Pilote confirmé, Pro ou Légende selon tes trophées, et aussi Vainqueur et Marathonien. C'est facultatif.
 - **Atelier setup sur AC EVO** 🔧 : Apex lit ton setup, propose des réglages après quelques tours et crée un fichier « APEX … » à charger au garage. Ton setup n'est jamais modifié. Vérifie les valeurs au garage : AC EVO ne donne pas les limites de chaque réglage.
+- **Atelier setup plus complet** : hauteur de caisse essieu par essieu (le fond qui touche, une voiture trop haute), 3e élément des prototypes, et l'assiette pour l'équilibre des virages rapides (LMU et AC EVO).
 - **Partage des setups AC EVO** sur Discord et sur le site, en un clic depuis l'atelier.
 - **Corrections** : dans l'atelier, le choix du dossier de LMU ne s'affiche plus quand Apex l'a déjà trouvé ; sur Assetto Corsa (2014), les conseils de carrossage étaient inversés sur les roues gauches.
 
@@ -14,6 +15,7 @@
 - **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex (races, wins, hours, records, stints, shared setups…). "🏆 TROPHIES" button at the top of the dashboard: your past races already count.
 - **Automatic Discord roles**: tick "Send my trophies" in ⚙️ Settings → Apex Radio website, then on Discord: server name → **Linked Roles**. Rookie, Pilote, Pilote confirmé, Pro or Légende depending on your trophies, plus Vainqueur and Marathonien. Optional.
 - **Setup workshop on AC EVO** 🔧: Apex reads your setup, suggests changes after a few laps and creates an "APEX …" file to load in the garage. Your setup is never changed. Check the values in the garage: AC EVO doesn't give each setting's limits.
+- **More complete setup workshop**: ride height axle by axle (floor hitting the ground, a car running too high), the prototypes' third element, and rake for fast-corner balance (LMU and AC EVO).
 - **Share AC EVO setups** on Discord and on the website, in one click from the workshop.
 - **Fixes**: in the workshop, the LMU folder picker no longer shows when Apex already found it; on Assetto Corsa (2014), camber advice was reversed on the left wheels.
 

@@ -391,7 +391,8 @@ def propose(s: CarSetup, issues: list, findings: list, done: dict | None = None)
                     (None, "repartition", -1),
                 ]
             elif w == "milieu":
-                cands = [(None, "aileron", -1)] if fast else []
+                # virages rapides : l'aéro d'abord (moins d'aileron, ou l'arrière un peu plus haut = l'appui passe devant)
+                cands = [(None, "aileron", -1), (None, "hauteur_ar", +1)] if fast else []
                 cands += [(None, "arb_av", -1), ("F", "ressort", -1), (None, "arb_ar", +1), ("R", "ressort", +1)]
             else:
                 cands = [
@@ -405,7 +406,8 @@ def propose(s: CarSetup, issues: list, findings: list, done: dict | None = None)
             if w == "entrée":
                 cands = [(None, "precharge", +1), (None, "repartition", +1), ("R", "detente_lente", -1), ("F", "butee_lente", +1)]
             elif w == "milieu":
-                cands = [(None, "aileron", +1)] if fast else []
+                # virages rapides : plus d'aileron, ou l'avant un peu plus haut (l'appui recule)
+                cands = [(None, "aileron", +1), (None, "hauteur_av", +1)] if fast else []
                 cands += [(None, "arb_ar", -1), ("R", "ressort", -1), (None, "arb_av", +1), ("F", "ressort", +1)]
             else:
                 cands = [

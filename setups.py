@@ -99,6 +99,10 @@ LABELS = {
     "DiffPreloadSetting": "Précharge du différentiel",
     "WaterRadiatorSetting": "Radiateur eau",
     "OilRadiatorSetting": "Radiateur huile",
+    "Front3rdSpringSetting": "Ressort du 3e élément avant",
+    "Rear3rdSpringSetting": "Ressort du 3e élément arrière",
+    "Front3rdPackerSetting": "Butée du 3e élément avant",
+    "Rear3rdPackerSetting": "Butée du 3e élément arrière",
 }
 SECTION_FR = {"FRONTLEFT": "AVG", "FRONTRIGHT": "AVD", "REARLEFT": "ARG", "REARRIGHT": "ARD"}
 LABELS_EN = {
@@ -130,6 +134,10 @@ LABELS_EN = {
     "DiffPreloadSetting": "Diff preload",
     "WaterRadiatorSetting": "Water radiator",
     "OilRadiatorSetting": "Oil radiator",
+    "Front3rdSpringSetting": "Front third spring",
+    "Rear3rdSpringSetting": "Rear third spring",
+    "Front3rdPackerSetting": "Front third packer",
+    "Rear3rdPackerSetting": "Rear third packer",
 }
 SECTION_EN = {"FRONTLEFT": "FL", "FRONTRIGHT": "FR", "REARLEFT": "RL", "REARRIGHT": "RR"}
 
@@ -763,6 +771,8 @@ class Workshop:
             return None
         if "AntiSway" in key and new == 0 and idx > 0:
             return None  # cran 0 = barre « Detached » (débranchée) : ce n'est pas « un cran plus souple »
+        if re.search(r"d[eé]tach", disp or "", re.I):
+            return None  # élément débranché (3e ressort « Détaché ») : le brancher n'est pas « un cran », on n'y touche pas
         if re.search(r"d[eé]tach", known.get(new, ""), re.I):
             return None
         to_disp, est = known.get(new), False
@@ -1065,6 +1075,9 @@ class Workshop:
         prio = {"blocage": 0, "survirage": 1, "sous-virage": 2, "patinage": 3, "surbraquage": 9}
         coast, power = +1, +1  # différentiel : index↑ = plus de blocage (affichage pas fiable pour le deviner)
         less_pressure = -self._direction(s, "CONTROLS", "BrakePressureSetting", +1)
+        # hauteur de caisse : sens « plus haut » (assiette pour l'aéro, garde au sol)
+        up_f = self._direction(s, "FRONTLEFT", "RideHeightSetting", +1)
+        up_r = self._direction(s, "REARLEFT", "RideHeightSetting", +1)
         balance = 0
         for (k, w), g in sorted(groups.items(), key=lambda kv: (-kv[1]["n"], prio.get(kv[0][0], 5))):
             if balance >= MAX_BALANCE:
@@ -1115,8 +1128,10 @@ class Workshop:
                         ("CONTROLS", "RearBrakeSetting", -bias_dir),
                     ]
                 elif w == "milieu":
+                    # virages rapides : l'aéro d'abord (aileron avant, puis arrière un cran plus haut = plus d'assiette,
+                    # l'appui passe vers l'avant) ; virages lents : la mécanique d'abord
                     cands = (
-                        [("FRONTWING", "FWSetting", +1), ("SUSPENSION", "FrontAntiSwaySetting", -1)]
+                        [("FRONTWING", "FWSetting", +1), ("R*", "RideHeightSetting", up_r), ("SUSPENSION", "FrontAntiSwaySetting", -1)]
                         if fast
                         else [("SUSPENSION", "FrontAntiSwaySetting", -1), ("FRONTWING", "FWSetting", +1)]
                     )
@@ -1145,8 +1160,9 @@ class Workshop:
                         ("SUSPENSION", "RearToeInSetting", +1),
                     ]
                 elif w == "milieu":
+                    # virages rapides : aileron arrière, puis avant un cran plus haut (moins d'assiette, l'appui recule)
                     cands = (
-                        [("REARWING", "RWSetting", +1), ("SUSPENSION", "RearAntiSwaySetting", -1)]
+                        [("REARWING", "RWSetting", +1), ("F*", "RideHeightSetting", up_f), ("SUSPENSION", "RearAntiSwaySetting", -1)]
                         if fast
                         else [("SUSPENSION", "RearAntiSwaySetting", -1), ("REARWING", "RWSetting", +1)]
                     )
@@ -1227,19 +1243,55 @@ class Workshop:
             add_axle(axle, key, -self._direction(s, sec, key, +1), f"{why} ({ax})")
         findings = [f for f in findings if f[0] not in SUSP]
 
+        # 5) garde au sol (suspension.py), par essieu : le fond touche, ou la voiture est plus haute qu'il ne faut
+        ride = {(k, a) for k, a in findings if k in {"ride_up", "ride_up_fast", "ride_down"}}
+        for kind, axle in sorted(ride):
+            if axle not in {"F", "R"}:
+                continue
+            ax = L("avant", "front") if axle == "F" else L("arrière", "rear")
+            up = up_f if axle == "F" else up_r
+            pre = "Front" if axle == "F" else "Rear"
+            spring, packer = pre + "3rdSpringSetting", pre + "3rdPackerSetting"  # 3e élément (prototypes)
+            other = "R" if axle == "F" else "F"
+            before = len(changes)
+            if kind == "ride_up_fast":
+                # à haute vitesse c'est l'appui qui écrase la voiture : on tient d'abord la caisse avec le 3e élément
+                # (prototypes), sinon on remonte cet essieu
+                why = L(
+                    f"le fond touche à l'{ax} à haute vitesse (appui)", f"the floor hits the ground at the {ax} at high speed (downforce)"
+                )
+                for k in (spring, packer):
+                    if len(changes) == before:
+                        add("SUSPENSION", k, self._direction(s, "SUSPENSION", k, +1), why)
+                if len(changes) == before:
+                    add_axle(axle, "RideHeightSetting", up, why)
+            elif kind == "ride_up":
+                why = L(f"le fond touche à l'{ax} (bosses, vibreurs)", f"the floor hits the ground at the {ax} (bumps, kerbs)")
+                add_axle(axle, "RideHeightSetting", up, why)
+                if len(changes) == before:
+                    add("SUSPENSION", packer, self._direction(s, "SUSPENSION", packer, +1), why)
+            elif ("ride_down", other) in ride:
+                # les deux essieux ensemble : plus d'appui sans changer l'équilibre ; à essayer (annulé si plus lent)
+                add_axle(
+                    axle,
+                    "RideHeightSetting",
+                    -up,
+                    L(
+                        "à essayer : le fond reste à plus de 25 mm du sol, un cran plus bas donne plus d'appui",
+                        "worth a try: the floor stays over 25 mm off the ground, one click lower gives more downforce",
+                    ),
+                )
+        findings = [f for f in findings if f[0] not in {"ride_up", "ride_up_fast", "ride_down"}]
+
         sym = (s.get("GENERAL", "Symmetric") or (0,))[0] == 1
         names = L("avant gauche|avant droit|arrière gauche|arrière droit", "front left|front right|rear left|rear right").split("|")
         for kind, i in findings:
-            wheels = [i] if i is not None else []
-            if sym and i is not None:
-                wheels = [i, i ^ 1]  # même réglage des deux côtés
+            if not isinstance(i, int) or not 0 <= i < 4:
+                continue  # constatations de pneu seulement (roue 0 à 3)
+            wheels = [i, i ^ 1] if sym else [i]  # symétrique : même réglage des deux côtés
             for wi in wheels:
                 sec = WHEEL_SECTIONS[wi]
-                why = (
-                    L(f"températures du pneu {names[i]}", f"{names[i]} tyre temperatures")
-                    if i is not None
-                    else L("fond plat qui touche", "floor bottoming")
-                )
+                why = L(f"températures du pneu {names[i]}", f"{names[i]} tyre temperatures")
                 if kind in ("camber_less", "camber_more"):
                     # valeur affichée négative : "moins de carrossage" = valeur qui monte vers 0
                     d = self._direction(s, sec, "CamberSetting", +1)
@@ -1247,10 +1299,6 @@ class Workshop:
                 elif kind in ("pressure_down", "pressure_up"):
                     d = self._direction(s, sec, "PressureSetting", +1)
                     add(sec, "PressureSetting", -d if kind == "pressure_down" else d, why)
-            if kind == "ride_up":
-                for sec in WHEEL_SECTIONS:
-                    d = self._direction(s, sec, "RideHeightSetting", +1)
-                    add(sec, "RideHeightSetting", d, L("fond plat qui touche", "floor bottoming"))
 
         return {**st, "vehicle": s.vehicle, "changes": changes, "error": None}
 

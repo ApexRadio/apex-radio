@@ -2,6 +2,19 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 — atelier setup plus complet (branche `reglages-plus`, sur `version-1.5.9`)
+- Laurent : « je veux qu'elle soit au top ». Relevé des réglages : GT3 25 réglables sur 28 utilisés (restent pneus,
+  carte moteur, angle de braquage : pas de l'équilibre) ; LMP2 26 sur 32 (manquaient le 3e élément) ; Hypercar 26 sur
+  42 à 45 (3e élément complet, migration de freinage, cartes hybrides, différentiel avant).
+- La hauteur de caisse n'était jamais proposée (`ride_up` sans source). Maintenant (`suspension.py`) : fond qui
+  touche sur 2 des 3 derniers tours, par essieu, à haute vitesse (`ride_up_fast` : 3e ressort puis 3e butée plus
+  fermes, sinon cet essieu un cran plus haut) ou à basse vitesse (`ride_up` : un cran plus haut, sinon 3e butée) ;
+  fond à plus de 25 mm aux deux essieux sur 3 tours (`ride_down` : à essayer, un cran plus bas partout).
+- Assiette des virages rapides (LMU et AC EVO) : sous-virage = arrière plus haut après l'aileron, survirage = avant
+  plus haut. Jamais depuis un élément « Détaché » (`_step`).
+- Pas encore : migration de freinage et différentiel avant des Hypercars (sens à vérifier dans LMU), cartes hybrides
+  et carte moteur (stratégie, pas setup), conseils pneus sur AC EVO (sens des 3 zones à vérifier sur le journal).
+
 ## 24/12/2026 — version 1.5.9 préparée (branche `version-1.5.9`, pas encore publiée)
 - Contenu = branche `trophees` (trophées, case « Envoyer mes trophées », site + rôles Discord liés, setups AC EVO)
   + numéro, CHANGELOG, notes de version FR/EN (= annonce Discord automatique). Textes à faire valider par Laurent.

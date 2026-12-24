@@ -48,67 +48,67 @@
   {
    "fr": "pneu plus chaud à l'intérieur : un peu moins de carrossage",
    "en": "tyre hotter on the inside: a bit less camber",
-   "ou": "acevo_setup.py:433",
+   "ou": "acevo_setup.py:435",
    "texte": "band binnenkant warmer: iets minder camber"
   },
   {
    "fr": "pneu plus chaud à l'extérieur : un peu plus de carrossage",
    "en": "tyre hotter on the outside: a bit more camber",
-   "ou": "acevo_setup.py:440",
+   "ou": "acevo_setup.py:442",
    "texte": "band buitenkant warmer: iets meer camber"
   },
   {
    "fr": "milieu du pneu trop chaud : moins de pression",
    "en": "tyre centre too hot: less pressure",
-   "ou": "acevo_setup.py:443",
+   "ou": "acevo_setup.py:445",
    "texte": "midden van de band te warm: minder druk"
   },
   {
    "fr": "bords du pneu trop chauds : plus de pression",
    "en": "tyre edges too hot: more pressure",
-   "ou": "acevo_setup.py:445",
+   "ou": "acevo_setup.py:447",
    "texte": "randen van de band te warm: meer druk"
   },
   {
    "fr": "Va en piste avec la voiture dans AC EVO : Apex trouve alors ses setups.",
    "en": "Get on track with the car in AC EVO: Apex then finds its setups.",
-   "ou": "acevo_setup.py:530",
+   "ou": "acevo_setup.py:532",
    "texte": "Ga met de auto de baan op in AC EVO: dan vindt Apex de setups."
   },
   {
    "fr": "Aucun setup enregistré pour la {0} sur ce circuit. Dans le garage d'AC EVO, enregistre ton setup (par exemple « Base »), puis reviens ici.",
    "en": "No saved setup for the {0} on this track. In the AC EVO garage, save your setup (for example \"Base\"), then come back here.",
-   "ou": "acevo_setup.py:536",
+   "ou": "acevo_setup.py:538",
    "texte": "Geen opgeslagen setup voor de {0} op dit circuit. Sla je setup op in de garage van AC EVO (bijvoorbeeld ‘Base’) en kom dan terug."
   },
   {
    "fr": "Ce setup ne se lit pas : choisis-en un autre.",
    "en": "This setup can't be read: pick another one.",
-   "ou": "acevo_setup.py:547",
+   "ou": "acevo_setup.py:549",
    "texte": "Deze setup is niet te lezen: kies een andere."
   },
   {
    "fr": "Choisis d'abord le setup chargé dans le jeu.",
    "en": "First choose the setup loaded in the game.",
-   "ou": "acevo_setup.py:557",
+   "ou": "acevo_setup.py:559",
    "texte": "Kies eerst de setup die in de game geladen is."
   },
   {
    "fr": "Coche au moins un réglage.",
    "en": "Tick at least one setting.",
-   "ou": "acevo_setup.py:560",
+   "ou": "acevo_setup.py:562",
    "texte": "Vink minstens één instelling aan."
   },
   {
    "fr": "Un fichier de ce nom existe et n'est pas à Apex : rien n'a été écrit.",
    "en": "A file with that name exists and isn't Apex's: nothing was written.",
-   "ou": "acevo_setup.py:572",
+   "ou": "acevo_setup.py:574",
    "texte": "Er bestaat al een bestand met die naam en het is niet van Apex: er is niets geschreven."
   },
   {
    "fr": "Écriture impossible ({0}).",
    "en": "Can't write the file ({0}).",
-   "ou": "acevo_setup.py:578",
+   "ou": "acevo_setup.py:580",
    "texte": "Schrijven niet mogelijk ({0})."
   },
   {
@@ -7594,430 +7594,466 @@
    "texte": "Box deze ronde, einde van de stint{0}."
   },
   {
+   "fr": "Ce setup est pour une {0}, mais tu roules en {1}. Charge au garage un setup de ta voiture (Apex le détecte tout seul) ou choisis-le dans la liste.",
+   "en": "This setup is for a {0}, but you're driving a {1}. Load a setup for your car in the garage (Apex detects it) or pick it in the list.",
+   "ou": "setups.py:1001",
+   "texte": "Deze setup is voor een {0}, maar je rijdt een {1}. Laad in de garage een setup van je auto (Apex herkent hem vanzelf) of kies hem in de lijst."
+  },
+  {
    "fr": "GENERAL",
    "en": "FuelSetting",
-   "ou": "setups.py:1012",
+   "ou": "setups.py:1022",
    "texte": "GENERAL"
-  },
-  {
-   "fr": "Aileron avant",
-   "en": "Front wing",
-   "ou": "setups.py:104",
-   "texte": "Voorvleugel"
-  },
-  {
-   "fr": "Aileron arrière",
-   "en": "Rear wing",
-   "ou": "setups.py:104",
-   "texte": "Achtervleugel"
-  },
-  {
-   "fr": "Différentiel (accélération)",
-   "en": "Diff (power)",
-   "ou": "setups.py:104",
-   "texte": "Differentieel (gas)"
-  },
-  {
-   "fr": "Différentiel (lever de pied)",
-   "en": "Diff (coast)",
-   "ou": "setups.py:104",
-   "texte": "Differentieel (gas los)"
-  },
-  {
-   "fr": "Carrossage",
-   "en": "Camber",
-   "ou": "setups.py:104",
-   "texte": "Camber"
-  },
-  {
-   "fr": "Pression",
-   "en": "Pressure",
-   "ou": "setups.py:104",
-   "texte": "Druk"
-  },
-  {
-   "fr": "Hauteur de caisse",
-   "en": "Ride height",
-   "ou": "setups.py:104",
-   "texte": "Rijhoogte"
-  },
-  {
-   "fr": "Pression de freinage",
-   "en": "Brake pressure",
-   "ou": "setups.py:104",
-   "texte": "Remdruk"
-  },
-  {
-   "fr": "Écopes de frein avant",
-   "en": "Front brake ducts",
-   "ou": "setups.py:104",
-   "texte": "Remkoeling voor"
-  },
-  {
-   "fr": "Écopes de frein arrière",
-   "en": "Rear brake ducts",
-   "ou": "setups.py:104",
-   "texte": "Remkoeling achter"
-  },
-  {
-   "fr": "Ressort",
-   "en": "Spring",
-   "ou": "setups.py:104",
-   "texte": "Veer"
-  },
-  {
-   "fr": "Compression lente",
-   "en": "Slow bump",
-   "ou": "setups.py:104",
-   "texte": "Compressie langzaam"
-  },
-  {
-   "fr": "Compression rapide",
-   "en": "Fast bump",
-   "ou": "setups.py:104",
-   "texte": "Compressie snel"
-  },
-  {
-   "fr": "Détente lente",
-   "en": "Slow rebound",
-   "ou": "setups.py:104",
-   "texte": "Uitgaande demping langzaam"
-  },
-  {
-   "fr": "Détente rapide",
-   "en": "Fast rebound",
-   "ou": "setups.py:104",
-   "texte": "Uitgaande demping snel"
-  },
-  {
-   "fr": "Butée",
-   "en": "Packer",
-   "ou": "setups.py:104",
-   "texte": "Bumpstop"
-  },
-  {
-   "fr": "Pincement avant",
-   "en": "Front toe",
-   "ou": "setups.py:104",
-   "texte": "Toespoor voor"
-  },
-  {
-   "fr": "Pincement arrière",
-   "en": "Rear toe",
-   "ou": "setups.py:104",
-   "texte": "Toespoor achter"
-  },
-  {
-   "fr": "Précharge du différentiel",
-   "en": "Diff preload",
-   "ou": "setups.py:104",
-   "texte": "Voorspanning differentieel"
-  },
-  {
-   "fr": "Radiateur eau",
-   "en": "Water radiator",
-   "ou": "setups.py:104",
-   "texte": "Waterradiator"
-  },
-  {
-   "fr": "Radiateur huile",
-   "en": "Oil radiator",
-   "ou": "setups.py:104",
-   "texte": "Olieradiator"
   },
   {
    "fr": "FRONTLEFT",
    "en": "FRONTRIGHT",
-   "ou": "setups.py:1042",
+   "ou": "setups.py:1052",
    "texte": "FRONTLEFT"
   },
   {
    "fr": "REARLEFT",
    "en": "REARRIGHT",
-   "ou": "setups.py:1042",
+   "ou": "setups.py:1052",
    "texte": "REARLEFT"
+  },
+  {
+   "fr": "Aileron avant",
+   "en": "Front wing",
+   "ou": "setups.py:108",
+   "texte": "Voorvleugel"
+  },
+  {
+   "fr": "Aileron arrière",
+   "en": "Rear wing",
+   "ou": "setups.py:108",
+   "texte": "Achtervleugel"
+  },
+  {
+   "fr": "Différentiel (accélération)",
+   "en": "Diff (power)",
+   "ou": "setups.py:108",
+   "texte": "Differentieel (gas)"
+  },
+  {
+   "fr": "Différentiel (lever de pied)",
+   "en": "Diff (coast)",
+   "ou": "setups.py:108",
+   "texte": "Differentieel (gas los)"
+  },
+  {
+   "fr": "Carrossage",
+   "en": "Camber",
+   "ou": "setups.py:108",
+   "texte": "Camber"
+  },
+  {
+   "fr": "Pression",
+   "en": "Pressure",
+   "ou": "setups.py:108",
+   "texte": "Druk"
+  },
+  {
+   "fr": "Hauteur de caisse",
+   "en": "Ride height",
+   "ou": "setups.py:108",
+   "texte": "Rijhoogte"
+  },
+  {
+   "fr": "Pression de freinage",
+   "en": "Brake pressure",
+   "ou": "setups.py:108",
+   "texte": "Remdruk"
+  },
+  {
+   "fr": "Écopes de frein avant",
+   "en": "Front brake ducts",
+   "ou": "setups.py:108",
+   "texte": "Remkoeling voor"
+  },
+  {
+   "fr": "Écopes de frein arrière",
+   "en": "Rear brake ducts",
+   "ou": "setups.py:108",
+   "texte": "Remkoeling achter"
+  },
+  {
+   "fr": "Ressort",
+   "en": "Spring",
+   "ou": "setups.py:108",
+   "texte": "Veer"
+  },
+  {
+   "fr": "Compression lente",
+   "en": "Slow bump",
+   "ou": "setups.py:108",
+   "texte": "Compressie langzaam"
+  },
+  {
+   "fr": "Compression rapide",
+   "en": "Fast bump",
+   "ou": "setups.py:108",
+   "texte": "Compressie snel"
+  },
+  {
+   "fr": "Détente lente",
+   "en": "Slow rebound",
+   "ou": "setups.py:108",
+   "texte": "Uitgaande demping langzaam"
+  },
+  {
+   "fr": "Détente rapide",
+   "en": "Fast rebound",
+   "ou": "setups.py:108",
+   "texte": "Uitgaande demping snel"
+  },
+  {
+   "fr": "Butée",
+   "en": "Packer",
+   "ou": "setups.py:108",
+   "texte": "Bumpstop"
+  },
+  {
+   "fr": "Pincement avant",
+   "en": "Front toe",
+   "ou": "setups.py:108",
+   "texte": "Toespoor voor"
+  },
+  {
+   "fr": "Pincement arrière",
+   "en": "Rear toe",
+   "ou": "setups.py:108",
+   "texte": "Toespoor achter"
+  },
+  {
+   "fr": "Précharge du différentiel",
+   "en": "Diff preload",
+   "ou": "setups.py:108",
+   "texte": "Voorspanning differentieel"
+  },
+  {
+   "fr": "Radiateur eau",
+   "en": "Water radiator",
+   "ou": "setups.py:108",
+   "texte": "Waterradiator"
+  },
+  {
+   "fr": "Radiateur huile",
+   "en": "Oil radiator",
+   "ou": "setups.py:108",
+   "texte": "Olieradiator"
+  },
+  {
+   "fr": "Ressort du 3e élément avant",
+   "en": "Front third spring",
+   "ou": "setups.py:108",
+   "texte": "Veer van het derde element voor"
+  },
+  {
+   "fr": "Ressort du 3e élément arrière",
+   "en": "Rear third spring",
+   "ou": "setups.py:108",
+   "texte": "Veer van het derde element achter"
+  },
+  {
+   "fr": "Butée du 3e élément avant",
+   "en": "Front third packer",
+   "ou": "setups.py:108",
+   "texte": "Aanslag van het derde element voor"
+  },
+  {
+   "fr": "Butée du 3e élément arrière",
+   "en": "Rear third packer",
+   "ou": "setups.py:108",
+   "texte": "Aanslag van het derde element achter"
   },
   {
    "fr": "{0} (et {1} autre{2})",
    "en": "{0} (and {1} more)",
-   "ou": "setups.py:1078",
+   "ou": "setups.py:1091",
    "texte": "{0} (en nog {1})"
   },
   {
    "fr": "F*",
    "en": "R*",
-   "ou": "setups.py:1172",
+   "ou": "setups.py:1188",
    "texte": "F*"
   },
   {
    "fr": "freins {0} trop chauds ({1} °C)",
    "en": "{0} brakes too hot ({1} °C)",
-   "ou": "setups.py:1191",
+   "ou": "setups.py:1207",
    "texte": "remmen {0} te heet ({1} °C)"
   },
   {
    "fr": "freins {0} trop froids ({1} °C)",
    "en": "{0} brakes too cold ({1} °C)",
-   "ou": "setups.py:1193",
+   "ou": "setups.py:1209",
    "texte": "remmen {0} te koud ({1} °C)"
   },
   {
    "fr": "eau",
    "en": "water",
-   "ou": "setups.py:1198",
+   "ou": "setups.py:1214",
    "texte": "water"
   },
   {
    "fr": "huile",
    "en": "oil",
-   "ou": "setups.py:1199",
+   "ou": "setups.py:1215",
    "texte": "olie"
   },
   {
    "fr": "moteur trop chaud ({0} {1} °C)",
    "en": "engine too hot ({0} {1} °C)",
-   "ou": "setups.py:1202",
+   "ou": "setups.py:1218",
    "texte": "motor te warm ({0} {1} °C)"
   },
   {
    "fr": "moteur trop froid ({0} {1} °C)",
    "en": "engine too cold ({0} {1} °C)",
-   "ou": "setups.py:1204",
+   "ou": "setups.py:1220",
    "texte": "motor te koud ({0} {1} °C)"
   },
   {
    "fr": "vibreurs mal encaissés, la voiture saute",
    "en": "kerbs badly absorbed, the car is jumping",
-   "ou": "setups.py:1210",
+   "ou": "setups.py:1226",
    "texte": "kerbs slecht opgevangen, de auto springt"
   },
   {
    "fr": "la roue décolle après les bosses et les vibreurs",
    "en": "the wheel lifts off after bumps and kerbs",
-   "ou": "setups.py:1214",
+   "ou": "setups.py:1230",
    "texte": "het wiel komt los na hobbels en kerbs"
   },
   {
    "fr": "la suspension talonne sur sa butée",
    "en": "the suspension is hitting its bump stop",
-   "ou": "setups.py:1218",
+   "ou": "setups.py:1234",
    "texte": "de vering slaat op de aanslag"
+  },
+  {
+   "fr": "le fond touche à l'{0} à haute vitesse (appui)",
+   "en": "the floor hits the ground at the {0} at high speed (downforce)",
+   "ou": "setups.py:1260",
+   "texte": "de bodem raakt de grond {0} op hoge snelheid (downforce)"
+  },
+  {
+   "fr": "le fond touche à l'{0} (bosses, vibreurs)",
+   "en": "the floor hits the ground at the {0} (bumps, kerbs)",
+   "ou": "setups.py:1269",
+   "texte": "de bodem raakt de grond {0} (hobbels, kerbstones)"
+  },
+  {
+   "fr": "à essayer : le fond reste à plus de 25 mm du sol, un cran plus bas donne plus d'appui",
+   "en": "worth a try: the floor stays over 25 mm off the ground, one click lower gives more downforce",
+   "ou": "setups.py:1279",
+   "texte": "om te proberen: de bodem blijft meer dan 25 mm van de grond, één klik lager geeft meer downforce"
   },
   {
    "fr": "températures du pneu {0}",
    "en": "{0} tyre temperatures",
-   "ou": "setups.py:1239",
+   "ou": "setups.py:1294",
    "texte": "Bandentemperaturen {0}"
-  },
-  {
-   "fr": "fond plat qui touche",
-   "en": "floor bottoming",
-   "ou": "setups.py:1241",
-   "texte": "de bodem raakt de grond"
   },
   {
    "fr": "Coche d'abord un conseil.",
    "en": "Tick a suggestion first.",
-   "ou": "setups.py:1335",
+   "ou": "setups.py:1383",
    "texte": "Vink eerst een advies aan."
   },
   {
    "fr": "Rien à créer.",
    "en": "Nothing to create.",
-   "ou": "setups.py:1345",
+   "ou": "setups.py:1393",
    "texte": "Niets om te maken."
   },
   {
    "fr": "Un fichier « {0} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "A file \"{0}\" already exists and wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1354",
+   "ou": "setups.py:1402",
    "texte": "Er bestaat al een bestand „{0}\" dat niet door Apex Radio is gemaakt: daar blijf ik af."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups. Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
    "en": "Windows won't allow writing to the setups folder. Run Apex Radio as administrator, or move LMU out of Program Files.",
-   "ou": "setups.py:1398",
+   "ou": "setups.py:1446",
    "texte": "Windows staat schrijven in de setupmap niet toe. Start Apex Radio als administrator of verplaats LMU uit Program Files."
   },
   {
    "fr": "Donne un nom au fichier.",
    "en": "Give the file a name.",
-   "ou": "setups.py:1432",
+   "ou": "setups.py:1480",
    "texte": "Geef het bestand een naam."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups.",
    "en": "Windows won't allow writing to the setups folder.",
-   "ou": "setups.py:1450",
+   "ou": "setups.py:1498",
    "texte": "Windows staat schrijven in de setupmap niet toe."
   },
   {
    "fr": "autre fichier",
    "en": "separate file",
-   "ou": "setups.py:1460",
+   "ou": "setups.py:1508",
    "texte": "ander bestand"
   },
   {
    "fr": "Version introuvable.",
    "en": "Version not found.",
-   "ou": "setups.py:1481",
+   "ou": "setups.py:1529",
    "texte": "Versie niet gevonden."
   },
   {
    "fr": "« {0} » n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "\"{0}\" wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1486",
+   "ou": "setups.py:1534",
    "texte": "„{0}\" is niet door Apex Radio gemaakt: daar blijf ik af."
   },
   {
    "fr": "Tu roules avec le setup d'usine : il n'existe pas en fichier, donc Apex ne peut pas le modifier. Dans le garage de LMU, clique sur Enregistrer et donne-lui un nom (par exemple « Base »). Apex le détectera tout seul et pourra créer le setup modifié.",
    "en": "You're driving the default setup: it isn't saved as a file, so Apex can't change it. In the LMU garage, click Save and give it a name (for example \"Base\"). Apex will pick it up automatically and can then create the modified setup.",
-   "ou": "setups.py:208",
+   "ou": "setups.py:216",
    "texte": "Je rijdt met de standaardsetup: die bestaat niet als bestand, dus Apex kan hem niet aanpassen. Klik in de LMU-garage op Opslaan en geef hem een naam (bijvoorbeeld „Base\"). Apex pikt hem dan automatisch op en kan de aangepaste setup maken."
   },
   {
    "fr": "Qualif",
    "en": "Course",
-   "ou": "setups.py:413",
+   "ou": "setups.py:421",
    "texte": "Qualif"
   },
   {
    "fr": "Bilan du setup {0} : {1} plus rapide que {2}",
    "en": "Setup {0} review: {1} faster than {2}",
-   "ou": "setups.py:628",
+   "ou": "setups.py:636",
    "texte": "Setup-balans {0}: {1} sneller dan {2}"
   },
   {
    "fr": "Bilan du setup {0} : même chrono que {1}",
    "en": "Setup {0} review: same lap time as {1}",
-   "ou": "setups.py:630",
+   "ou": "setups.py:638",
    "texte": "Setup-balans {0}: zelfde rondetijd als {1}"
   },
   {
    "fr": ", et ce problème a disparu : {0}",
    "en": ", and this problem is gone: {0}",
-   "ou": "setups.py:633",
+   "ou": "setups.py:641",
    "texte": ", en dit probleem is weg: {0}"
   },
   {
    "fr": ". On le garde.",
    "en": ". We keep it.",
-   "ou": "setups.py:634",
+   "ou": "setups.py:642",
    "texte": ". Die houden we."
   },
   {
    "fr": "Bilan du setup {0} : {1} plus lent que {2}",
    "en": "Setup {0} review: {1} slower than {2}",
-   "ou": "setups.py:637",
+   "ou": "setups.py:645",
    "texte": "Setup-balans {0}: {1} langzamer dan {2}"
   },
   {
    "fr": ", et un nouveau problème : {0}",
    "en": ", and a new problem: {0}",
-   "ou": "setups.py:642",
+   "ou": "setups.py:650",
    "texte": ", en een nieuw probleem: {0}"
   },
   {
    "fr": ". Je te conseille de revenir à {0}, c'est un bouton dans l'atelier.",
    "en": ". I'd go back to {0}, there's a button in the workshop.",
-   "ou": "setups.py:643",
+   "ou": "setups.py:651",
    "texte": ". Ik zou teruggaan naar {0}, daar is een knop voor in de werkplaats."
   },
   {
    "fr": "Bilan du setup {0} : pas de vraie différence avec {1}. Garde celui où tu te sens le mieux.",
    "en": "Setup {0} review: no real difference from {1}. Keep the one you feel best in.",
-   "ou": "setups.py:648",
+   "ou": "setups.py:656",
    "texte": "Setup-balans {0}: geen echt verschil met {1}. Hou degene waarin je je het best voelt."
   },
   {
    "fr": "camber_less",
    "en": "camber_more",
-   "ou": "setups.py:710",
+   "ou": "setups.py:718",
    "texte": "camber_less"
   },
   {
    "fr": "pressure_down",
    "en": "pressure_up",
-   "ou": "setups.py:713",
+   "ou": "setups.py:721",
    "texte": "pressure_down"
   },
   {
    "fr": "plus fermé",
    "en": "more closed",
-   "ou": "setups.py:785",
+   "ou": "setups.py:795",
    "texte": "meer gesloten"
   },
   {
    "fr": "plus ouvert",
    "en": "more open",
-   "ou": "setups.py:785",
+   "ou": "setups.py:795",
    "texte": "meer open"
   },
   {
    "fr": "{0}{1} cran{2}",
    "en": "{0}{1} click{2}",
-   "ou": "setups.py:789",
+   "ou": "setups.py:799",
    "texte": "{0}{1} {2?klikken:klik}"
   },
   {
    "fr": "réglage fait en piste",
    "en": "set on track",
-   "ou": "setups.py:865",
+   "ou": "setups.py:875",
    "texte": "ingesteld op de baan"
   },
   {
    "fr": "{0} ({1} % à l'avant)",
    "en": "{0} ({1} % front)",
-   "ou": "setups.py:894",
+   "ou": "setups.py:904",
    "texte": "{0} ({1} % voor)"
   },
   {
    "fr": "abs",
    "en": "AntilockBrakeSystemMapSetting",
-   "ou": "setups.py:899",
+   "ou": "setups.py:909",
    "texte": "abs"
   },
   {
    "fr": "{0} (sur {1})",
    "en": "{0} ({1})",
-   "ou": "setups.py:919",
+   "ou": "setups.py:929",
    "texte": "{0} (op {1})"
   },
   {
    "fr": "Essence au départ",
    "en": "Starting fuel",
-   "ou": "setups.py:950",
+   "ou": "setups.py:960",
    "texte": "Startbrandstof"
   },
   {
    "fr": "essence pour la qualif : ",
    "en": "fuel for qualifying: ",
-   "ou": "setups.py:957",
+   "ou": "setups.py:967",
    "texte": "brandstof voor de kwalificatie: "
   },
   {
    "fr": "essence pour la course : ",
    "en": "fuel for the race: ",
-   "ou": "setups.py:959",
+   "ou": "setups.py:969",
    "texte": "brandstof voor de race:"
   },
   {
    "fr": "Choisis d'abord le setup que tu utilises.",
    "en": "First choose the setup you're using.",
-   "ou": "setups.py:979",
+   "ou": "setups.py:989",
    "texte": "Kies eerst de setup die je gebruikt."
   },
   {
    "fr": "Fichier introuvable.",
    "en": "File not found.",
-   "ou": "setups.py:982",
+   "ou": "setups.py:992",
    "texte": "Bestand niet gevonden."
-  },
-  {
-   "fr": "Ce setup est pour une {0}, mais tu roules en {1}. Charge au garage un setup de ta voiture (Apex le détecte tout seul) ou choisis-le dans la liste.",
-   "en": "This setup is for a {0}, but you're driving a {1}. Load a setup for your car in the garage (Apex detects it) or pick it in the list.",
-   "ou": "setups.py:991",
-   "texte": "Deze setup is voor een {0}, maar je rijdt een {1}. Laad in de garage een setup van je auto (Apex herkent hem vanzelf) of kies hem in de lijst."
   },
   {
    "fr": "Setup",
@@ -13351,5 +13387,8 @@
     "hallo|hoi|goedemorgen|goedendag"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "fond plat qui touche": "de bodem raakt de grond"
+ }
 }

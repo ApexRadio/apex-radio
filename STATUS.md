@@ -30,7 +30,9 @@
   (portraits illustrés, style néon Apex, 24 personnages en 4 planches de 6) ; il envoie les planches, on les découpe.
 - **Fiches des ingés faites** (commit 4749934) : 18 portraits découpés des planches ChatGPT de Laurent (planche 3 : version 1,
   sauf Caro prise dans la version 2), `ui/portraits/<id>.webp` 256 px ; fiches cliquables sous « Voix de l'ingénieur ».
-  **Manque la planche 1** (Estelle, Paul, Siwis, Alba, Anna, Azelma : initiale en attendant). **Installé chez Laurent (tuto33).**
+  Installé chez Laurent (tuto33). **Planche 1 reçue le 24/12** (Estelle, Paul, Siwis, Alba, Anna, Azelma) : les 24 portraits
+  prévus sont là, toutes les voix FR en ont un (test). Installé (tuto34). Sans portrait (initiale) : Northern, les voix
+  DE/ES/IT/PT/NL et les 2 Kokoro, soit 12 voix (2 planches de plus si Laurent veut).
 
 ## 24/12/2026 — atelier setup plus complet (branche `reglages-plus`, sur `version-1.5.9`)
 - Laurent : « je veux qu'elle soit au top ». Relevé des réglages : GT3 25 réglables sur 28 utilisés (restent pneus,

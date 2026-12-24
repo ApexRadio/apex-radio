@@ -8,14 +8,14 @@
 - **Rôles Discord automatiques** : coche « Envoyer mes trophées » dans ⚙️ Réglages → Site Apex Radio, puis sur Discord : nom du serveur → **Rôles liés**. Rookie, Pilote, Pilote confirmé, Pro ou Légende selon tes trophées, et aussi Vainqueur et Marathonien. C'est facultatif.
 - **Atelier setup sur AC EVO** 🔧 : Apex lit ton setup, propose des réglages après quelques tours et crée un fichier « APEX … » à charger au garage. Ton setup n'est jamais modifié. Vérifie les valeurs au garage : AC EVO ne donne pas les limites de chaque réglage.
 - **Partage des setups AC EVO** sur Discord et sur le site, en un clic depuis l'atelier.
-- **Correction** : dans l'atelier, le choix du dossier de LMU ne s'affiche plus quand Apex l'a déjà trouvé.
+- **Corrections** : dans l'atelier, le choix du dossier de LMU ne s'affiche plus quand Apex l'a déjà trouvé ; sur Assetto Corsa (2014), les conseils de carrossage étaient inversés sur les roues gauches.
 
 🇬🇧
 - **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex (races, wins, hours, records, stints, shared setups…). "🏆 TROPHIES" button at the top of the dashboard: your past races already count.
 - **Automatic Discord roles**: tick "Send my trophies" in ⚙️ Settings → Apex Radio website, then on Discord: server name → **Linked Roles**. Rookie, Pilote, Pilote confirmé, Pro or Légende depending on your trophies, plus Vainqueur and Marathonien. Optional.
 - **Setup workshop on AC EVO** 🔧: Apex reads your setup, suggests changes after a few laps and creates an "APEX …" file to load in the garage. Your setup is never changed. Check the values in the garage: AC EVO doesn't give each setting's limits.
 - **Share AC EVO setups** on Discord and on the website, in one click from the workshop.
-- **Fix**: in the workshop, the LMU folder picker no longer shows when Apex already found it.
+- **Fixes**: in the workshop, the LMU folder picker no longer shows when Apex already found it; on Assetto Corsa (2014), camber advice was reversed on the left wheels.
 
 ## 1.4.5
 🇫🇷

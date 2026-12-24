@@ -6,7 +6,7 @@
   {
    "fr": "st",
    "en": "s1",
-   "ou": "ac1.py:410",
+   "ou": "ac1.py:420",
    "texte": "st"
   },
   {
@@ -1776,13 +1776,13 @@
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1455",
+   "ou": "app.py:1458",
    "texte": "Gespeichert in {0}. Lade es in der Garage."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1487",
+   "ou": "app.py:1490",
    "texte": "Setup auf Version {0} zurückgesetzt. Lade es in der Box neu."
   },
   {
@@ -1794,19 +1794,19 @@
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1522",
+   "ou": "app.py:1525",
    "texte": "Gespeichert in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1529",
+   "ou": "app.py:1532",
    "texte": "Setup {0} aktualisiert, Version {1}. Lade es in der Box neu, ich analysiere noch einmal."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1557",
+   "ou": "app.py:1560",
    "texte": "Funkcheck, hörst du mich hier?"
   },
   {
@@ -1818,13 +1818,13 @@
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1577",
+   "ou": "app.py:1580",
    "texte": "Ich lade die Stimme von {1} herunter, {2} übernimmt den Funk in einer Minute."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1584",
+   "ou": "app.py:1587",
    "texte": "Funkcheck. Hörst du mich? Wir sind bereit fürs Rennen."
   },
   {
@@ -1848,7 +1848,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:1972",
+   "ou": "app.py:1975",
    "texte": "Dieser Ordner enthält keine LMU-Setups."
   },
   {
@@ -8874,85 +8874,85 @@
   {
    "fr": "Obtenu",
    "en": "Unlocked",
-   "ou": "trophees.py:375",
+   "ou": "trophees.py:376",
    "texte": "Erhalten"
   },
   {
    "fr": "Pas encore",
    "en": "Not yet",
-   "ou": "trophees.py:375",
+   "ou": "trophees.py:376",
    "texte": "Noch nicht"
   },
   {
    "fr": "tout débloqué",
    "en": "all unlocked",
-   "ou": "trophees.py:382",
+   "ou": "trophees.py:383",
    "texte": "alles freigeschaltet"
   },
   {
    "fr": "pas encore de rôle",
    "en": "no role yet",
-   "ou": "trophees.py:394",
+   "ou": "trophees.py:395",
    "texte": "noch keine Rolle"
   },
   {
    "fr": "Vainqueur",
    "en": "Winner",
-   "ou": "trophees.py:397",
+   "ou": "trophees.py:398",
    "texte": "Sieger"
   },
   {
    "fr": "Marathonien (100 h)",
    "en": "Marathon runner (100 h)",
-   "ou": "trophees.py:398",
+   "ou": "trophees.py:399",
    "texte": "Marathonfahrer (100 h)"
   },
   {
    "fr": "Trophées",
    "en": "Trophies",
-   "ou": "trophees.py:401",
+   "ou": "trophees.py:402",
    "texte": "Trophäen"
   },
   {
    "fr": "Rôle Discord",
    "en": "Discord role",
-   "ou": "trophees.py:403",
+   "ou": "trophees.py:404",
    "texte": "Discord-Rolle"
   },
   {
    "fr": "prochain : {0} à {1} trophées",
    "en": "next: {0} at {1} trophies",
-   "ou": "trophees.py:404",
+   "ou": "trophees.py:405",
    "texte": "nächste: {0} ab {1} Trophäen"
   },
   {
    "fr": "Rôle à part",
    "en": "Extra role",
-   "ou": "trophees.py:407",
+   "ou": "trophees.py:408",
    "texte": "Sonderrolle"
   },
   {
    "fr": "obtenu",
    "en": "unlocked",
-   "ou": "trophees.py:408",
+   "ou": "trophees.py:409",
    "texte": "erhalten"
   },
   {
    "fr": "pas encore",
    "en": "not yet",
-   "ou": "trophees.py:408",
+   "ou": "trophees.py:409",
    "texte": "noch nicht"
   },
   {
    "fr": "Comptés avec ce qu’Apex garde sur ce PC, passé compris. Chaque niveau (bronze, argent, or) compte pour un trophée.",
    "en": "Counted from what Apex keeps on this PC, past included. Each level (bronze, silver, gold) counts as one trophy.",
-   "ou": "trophees.py:422",
+   "ou": "trophees.py:423",
    "texte": "Gezählt mit dem, was Apex auf diesem PC speichert, Vergangenheit inklusive. Jede Stufe (Bronze, Silber, Gold) zählt als eine Trophäe."
   },
   {
    "fr": "Trophées · Apex Radio",
    "en": "Trophies · Apex Radio",
-   "ou": "trophees.py:426",
+   "ou": "trophees.py:427",
    "texte": "Trophäen · Apex Radio"
   },
   {

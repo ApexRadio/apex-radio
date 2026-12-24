@@ -1448,6 +1448,9 @@ def make_handler(state: State):
                         req.get("ids") or [], state.beh.issues, state.beh.setup_findings(), getattr(state.workshop, "mode", "Course")
                     )
                     if out.get("ok"):
+                        import trophees
+
+                        trophees.count("atelier")  # trophée « Atelier setup », comme les versions APEX de LMU
                         state.beh.reset_analysis()
                         name = out["file"][: -len(".carsetup")]
                         state.eng.say(

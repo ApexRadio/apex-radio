@@ -469,6 +469,16 @@ def _txt(v) -> str:
 PSI_TO_KPA = 6.894757
 
 
+def _tyre_line(acc: dict) -> str:
+    """« AC EVO pneus, tour 3 : I/M/O AVG 0/0/0 … | G/C/D AVG 80/84/88 … » (moyennes du tour, en °C)."""
+    n = max(1, acc["n"])
+
+    def zones(rows):
+        return " ".join(f"{w} " + "/".join(f"{v / n:.0f}" for v in r) for w, r in zip("AVG AVD ARG ARD".split(), rows))
+
+    return f"  AC EVO pneus, tour {acc['lap']} : I/M/O {zones(acc['imo'])} | G/C/D {zones(acc['lcr'])}"
+
+
 class _Page:
     """Une zone de mémoire partagée Windows, ouverte en lecture seule."""
 
@@ -592,6 +602,7 @@ class ACEvoSource:
         self._was_box = False
         self._last_spd = {}
         self._prog = {}  # course : progression cumulée de chaque voiture (tours + fraction), pour le classement
+        self._tyre_acc = None  # moyennes du tour des 3 zones de chaque pneu (journal, voir _tyre_log)
 
     def _open(self) -> bool:
         return sys.platform == "win32" and all(p.open() for p in self.pages.values())
@@ -650,6 +661,23 @@ class ACEvoSource:
         cars = [{"id": i, "x": o[0], "z": o[1]} for i, o in zip(ids, others)]
         return {"me": (mx, mz), "others": others, "t": time.monotonic() - self._t0, "cars": cars}
 
+    def _tyre_log(self, lap: int, speed: float, pits: bool, imo: list, lcr: list) -> None:
+        """Une ligne par tour dans le journal : la moyenne des 3 zones de chaque pneu, telles que le jeu les donne
+        (physique : intérieur / milieu / extérieur ; graphique : gauche / centre / droite). Sert à savoir dans quel sens
+        les lire avant d'en tirer des conseils de carrossage et de pression (24/12)."""
+        acc = self._tyre_acc
+        if acc is None or acc["lap"] != lap:
+            if acc and acc["n"] >= 100:
+                print(_tyre_line(acc))
+            acc = self._tyre_acc = {"lap": lap, "n": 0, "imo": [[0.0] * 3 for _ in range(4)], "lcr": [[0.0] * 3 for _ in range(4)]}
+        if pits or speed < 15:
+            return
+        acc["n"] += 1
+        for k in range(4):
+            for j in range(3):
+                acc["imo"][k][j] += imo[k][j]
+                acc["lcr"][k][j] += lcr[k][j]
+
     def fast_sample(self) -> dict | None:
         """Dynamique de ta voiture (~50 fois/s) pour l'analyse du pilotage : blocages, patinage, sous/survirage.
         Mêmes clés et mêmes unités que LMU (voir telemetry.dynamics_sample)."""
@@ -660,6 +688,13 @@ class ACEvoSource:
             return None
         p = self.pages["physics"].read(Physics)
         core = [float(x) for x in p.tyreCoreTemperature]
+        self._tyre_log(
+            int(g.totalLapCount),
+            float(p.speedKmh) / 3.6,
+            bool(g.inPitLane),
+            [(float(a), float(b), float(c)) for a, b, c in zip(p.tyreTempI, p.tyreTempM, p.tyreTempO)],
+            [(float(t.tempLeft), float(t.tempCenter), float(t.tempRight)) for t in (g.tyreLF, g.tyreRF, g.tyreLR, g.tyreRR)],
+        )
         bias = float(p.brakeBias)  # part à l'avant (0,62) ; LMU donne la part à l'arrière
         return {
             "lap": int(g.totalLapCount),

@@ -122,7 +122,7 @@ def _counters() -> dict:
 
 
 def count(key: str, n: int = 1) -> None:
-    """+1 à un compteur gardé dans trophees.json (questions, propres, relais, partages)."""
+    """+1 à un compteur gardé dans trophees.json (questions, propres, relais, partages, atelier = fichiers APEX d'AC EVO)."""
     with _lock:
         d = _counters()
         d[key] = int(d.get(key) or 0) + n
@@ -265,6 +265,7 @@ def _stats() -> dict:
             if b is None or t < b:
                 best[key] = t
     st["circuits"], st["voitures"], st["jeux"] = len(circuits), len(cars), len(games)
+    c = _counters()
     try:
         hist = json.loads(SETUPS.read_text(encoding="utf-8"))
         st["setups"] = sum(
@@ -276,13 +277,13 @@ def _stats() -> dict:
         )
     except Exception:
         st["setups"] = 0
+    st["setups"] += int(c.get("atelier") or 0)  # + fichiers APEX créés sur AC EVO (compteur)
     shared = 0
     for folder in SHARED:
         try:
             shared += sum(1 for p in folder.iterdir() if p.is_file())
         except OSError:
             pass
-    c = _counters()
     st["partages"] = shared + int(c.get("partages") or 0)  # + setups partagés (Discord, équipe, site)
     try:
         st["tuto"] = int(TUTO_END in (json.loads(TUTO.read_text(encoding="utf-8")).get("shown") or []))

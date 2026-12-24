@@ -402,6 +402,16 @@ def _lvl(v: float) -> int:
     return 0 if v < 0.15 else 1 if v < 0.6 else 2
 
 
+def _lcr(inner, mid, outer) -> list:
+    """Températures intérieur / milieu / extérieur d'AC1 rangées de gauche à droite, comme LMU (ce qu'attend l'analyse
+    des pneus) : sur une roue gauche l'extérieur est à gauche, sur une roue droite l'intérieur est à gauche.
+    Avant (24/12) : rangées intérieur / milieu / extérieur partout, donc conseils de carrossage inversés à gauche."""
+    return [
+        [float(o), float(m), float(i)] if k % 2 == 0 else [float(i), float(m), float(o)]
+        for k, (i, m, o) in enumerate(zip(inner, mid, outer))
+    ]
+
+
 def _tyre_opt(compound: str, wet: bool) -> float:
     """AC1 ne donne pas la température idéale des pneus : valeur usuelle selon le type de gomme."""
     low = (compound or "").lower()
@@ -564,9 +574,7 @@ class AC1Source:
             "brk": float(p.brake),
             "alpha": alpha,
             "ratio": ratio,
-            "temps": [[float(a), float(b), float(c)] for a, b, c in zip(p.tyreTempI, p.tyreTempM, p.tyreTempO)]
-            if any(p.tyreTempM)
-            else [[t, t, t] for t in core],
+            "temps": _lcr(p.tyreTempI, p.tyreTempM, p.tyreTempO) if any(p.tyreTempM) else [[t, t, t] for t in core],
             "opt": 85.0,
             "ride": [r / 1000 if r > 1 else r for r in rh],  # mm -> m si besoin
             "tc": float(p.tc),

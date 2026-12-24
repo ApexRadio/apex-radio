@@ -22,6 +22,12 @@
 - Partage : Discord (forum setups AC EVO, fichier copié pour Ctrl+V) et site (`.carsetup` envoyé en base64, rendu à
   l'octet près ; le site refuse ce qui ressemble à un programme ou une archive). La partie site demande un push sur `main`.
 - Reste : essai de Laurent en jeu (créer le fichier APEX, le charger au garage, vérifier les valeurs), puis la version.
+- 24/12, avant la version : trophée Atelier = versions APEX de LMU + fichiers APEX d'AC EVO (compteur `atelier`) ;
+  AC1 : températures intérieur / milieu / extérieur remises de gauche à droite comme LMU (`ac1._lcr` ; les conseils de
+  carrossage étaient inversés sur les roues gauches) ; AC EVO : une ligne par tour dans le journal avec la moyenne des
+  3 zones de chaque pneu (physique I/M/O et graphique G/C/D, `acevo._tyre_log`). D'après une doc de la mémoire partagée
+  d'AC EVO, gauche = bord intérieur et droite = bord extérieur : à vérifier sur le journal de Laurent (carrossage
+  négatif = intérieur plus chaud) avant d'en tirer des conseils de carrossage et de pression dans l'atelier AC EVO.
 
 ## 24/12/2026 — trophées (branche `trophees`, pas encore dans une version)
 - `trophees.py` : 20 trophées bronze / argent / or choisis avec Laurent (54 niveaux), calculés avec ce qu'Apex garde

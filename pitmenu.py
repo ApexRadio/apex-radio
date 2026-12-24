@@ -365,6 +365,11 @@ def _plan_wheels(menu: list, wheels: tuple, compound: str, changes: list, repair
     return menu, changes
 
 
+def orders_open(s) -> bool:
+    """Le menu des stands peut-il encore être réglé ? Plus après le drapeau à damier (la séance est finie)."""
+    return not (getattr(s, "done", False) or (getattr(s, "session", "") == "course" and getattr(s, "game_phase", 0) == 8))
+
+
 class PitCrew:
     """Règle le menu des stands au moment du « box » (mode Auto) ou à la demande."""
 
@@ -525,8 +530,8 @@ class PitCrew:
     def prepare(self, s, p, asked: bool = False, mark_done: bool = True) -> None:
         if self.busy or s is None or getattr(s, "game", "lmu") not in ("lmu", "iracing"):
             return
-        if getattr(s, "done", False) or (getattr(s, "session", "") == "course" and getattr(s, "game_phase", 0) == 8):
-            return  # course finie : plus d'arrêt (13/12 : « je n'arrive pas à régler le menu » après le damier)
+        if not orders_open(s):
+            return  # séance finie : plus d'arrêt (13/12 : « je n'arrive pas à régler le menu » après le damier)
         if not p or p.fuel_to_add is None and not asked:
             return
         if mark_done:

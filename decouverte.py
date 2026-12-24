@@ -43,7 +43,9 @@ WARMUP_GREEN = 10.0  # s après le départ de la course : pas de tuto pendant le
 # ordre du tuto (23/12) : réglages juste après la présentation, plus de questions en piste ; après la course, le setup
 # tout de suite (atelier, puis « qu'est-ce que tu changerais au setup »), puis débrief, comparer, relais, overlays
 GARAGE = [1, 21, 2, 22, 3, 32, 4]
-TRACK = [5, 6, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27, 14, 30, 33, 31]  # 30, 33, 31 : LMU seulement
+# 24/12 (Laurent) : l'arrêt (14, 30, 33, 31) juste après les pneus. À la fin, la séance de 5 minutes était déjà finie,
+# et après le damier le menu des stands ne bouge plus : « annule le changement de pneus » ne changeait rien.
+TRACK = [5, 6, 14, 30, 33, 31, 23, 7, 24, 8, 9, 25, 10, 11, 12, 13, 28, 26, 27]  # 30, 33, 31 : LMU seulement
 AFTER = [17, 29, 15, 16, 19, 18, 34, 20]  # 34 : le site Apex Radio (24/12), sautée si Apex y est déjà relié
 ORDER = GARAGE + TRACK + AFTER
 TOTAL = len(ORDER)

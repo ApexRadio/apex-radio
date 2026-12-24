@@ -360,3 +360,17 @@ def test_etape_du_site_sautee_si_deja_relie(tmp_path, monkeypatch):
     assert 34 in decouverte.AFTER and d.info()["total"] == TOTAL
     monkeypatch.setattr(decouverte, "_site_linked", lambda: True)
     assert d.info()["total"] == TOTAL - 1 and 34 not in [x["n"] for x in d.info()["steps"]]
+
+
+def test_arret_juste_apres_les_pneus():
+    """24/12 (Laurent) : « annule le changement de pneus » ne changeait rien, la séance était déjà finie (damier)."""
+    assert TRACK[:6] == [5, 6, 14, 30, 33, 31]
+
+
+def test_menu_des_stands_ferme_apres_le_damier():
+    import pitmenu
+
+    s = _track(session="essais")
+    assert pitmenu.orders_open(s)
+    s.finish_status = 1  # drapeau à damier : séance finie
+    assert s.done and not pitmenu.orders_open(s)

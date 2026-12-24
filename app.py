@@ -393,6 +393,10 @@ def loop(state: State, demo: bool) -> None:
         sn = state.snap
         if sn is None or not sn.on_track or sn.in_pits or crew.mode == "off" or crew.busy:
             return False
+        import pitmenu
+
+        if not pitmenu.orders_open(sn):
+            return False  # 24/12 (tuto) : après le damier, rien ne bouge au menu : l'ingé ne dit plus « je corrige le menu »
         crew.prepare(sn, state.plan, asked=True, mark_done=crew.done_for == sn.pit_stops)
         return True
 

@@ -208,6 +208,10 @@ def _rank(n: int) -> str:
 
 def words_fr(text: str) -> str:
     """Chiffres et sigles en lettres, pour la voix Pocket (« à 39 % » -> « à trente-neuf pour cent »)."""
+    # 24/12 (tuto, Laurent) : « setup » et « débrief » mal dits. Mesuré avec whisper, 3 essais par voix : « sétup » était
+    # compris « CETUP » avec Estelle (0/3), « sètteupe » 3/3 avec Estelle et Paul ; « débrife » se dit comme « débrif ».
+    text = re.sub(r"\bs[eé]tup(s?)\b", r"sètteupe\1", text, flags=re.I)
+    text = re.sub(r"\bd[eé]brief(s?)\b", r"débrife\1", text, flags=re.I)
 
     def dec(m: re.Match) -> str:
         a, b = m.group(1), m.group(2)

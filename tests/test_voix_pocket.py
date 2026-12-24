@@ -170,3 +170,12 @@ def test_phrases_completes_bien_envoyees_a_pocket(monkeypatch):
     assert "dixième" in sent[0] and "P 10" not in sent[0] and "P10" not in sent[0]
     assert "tu rentres" in sent[1]
     assert sent[2].startswith("Le stand est réglé")
+
+
+def test_setup_et_debrief_bien_dits_par_pocket():
+    """24/12 (tuto, Laurent) : Estelle disait mal « setup » (compris « CETUP ») et « débrief »."""
+    import pocket
+    import voice
+
+    t = pocket.words_fr(voice.speakable_fr("Ouvre l'atelier setup, tes setups. Débrief et débriefs."))
+    assert t == "Ouvre l'atelier sètteupe, tes sètteupes. débrife et débrifes."

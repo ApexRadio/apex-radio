@@ -46,6 +46,12 @@ def game_of(track: str) -> str:
     )
 
 
+def radio_line(x: str) -> str:
+    """Une ligne de la radio du débrief : tes questions sont gardées avec « Toi : » devant, mis dans la langue de
+    l'appli à l'affichage (24/12, Yoshitaka : « Toi » restait en français dans le débrief en italien)."""
+    return L("Toi :", "You:") + x[5:] if x.startswith("Toi : ") else x
+
+
 def fmt(t):
     if not t:
         return "–"
@@ -514,7 +520,7 @@ def render(d: dict) -> str:
             + "</p>"
         )
     issues = "".join(f"<li>{html.escape(x)}</li>" for x in d.get("issues", []) + d.get("tyres", []))
-    radio = "".join(f"<li>{html.escape(x)}</li>" for x in d.get("radio", []))
+    radio = "".join(f"<li>{html.escape(radio_line(x))}</li>" for x in d.get("radio", []))
     body = f"""
 <a href="/debriefs" class="back">← {L('tous les débriefs', 'all debriefs')}</a>
 <h1>{L('DÉBRIEF', 'DEBRIEF')} · {html.escape(d['track'])}</h1>

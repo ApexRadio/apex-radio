@@ -168,6 +168,14 @@ KIND_EN = {
     "surbraquage": "overdriving",
 }
 PHASE_EN = {"entrée": "entry", "milieu": "mid-corner", "sortie": "exit"}
+
+
+def phase_words() -> list[str]:
+    """24/12 (Yoshitaka, appli en italien : « entrée », « sortie » restaient en français) : une valeur glissée dans une
+    phrase n'est traduite que si elle est dans les traductions. Ces L() les y mettent (tools/textes.py)."""
+    return [L("entrée", "entry"), L("milieu", "mid-corner"), L("sortie", "exit")]
+
+
 WHEEL_EN = ["front left", "front right", "rear left", "rear right"]
 
 
@@ -632,17 +640,16 @@ class Behavior:
                     if AC1_MODE and k in ("tc", "abs"):  # AC1 : valeur en unités du jeu, pas en crans -> on ne la lit pas
                         self.say(None, L(f"{CTRL_NAME[k]} modifié, je réévalue.", f"{CTRL_NAME_EN[k]} changed, re-evaluating."))
                     else:
+                        # 24/12 (Yoshitaka, appli en italien : « Contrôle de traction passé: 6.0, rivaluto ») : la phrase
+                        # « {0} {1} {2}, je réévalue. » était trop vague, et la valeur arrivait déjà traduite au milieu
+                        # du français. Une phrase par cas, toute en français : le nom du réglage est traduit à part.
+                        name, name_en = CTRL_NAME[k], CTRL_NAME_EN[k]
                         if k == "bias":
-                            val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))
+                            pct = dec(f"{(1 - v) * 100:.1f}")
+                            msg = L(f"{name} passée à {pct} % à l'avant, je réévalue.", f"{name_en} now {pct} % front, re-evaluating.")
                         else:
-                            val = L(f"sur {v}", f"{v}")
-                        self.say(
-                            None,
-                            L(
-                                f"{CTRL_NAME[k]} {'passée' if k in ('bias', 'map') else 'passé'} {val}, je réévalue.",
-                                f"{CTRL_NAME_EN[k]} now {val}, re-evaluating.",
-                            ),
-                        )
+                            msg = L(f"{name} passé sur {v}, je réévalue.", f"{name_en} now {v}, re-evaluating.")
+                        self.say(None, msg)
 
     def _reset_linked(self, k: str) -> None:
         links = LINKED.get(k, set())

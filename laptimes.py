@@ -400,18 +400,17 @@ class LapTimes:
                     elapsed=et,
                 )
             elif self._lap_count > 1 and talk:
-                say(
-                    None,
-                    tr(
-                        f"Premier chrono de référence sur piste mouillée : {_say_lap(lap)}."
-                        if self._wet_lap
-                        else f"Premier chrono de référence avec cette voiture sur ce circuit : {_say_lap(lap)}.",
-                        f"First wet-track reference lap: {_say_lap(lap)}."
-                        if self._wet_lap
-                        else f"First reference lap with this car on this track: {_say_lap(lap)}.",
-                    ),
-                    elapsed=et,
-                )
+                # 24/12 (Yoshitaka, appli en italien) : avec la condition à l'intérieur de tr(), ces deux phrases
+                # n'étaient jamais arrivées dans les traductions (restaient en français) : un tr() chacune.
+                t = _say_lap(lap)
+                if self._wet_lap:
+                    msg = tr(f"Premier chrono de référence sur piste mouillée : {t}.", f"First wet-track reference lap: {t}.")
+                else:
+                    msg = tr(
+                        f"Premier chrono de référence avec cette voiture sur ce circuit : {t}.",
+                        f"First reference lap with this car on this track: {t}.",
+                    )
+                say(None, msg, elapsed=et)
         if valid and sec and rec and not self._mixed:
             best = rec.get("best_sectors") or sec
             rec["best_sectors"] = [min(a, b) for a, b in zip(best, sec)]

@@ -1902,74 +1902,68 @@
   {
    "fr": "Pour le setup, voici ce que je changerais : ",
    "en": "For the setup, here's what I'd change: ",
-   "ou": "behavior.py:1009",
+   "ou": "behavior.py:1014",
    "texte": "Voor de setup zou ik dit veranderen:"
   },
   {
    "fr": ". J'ouvre l'atelier setup avec mes propositions.",
    "en": ". I'm opening the setup workshop with my suggestions.",
-   "ou": "behavior.py:1012",
+   "ou": "behavior.py:1017",
    "texte": ". Ik open de setup-werkplaats met mijn voorstellen."
   },
   {
    "fr": "arrière instable, signalé par toi",
    "en": "unstable rear, reported by you",
-   "ou": "behavior.py:1029",
+   "ou": "behavior.py:1034",
    "texte": "instabiele achterkant, door jou gemeld"
   },
   {
    "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
    "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
-   "ou": "behavior.py:1030",
+   "ou": "behavior.py:1035",
    "texte": "een klik meer tractiecontrole, rem iets eerder om minder snel in te sturen en geef geleidelijker gas"
   },
   {
    "fr": "sous-virage, signalé par toi",
    "en": "understeer, reported by you",
-   "ou": "behavior.py:1035",
+   "ou": "behavior.py:1040",
    "texte": "onderstuur, door jou gemeld"
   },
   {
    "fr": "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
    "en": "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
-   "ou": "behavior.py:1036",
+   "ou": "behavior.py:1041",
    "texte": "rem iets eerder en rechtuit, wacht tot de voorkant grip heeft voor je gas geeft"
   },
   {
    "fr": "{0} {1}, signalé par toi",
    "en": "{0} {1}, reported by you",
-   "ou": "behavior.py:1042",
+   "ou": "behavior.py:1047",
    "texte": "{0} {1}, door jou gemeld"
   },
   {
    "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
    "en": "Copy, I see it in the data too{0}. ",
-   "ou": "behavior.py:1058",
+   "ou": "behavior.py:1063",
    "texte": "Begrepen, ik zie het ook in de data{0}. "
   },
   {
    "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
    "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
-   "ou": "behavior.py:1063",
+   "ou": "behavior.py:1068",
    "texte": "Begrepen, ik geloof je: de data laten het nog niet duidelijk zien, ik noteer het en houd het in de gaten. "
   },
   {
    "fr": "En attendant : ",
    "en": "Meanwhile: ",
-   "ou": "behavior.py:1070",
+   "ou": "behavior.py:1075",
    "texte": "In de tussentijd: "
   },
   {
    "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
    "en": "I see it in {0} corners: it's more likely the car setup.",
-   "ou": "behavior.py:1074",
-   "texte": "Ik zie het in {0} bochten: eerder de afstelling."
-  },
-  {
-   "fr": " et ",
-   "en": " and ",
    "ou": "behavior.py:1079",
-   "texte": " en"
+   "texte": "Ik zie het in {0} bochten: eerder de afstelling."
   },
   {
    "fr": "sous-virage",
@@ -1978,69 +1972,75 @@
    "texte": "onderstuur"
   },
   {
+   "fr": " et ",
+   "en": " and ",
+   "ou": "behavior.py:1084",
+   "texte": " en"
+  },
+  {
    "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
    "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
-   "ou": "behavior.py:1080",
+   "ou": "behavior.py:1085",
    "texte": "Ik zie het vooral in bocht {0}: in één of twee bochten ligt het vaak aan het rijden."
   },
   {
    "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
    "en": "I don't see it in the data yet: try the driving first, I'm watching.",
-   "ou": "behavior.py:1085",
+   "ou": "behavior.py:1090",
    "texte": "Ik zie het nog niet in de data: probeer eerst het rijden, ik houd het in de gaten."
   },
   {
    "fr": "Bien reçu, {0}. ",
    "en": "Copy, {0}. ",
-   "ou": "behavior.py:1089",
+   "ou": "behavior.py:1094",
    "texte": "Begrepen, {0}. "
   },
   {
    "fr": "Pilotage : ",
    "en": "Driving: ",
-   "ou": "behavior.py:1089",
+   "ou": "behavior.py:1094",
    "texte": "Rijden: "
   },
   {
    "fr": "en course, ",
    "en": "on track, ",
-   "ou": "behavior.py:1092",
+   "ou": "behavior.py:1097",
    "texte": "op de baan, "
   },
   {
    "fr": "au garage, ",
    "en": "in the garage, ",
-   "ou": "behavior.py:1093",
+   "ou": "behavior.py:1098",
    "texte": "in de garage, "
   },
   {
    "fr": "Réglages : ",
    "en": "Setup: ",
-   "ou": "behavior.py:1095",
+   "ou": "behavior.py:1100",
    "texte": "Afstelling: "
   },
   {
    "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
    "en": "I need a full lap to learn the track before analysing the car.",
-   "ou": "behavior.py:1101",
+   "ou": "behavior.py:1106",
    "texte": "Ik heb een volledige ronde nodig om het circuit te leren voor ik de auto analyseer."
   },
   {
    "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
    "en": "Still analysing, I need two or three clean laps.",
-   "ou": "behavior.py:1106",
+   "ou": "behavior.py:1111",
    "texte": "Ik analyseer nog, ik heb twee of drie nette ronden nodig."
   },
   {
    "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
    "en": "The car is fairly balanced, nothing recurring to report.",
-   "ou": "behavior.py:1112",
+   "ou": "behavior.py:1117",
    "texte": "De auto is redelijk in balans, niets terugkerends te melden."
   },
   {
    "fr": "Pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:1118",
+   "ou": "behavior.py:1123",
    "texte": "Banden:"
   },
   {
@@ -2146,93 +2146,111 @@
    "texte": "meer sper op het differentieel bij gas los"
   },
   {
+   "fr": "entrée",
+   "en": "entry",
+   "ou": "behavior.py:176",
+   "texte": "de ingang"
+  },
+  {
+   "fr": "milieu",
+   "en": "mid-corner",
+   "ou": "behavior.py:176",
+   "texte": "het midden"
+  },
+  {
+   "fr": "sortie",
+   "en": "exit",
+   "ou": "behavior.py:176",
+   "texte": "de uitgang"
+  },
+  {
    "fr": "min",
    "en": "bout",
-   "ou": "behavior.py:203",
+   "ou": "behavior.py:209",
    "texte": "min"
   },
   {
    "fr": "max",
    "en": "bout",
-   "ou": "behavior.py:205",
+   "ou": "behavior.py:211",
    "texte": "max"
   },
   {
    "fr": " ou ",
    "en": " or ",
-   "ou": "behavior.py:227",
+   "ou": "behavior.py:233",
    "texte": " of "
   },
   {
    "fr": "au freinage",
    "en": "under braking",
-   "ou": "behavior.py:277",
+   "ou": "behavior.py:283",
    "texte": "bij het remmen"
   },
   {
    "fr": "au milieu du virage",
    "en": "mid-corner",
-   "ou": "behavior.py:277",
+   "ou": "behavior.py:283",
    "texte": "midden in de bocht"
   },
   {
    "fr": "en sortie de virage",
    "en": "on corner exit",
-   "ou": "behavior.py:277",
+   "ou": "behavior.py:283",
    "texte": "bij het uitkomen van de bocht"
   },
   {
    "fr": "Répartition de freinage",
    "en": "Brake bias",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "Rembalans"
   },
   {
    "fr": "Contrôle de traction",
    "en": "Traction control",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "Tractiecontrole"
   },
   {
    "fr": "TC Slip",
    "en": "TC slip",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "TC Slip"
   },
   {
    "fr": "TC Cut",
    "en": "TC cut",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "TC Cut"
   },
   {
    "fr": "Cartographie moteur",
    "en": "Motor map",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "Motormapping"
   },
   {
    "fr": "Barre antiroulis avant",
    "en": "Front anti-roll bar",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "Stabilisatorstang voor"
   },
   {
    "fr": "Barre antiroulis arrière",
    "en": "Rear anti-roll bar",
-   "ou": "behavior.py:320",
+   "ou": "behavior.py:326",
    "texte": "Stabilisatorstang achter"
   },
   {
    "fr": "tc",
    "en": "abs",
-   "ou": "behavior.py:380",
+   "ou": "behavior.py:386",
    "texte": "tc"
   },
   {
    "fr": "tccut",
    "en": "tcslip",
-   "ou": "behavior.py:383",
+   "ou": "behavior.py:389",
    "texte": "tccut"
   },
   {
@@ -2262,97 +2280,85 @@
   {
    "fr": "tcslip",
    "en": "tccut",
-   "ou": "behavior.py:590",
+   "ou": "behavior.py:596",
    "texte": "tcslip"
   },
   {
    "fr": "{0} modifié, je réévalue.",
    "en": "{0} changed, re-evaluating.",
-   "ou": "behavior.py:633",
+   "ou": "behavior.py:639",
    "texte": "{0} gewijzigd, ik beoordeel opnieuw."
   },
   {
-   "fr": "à {0} % à l'avant",
-   "en": "{0} % front",
-   "ou": "behavior.py:636",
-   "texte": "op {0} % voor"
+   "fr": "{0} passée à {1} % à l'avant, je réévalue.",
+   "en": "{0} now {1} % front, re-evaluating.",
+   "ou": "behavior.py:647",
+   "texte": "{0} nu {1} % voor, ik beoordeel opnieuw."
   },
   {
-   "fr": "sur {0}",
-   "en": "{0}",
-   "ou": "behavior.py:638",
-   "texte": "op {0}"
-  },
-  {
-   "fr": "{0} {1} {2}, je réévalue.",
-   "en": "{3} now {2}, re-evaluating.",
-   "ou": "behavior.py:641",
-   "texte": "{0}: {2}, ik evalueer opnieuw."
-  },
-  {
-   "fr": "bias",
-   "en": "map",
-   "ou": "behavior.py:642",
-   "texte": "bias"
+   "fr": "{0} passé sur {1}, je réévalue.",
+   "en": "{0} now {1}, re-evaluating.",
+   "ou": "behavior.py:649",
+   "texte": "{0} nu op {1}, ik beoordeel opnieuw."
   },
   {
    "fr": "{0}. Conseil : {1}.",
    "en": "{0}. Tip: {1}.",
-   "ou": "behavior.py:771",
+   "ou": "behavior.py:776",
    "texte": "{0}. Tip: {1}."
   },
   {
    "fr": "{0}. Mon conseil : {1}.",
    "en": "{0}. My tip: {1}.",
-   "ou": "behavior.py:772",
+   "ou": "behavior.py:777",
    "texte": "{0}. Mijn tip: {1}."
   },
   {
    "fr": "{0}. Petit conseil : {1}.",
    "en": "{0}. Quick tip: {1}.",
-   "ou": "behavior.py:773",
+   "ou": "behavior.py:778",
    "texte": "{0}. Kleine tip: {1}."
   },
   {
    "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
    "en": "{0}. That's a garage fix, I'll remind you after the race.",
-   "ou": "behavior.py:785",
+   "ou": "behavior.py:790",
    "texte": "{0}. Dat lossen we op in de garage, ik herinner je eraan na de race."
   },
   {
    "fr": " et {0}",
    "en": " and {0}",
-   "ou": "behavior.py:798",
+   "ou": "behavior.py:803",
    "texte": " en {0}"
   },
   {
    "fr": "blocage {0} au freinage des virages {1}",
    "en": "{0} lock-up braking into turns {1}",
-   "ou": "behavior.py:800",
+   "ou": "behavior.py:805",
    "texte": "blokkeren {0} bij het aanremmen van bochten {1}"
   },
   {
    "fr": "patinage en sortie des virages {0}",
    "en": "wheelspin on exit of turns {0}",
-   "ou": "behavior.py:802",
+   "ou": "behavior.py:807",
    "texte": "wielspin bij het uitkomen van bochten {0}"
   },
   {
    "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
    "en": "too much steering at turns {0}, the front is sliding",
-   "ou": "behavior.py:804",
+   "ou": "behavior.py:809",
    "texte": "te veel stuurhoek in bochten {0}, de voorkant glijdt"
   },
   {
    "fr": "{0} au milieu des virages {1}",
    "en": "mid-corner {0} at turns {1}",
-   "ou": "behavior.py:806",
+   "ou": "behavior.py:811",
    "texte": "{0} midden in bochten {1}"
   },
   {
    "fr": "{0} en {1} des virages {2}",
    "en": "{0} on {1} at turns {2}",
-   "ou": "behavior.py:807",
+   "ou": "behavior.py:812",
    "texte": "{0} bij {1} van bochten {2}"
   },
   {
@@ -2364,50 +2370,44 @@
   {
    "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
    "en": "hotter on the inside{d}: a bit less camber",
-   "ou": "behavior.py:845",
+   "ou": "behavior.py:850",
    "texte": "binnenkant warmer{d}: iets minder camber"
   },
   {
    "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
    "en": "hotter on the outside: a bit more camber",
-   "ou": "behavior.py:846",
+   "ou": "behavior.py:851",
    "texte": "buitenkant warmer: iets meer camber"
   },
   {
    "fr": "chaud{s} au centre : pression un peu trop haute",
    "en": "hot in the middle: pressure a bit too high",
-   "ou": "behavior.py:847",
+   "ou": "behavior.py:852",
    "texte": "warm in het midden: druk iets te hoog"
   },
   {
    "fr": "froid{s} au centre : pression un peu trop basse",
    "en": "cold in the middle: pressure a bit too low",
-   "ou": "behavior.py:848",
+   "ou": "behavior.py:853",
    "texte": "koud in het midden: druk iets te laag"
   },
   {
    "fr": "avant gauche|avant droit|arrière gauche|arrière droit",
    "en": "front left|front right|rear left|rear right",
-   "ou": "behavior.py:850",
+   "ou": "behavior.py:855",
    "texte": "linksvoor|rechtsvoor|linksachter|rechtsachter"
   },
   {
    "fr": "avant",
    "en": "front",
-   "ou": "behavior.py:854",
+   "ou": "behavior.py:859",
    "texte": "voor"
   },
   {
    "fr": "arrière",
    "en": "rear",
-   "ou": "behavior.py:854",
+   "ou": "behavior.py:859",
    "texte": "achter"
-  },
-  {
-   "fr": "pneus {0} ",
-   "en": "{0} tyres ",
-   "ou": "behavior.py:858",
-   "texte": "banden {0}"
   },
   {
    "fr": "des virages {0} et {1}",
@@ -2416,141 +2416,147 @@
    "texte": "in de bochten {0} en {1}"
   },
   {
+   "fr": "pneus {0} ",
+   "en": "{0} tyres ",
+   "ou": "behavior.py:863",
+   "texte": "banden {0}"
+  },
+  {
    "fr": "pneu {0} ",
    "en": "{0} tyre ",
-   "ou": "behavior.py:865",
+   "ou": "behavior.py:870",
    "texte": "band {0}"
   },
   {
    "fr": "Côté pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:880",
+   "ou": "behavior.py:885",
    "texte": "Banden:"
   },
   {
    "fr": ". C'est pour le garage, je te le rappelle après la course.",
    "en": ". That's for the garage, I'll remind you after the race.",
-   "ou": "behavior.py:882",
+   "ou": "behavior.py:887",
    "texte": ". Dat is voor de garage, ik herinner je eraan na de race."
   },
   {
    "fr": "la voiture est globalement sous-vireuse",
    "en": "the car is understeering overall",
-   "ou": "behavior.py:893",
+   "ou": "behavior.py:898",
    "texte": "de auto heeft over het algemeen onderstuur"
   },
   {
    "fr": "la voiture est globalement survireuse",
    "en": "the car is oversteering overall",
-   "ou": "behavior.py:895",
+   "ou": "behavior.py:900",
    "texte": "de auto heeft over het algemeen overstuur"
   },
   {
    "fr": "blocage {0} au freinage du virage {1}",
    "en": "{0} lock-up braking into turn {1}",
-   "ou": "behavior.py:898",
+   "ou": "behavior.py:903",
    "texte": "blokkeren {0} bij het aanremmen van bocht {1}"
   },
   {
    "fr": "patinage en sortie du virage {0}",
    "en": "wheelspin on exit of turn {0}",
-   "ou": "behavior.py:900",
+   "ou": "behavior.py:905",
    "texte": "wielspin bij het uitkomen van bocht {0}"
   },
   {
    "fr": "trop d'angle de volant au virage {0}, l'avant glisse",
    "en": "too much steering at turn {0}, the front is sliding",
-   "ou": "behavior.py:902",
+   "ou": "behavior.py:907",
    "texte": "te veel stuurhoek in bocht {0}, de voorkant glijdt"
   },
   {
    "fr": "{0} au milieu du virage {1}",
    "en": "mid-corner {0} at turn {1}",
-   "ou": "behavior.py:904",
+   "ou": "behavior.py:909",
    "texte": "{0} midden in bocht {1}"
   },
   {
    "fr": "{0} en {1} du virage {2}",
    "en": "{0} on {1} of turn {2}",
-   "ou": "behavior.py:905",
+   "ou": "behavior.py:910",
    "texte": "{0} bij {1} van bocht {2}"
   },
   {
    "fr": "c'est le pilotage plutôt que le réglage, freine un peu moins fort à l'attaque et relâche plus progressivement",
    "en": "that's driving rather than setup, brake a little less hard at the start and release more progressively",
-   "ou": "behavior.py:919",
+   "ou": "behavior.py:924",
    "texte": "dat is rijden, geen afstelling: rem in het begin iets minder hard en laat de rem geleidelijker los"
   },
   {
    "fr": "monte l'ABS d'un cran, de {0} à {1}",
    "en": "one more click of ABS, from {0} to {1}",
-   "ou": "behavior.py:926",
+   "ou": "behavior.py:931",
    "texte": "zet de ABS een klik hoger, van {0} naar {1}"
   },
   {
    "fr": "passe la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias from {0} to {1} % front",
-   "ou": "behavior.py:930",
+   "ou": "behavior.py:935",
    "texte": "zet de rembalans van {0} naar {1} % voor"
   },
   {
    "fr": "freine un peu moins fort à l'attaque ; au garage, baisse un peu la pression de freinage",
    "en": "brake a little less hard at the start; in the garage, lower the brake pressure a little",
-   "ou": "behavior.py:936",
+   "ou": "behavior.py:941",
    "texte": "rem in het begin iets minder hard; in de garage de remdruk iets verlagen"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied pour stabiliser l'arrière",
    "en": "in the garage, a bit more diff coast lock to settle the rear",
-   "ou": "behavior.py:940",
+   "ou": "behavior.py:945",
    "texte": "in de garage iets meer sper van het differentieel bij gas los, voor een stabielere achterkant"
   },
   {
    "fr": "au garage, barre antiroulis avant plus souple ; la répartition a déjà été réglée",
    "en": "in the garage, softer front anti-roll bar; the brake bias is already set",
-   "ou": "behavior.py:947",
+   "ou": "behavior.py:952",
    "texte": "in de garage de voorste stabilisatorstang zachter; de rembalans is al ingesteld"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied ; la répartition a déjà été réglée",
    "en": "in the garage, a bit more diff coast lock; the brake bias is already set",
-   "ou": "behavior.py:952",
+   "ou": "behavior.py:957",
    "texte": "in de garage iets meer sper van het differentieel bij gas los; de rembalans is al ingesteld"
   },
   {
    "fr": "recule la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias back from {0} to {1} % front",
-   "ou": "behavior.py:958",
+   "ou": "behavior.py:963",
    "texte": "zet de rembalans terug van {0} naar {1} % voor"
   },
   {
    "fr": "recule un peu la répartition de freinage",
    "en": "move the brake bias back a little",
-   "ou": "behavior.py:963",
+   "ou": "behavior.py:968",
    "texte": "zet de rembalans iets naar achteren"
   },
   {
    "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias forward from {0} to {1} % front",
-   "ou": "behavior.py:967",
+   "ou": "behavior.py:972",
    "texte": "zet de rembalans naar voren van {0} naar {1} % voor"
   },
   {
    "fr": "avance un peu la répartition de freinage",
    "en": "move the brake bias forward a little",
-   "ou": "behavior.py:972",
+   "ou": "behavior.py:977",
    "texte": "zet de rembalans iets naar voren"
   },
   {
    "fr": "dose l'accélération en sortie",
    "en": "be smoother on exit",
-   "ou": "behavior.py:976",
+   "ou": "behavior.py:981",
    "texte": "doseer het gas bij het uitkomen"
   },
   {
    "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
    "en": "one more click of traction control, and be smoother on exit",
-   "ou": "behavior.py:977",
+   "ou": "behavior.py:982",
    "texte": "één klik meer tractiecontrole, en soepeler op het gas bij het uitkomen"
   },
   {
@@ -2574,445 +2580,451 @@
   {
    "fr": "tours",
    "en": "laps",
-   "ou": "debrief.py:267",
+   "ou": "debrief.py:273",
    "texte": "ronden"
   },
   {
    "fr": "Pas encore de session enregistrée. Fais quelques tours avec Apex Radio ouvert.",
    "en": "No session recorded yet. Do a few laps with Apex Radio running.",
-   "ou": "debrief.py:272",
+   "ou": "debrief.py:278",
    "texte": "Nog geen sessie opgenomen. Rij een paar ronden terwijl Apex Radio draait."
   },
   {
    "fr": "Débriefs",
    "en": "Debriefs",
-   "ou": "debrief.py:278",
+   "ou": "debrief.py:284",
    "texte": "Debriefings"
   },
   {
    "fr": "Relais",
    "en": "Stint",
-   "ou": "debrief.py:338",
+   "ou": "debrief.py:344",
    "texte": "Stints"
   },
   {
    "fr": "Gomme",
    "en": "Compound",
-   "ou": "debrief.py:338",
+   "ou": "debrief.py:344",
    "texte": "Compound"
   },
   {
    "fr": "Usure à la fin (% restant)",
    "en": "Wear at the end (% left)",
-   "ou": "debrief.py:340",
+   "ou": "debrief.py:346",
    "texte": "Slijtage aan het eind (% over)"
   },
   {
    "fr": "Usure par tour (%)",
    "en": "Wear per lap (%)",
-   "ou": "debrief.py:340",
+   "ou": "debrief.py:346",
    "texte": "Slijtage per ronde (%)"
   },
   {
    "fr": "Température moyenne",
    "en": "Average temperature",
-   "ou": "debrief.py:344",
+   "ou": "debrief.py:350",
    "texte": "Gemiddelde temperatuur"
   },
   {
    "fr": "Usure (% restant)",
    "en": "Wear (% left)",
-   "ou": "debrief.py:362",
+   "ou": "debrief.py:368",
    "texte": "Slijtage (% over)"
   },
   {
    "fr": "Temp. moyenne",
    "en": "Avg temp.",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:369",
    "texte": "Gem. temp."
   },
   {
    "fr": "Temp. max",
    "en": "Max temp.",
-   "ou": "debrief.py:363",
+   "ou": "debrief.py:369",
    "texte": "Max. temp."
   },
   {
    "fr": "Pression (kPa)",
    "en": "Pressure (kPa)",
-   "ou": "debrief.py:364",
+   "ou": "debrief.py:370",
    "texte": "Druk (kPa)"
   },
   {
    "fr": "Freins max",
    "en": "Brakes max",
-   "ou": "debrief.py:365",
+   "ou": "debrief.py:371",
    "texte": "Remmen max."
   },
   {
    "fr": "Chaque case : avant gauche · avant droit, puis arrière gauche · arrière droit. Moyennes et maxima mesurés en piste (hors stand) pendant le tour. 🔧 = passage au stand.",
    "en": "Each cell: front left · front right, then rear left · rear right. Averages and maxima measured on track (not in the pits) during the lap. 🔧 = pit stop.",
-   "ou": "debrief.py:368",
+   "ou": "debrief.py:374",
    "texte": "Elk vak: linksvoor · rechtsvoor, dan linksachter · rechtsachter. Gemiddelden en maxima gemeten op de baan (niet in de pits) tijdens de ronde. 🔧 = pitstop."
   },
   {
    "fr": "Un relevé tous les {0} tours, plus le dernier tour de chaque relais.",
    "en": "One reading every {0} laps, plus the last lap of each stint.",
-   "ou": "debrief.py:375",
+   "ou": "debrief.py:381",
    "texte": "Eén meting per {0} ronden, plus de laatste ronde van elke stint."
   },
   {
    "fr": "En rose : plus de {0}° (idéal ≈ {1}°).",
    "en": "In pink: above {0}° (ideal ≈ {1}°).",
-   "ou": "debrief.py:380",
+   "ou": "debrief.py:386",
    "texte": "Roze: boven {0}° (ideaal ≈ {1}°)."
   },
   {
    "fr": "Ce jeu ne donne pas l'usure des pneus.",
    "en": "This game doesn't give tyre wear.",
-   "ou": "debrief.py:382",
+   "ou": "debrief.py:388",
    "texte": "Deze game geeft geen bandenslijtage."
   },
   {
    "fr": "Pneus",
    "en": "Tyres",
-   "ou": "debrief.py:384",
+   "ou": "debrief.py:390",
    "texte": "Banden"
   },
   {
    "fr": "{0} valides",
    "en": "{0} valid",
-   "ou": "debrief.py:413",
+   "ou": "debrief.py:419",
    "texte": "{0} geldig"
   },
   {
    "fr": "Meilleur tour",
    "en": "Best lap",
-   "ou": "debrief.py:415",
+   "ou": "debrief.py:421",
    "texte": "Beste ronde"
   },
   {
    "fr": "record circuit {0}",
    "en": "track record {0}",
-   "ou": "debrief.py:417",
+   "ou": "debrief.py:423",
    "texte": "circuitrecord {0}"
   },
   {
    "fr": "Moyenne (tours propres)",
    "en": "Average (clean laps)",
-   "ou": "debrief.py:420",
+   "ou": "debrief.py:426",
    "texte": "Gemiddelde (nette ronden)"
   },
   {
    "fr": "régularité ± {0} s",
    "en": "consistency ± {0} s",
-   "ou": "debrief.py:422",
+   "ou": "debrief.py:428",
    "texte": "constantheid ± {0} s"
   },
   {
    "fr": "Essence / tour",
    "en": "Fuel / lap",
-   "ou": "debrief.py:425",
+   "ou": "debrief.py:431",
    "texte": "Brandstof / ronde"
   },
   {
    "fr": "{0} passage(s) au stand",
    "en": "{0} pit visit(s)",
-   "ou": "debrief.py:427",
+   "ou": "debrief.py:433",
    "texte": "{0} pitstop(s)"
   },
   {
    "fr": "même place",
    "en": "same place",
-   "ou": "debrief.py:432",
+   "ou": "debrief.py:438",
    "texte": "zelfde plaats"
   },
   {
    "fr": "place(s)",
    "en": "place(s)",
-   "ou": "debrief.py:432",
+   "ou": "debrief.py:438",
    "texte": "plaats(en)"
   },
   {
    "fr": "Temps au tour",
    "en": "Lap times",
-   "ou": "debrief.py:459",
+   "ou": "debrief.py:465",
    "texte": "Rondetijden"
   },
   {
    "fr": "Jaune : meilleur tour · tirets roses : passage au stand · tours invalides ou sans temps non affichés.",
    "en": "Yellow: best lap · pink dashes: pit visit · invalid or untimed laps not shown.",
-   "ou": "debrief.py:464",
+   "ou": "debrief.py:470",
    "texte": "Geel: snelste ronde · roze streepjes: pitbezoek · ongeldige of ongetimede ronden niet getoond."
   },
   {
    "fr": "stand",
    "en": "pit",
-   "ou": "debrief.py:474",
+   "ou": "debrief.py:480",
    "texte": "pit"
   },
   {
    "fr": "sans temps",
    "en": "untimed",
-   "ou": "debrief.py:474",
+   "ou": "debrief.py:480",
    "texte": "zonder tijd"
   },
   {
    "fr": "invalide",
    "en": "invalid",
-   "ou": "debrief.py:474",
+   "ou": "debrief.py:480",
    "texte": "ongeldig"
   },
   {
    "fr": "très régulier",
    "en": "very consistent",
-   "ou": "debrief.py:497",
+   "ou": "debrief.py:503",
    "texte": "zeer constant"
   },
   {
    "fr": "irrégulier",
    "en": "inconsistent",
-   "ou": "debrief.py:497",
+   "ou": "debrief.py:503",
    "texte": "wisselvallig"
   },
   {
    "fr": "correct",
    "en": "ok",
-   "ou": "debrief.py:497",
+   "ou": "debrief.py:503",
    "texte": "oké"
   },
   {
    "fr": "<h2>Rythme par tranche de 5 tours</h2><table><tr><th>Tours</th><th>Rythme médian</th><th>Évolution</th><th>Régularité</th><th></th></tr>",
    "en": "<h2>Pace per 5-lap block</h2><table><tr><th>Laps</th><th>Median pace</th><th>Trend</th><th>Consistency</th><th></th></tr>",
-   "ou": "debrief.py:504",
+   "ou": "debrief.py:510",
    "texte": "<h2>Tempo per blok van 5 ronden</h2><table><tr><th>Ronden</th><th>Mediaan tempo</th><th>Trend</th><th>Constantheid</th><th></th></tr>"
   },
   {
    "fr": "Évolution rose = plus lent que la tranche d'avant (usure, essence, trafic).",
    "en": "Pink trend = slower than the previous block (wear, fuel, traffic).",
-   "ou": "debrief.py:510",
+   "ou": "debrief.py:516",
    "texte": "Roze trend = langzamer dan het vorige blok (slijtage, brandstof, verkeer)."
+  },
+  {
+   "fr": "Toi :",
+   "en": "You:",
+   "ou": "debrief.py:52",
+   "texte": "Jij:"
   },
   {
    "fr": "tous les débriefs",
    "en": "all debriefs",
-   "ou": "debrief.py:519",
+   "ou": "debrief.py:525",
    "texte": "alle debriefings"
   },
   {
    "fr": "DÉBRIEF",
    "en": "DEBRIEF",
-   "ou": "debrief.py:520",
+   "ou": "debrief.py:526",
    "texte": "DEBRIEFING"
   },
   {
    "fr": "Comportement de la voiture",
    "en": "Car behaviour",
-   "ou": "debrief.py:525",
+   "ou": "debrief.py:531",
    "texte": "Rijgedrag"
   },
   {
    "fr": "Rien de répétitif signalé.",
    "en": "Nothing recurring reported.",
-   "ou": "debrief.py:525",
+   "ou": "debrief.py:531",
    "texte": "Niets terugkerends gemeld."
   },
   {
    "fr": "Tours",
    "en": "Laps",
-   "ou": "debrief.py:527",
+   "ou": "debrief.py:533",
    "texte": "Ronden"
   },
   {
    "fr": "Tour",
    "en": "Lap",
-   "ou": "debrief.py:527",
+   "ou": "debrief.py:533",
    "texte": "Ronde"
   },
   {
    "fr": "Temps",
    "en": "Time",
-   "ou": "debrief.py:527",
+   "ou": "debrief.py:533",
    "texte": "Tijd"
   },
   {
    "fr": "Essence",
    "en": "Fuel",
-   "ou": "debrief.py:527",
+   "ou": "debrief.py:533",
    "texte": "Brandstof"
   },
   {
    "fr": "Partager sur Discord",
    "en": "Share on Discord",
-   "ou": "debrief.py:532",
+   "ou": "debrief.py:538",
    "texte": "Delen op Discord"
   },
   {
    "fr": "Copié ! Discord s'ouvre sur le forum chronos : ouvre le sujet de ton circuit (ou crée-le) et colle (Ctrl+V)",
    "en": "Copied! Discord opens the lap times forum: open your track's post (or create it) and paste (Ctrl+V)",
-   "ou": "debrief.py:545",
+   "ou": "debrief.py:551",
    "texte": "Gekopieerd! Discord opent het rondetijdenforum: open het bericht van je circuit (of maak het aan) en plak (Ctrl+V)"
   },
   {
    "fr": "Débrief {0}",
    "en": "Debrief {0}",
-   "ou": "debrief.py:556",
+   "ou": "debrief.py:562",
    "texte": "Debriefing {0}"
   },
   {
    "fr": "Débrief",
    "en": "Debrief",
-   "ou": "debrief.py:571",
+   "ou": "debrief.py:577",
    "texte": "Debrief"
   },
   {
    "fr": "moyenne",
    "en": "average",
-   "ou": "debrief.py:575",
+   "ou": "debrief.py:581",
    "texte": "gemiddelde"
   },
   {
    "fr": "arrêt(s)",
    "en": "stop(s)",
-   "ou": "debrief.py:576",
+   "ou": "debrief.py:582",
    "texte": "stop(s)"
   },
   {
    "fr": "Équipe",
    "en": "Team",
-   "ou": "debrief.py:590",
+   "ou": "debrief.py:596",
    "texte": "Team"
   },
   {
    "fr": "TABLEAU DE BORD",
    "en": "DASHBOARD",
-   "ou": "debrief.py:639",
+   "ou": "debrief.py:645",
    "texte": "DASHBOARD"
   },
   {
    "fr": "TROPHÉES",
    "en": "TROPHIES",
-   "ou": "debrief.py:639",
+   "ou": "debrief.py:645",
    "texte": "TROFEEËN"
   },
   {
    "fr": "DÉBRIEFS",
    "en": "DEBRIEFS",
-   "ou": "debrief.py:639",
+   "ou": "debrief.py:645",
    "texte": "DEBRIEFINGS"
   },
   {
    "fr": "RELAIS",
    "en": "STINTS",
-   "ou": "debrief.py:639",
+   "ou": "debrief.py:645",
    "texte": "STINTS"
   },
   {
    "fr": "❓ AIDE",
    "en": "❓ HELP",
-   "ou": "debrief.py:639",
+   "ou": "debrief.py:645",
    "texte": "❓ HELP"
   },
   {
    "fr": "pas de carte",
    "en": "no map",
-   "ou": "debrief.py:651",
+   "ou": "debrief.py:657",
    "texte": "geen kaart"
   },
   {
    "fr": "Tracé de",
    "en": "Layout of",
-   "ou": "debrief.py:659",
+   "ou": "debrief.py:665",
    "texte": "Layout van"
   },
   {
    "fr": "Progression : il faut au moins 2 sessions.",
    "en": "Progress: needs at least 2 sessions.",
-   "ou": "debrief.py:669",
+   "ou": "debrief.py:675",
    "texte": "Voortgang: minstens 2 sessies nodig."
   },
   {
    "fr": "{0} s gagnées depuis le {1}",
    "en": "{0} s gained since {1}",
-   "ou": "debrief.py:687",
+   "ou": "debrief.py:693",
    "texte": "{0} s gewonnen sinds {1}"
   },
   {
    "fr": "{0} s de plus que le {1}",
    "en": "{0} s slower than on {1}",
-   "ou": "debrief.py:689",
+   "ou": "debrief.py:695",
    "texte": "{0} s langzamer dan op {1}"
   },
   {
    "fr": "stable",
    "en": "steady",
-   "ou": "debrief.py:691",
+   "ou": "debrief.py:697",
    "texte": "stabiel"
   },
   {
    "fr": "Progression des meilleurs tours",
    "en": "Best lap progress",
-   "ou": "debrief.py:694",
+   "ou": "debrief.py:700",
    "texte": "Voortgang van de beste ronden"
   },
   {
    "fr": "Progression",
    "en": "Progress",
-   "ou": "debrief.py:696",
+   "ou": "debrief.py:702",
    "texte": "Voortgang"
   },
   {
    "fr": "Tour idéal",
    "en": "Ideal lap",
-   "ou": "debrief.py:730",
+   "ou": "debrief.py:736",
    "texte": "Ideale ronde"
   },
   {
    "fr": "pluie",
    "en": "wet",
-   "ou": "debrief.py:735",
+   "ou": "debrief.py:741",
    "texte": "regen"
   },
   {
    "fr": "tour idéal",
    "en": "ideal lap",
-   "ou": "debrief.py:739",
+   "ou": "debrief.py:745",
    "texte": "ideale ronde"
   },
   {
    "fr": "Jeu",
    "en": "Game",
-   "ou": "debrief.py:782",
+   "ou": "debrief.py:788",
    "texte": "Spel"
   },
   {
    "fr": "Tous les jeux",
    "en": "All games",
-   "ou": "debrief.py:784",
+   "ou": "debrief.py:790",
    "texte": "Alle games"
   },
   {
    "fr": "Pas encore de record sur ce jeu.",
    "en": "No record on this game yet.",
-   "ou": "debrief.py:786",
+   "ou": "debrief.py:792",
    "texte": "Nog geen record in deze game."
   },
   {
    "fr": "<h1>MEILLEURS TOURS</h1><p class='muted'>Ton record sur chaque circuit, par catégorie (tours valides uniquement).</p>",
    "en": "<h1>BEST LAPS</h1><p class='muted'>Your record on each track, by class (valid laps only).</p>",
-   "ou": "debrief.py:790",
+   "ou": "debrief.py:796",
    "texte": "<h1>BESTE RONDEN</h1><p class='muted'>Je record op elk circuit, per klasse (alleen geldige ronden).</p>"
   },
   {
    "fr": "Pas encore de record : fais quelques tours valides avec Apex Radio ouvert.",
    "en": "No record yet: do a few valid laps with Apex Radio running.",
-   "ou": "debrief.py:798",
+   "ou": "debrief.py:804",
    "texte": "Nog geen record: rij een paar geldige ronden terwijl Apex Radio draait."
   },
   {
    "fr": "Meilleurs tours",
    "en": "Best laps",
-   "ou": "debrief.py:805",
+   "ou": "debrief.py:811",
    "texte": "Beste ronden"
   },
   {
@@ -3688,15 +3700,27 @@
    "texte": "Nieuw persoonlijk record hier! {0}, {1} sneller."
   },
   {
+   "fr": "Premier chrono de référence sur piste mouillée : {0}.",
+   "en": "First wet-track reference lap: {0}.",
+   "ou": "laptimes.py:407",
+   "texte": "Eerste referentietijd op natte baan: {0}."
+  },
+  {
+   "fr": "Premier chrono de référence avec cette voiture sur ce circuit : {0}.",
+   "en": "First reference lap with this car on this track: {0}.",
+   "ou": "laptimes.py:409",
+   "texte": "Eerste referentietijd met deze auto op dit circuit: {0}."
+  },
+  {
    "fr": "Tour invalidé, attention aux limites de piste.",
    "en": "Lap invalidated, watch the track limits.",
-   "ou": "laptimes.py:442",
+   "ou": "laptimes.py:441",
    "texte": "Ronde ongeldig, let op de track limits."
   },
   {
    "fr": "{0}, à {1} du record.",
    "en": "{0}, {1} off your best.",
-   "ou": "laptimes.py:449",
+   "ou": "laptimes.py:448",
    "texte": "{0}, {1} achter je beste ronde."
   },
   {
@@ -3708,97 +3732,97 @@
   {
    "fr": "{0} gagné{1} au secteur {2}",
    "en": "{0} gained in sector {2}",
-   "ou": "laptimes.py:473",
+   "ou": "laptimes.py:472",
    "texte": "{0} gewonnen in sector {2}"
   },
   {
    "fr": "{0} perdu{1} au secteur {2}",
    "en": "{0} lost in sector {2}",
-   "ou": "laptimes.py:475",
+   "ou": "laptimes.py:474",
    "texte": "{0} verloren in sector {2}"
   },
   {
    "fr": "tu perds {0} dans le secteur {1}",
    "en": "you lose {0} in sector {1}",
-   "ou": "laptimes.py:488",
+   "ou": "laptimes.py:487",
    "texte": "je verliest {0} in sector {1}"
   },
   {
    "fr": "tu reprends {0} dans le {1}",
    "en": "you gain {0} in sector {1}",
-   "ou": "laptimes.py:495",
+   "ou": "laptimes.py:494",
    "texte": "je wint {0} in sector {1}"
   },
   {
    "fr": "Même rythme que {0}.",
    "en": "Same pace as {0}.",
-   "ou": "laptimes.py:498",
+   "ou": "laptimes.py:497",
    "texte": "Zelfde tempo als {0}."
   },
   {
    "fr": "Au total tu gagnes {0} au tour.",
    "en": "Overall you gain {0} a lap.",
-   "ou": "laptimes.py:500",
+   "ou": "laptimes.py:499",
    "texte": "In totaal win je {0} per ronde."
   },
   {
    "fr": "Au total tu perds {0} au tour.",
    "en": "Overall you lose {0} a lap.",
-   "ou": "laptimes.py:502",
+   "ou": "laptimes.py:501",
    "texte": "In totaal verlies je {0} per ronde."
   },
   {
    "fr": "Sur {0}, ",
    "en": "Against {0}, ",
-   "ou": "laptimes.py:504",
+   "ou": "laptimes.py:503",
    "texte": "Tegenover {0}:"
   },
   {
    "fr": "both",
    "en": "ahead",
-   "ou": "laptimes.py:511",
+   "ou": "laptimes.py:510",
    "texte": "both"
   },
   {
    "fr": "la voiture devant",
    "en": "the car ahead",
-   "ou": "laptimes.py:512",
+   "ou": "laptimes.py:511",
    "texte": "de auto voor je"
   },
   {
    "fr": "la voiture derrière",
    "en": "the car behind",
-   "ou": "laptimes.py:516",
+   "ou": "laptimes.py:515",
    "texte": "de auto achter je"
   },
   {
    "fr": "Pas encore de record sur ce circuit dans cette catégorie.",
    "en": "No record on this track in this class yet.",
-   "ou": "laptimes.py:524",
+   "ou": "laptimes.py:523",
    "texte": "Nog geen record op dit circuit in deze klasse."
   },
   {
    "fr": "Ton record ici, c'est {0}, le {1}.",
    "en": "Your record here is {0}, set on {1}.",
-   "ou": "laptimes.py:525",
+   "ou": "laptimes.py:524",
    "texte": "Je record hier is {0}, gereden op {1}."
   },
   {
    "fr": " Tu es dessus aujourd'hui.",
    "en": " You matched it today.",
-   "ou": "laptimes.py:532",
+   "ou": "laptimes.py:531",
    "texte": " Vandaag heb je het geëvenaard."
   },
   {
    "fr": " Aujourd'hui tu es à {0}.",
    "en": " Today you're {0} off.",
-   "ou": "laptimes.py:534",
+   "ou": "laptimes.py:533",
    "texte": " Vandaag kom je {0} tekort."
   },
   {
    "fr": " Avec tes meilleurs secteurs, le tour idéal serait {0}.",
    "en": " With your best sectors, the ideal lap would be {0}.",
-   "ou": "laptimes.py:538",
+   "ou": "laptimes.py:537",
    "texte": " Met je beste sectoren zou de ideale ronde {0} zijn."
   },
   {

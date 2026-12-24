@@ -19,6 +19,8 @@
 - 🇬🇧 **More natural intonation**: with Estelle, Paul and the pack, a short breath between sentences and the tone rising on "Victoire !" or "À gauche !"; with every voice, the spotter and short alerts ("Box, box!", "Pit limiter!") a little faster, info and answers at normal pace.
 - 🇫🇷 **Corrections** : dans l'atelier, « Choisir le dossier de LMU » ne s'affiche plus quand Apex a déjà trouvé le dossier ; sur Assetto Corsa (2014), les conseils de carrossage étaient inversés sur les roues gauches (intérieur et extérieur du pneu mélangés).
 - 🇬🇧 **Fixes**: in the workshop, "Choose the LMU folder" no longer shows when Apex already found the folder; on Assetto Corsa (2014), camber advice was reversed on the left wheels (inner and outer tyre edges swapped).
+- 🇫🇷 **Traductions** (merci Yoshitaka) : en italien, allemand, espagnol, néerlandais et portugais, des morceaux de phrases de l'ingé restaient en français : réglage changé en piste (« Contrôle de traction passé… »), entrée et sortie de virage, premier chrono de référence en qualif, « Toi » devant tes questions dans le débrief.
+- 🇬🇧 **Translations** (thanks Yoshitaka): in Italian, German, Spanish, Dutch and Portuguese, parts of some engineer sentences stayed in French: setting changed on track ("Contrôle de traction passé…"), corner entry and exit, first reference lap in qualifying, "Toi" before your questions in the debrief.
 
 ## 1.5.8
 - 🇫🇷 **Tuto en 5 minutes** : proposé au premier lancement, l'ingé te montre tout ce qu'il sait faire, au garage puis en course (à refaire dans ⚙️ Réglages → Aide). En français et en anglais.

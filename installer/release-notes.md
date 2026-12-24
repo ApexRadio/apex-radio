@@ -2,32 +2,20 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.8
+## 🆕 1.5.9
 🇫🇷
-- **Tuto en 5 minutes** 🎓 : Apex te le propose au lancement. L'ingé te montre tout ce qu'il sait faire, au garage puis en course. Tu peux le refaire quand tu veux : ⚙️ Réglages → Aide.
-- **Nouvelles voix françaises : Estelle et Paul**, plus naturelles, à la place de Jessica et Pierre (retirées : leur licence n'était pas claire). Si tu avais Jessica ou Pierre, Apex passe tout seul à Estelle ou Paul (un téléchargement d'environ 170 Mo, une seule fois). Le spotter parle avec la même voix que l'ingé.
-- **Site Apex Radio** 🌐 : classement des chronos et partage de setups, avec ton compte Discord : https://apex-radio.lolotuner.workers.dev. Dans ⚙️ Réglages → Site Apex Radio, relie ton compte, coche « Envoyer mes records perso au classement » si tu veux y apparaître, et partage un setup depuis l'atelier en un clic. C'est facultatif.
-- **Au garage**, l'ingé répond aussi à « quelle météo » (avec les prévisions de la course sur LMU) et, après la course, à « qu'est-ce que tu changerais au setup ».
-- **Moins de chutes d'images/s quand tu parles**, et un seul mode de reconnaissance vocale, le rapide.
-- **Plantage corrigé** quand on appuyait sur le bouton radio pendant que l'ingé parlait. Et si Apex se ferme tout seul, un bandeau te propose de copier le journal pour Discord (#bugs).
-- **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Recoche-le dans ⚙️ Réglages.
-- **Overlays** : le delta se compare au meilleur tour de la séance (ou à ton record, au choix), et un raccourci volant cache ou montre tous les overlays.
-- **Corrections** : « tout est chaud » seulement quand c'est vrai, plus de faux virages sur certaines cartes, « reparle » n'est plus compris « répare-le ».
-
-💬 **Un petit mot** : joyeux Noël à tous 🎄 Merci pour vos retours : c'est grâce à vous qu'Apex avance aussi vite.
+- **Trophées** 🏆 : 20 trophées bronze, argent et or à gagner en roulant avec Apex (courses, victoires, heures, records, relais, setups partagés…). Bouton « 🏆 TROPHÉES » en haut du tableau de bord : tes courses passées comptent déjà.
+- **Rôles Discord automatiques** : coche « Envoyer mes trophées » dans ⚙️ Réglages → Site Apex Radio, puis sur Discord : nom du serveur → **Rôles liés**. Rookie, Pilote, Pilote confirmé, Pro ou Légende selon tes trophées, et aussi Vainqueur et Marathonien. C'est facultatif.
+- **Atelier setup sur AC EVO** 🔧 : Apex lit ton setup, propose des réglages après quelques tours et crée un fichier « APEX … » à charger au garage. Ton setup n'est jamais modifié. Vérifie les valeurs au garage : AC EVO ne donne pas les limites de chaque réglage.
+- **Partage des setups AC EVO** sur Discord et sur le site, en un clic depuis l'atelier.
+- **Correction** : dans l'atelier, le choix du dossier de LMU ne s'affiche plus quand Apex l'a déjà trouvé.
 
 🇬🇧
-- **5-minute tutorial** 🎓: Apex offers it at launch. The engineer shows you everything he can do, in the garage then in a race. Do it again anytime: ⚙️ Settings → Help.
-- **New French voices: Estelle and Paul**, more natural, replacing Jessica and Pierre (removed: unclear licence). If you had Jessica or Pierre, Apex switches to Estelle or Paul by itself (one-time download, about 170 MB). The spotter uses the engineer's voice.
-- **Apex Radio website** 🌐: lap time leaderboard and setup sharing, with your Discord account: https://apex-radio.lolotuner.workers.dev. In ⚙️ Settings → Apex Radio website, link your account, tick « Send my personal bests to the leaderboard » to appear there, and share a setup from the workshop in one click. Optional.
-- **In the garage**, the engineer also answers "what's the weather" (with the race forecast on LMU) and, after the race, "what would you change on the setup".
-- **Fewer FPS drops when you talk**, and a single speech recognition mode, the fast one.
-- **Crash fixed** when pressing the radio button while the engineer was talking. If Apex ever closes by itself, a banner offers to copy the log for Discord (#bugs).
-- **Radio effect off by default**: voices sound more natural without it. Like it? Tick it again in ⚙️ Settings.
-- **Overlays**: the delta compares with the session best (or your record, your choice), and a wheel shortcut hides or shows all overlays.
-- **Fixes**: "everything's warm" only when it's true, no more false corners on some maps.
-
-💬 **A quick word**: Merry Christmas everyone 🎄 Thanks for your feedback: it's thanks to you that Apex moves so fast.
+- **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex (races, wins, hours, records, stints, shared setups…). "🏆 TROPHIES" button at the top of the dashboard: your past races already count.
+- **Automatic Discord roles**: tick "Send my trophies" in ⚙️ Settings → Apex Radio website, then on Discord: server name → **Linked Roles**. Rookie, Pilote, Pilote confirmé, Pro or Légende depending on your trophies, plus Vainqueur and Marathonien. Optional.
+- **Setup workshop on AC EVO** 🔧: Apex reads your setup, suggests changes after a few laps and creates an "APEX …" file to load in the garage. Your setup is never changed. Check the values in the garage: AC EVO doesn't give each setting's limits.
+- **Share AC EVO setups** on Discord and on the website, in one click from the workshop.
+- **Fix**: in the workshop, the LMU folder picker no longer shows when Apex already found it.
 
 ## 1.4.5
 🇫🇷

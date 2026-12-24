@@ -2,6 +2,13 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 — version 1.5.9 préparée (branche `version-1.5.9`, pas encore publiée)
+- Contenu = branche `trophees` (trophées, case « Envoyer mes trophées », site + rôles Discord liés, setups AC EVO)
+  + numéro, CHANGELOG, notes de version FR/EN (= annonce Discord automatique). Textes à faire valider par Laurent.
+- Avant de publier : essai AC EVO de Laurent (créer le fichier APEX, le charger au garage, vérifier les valeurs),
+  puis son go pour pousser sur `main` (déploie aussi le site : partage des .carsetup). Ensuite : workflow Installateur
+  Windows, paquet Microsoft Store (Laurent), mise à jour OverTake.gg (texte à valider).
+
 ## 24/12/2026 — setups AC EVO (branche `trophees`, pas encore dans une version)
 - `acevo_setup.py` : lit les setups d'AC EVO (`Parties sauvegardées\ACE\Car Setups\<voiture>\<circuit>\*.carsetup`,
   protobuf). 19 réglages relevés avec les captures du garage de Laurent (BMW M4 GT3 Evo, Brands Hatch, setup

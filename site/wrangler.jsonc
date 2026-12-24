@@ -8,6 +8,8 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "apex-radio" }],
+  "workers_dev": true, // adresse gratuite : https://apex-radio.lolotuner.workers.dev
+  "preview_urls": false,
   "keep_vars": true,
   "observability": { "enabled": true }
 }

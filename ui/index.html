@@ -345,6 +345,11 @@
         <div class="row" style="align-items:center"><h2 style="margin:0">🚀 <span data-en="Getting started">Premiers pas</span></h2><button id="obx" title="Masquer" data-en-title="Hide" aria-label="Masquer">✕</button></div>
         <ol id="oblist" class="oblist"></ol>
       </section>
+      <section class="card" id="sitenew" hidden>
+        <div class="row" style="align-items:center"><h2 style="margin:0">🌐 <span data-en="New: the Apex Radio website">Nouveau : le site Apex Radio</span></h2><button id="sitenewx" title="Masquer" data-en-title="Hide" aria-label="Masquer">✕</button></div>
+        <div class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px" data-en="Put your lap times on the leaderboard and share your setups, with your Discord account.">Mets tes chronos au classement et partage tes setups, avec ton compte Discord.</div>
+        <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><button id="sitenewgo" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the website">Voir le site</a></div>
+      </section>
       <section class="card" id="callcard">
         <h2 data-en="Call">Consigne</h2>
         <div id="calltitle">EN ATTENTE</div>
@@ -936,6 +941,7 @@ function render(d) {
   $("pttbtn2").textContent = t.learning && (t.learn_target || "ptt") === "ptt" ? T("appuie sur le bouton…", "press the button…") : (t.button || "–");
   renderShortcuts(t);
   renderOnboard(d);
+  renderSiteNew(d);
   if (document.activeElement !== $("coaching")) $("coaching").checked = d.coaching !== false;
   if (document.activeElement !== $("coachrace")) $("coachrace").checked = d.coach_race !== false;
   if (d.pit && document.activeElement !== $("pitmode")) $("pitmode").value = d.pit.mode;
@@ -1581,6 +1587,19 @@ function renderOnboard(d) {
   $("onboard").hidden = false;
   $("oblist").innerHTML = steps.map(([ok, txt, act], i) => `<li class="${ok ? "done" : ""}"><b class="ck">${ok ? "✓" : i + 1}</b><span>${txt}</span>${!ok && act ? `<button data-ob="${act}">${act === "lmu" ? T("▶ Lancer", "▶ Launch") : T("Régler", "Set up")}</button>` : ""}</li>`).join("");
 }
+// ---- carte « Nouveau : le site Apex Radio » (24/12, Laurent : « faire en sorte que les gens sachent que ça existe »)
+// jamais en piste, ni avec les premiers pas ; plus jamais une fois fermée ou Apex relié
+function siteNewHidden() { try { return localStorage.getItem("apex_site_new") === "hidden"; } catch (e) { return false; } }
+function renderSiteNew(d) {
+  const site = d.site || {};
+  $("sitenew").hidden = !site.url || !!site.linked || !!site.waiting || siteNewHidden() || !!(d.snap || {}).on_track || !$("onboard").hidden;
+}
+$("sitenewx").onclick = () => { try { localStorage.setItem("apex_site_new", "hidden"); } catch (e) {} $("sitenew").hidden = true; };
+$("sitenewgo").onclick = () => {
+  $("setopen").click();
+  setTimeout(() => $("sitesec").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+  $("sitelink").click();
+};
 $("oblist").onclick = e => { const a = e.target.dataset.ob; if (a === "lmu") launchLMU(); else if (a) $("setopen").click(); };
 $("obx").onclick = () => { try { localStorage.setItem("apex_onboard", "done"); } catch (e) {} $("onboard").hidden = true; };
 // voix « testée » dès que le pilote règle la voix, le volume ou la sortie (l'ingé parle à chaque fois)

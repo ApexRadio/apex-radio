@@ -160,6 +160,8 @@
   .faster { color: var(--good); } .slower { color: var(--alert); }
   .scroll { overflow-x: auto; }
   #wait { padding: 90px 20px; text-align: center; }
+  #wait #wgames { font-size: 13px; letter-spacing: .03em; color: var(--accent); opacity: .85; }
+  #wgames > span { white-space: nowrap; }
   #teamw { margin-top: 26px; }
   .tmgrid { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 10px; max-width: 760px; margin: 14px auto; }
   .tmgrid div { border: 1px solid rgba(255,46,136,.5); border-radius: 12px; padding: 10px; background: rgba(255,46,136,.06); box-shadow: 0 0 12px rgba(255,46,136,.15); }
@@ -395,7 +397,7 @@
         <div id="dischint" class="sub" style="font-family:inherit;color:var(--accent)"></div>
         <details style="font-size:13px;margin-top:8px"><summary id="disclisth" data-en="All the steps">Toutes les étapes</summary><ol id="disclist" style="padding-left:20px;margin:8px 0;display:flex;flex-direction:column;gap:5px"></ol></details>
       </section>
-      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2 and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2 et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p>
+      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start your game and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance ton jeu et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p><p id="wgames"><span>Le Mans Ultimate</span> · <span>Assetto Corsa EVO</span> · <span>Assetto Corsa</span> · <span>Assetto Corsa Competizione</span> · <span>Automobilista 2</span> · <span>RaceRoom</span> · <span>rFactor 2</span> · <span>iRacing <span data-en="(beta)">(bêta)</span></span></p>
         <div id="teamw" hidden>
           <div class="sub" style="letter-spacing:.2em;color:#FF2E88" data-en="TEAMMATE MODE">MODE ÉQUIPIER</div>
           <div id="tm_who" style="font-size:26px;font-weight:700;margin:6px 0"></div>
@@ -1018,6 +1020,7 @@ function render(d) {
   const tmw = !s.on_track && s.team;
   $("teamw").hidden = !tmw;
   $("waitmsg").hidden = !!tmw;
+  $("wgames").hidden = !!tmw;
   if (tmw) {
     const nm = x => (x || "").split(/\s+/).filter(Boolean).pop() || "";
     $("tm_who").textContent = T(`${tmw.driver} roule`, `${tmw.driver} is driving`) + (tmw.pits ? T(" · aux stands", " · in the pits") : "");
@@ -1702,7 +1705,7 @@ function renderOnboard(d) {
     [!!t.button, T("Choisis ton bouton radio (volant ou clavier)", "Pick your radio button (wheel or keyboard)"), "set"],
     [OB.voiceTested, T("Teste la voix de l'ingénieur", "Test the engineer's voice"), "set"],
     [!!t.heard, T("Appuie sur ton bouton radio et dis « tu m'entends ? »", "Hold your radio button and say \"can you hear me?\""), "set"],
-    [!!s.connected, T("Lance ton jeu (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa ou Automobilista 2)", "Start your game (Le Mans Ultimate, Assetto Corsa EVO, Assetto Corsa or Automobilista 2)"), "lmu"],
+    [!!s.connected, T("Lance ton jeu", "Start your game"), "lmu"],
   ];
   if (t.heard) try { localStorage.setItem("apex_heard", "1"); } catch (e) {}
   try { if (localStorage.getItem("apex_heard") === "1") steps[2][0] = true; } catch (e) {}

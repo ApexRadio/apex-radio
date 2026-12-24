@@ -1632,6 +1632,7 @@ $("hookdel").onclick = async () => { await sharePost("webhook", { url: "" }); $(
 $("wsshare").onclick = async () => {
   const j = await sharePost("setup", {});
   $("wssharemsg").textContent = j.ok ? T(`✓ « ${j.file} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.`, `✓ "${j.file}" copied, Discord opens the LMU setups channel: press Ctrl+V.`)
+    : j.why === "no-track" ? T("Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.", "No track detected: start the game and go to the track (the garage is enough), then try again.")
     : j.why === "no-file" ? T("Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.", "No setup for this track yet: pick it in step 1 or create the APEX file.")
     : T("Impossible de copier le fichier.", "Couldn't copy the file.");
 };
@@ -1639,6 +1640,7 @@ $("wsteam").onclick = async () => {
   $("wssharemsg").textContent = T("Envoi…", "Sending…");
   const j = await sharePost("setup", { team: true });
   $("wssharemsg").textContent = j.ok ? T(`✓ « ${j.file} » envoyé dans le salon de l'équipe.`, `✓ "${j.file}" sent to the team channel.`)
+    : j.why === "no-track" ? T("Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.", "No track detected: start the game and go to the track (the garage is enough), then try again.")
     : j.why === "no-file" ? T("Pas encore de setup pour ce circuit.", "No setup for this track yet.") : T("Envoi impossible (" + j.why + ").", "Couldn't send (" + j.why + ").");
 };
 // --- site Apex Radio (classement, setups)
@@ -1674,6 +1676,7 @@ $("wssitego").onclick = async () => {
   const j = await sitePost("setup", { titre: $("wssitetitle").value });
   $("wssharemsg").textContent = j.ok ? T("✓ Setup en ligne sur le site.", "✓ Setup is online on the website.")
     : j.why === "not-linked" ? T("Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.", "Link Apex to the website first: ⚙️ Settings → Apex Radio website.")
+    : j.why === "no-track" ? T("Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.", "No track detected: start the game and go to the track (the garage is enough), then try again.")
     : j.why === "no-file" ? T("Pas encore de setup pour ce circuit.", "No setup for this track yet.")
     : T(`Envoi impossible (${j.why}).`, `Couldn't send (${j.why}).`);
   if (j.ok && j.url) {

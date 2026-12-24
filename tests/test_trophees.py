@@ -131,3 +131,58 @@ def test_page(data):
     _debrief(data, "2026-11-02_10h00_Fuji_course", "Fuji Speedway", "course", [_lap(101.0), _lap(98.0), _lap(99.0)], start=10, end=1)
     html = trophees.page()
     assert "TROPHÉES" in html and "Remontada" in html and "/ 54" in html and "Rookie" in html
+
+
+def test_meme_liste_que_le_site():
+    """site/public/trophees-liste.js (vérification sur le site, rôles Discord) doit garder les mêmes trophées et paliers."""
+    import re
+    from pathlib import Path
+
+    js = (Path(__file__).resolve().parents[1] / "site" / "public" / "trophees-liste.js").read_text(encoding="utf-8")
+    site = [
+        (m[0], m[1], tuple(int(x) for x in m[2].split(",")))
+        for m in re.findall(r'id: "(\w+)", icone: "([^"]+)", seuils: \[([\d, ]+)\]', js)
+    ]
+    assert site == [(t, i, lv) for t, i, lv in trophees.TROPHIES]
+    paliers = [(int(n), nom) for n, nom in re.findall(r'\{ n: (\d+), nom: "([^"]+)" \}', js)]
+    assert paliers == trophees.ROLES
+
+
+def test_debrief_relu_seulement_s_il_change(data, monkeypatch):
+    _debrief(data, "2026-11-02_10h00_Fuji_course", "Fuji Speedway", "course", [_lap(101.0), _lap(98.0), _lap(99.0)], start=10, end=1)
+    _debrief(data, "2026-11-03_10h00_Monza_essais", "Monza", "essais", [_lap(110.0)])
+    lus = []
+    vrai = trophees._summary
+    monkeypatch.setattr(trophees, "_summary", lambda f: lus.append(f.name) or vrai(f))
+    assert trophees.stats()["victoires"] == 1
+    assert sorted(lus) == ["2026-11-02_10h00_Fuji_course.json", "2026-11-03_10h00_Monza_essais.json"]
+    lus.clear()
+    _debrief(data, "2026-11-04_10h00_Spa_course", "Spa", "course", [_lap(140.0)] * 3, start=2, end=1)
+    assert trophees.stats()["victoires"] == 2
+    assert lus == ["2026-11-04_10h00_Spa_course.json"]  # les deux autres ne sont pas relus
+
+
+def test_damier_previent_une_fois(tmp_path, monkeypatch):
+    """Au damier d'une course, debrief.END_HOOKS est appelé une fois (app.py : les trophées repartent au site)."""
+    import debrief
+    from telemetry import Snapshot
+
+    monkeypatch.setattr(debrief, "DIR", tmp_path)
+    monkeypatch.setattr("share.webhook", lambda: None)
+    appels = []
+    monkeypatch.setattr(debrief, "END_HOOKS", [lambda: appels.append(1)])
+
+    def snap(**kw):
+        s = Snapshot()
+        s.on_track, s.track, s.car, s.session, s.session_code = True, "Fuji Speedway", "Oreca 07", "course", 10
+        for k, v in kw.items():
+            setattr(s, k, v)
+        return s
+
+    r = debrief.Recorder()
+    for lap in range(4):
+        r.update(snap(laps_done=lap, last_lap=98.0 if lap else None, fuel=50.0), None, None, None)
+    assert appels == []
+    r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
+    r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
+    assert appels == [1]

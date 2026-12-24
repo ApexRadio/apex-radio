@@ -73,7 +73,14 @@ async function chargerClassement() {
         "tr",
         { class: [i < 3 ? "podium" : "", l.moi ? "moi" : ""].join(" ").trim() || null },
         el("td", { class: "rang", text: String(i + 1) }),
-        el("td", { text: l.moi ? `${l.pseudo} (${T("toi", "you")})` : l.pseudo }),
+        el(
+          "td",
+          {},
+          l.moi ? `${l.pseudo} (${T("toi", "you")})` : l.pseudo,
+          l.trophees
+            ? el("span", { class: "tro-badge", text: `🏆 ${l.trophees}`, title: T(`${l.trophees} trophées Apex sur 54`, `${l.trophees} Apex trophies out of 54`) })
+            : null,
+        ),
         el("td", { class: "masquer-mobile", text: l.voiture }),
         el("td", { class: "temps", text: chrono(l.temps_ms), title: l.secteurs ? l.secteurs.map(chrono).join(" · ") : null }),
         el("td", { class: "ecart", text: ecart(l.temps_ms - premier) }),

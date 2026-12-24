@@ -60,4 +60,23 @@ export const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS setups_liste ON setups(jeu, circuit, quand)`,
   `CREATE INDEX IF NOT EXISTS setups_joueur ON setups(joueur)`,
+  // trophées envoyés par Apex (si le joueur a coché l'envoi) : niveaux et chiffres, pour son compte et ses rôles Discord
+  `CREATE TABLE IF NOT EXISTS trophees (
+    joueur TEXT PRIMARY KEY,
+    total INTEGER NOT NULL,
+    palier INTEGER NOT NULL,
+    niveaux TEXT NOT NULL,
+    chiffres TEXT NOT NULL,
+    quand INTEGER NOT NULL,
+    version TEXT
+  )`,
+  // rôles Discord liés : les clés données par Discord (droit « role_connections.write »), chiffrées avec la clé secrète du site
+  `CREATE TABLE IF NOT EXISTS roles_discord (
+    joueur TEXT PRIMARY KEY,
+    acces TEXT NOT NULL,
+    rafraichir TEXT NOT NULL,
+    expire INTEGER NOT NULL,
+    envoye TEXT,
+    cree_le INTEGER NOT NULL
+  )`,
 ];

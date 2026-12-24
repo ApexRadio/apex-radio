@@ -22,6 +22,7 @@ HERE = Path(__file__).parent
 from paths import DATA  # noqa: E402
 
 DIR = DATA / "debriefs"
+END_HOOKS: list = []  # appelés une fois au damier d'une course (envoi des trophées au site : app.py)
 
 
 def game_of(track: str) -> str:
@@ -178,6 +179,11 @@ class Recorder:
             pass
         if s.done and s.session == "course" and self.data and self.data["laps"] and not self.data.get("posted"):
             self.data["posted"] = True  # fin de course : débrief envoyé tout seul au salon de l'équipe (si webhook)
+            for hook in END_HOOKS:  # (trophées à renvoyer au site, siteapex)
+                try:
+                    hook()
+                except Exception:
+                    pass
             try:
                 import share, threading
 

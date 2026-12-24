@@ -1,7 +1,9 @@
 // Site Apex Radio : classement des chronos, partage de setups, connexion avec Discord.
 // Un Worker Cloudflare + une base D1 (env.DB) + les pages fixes du dossier public/ (env.ASSETS).
 // Réglages à mettre dans Cloudflare (jamais dans le code) : DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET (secret),
-// ADMIN_IDS (identifiants Discord des modérateurs, séparés par des virgules).
+// ADMIN_IDS (identifiants Discord des modérateurs, séparés par des virgules), DISCORD_BOT_TOKEN (secret, seulement pour
+// envoyer à Discord les critères des rôles liés, bouton dans « Mon compte » des modérateurs).
+import { MAX, PALIERS, TROPHEES, palier } from "../public/trophees-liste.js";
 import { SCHEMA } from "./schema.js";
 
 export const JEUX = {
@@ -21,6 +23,8 @@ const MAX_SETUP = 64 * 1024; // un setup LMU fait environ 6 Ko
 const MAX_SETUPS_JOUEUR = 300;
 const MAX_TOURS_JOUEUR = 2000;
 const EXT_SETUP = [".svm", ".json", ".ini"];
+const DISCORD_API = "https://discord.com/api/v10";
+const MAX_CHIFFRE = 1000000;
 
 // ------------------------------------------------------------------ outils
 const enc = new TextEncoder();
@@ -35,6 +39,34 @@ export function aleatoire(n = 32) {
   const b = new Uint8Array(n);
   crypto.getRandomValues(b);
   return b64url(b);
+}
+
+function deb64url(s) {
+  const t = atob(String(s).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(t, (c) => c.charCodeAt(0));
+}
+
+/** Clé de chiffrement des clés Discord gardées pour les rôles liés : tirée de la clé secrète du site (jamais dans la base). */
+async function cleRoles(env) {
+  const h = await crypto.subtle.digest("SHA-256", enc.encode("apex-roles-discord|" + env.DISCORD_CLIENT_SECRET));
+  return crypto.subtle.importKey("raw", h, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+
+export async function chiffrer(env, t) {
+  const iv = new Uint8Array(12);
+  crypto.getRandomValues(iv);
+  const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await cleRoles(env), enc.encode(t));
+  return b64url(iv) + "." + b64url(new Uint8Array(c));
+}
+
+/** null si illisible (clé secrète changée, donnée abîmée) */
+export async function dechiffrer(env, s) {
+  try {
+    const [iv, c] = String(s).split(".");
+    return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64url(iv) }, await cleRoles(env), deb64url(c)));
+  } catch {
+    return null;
+  }
 }
 
 export async function empreinte(texte) {
@@ -172,26 +204,30 @@ function pageMessage(fr, en, status) {
 }
 
 // ------------------------------------------------------------------ connexion avec Discord
-async function connexion(req, env, url) {
+// /connexion : se connecter au site (droit « identify » seulement, la clé de Discord est oubliée tout de suite).
+// /roles-discord : adresse de vérification des rôles liés (Developer Portal → « Linked Roles Verification URL ») ; en plus,
+// le droit « role_connections.write » : le site garde alors la clé de Discord (chiffrée) pour lui dire les chiffres du joueur.
+async function connexion(req, env, url, roles = false) {
   if (!env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET) {
     return pageMessage("La connexion avec Discord n'est pas encore réglée sur ce site.", "Discord login isn't set up on this site yet.", 503);
   }
   const etat = aleatoire(18);
-  const retour = cheminSur(url.searchParams.get("retour")) || "/compte";
+  const retour = (cheminSur(url.searchParams.get("retour")) || (roles ? "/compte?roles=relies" : "/compte")).replace(/\|/g, "");
   const auth = new URL("https://discord.com/oauth2/authorize");
-  auth.search = new URLSearchParams({
+  const q = {
     response_type: "code",
     client_id: env.DISCORD_CLIENT_ID,
-    scope: "identify",
+    scope: roles ? "identify role_connections.write" : "identify",
     state: etat,
     redirect_uri: url.origin + "/connexion/retour",
-    prompt: "none",
-  }).toString();
-  return redirection(auth.toString(), 302, { "set-cookie": cookie("etat", etat + "|" + retour, 600) });
+  };
+  if (!roles) q.prompt = "none";
+  auth.search = new URLSearchParams(q).toString();
+  return redirection(auth.toString(), 302, { "set-cookie": cookie("etat", (roles ? [etat, retour, "roles"] : [etat, retour]).join("|"), 600) });
 }
 
 async function connexionRetour(req, env, url) {
-  const [etat, retour] = (cookies(req).etat || "").split("|");
+  const [etat, retour, mode] = (cookies(req).etat || "").split("|");
   if (!etat || url.searchParams.get("state") !== etat) {
     return pageMessage("La connexion a expiré : recommence.", "The login expired: please try again.", 400);
   }
@@ -209,12 +245,13 @@ async function connexionRetour(req, env, url) {
     }),
   });
   if (!rep.ok) return pageMessage("Discord a refusé la connexion : recommence.", "Discord refused the login: please try again.", 502);
-  const { access_token } = await rep.json();
+  const cles = await rep.json();
+  const { access_token } = cles;
   const moi = await fetch("https://discord.com/api/users/@me", { headers: { authorization: "Bearer " + access_token } });
   if (!moi.ok) return pageMessage("Discord n'a pas donné ton compte : recommence.", "Discord didn't share your account: please try again.", 502);
   const u = await moi.json();
   if (!/^\d{5,25}$/.test(String(u.id || ""))) return pageMessage("Compte Discord illisible.", "Unreadable Discord account.", 502);
-  // on ne garde rien d'autre de Discord : le jeton d'accès est oublié ici
+  // connexion simple : on ne garde rien d'autre de Discord, le jeton d'accès est oublié ici
   const maintenant = Date.now();
   const pseudo = texte(u.global_name || u.username || "", 32) || "Pilote";
   await env.DB.prepare("INSERT INTO joueurs (id, pseudo, cree_le, vu_le) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET vu_le = excluded.vu_le")
@@ -228,7 +265,195 @@ async function connexionRetour(req, env, url) {
   const h = new Headers();
   h.append("set-cookie", cookie("session", s, SESSION_JOURS * 86400));
   h.append("set-cookie", cookie("etat", "", 0));
+  if (mode === "roles") {
+    // rôles liés : on garde les clés (chiffrées) et on dit tout de suite à Discord où en est le joueur
+    if (!String(cles.scope || "").split(" ").includes("role_connections.write") || !cles.refresh_token) {
+      return pageMessage("Discord n'a pas donné le droit de mettre à jour tes rôles : recommence.", "Discord didn't allow updating your roles: please try again.", 400);
+    }
+    await env.DB.prepare(
+      `INSERT INTO roles_discord (joueur, acces, rafraichir, expire, envoye, cree_le) VALUES (?, ?, ?, ?, NULL, ?)
+       ON CONFLICT(joueur) DO UPDATE SET acces = excluded.acces, rafraichir = excluded.rafraichir, expire = excluded.expire, envoye = NULL`,
+    )
+      .bind(u.id, await chiffrer(env, access_token), await chiffrer(env, cles.refresh_token), maintenant + (Number(cles.expires_in) || 3600) * 1000, maintenant)
+      .run();
+    try {
+      await envoyerRoles(env, u.id);
+    } catch (e) {
+      console.error("roles", e && e.stack ? e.stack : e); // on réessaiera au prochain envoi de trophées
+    }
+  }
   return redirection(cheminSur(retour) || "/compte", 302, h);
+}
+
+// ------------------------------------------------------------------ rôles Discord liés (Linked Roles)
+/** Ce que Discord compare aux critères des rôles (5 au plus, enregistrés par un modérateur avec le bouton de « Mon compte »). */
+export const METADONNEES = [
+  {
+    key: "palier",
+    type: 3, // égal à
+    name: "Palier Apex (1 à 5)",
+    name_localizations: { "en-US": "Apex level (1 to 5)", "en-GB": "Apex level (1 to 5)" },
+    description: "1 Rookie, 2 Pilote, 3 Pilote confirmé, 4 Pro, 5 Légende (selon le nombre de trophées Apex)",
+    description_localizations: {
+      "en-US": "1 Rookie, 2 Pilote, 3 Pilote confirmé, 4 Pro, 5 Légende (from the number of Apex trophies)",
+      "en-GB": "1 Rookie, 2 Pilote, 3 Pilote confirmé, 4 Pro, 5 Légende (from the number of Apex trophies)",
+    },
+  },
+  {
+    key: "trophees",
+    type: 2, // au moins
+    name: "Trophées Apex",
+    name_localizations: { "en-US": "Apex trophies", "en-GB": "Apex trophies" },
+    description: `Nombre de trophées Apex Radio (sur ${MAX})`,
+    description_localizations: { "en-US": `Number of Apex Radio trophies (out of ${MAX})`, "en-GB": `Number of Apex Radio trophies (out of ${MAX})` },
+  },
+  {
+    key: "heures",
+    type: 2,
+    name: "Heures avec Apex",
+    name_localizations: { "en-US": "Hours with Apex", "en-GB": "Hours with Apex" },
+    description: "Heures au volant avec Apex Radio",
+    description_localizations: { "en-US": "Hours at the wheel with Apex Radio", "en-GB": "Hours at the wheel with Apex Radio" },
+  },
+  {
+    key: "victoires",
+    type: 2,
+    name: "Victoires avec Apex",
+    name_localizations: { "en-US": "Wins with Apex", "en-GB": "Wins with Apex" },
+    description: "Victoires en course avec Apex Radio",
+    description_localizations: { "en-US": "Race wins with Apex Radio", "en-GB": "Race wins with Apex Radio" },
+  },
+  {
+    key: "relais",
+    type: 2,
+    name: "Relais en équipe",
+    name_localizations: { "en-US": "Team stints", "en-GB": "Team stints" },
+    description: "Relais faits en équipe avec Apex Radio",
+    description_localizations: { "en-US": "Team stints driven with Apex Radio", "en-GB": "Team stints driven with Apex Radio" },
+  },
+];
+
+/** Clé d'accès Discord valable pour ce joueur (renouvelée si besoin), ou null si le lien n'existe plus. */
+async function accesDiscord(env, joueur, forcer = false) {
+  const r = await env.DB.prepare("SELECT * FROM roles_discord WHERE joueur = ?").bind(joueur).first();
+  if (!r) return null;
+  if (!forcer && r.expire > Date.now() + 60000) {
+    const a = await dechiffrer(env, r.acces);
+    if (a) return a;
+  }
+  const rafraichir = await dechiffrer(env, r.rafraichir);
+  if (!rafraichir) {
+    await env.DB.prepare("DELETE FROM roles_discord WHERE joueur = ?").bind(joueur).run();
+    return null;
+  }
+  const rep = await fetch(DISCORD_API + "/oauth2/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rafraichir, client_id: env.DISCORD_CLIENT_ID, client_secret: env.DISCORD_CLIENT_SECRET }),
+  });
+  if (rep.status === 400 || rep.status === 401) {
+    await env.DB.prepare("DELETE FROM roles_discord WHERE joueur = ?").bind(joueur).run(); // le joueur a retiré l'autorisation
+    return null;
+  }
+  if (!rep.ok) throw new Error("discord token " + rep.status);
+  const c = await rep.json();
+  await env.DB.prepare("UPDATE roles_discord SET acces = ?, rafraichir = ?, expire = ? WHERE joueur = ?")
+    .bind(await chiffrer(env, c.access_token), await chiffrer(env, c.refresh_token || rafraichir), Date.now() + (Number(c.expires_in) || 3600) * 1000, joueur)
+    .run();
+  return c.access_token;
+}
+
+/** Chiffres du joueur pour Discord (des textes, comme Discord les veut). */
+export function chiffresRoles(t) {
+  const c = t ? JSON.parse(t.chiffres) : {};
+  return {
+    palier: String(t ? t.palier : 0),
+    trophees: String(t ? t.total : 0),
+    heures: String(c.heures || 0),
+    victoires: String(c.victoires || 0),
+    relais: String(c.relais || 0),
+  };
+}
+
+/** Dit à Discord où en est le joueur (s'il a relié ses rôles) : « ok », « non-relie » ou « erreur ». */
+async function envoyerRoles(env, joueur) {
+  const r = await env.DB.prepare("SELECT envoye FROM roles_discord WHERE joueur = ?").bind(joueur).first();
+  if (!r) return "non-relie";
+  const [t, j] = await env.DB.batch([
+    env.DB.prepare("SELECT total, palier, chiffres FROM trophees WHERE joueur = ?").bind(joueur),
+    env.DB.prepare("SELECT pseudo FROM joueurs WHERE id = ?").bind(joueur),
+  ]);
+  const corps = { platform_name: "Apex Radio", platform_username: j.results[0]?.pseudo || "Pilote", metadata: chiffresRoles(t.results[0]) };
+  const empreinteCorps = JSON.stringify(corps);
+  if (r.envoye === empreinteCorps) return "ok"; // rien de neuf
+  for (const forcer of [false, true]) {
+    const acces = await accesDiscord(env, joueur, forcer);
+    if (!acces) return "non-relie";
+    const rep = await fetch(`${DISCORD_API}/users/@me/applications/${env.DISCORD_CLIENT_ID}/role-connection`, {
+      method: "PUT",
+      headers: { authorization: "Bearer " + acces, "content-type": "application/json" },
+      body: empreinteCorps,
+    });
+    if (rep.ok) {
+      await env.DB.prepare("UPDATE roles_discord SET envoye = ? WHERE joueur = ?").bind(empreinteCorps, joueur).run();
+      return "ok";
+    }
+    if (rep.status !== 401) {
+      console.error("roles discord", rep.status, (await rep.text()).slice(0, 300));
+      return "erreur";
+    }
+  }
+  return "erreur";
+}
+
+/** Oublier le lien avec Discord : rôles liés retirés (chiffres vides), autorisation rendue, clés effacées. */
+async function oublierRoles(env, joueur) {
+  try {
+    const acces = await accesDiscord(env, joueur);
+    if (acces) {
+      await fetch(`${DISCORD_API}/users/@me/applications/${env.DISCORD_CLIENT_ID}/role-connection`, {
+        method: "PUT",
+        headers: { authorization: "Bearer " + acces, "content-type": "application/json" },
+        body: JSON.stringify({ platform_name: "Apex Radio", metadata: {} }),
+      });
+      const r = await env.DB.prepare("SELECT rafraichir FROM roles_discord WHERE joueur = ?").bind(joueur).first();
+      const rafraichir = r && (await dechiffrer(env, r.rafraichir));
+      if (rafraichir) {
+        await fetch(DISCORD_API + "/oauth2/token/revoke", {
+          method: "POST",
+          headers: { "content-type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ token: rafraichir, token_type_hint: "refresh_token", client_id: env.DISCORD_CLIENT_ID, client_secret: env.DISCORD_CLIENT_SECRET }),
+        });
+      }
+    }
+  } catch (e) {
+    console.error("oublier roles", e && e.stack ? e.stack : e);
+  }
+  await env.DB.prepare("DELETE FROM roles_discord WHERE joueur = ?").bind(joueur).run();
+}
+
+async function delierDiscord(req, env) {
+  if (!memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
+  const j = await joueurSession(req, env);
+  if (!j) return erreur(401, "session", "Connecte-toi d'abord");
+  await oublierRoles(env, j.id);
+  return json({ ok: true });
+}
+
+/** Modérateurs : envoyer à Discord (ou relire) les critères des rôles liés. Il faut le secret DISCORD_BOT_TOKEN dans Cloudflare. */
+async function criteresDiscord(req, env) {
+  if (req.method === "POST" && !memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
+  const j = await joueurSession(req, env);
+  if (!estAdmin(env, j)) return erreur(403, "admin", "Réservé aux modérateurs");
+  if (!env.DISCORD_BOT_TOKEN) return erreur(503, "bot", "Il manque le secret DISCORD_BOT_TOKEN dans Cloudflare");
+  const rep = await fetch(`${DISCORD_API}/applications/${env.DISCORD_CLIENT_ID}/role-connections/metadata`, {
+    method: req.method === "POST" ? "PUT" : "GET",
+    headers: { authorization: "Bot " + env.DISCORD_BOT_TOKEN, "content-type": "application/json" },
+    body: req.method === "POST" ? JSON.stringify(METADONNEES) : undefined,
+  });
+  const d = await rep.json().catch(() => null);
+  if (!rep.ok) return erreur(502, "discord", `Discord a refusé (${rep.status}) : ${JSON.stringify(d).slice(0, 300)}`);
+  return json({ ok: true, criteres: d });
 }
 
 async function deconnexion(req, env) {
@@ -248,12 +473,25 @@ async function moi(req, env) {
 async function mesDonnees(req, env) {
   const j = await joueurSession(req, env);
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
-  const [tours, setups, apex] = await env.DB.batch([
+  const [tours, setups, apex, tro, roles] = await env.DB.batch([
     env.DB.prepare("SELECT jeu, circuit, groupe, voiture, temps_ms, quand FROM tours WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT id, jeu, circuit, voiture, titre, nom_fichier, taille, quand, telechargements FROM setups WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT COUNT(*) AS n FROM jetons WHERE joueur = ?").bind(j.id),
+    env.DB.prepare("SELECT total, palier, niveaux, chiffres, quand FROM trophees WHERE joueur = ?").bind(j.id),
+    env.DB.prepare("SELECT cree_le FROM roles_discord WHERE joueur = ?").bind(j.id),
   ]);
-  return json({ ok: true, pseudo: j.pseudo, depuis: j.cree_le, tours: tours.results, setups: setups.results, apex: apex.results[0].n });
+  const t = tro.results[0];
+  return json({
+    ok: true,
+    pseudo: j.pseudo,
+    depuis: j.cree_le,
+    tours: tours.results,
+    setups: setups.results,
+    apex: apex.results[0].n,
+    trophees: t ? { total: t.total, max: MAX, palier: t.palier, niveaux: JSON.parse(t.niveaux), chiffres: JSON.parse(t.chiffres), quand: t.quand } : null,
+    roles: { relie: !!roles.results[0], depuis: roles.results[0]?.cree_le || null },
+    admin: estAdmin(env, j),
+  });
 }
 
 async function changerPseudo(req, env) {
@@ -275,13 +513,14 @@ async function delierApex(req, env) {
   return json({ ok: true });
 }
 
-/** Tout effacer : le compte, ses tours, ses setups, ses liaisons avec Apex. */
+/** Tout effacer : le compte, ses tours, ses setups, ses trophées, ses liaisons avec Apex et avec les rôles Discord. */
 async function effacerTout(req, env) {
   if (!memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
   const j = await joueurSession(req, env);
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
+  await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "setups", "jetons", "liaisons", "sessions"]
+    ["tours", "setups", "jetons", "liaisons", "sessions", "trophees"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -353,6 +592,78 @@ async function apexDelier(req, env) {
   return json({ ok: true });
 }
 
+// ------------------------------------------------------------------ trophées (envoyés par Apex si le joueur l'a coché)
+function niveauAttendu(seuils, v) {
+  return seuils.filter((x) => v >= x).length;
+}
+
+/** Trophées envoyés par Apex, vérifiés ; null si illisibles. Les trophées inconnus (Apex plus récent) sont ignorés. */
+export function lireTrophees(d) {
+  if (!d || !d.niveaux || typeof d.niveaux !== "object" || Array.isArray(d.niveaux)) return null;
+  if (!d.chiffres || typeof d.chiffres !== "object" || Array.isArray(d.chiffres)) return null;
+  const niveaux = {};
+  let total = 0;
+  for (const t of TROPHEES) {
+    const v = d.niveaux[t.id] ?? 0;
+    if (!Number.isInteger(v) || v < 0 || v > t.seuils.length) return null;
+    niveaux[t.id] = v;
+    total += v;
+  }
+  const chiffres = {};
+  for (const k of ["heures", "victoires", "relais"]) {
+    const v = d.chiffres[k] ?? 0;
+    if (!Number.isInteger(v) || v < 0 || v > MAX_CHIFFRE) return null;
+    chiffres[k] = v;
+  }
+  const seuils = Object.fromEntries(TROPHEES.map((t) => [t.id, t.seuils]));
+  // les chiffres doivent aller avec les niveaux (sinon c'est un envoi abîmé)
+  if (niveaux.heures !== niveauAttendu(seuils.heures, chiffres.heures)) return null;
+  if (niveaux.victoire !== niveauAttendu(seuils.victoire, chiffres.victoires)) return null;
+  if (niveaux.relais !== niveauAttendu(seuils.relais, chiffres.relais)) return null;
+  if (d.chiffres.depuis != null && d.chiffres.depuis !== "") {
+    if (typeof d.chiffres.depuis !== "string" || !/^20\d\d-[01]\d-[0-3]\d$/.test(d.chiffres.depuis)) return null;
+    chiffres.depuis = d.chiffres.depuis;
+  }
+  return { niveaux, chiffres, total, palier: palier(total) };
+}
+
+async function recevoirTrophees(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const d = await lireJson(req, 4096);
+  const t = lireTrophees(d);
+  if (!t) return erreur(400, "donnees", "Trophées illisibles");
+  const version = d.version == null ? null : texte(d.version, 20);
+  await env.DB.prepare(
+    `INSERT INTO trophees (joueur, total, palier, niveaux, chiffres, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(joueur) DO UPDATE SET total = excluded.total, palier = excluded.palier, niveaux = excluded.niveaux,
+     chiffres = excluded.chiffres, quand = excluded.quand, version = excluded.version`,
+  )
+    .bind(j.id, t.total, t.palier, JSON.stringify(t.niveaux), JSON.stringify(t.chiffres), Date.now(), version)
+    .run();
+  let discord = "erreur";
+  try {
+    discord = await envoyerRoles(env, j.id);
+  } catch (e) {
+    console.error("roles", e && e.stack ? e.stack : e);
+  }
+  return json({ ok: true, total: t.total, palier: t.palier, role: PALIERS[t.palier - 1]?.nom || null, discord });
+}
+
+/** Les trophées d'Apex ne partent plus : on les retire du site (et des rôles Discord). */
+async function effacerTrophees(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  await env.DB.prepare("DELETE FROM trophees WHERE joueur = ?").bind(j.id).run();
+  let discord = "erreur";
+  try {
+    discord = await envoyerRoles(env, j.id);
+  } catch (e) {
+    console.error("roles", e && e.stack ? e.stack : e);
+  }
+  return json({ ok: true, discord });
+}
+
 // ------------------------------------------------------------------ chronos
 async function envoyerTour(req, env) {
   const j = await joueurJeton(req, env);
@@ -418,7 +729,8 @@ async function classement(req, env, url) {
   let lignes = [];
   if (groupe) {
     const r = await env.DB.prepare(
-      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo FROM tours t JOIN joueurs j ON j.id = t.joueur
+      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees FROM tours t
+       JOIN joueurs j ON j.id = t.joueur LEFT JOIN trophees tr ON tr.joueur = t.joueur
        WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? ORDER BY t.temps_ms, t.quand LIMIT 100`,
     )
       .bind(jeu, circuit, groupe)
@@ -429,6 +741,7 @@ async function classement(req, env, url) {
       temps_ms: x.temps_ms,
       secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
       quand: x.quand,
+      trophees: x.trophees ?? null,
       moi: !!j && x.joueur === j.id,
       ...(admin ? { joueur: x.joueur } : {}),
     }));
@@ -536,6 +849,9 @@ async function aiguiller(req, env, url) {
   if (p === "/api/moi/pseudo" && m === "POST") return changerPseudo(req, env);
   if (p === "/api/moi/delier-apex" && m === "POST") return delierApex(req, env);
   if (p === "/api/moi/effacer" && m === "POST") return effacerTout(req, env);
+  if (p === "/api/moi/delier-discord" && m === "POST") return delierDiscord(req, env);
+  if (p === "/api/admin/roles-discord" && (m === "GET" || m === "POST")) return criteresDiscord(req, env);
+  if (p === "/roles-discord" && m === "GET") return connexion(req, env, url, true);
   if (p === "/api/deconnexion" && m === "POST") return deconnexion(req, env);
   if (p === "/connexion" && m === "GET") return connexion(req, env, url);
   if (p === "/connexion/retour" && m === "GET") return connexionRetour(req, env, url);
@@ -544,6 +860,8 @@ async function aiguiller(req, env, url) {
   if (p === "/api/apex/attente" && m === "POST") return apexAttente(req, env);
   if (p === "/api/apex/moi" && m === "GET") return apexMoi(req, env);
   if (p === "/api/apex/delier" && m === "POST") return apexDelier(req, env);
+  if (p === "/api/apex/trophees" && m === "POST") return recevoirTrophees(req, env);
+  if (p === "/api/apex/trophees/effacer" && m === "POST") return effacerTrophees(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
   if (p === "/api/circuits" && m === "GET") return circuits(env, url);
   if (p === "/api/classement" && m === "GET") return classement(req, env, url);

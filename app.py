@@ -1310,6 +1310,9 @@ def make_handler(state: State):
                 elif what == "tours":
                     siteapex.set_laps(bool(req.get("on")))
                     out = {"ok": True}
+                elif what == "trophees":
+                    siteapex.set_trophies(bool(req.get("on")))
+                    out = {"ok": True}
                 elif what == "setup":
                     import share
 
@@ -2355,6 +2358,14 @@ def main() -> None:
         import siteapex
 
         laptimes.RECORD_HOOKS.append(siteapex.kick)
+        import debrief as _deb
+
+        def _trophees_plus_tard() -> None:  # au damier : une minute plus tard, le dernier tour est dans le débrief
+            t = threading.Timer(60, siteapex.kick)
+            t.daemon = True  # ne retient pas la fermeture d'Apex
+            t.start()
+
+        _deb.END_HOOKS.append(_trophees_plus_tard)
         siteapex.start()
     url = f"http://localhost:{PORT}"
     print("=" * 56)

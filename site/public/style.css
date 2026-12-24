@@ -125,6 +125,22 @@ form.depot .large { grid-column: 1 / -1; }
 .zone-danger { border-color: rgba(255, 46, 136, 0.4); }
 .rangee { display: flex; gap: 10px; flex-wrap: wrap; }
 
+/* trophées */
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tuile { display: flex; flex-direction: column; gap: 4px; }
+.tuile .etiquette { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.tuile b { font-family: var(--mono); font-size: 22px; }
+.tuile small { color: var(--muted); font-size: 13px; }
+.trophees { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+.trophee { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; opacity: 0.55; }
+.trophee.obtenu { opacity: 1; border-color: rgba(255, 210, 63, 0.55); box-shadow: 0 0 12px rgba(255, 210, 63, 0.12); }
+.trophee .icone { font-size: 26px; }
+.trophee .medaille { position: absolute; top: 10px; right: 12px; font-size: 18px; }
+.trophee h3 { margin: 4px 0 2px; font-size: 15px; }
+.trophee p { margin: 0; color: var(--muted); font-size: 13px; }
+.tro-badge { margin-left: 8px; font-size: 12px; color: #ffd23f; white-space: nowrap; }
+pre.message { white-space: pre-wrap; font: 12px/1.5 var(--mono); }
+
 /* pied de page */
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px 24px; text-align: center; }
 footer a { color: var(--muted); }

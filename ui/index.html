@@ -627,6 +627,8 @@
       <div class="setrow"><span id="sitestate"></span><div class="setctl" style="gap:6px"><button id="sitelink" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><button id="sitecancel" class="pill" hidden data-en="Cancel">Annuler</button><button id="siteunlink" class="pill" hidden data-en="Unlink">Délier</button></div></div>
       <div class="setrow"><label for="sitelaps" data-en="Send my personal bests to the leaderboard">Envoyer mes records perso au classement</label><div class="setctl"><input type="checkbox" id="sitelaps"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only your best valid laps on a dry track, under your Discord name. You can delete them on the website (My account).">Seulement tes meilleurs tours valides sur le sec, sous ton pseudo Discord. Tu peux les effacer sur le site (Mon compte).</div>
+      <div class="setrow"><label for="sitetroph" data-en="Send my trophies (website and Discord roles)">Envoyer mes trophées (site et rôles Discord)</label><div class="setctl"><input type="checkbox" id="sitetroph"></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Your 🏆 trophies show on your account and next to your name on the leaderboard. On the Apex Radio Discord, your role follows them: click the server name → « Linked Roles ».">Tes 🏆 trophées s'affichent dans ton compte et à côté de ton pseudo au classement. Sur le Discord Apex Radio, ton rôle les suit : clique sur le nom du serveur → « Rôles liés ».</div>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;align-items:center"><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="Open the website">Ouvrir le site</a><span id="sitemsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
@@ -878,7 +880,11 @@ function render(d) {
   $("siteunlink").hidden = !site.linked;
   $("sitelaps").disabled = !site.linked;
   if (document.activeElement !== $("sitelaps")) $("sitelaps").checked = !!site.laps;
-  if (!(window.siteMsgUntil > Date.now())) $("sitemsg").textContent = site.error ? siteError(site.error) : site.sent ? T(`Chronos envoyés au classement : ${site.sent}.`, `Lap times sent to the leaderboard: ${site.sent}.`) : "";
+  $("sitetroph").disabled = !site.linked;
+  if (document.activeElement !== $("sitetroph")) $("sitetroph").checked = !!site.trophies;
+  if (!(window.siteMsgUntil > Date.now())) $("sitemsg").textContent = site.error ? siteError(site.error)
+    : [site.sent ? T(`Chronos envoyés au classement : ${site.sent}.`, `Lap times sent to the leaderboard: ${site.sent}.`) : "",
+       site.trophies && site.tro ? T(`Trophées sur le site : ${site.tro.total} / 54${site.tro.role ? " (" + site.tro.role + ")" : ""}.`, `Trophies on the website: ${site.tro.total} / 54${site.tro.role ? " (" + site.tro.role + ")" : ""}.`) : ""].filter(Boolean).join(" ");
   $("hook").placeholder = d.share && d.share.webhook ? T("✓ Webhook enregistré (colle un autre lien pour le changer)", "✓ Webhook saved (paste another link to change it)") : "https://discord.com/api/webhooks/…";
   const up = d.update || {};
   if (up.version) $("vernow").textContent = up.version;
@@ -1729,6 +1735,12 @@ $("sitelaps").onchange = async e => {
   await sitePost("tours", { on });
   siteSay(on ? T("Tes records partent au classement dans quelques secondes.", "Your personal bests go to the leaderboard in a few seconds.")
     : T("Tes prochains records ne seront plus envoyés.", "Your next personal bests won't be sent."));
+};
+$("sitetroph").onchange = async e => {
+  const on = e.target.checked;
+  await sitePost("trophees", { on });
+  siteSay(on ? T("Tes trophées partent sur le site dans quelques secondes.", "Your trophies go to the website in a few seconds.")
+    : T("Tes trophées sont retirés du site.", "Your trophies are removed from the website."));
 };
 $("wssitego").onclick = async () => {
   $("wssharemsg").textContent = T("Envoi…", "Sending…");

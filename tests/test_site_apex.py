@@ -276,3 +276,63 @@ def test_nouveau_record_previent_le_site(tmp_path, monkeypatch):
     s.laps_done, s.last_lap = 4, 98.0  # plus lent : pas de nouveau record, rien à envoyer
     lt._lap_done(s, lambda *a, **k: None)
     assert not woke.is_set()
+
+
+# ------------------------------------------------------------------ trophées (case « Envoyer mes trophées »)
+def _trophees_essai(monkeypatch, victoires=13):
+    import trophees
+
+    st = dict.fromkeys(["seances", "courses", "tours", "podiums", "remontee", "arrets", "records", "circuits", "voitures", "jeux"], 0)
+    st.update(seances=5, courses=3, tours=120, victoires=victoires, secondes=47 * 3600.0, duree=0.0)
+    st.update(setups=0, partages=0, tuto=1, questions=0, propres=0, relais=2, premiere="2026-11-01")
+    monkeypatch.setattr(trophees, "stats", lambda: dict(st))
+
+
+def test_trophees_envoyes_seulement_avec_la_case_et_quand_ils_changent(site, monkeypatch):
+    calls, rep = site
+    monkeypatch.setattr("radio.save_config", lambda cfg: None)
+    _trophees_essai(monkeypatch)
+    _relie()
+    assert siteapex.send_trophies() == "off"  # case pas cochée : rien ne part
+    rep["/api/apex/trophees"] = (200, {"ok": True, "total": 9, "role": "Rookie", "discord": "ok"})
+    siteapex.set_trophies(True)
+    assert siteapex.send_trophies() == "ok"
+    ((m, path, body, tok),) = [c for c in calls if c[1] == "/api/apex/trophees"]
+    assert (m, tok) == ("POST", JETON)
+    assert body["chiffres"] == {"heures": 47, "victoires": 13, "relais": 2, "depuis": "2026-11-01"}
+    assert body["niveaux"]["victoire"] == 2 and body["niveaux"]["heures"] == 1 and len(body["niveaux"]) == 20
+    assert siteapex.ui()["tro"] == {"total": 9, "role": "Rookie", "discord": "ok"}
+    assert siteapex.send_trophies() == "pareil"  # rien de neuf : pas renvoyés
+    _trophees_essai(monkeypatch, victoires=14)
+    assert siteapex.send_trophies() == "ok"
+    assert len([c for c in calls if c[1] == "/api/apex/trophees"]) == 2
+
+
+def test_trophees_decoches_retires_du_site(site, monkeypatch):
+    calls, _rep = site
+    monkeypatch.setattr("radio.save_config", lambda cfg: None)
+    _trophees_essai(monkeypatch)
+    _relie()
+    siteapex.set_trophies(True)
+    siteapex.send_trophies()
+    siteapex.set_trophies(False)
+    for _ in range(100):  # retrait fait dans un fil à part
+        if any(c[1] == "/api/apex/trophees/effacer" for c in calls):
+            break
+        time.sleep(0.01)
+    assert any(c[1] == "/api/apex/trophees/effacer" and c[3] == JETON for c in calls)
+    assert "trophees_sig" not in siteapex._load()  # recochée plus tard : ils repartent
+
+
+def test_trophees_site_injoignable_ou_delie(site, monkeypatch):
+    calls, rep = site
+    monkeypatch.setattr("radio.save_config", lambda cfg: None)
+    _trophees_essai(monkeypatch)
+    _relie()
+    siteapex.set_trophies(True)
+    rep["/api/apex/trophees"] = (0, {})
+    assert siteapex.send_trophies() == "erreur"
+    assert siteapex.ui()["error"] == "reseau"
+    rep["/api/apex/trophees"] = (401, {})
+    assert siteapex.send_trophies() == "delie"
+    assert not siteapex.linked()

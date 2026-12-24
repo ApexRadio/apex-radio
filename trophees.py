@@ -57,7 +57,9 @@ ROLES = [(3, "Rookie"), (12, "Pilote"), (25, "Pilote confirmé"), (40, "Pro"), (
 SUFFIXES = (" (AC EVO)", " (AMS2)", " (R3E)", " (ACC)", " (rF2)", " (AC1)", " (iRacing)")
 
 _lock = threading.Lock()
+_stats_lock = threading.Lock()
 _cache: dict = {"sig": None, "stats": None}
+_files: dict = {}  # débrief -> (date de modification, taille, résumé) : seul un débrief qui a changé est relu
 
 
 def _name(tid: str) -> str:
@@ -160,8 +162,59 @@ def _signature() -> tuple:
     return (len(files), max((f.stat().st_mtime for f in files), default=0), *mt)
 
 
+def _summary(f) -> dict | None:
+    """Ce qu'un débrief apporte aux trophées (None : séance vide ou course simulée)."""
+    d = json.loads(f.read_text(encoding="utf-8"))
+    track = str(d.get("track") or "")
+    laps = [x for x in (d.get("laps") or []) if isinstance(x, dict)]
+    if not track or "démo" in track.lower() or not laps:
+        return None
+
+    def ok(t) -> bool:
+        return isinstance(t, (int, float)) and t > 0
+
+    start, end = d.get("start_pos"), d.get("end_pos")
+    return {
+        "track": track,
+        "car": _car(d.get("car")),
+        "cls": str(d.get("class") or ""),
+        "n": len(laps),
+        "timed": [float(x["time"]) for x in laps if ok(x.get("time"))],
+        "valid": [float(x["time"]) for x in laps if x.get("valid") and ok(x.get("time"))],  # dans l'ordre des tours
+        "stops": int(d.get("stops") or 0),
+        "race": d.get("session") == "course" and (bool(d.get("posted")) or len(laps) >= 3),  # une course à peine commencée ne compte pas
+        "start": start if isinstance(start, int) else None,
+        "end": end if isinstance(end, int) else None,
+    }
+
+
+def _summaries(files: list) -> list:
+    out, keep = [], {}
+    for f in files:
+        try:
+            stt = f.stat()
+            c = _files.get(str(f))
+            if c and c[0] == stt.st_mtime_ns and c[1] == stt.st_size:
+                sm = c[2]
+            else:
+                sm = _summary(f)
+            keep[str(f)] = (stt.st_mtime_ns, stt.st_size, sm)
+        except Exception:
+            continue  # illisible (en cours d'écriture ?) : relu la prochaine fois
+        if sm is not None:
+            out.append((f.name, sm))
+    _files.clear()
+    _files.update(keep)
+    return out
+
+
 def stats() -> dict:
     """Les chiffres qui donnent les trophées (mis en cache tant que rien ne change sur le disque)."""
+    with _stats_lock:
+        return _stats()
+
+
+def _stats() -> dict:
     try:
         sig = _signature()
     except OSError:
@@ -183,45 +236,34 @@ def stats() -> dict:
     }
     circuits, cars, games, best = set(), set(), set(), {}
     files = sorted(DEBRIEFS.glob("*.json")) if DEBRIEFS.is_dir() else []  # noms « 2026-11-01_09h40_… » : dans l'ordre
-    for f in files:
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        track = str(d.get("track") or "")
-        laps = [x for x in (d.get("laps") or []) if isinstance(x, dict)]
-        if not track or "démo" in track.lower() or not laps:
-            continue
+    for name, d in _summaries(files):
+        track, car = d["track"], d["car"]
         st["seances"] += 1
-        if st["premiere"] is None and re.match(r"\d{4}-\d\d-\d\d", f.name):
-            st["premiere"] = f.name[:10]
+        if st["premiere"] is None and re.match(r"\d{4}-\d\d-\d\d", name):
+            st["premiere"] = name[:10]
         circuits.add(track)
         games.add(_game(track))
-        car = _car(d.get("car"))
         if car:
             cars.add(car)
-        timed = [float(x["time"]) for x in laps if isinstance(x.get("time"), (int, float)) and x["time"] > 0]
-        st["tours"] += len(laps)
-        st["secondes"] += sum(timed)
-        st["arrets"] += int(d.get("stops") or 0)
-        if d.get("session") == "course" and (d.get("posted") or len(laps) >= 3):  # une course à peine commencée ne compte pas
+        st["tours"] += d["n"]
+        st["secondes"] += sum(d["timed"])
+        st["arrets"] += d["stops"]
+        if d["race"]:
             st["courses"] += 1
-            end, start = d.get("end_pos"), d.get("start_pos")
-            if isinstance(end, int) and end >= 1:
+            end, start = d["end"], d["start"]
+            if end is not None and end >= 1:
                 st["podiums"] += end <= 3
                 st["victoires"] += end == 1
-                if isinstance(start, int):
+                if start is not None:
                     st["remontee"] = max(st["remontee"], start - end)
-            st["duree"] = max(st["duree"], sum(timed))
-        key = (track, str(d.get("class") or ""), car)
-        for x in laps:
-            t = x.get("time")
-            if x.get("valid") and isinstance(t, (int, float)) and t > 0:
-                b = best.get(key)
-                if b is not None and t < b - 0.0005:
-                    st["records"] += 1  # record perso battu (le tout premier tour ne bat rien)
-                if b is None or t < b:
-                    best[key] = t
+            st["duree"] = max(st["duree"], sum(d["timed"]))
+        key = (track, d["cls"], car)
+        for t in d["valid"]:
+            b = best.get(key)
+            if b is not None and t < b - 0.0005:
+                st["records"] += 1  # record perso battu (le tout premier tour ne bat rien)
+            if b is None or t < b:
+                best[key] = t
     st["circuits"], st["voitures"], st["jeux"] = len(circuits), len(cars), len(games)
     try:
         hist = json.loads(SETUPS.read_text(encoding="utf-8"))

@@ -8,6 +8,8 @@ Site Apex Radio : classement des chronos et partage de setups (https://apex-radi
 - Chronos : seulement si le joueur coche « Envoyer mes records perso » (⚙️ Réglages). Ses records valides sur le sec
   (records.json, voir laptimes.py) ; le site ne garde que le meilleur par circuit et catégorie.
 - Setups : le fichier de l'atelier, seulement quand le joueur clique sur le bouton.
+- Trophées : seulement si le joueur coche « Envoyer mes trophées » : le niveau de chaque trophée et 4 chiffres (heures,
+  victoires, relais, première séance), pour son compte, le classement et ses rôles Discord liés. Décoché : retirés du site.
 - Tout passe par des fils à part : jamais d'attente pendant la course, et rien n'est dit à la radio.
 """
 
@@ -29,7 +31,7 @@ from paths import DATA, LOCAL
 SITE = "https://apex-radio.lolotuner.workers.dev"
 FILE = LOCAL / "site.json"
 RECORDS = DATA / "records.json"
-CFG: dict = {}  # config de l'appli (radio.cfg), branchée par app.py ; CFG["site_tours"] : envoyer les records
+CFG: dict = {}  # config de l'appli (radio.cfg), branchée par app.py ; CFG["site_tours"] / ["site_trophees"] : ce qui part
 LINK_MINUTES = 10
 POLL = 2.5
 PAUSE = 0.3  # entre deux chronos envoyés : on ne bombarde pas le site
@@ -101,6 +103,8 @@ def ui() -> dict:
         "linked": bool(JETON_RX.match(str(d.get("jeton") or ""))),
         "pseudo": str(d.get("pseudo") or ""),
         "laps": bool(CFG.get("site_tours")),
+        "trophies": bool(CFG.get("site_trophees")),
+        "tro": d.get("trophees") if isinstance(d.get("trophees"), dict) else None,  # dernier envoi : total, rôle, Discord
         "waiting": _state["waiting"],
         "error": _state["error"],
         "sent": _state["sent"],
@@ -237,6 +241,83 @@ def set_laps(on: bool) -> None:
     save_config(CFG)
     if on:
         kick()
+
+
+def set_trophies(on: bool) -> None:
+    """Case « Envoyer mes trophées » : cochée, Apex les envoie ; décochée, il demande au site de les retirer."""
+    from radio import save_config
+
+    on, was = bool(on), bool(CFG.get("site_trophees"))
+    CFG["site_trophees"] = on
+    save_config(CFG)
+    with _lock:
+        d = _load()
+        tok = str(d.get("jeton") or "")
+        if "trophees_sig" in d or "trophees" in d:
+            d.pop("trophees_sig", None)
+            d.pop("trophees", None)
+            _save(d)
+    if on:
+        kick()
+    elif was and JETON_RX.match(tok):
+        threading.Thread(target=_call, args=("POST", "/api/apex/trophees/effacer", {}, tok), daemon=True, name="site-trophees").start()
+
+
+# ------------------------------------------------------------------ trophées
+def trophies_body() -> dict:
+    """Ce qui part au site : le niveau de chaque trophée et les chiffres des rôles Discord (trophees.py)."""
+    import trophees
+
+    r = trophees.compute()
+    c = r["chiffres"]
+    body = {
+        "niveaux": {it["id"]: int(it["level"]) for it in r["items"]},
+        "chiffres": {
+            "heures": int(c["heures"]),
+            "victoires": int(c["victoires"]),
+            "relais": int(c["relais"]),
+            "depuis": c.get("depuis") or None,
+        },
+    }
+    v = _version()
+    if v:
+        body["version"] = v[:20]
+    return body
+
+
+def send_trophies() -> str:
+    """Envoie les trophées s'ils ont changé depuis le dernier envoi : « off », « pareil », « ok », « refuse », « delie », « erreur »."""
+    with _lock:
+        d = _load()
+    tok = str(d.get("jeton") or "")
+    if not JETON_RX.match(tok) or not CFG.get("site_trophees"):
+        return "off"
+    body = trophies_body()
+    sig = json.dumps({"niveaux": body["niveaux"], "chiffres": body["chiffres"]}, sort_keys=True)  # sans la version
+    if d.get("trophees_sig") == sig:
+        return "pareil"
+    code, res = _call("POST", "/api/apex/trophees", body, tok)
+    if code == 401:
+        _forget("delie")
+        return "delie"
+    if code not in (200, 400):
+        _state["error"] = "reseau" if code == 0 else f"site {code}"
+        return "erreur"  # on réessaiera plus tard
+    with _lock:
+        cur = _load()
+        if cur.get("jeton") == tok and CFG.get("site_trophees"):  # pas délié ni décoché entre-temps
+            cur["trophees_sig"] = sig  # 400 : refusés par le site, inutile de renvoyer les mêmes
+            if code == 200:
+                cur["trophees"] = {
+                    "total": int(res.get("total") or 0),
+                    "role": str(res.get("role") or "")[:40],
+                    "discord": str(res.get("discord") or "")[:20],
+                }
+            _save(cur)
+    if code == 200:
+        print(f"  Site Apex : trophées envoyés ({res.get('total')} / 54, rôles Discord : {res.get('discord')}).")
+        return "ok"
+    return "refuse"
 
 
 # ------------------------------------------------------------------ chronos
@@ -377,7 +458,7 @@ def _check() -> None:
 
 # ------------------------------------------------------------------ fil d'envoi
 def kick(*_args) -> None:
-    """Réveille le fil d'envoi (nouveau record, case cochée, compte relié)."""
+    """Réveille le fil d'envoi (nouveau record, fin de course, case cochée, compte relié)."""
     _wake.set()
 
 
@@ -388,6 +469,7 @@ def _run(first_delay: float) -> None:
         try:
             _check()
             sync()
+            send_trophies()
         except Exception as e:
             _state["error"] = e.__class__.__name__
         _wake.wait(1800)  # sinon toutes les 30 minutes (réseau revenu)

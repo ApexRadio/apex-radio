@@ -22,6 +22,10 @@
 - Page d'écoute : https://claude.ai/artifact/ThM4KGQhNj4Kcif37mcgTR (avant / après + 18 voix avec leur score).
 - **Installé chez Laurent le 24/12 vers 15h** (tuto31 : voice.py, pocket.py, ui/index.html, THIRD_PARTY_LICENSES,
   traductions ; 18 .npz copiés dans models/pocket-fr/voix ; sauvegarde `_sauvegarde_avant_tuto31`). Pas encore entendu en jeu.
+- **Traductions (retour de Yoshitaka, #general-en, appli en italien)** : réglage changé en piste (phrase « {0} {1} {2} »
+  trop vague + valeur déjà traduite au milieu du français -> une phrase par cas), entrée / milieu / sortie de virage
+  (`behavior.phase_words`), premier chrono de référence (condition dans tr() : jamais extrait), « Toi : » dans le débrief
+  (`debrief.radio_line`). Réponse validée par Laurent postée sous son message le 24/12. **Installé chez Laurent (tuto32).**
 - Idée d'un membre relayée par Laurent : fiches d'ingé avec portrait au choix de la voix. Prompts ChatGPT donnés à Laurent
   (portraits illustrés, style néon Apex, 24 personnages en 4 planches de 6) ; il envoie les planches, on les découpe.
 

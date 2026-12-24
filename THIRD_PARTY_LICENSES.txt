@@ -12,6 +12,16 @@ Voices (Piper models, chosen in the dashboard; downloaded only when selected):
                                                       speaker p259, CC BY 4.0 (University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3443).
                                                       Runtime (pocket.py) written for Apex Radio after reading pocket-tts (MIT) and
                                                       pocket-tts-onnx by KevinAHM (Apache-2.0).
+  Voice pack (French, Pocket)        CC BY 4.0 / CC0  Same Pocket TTS model; voice states by Kyutai (kyutai/pocket-tts-without-voice-cloning,
+                                                      revision a7056f50), made from kyutai/tts-voices recordings:
+                                                      VCTK corpus, CC BY 4.0, University of Edinburgh (https://datashare.ed.ac.uk/handle/10283/3443):
+                                                      Anna p228, Vera p229, Fantine p244, Charles p254, Éponine p262, Azelma p303,
+                                                      George p315, Mary p333, Jane p339, Michael p360, Eve p361;
+                                                      Alba: voice acted by Alba MacKenna (alba-mackenna/casual.wav), CC BY 4.0;
+                                                      Marius and Javert: voice-donations (Selfie.wav, Butter.wav), CC0;
+                                                      Bill, Peter, Stuart, Caro: voice-zero (bill_boerst, peter_yearsley, stuart_bell,
+                                                      caro_davy, from Voice-Zero / LibriVox), CC0. Not used: Cosette (Expresso) and Jean (EARS),
+                                                      non-commercial. Licences checked on the kyutai/tts-voices README (24/12/2026).
   Siwis (French)                     CC BY 4.0        fr_FR-siwis-medium · SIWIS database, Univ. of Edinburgh (https://datashare.is.ed.ac.uk/handle/10283/2353)
   LJ (English)                       Public domain    en_US-ljspeech-high · LJ Speech (https://keithito.com/LJ-Speech-Dataset/)
   Kristin (English)                  Public domain    en_US-kristin-medium · LibriVox recordings (https://librivox.org)

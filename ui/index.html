@@ -877,11 +877,14 @@ function render(d) {
 
   if (d.voice && d.voice.list && document.activeElement !== $("vchoice")) {
     const dl = d.voice.downloading;
-    const opts = d.voice.list.map(o => {
+    const opt = o => {
       const tag = o.female ? T("femme", "female") : T("homme", "male");
       const extra = dl && dl.name === o.name ? ` · ${dl.pct} %` : (o.ready ? "" : ` · ${o.mb} Mo`);
       return `<option value="${o.id}" ${o.id === d.voice.choice ? "selected" : ""}>${esc(o.name)} (${tag})${extra}</option>`;
-    }).join("");
+    };
+    // 24/12 : le pack de voix (voix anglaises qui parlent français) rangé à part, sous les voix habituelles
+    const base = d.voice.list.filter(o => !o.pack), pack = d.voice.list.filter(o => o.pack);
+    const opts = base.map(opt).join("") + (pack.length ? `<optgroup label="${esc(T("Pack de voix (léger accent anglais)", "Voice pack (slight English accent)"))}">${pack.map(opt).join("")}</optgroup>` : "");
     if ($("vchoice").innerHTML !== opts) $("vchoice").innerHTML = opts;
   }
   if (d.voice) { $("quiet").classList.toggle("on", !!d.voice.quiet); $("quiet").setAttribute("aria-pressed", !!d.voice.quiet); }

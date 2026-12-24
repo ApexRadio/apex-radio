@@ -47,6 +47,34 @@ VOICES = {
     "estelle": ("fr", POCKET_MODEL, POCKET, "estelle", "Estelle", True, 170),  # Pocket TTS ; voix : enregistrement CC0
     "paul": ("fr", POCKET_MODEL, POCKET, "paul", "Paul", False, 170),  # Pocket TTS ; voix : VCTK p259, CC BY 4.0
     "siwis": ("fr", "fr_FR-siwis-medium", "fr/fr_FR/siwis/medium/", 0, "Siwis", True, 63),  # CC BY 4.0 (SIWIS, Univ. Édimbourg)
+    # 24/12 : pack de voix (idée de Laurent : « récupérer le maximum de voix »). Les autres voix libres du catalogue
+    # Pocket TTS, avec le même modèle français qu'Estelle et Paul : seul l'état de la voix (~3 Mo) est à télécharger.
+    # Voix anglaises qui parlent français (léger accent). États de voix Kyutai (kyutai/pocket-tts-without-voice-cloning,
+    # révision a7056f50) faits à partir de kyutai/tts-voices : VCTK (CC BY 4.0, Univ. Édimbourg), voice-zero et
+    # voice-donations (CC0), alba-mackenna (CC BY 4.0). Écartées : Cosette (Expresso) et Jean (EARS), usage non commercial.
+    **{
+        k: ("fr", POCKET_MODEL, POCKET, k.removesuffix("_fr"), name, fem, 3)
+        for k, name, fem in (
+            ("alba", "Alba", True),  # alba-mackenna/casual.wav, CC BY 4.0
+            ("anna", "Anna", True),  # VCTK p228
+            ("azelma", "Azelma", True),  # VCTK p303
+            ("eponine", "Éponine", True),  # VCTK p262
+            ("eve", "Eve", True),  # VCTK p361
+            ("fantine", "Fantine", True),  # VCTK p244
+            ("jane", "Jane", True),  # VCTK p339
+            ("mary", "Mary", True),  # VCTK p333
+            ("vera", "Vera", True),  # VCTK p229
+            ("caro_davy", "Caro", True),  # voice-zero, CC0
+            ("george", "George", False),  # VCTK p315
+            ("marius", "Marius", False),  # voice-donations/Selfie.wav, CC0
+            ("javert", "Javert", False),  # voice-donations/Butter.wav, CC0
+            ("charles", "Charles", False),  # VCTK p254
+            ("michael_fr", "Michael", False),  # VCTK p360 (id « michael » déjà pris par la voix anglaise Kokoro)
+            ("bill_boerst", "Bill", False),  # voice-zero, CC0
+            ("peter_yearsley", "Peter", False),  # voice-zero, CC0
+            ("stuart_bell", "Stuart", False),  # voice-zero, CC0
+        )
+    },
     "lj": ("en", "en_US-ljspeech-high", "en/en_US/ljspeech/high/", 0, "LJ", True, 114),  # domaine public (LJ Speech)
     "kristin": ("en", "en_US-kristin-medium", "en/en_US/kristin/medium/", 0, "Kristin", True, 64),  # domaine public (LibriVox)
     "john": ("en", "en_US-john-medium", "en/en_US/john/medium/", 0, "John", False, 64),  # domaine public (LibriVox)
@@ -114,11 +142,30 @@ def engineer_female() -> bool:
     return VOICES[current_id()][5]
 
 
+PACK = {k for k, v in VOICES.items() if v[2] == POCKET and k not in ("estelle", "paul")}  # le pack de voix du 24/12
+
+
+def _size_mb(k: str) -> int:
+    """Ce qu'il reste à télécharger : pour une voix Pocket, seulement son état (~3 Mo) si le modèle est déjà là."""
+    v = VOICES[k]
+    if v[2] == POCKET:
+        model_here = all(f.exists() for f in Voice._files(k) if f.parent.name != "voix")
+        return 3 if model_here else 170
+    return v[6]
+
+
 def catalog(lang: str | None = None) -> list[dict]:
-    """Voix proposées pour une langue, pour le menu du tableau de bord."""
+    """Voix proposées pour une langue, pour le menu du tableau de bord (pack : rangées à part dans le menu)."""
     lang = voice_lang(lang)
     return [
-        {"id": k, "name": v[4], "female": v[5], "mb": v[6], "ready": all(f.exists() for f in Voice._files(k))}
+        {
+            "id": k,
+            "name": v[4],
+            "female": v[5],
+            "mb": _size_mb(k),
+            "ready": all(f.exists() for f in Voice._files(k)),
+            "pack": k in PACK,
+        }
         for k, v in VOICES.items()
         if v[0] == lang
     ]
@@ -139,19 +186,34 @@ def migrate_choice(choice: dict) -> tuple[str, str] | None:
 BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 SPEAKER = 0
 SPEED = 0.92  # < 1 = plus rapide
+# 24/12 (intonation, idée de Laurent du 17/12 : débit selon l'urgence) : le spotter et les messages urgents (box,
+# drapeaux, contact) un peu plus vite que les infos. 1.0 = même débit pour tout.
+FAST = 1.08
+EXCLAIM = True  # voix Pocket : les « ! » sont gardés (le ton change : « Victoire ! », « À gauche ! »)
 # effet radio (filtre, saturation, clic de micro) ; réglable : ⚙️ Réglages > Effet radio. Coupé par défaut depuis le 23/12
 # (Laurent : « les voix sont beaucoup mieux sans l'effet radio ; si les gens veulent le mettre, ils le cocheront »)
 RADIO_EFFECT = False
 
 
-def spoken(text: str) -> str:
-    """Adapte le texte pour qu'il soit bien prononcé."""
+def debit(text: str, spot: bool = False, urgent: bool = False) -> float:
+    """Débit d'une phrase : le spotter et les alertes courtes (« Box, box ! », « Limiteur ! ») un peu plus vite ;
+    les infos et les réponses à tes questions (urgentes elles aussi, mais plus longues) au débit normal."""
+    words = [w for w in text.split() if any(c.isalnum() for c in w)]  # « ! » seul n'est pas un mot
+    return FAST if spot or (urgent and len(words) <= 5) else 1.0
+
+
+def spoken(text: str, exclaim: bool = False) -> str:
+    """Adapte le texte pour qu'il soit bien prononcé. exclaim : garde les « ! » (voix Pocket : le ton monte, « Victoire ! »
+    sonne comme une victoire ; Piper et Kokoro les lisent moins bien, elles gardent le point)."""
     pct, deg, comma = SPOKEN.get(voice_lang(), SPOKEN["en"])
     if comma:
         text = re.sub(r"(\d)\.(\d)", r"\1,\2", text)  # 3.6 -> 3,6
     text = text.replace("%", pct).replace("°", deg)
     text = re.sub(r"\bP(\d+)\b", r"P \1", text)
-    text = text.replace("!", ".")
+    if exclaim:
+        text = re.sub(r"\s+([!?.,;:])", r"\1", text)  # « À gauche ! » -> « À gauche! » (l'espace devient un mot vide)
+    else:
+        text = text.replace("!", ".")
     if voice_lang() == "fr":
         # « spotter » et même « spotteur » sont lus à l'anglaise par la voix (« spoté », « spotiou »).
         # Écrit « sspotteur », elle le lit enfin en français : /spɔtœʁ/ (vérifié sur les phonèmes).
@@ -679,12 +741,12 @@ class Voice:
             self._cut.set()  # (« Dégagé » ne coupe personne : il attend la fin de la phrase)      # « à gauche ! » ne doit pas attendre la fin d'une phrase d'info
 
     # ------------------------------------------------------------ rendu
-    def _render_piper(self, text: str, piper=None, speaker=None) -> bytes:
+    def _render_piper(self, text: str, piper=None, speaker=None, rate: float = 1.0) -> bytes:
         from piper import SynthesisConfig
 
         piper = piper or self._piper
         speaker = getattr(self, "speaker", SPEAKER) if speaker is None else speaker
-        cfg = SynthesisConfig(speaker_id=speaker, length_scale=SPEED)
+        cfg = SynthesisConfig(speaker_id=speaker, length_scale=SPEED / rate)
         pcm = bytearray()
         rate = 22050
         text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)  # pseudos du type « Yin# Long » : ne pas lire « dièse »
@@ -702,9 +764,9 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
-    def _render_kokoro(self, text: str) -> bytes:
+    def _render_kokoro(self, text: str, rate: float = 1.0) -> bytes:
         text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
-        pcm = self._kokoro.synth(text, self.speaker)
+        pcm = self._kokoro.synth(text, self.speaker, speed=1.05 * rate)
         data = _radio(pcm, KOKORO_RATE, self.volume) if RADIO_EFFECT else _quieter(pcm, self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
@@ -714,13 +776,13 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
-    def _render_pocket(self, text: str) -> bytes:
+    def _render_pocket(self, text: str, rate: float = 1.0) -> bytes:
         text = re.sub(r"(?<=\w)#\s*|#(?=\s)", " ", text)
         if voice_lang() == "fr":
             import pocket
 
             text = pocket.words_fr(speakable_fr(text))
-        pcm = self._pocket.synth(text).tobytes()
+        pcm = self._pocket.synth(text, rate=rate).tobytes()
         data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _louder(pcm, self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
@@ -730,8 +792,9 @@ class Voice:
             w.writeframes(data)
         return buf.getvalue()
 
-    def _wav(self, text: str, spot: bool) -> bytes:
-        key = (self.loaded, self.volume, RADIO_EFFECT, text)
+    def _wav(self, text: str, spot: bool, urgent: bool = False) -> bytes:
+        rate = debit(text, spot, urgent)
+        key = (self.loaded, self.volume, RADIO_EFFECT, rate, text)
         if spot and key in self._spot_cache:
             return self._spot_cache[key]
         kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
@@ -741,11 +804,11 @@ class Voice:
                 import pocket  # rallongées du 21/12 avec « ! » ou une position ne servaient donc jamais)
 
                 text = pocket.smooth_fr(text)
-            wav = self._render_pocket(spoken(text))
+            wav = self._render_pocket(spoken(text, exclaim=EXCLAIM), rate)
         elif kind == KOKORO and getattr(self, "_kokoro", None):
-            wav = self._render_kokoro(spoken(text))
+            wav = self._render_kokoro(spoken(text), rate)
         else:
-            wav = self._render_piper(spoken(text))
+            wav = self._render_piper(spoken(text), rate=rate)
         if spot:
             self._spot_cache[key] = wav
         return wav
@@ -895,7 +958,7 @@ class Voice:
                 if self._has_engine():
                     self._cut.clear()
                     self._busy = "spot" if spot else "info"
-                    wav = self._wav(text, spot)
+                    wav = self._wav(text, spot, urgent=prio <= 0)
                     heard = 0.0  # part de la phrase déjà entendue quand le spotter coupe
                     if not spot and self._cut.is_set():
                         done = False  # un « à gauche » est arrivé pendant le calcul : il passe d'abord

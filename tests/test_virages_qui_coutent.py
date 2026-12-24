@@ -109,3 +109,26 @@ def test_debrief_affiche_les_virages():
     assert "Où tu perds du temps" in page
     assert "Virage 3 · Le Raidillon" in page and "0,32 s perdues par tour en moyenne, sur 8 tours" in page
     assert "Virage 9</b>" in page
+
+
+def test_ou_je_perds_du_temps_pas_en_double(monkeypatch):
+    import questions
+    from strategy import Plan
+
+    i18n.set_lang("fr")
+
+    class _Ref:
+        ref, last_cmp = {"lap": 100.0}, {"1": {}}
+
+        def report(self):
+            return "Par rapport à ton meilleur tour, rien de net à signaler."
+
+        def session_text(self):
+            return "Sur la séance, c'est au virage 2 que tu perds le plus."
+
+    monkeypatch.setattr(questions, "REFLAP", _Ref())
+    monkeypatch.setattr(questions, "BEHAVIOR", None)
+    s = Snapshot()
+    s.on_track = True
+    r = questions.answer("où je perds du temps", s, Plan())
+    assert r.count("Par rapport à ton meilleur tour") == 1 and r.count("Sur la séance") == 1

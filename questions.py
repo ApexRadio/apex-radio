@@ -2574,6 +2574,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
                 continue
             if fn is sectors and any(r[0] in (sectors_ahead, sectors_behind) for r in replies):
                 continue
+            if fn is sectors and any(r[0] is coaching for r in replies) and REFLAP and REFLAP.ref and REFLAP.last_cmp:
+                continue  # « où je perds du temps » : le coaching dit déjà la comparaison au meilleur tour (pas deux fois)
             if fn is laptimes and any(r[0] is record for r in replies):
                 continue
             if fn is gaps and any(r[0] in (who_ahead, who_behind, leader) for r in replies):

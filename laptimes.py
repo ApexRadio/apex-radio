@@ -404,6 +404,12 @@ class LapTimes:
             self.records[self.key(s)] = new
             rec = new
             if old:
+                try:  # journal des événements (montage vidéo, clips OBS)
+                    import evenements
+
+                    evenements.noter("record", temps=round(lap, 3))
+                except Exception:
+                    pass
                 say(
                     None,
                     (

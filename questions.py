@@ -1323,6 +1323,24 @@ REJOIN_RX = (
     r"|if i (pit|box|stop) (now|this lap).{0,30}(where|position|traffic|behind|ahead)"
 )
 HYPOTHETICAL_RX = r"\bsi (je|j|on)\b|\bif i\b|\bwhat if\b"
+CLIP_RX = (
+    r"\b(garde|gardes|enregistre|sauve|sauvegarde|clippe|clip)\b( moi)? (ce moment|ca|le moment|ce passage|ce clip|cette sequence|ca en clip)\b"
+    r"|^(un )?clip( ca| ce moment)?$|\bfais (un|le) clip\b|\b(save|clip|keep|mark) (that|this|the moment|this moment)\b"
+)
+
+
+def clip_now(s: Snapshot, p: Plan) -> str:
+    """« Garde ce moment » : noté dans le journal des événements ; avec les clips OBS, OBS garde les dernières secondes."""
+    import evenements
+    import obsclips
+
+    evenements.noter("moment", pos=getattr(s, "class_position", None) or None)
+    if obsclips.CLIPS.on:
+        return L("C'est gardé.", "Saved.")
+    return L(
+        "C'est noté dans le journal. Pour garder la vidéo, active les clips OBS dans les réglages.",
+        "Noted in the log. To keep the video, turn on OBS clips in the settings.",
+    )
 
 
 def _wrap(x: float) -> float:
@@ -2477,6 +2495,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     LAST_TEXT = t
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
+    if re.search(CLIP_RX, t):
+        return clip_now(s, p)  # « garde ce moment » : clip OBS des dernières secondes
     if s.on_track and re.search(REJOIN_RX, t) and re.search(HYPOTHETICAL_RX, t):
         return rejoin(s, p)  # « si je rentre maintenant, je ressors où / dans le trafic ? » : avant le trafic et les ordres
     if TRAFFIC_INFO and re.search(r"\b(trafic|traffic|bouchon)\b", t):

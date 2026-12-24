@@ -66,6 +66,8 @@ from alerts import (
 )
 import debrief
 import discordrpc
+import evenements
+import obsclips
 from pitmenu import PitCrew
 from radio import save_config
 from radio import Radio
@@ -321,6 +323,11 @@ def loop(state: State, demo: bool) -> None:
     state.radio.cfg["tone"] = phrases.ALIASES.get(tone, tone)  # « detente » (avant le 24/12) -> « chaleureux »
     phrases.set_tone(state.radio.cfg["tone"])
     discordrpc.PRESENCE.set_on(bool(state.radio.cfg.get("discord_status")))  # statut Discord : coupé par défaut
+    obsclips.CLIPS.configure(  # clips OBS aux moments forts : coupés par défaut
+        bool(state.radio.cfg.get("obs_on")), state.radio.cfg.get("obs_port") or obsclips.PORT, state.radio.cfg.get("obs_password") or ""
+    )
+    if obsclips.CLIPS.event not in evenements.ECOUTEURS:
+        evenements.ECOUTEURS.append(obsclips.CLIPS.event)
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()
@@ -531,8 +538,6 @@ def loop(state: State, demo: bool) -> None:
         )
 
     threading.Thread(target=setup_sync, daemon=True).start()
-    import evenements
-
     evenements.ACTIF = not demo  # la démo n'écrit pas de journal de course
     ma_voiture = evenements.MaVoiture(beh)
     inc = Incidents(beh)
@@ -612,8 +617,9 @@ def loop(state: State, demo: bool) -> None:
         try:
             snap = source.read()
             pitwall.feed(snap)
-            try:  # statut Discord (coupé par défaut) : jeu, circuit, séance, place
+            try:  # statut Discord et clips OBS (coupés par défaut)
                 discordrpc.PRESENCE.update(snap, GAME_NAMES.get(getattr(snap, "game", "lmu"), ""))
+                obsclips.CLIPS.update(snap)
             except Exception:
                 pass
             damage.update(snap, say)
@@ -744,6 +750,12 @@ def loop(state: State, demo: bool) -> None:
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),
                 "tone": state.radio.cfg.get("tone", "radio"),
+                "obs": {
+                    "on": bool(state.radio.cfg.get("obs_on")),
+                    "port": state.radio.cfg.get("obs_port") or obsclips.PORT,
+                    "has_password": bool(state.radio.cfg.get("obs_password")),
+                    "status": obsclips.CLIPS.status_text() if state.radio.cfg.get("obs_on") else "",
+                },
                 "discord": {
                     "ready": bool(discordrpc.APP_ID),
                     "on": bool(state.radio.cfg.get("discord_status")),
@@ -1294,6 +1306,22 @@ def make_handler(state: State):
                     state.radio.cfg["encourage"] = lv
                     save_config(state.radio.cfg)
                     set_encourage(lv)
+            elif self.path == "/api/obs":
+                n = int(self.headers.get("Content-Length") or 0)
+                o = json.loads(self.rfile.read(n) or b"{}")
+                cfg = state.radio.cfg
+                cfg["obs_on"] = bool(o.get("on"))
+                try:
+                    port = int(o.get("port") or obsclips.PORT)
+                    cfg["obs_port"] = port if 0 < port < 65536 else obsclips.PORT
+                except (TypeError, ValueError):
+                    cfg["obs_port"] = obsclips.PORT
+                if o.get("password"):  # vide : on garde celui déjà enregistré (il n'est jamais renvoyé à la page)
+                    cfg["obs_password"] = str(o["password"])[:200]
+                save_config(cfg)
+                obsclips.CLIPS.configure(cfg["obs_on"], cfg["obs_port"], cfg.get("obs_password") or "")
+                if cfg["obs_on"]:
+                    obsclips.CLIPS.test()
             elif self.path == "/api/discord":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))

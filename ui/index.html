@@ -654,6 +654,19 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Your friends see « Apex Radio », the game, the track, the session and your place, with a link to the website and to the Discord. Discord must be open on this PC.">Tes amis voient « Apex Radio », le jeu, le circuit, la séance et ta place, avec un lien vers le site et vers le Discord. Discord doit être ouvert sur ce PC.</div>
       <div id="dmsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></div>
     </section>
+    <section class="setsec" id="obssec"><h2>🎬 <span data-en="OBS clips">Clips OBS</span></h2>
+      <div class="setrow"><label for="obson" data-en="Keep the highlights in OBS">Garder les moments forts dans OBS</label><div class="setctl"><input type="checkbox" id="obson"></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Overtakes, contacts, spins, start, finish, personal bests, and « keep this moment » said to the engineer: Apex asks OBS to keep the last seconds and names the file after the moment. If OBS is recording, the moment and its time in the recording go into Documents\Apex Radio\Clips. For your TikTok and YouTube shorts.">Dépassements, accrochages, tête-à-queue, départ, arrivée, records, et « garde ce moment » dit à l'ingé : Apex demande à OBS de garder les dernières secondes et nomme le fichier avec le moment. Si OBS enregistre, le moment et son minutage dans l'enregistrement vont dans Documents\Apex Radio\Clips. Pour tes shorts TikTok et YouTube.</div>
+      <div class="setrow"><span data-en="OBS WebSocket password">Mot de passe WebSocket d'OBS</span><div class="setctl" style="gap:6px"><input id="obspw" type="password" autocomplete="off" spellcheck="false" style="max-width:180px;min-width:0" aria-label="Mot de passe WebSocket d'OBS" data-en-aria="OBS WebSocket password"><input id="obsport" type="number" min="1" max="65535" style="width:80px" aria-label="Port"></div></div>
+      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;align-items:center"><button id="obssave" class="pill" data-en="Save and test">Enregistrer et tester</button><span id="obsmsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
+      <details class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0"><summary style="cursor:pointer;color:var(--accent)" data-en="How do I set up OBS?">Comment régler OBS ?</summary>
+        <ol style="margin:6px 0 0;padding-left:20px">
+          <li data-en="In OBS: Tools → WebSocket Server Settings → tick « Enable WebSocket server », then « Show Connect Info » and copy the password.">Dans OBS : Outils → Paramètres du serveur WebSocket → coche « Activer le serveur WebSocket », puis « Afficher les informations de connexion » et copie le mot de passe.</li>
+          <li data-en="Settings → Output → Replay Buffer: tick « Enable Replay Buffer », 30 seconds.">Paramètres → Sortie → Tampon de relecture : coche « Activer le tampon de relecture », 30 secondes.</li>
+          <li data-en="Paste the password here, then « Save and test ». Apex starts the replay buffer by itself when you get in the car.">Colle le mot de passe ici, puis « Enregistrer et tester ». Apex démarre le tampon tout seul quand tu montes en voiture.</li>
+        </ol>
+      </details>
+    </section>
     <section class="setsec"><details id="advanced"><summary style="cursor:pointer"><h2 style="display:inline">⚙️ <span data-en="Advanced">Avancé</span></h2> <span class="sub" style="font-family:inherit;letter-spacing:0" data-en="(set once and forget)">(à régler une fois)</span></summary>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
       <div class="setrow"><span data-en="Pit menu (LMU)">Menu des stands (LMU)</span><div class="setctl"><select id="pitmode" aria-label="Menu des stands" style="max-width:none;border:0;padding:2px 4px"><option value="auto" data-en="Auto">Auto</option><option value="demande" data-en="On request">À la demande</option><option value="off" data-en="Off">Off</option></select></div></div>
@@ -1013,6 +1026,12 @@ function render(d) {
   if (d.annonces) paintAnnonces(d.annonces);
   if (typeof paintTalk === "function") { paintTalk(); paintCoach(); }
   if (d.tone && document.activeElement !== $("tone")) $("tone").value = d.tone;
+  if (d.obs) {
+    if (document.activeElement !== $("obson")) $("obson").checked = !!d.obs.on;
+    if (document.activeElement !== $("obsport")) $("obsport").value = d.obs.port || 4455;
+    $("obspw").placeholder = d.obs.has_password ? T("enregistré", "saved") : "";
+    if (!window.obsWait || Date.now() > window.obsWait) $("obsmsg").textContent = d.obs.status || "";
+  }
   if (d.discord) {
     $("dsec").hidden = !d.discord.ready;
     if (document.activeElement !== $("dstat")) $("dstat").checked = !!d.discord.on;
@@ -1312,6 +1331,14 @@ $("lmumode").onchange = e => fetch("/api/lmu/mode", { method: "POST", body: JSON
 $("pttmode").onchange = e => fetch("/api/pttmode", { method: "POST", body: JSON.stringify({ mode: e.target.value }) });
 $("tone").innerHTML = [["sobre", "Sobre (juste l'info)", "Plain (just the info)"], ["radio", "Pro (radio d'équipe)", "Pro (team radio)"],
   ["chaleureux", "Chaleureux", "Warm"], ["taquin", "Taquin", "Cheeky"]].map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
+const obsSave = () => {
+  window.obsWait = Date.now() + 2500;
+  $("obsmsg").textContent = $("obson").checked ? T("Je teste la connexion à OBS…", "Testing the connection to OBS…") : "";
+  fetch("/api/obs", { method: "POST", body: JSON.stringify({ on: $("obson").checked, port: +$("obsport").value || 4455, password: $("obspw").value }) });
+  $("obspw").value = "";
+};
+$("obssave").onclick = obsSave;
+$("obson").onchange = obsSave;
 $("dstat").onchange = e => fetch("/api/discord", { method: "POST", body: JSON.stringify({ on: e.target.checked }) });
 $("tone").onchange = e => fetch("/api/tone", { method: "POST", body: JSON.stringify({ tone: e.target.value }) });
 $("drvname").onchange = e => fetch("/api/driver", { method: "POST", body: JSON.stringify({ name: e.target.value.trim() }) });

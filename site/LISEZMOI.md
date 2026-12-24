@@ -10,7 +10,7 @@ des empreintes de jetons (jamais les jetons eux-mêmes). Rien d'autre de Discord
 tout de suite (droit demandé : `identify` seulement). Chaque joueur peut tout effacer depuis « Mon compte ».
 
 ## Réglages dans Cloudflare (jamais dans le dépôt)
-- `DISCORD_CLIENT_ID` : l'identifiant de l'application Discord.
+`DISCORD_CLIENT_ID` (public) est dans `wrangler.jsonc`.
 - `DISCORD_CLIENT_SECRET` : sa clé secrète, en « secret ».
 - `ADMIN_IDS` : identifiants Discord des modérateurs, séparés par des virgules (peuvent effacer n'importe quel chrono ou setup).
 

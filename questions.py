@@ -949,6 +949,8 @@ def coaching(s: Snapshot, p: Plan) -> str:
     parts = []
     if REFLAP and REFLAP.ref and REFLAP.last_cmp:
         parts.append(REFLAP.report())
+    if REFLAP:
+        parts.append(REFLAP.session_text())  # sur toute la séance : le virage qui coûte le plus
     if BEHAVIOR:
         parts.append(BEHAVIOR.summary())
     return " ".join(x for x in parts if x) or L(
@@ -963,7 +965,7 @@ def reference(s: Snapshot, p: Plan) -> str:
 
 def sectors(s: Snapshot, p: Plan) -> str:
     if REFLAP and REFLAP.ref and REFLAP.last_cmp:  # « où je perds du temps » : d'abord face à ton meilleur tour
-        return REFLAP.report()
+        return " ".join(x for x in (REFLAP.report(), REFLAP.session_text()) if x)
     if not LAPTIMES or not LAPTIMES.last:
         return L("Il me faut un tour complet et valide pour comparer les secteurs.", "I need a full valid lap to compare sectors.")
     t = LAPTIMES.summary()

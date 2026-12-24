@@ -12,16 +12,20 @@ from __future__ import annotations
 import json
 import random
 import re
+import statistics
 import threading
 import time
 
-from i18n import L
+from i18n import L, dec
 from paths import DATA
 
 REFS = DATA / "references"
 LAPS = DATA / "laps"  # courbes des tours (meilleur + derniers) pour la page « Comparer mes tours »
 NBIN = 500  # points par tour (tous les 0,2 % de tour : ~10 m sur un circuit de 5 km)
 RECENT = 10  # derniers tours propres gardés
+COSTLY = DATA / "virages.json"  # par voiture et circuit : les virages où tu perdais le plus, pour le briefing suivant
+COSTLY_LAPS = 4  # tours propres (calmes) avant de classer les virages
+COSTLY_MIN = 0.05  # s : en dessous, rien à signaler
 
 
 def _extra(trace, extra) -> dict:
@@ -127,6 +131,13 @@ class RefLap:
         self.said_at = -999.0
         self.said_corner = {}  # virage -> tour du dernier conseil
         self.cue = None  # conseil en attente : dit au tour suivant, juste avant le virage
+        # « les 3 virages qui coûtent » : temps de chaque virage à chaque tour propre et calme de la séance
+        self.stats: dict[str, list[float]] = {}
+        self.stats_key = None
+        self.stats_laps = 0
+        self.stats_t0 = time.time()
+        self.lap_calm = True
+        self.pending_calm = False
 
     # ------------------------------------------------------------- fichiers
     @staticmethod
@@ -244,13 +255,16 @@ class RefLap:
             if key != self.key:
                 self._load(key)
                 self.lap, self.trace, self.extra, self.pending = None, [], [], None
+            self._sync(s)
             self._resolve(s)
             if self.lap is None:
                 self.lap = m["lap"]
             if m["lap"] != self.lap:
                 if m["lap"] > self.lap and self.clean and len(self.trace) > 200 and self.trace[0][0] < 0.03:
                     self.pending = (self.trace, getattr(self, "mid_last", None), time.monotonic(), s.track_len, self.extra)
+                    self.pending_calm = self.lap_calm
                 self.lap, self.trace, self.extra, self.done = m["lap"], [], [], set()
+                self.lap_calm = True
                 self.clean, self.lap_t0 = not m["pits"], time.monotonic()
             # « tour invalide » du jeu : lu 5 fois/s, il traîne un instant après la ligne (c'était l'ancien tour)
             if m["pits"] or (s.lap_invalid and time.monotonic() - getattr(self, "lap_t0", 0) > 1.5):
@@ -279,6 +293,8 @@ class RefLap:
             ):
                 self.close_t = time.monotonic()
             calm = not s.yellow and s.game_phase != 6 and not (s.session == "course" and s.laps_done < 2)
+            if not calm:
+                self.lap_calm = False  # drapeau jaune, neutralisation, premier tour : pas compté dans les virages qui coûtent
             import behavior
 
             if self.ref and self.clean and calm and behavior.COACH:
@@ -296,6 +312,8 @@ class RefLap:
             lap = s.last_lap
             if 20 < lap < 1200:
                 self._keep_lap(trace, lap, L_m, extra)
+                if self.pending_calm:
+                    self._add_stats(trace, L_m)
             if not self.ref or lap < self.ref.get("lap", 9e9) - 0.005:
                 corners = self._all_corners(trace, L_m)
                 if len(corners) >= max(1, len(self.beh.map.corners()) // 2):
@@ -584,6 +602,120 @@ class RefLap:
                 ],
             )
         return None
+
+    # ------------------------------------------------------------- virages qui coûtent
+    def _sync(self, s) -> None:
+        """Nouvelle séance (autre voiture, circuit, séance, ou tours qui repartent de zéro) : on repart de zéro."""
+        sk = (self.key, getattr(s, "session_code", None))
+        laps = getattr(s, "laps_done", 0) or 0
+        if sk != self.stats_key or laps < self.stats_laps:
+            self.stats_key, self.stats, self.stats_t0 = sk, {}, time.time()
+        self.stats_laps = laps
+
+    def _zone_times(self, trace, L_m) -> dict[str, float]:
+        """Temps passé dans chaque virage (du début du freinage à la sortie), d'après la vitesse sur la courbe du tour."""
+        cur = _curve(trace)
+        if not cur or not L_m:
+            return {}
+        v, out, step = cur["v"], {}, L_m / NBIN
+        for c in self.beh.map.corners():
+            n = int((((c["end"] - c["start"]) % 1) + APPROACH + EXIT) * NBIN)
+            i0 = int(((c["start"] - APPROACH) % 1) * NBIN)
+            out[str(c["id"])] = sum(step / max((v[(i0 + k) % NBIN] or 0) / 3.6, 1.0) for k in range(n))
+        return out
+
+    def _add_stats(self, trace, L_m) -> None:
+        for cid, t in self._zone_times(trace, L_m).items():
+            self.stats.setdefault(cid, []).append(t)
+        self._save_costly()
+
+    def costly(self, n: int = 3) -> list[dict]:
+        """Les virages où tu perds le plus, en moyenne, par rapport à ton meilleur passage de la séance."""
+        out = []
+        for cid, ts in list(self.stats.items()):
+            if len(ts) >= COSTLY_LAPS:
+                loss = statistics.median(ts) - min(ts)
+                if loss >= COSTLY_MIN:
+                    out.append((loss, cid, len(ts)))
+        out.sort(reverse=True)
+        names = {}
+        try:
+            import cornernames
+
+            names = dict(cornernames.ACTIVE or {})
+        except Exception:
+            pass
+        return [
+            {"id": cid, "perte": round(loss, 2), "tours": k, "nom": list(names[int(cid)]) if int(cid) in names else None}
+            for loss, cid, k in out[:n]
+        ]
+
+    def _save_costly(self) -> None:
+        top = self.costly()
+        if not top or not self.key:
+            return
+        try:
+            try:
+                d = json.loads(COSTLY.read_text(encoding="utf-8"))
+            except Exception:
+                d = {}
+            d[self.key] = {"t": round(time.time()), "date": time.strftime("%Y-%m-%d %H:%M"), "corners": top}
+            COSTLY.parent.mkdir(parents=True, exist_ok=True)
+            COSTLY.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as e:
+            print(f"  Virages : écriture impossible ({e.__class__.__name__})")
+
+    def session_text(self) -> str:
+        """« Où je perds du temps ? » : le virage qui te coûte le plus sur la séance."""
+        top = self.costly(1)
+        if not top:
+            return ""
+        a, x = top[0]["id"], dec(f"{top[0]['perte']:.1f}")
+        if top[0]["perte"] < 0.15:
+            return L(
+                f"Sur la séance, c'est au virage {a} que tu perds le plus, mais à peine : un dixième par tour.",
+                f"Over the session, turn {a} is where you lose the most, but barely: a tenth a lap.",
+            )
+        if top[0]["perte"] >= 2:
+            return L(
+                f"Sur la séance, c'est au virage {a} que tu perds le plus : {x} secondes par tour en moyenne.",
+                f"Over the session, turn {a} is where you lose the most: {x} seconds a lap on average.",
+            )
+        return L(
+            f"Sur la séance, c'est au virage {a} que tu perds le plus : {x} seconde par tour en moyenne.",
+            f"Over the session, turn {a} is where you lose the most: {x} seconds a lap on average.",
+        )
+
+    def last_time_text(self, s) -> str:
+        """Briefing : là où tu perdais le plus la dernière fois sur ce circuit avec cette voiture."""
+        try:
+            import conditions
+
+            key = f"{getattr(s, 'game', 'lmu')} | {s.track} | {s.car or s.car_class}" + conditions.tag(conditions.wet(s))
+            with self.lock:
+                if key == self.key:
+                    self._sync(s)
+                t0 = self.stats_t0 if key == self.key else time.time()
+            e = json.loads(COSTLY.read_text(encoding="utf-8")).get(key) or {}
+        except Exception:
+            return ""
+        ids = [c["id"] for c in e.get("corners", [])][:3]
+        if not ids or e.get("t", 0) >= t0:
+            return ""  # rien, ou c'est déjà cette séance-ci
+        if len(ids) == 1:
+            return L(
+                f"La dernière fois ici, c'est au virage {ids[0]} que tu perdais le plus de temps.",
+                f"Last time here, turn {ids[0]} is where you lost the most time.",
+            )
+        if len(ids) == 2:
+            return L(
+                f"La dernière fois ici, tu perdais le plus de temps au virage {ids[0]} et au virage {ids[1]}.",
+                f"Last time here, you lost the most time at turn {ids[0]} and turn {ids[1]}.",
+            )
+        return L(
+            f"La dernière fois ici, tu perdais le plus de temps au virage {ids[0]}, au virage {ids[1]} et au virage {ids[2]}.",
+            f"Last time here, you lost the most time at turn {ids[0]}, turn {ids[1]} and turn {ids[2]}.",
+        )
 
     # ------------------------------------------------------------- questions
     def report(self) -> str:

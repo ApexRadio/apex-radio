@@ -322,6 +322,7 @@ def loop(state: State, demo: bool) -> None:
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()
+    debrief.COSTLY = reflap.costly  # débrief : les virages où tu perds le plus sur la séance
     session_end = {"key": None, "prompt": 0}
     crew = PitCrew(state.radio.cfg, demo)
     crew.say = say
@@ -472,6 +473,7 @@ def loop(state: State, demo: bool) -> None:
     questions.CANCEL_SET = cancel_orders
     questions.RACE_FUEL = lambda: state.fuel.brief(state.snap) if state.snap else None
     questions.BRIEFING = lambda: state.fuel.briefing(state.snap) if state.snap else None
+    state.fuel.corners_hint = reflap.last_time_text  # briefing : là où tu perdais le plus la dernière fois ici
     state.fuel.weather = lambda s: questions._forecast_text(
         Weather.LAST.forecast if Weather.LAST else [], 0.0, s.time_left, i18n.L("Météo", "Weather")
     )

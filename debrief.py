@@ -23,6 +23,7 @@ from paths import DATA  # noqa: E402
 
 DIR = DATA / "debriefs"
 END_HOOKS: list = []  # appelés une fois au damier d'une course (envoi des trophées au site : app.py)
+COSTLY = None  # fonction() -> les virages où tu perds le plus sur la séance (reflap.RefLap.costly, branché par app.py)
 
 
 def game_of(track: str) -> str:
@@ -231,6 +232,11 @@ class Recorder:
         self.data["radio"] = [m["text"] for m in list(eng.radio)[:60]][::-1] if eng else []
         self.data["record"] = (lt.ui(s) or {}).get("record") if lt else None
         self.data["setup"] = setup_label
+        if COSTLY:
+            try:
+                self.data["virages"] = COSTLY() or self.data.get("virages")
+            except Exception:
+                pass
         self.save()
 
     def save(self) -> None:
@@ -519,6 +525,33 @@ def render(d: dict) -> str:
             )
             + "</p>"
         )
+    costly = ""
+    if d.get("virages"):
+
+        def corner(v):
+            nom = v.get("nom")
+            name = (nom[1] if i18n.en() else nom[0][:1].upper() + nom[0][1:]) if nom else ""
+            return L(f"Virage {v['id']}", f"Turn {v['id']}") + (f" · {name}" if name else "")
+
+        items = "".join(
+            f"<li><b>{html.escape(corner(v))}</b> : "
+            + L(
+                f"{i18n.dec(format(v['perte'], '.2f'))} s perdues par tour en moyenne, sur {v['tours']} tours",
+                f"{v['perte']:.2f} s lost per lap on average, over {v['tours']} laps",
+            )
+            + "</li>"
+            for v in d["virages"]
+        )
+        costly = (
+            f"<h2>{L('Où tu perds du temps', 'Where you lose time')}</h2><ul>{items}</ul><p class='muted'>"
+            + L(
+                "Par rapport à ton meilleur passage de la séance dans chaque virage (tours propres, sans drapeau jaune). "
+                "Apex te le rappelle au briefing de la prochaine course ici.",
+                "Compared to your best pass through each corner this session (clean laps, no yellow flag). "
+                "Apex reminds you at the briefing of your next race here.",
+            )
+            + "</p>"
+        )
     issues = "".join(f"<li>{html.escape(x)}</li>" for x in d.get("issues", []) + d.get("tyres", []))
     radio = "".join(f"<li>{html.escape(radio_line(x))}</li>" for x in d.get("radio", []))
     body = f"""
@@ -528,6 +561,7 @@ def render(d: dict) -> str:
 <div class="tiles">{tiles}</div>
 {chart}
 {pace}
+{costly}
 <h2>{L('Comportement de la voiture', 'Car behaviour')}</h2><ul>{issues or '<li class="muted">' + L('Rien de répétitif signalé.', 'Nothing recurring reported.') + '</li>'}</ul>
 {tyres_html(d)}
 <h2>{L('Tours', 'Laps')}</h2><div class="scroll"><table><tr><th>{L('Tour', 'Lap')}</th><th>{L('Temps', 'Time')}</th><th>S1</th><th>S2</th><th>S3</th><th>Pos.</th><th>{L('Essence', 'Fuel')}</th><th></th></tr>{rows}</table></div>

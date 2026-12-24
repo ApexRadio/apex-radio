@@ -4,20 +4,28 @@
 
 ## 🆕 1.5.9
 🇫🇷
-- **Trophées** 🏆 : 20 trophées bronze, argent et or à gagner en roulant avec Apex (courses, victoires, heures, records, relais, setups partagés…). Bouton « 🏆 TROPHÉES » en haut du tableau de bord : tes courses passées comptent déjà.
-- **Rôles Discord automatiques** : coche « Envoyer mes trophées » dans ⚙️ Réglages → Site Apex Radio, puis sur Discord : nom du serveur → **Rôles liés**. Rookie, Pilote, Pilote confirmé, Pro ou Légende selon tes trophées, et aussi Vainqueur et Marathonien. C'est facultatif.
-- **Atelier setup sur AC EVO** 🔧 : Apex lit ton setup, propose des réglages après quelques tours et crée un fichier « APEX … » à charger au garage. Ton setup n'est jamais modifié. Vérifie les valeurs au garage : AC EVO ne donne pas les limites de chaque réglage.
-- **Atelier setup plus complet** : hauteur de caisse essieu par essieu (le fond qui touche, une voiture trop haute), 3e élément des prototypes, et l'assiette pour l'équilibre des virages rapides (LMU et AC EVO).
-- **Partage des setups AC EVO** sur Discord et sur le site, en un clic depuis l'atelier.
-- **Corrections** : dans l'atelier, le choix du dossier de LMU ne s'affiche plus quand Apex l'a déjà trouvé ; sur Assetto Corsa (2014), les conseils de carrossage étaient inversés sur les roues gauches.
+- **Pack de voix** 🎙️ : 18 voix françaises de plus pour l'ingé (léger accent anglais), chacune avec sa fiche et son portrait. ⚙️ Réglages → Voix de l'ingénieur.
+- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité : en course, la radio reste à l'essentiel.
+- **Stratégie des rivaux** 🧠 : demande « quand s'arrête la voiture devant ? » ou « où je ressors si je rentre maintenant ? ». Apex suit les arrêts des autres, estime le prochain, te dit ta place à la sortie, le trafic, et si tu peux tenter l'undercut.
+- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus, et l'ingé te les rappelle au briefing de la course suivante.
+- **Bip au point de freinage** 🔔 (essais) : à activer dans ⚙️ Réglages, pour caler tes freinages sur ton meilleur tour.
+- **Trophées** 🏆 : 20 trophées bronze, argent et or à gagner en roulant avec Apex, une image à partager sur Discord, et des rôles Discord automatiques (⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées », puis sur Discord : nom du serveur → **Rôles liés**). Tes courses passées comptent déjà.
+- **Clips OBS** 🎬 : à activer dans ⚙️ Réglages. Aux moments forts (dépassement, accrochage, départ, arrivée, record, ou « garde ce moment »), OBS garde les dernières secondes, prêtes pour tes vidéos.
+- **Statut Discord** 🎮 : à activer dans ⚙️ Réglages, pour montrer ta course sur ton profil Discord.
+- **Atelier setup** 🔧 : maintenant sur AC EVO (ton setup n'est jamais modifié, vérifie les valeurs au garage), et plus complet sur LMU : hauteur de caisse, 3e élément, assiette. Partage des setups AC EVO en un clic.
+- **Et aussi** : intonation plus naturelle, les 8 jeux sur l'écran d'attente, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
 
 🇬🇧
-- **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex (races, wins, hours, records, stints, shared setups…). "🏆 TROPHIES" button at the top of the dashboard: your past races already count.
-- **Automatic Discord roles**: tick "Send my trophies" in ⚙️ Settings → Apex Radio website, then on Discord: server name → **Linked Roles**. Rookie, Pilote, Pilote confirmé, Pro or Légende depending on your trophies, plus Vainqueur and Marathonien. Optional.
-- **Setup workshop on AC EVO** 🔧: Apex reads your setup, suggests changes after a few laps and creates an "APEX …" file to load in the garage. Your setup is never changed. Check the values in the garage: AC EVO doesn't give each setting's limits.
-- **More complete setup workshop**: ride height axle by axle (floor hitting the ground, a car running too high), the prototypes' third element, and rake for fast-corner balance (LMU and AC EVO).
-- **Share AC EVO setups** on Discord and on the website, in one click from the workshop.
-- **Fixes**: in the workshop, the LMU folder picker no longer shows when Apex already found it; on Assetto Corsa (2014), camber advice was reversed on the left wheels.
+- **Voice pack** 🎙️: 18 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
+- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how the engineer talks, never how much: in the race, the radio sticks to what matters.
+- **Rivals' strategy** 🧠: ask "when will the car ahead pit?" or "where do I rejoin if I pit now?". Apex follows the others' stops, estimates the next one, tells you your place when you rejoin, the traffic, and whether you can try the undercut.
+- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most, and the engineer reminds you at the briefing of your next race.
+- **Braking point beep** 🔔 (practice): turn it on in ⚙️ Settings to lock in your braking points from your best lap.
+- **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex, an image to share on Discord, and automatic Discord roles (⚙️ Settings → Apex Radio website → "Send my trophies", then on Discord: server name → **Linked Roles**). Your past races already count.
+- **OBS clips** 🎬: turn them on in ⚙️ Settings. At the big moments (overtake, contact, start, finish, personal best, or "clip that"), OBS keeps the last seconds, ready for your videos.
+- **Discord status** 🎮: turn it on in ⚙️ Settings to show your race on your Discord profile.
+- **Setup workshop** 🔧: now on AC EVO (your setup is never changed, check the values in the garage), and more complete on LMU: ride height, third element, rake. Share AC EVO setups in one click.
+- **Also**: more natural intonation, the 8 games on the waiting screen, fixed translations (thanks Yoshitaka), and two fixes in the workshop and on Assetto Corsa (2014).
 
 ## 1.4.5
 🇫🇷

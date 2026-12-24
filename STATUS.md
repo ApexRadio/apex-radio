@@ -37,6 +37,12 @@
   ⚙️ Réglages → Clips OBS).
 - **Installé chez Laurent le 24/12 vers 19h30** (tuto36 : 17 fichiers dont 2 nouveaux, sauvegarde
   `_sauvegarde_avant_tuto36`, md5 ok). Apex et LMU étaient ouverts (Laurent absent) : **relancer Apex** pour tout avoir.
+- **Bip au point de freinage** (f1b32e0) : choisi ensuite par Laurent. `reflap._brake_cue`, essais seulement, coupé par
+  défaut (⚙️ Réglages). Installé (tuto37, 9 fichiers, md5 ok).
+- **Notes de la 1.5.9 réécrites** (2a8efa6, `installer/release-notes.md`) : **à faire valider par Laurent** avant toute
+  publication. La ligne « Statut Discord » suppose le numéro d'application ; le pack de voix suppose le workflow du pack.
+- Tableau d'idées mis à jour (fait / en test 1.5.9 / nouvelles idées des autres applis).
+- Prix Patreon confirmés par Laurent : **6 € et 12 €** (sa page affichait 5,50 € et 9 € : à corriger sur Patreon).
 
 ## 24/12/2026 — pack de voix et intonation (branche `voix-intonation`, sur `reglages-plus`, pas poussée)
 - Laurent : « travaille sur les autres voix ou les intonations ». **Pack de 18 voix** : les autres voix libres du

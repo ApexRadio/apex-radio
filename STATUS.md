@@ -2,6 +2,25 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 24/12/2026 (soir) — nouveautés (branche `nouveautes`, sur `voix-intonation`, pas poussée)
+- Laurent : « il faut que tu code tous ce que tu peut coder dans l'application ». Tour du tableau d'idées et des
+  fiches : la plupart était déjà fait (glisser des relais, suspension / vibreurs, Vmax, carte plein écran, durées
+  essais / qualif, ratio essence, overlays, port du Stream Deck). Reste codé ici, tout testé (tests/) :
+- **Écran d'attente** (commit 5f32978) : les 8 jeux listés (`#wgames`, test sur `app.GAME_NAMES`), « Lance ton jeu » en
+  étape 4 des premiers pas. La photo en fond d'écran a été retirée à sa demande (« laisse tomber »).
+- **Personnalités d'ingé** (46b3bb8) : choix de Laurent « Taquin, Chaleureux » ; `phrases.TONES` = sobre, radio (Pro),
+  chaleureux (ex-« detente », alias gardé), taquin ; `phrases.persona()` pour places, départ, moral, damier, discussion,
+  record perso hors course. Même quantité de messages, seulement le ton.
+- **Image des trophées** (62eaf92) : bouton « Image à partager » sur la page Trophées (canvas 1200×630 -> PNG dans
+  Documents\Apex Radio, copié + Explorateur, `/api/share/trophees`).
+- **Stratégie des rivaux** (86173de, idée de Frank) : question « quand s'arrête la voiture devant / derrière / P5 ? »,
+  « la stratégie des rivaux », « undercut » (`questions.rival_stops`, `tactics.RivalStops` suivi par id de voiture pour
+  les changements de pilote). LMU et rF2 seulement (les autres jeux ne donnent pas le nombre d'arrêts : Apex le dit).
+  Rien de spontané à la radio. Tournures ajoutées dans les 5 langues (`arret_devant`, `arret_derriere`, `strategie_rivaux`).
+- Patreon : « remerciements » retiré de l'offre (décision de Laurent, rien à coder).
+- **Installé chez Laurent le 24/12 au soir** (tuto35 : 17 fichiers, sauvegarde `_sauvegarde_avant_tuto35`, md5 ok).
+  Pas encore essayé en jeu.
+
 ## 24/12/2026 — pack de voix et intonation (branche `voix-intonation`, sur `reglages-plus`, pas poussée)
 - Laurent : « travaille sur les autres voix ou les intonations ». **Pack de 18 voix** : les autres voix libres du
   catalogue Pocket TTS (même modèle français, ~3 Mo chacune), rangées à part dans le menu (« Pack de voix (léger accent

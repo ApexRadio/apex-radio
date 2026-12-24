@@ -8,6 +8,7 @@
 - **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité : en course, la radio reste à l'essentiel.
 - **Stratégie des rivaux** 🧠 : demande « quand s'arrête la voiture devant ? » ou « où je ressors si je rentre maintenant ? ». Apex suit les arrêts des autres, estime le prochain, te dit ta place à la sortie, le trafic, et si tu peux tenter l'undercut.
 - **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus, et l'ingé te les rappelle au briefing de la course suivante.
+- **Mémoire des pilotes** 👥 : dis « note ce pilote dangereux » (ou « propre ») ; quand tu le recroises, l'ingé te prévient. La liste est dans ⚙️ Réglages → Pilotes notés.
 - **Bip au point de freinage** 🔔 (essais) : à activer dans ⚙️ Réglages, pour caler tes freinages sur ton meilleur tour.
 - **Trophées** 🏆 : 20 trophées bronze, argent et or à gagner en roulant avec Apex, une image à partager sur Discord, et des rôles Discord automatiques (⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées », puis sur Discord : nom du serveur → **Rôles liés**). Tes courses passées comptent déjà.
 - **Clips OBS** 🎬 : à activer dans ⚙️ Réglages. Aux moments forts (dépassement, accrochage, départ, arrivée, record, ou « garde ce moment »), OBS garde les dernières secondes, prêtes pour tes vidéos.
@@ -20,6 +21,7 @@
 - **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how the engineer talks, never how much: in the race, the radio sticks to what matters.
 - **Rivals' strategy** 🧠: ask "when will the car ahead pit?" or "where do I rejoin if I pit now?". Apex follows the others' stops, estimates the next one, tells you your place when you rejoin, the traffic, and whether you can try the undercut.
 - **Costly corners** 📉: the debrief shows the 3 corners where you lose the most, and the engineer reminds you at the briefing of your next race.
+- **Driver memory** 👥: say "mark this driver as dangerous" (or "clean"); when you meet him again, the engineer warns you. The list is in ⚙️ Settings → Marked drivers.
 - **Braking point beep** 🔔 (practice): turn it on in ⚙️ Settings to lock in your braking points from your best lap.
 - **Trophies** 🏆: 20 bronze, silver and gold trophies to earn by driving with Apex, an image to share on Discord, and automatic Discord roles (⚙️ Settings → Apex Radio website → "Send my trophies", then on Discord: server name → **Linked Roles**). Your past races already count.
 - **OBS clips** 🎬: turn them on in ⚙️ Settings. At the big moments (overtake, contact, start, finish, personal best, or "clip that"), OBS keeps the last seconds, ready for your videos.

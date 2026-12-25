@@ -2438,7 +2438,7 @@ def _log_unclear(raw: str, t: str) -> None:
 
 def ratio_command(t: str, s=None, p=None) -> str | None:
     """« mets le ratio à 0,96 » (et « … et 100 % de VE ») : ratio d'essence voulu au prochain arrêt."""
-    m = re.search(r"ratio\D{0,30}?\b([01])(?: virgule | |[.,])(\d{1,2})\b", t)
+    m = re.search(r"(?<!pa)ratio\D{0,30}?\b([01])(?: virgule | |[.,])(\d{1,2})\b", t)
     if not m or re.search(r"^(quel|combien|est ce|c est quoi)|\b(est|etait|il est) (a|de)\b", t):
         return None
     v = int(m.group(1)) + int(m.group(2)) / (10 ** len(m.group(2)))
@@ -2510,7 +2510,9 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return rejoin(s, p)  # « si je rentre maintenant, je ressors où / dans le trafic ? » : avant le trafic et les ordres
     if TRAFFIC_INFO and re.search(r"\b(trafic|traffic|bouchon)\b", t):
         return TRAFFIC_INFO()  # « il y a beaucoup de trafic ? » (13/12, joueur)
-    if re.search(r"ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
+    # 25/12 (journal d'un joueur) : « pas de réparation » contient « ratio » (répa-RATIO-n) et finissait en conseil de
+    # ratio d'essence, sans retirer la réparation du menu (« moratio » reste compris : mauvaise écoute de « mon ratio »)
+    if re.search(r"(?<!pa)ratio", t) and not re.search(r"\b(pont|boite|vitesse|gear)", t):
         r = ratio_command(t, s, p)
         if r:
             return r

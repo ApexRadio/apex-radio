@@ -414,6 +414,23 @@ class Engineer:
             frac = (p.save_per_lap / fpl) if p.limited_by == "essence" else (save_e / epl)
             go = mode is True or frac <= GO_SAVE
         p.fewer_stops = go
+        # 25/12 (journal d'un joueur, Monza 90 min) : « on vise 1 arrêt, je remplis » au tour 2, puis l'économie n'est pas
+        # tenue et le plan repasse à 2 arrêts sans rien dire : « 74 litres, 100 % » à 3 tours de l'arrêt, puis
+        # « 32 litres, 58 % » au box. On le dit, une fois, pour que le pilote comprenne pourquoi on ne fait pas le plein.
+        was = getattr(self, "_fewer_was", None)
+        if was and not go and p.stops_needed > was:
+            n = p.stops_needed
+            self.say(
+                f"stint:fewer_off:{n}",
+                L(
+                    f"Changement de plan : l'économie n'a pas suffi, on repasse à {n} arrêts. "
+                    "Je mets juste ce qu'il faut à chaque arrêt, pas le plein.",
+                    f"Change of plan: the saving wasn't enough, back to {n} stops. "
+                    "I'll put in just what each stint needs, not a full tank.",
+                ),
+                elapsed=et,
+            )
+        self._fewer_was = k if go else None
         if go:
             p.stops_needed = k
             if p.limited_by == "essence":

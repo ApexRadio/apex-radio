@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **« Pas de réparation » corrigé** : la commande était prise pour une question sur le ratio d'essence (« répa-ratio-n ») et la réparation restait dans le menu des stands.
+- 🇬🇧 **"No repair" fixed** (French): the command was taken for a fuel ratio question and the repair stayed in the pit menu.
+- 🇫🇷 **Changement de plan annoncé** : quand l'économie d'essence ou d'énergie n'est pas tenue et qu'on repasse à un arrêt de plus, l'ingé le dit (et pourquoi il ne fait plus le plein à chaque arrêt).
+- 🇬🇧 **Plan change announced**: when the fuel or energy saving isn't held and the plan goes back to one more stop, the engineer says so (and why he no longer fills up at each stop).
 - 🇫🇷 **Défi de la semaine** 🏁 : chaque lundi, le site tire un circuit et une catégorie de Le Mans Ultimate. Roule-y avec Apex (compte relié, « Envoyer mes records perso » cochée) : ton meilleur tour valide sur le sec de la semaine compte tout seul. Classement sur le site (page Défi) et sur l'accueil d'Apex ; le lundi, podium annoncé sur Discord et rôle « Champion de la semaine » au gagnant. Nouveau trophée « Défi de la semaine » (participer, podium, victoire) : 21 trophées, 57 niveaux.
 - 🇬🇧 **Weekly challenge** 🏁: every Monday, the website draws a track and a class of Le Mans Ultimate. Drive there with Apex (account linked, « Send my personal bests » ticked): your best valid dry lap of the week counts by itself. Standings on the website (Challenge page) and on Apex's home screen; on Monday, podium announced on Discord and « Champion of the week » role for the winner. New « Weekly challenge » trophy (take part, podium, win): 21 trophies, 57 levels.
 - 🇫🇷 **Couleurs pour daltonien** (rouge-vert) : ⚙️ Réglages → Langue et apparence. Le vert devient bleu ciel et le rouge orange dans le tableau de bord, la vue téléphone, le pitwall et les overlays (delta, gaz/frein, pneus, usure, dégâts, compte-tours, essence).

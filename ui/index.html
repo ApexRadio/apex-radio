@@ -369,7 +369,7 @@
         <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><button id="sitenewgo" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the website">Voir le site</a></div>
       </section>
       <section class="card" id="southome" hidden>
-        <div class="row" style="align-items:center"><h2 style="margin:0">❤️ <span data-en="Apex Radio is free">Apex Radio est gratuit</span></h2><button id="soutx" title="Plus tard" data-en-title="Later" aria-label="Plus tard">✕</button></div>
+        <h2 style="margin:0">❤️ <span data-en="Apex Radio is free">Apex Radio est gratuit</span></h2>
         <div id="souttxt" class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px"></div>
         <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px">
           <a class="pill" href="https://ko-fi.com/apexradio" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="☕ A coffee (Ko-fi)">☕ Un café (Ko-fi)</a>
@@ -1863,7 +1863,6 @@ function renderSoutien(d) {
   if (show) $("souttxt").textContent = T(`Apex t'accompagne depuis ${u.heures} h et ${u.courses} courses. Il reste gratuit grâce à ceux qui le soutiennent : si tu veux donner un coup de main, même un café, ça aide vraiment.`,
     `Apex has been with you for ${u.heures} h and ${u.courses} races. It stays free thanks to the people who support it: if you'd like to help, even a coffee really makes a difference.`);
 }
-$("soutx").onclick = () => soutHide(30);
 $("soutlater").onclick = () => soutHide(30);
 $("soutdone").onclick = () => soutHide(90);
 // ---- carte « Défi de la semaine » (25/12, idée de Laurent) : jamais en piste ; fermée, elle revient au défi suivant

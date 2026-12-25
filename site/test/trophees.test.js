@@ -107,10 +107,10 @@ after(async () => {
   await proxy?.dispose();
 });
 
-test("liste des trophées : 20 trophées, 54 niveaux", () => {
-  assert.equal(TROPHEES.length, 20);
-  assert.equal(MAX, 54);
-  assert.equal(new Set(TROPHEES.map((t) => t.id)).size, 20);
+test("liste des trophées : 21 trophées, 57 niveaux", () => {
+  assert.equal(TROPHEES.length, 21);
+  assert.equal(MAX, 57);
+  assert.equal(new Set(TROPHEES.map((t) => t.id)).size, 21);
 });
 
 test("trophées envoyés par Apex : vérifiés", () => {

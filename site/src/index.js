@@ -2,7 +2,8 @@
 // Un Worker Cloudflare + une base D1 (env.DB) + les pages fixes du dossier public/ (env.ASSETS).
 // Réglages à mettre dans Cloudflare (jamais dans le code) : DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET (secret),
 // ADMIN_IDS (identifiants Discord des modérateurs, séparés par des virgules), DISCORD_BOT_TOKEN (secret, seulement pour
-// envoyer à Discord les critères des rôles liés, bouton dans « Mon compte » des modérateurs).
+// envoyer à Discord les critères des rôles liés, bouton dans « Mon compte » des modérateurs, et le rôle du champion du défi),
+// DISCORD_WEBHOOK_DEFI (secret : salon de l'annonce du défi), DISCORD_GUILD_ID et DISCORD_ROLE_CHAMPION (rôle du gagnant).
 import { MAX, PALIERS, TROPHEES, palier } from "../public/trophees-liste.js";
 import { SCHEMA } from "./schema.js";
 
@@ -473,12 +474,13 @@ async function moi(req, env) {
 async function mesDonnees(req, env) {
   const j = await joueurSession(req, env);
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
-  const [tours, setups, apex, tro, roles] = await env.DB.batch([
+  const [tours, setups, apex, tro, roles, defis] = await env.DB.batch([
     env.DB.prepare("SELECT jeu, circuit, groupe, voiture, temps_ms, quand FROM tours WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT id, jeu, circuit, voiture, titre, nom_fichier, taille, quand, telechargements FROM setups WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT COUNT(*) AS n FROM jetons WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT total, palier, niveaux, chiffres, quand FROM trophees WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT cree_le FROM roles_discord WHERE joueur = ?").bind(j.id),
+    env.DB.prepare("SELECT t.semaine, d.circuit, d.groupe, t.voiture, t.temps_ms, t.quand FROM defi_tours t JOIN defis d ON d.semaine = t.semaine WHERE t.joueur = ? ORDER BY t.semaine DESC").bind(j.id),
   ]);
   const t = tro.results[0];
   return json({
@@ -490,6 +492,7 @@ async function mesDonnees(req, env) {
     apex: apex.results[0].n,
     trophees: t ? { total: t.total, max: MAX, palier: t.palier, niveaux: JSON.parse(t.niveaux), chiffres: JSON.parse(t.chiffres), quand: t.quand } : null,
     roles: { relie: !!roles.results[0], depuis: roles.results[0]?.cree_le || null },
+    defis: defis.results,
     admin: estAdmin(env, j),
   });
 }
@@ -520,7 +523,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "setups", "jetons", "liaisons", "sessions", "trophees"]
+    ["tours", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -839,6 +842,226 @@ async function effacerSetup(req, env, id) {
   return json({ ok: true, efface: r.meta.changes });
 }
 
+// ------------------------------------------------------------------ défi de la semaine (25/12, idée de Laurent)
+// Chaque lundi à 0 h (UTC), le site tire un circuit + une catégorie de LMU parmi ceux qui ont déjà des chronos
+// (les noms viennent donc d'Apex, ils correspondent toujours). Apex envoie le meilleur tour valide sur le sec de la semaine.
+// Le lundi suivant : podium gardé, annonce sur Discord (DISCORD_WEBHOOK_DEFI, secret) et rôle « champion » au gagnant
+// (DISCORD_GUILD_ID + DISCORD_ROLE_CHAMPION, bot avec le droit « Gérer les rôles »). Sans ces réglages : rien n'est posté.
+const SEMAINE_MS = 7 * JOUR;
+const LUNDI_0 = Date.UTC(2026, 0, 5); // un lundi : les semaines du défi commencent le lundi à 0 h UTC
+const DEFI_SANS_REDITE = 4; // pas le même circuit que les 4 défis d'avant
+
+export function debutSemaine(ms) {
+  return LUNDI_0 + Math.floor((ms - LUNDI_0) / SEMAINE_MS) * SEMAINE_MS;
+}
+export const idSemaine = (debut) => new Date(debut).toISOString().slice(0, 10); // « 2026-12-21 » : le lundi
+
+/** Tirage reproductible : même semaine, mêmes chronos -> même défi. */
+export function tirage(candidats, debut, recents = []) {
+  const libres = candidats.filter((c) => !recents.includes(c.circuit));
+  const liste = (libres.length ? libres : candidats).slice().sort((a, b) => (a.circuit + a.groupe).localeCompare(b.circuit + b.groupe));
+  if (!liste.length) return null;
+  let h = 2166136261;
+  for (const ch of idSemaine(debut)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return liste[h % liste.length];
+}
+
+async function defiDe(env, debut, creer = true) {
+  const semaine = idSemaine(debut);
+  let d = await env.DB.prepare("SELECT * FROM defis WHERE semaine = ?").bind(semaine).first();
+  if (d || !creer) return d;
+  const cand = (
+    await env.DB.prepare(
+      "SELECT circuit, groupe, COUNT(DISTINCT joueur) AS n FROM tours WHERE jeu = 'lmu' AND classe IS NOT NULL AND classe != '' GROUP BY circuit, groupe",
+    ).all()
+  ).results;
+  const recents = (await env.DB.prepare("SELECT circuit FROM defis WHERE debut < ? ORDER BY debut DESC LIMIT ?").bind(debut, DEFI_SANS_REDITE).all()).results.map(
+    (x) => x.circuit,
+  );
+  const t = tirage(cand, debut, recents);
+  if (!t) return null;
+  await env.DB.prepare("INSERT OR IGNORE INTO defis (semaine, jeu, circuit, groupe, debut, fin) VALUES (?, 'lmu', ?, ?, ?, ?)")
+    .bind(semaine, t.circuit, t.groupe, debut, debut + SEMAINE_MS)
+    .run();
+  return env.DB.prepare("SELECT * FROM defis WHERE semaine = ?").bind(semaine).first();
+}
+
+async function classementDefi(env, semaine, limite = 50) {
+  return (
+    await env.DB.prepare(
+      `SELECT d.joueur, d.voiture, d.temps_ms, d.secteurs, d.quand, j.pseudo FROM defi_tours d JOIN joueurs j ON j.id = d.joueur
+       WHERE d.semaine = ? ORDER BY d.temps_ms, d.quand LIMIT ?`,
+    )
+      .bind(semaine, limite)
+      .all()
+  ).results;
+}
+
+const publicDefi = (d) => (d ? { semaine: d.semaine, jeu: d.jeu, circuit: d.circuit, groupe: d.groupe, debut: d.debut, fin: d.fin } : null);
+
+/** GET /api/defi : le défi en cours, son classement, et les derniers vainqueurs. Sans connexion (Apex le lit aussi). */
+async function voirDefi(req, env) {
+  const d = await defiDe(env, debutSemaine(Date.now()));
+  const j = await joueurSession(req, env);
+  const lignes = d
+    ? (await classementDefi(env, d.semaine)).map((x, i) => ({
+        rang: i + 1,
+        pseudo: x.pseudo,
+        voiture: x.voiture,
+        temps_ms: x.temps_ms,
+        secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
+        moi: !!j && x.joueur === j.id,
+      }))
+    : [];
+  const passes = (await env.DB.prepare("SELECT semaine, circuit, groupe, resultat FROM defis WHERE resultat IS NOT NULL ORDER BY debut DESC LIMIT 8").all()).results.map(
+    (x) => ({ semaine: x.semaine, circuit: x.circuit, groupe: x.groupe, podium: JSON.parse(x.resultat).podium.map(({ joueur, ...p }) => p) }),
+  );
+  return json({ ok: true, defi: publicDefi(d), lignes, passes });
+}
+
+/** POST /api/apex/defi : le meilleur tour de la semaine d'un pilote sur le circuit et la catégorie du défi. */
+async function envoyerDefi(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const b = await lireJson(req, 4096);
+  if (!b) return erreur(400, "donnees", "Tour illisible");
+  const maintenant = Date.now();
+  const d = await defiDe(env, debutSemaine(maintenant), false);
+  if (!d || b.semaine !== d.semaine) return erreur(409, "semaine", "Ce n'est plus le défi de la semaine");
+  if (b.jeu !== d.jeu || b.circuit !== d.circuit || (b.classe || "") !== d.groupe) return erreur(400, "defi", "Pas le circuit ou la catégorie du défi");
+  const t = Number.isInteger(b.temps_ms) && b.temps_ms >= 20000 && b.temps_ms <= 3600000 ? b.temps_ms : null;
+  const voiture = texte(b.voiture, 80);
+  if (!t || !voiture) return erreur(400, "donnees", "Tour incomplet");
+  const quand = Number.isInteger(b.quand) && b.quand >= d.debut && b.quand <= maintenant + 60000 ? b.quand : maintenant;
+  if (quand >= d.fin) return erreur(409, "semaine", "Ce n'est plus le défi de la semaine");
+  const secteurs =
+    Array.isArray(b.secteurs) && b.secteurs.length && b.secteurs.length <= 3 && b.secteurs.every((x) => Number.isInteger(x) && x > 0 && x < t)
+      ? JSON.stringify(b.secteurs)
+      : null;
+  await env.DB.prepare(
+    `INSERT INTO defi_tours (semaine, joueur, voiture, temps_ms, secteurs, quand) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(semaine, joueur) DO UPDATE SET voiture = excluded.voiture, temps_ms = excluded.temps_ms, secteurs = excluded.secteurs,
+     quand = excluded.quand WHERE excluded.temps_ms < defi_tours.temps_ms`,
+  )
+    .bind(d.semaine, j.id, voiture, t, secteurs, quand)
+    .run();
+  const moi = await env.DB.prepare("SELECT temps_ms FROM defi_tours WHERE semaine = ? AND joueur = ?").bind(d.semaine, j.id).first("temps_ms");
+  const rang = 1 + (await env.DB.prepare("SELECT COUNT(*) AS n FROM defi_tours WHERE semaine = ? AND temps_ms < ?").bind(d.semaine, moi).first("n"));
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM defi_tours WHERE semaine = ?").bind(d.semaine).first("n");
+  return json({ ok: true, meilleur: moi, rang, pilotes: n });
+}
+
+/** GET /api/apex/defi/moi : ses résultats aux défis terminés (pour le trophée « Défi de la semaine » d'Apex), et le défi en cours. */
+async function monDefi(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const fins = (
+    await env.DB.prepare("SELECT d.resultat FROM defi_tours t JOIN defis d ON d.semaine = t.semaine WHERE t.joueur = ? AND d.resultat IS NOT NULL")
+      .bind(j.id)
+      .all()
+  ).results;
+  let podiums = 0;
+  let victoires = 0;
+  for (const f of fins) {
+    const p = JSON.parse(f.resultat).podium;
+    const i = p.findIndex((x) => x.joueur === j.id);
+    if (i >= 0) podiums++;
+    if (i === 0) victoires++;
+  }
+  const d = await defiDe(env, debutSemaine(Date.now()));
+  let encours = null;
+  if (d) {
+    const moi = await env.DB.prepare("SELECT temps_ms FROM defi_tours WHERE semaine = ? AND joueur = ?").bind(d.semaine, j.id).first("temps_ms");
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM defi_tours WHERE semaine = ?").bind(d.semaine).first("n");
+    const rang = moi == null ? null : 1 + (await env.DB.prepare("SELECT COUNT(*) AS n FROM defi_tours WHERE semaine = ? AND temps_ms < ?").bind(d.semaine, moi).first("n"));
+    encours = { ...publicDefi(d), meilleur: moi ?? null, rang, pilotes: n };
+  }
+  return json({ ok: true, participations: fins.length, podiums, victoires, defi: encours });
+}
+
+export function texteAnnonce(fini, podium, suivant) {
+  const med = ["🥇", "🥈", "🥉"];
+  const l = [];
+  if (fini) {
+    l.push(`🏁 **Défi de la semaine terminé / Weekly challenge over** — ${fini.circuit} · ${fini.groupe}`);
+    if (podium.length) podium.forEach((p, i) => l.push(`${med[i]} ${p.pseudo} — ${chronoTexte(p.temps_ms)} (${p.voiture})`));
+    else l.push("Personne cette fois-ci / Nobody this time");
+  }
+  if (suivant) {
+    l.push("");
+    l.push(`🆕 **Nouveau défi / New challenge** : ${suivant.circuit} · ${suivant.groupe} (Le Mans Ultimate), jusqu'à lundi prochain / until next Monday.`);
+    l.push("Roule avec Apex Radio relié au site (records perso partagés) : ton meilleur tour compte tout seul. / Drive with Apex Radio linked to the website: your best lap counts by itself.");
+    l.push("https://apex-radio.lolotuner.workers.dev/defi");
+  }
+  return l.join("\n").slice(0, 1900);
+}
+
+function chronoTexte(ms) {
+  const m = Math.floor(ms / 60000);
+  const s = ((ms % 60000) / 1000).toFixed(3).padStart(6, "0");
+  return `${m}:${s}`;
+}
+
+async function roleChampion(env, ancien, nouveau) {
+  if (!env.DISCORD_BOT_TOKEN || !env.DISCORD_GUILD_ID || !env.DISCORD_ROLE_CHAMPION) return "sans-reglage";
+  const h = { authorization: "Bot " + env.DISCORD_BOT_TOKEN, "x-audit-log-reason": "Apex Radio : champion du défi de la semaine" };
+  const url = (u) => `${DISCORD_API}/guilds/${env.DISCORD_GUILD_ID}/members/${u}/roles/${env.DISCORD_ROLE_CHAMPION}`;
+  if (ancien && ancien !== nouveau) await fetch(url(ancien), { method: "DELETE", headers: h });
+  if (nouveau) {
+    const r = await fetch(url(nouveau), { method: "PUT", headers: h });
+    return r.ok ? "ok" : "refuse " + r.status;
+  }
+  return "ok";
+}
+
+/** Clôture les défis finis (podium, annonce, rôle) et prépare celui de la semaine. Appelé chaque lundi (cron) et à la demande d'un modérateur. */
+export async function tournerDefis(env, maintenant = Date.now()) {
+  const finis = (await env.DB.prepare("SELECT * FROM defis WHERE resultat IS NULL AND fin <= ? ORDER BY debut").bind(maintenant).all()).results;
+  const suivant = await defiDe(env, debutSemaine(maintenant));
+  const fait = [];
+  for (const f of finis) {
+    const podium = (await classementDefi(env, f.semaine, 3)).map((x) => ({ joueur: x.joueur, pseudo: x.pseudo, temps_ms: x.temps_ms, voiture: x.voiture }));
+    const pilotes = await env.DB.prepare("SELECT COUNT(*) AS n FROM defi_tours WHERE semaine = ?").bind(f.semaine).first("n");
+    await env.DB.prepare("UPDATE defis SET resultat = ? WHERE semaine = ?").bind(JSON.stringify({ podium, pilotes }), f.semaine).run();
+    fait.push({ f, podium });
+  }
+  const dernier = fait[fait.length - 1];
+  let annonce = "rien";
+  if (dernier || (suivant && !suivant.annonce)) {
+    if (env.DISCORD_WEBHOOK_DEFI && /^https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\//.test(env.DISCORD_WEBHOOK_DEFI)) {
+      const r = await fetch(env.DISCORD_WEBHOOK_DEFI, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ content: texteAnnonce(dernier?.f, dernier?.podium || [], suivant && !suivant.annonce ? suivant : null), allowed_mentions: { parse: [] } }),
+      });
+      annonce = r.ok ? "ok" : "refuse " + r.status;
+    } else annonce = "sans-reglage";
+    if (suivant && annonce === "ok") await env.DB.prepare("UPDATE defis SET annonce = 1 WHERE semaine = ?").bind(suivant.semaine).run();
+  }
+  let role = "rien";
+  if (dernier) {
+    const prev = await env.DB.prepare("SELECT resultat FROM defis WHERE resultat IS NOT NULL AND debut < ? ORDER BY debut DESC LIMIT 1")
+      .bind(dernier.f.debut)
+      .first("resultat");
+    const avant = prev ? JSON.parse(prev).podium[0]?.joueur : null;
+    try {
+      role = await roleChampion(env, avant || null, dernier.podium[0]?.joueur || null);
+    } catch (e) {
+      console.error("role champion", e && e.stack ? e.stack : e);
+      role = "erreur";
+    }
+  }
+  return { clotures: fait.length, defi: publicDefi(suivant), annonce, role };
+}
+
+/** Bouton des modérateurs : faire tourner les défis tout de suite (essai de l'annonce). */
+async function tournerDefisAdmin(req, env) {
+  if (!memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
+  const j = await joueurSession(req, env);
+  if (!estAdmin(env, j)) return erreur(403, "admin", "Réservé aux modérateurs");
+  return json({ ok: true, ...(await tournerDefis(env)) });
+}
+
 // ------------------------------------------------------------------ aiguillage
 async function aiguiller(req, env, url) {
   const p = url.pathname;
@@ -862,6 +1085,10 @@ async function aiguiller(req, env, url) {
   if (p === "/api/apex/delier" && m === "POST") return apexDelier(req, env);
   if (p === "/api/apex/trophees" && m === "POST") return recevoirTrophees(req, env);
   if (p === "/api/apex/trophees/effacer" && m === "POST") return effacerTrophees(req, env);
+  if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
+  if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);
+  if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);
+  if (p === "/api/admin/defi/tourner" && m === "POST") return tournerDefisAdmin(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
   if (p === "/api/circuits" && m === "GET") return circuits(env, url);
   if (p === "/api/classement" && m === "GET") return classement(req, env, url);
@@ -890,14 +1117,23 @@ function securiser(r) {
 
 let tablesPretes = false;
 
+async function tables(env) {
+  if (!tablesPretes) {
+    await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q)));
+    tablesPretes = true;
+  }
+}
+
 export default {
+  // chaque lundi peu après 0 h UTC (wrangler.jsonc, « triggers ») : podium du défi fini, nouveau défi, annonce Discord
+  async scheduled(event, env, ctx) {
+    await tables(env);
+    ctx.waitUntil(tournerDefis(env).then((r) => console.log("defi", JSON.stringify(r))));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
-      if (!tablesPretes) {
-        await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q)));
-        tablesPretes = true;
-      }
+      await tables(env);
       const r = await aiguiller(req, env, url);
       if (r) return securiser(r);
       const p = await env.ASSETS.fetch(new Request(new URL("/404.html", url)));

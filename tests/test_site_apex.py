@@ -300,7 +300,7 @@ def test_trophees_envoyes_seulement_avec_la_case_et_quand_ils_changent(site, mon
     ((m, path, body, tok),) = [c for c in calls if c[1] == "/api/apex/trophees"]
     assert (m, tok) == ("POST", JETON)
     assert body["chiffres"] == {"heures": 47, "victoires": 13, "relais": 2, "depuis": "2026-11-01"}
-    assert body["niveaux"]["victoire"] == 2 and body["niveaux"]["heures"] == 1 and len(body["niveaux"]) == 20
+    assert body["niveaux"]["victoire"] == 2 and body["niveaux"]["heures"] == 1 and len(body["niveaux"]) == 21
     assert siteapex.ui()["tro"] == {"total": 9, "role": "Rookie", "discord": "ok"}
     assert siteapex.send_trophies() == "pareil"  # rien de neuf : pas renvoyés
     _trophees_essai(monkeypatch, victoires=14)

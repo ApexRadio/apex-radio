@@ -78,7 +78,7 @@ async function chargerClassement() {
           {},
           l.moi ? `${l.pseudo} (${T("toi", "you")})` : l.pseudo,
           l.trophees
-            ? el("span", { class: "tro-badge", text: `🏆 ${l.trophees}`, title: T(`${l.trophees} trophées Apex sur 54`, `${l.trophees} Apex trophies out of 54`) })
+            ? el("span", { class: "tro-badge", text: `🏆 ${l.trophees}`, title: T(`${l.trophees} trophées Apex sur 57`, `${l.trophees} Apex trophies out of 57`) })
             : null,
         ),
         el("td", { class: "masquer-mobile", text: l.voiture }),

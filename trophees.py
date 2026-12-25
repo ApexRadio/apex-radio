@@ -51,6 +51,7 @@ TROPHIES = [
     ("relais", "🤝", (1, 5, 20)),
     ("bavard", "💬", (10, 100, 500)),
     ("multijeux", "🎮", (2, 3, 5)),
+    ("defi", "🗓️", (1, 2, 3)),  # défi de la semaine (site) : 1 = participé, 2 = podium, 3 = victoire
 ]
 MAX = sum(len(t[2]) for t in TROPHIES)  # 54
 ROLES = [(3, "Rookie"), (12, "Pilote"), (25, "Pilote confirmé"), (40, "Pro"), (MAX, "Légende")]
@@ -84,6 +85,7 @@ def _name(tid: str) -> str:
         "relais": L("Relayeur", "Stint driver"),
         "bavard": L("Bavard", "Chatterbox"),
         "multijeux": L("Multi-jeux", "Multi-game"),
+        "defi": L("Défi de la semaine", "Weekly challenge"),
     }[tid]
 
 
@@ -109,6 +111,7 @@ def _what(tid: str) -> str:
         "relais": L("Relais en équipe", "Team stints"),
         "bavard": L("Questions posées à l'ingé", "Questions asked to the engineer"),
         "multijeux": L("Jeux différents avec Apex", "Different games with Apex"),
+        "defi": L("Participer, finir sur le podium, gagner", "Take part, finish on the podium, win"),
     }[tid]
 
 
@@ -316,6 +319,7 @@ def _value(tid: str, st: dict) -> float:
         "relais": st["relais"],
         "bavard": st["questions"],
         "multijeux": st["jeux"],
+        "defi": st.get("defi", 0),
     }[tid]
 
 

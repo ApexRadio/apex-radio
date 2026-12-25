@@ -13,5 +13,7 @@
   // identifiant public de l'application Discord « Apex Radio » (la clé secrète, elle, est seulement dans Cloudflare)
   "vars": { "DISCORD_CLIENT_ID": "1585550828431999038" },
   "keep_vars": true,
+  // défi de la semaine : chaque lundi à 0 h 05 UTC (1 h 05 à Paris l'hiver), podium, nouveau défi, annonce Discord
+  "triggers": { "crons": ["5 0 * * 1"] },
   "observability": { "enabled": true }
 }

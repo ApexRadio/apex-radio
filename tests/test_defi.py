@@ -75,3 +75,13 @@ def test_defi_fini(d):
     d["fin"] = int(time.time() * 1000) - 1000
     assert defi.current() is None and defi.ui() is None
     assert not defi.on_lap(snap(), 120.0, None)
+
+
+def test_mur_des_soutiens(monkeypatch):
+    monkeypatch.setattr(
+        siteapex, "_call", lambda *a, **k: (200, {"ok": True, "soutiens": [{"nom": "Winnie"}, {"x": 1}, {"nom": "A" * 80}]})
+    )
+    siteapex._soutiens()
+    assert siteapex._state["soutiens"] == ["Winnie", "A" * 40]
+    assert siteapex.ui()["soutiens"] == ["Winnie", "A" * 40]
+    siteapex._state.pop("soutiens", None)

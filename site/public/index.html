@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script>
+<script type="module" src="/merci.js"></script>
 </head>
 <body>
 <header class="haut">
@@ -57,9 +58,15 @@
 
   <h2 data-en="Support Apex">Soutenir Apex</h2>
   <div class="bande">
-    <div class="carte"><h3>Patreon</h3><p data-en="Monthly support, with early access to new versions.">Un soutien chaque mois, avec l'accès anticipé aux nouvelles versions.</p><a class="bouton creux" href="https://www.patreon.com/lolotuner">Patreon</a></div>
+    <div class="carte"><h3>Patreon</h3><p data-en="Monthly support: Discord roles, your ideas handled first, test versions a little ahead.">Un soutien chaque mois : rôles Discord, tes idées traitées en priorité, les versions de test un peu en avance.</p><a class="bouton creux" href="https://www.patreon.com/lolotuner">Patreon</a></div>
     <div class="carte"><h3>Ko-fi</h3><p data-en="A one-off donation, as you like.">Un don ponctuel, comme tu veux.</p><a class="bouton creux" href="https://ko-fi.com/apexradio">Ko-fi</a></div>
   </div>
+  <div id="merci" hidden>
+    <h2 data-en="Thank you">Merci</h2>
+    <p class="intro" data-en="Apex Radio stays free thanks to them:">Apex Radio reste gratuit grâce à eux :</p>
+    <div id="merci-noms" class="pastilles"></div>
+  </div>
+  <p id="merci-admin" hidden><input id="merci-nom" maxlength="40" placeholder="Nom (avec son accord)"> <button id="merci-ajout" class="petit creux" type="button" data-en="Add to the thank-you wall">Ajouter au mur des soutiens</button> <span id="merci-msg"></span></p>
 </main>
 
 <footer>

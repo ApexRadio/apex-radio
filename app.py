@@ -758,6 +758,7 @@ def loop(state: State, demo: bool) -> None:
                 "radio": list(eng.radio),
                 "accent": state.radio.cfg.get("accent", "bleu"),
                 "daltonien": bool(state.radio.cfg.get("daltonien")),  # couleurs pour daltonien rouge-vert (25/12)
+                "usage": USAGE.get("v"),  # heures et courses avec Apex (carte « soutenir », 25/12)
                 "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
@@ -895,6 +896,21 @@ def make_demo_setups() -> Path:
             encoding="utf-8",
         )
     return d.parent
+
+
+USAGE: dict = {}  # {"v": {"heures", "courses"}} : lu sur les trophées toutes les 10 minutes, dans un fil à part
+
+
+def _usage_loop() -> None:
+    import trophees
+
+    while True:
+        try:
+            st = trophees.stats()
+            USAGE["v"] = {"heures": int(st["secondes"] // 3600), "courses": int(st["courses"])}
+        except Exception:
+            pass
+        time.sleep(600)
 
 
 def make_handler(state: State):
@@ -2540,6 +2556,7 @@ def main() -> None:
 
         _deb.END_HOOKS.append(_trophees_plus_tard)
         siteapex.start()
+        threading.Thread(target=_usage_loop, daemon=True, name="usage").start()
     url = f"http://localhost:{PORT}"
     print("=" * 56)
     print(

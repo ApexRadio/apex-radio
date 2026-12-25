@@ -111,6 +111,7 @@ def ui() -> dict:
         "sent": _state["sent"],
         "url": SITE,
         "defi": _defi_ui(),
+        "soutiens": _state.get("soutiens") or [],
     }
 
 
@@ -488,9 +489,17 @@ def _run(first_delay: float) -> None:
             sync()
             send_trophies()
             _defi()
+            _soutiens()
         except Exception as e:
             _state["error"] = e.__class__.__name__
         _wake.wait(1800)  # sinon toutes les 30 minutes (réseau revenu)
+
+
+def _soutiens() -> None:
+    """Mur des soutiens (25/12) : les noms affichés sur le site, montrés aussi dans ⚙️ Réglages → Soutenir Apex Radio."""
+    code, res = _call("GET", "/api/soutiens")
+    if code == 200 and isinstance(res.get("soutiens"), list):
+        _state["soutiens"] = [str(x.get("nom") or "")[:40] for x in res["soutiens"] if isinstance(x, dict) and x.get("nom")][:200]
 
 
 def _defi() -> None:

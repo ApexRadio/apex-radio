@@ -368,6 +368,16 @@
         <div class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px" data-en="Put your lap times on the leaderboard and share your setups, with your Discord account.">Mets tes chronos au classement et partage tes setups, avec ton compte Discord.</div>
         <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><button id="sitenewgo" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the website">Voir le site</a></div>
       </section>
+      <section class="card" id="southome" hidden>
+        <div class="row" style="align-items:center"><h2 style="margin:0">❤️ <span data-en="Apex Radio is free">Apex Radio est gratuit</span></h2><button id="soutx" title="Plus tard" data-en-title="Later" aria-label="Plus tard">✕</button></div>
+        <div id="souttxt" class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px"></div>
+        <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px">
+          <a class="pill" href="https://ko-fi.com/apexradio" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="☕ A coffee (Ko-fi)">☕ Un café (Ko-fi)</a>
+          <a class="pill" href="https://www.patreon.com/lolotuner" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="❤️ Every month (Patreon)">❤️ Chaque mois (Patreon)</a>
+          <button id="soutlater" class="pill" data-en="Later">Plus tard</button>
+          <button id="soutdone" class="pill" data-en="I already support Apex">Je soutiens déjà Apex</button>
+        </div>
+      </section>
       <section class="card" id="defihome" hidden>
         <div class="row" style="align-items:center"><h2 style="margin:0">🏁 <span data-en="Weekly challenge">Défi de la semaine</span></h2><button id="defix" title="Masquer" data-en-title="Hide" aria-label="Masquer">✕</button></div>
         <div id="defitxt" class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px"></div>
@@ -718,6 +728,7 @@
         <a class="pill" href="https://ko-fi.com/apexradio" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="☕ Buy me a coffee (Ko-fi)">☕ M'offrir un café (Ko-fi)</a>
         <a class="pill" href="https://www.patreon.com/lolotuner" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none">❤️ Patreon</a>
       </div>
+      <div id="merci" class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" hidden></div>
     </section>
   </div>
 </div>
@@ -1035,6 +1046,8 @@ function render(d) {
   renderSiteNew(d);
   window.lastD = d;
   renderDefi(d);
+  renderSoutien(d);
+  renderMerci(d);
   if (document.activeElement !== $("coaching")) $("coaching").checked = d.coaching !== false;
   if (document.activeElement !== $("coachrace")) $("coachrace").checked = d.coach_race !== false;
   if (d.pit && document.activeElement !== $("pitmode")) $("pitmode").value = d.pit.mode;
@@ -1833,6 +1846,26 @@ function renderSiteNew(d) {
   const site = d.site || {};
   $("sitenew").hidden = !site.url || !!site.linked || !!site.waiting || siteNewHidden() || !!(d.snap || {}).on_track || !$("onboard").hidden;
 }
+// ---- carte « Apex Radio est gratuit » (25/12, Laurent : trouver un moyen pour que les gens contribuent) :
+// après 10 h et 3 courses avec Apex, jamais en piste ; « Plus tard » : revient dans 30 jours ; « Je soutiens déjà » : 6 mois
+// mur des soutiens (site) : les noms, dans ⚙️ Réglages → Soutenir Apex Radio
+function renderMerci(d) {
+  const n = ((d.site || {}).soutiens) || [];
+  $("merci").hidden = !n.length;
+  if (n.length) $("merci").textContent = T(`Merci à ceux qui soutiennent Apex : ${n.join(", ")}.`, `Thanks to the people who support Apex: ${n.join(", ")}.`);
+}
+function soutOff() { try { return Number(localStorage.getItem("apex_soutien_jusqua") || 0); } catch (e) { return 0; } }
+function soutHide(days) { try { localStorage.setItem("apex_soutien_jusqua", String(Date.now() + days * 86400000)); } catch (e) {} $("southome").hidden = true; }
+function renderSoutien(d) {
+  const u = d.usage;
+  const show = !!u && u.heures >= 10 && u.courses >= 3 && Date.now() > soutOff() && !(d.snap || {}).on_track && $("onboard").hidden && $("sitenew").hidden;
+  $("southome").hidden = !show;
+  if (show) $("souttxt").textContent = T(`Apex t'accompagne depuis ${u.heures} h et ${u.courses} courses. Il reste gratuit grâce à ceux qui le soutiennent : si tu veux donner un coup de main, même un café, ça aide vraiment.`,
+    `Apex has been with you for ${u.heures} h and ${u.courses} races. It stays free thanks to the people who support it: if you'd like to help, even a coffee really makes a difference.`);
+}
+$("soutx").onclick = () => soutHide(30);
+$("soutlater").onclick = () => soutHide(30);
+$("soutdone").onclick = () => soutHide(180);
 // ---- carte « Défi de la semaine » (25/12, idée de Laurent) : jamais en piste ; fermée, elle revient au défi suivant
 function renderDefi(d) {
   const site = d.site || {}, df = site.defi;

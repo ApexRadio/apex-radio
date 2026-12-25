@@ -116,3 +116,20 @@ test("annonce Discord : podium et nouveau défi, FR + EN", () => {
   assert.match(t, /Nouveau défi \/ New challenge\*\* : Monza · LMP2/);
   assert.ok(t.length < 2000);
 });
+
+test("mur des soutiens : public en lecture, les modérateurs ajoutent et retirent", async () => {
+  const MODO = "666666666666666666";
+  const SES = "sessionsoutien1234567890abcdefgh";
+  env.ADMIN_IDS = MODO;
+  const t = Date.now();
+  await env.DB.prepare("INSERT INTO joueurs (id, pseudo, cree_le, vu_le) VALUES (?, 'Modo', ?, ?)").bind(MODO, t, t).run();
+  await env.DB.prepare("INSERT INTO sessions (hash, joueur, expire) VALUES (?, ?, ?)").bind(await empreinte(SES), MODO, t + 3600000).run();
+  const modo = { cookie: "session=" + SES, origin: SITE };
+  assert.equal((await appel("/api/admin/soutiens", { methode: "POST", corps: { nom: "Winnie" }, entetes: { origin: SITE } })).status, 403);
+  const r = await (await appel("/api/admin/soutiens", { methode: "POST", corps: { nom: "Winnie" }, entetes: modo })).json();
+  assert.deepEqual(r.soutiens.map((s) => s.nom), ["Winnie"]);
+  const pub = await (await appel("/api/soutiens")).json();
+  assert.deepEqual(pub.soutiens, [{ nom: "Winnie" }]); // pas d'identifiant pour le public
+  await appel("/api/admin/soutiens", { methode: "POST", corps: { effacer: r.soutiens[0].id }, entetes: modo });
+  assert.deepEqual((await (await appel("/api/soutiens")).json()).soutiens, []);
+});

@@ -1847,7 +1847,7 @@ function renderSiteNew(d) {
   $("sitenew").hidden = !site.url || !!site.linked || !!site.waiting || siteNewHidden() || !!(d.snap || {}).on_track || !$("onboard").hidden;
 }
 // ---- carte « Apex Radio est gratuit » (25/12, Laurent : trouver un moyen pour que les gens contribuent) :
-// après 10 h et 3 courses avec Apex, jamais en piste ; « Plus tard » : revient dans 30 jours ; « Je soutiens déjà » : 6 mois
+// après 10 h et 3 courses avec Apex, jamais en piste ; « Plus tard » : revient dans 30 jours ; « Je soutiens déjà » : 3 mois
 // mur des soutiens (site) : les noms, dans ⚙️ Réglages → Soutenir Apex Radio
 function renderMerci(d) {
   const n = ((d.site || {}).soutiens) || [];
@@ -1865,7 +1865,7 @@ function renderSoutien(d) {
 }
 $("soutx").onclick = () => soutHide(30);
 $("soutlater").onclick = () => soutHide(30);
-$("soutdone").onclick = () => soutHide(180);
+$("soutdone").onclick = () => soutHide(90);
 // ---- carte « Défi de la semaine » (25/12, idée de Laurent) : jamais en piste ; fermée, elle revient au défi suivant
 function renderDefi(d) {
   const site = d.site || {}, df = site.defi;

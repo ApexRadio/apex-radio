@@ -2,6 +2,10 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 25/12/2026 — voix retirées
+- Laurent : Marius, Javert et Stuart « horribles » : retirées du pack (b75e818, 15 voix). Installé (tuto39) ; leurs
+  fichiers rangés dans `_a_supprimer` (Programs et Local). Une voix retirée encore choisie : retour à la voix par défaut.
+
 ## 24/12/2026 (nuit) — mémoire des pilotes et démo (branche `nouveautes`, pas poussée)
 - Livrée Oreca v11 vue sur 2 photos de Laurent (15h15) : APEX//RADIO en grand sur le ponton et nez en dégradé, comme
   demandé. Pas de réponse à « je la finis pour la partager ? » : laissée telle quelle sur son PC.

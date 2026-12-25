@@ -84,12 +84,12 @@ def test_trophees_comptes_avec_les_debriefs(data):
     lv = {x["id"]: x["level"] for x in r["items"]}
     assert lv["contact"] == lv["tuto"] == lv["course1"] == 1
     assert lv["victoire"] == 1 and lv["remontada"] == 2 and lv["multijeux"] == 1 and lv["chrono"] == 1 and lv["rouleur"] == 0
-    assert r["max"] == 54 and r["total"] == sum(lv.values()) and r["vainqueur"] and not r["marathonien"]
+    assert r["max"] == 57 and r["total"] == sum(lv.values()) and r["vainqueur"] and not r["marathonien"]
     assert r["chiffres"] == {"trophees": r["total"], "heures": 0, "victoires": 1, "relais": 0, "depuis": "2026-11-01"}
 
 
 def test_roles_selon_le_nombre_de_trophees():
-    assert [n for n, _ in trophees.ROLES] == [3, 12, 25, 40, 54]
+    assert [n for n, _ in trophees.ROLES] == [3, 12, 25, 40, 57]
     st = dict.fromkeys(
         ["seances", "courses", "tours", "podiums", "victoires", "remontee", "arrets", "records", "circuits", "voitures", "jeux"], 0
     )
@@ -132,7 +132,7 @@ def test_course_propre_comptee_une_fois(data, monkeypatch):
 def test_page(data):
     _debrief(data, "2026-11-02_10h00_Fuji_course", "Fuji Speedway", "course", [_lap(101.0), _lap(98.0), _lap(99.0)], start=10, end=1)
     html = trophees.page()
-    assert "TROPHÉES" in html and "Remontada" in html and "/ 54" in html and "Rookie" in html
+    assert "TROPHÉES" in html and "Remontada" in html and "/ 57" in html and "Rookie" in html
 
 
 def test_meme_liste_que_le_site():
@@ -188,3 +188,12 @@ def test_damier_previent_une_fois(tmp_path, monkeypatch):
     r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
     r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
     assert appels == [1]
+
+
+def test_defi_de_la_semaine_garde_le_meilleur(data):
+    """25/12 : trophée « Défi de la semaine » (1 participé, 2 podium, 3 victoire), lu sur le site ; ne redescend jamais."""
+    trophees.set_best("defi", 2)
+    trophees.set_best("defi", 1)
+    assert trophees.stats()["defi"] == 2
+    d = {t["id"]: t for t in trophees.compute()["items"]}
+    assert d["defi"]["level"] == 2

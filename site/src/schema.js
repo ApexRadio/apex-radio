@@ -79,4 +79,26 @@ export const SCHEMA = [
     envoye TEXT,
     cree_le INTEGER NOT NULL
   )`,
+  // défi de la semaine (25/12) : un circuit + une catégorie de LMU tirés au sort chaque lundi (0 h UTC)
+  `CREATE TABLE IF NOT EXISTS defis (
+    semaine TEXT PRIMARY KEY,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    groupe TEXT NOT NULL,
+    debut INTEGER NOT NULL,
+    fin INTEGER NOT NULL,
+    resultat TEXT,
+    annonce INTEGER NOT NULL DEFAULT 0
+  )`,
+  // meilleur tour de chaque joueur pendant la semaine du défi
+  `CREATE TABLE IF NOT EXISTS defi_tours (
+    semaine TEXT NOT NULL,
+    joueur TEXT NOT NULL,
+    voiture TEXT NOT NULL,
+    temps_ms INTEGER NOT NULL,
+    secteurs TEXT,
+    quand INTEGER NOT NULL,
+    PRIMARY KEY (semaine, joueur)
+  )`,
+  `CREATE INDEX IF NOT EXISTS defi_classement ON defi_tours(semaine, temps_ms)`,
 ];

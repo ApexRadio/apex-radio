@@ -1,4 +1,4 @@
-// Les 20 trophées d'Apex Radio, comme dans trophees.py (Apex) : identifiant, icône, seuils, nom et ce qu'il faut faire (FR / EN).
+// Les 21 trophées d'Apex Radio, comme dans trophees.py (Apex) : identifiant, icône, seuils, nom et ce qu'il faut faire (FR / EN).
 // Sert au Worker (vérifier ce qu'Apex envoie) et aux pages du site (afficher). tests/test_trophees.py (Apex) vérifie que
 // les deux listes restent pareilles. Un seuil : trophée simple (compte pour 1) ; trois : bronze / argent / or (comptent pour 3).
 export const TROPHEES = [
@@ -22,9 +22,10 @@ export const TROPHEES = [
   { id: "relais", icone: "🤝", seuils: [1, 5, 20], nom: ["Relayeur", "Stint driver"], quoi: ["Relais en équipe", "Team stints"] },
   { id: "bavard", icone: "💬", seuils: [10, 100, 500], nom: ["Bavard", "Chatterbox"], quoi: ["Questions posées à l'ingé", "Questions asked to the engineer"] },
   { id: "multijeux", icone: "🎮", seuils: [2, 3, 5], nom: ["Multi-jeux", "Multi-game"], quoi: ["Jeux différents avec Apex", "Different games with Apex"] },
+  { id: "defi", icone: "🗓️", seuils: [1, 2, 3], nom: ["Défi de la semaine", "Weekly challenge"], quoi: ["Participer, finir sur le podium, gagner", "Take part, finish on the podium, win"] },
 ];
 
-export const MAX = TROPHEES.reduce((n, t) => n + t.seuils.length, 0); // 54
+export const MAX = TROPHEES.reduce((n, t) => n + t.seuils.length, 0); // 57
 
 // Rôles Discord selon le nombre de trophées (palier 1 à 5) ; rôles à part : Vainqueur (1 victoire), Marathonien (100 h).
 export const PALIERS = [
@@ -32,7 +33,7 @@ export const PALIERS = [
   { n: 12, nom: "Pilote" },
   { n: 25, nom: "Pilote confirmé" },
   { n: 40, nom: "Pro" },
-  { n: 54, nom: "Légende" },
+  { n: 57, nom: "Légende" },
 ];
 
 /** Palier atteint avec ce nombre de trophées : 0 (pas encore de rôle) à 5 (Légende). */

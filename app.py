@@ -2528,6 +2528,9 @@ def main() -> None:
         import siteapex
 
         laptimes.RECORD_HOOKS.append(siteapex.kick)
+        import defi
+
+        laptimes.LAP_HOOKS.append(defi.on_lap)  # défi de la semaine (meilleur tour de la semaine sur le circuit tiré)
         import debrief as _deb
 
         def _trophees_plus_tard() -> None:  # au damier : une minute plus tard, le dernier tour est dans le débrief

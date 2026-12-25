@@ -1,5 +1,6 @@
 """
-Trophées Apex : 20 trophées (bronze / argent / or), choisis par Laurent le 24/12 (doc « Trophées Apex et rôles Discord »).
+Trophées Apex : 21 trophées (bronze / argent / or), choisis par Laurent le 24/12 (doc « Trophées Apex et rôles Discord ») ;
+le 21e, « Défi de la semaine », ajouté le 25/12 (résultats lus sur le site).
 
 Ils sont calculés avec ce qu'Apex garde déjà sur ce PC, passé compris :
 - débriefs (Documents\\Apex Radio\\debriefs) : séances, courses, tours, heures, circuits, voitures, podiums, victoires,
@@ -52,8 +53,9 @@ TROPHIES = [
     ("relais", "🤝", (1, 5, 20)),
     ("bavard", "💬", (10, 100, 500)),
     ("multijeux", "🎮", (2, 3, 5)),
+    ("defi", "🗓️", (1, 2, 3)),  # défi de la semaine (site) : 1 = participé, 2 = podium, 3 = victoire
 ]
-MAX = sum(len(t[2]) for t in TROPHIES)  # 54
+MAX = sum(len(t[2]) for t in TROPHIES)  # 57
 ROLES = [(3, "Rookie"), (12, "Pilote"), (25, "Pilote confirmé"), (40, "Pro"), (MAX, "Légende")]
 SUFFIXES = (" (AC EVO)", " (AMS2)", " (R3E)", " (ACC)", " (rF2)", " (AC1)", " (iRacing)")
 
@@ -85,6 +87,7 @@ def _name(tid: str) -> str:
         "relais": L("Relayeur", "Stint driver"),
         "bavard": L("Bavard", "Chatterbox"),
         "multijeux": L("Multi-jeux", "Multi-game"),
+        "defi": L("Défi de la semaine", "Weekly challenge"),
     }[tid]
 
 
@@ -110,6 +113,7 @@ def _what(tid: str) -> str:
         "relais": L("Relais en équipe", "Team stints"),
         "bavard": L("Questions posées à l'ingé", "Questions asked to the engineer"),
         "multijeux": L("Jeux différents avec Apex", "Different games with Apex"),
+        "defi": L("Participer, finir sur le podium, gagner", "Take part, finish on the podium, win"),
     }[tid]
 
 
@@ -127,6 +131,24 @@ def count(key: str, n: int = 1) -> None:
     with _lock:
         d = _counters()
         d[key] = int(d.get(key) or 0) + n
+        d.setdefault("depuis", time.strftime("%Y-%m-%d"))
+        try:
+            COUNTERS.parent.mkdir(parents=True, exist_ok=True)
+            tmp = COUNTERS.with_name(COUNTERS.name + ".tmp")
+            tmp.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            tmp.replace(COUNTERS)
+        except OSError:
+            pass
+        _cache["sig"] = None
+
+
+def set_best(key: str, v: int) -> None:
+    """Garde le meilleur niveau atteint (défi de la semaine : 1 participé, 2 podium, 3 victoire) ; ne redescend jamais."""
+    with _lock:
+        d = _counters()
+        if int(d.get(key) or 0) >= v:
+            return
+        d[key] = int(v)
         d.setdefault("depuis", time.strftime("%Y-%m-%d"))
         try:
             COUNTERS.parent.mkdir(parents=True, exist_ok=True)
@@ -291,6 +313,7 @@ def _stats() -> dict:
     except Exception:
         st["tuto"] = 0
     st["questions"], st["propres"], st["relais"] = (int(c.get(k) or 0) for k in ("questions", "propres", "relais"))
+    st["defi"] = int(c.get("defi") or 0)  # meilleur résultat au défi de la semaine (siteapex.defi_results)
     if sig is not None:
         _cache.update(sig=sig, stats=dict(st))
     return st
@@ -318,11 +341,12 @@ def _value(tid: str, st: dict) -> float:
         "relais": st["relais"],
         "bavard": st["questions"],
         "multijeux": st["jeux"],
+        "defi": st.get("defi", 0),
     }[tid]
 
 
 def compute(st: dict | None = None) -> dict:
-    """Tous les trophées : niveau atteint (0 à 3, ou 0 / 1), valeur, prochain seuil ; total sur 54, rôles Discord."""
+    """Tous les trophées : niveau atteint (0 à 3, ou 0 / 1), valeur, prochain seuil ; total sur 57, rôles Discord."""
     st = stats() if st is None else st
     items, total = [], 0
     for tid, icon, levels in TROPHIES:
@@ -371,7 +395,7 @@ def save_image(data_url: str):
 
 
 def _share_data(r: dict) -> dict:
-    """Ce que la page dessine sur l'image : total, rôle, médailles, les 20 trophées."""
+    """Ce que la page dessine sur l'image : total, rôle, médailles, les 21 trophées."""
     import phrases
 
     name = phrases.DRIVER
@@ -450,9 +474,10 @@ async function draw() {
   g.fillText(`🥇 ${m.or}    🥈 ${m.argent}    🥉 ${m.bronze}    ✅ ${m.seuls}`, 64, 492);
   if (D.extra.length) { g.font = "600 21px Inter, sans-serif"; g.fillStyle = "#FFD23F"; g.fillText(D.extra.join("   ·   "), 64, 544); }
   g.font = "600 16px Inter, sans-serif"; g.fillStyle = "#6F7B8E"; g.fillText("apex-radio.lolotuner.workers.dev  ·  " + D.date, 64, 600);
-  const x0 = 612, y0 = 150, cs = 100, gap = 12;
+  // 20 trophées : 5 par ligne ; plus (défi de la semaine, 25/12) : 6 par ligne, un peu plus petits
+  const big = D.items.length <= 20, nc = big ? 5 : 6, x0 = 612, y0 = 150, cs = big ? 100 : 88, gap = big ? 12 : 8;
   D.items.forEach((it, i) => {
-    const x = x0 + (i % 5) * (cs + gap), y = y0 + Math.floor(i / 5) * (cs + gap), got = it.level > 0;
+    const x = x0 + (i % nc) * (cs + gap), y = y0 + Math.floor(i / nc) * (cs + gap), got = it.level > 0;
     g.fillStyle = got ? "rgba(255,210,63,.07)" : "#0B0F16"; g.beginPath(); g.roundRect(x, y, cs, cs, 16); g.fill();
     g.strokeStyle = got ? "rgba(255,210,63,.65)" : "#1A2330"; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, cs, cs, 16); g.stroke();
     // (une émoji en couleur prend l'opacité du pinceau : pinceau opaque, puis un voile sur les trophées pas encore obtenus)

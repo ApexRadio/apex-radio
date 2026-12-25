@@ -368,6 +368,11 @@
         <div class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px" data-en="Put your lap times on the leaderboard and share your setups, with your Discord account.">Mets tes chronos au classement et partage tes setups, avec ton compte Discord.</div>
         <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><button id="sitenewgo" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the website">Voir le site</a></div>
       </section>
+      <section class="card" id="defihome" hidden>
+        <div class="row" style="align-items:center"><h2 style="margin:0">🏁 <span data-en="Weekly challenge">Défi de la semaine</span></h2><button id="defix" title="Masquer" data-en-title="Hide" aria-label="Masquer">✕</button></div>
+        <div id="defitxt" class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px"></div>
+        <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><a class="pill" href="https://apex-radio.lolotuner.workers.dev/defi" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the standings">Voir le classement</a></div>
+      </section>
       <section class="card" id="callcard">
         <h2 data-en="Call">Consigne</h2>
         <div id="calltitle">EN ATTENTE</div>
@@ -963,7 +968,7 @@ function render(d) {
   if (document.activeElement !== $("sitetroph")) $("sitetroph").checked = !!site.trophies;
   if (!(window.siteMsgUntil > Date.now())) $("sitemsg").textContent = site.error ? siteError(site.error)
     : [site.sent ? T(`Chronos envoyés au classement : ${site.sent}.`, `Lap times sent to the leaderboard: ${site.sent}.`) : "",
-       site.trophies && site.tro ? T(`Trophées sur le site : ${site.tro.total} / 54${site.tro.role ? " (" + site.tro.role + ")" : ""}.`, `Trophies on the website: ${site.tro.total} / 54${site.tro.role ? " (" + site.tro.role + ")" : ""}.`) : ""].filter(Boolean).join(" ");
+       site.trophies && site.tro ? T(`Trophées sur le site : ${site.tro.total} / 57${site.tro.role ? " (" + site.tro.role + ")" : ""}.`, `Trophies on the website: ${site.tro.total} / 57${site.tro.role ? " (" + site.tro.role + ")" : ""}.`) : ""].filter(Boolean).join(" ");
   $("hook").placeholder = d.share && d.share.webhook ? T("✓ Webhook enregistré (colle un autre lien pour le changer)", "✓ Webhook saved (paste another link to change it)") : "https://discord.com/api/webhooks/…";
   const up = d.update || {};
   if (up.version) $("vernow").textContent = up.version;
@@ -1028,6 +1033,8 @@ function render(d) {
   renderShortcuts(t);
   renderOnboard(d);
   renderSiteNew(d);
+  window.lastD = d;
+  renderDefi(d);
   if (document.activeElement !== $("coaching")) $("coaching").checked = d.coaching !== false;
   if (document.activeElement !== $("coachrace")) $("coachrace").checked = d.coach_race !== false;
   if (d.pit && document.activeElement !== $("pitmode")) $("pitmode").value = d.pit.mode;
@@ -1826,6 +1833,24 @@ function renderSiteNew(d) {
   const site = d.site || {};
   $("sitenew").hidden = !site.url || !!site.linked || !!site.waiting || siteNewHidden() || !!(d.snap || {}).on_track || !$("onboard").hidden;
 }
+// ---- carte « Défi de la semaine » (25/12, idée de Laurent) : jamais en piste ; fermée, elle revient au défi suivant
+function renderDefi(d) {
+  const site = d.site || {}, df = site.defi;
+  let off = "";
+  try { off = localStorage.getItem("apex_defi_x") || ""; } catch (e) {}
+  $("defihome").hidden = !df || off === String(df.fin) || !!(d.snap || {}).on_track || !$("onboard").hidden;
+  if (!df) return;
+  const fin = new Date(df.fin).toLocaleString(T("fr-FR", "en-GB"), { weekday: "long", hour: "2-digit", minute: "2-digit" });
+  const lap = df.meilleur ? fmtLap(df.meilleur / 1000) : "";
+  let mine = "";
+  if (df.meilleur && df.rang && df.pilotes) mine = T(`Ton meilleur : ${lap}, ${df.rang}e sur ${df.pilotes}.`, `Your best: ${lap}, P${df.rang} of ${df.pilotes}.`);
+  else if (df.meilleur) mine = T(`Ton meilleur : ${lap}.`, `Your best: ${lap}.`);
+  const how = !site.linked ? T("Pour participer : ⚙️ Réglages → Site Apex Radio, relie ton compte et coche « Envoyer mes records perso ».", "To take part: ⚙️ Settings → Apex Radio website, link your account and tick « Send my personal bests ».")
+    : !site.laps ? T("Pour participer : coche « Envoyer mes records perso » (⚙️ Réglages → Site Apex Radio).", "To take part: tick « Send my personal bests » (⚙️ Settings → Apex Radio website).")
+    : df.meilleur ? "" : T("Roule-y avec Apex : ton meilleur tour valide sur le sec compte tout seul.", "Drive there with Apex: your best valid dry lap counts by itself.");
+  $("defitxt").textContent = T(`${df.circuit} · ${df.groupe} (Le Mans Ultimate), jusqu'à ${fin}.`, `${df.circuit} · ${df.groupe} (Le Mans Ultimate), until ${fin}.`) + " " + [mine, how].filter(Boolean).join(" ");
+}
+$("defix").onclick = () => { const df = (window.lastD && (window.lastD.site || {}).defi) || null; try { if (df) localStorage.setItem("apex_defi_x", String(df.fin)); } catch (e) {} $("defihome").hidden = true; };
 $("sitenewx").onclick = () => { try { localStorage.setItem("apex_site_new", "hidden"); } catch (e) {} $("sitenew").hidden = true; };
 $("sitenewgo").onclick = () => {
   $("setopen").click();

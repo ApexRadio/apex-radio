@@ -4,7 +4,7 @@
 
 ## 🆕 1.5.9
 🇫🇷
-- **Pack de voix** 🎙️ : 18 voix françaises de plus pour l'ingé (léger accent anglais), chacune avec sa fiche et son portrait. ⚙️ Réglages → Voix de l'ingénieur.
+- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé (léger accent anglais), chacune avec sa fiche et son portrait. ⚙️ Réglages → Voix de l'ingénieur.
 - **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité : en course, la radio reste à l'essentiel.
 - **Stratégie des rivaux** 🧠 : demande « quand s'arrête la voiture devant ? » ou « où je ressors si je rentre maintenant ? ». Apex suit les arrêts des autres, estime le prochain, te dit ta place à la sortie, le trafic, et si tu peux tenter l'undercut.
 - **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus, et l'ingé te les rappelle au briefing de la course suivante.
@@ -17,7 +17,7 @@
 - **Et aussi** : intonation plus naturelle, les 8 jeux sur l'écran d'attente, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
 
 🇬🇧
-- **Voice pack** 🎙️: 18 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
+- **Voice pack** 🎙️: 15 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
 - **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how the engineer talks, never how much: in the race, the radio sticks to what matters.
 - **Rivals' strategy** 🧠: ask "when will the car ahead pit?" or "where do I rejoin if I pit now?". Apex follows the others' stops, estimates the next one, tells you your place when you rejoin, the traffic, and whether you can try the undercut.
 - **Costly corners** 📉: the debrief shows the 3 corners where you lose the most, and the engineer reminds you at the briefing of your next race.

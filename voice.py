@@ -66,13 +66,11 @@ VOICES = {
             ("vera", "Vera", True),  # VCTK p229
             ("caro_davy", "Caro", True),  # voice-zero, CC0
             ("george", "George", False),  # VCTK p315
-            ("marius", "Marius", False),  # voice-donations/Selfie.wav, CC0
-            ("javert", "Javert", False),  # voice-donations/Butter.wav, CC0
             ("charles", "Charles", False),  # VCTK p254
             ("michael_fr", "Michael", False),  # VCTK p360 (id « michael » déjà pris par la voix anglaise Kokoro)
             ("bill_boerst", "Bill", False),  # voice-zero, CC0
             ("peter_yearsley", "Peter", False),  # voice-zero, CC0
-            ("stuart_bell", "Stuart", False),  # voice-zero, CC0
+            # Marius, Javert et Stuart retirées le 25/12 : « horribles » d'après Laurent
         )
     },
     "lj": ("en", "en_US-ljspeech-high", "en/en_US/ljspeech/high/", 0, "LJ", True, 114),  # domaine public (LJ Speech)

@@ -33,7 +33,7 @@ jobs:
           import pocket
           repo, rev = "kyutai/pocket-tts-without-voice-cloning", "a7056f505a4a8ca72d8b5fb1440071d6f1a35739"
           voix = ["alba", "anna", "azelma", "eponine", "eve", "fantine", "jane", "mary", "vera", "caro_davy",
-                  "george", "marius", "javert", "charles", "michael", "bill_boerst", "peter_yearsley", "stuart_bell"]
+                  "george", "charles", "michael", "bill_boerst", "peter_yearsley"]
           for v in voix:
               src = hf_hub_download(repo, f"languages/french/embeddings/{v}.safetensors", revision=rev)
               pocket.voice_from_safetensors(src, f"pack/{v}.npz")

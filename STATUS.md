@@ -17,7 +17,17 @@
     Sans eux : rien n'est posté, pas de rôle (le reste marche).
   - Apex : `defi.py` (tours valides sur le sec via `laptimes.LAP_HOOKS`, envoyés avec la case des records), carte à l'accueil,
     trophée `defi` (21 trophées, 57 niveaux ; **Légende passe de 54 à 57**).
-- Tout est dans le paquet tuto40 (à installer quand Apex est fermé).
+- Tout est dans le paquet tuto40 (installé chez Laurent le 25/12, md5 ok).
+- Site poussé sur `main` avec l'accord de Laurent : défi (192f07a, seulement la partie site + l'entrée « defi » de trophees.py ;
+  le partage .carsetup d'AC EVO n'est PAS parti) et mur des soutiens (4107959). `DISCORD_WEBHOOK_DEFI` mis par Laurent
+  (Runtime, Production). Premier défi tiré : Daytona Road Course · LMP2_ELMS (pas encore annoncé : on attend la 1.5.9).
+- Soutenir Apex (ed4b04e, c9a8422) : carte à l'accueil après 10 h et 3 courses (Plus tard 30 j, « Je soutiens déjà » 3 mois,
+  pas de vérification : choix de Laurent), mur des soutiens (noms ajoutés à la main sur l'accueil du site, modérateurs).
+  Objectif Ko-fi « Signature officielle d'Apex Radio » 80 € posté par Laurent (certificat Certum Open Source, nom réel visible,
+  version carte = signature à la main à chaque version, version cloud à chiffrer).
+- Patreon : on garde l'accès anticipé actuel (pré-version GitHub annoncée dans #accès-anticipé), présenté comme un soutien.
+- À faire : rôle « Champion de la semaine » (bot : Gérer les rôles, DISCORD_GUILD_ID, DISCORD_ROLE_CHAMPION), textes des
+  notes 1.5.9 à faire valider, puis 1.5.9-test. `nouveautes` et `main` ont chacun les commits du site : vérifier à la fusion.
 
 ## 25/12/2026 — voix retirées
 - Laurent : Marius, Javert et Stuart « horribles » : retirées du pack (b75e818, 15 voix). Installé (tuto39) ; leurs

@@ -23,7 +23,7 @@ from i18n import L
 
 # numéro (« Application ID ») de l'application Discord « Apex Radio », créée par Laurent sur
 # https://discord.com/developers/applications : public, ce n'est pas un secret. Vide : le statut reste coupé.
-APP_ID = ""
+APP_ID = "1585550828431999038"  # application Discord « Apex Radio » de Laurent (la même que la connexion au site)
 SITE = "https://apex-radio.lolotuner.workers.dev"
 INVITE = "https://discord.gg/ZHg4qXd26g"
 IMAGE = ""  # image du statut : nom d'une image envoyée dans l'application Discord (Rich Presence → Art Assets), sinon l'icône de l'appli

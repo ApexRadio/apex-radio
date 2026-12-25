@@ -225,7 +225,7 @@ class Clips:
         self.q: queue.Queue = queue.Queue()
         self.obs: Obs | None = None
         self.status = ""  # pour les réglages
-        self.last_save = 0.0
+        self.last_save = -GAP  # le 1er clip passe même juste après le démarrage du PC (horloge « monotonic » proche de 0)
         self.track, self.lap = "", 0
         self.session_key = None
         self.thread = None

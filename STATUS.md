@@ -2,6 +2,23 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 25/12/2026 (après-midi) — défi de la semaine, daltonien, overlays (branche `nouveautes`, pas poussée)
+- Overlay carte : recharge le tracé quand le circuit change (6cf24d2). Overlays cachés quand la voiture est arrêtée dans son
+  box (`overlays.driving`, `mInGarageStall` de LMU, f676562) : **pas vu dans le vrai jeu**.
+- Statut Discord : `APP_ID` = 1585550828431999038 (application « Apex Radio » de Laurent, la même que le site). Logo de
+  l'application à mettre par Laurent (fichier « Logo Apex Radio 1024.png » dans ses Téléchargements). **Pas essayé avec Discord.**
+- Clips OBS : le 1er clip était refusé juste après le démarrage du PC (`last_save = -GAP`).
+- Mode daltonien rouge-vert (89147ae) : case ⚙️ Langue et apparence, config `daltonien` ; pages (`html.dalto`) et overlays (`K()`).
+- **Défi de la semaine** (4c69dd5, choix de Laurent : tirage auto, meilleur tour, annonce + trophée + rôle) :
+  - site : tables `defis` / `defi_tours`, tirage chaque lundi 0 h UTC parmi les circuits + catégories LMU qui ont des chronos
+    (pas les 4 derniers circuits), page `/defi`, cron `5 0 * * 1` (podium, annonce, rôle). **Demande un push sur `main`.**
+  - réglages Cloudflare à faire par Laurent : `DISCORD_WEBHOOK_DEFI` (secret, webhook de #annonces-news), `DISCORD_GUILD_ID`,
+    `DISCORD_ROLE_CHAMPION` (rôle « Champion de la semaine », sous le rôle du bot) et le droit « Gérer les rôles » au bot.
+    Sans eux : rien n'est posté, pas de rôle (le reste marche).
+  - Apex : `defi.py` (tours valides sur le sec via `laptimes.LAP_HOOKS`, envoyés avec la case des records), carte à l'accueil,
+    trophée `defi` (21 trophées, 57 niveaux ; **Légende passe de 54 à 57**).
+- Tout est dans le paquet tuto40 (à installer quand Apex est fermé).
+
 ## 25/12/2026 — voix retirées
 - Laurent : Marius, Javert et Stuart « horribles » : retirées du pack (b75e818, 15 voix). Installé (tuto39) ; leurs
   fichiers rangés dans `_a_supprimer` (Programs et Local). Une voix retirée encore choisie : retour à la voix par défaut.

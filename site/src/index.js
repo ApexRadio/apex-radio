@@ -1062,6 +1062,35 @@ async function tournerDefisAdmin(req, env) {
   return json({ ok: true, ...(await tournerDefis(env)) });
 }
 
+// ------------------------------------------------------------------ mur des soutiens (25/12)
+// Les modérateurs ajoutent à la main le nom choisi par la personne qui soutient Apex (Ko-fi, Patreon), avec son accord.
+async function listeSoutiens(env) {
+  const r = await env.DB.prepare("SELECT id, nom FROM soutiens ORDER BY ajoute, id LIMIT 500").all();
+  return r.results;
+}
+
+async function voirSoutiens(req, env) {
+  const j = await joueurSession(req, env);
+  const admin = estAdmin(env, j);
+  const l = await listeSoutiens(env);
+  return json({ ok: true, soutiens: l.map((x) => (admin ? x : { nom: x.nom })), admin });
+}
+
+async function changerSoutiens(req, env) {
+  if (!memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
+  const j = await joueurSession(req, env);
+  if (!estAdmin(env, j)) return erreur(403, "admin", "Réservé aux modérateurs");
+  const d = await lireJson(req, 1024);
+  if (!d) return erreur(400, "donnees", "Demande illisible");
+  if (Number.isInteger(d.effacer)) await env.DB.prepare("DELETE FROM soutiens WHERE id = ?").bind(d.effacer).run();
+  else {
+    const nom = texte(d.nom, 40, 2);
+    if (!nom) return erreur(400, "nom", "Nom de 2 à 40 caractères");
+    await env.DB.prepare("INSERT INTO soutiens (nom, ajoute) VALUES (?, ?)").bind(nom, Date.now()).run();
+  }
+  return json({ ok: true, soutiens: await listeSoutiens(env) });
+}
+
 // ------------------------------------------------------------------ aiguillage
 async function aiguiller(req, env, url) {
   const p = url.pathname;
@@ -1085,6 +1114,8 @@ async function aiguiller(req, env, url) {
   if (p === "/api/apex/delier" && m === "POST") return apexDelier(req, env);
   if (p === "/api/apex/trophees" && m === "POST") return recevoirTrophees(req, env);
   if (p === "/api/apex/trophees/effacer" && m === "POST") return effacerTrophees(req, env);
+  if (p === "/api/soutiens" && m === "GET") return voirSoutiens(req, env);
+  if (p === "/api/admin/soutiens" && m === "POST") return changerSoutiens(req, env);
   if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
   if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);
   if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);

@@ -153,3 +153,6 @@ footer a { color: var(--muted); }
   td, th { padding: 9px 10px; }
   .masquer-mobile { display: none; }
 }
+/* mur des soutiens (accueil) */
+.pastille { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); font-size: 14px; }
+.pastille button { padding: 0 6px; font-size: 12px; }

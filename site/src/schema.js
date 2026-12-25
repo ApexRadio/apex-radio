@@ -101,4 +101,10 @@ export const SCHEMA = [
     PRIMARY KEY (semaine, joueur)
   )`,
   `CREATE INDEX IF NOT EXISTS defi_classement ON defi_tours(semaine, temps_ms)`,
+  // mur des soutiens (25/12) : noms ajoutés à la main par un modérateur (avec l'accord de la personne), affichés sur le site et dans Apex
+  `CREATE TABLE IF NOT EXISTS soutiens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    ajoute INTEGER NOT NULL
+  )`,
 ];

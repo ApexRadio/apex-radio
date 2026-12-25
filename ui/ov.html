@@ -72,6 +72,7 @@
   #ibars .ib { position: relative; flex: 1; border: 1px solid rgba(220,235,245,.28); border-radius: 3px; background: rgba(8,18,30,.42); overflow: hidden; }
   #ibars .ib i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
   #ibt { background: #4ade80; } #ibb { background: #fb7185; }
+  .dalto #ibt, .dalto #pt { background: #38bdf8 !important; } .dalto #ibb, .dalto #pb { background: #ff8c1a !important; } .dalto #pneus .t.hurt svg rect:last-child { stroke: #ff8c1a; }
   #isteer { grid-column: 1 / -1; position: relative; height: 6px; border-radius: 3px; background: rgba(150,170,185,.24); }
   #isteer::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: rgba(255,255,255,.5); }
   #isi { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; left: 50%; border-radius: 3px; background: #f4f8fb; box-shadow: 0 0 5px #22d3ee; }
@@ -182,7 +183,11 @@ const Q = new URLSearchParams(location.search), B = Q.get("b") || "delta";
 // VR (OpenKneeboard, onglet « Web Dashboard ») : taille fixe, 2× plus de pixels pour un texte net dans le casque.
 // OBS (source « Navigateur ») : taille fixe ×1 (ou &z=), fond transparent ; le bloc s'affiche même s'il n'est pas coché.
 const VR = Q.get("vr") ? Number(Q.get("z")) || 2 : Q.get("obs") ? Number(Q.get("z")) || 1 : 0;
-const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ade80", rouge: "#ef4444", jaune: "#facc15" };
+// mode daltonien (rouge-vert, 25/12) : le vert devient bleu ciel, le rouge orange, l'ambre jaune
+let DALTO = false;
+const DALTO_MAP = { "#33cc66": "#38bdf8", "#4ade80": "#38bdf8", "#ff5544": "#ff8c1a", "#ef4444": "#ff8c1a", "#fb7185": "#ff8c1a", "#f59e0b": "#f0e442" };
+const K = c => (DALTO && DALTO_MAP[c]) || c;
+const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: K("#4ade80"), rouge: K("#ef4444"), jaune: "#facc15" };
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
 const fmt = t => { if (t == null || t <= 0) return "—"; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(3).padStart(6, "0")}`; };
@@ -219,6 +224,7 @@ async function tick() {
     const sc = VR || (d.scales && d.scales[B]) || d.scale || 1;
     if (sc !== scale) { scale = sc; document.body.style.zoom = scale; lastH = 0; }
     document.body.classList.toggle("moving", !!d.moving);
+    if (!!d.dalto !== DALTO) { DALTO = !!d.dalto; document.body.classList.toggle("dalto", DALTO); mapLine = ""; mapYel = null; }
     moving = !!d.moving && !VR; $("zoomui").hidden = !moving;
     const en = d.lang !== "fr";
     if (B === "delta") {
@@ -227,7 +233,7 @@ async function tick() {
       $("dl").textContent = d.delta_ref === "record" ? "REC" : (en ? "DELTA" : "DELTA");
       $("dl").title = d.delta_ref === "record" ? (en ? "vs your record" : "par rapport à ton record") : (en ? "vs session best" : "par rapport au meilleur de la séance");
       $("dv").textContent = v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "-" : "±"}${Math.abs(v).toFixed(3)}`;
-      const col = v == null ? "#f0f0f0" : v < 0 ? "#33cc66" : v > 0 ? "#ff5544" : "#f0f0f0";
+      const col = v == null ? "#f0f0f0" : v < 0 ? K("#33cc66") : v > 0 ? K("#ff5544") : "#f0f0f0";
       $("dv").style.color = col;
       const w = v == null ? 0 : Math.min(150, Math.abs(v) / 2 * 150);   // ±2 s = barre pleine
       $("bi").style.cssText = `background:${col};width:${w}px;left:${v < 0 ? 151 : 150 - w}px`;
@@ -239,7 +245,7 @@ async function tick() {
       $("lapn").textContent = !lf || !lf.lap ? "—" : lf.of ? `${lf.lap} / ${lf.of}` : lf.est ? `${lf.lap} / ~${lf.est}` : `${lf.lap}`;
     } else if (B === "relatif") {
       $("rh").textContent = en ? "RELATIVE" : "RELATIF";
-      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const clsCol = c => /hyper/i.test(c) ? K("#ef4444") : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? K("#f59e0b") : "#9a9a9a";
       const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
       $("rows").innerHTML = (d.rel || []).map(r => {
         const nameCol = r.me ? "#ffffff" : r.lap > 0 ? "#ff8a80" : r.lap < 0 ? "#82b1ff" : "#f0f0f0";
@@ -254,10 +260,10 @@ async function tick() {
       $("fv").textContent = ve ? `${f.energy} %` : (f.fuel != null ? `${f.fuel.toFixed(1)} L` : "—");
       const pct = ve ? f.energy : f.pct;
       const low = f.range != null && f.range < 2;
-      $("fbi").style.cssText = `width:${Math.max(0, Math.min(100, pct || 0))}%;background:${low ? "#ff5544" : (ACC[d.accent] || "#22d3ee")}`;
+      $("fbi").style.cssText = `width:${Math.max(0, Math.min(100, pct || 0))}%;background:${low ? K("#ff5544") : (ACC[d.accent] || "#22d3ee")}`;
       $("fpl").textContent = ve && f.epl ? `${(f.epl * 100).toFixed(1)} %` : f.fpl != null ? `${f.fpl.toFixed(2)} L` : "—";
       $("frg").textContent = f.range != null ? f.range.toFixed(1) : "—";
-      $("frg").style.color = low ? "#ff5544" : "";
+      $("frg").style.color = low ? K("#ff5544") : "";
       $("fbox").textContent = f.stops === 0 ? (en ? "none" : "aucun") : f.box != null ? (en ? `lap ${f.box}` : `tour ${f.box}`) : "—";
       $("fbox").style.color = f.stops ? "#ffd60a" : "";
     } else if (B === "compteur") {
@@ -267,9 +273,9 @@ async function tick() {
       const frac = c.rpm && c.rpm_max ? c.rpm / c.rpm_max : 0;
       const n = Math.max(0, Math.min(12, Math.round((frac - 0.6) / 0.38 * 12)));   // les témoins s'allument de 60 à 98 % du régime max
       const flash = frac > 0.97 && (Date.now() / 120 | 0) % 2;
-      [...bars.children].forEach((b, i) => { b.style.background = i < n ? (flash ? "#3b82f6" : i < 6 ? "#33cc66" : i < 10 ? "#ffd60a" : "#ff5544") : "#222"; });
+      [...bars.children].forEach((b, i) => { b.style.background = i < n ? (flash ? "#3b82f6" : i < 6 ? K("#33cc66") : i < 10 ? "#ffd60a" : K("#ff5544")) : "#222"; });
       $("cg").textContent = c.gear == null ? "—" : c.gear < 0 ? "R" : c.gear === 0 ? "N" : c.gear;
-      $("cg").style.color = c.limiter ? "#ffd60a" : c.gear < 0 ? "#ff5544" : "#f0f0f0";
+      $("cg").style.color = c.limiter ? "#ffd60a" : c.gear < 0 ? K("#ff5544") : "#f0f0f0";
       $("ck").innerHTML = `${c.kmh ?? 0}<small>km/h</small>`;
       const pedalPct = v => Math.max(0, Math.min(100, Number(v) * 100 || 0));
       $("pt").style.height = `${pedalPct(c.thr)}%`; $("pb").style.height = `${pedalPct(c.brk)}%`;
@@ -277,7 +283,9 @@ async function tick() {
     } else if (B === "pneus") {
       const t = d.tyres || {}; const opt = t.opt || 85;
       // dégradé continu : bleu (froid) → vert (idéal) → orange → rouge (trop chaud)
-      const stops = [[-25, [59, 130, 246]], [-8, [34, 197, 230]], [0, [34, 197, 94]], [10, [245, 158, 11]], [22, [239, 68, 68]]];
+      // daltonien (rouge-vert) : bleu foncé (froid) → blanc (idéal) → jaune → orange (trop chaud)
+      const stops = DALTO ? [[-25, [37, 70, 200]], [-8, [110, 160, 235]], [0, [235, 240, 245]], [10, [240, 228, 66]], [22, [255, 140, 26]]]
+        : [[-25, [59, 130, 246]], [-8, [34, 197, 230]], [0, [34, 197, 94]], [10, [245, 158, 11]], [22, [239, 68, 68]]];
       const tcol = v => {
         if (!v) return "#3a3a3a";
         const x = v - opt;
@@ -298,28 +306,28 @@ async function tick() {
         el.querySelector(".wear").hidden = w == null;
         const brake = el.querySelector(".brake-temp");
         brake.textContent = bt != null && bt > -50 ? `FREIN ${Math.round(bt)} °C` : "FREIN —";
-        brake.style.color = bt == null ? "#9aa8b3" : bt >= 800 ? "#fb7185" : bt >= 600 ? "#fb923c" : bt >= 250 ? "#fbbf24" : "#93c5fd";
+        brake.style.color = bt == null ? "#9aa8b3" : bt >= 800 ? K("#fb7185") : bt >= 600 ? "#fb923c" : bt >= 250 ? "#fbbf24" : "#93c5fd";
         el.querySelector(".wb").hidden = w == null;
         const wi = el.querySelector(".wb i"); wi.style.width = `${Math.max(0, Math.min(100, w ?? 0))}%`;
-        wi.style.background = w == null ? "#333" : w > 60 ? "#33cc66" : w > 30 ? "#f59e0b" : "#ef4444";
+        wi.style.background = w == null ? "#333" : w > 60 ? K("#33cc66") : w > 30 ? K("#f59e0b") : K("#ef4444");
         const fl = (t.flat || [])[i], off = (t.off || [])[i];
         el.classList.toggle("hurt", !!(fl || off));
-        if (fl || off) { const we = el.querySelector(".wear"); we.hidden = false; we.textContent = off ? (en ? "WHEEL LOST" : "ROUE PERDUE") : (en ? "PUNCTURE" : "CREVAISON"); we.style.color = "#ef4444"; }
+        if (fl || off) { const we = el.querySelector(".wear"); we.hidden = false; we.textContent = off ? (en ? "WHEEL LOST" : "ROUE PERDUE") : (en ? "PUNCTURE" : "CREVAISON"); we.style.color = K("#ef4444"); }
         else el.querySelector(".wear").style.color = "";
       }
       // 8 zones de carrosserie, dans le sens des aiguilles d'une montre depuis l'avant : 0 rien, 1 léger, 2 gros
       // dégâts façon TinyPedal : avant gauche, avant, avant droit, gauche, droite, arrière gauche, arrière, arrière droit
       // 0 rien, 1 léger, 2 gros, 3 pièce arrachée (aileron arrière dans LMU)
-      const dc = ["rgba(160,180,195,.55)", "#f59e0b", "#ef4444", "#d946ef"], dm = t.dmg || [];
+      const dc = ["rgba(160,180,195,.55)", K("#f59e0b"), K("#ef4444"), "#d946ef"], dm = t.dmg || [];
       document.querySelectorAll("#dmgcar .dz").forEach((z, k) => z.setAttribute("fill", dc[dm[k] || 0]));
       document.querySelectorAll("#dmgcar .sp").forEach((z, k) => {
         const v = (t.susp || [])[k];
         z.style.display = t.susp && v != null ? "" : "none";
-        z.setAttribute("stroke", v >= 0.15 ? "#ef4444" : v >= 0.01 ? "#f59e0b" : "rgba(160,180,195,.55)");
+        z.setAttribute("stroke", v >= 0.15 ? K("#ef4444") : v >= 0.01 ? K("#f59e0b") : "rgba(160,180,195,.55)");
       });
       $("dmgpct").textContent = `${Math.round(100 - dm.reduce((a, b) => a + Math.min(b, 2), 0) / 16 * 100)}%`;
     } else if (B === "classement") {
-      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const clsCol = c => /hyper/i.test(c) ? K("#ef4444") : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? K("#f59e0b") : "#9a9a9a";
       const esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
       $("classement").innerHTML = (d.stand || []).map(g => `<div class="ch"><i style="background:${clsCol(g.cls)}"></i>${esc(g.cls || "—")} · ${g.n}</div>` +
         g.rows.map(r => r.gapline ? `<div class="dots">···</div>` :
@@ -339,7 +347,7 @@ async function tick() {
           if (pts.length > 10) { mapPts = pts; mapBox = null; mapLine = ""; }
         }).catch(() => {});
       }
-      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const clsCol = c => /hyper/i.test(c) ? K("#ef4444") : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? K("#f59e0b") : "#9a9a9a";
       if (mapPts) {
         if (!mapBox) {
           let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
@@ -412,21 +420,21 @@ async function tick() {
       };
       if (REF) {
         dash(5, "rgba(244,248,251,.35)", v => H / 2 - v * (H / 2 - 2), 1.2);
-        dash(3, "rgba(74,222,128,.7)", v => H - 2 - v * (H - 4), 1.8);
-        dash(4, "rgba(251,113,133,.75)", v => H - 2 - v * (H - 4), 1.8);
+        dash(3, DALTO ? "rgba(56,189,248,.7)" : "rgba(74,222,128,.7)", v => H - 2 - v * (H - 4), 1.8);
+        dash(4, DALTO ? "rgba(255,140,26,.75)" : "rgba(251,113,133,.75)", v => H - 2 - v * (H - 4), 1.8);
         g.font = "bold 10px system-ui, sans-serif"; g.fillStyle = "rgba(230,240,248,.75)"; g.textAlign = "left";
         const tm = REF.lap ? " " + fmt(REF.lap) : "";
         g.fillText(`- - ${REF.who || (en ? "your best" : "ton record")}${tm}`, 4, 11);
       }
       line(2, "rgba(244,248,251,.55)", v => H / 2 - v * (H / 2 - 2), 1.5);
-      line(0, "#4ade80", v => H - 2 - v * (H - 4), 2.5);
-      line(1, "#fb7185", v => H - 2 - v * (H - 4), 2.5);
+      line(0, K("#4ade80"), v => H - 2 - v * (H - 4), 2.5);
+      line(1, K("#fb7185"), v => H - 2 - v * (H - 4), 2.5);
       $("ibt").style.height = `${Math.round((n.thr || 0) * 100)}%`; $("ibb").style.height = `${Math.round((n.brk || 0) * 100)}%`;
       $("isi").style.left = `${50 + Math.max(-1, Math.min(1, n.steer || 0)) * 50}%`;
     } else if (B === "radar") {
       const R = d.radar || { cars: [], live: false, rng: 30 }, rc = d.rcfg || {};
       const acc = ACC[d.accent] || "#22d3ee", PINK = "#ff3da5", rng = R.rng || 30, k = 118 / rng;  // pixels par mètre
-      const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
+      const clsCol = c => /hyper/i.test(c) ? K("#ef4444") : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? K("#f59e0b") : "#9a9a9a";
       const L = 4.8 * k, W = 2.0 * k, rx = 0.6 * k;
       const car = (x, y, a, fill, extra) => `<g transform="translate(${(x * k).toFixed(1)} ${(-y * k).toFixed(1)}) rotate(${a})"><rect x="${(-W / 2).toFixed(1)}" y="${(-L / 2).toFixed(1)}" width="${W.toFixed(1)}" height="${L.toFixed(1)}" rx="${rx.toFixed(1)}" fill="${fill}" stroke="#000" stroke-opacity=".6"/>${extra || ""}</g>`;
       let h = `<circle r="126" fill="#0d1117" stroke="${acc}" stroke-opacity=".35"/>`;

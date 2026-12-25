@@ -757,6 +757,7 @@ def loop(state: State, demo: bool) -> None:
                 "damage": damage_ui(snap, damage),
                 "radio": list(eng.radio),
                 "accent": state.radio.cfg.get("accent", "bleu"),
+                "daltonien": bool(state.radio.cfg.get("daltonien")),  # couleurs pour daltonien rouge-vert (25/12)
                 "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
@@ -1519,6 +1520,10 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+            elif self.path == "/api/daltonien":  # ⚙️ Réglages → Langue et apparence → Couleurs pour daltonien
+                n = int(self.headers.get("Content-Length") or 0)
+                state.radio.cfg["daltonien"] = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                save_config(state.radio.cfg)
             elif self.path == "/api/accent":
                 n = int(self.headers.get("Content-Length") or 0)
                 a = json.loads(self.rfile.read(n) or b"{}").get("accent", "bleu")
@@ -2426,7 +2431,7 @@ def ov_data(state, need: str | None = None) -> dict:
             plan=d.get("plan") or {},
             ref=getattr(questions.LAPTIMES, "ref", None),  # temps de passage du tour de référence : écarts du relatif
         )
-        out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+        out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr"), "dalto": bool(d.get("daltonien"))})
         if cfg.get("radar"):
             import radar as _radar
 

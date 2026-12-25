@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Couleurs pour daltonien** (rouge-vert) : ⚙️ Réglages → Langue et apparence. Le vert devient bleu ciel et le rouge orange dans le tableau de bord, la vue téléphone, le pitwall et les overlays (delta, gaz/frein, pneus, usure, dégâts, compte-tours, essence).
+- 🇬🇧 **Colour-blind colours** (red-green): ⚙️ Settings → Language & look. Green becomes sky blue and red becomes orange on the dashboard, phone view, pit wall and overlays (delta, throttle/brake, tyres, wear, damage, rev lights, fuel).
 - 🇫🇷 **Overlays cachés au garage** : quand ta voiture est arrêtée dans son box (écran du garage de LMU, réglages, stratégie), les overlays ne s'affichent plus ; ils reviennent dès que tu sors du box.
 - 🇬🇧 **Overlays hidden in the garage**: while your car sits in its garage box (LMU garage screen, setup, strategy), overlays no longer show; they come back as soon as you leave the box.
 - 🇫🇷 **Overlay carte** : quand tu changes de circuit, la carte affiche maintenant le nouveau tracé (elle restait sur l'ancien).

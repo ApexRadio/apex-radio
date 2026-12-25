@@ -7,7 +7,7 @@ import app
 import trackmap
 
 
-def _state(mp):
+def _state(mp):  # noqa: D103
     return SimpleNamespace(lock=threading.Lock(), payload=b"{}", ov=None, map=mp)
 
 
@@ -29,3 +29,11 @@ def test_ov_sans_carte():
 def test_page_overlay_recharge_le_trace():
     html = open("ui/ov.html", encoding="utf-8").read()
     assert "d.mapt !== mapTrk" in html and "d.mapv !== mapVer" in html
+
+
+def test_ov_mode_daltonien():
+    st = _state(None)
+    st.payload = b'{"daltonien": true}'
+    assert app.ov_data(st)["dalto"] is True
+    html = open("ui/ov.html", encoding="utf-8").read()
+    assert "DALTO_MAP" in html and 'K("#33cc66")' in html  # delta, usure : vert -> bleu

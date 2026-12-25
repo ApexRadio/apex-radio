@@ -73,6 +73,7 @@
   .scroll { max-height: calc(100vh - 140px); overflow: auto; }
   #wait { text-align: center; margin-top: 30vh; color: var(--muted); font-size: 18px; }
   .legend { color: var(--muted); font-size: 11px; margin-top: 6px; }
+  html.dalto { --good: #38bdf8; --bad: #ff8c1a; }  /* daltonien rouge-vert : le vert devient bleu ciel, le rouge orange */
 </style>
 </head>
 <body>
@@ -185,6 +186,7 @@ let ST = null, PW = null, mapPts = null, mapVer = null, mapBox = null, mapFetch 
 
 function render(d) {
   ST = d;
+  document.documentElement.classList.toggle("dalto", !!d.daltonien);
   if (d.accent && ACCENT[d.accent]) {
     const h = ACCENT[d.accent];
     document.documentElement.style.setProperty("--accent", h);

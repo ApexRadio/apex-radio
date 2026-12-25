@@ -311,6 +311,7 @@
     td { padding: 2px 4px; font-size: 14px; }
     .tiles .card { padding: 8px 12px; }
   }
+  html.dalto { --good: #38bdf8; --bad: #ff8c1a; }  /* daltonien rouge-vert : le vert devient bleu ciel, le rouge orange */
 </style>
 </head>
 <body>
@@ -607,6 +608,7 @@
     <section class="setsec"><h2>🎨 <span data-en="Language &amp; look">Langue et apparence</span></h2>
       <div class="setrow"><span data-en="Language">Langue</span><div class="setctl"><select id="lang" title="Langue / Language" aria-label="Langue / Language" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="setrow"><span data-en="Colour">Couleur</span><div class="setctl"><select id="accent" aria-label="Couleur" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="setrow"><label for="dalto" data-en="Colour-blind colours (red-green): green becomes blue, red becomes orange">Couleurs pour daltonien (rouge-vert) : le vert devient bleu, le rouge orange</label><div class="setctl"><input type="checkbox" id="dalto"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="To hide a card of the dashboard, hover it and click its ✕. The − / + under the track map change its size.">Pour masquer une case du tableau de bord, passe la souris dessus et clique sur sa croix ✕. Les boutons − / + sous le circuit changent sa taille.</div>
       <div hidden><div class="setrow"><span data-en="Track map size">Taille du circuit</span><div class="setctl"><select id="lay_map" aria-label="Taille du circuit" style="max-width:none;border:0;padding:2px 4px"><option value="s" data-en="Small">Petite</option><option value="n" data-en="Normal">Normale</option><option value="l" data-en="Large">Grande</option><option value="xl" data-en="Extra large">Très grande</option></select></div></div>
 <div class="setrow"><span data-en="Show the track map">Afficher le circuit</span><div class="setctl"><input type="checkbox" id="lay_mapon" checked></div></div>
@@ -1050,6 +1052,8 @@ function render(d) {
   if (d.driver_name !== undefined && document.activeElement !== $("drvname")) $("drvname").value = d.driver_name;
   if (d.ptt_mode && document.activeElement !== $("pttmode")) $("pttmode").value = d.ptt_mode;
   if (d.lmu_mode && document.activeElement !== $("lmumode")) $("lmumode").value = d.lmu_mode;
+  document.documentElement.classList.toggle("dalto", !!d.daltonien);
+  if (d.daltonien !== undefined && document.activeElement !== $("dalto")) $("dalto").checked = !!d.daltonien;
   if (d.accent && document.activeElement !== $("accent")) { $("accent").value = d.accent; applyAccent(d.accent); }
   $("heard").textContent = t.heard ? `« ${t.heard} »` : "";
   $("pttdetail").textContent = t.detail || (t.whisper === false ? T("Reconnaissance vocale en cours de chargement…", "Speech recognition loading…") : "");
@@ -1325,6 +1329,8 @@ function applyAccent(id) {
   document.documentElement.style.setProperty("--accent-rgb", rgb);
 }
 $("accent").innerHTML = ACCENTS.map(a => `<option value="${a[0]}" data-trf="${esc(a[1])}" data-tre="${esc(a[2])}">${T(a[1], a[2])}</option>`).join("");
+$("dalto").onchange = e => { document.documentElement.classList.toggle("dalto", e.target.checked);
+  fetch("/api/daltonien", { method: "POST", body: JSON.stringify({ on: e.target.checked }) }); };
 $("accent").onchange = e => { applyAccent(e.target.value);
   fetch("/api/accent", { method: "POST", body: JSON.stringify({ accent: e.target.value }) }); };
 
@@ -1778,14 +1784,15 @@ const DMG_ZONES = [["avant gauche", "front left"], ["avant", "front"], ["avant d
   ["flanc droit", "right side"], ["arrière gauche", "rear left"], ["arrière", "rear"], ["arrière droit", "rear right"]];
 function dmgView(dm) {
   if (!dm || !dm.zones) return "";
-  const col = ["rgba(160,180,195,.45)", "#f59e0b", "#ef4444", "#d946ef"];
+  const dal = document.documentElement.classList.contains("dalto");
+  const col = ["rgba(160,180,195,.45)", dal ? "#f0e442" : "#f59e0b", dal ? "#ff8c1a" : "#ef4444", "#d946ef"];
   const cols = [[2, 12], [16, 14], [32, 12]], rows = [[4, 46], [52, 46], [100, 46]];
   const cells = [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]];
   const wh = [[9, 16], [30, 16], [9, 112], [30, 112]];
   const id = "dm" + Math.random().toString(36).slice(2, 7);
   const rects = cells.map(([c, r], k) => `<rect x="${cols[c][0]}" y="${rows[r][0]}" width="${cols[c][1]}" height="${rows[r][1]}" rx="1.5" fill="${col[dm.zones[k] || 0]}"/>`).join("");
   const wheels = wh.map(([x, y], k) => { const fl = (dm.flat || [])[k], off = (dm.off || [])[k];
-    return `<rect x="${x}" y="${y}" width="7" height="22" rx="2" fill="${off ? "#ef4444" : fl ? "rgba(20,20,20,.6)" : "rgba(200,215,225,.55)"}" stroke="${fl && !off ? "#ef4444" : "none"}" stroke-width="1.6"/>`; }).join("");
+    return `<rect x="${x}" y="${y}" width="7" height="22" rx="2" fill="${off ? (document.documentElement.classList.contains("dalto") ? "#ff8c1a" : "#ef4444") : fl ? "rgba(20,20,20,.6)" : "rgba(200,215,225,.55)"}" stroke="${fl && !off ? "#ef4444" : "none"}" stroke-width="1.6"/>`; }).join("");
   const svg = `<svg width="62" height="200" viewBox="0 0 46 150" aria-label="${T("Dégâts", "Damage")}"><defs><mask id="${id}"><rect width="46" height="150" fill="#fff"/><rect x="7" y="9" width="32" height="132" rx="3" fill="#000"/></mask></defs><g mask="url(#${id})">${rects}</g>${wheels}<text x="23" y="79" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">${dm.pct}%</text></svg>`;
   const lvl = z => z >= 3 ? T("arraché", "off") : z >= 2 ? T("gros dégâts", "heavy") : T("léger", "light");
   const li = [];

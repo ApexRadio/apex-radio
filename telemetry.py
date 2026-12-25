@@ -90,6 +90,7 @@ class Snapshot:
     compound: str = ""
     wet_tyres: bool = False
     in_pits: bool = False
+    in_garage: bool = False  # voiture dans son box du garage (LMU : écran du garage / menus de la séance)
     pit_state: int = 0  # 0 rien, 1 demandé, 2 entrée, 3 arrêté, 4 sortie
     pit_stops: int = 0
     raining: float = 0.0  # 0..1
@@ -702,6 +703,7 @@ class LMUSource:
         s.wet_tyres = any(k in name for k in ("wet", "rain", "pluie", "inter"))
 
         s.in_pits = bool(sc.mInPits)
+        s.in_garage = bool(getattr(sc, "mInGarageStall", False))
         s.pit_state = sc.mPitState
         s.pit_stops = sc.mNumPitstops
 

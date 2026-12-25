@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Overlays cachés au garage** : quand ta voiture est arrêtée dans son box (écran du garage de LMU, réglages, stratégie), les overlays ne s'affichent plus ; ils reviennent dès que tu sors du box.
+- 🇬🇧 **Overlays hidden in the garage**: while your car sits in its garage box (LMU garage screen, setup, strategy), overlays no longer show; they come back as soon as you leave the box.
 - 🇫🇷 **Overlay carte** : quand tu changes de circuit, la carte affiche maintenant le nouveau tracé (elle restait sur l'ancien).
 - 🇬🇧 **Map overlay**: when you change track, the map now shows the new layout (it stayed on the old one).
 - 🇫🇷 **Trophées** 🏆 : 20 trophées bronze, argent et or (54 niveaux) à gagner en roulant avec Apex : courses, victoires, podiums, heures, tours, circuits, voitures, records, courses propres, relais en équipe, arrêts aux stands, setups partagés, questions à l'ingé… Bouton « 🏆 TROPHÉES » en haut du tableau de bord. Tes courses passées comptent déjà ; les questions, courses propres, relais et partages se comptent à partir de cette version.

@@ -13,8 +13,10 @@
 - **Trophées** 🏆 : 21 trophées bronze, argent et or à gagner en roulant avec Apex, une image à partager sur Discord, et des rôles Discord automatiques (⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées », puis sur Discord : nom du serveur → **Rôles liés**). Tes courses passées comptent déjà.
 - **Clips OBS** 🎬 : à activer dans ⚙️ Réglages. Aux moments forts (dépassement, accrochage, départ, arrivée, record, ou « garde ce moment »), OBS garde les dernières secondes, prêtes pour tes vidéos.
 - **Statut Discord** 🎮 : à activer dans ⚙️ Réglages, pour montrer ta course sur ton profil Discord.
-- **Atelier setup** 🔧 : maintenant sur AC EVO (ton setup n'est jamais modifié, vérifie les valeurs au garage), et plus complet sur LMU : hauteur de caisse, 3e élément, assiette. Partage des setups AC EVO en un clic.
-- **Et aussi** : intonation plus naturelle, les 8 jeux sur l'écran d'attente, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
+- **Défi de la semaine** 🏁 : chaque lundi, un circuit et une catégorie de LMU tirés au sort. Ton meilleur tour compte tout seul (compte relié au site, « Envoyer mes records perso » cochée). Classement sur le site, podium annoncé sur Discord, et un nouveau trophée.
+- **Mode daltonien** 🎨 (rouge-vert) : ⚙️ Réglages → Langue et apparence. Le vert devient bleu et le rouge orange, overlays compris.
+- **Atelier setup** 🔧 : maintenant sur AC EVO (ton setup n'est jamais modifié, vérifie les valeurs au garage), et plus complet sur LMU : hauteur de caisse, 3e élément, assiette. Partage des setups AC EVO sur Discord.
+- **Et aussi** : overlays cachés quand tu es au garage, la carte suit le changement de circuit, l'ingé annonce quand on repasse à un arrêt de plus, « pas de réparation » corrigé, intonation plus naturelle, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
 
 🇬🇧
 - **Voice pack** 🎙️: 15 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
@@ -26,8 +28,10 @@
 - **Trophies** 🏆: 21 bronze, silver and gold trophies to earn by driving with Apex, an image to share on Discord, and automatic Discord roles (⚙️ Settings → Apex Radio website → "Send my trophies", then on Discord: server name → **Linked Roles**). Your past races already count.
 - **OBS clips** 🎬: turn them on in ⚙️ Settings. At the big moments (overtake, contact, start, finish, personal best, or "clip that"), OBS keeps the last seconds, ready for your videos.
 - **Discord status** 🎮: turn it on in ⚙️ Settings to show your race on your Discord profile.
-- **Setup workshop** 🔧: now on AC EVO (your setup is never changed, check the values in the garage), and more complete on LMU: ride height, third element, rake. Share AC EVO setups in one click.
-- **Also**: more natural intonation, the 8 games on the waiting screen, fixed translations (thanks Yoshitaka), and two fixes in the workshop and on Assetto Corsa (2014).
+- **Weekly challenge** 🏁: every Monday, a track and a class of LMU are drawn. Your best lap counts by itself (account linked to the website, "Send my personal bests" ticked). Standings on the website, podium announced on Discord, and a new trophy.
+- **Colour-blind mode** 🎨 (red-green): ⚙️ Settings → Language & look. Green becomes blue and red becomes orange, overlays included.
+- **Setup workshop** 🔧: now on AC EVO (your setup is never changed, check the values in the garage), and more complete on LMU: ride height, third element, rake. Share AC EVO setups on Discord.
+- **Also**: overlays hidden while you're in the garage, the map follows a track change, the engineer tells you when the plan goes back to one more stop, "no repair" fixed, more natural intonation, fixed translations (thanks Yoshitaka), and two fixes in the workshop and on Assetto Corsa (2014).
 
 ## 1.4.5
 🇫🇷

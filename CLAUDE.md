@@ -31,7 +31,7 @@ Créateur : Laurent (pseudo lolotuner), francophone : **réponds-lui en françai
 3. Une branche autre que `main` publie une pré-version `v<VERSION>-test` (ignorée par le bandeau) : utile pour faire tester avant.
 4. Sur `main`, une **nouvelle** version est annoncée toute seule dans #annonces-news (Discord) avec les notes de release-notes.md
    (`.github/scripts/discord_announce.py`, secret GitHub `DISCORD_WEBHOOK` créé par Laurent ; sans secret, rien n'est posté).
-5. Une **nouvelle** version de test (branche) est annoncée dans #accès-anticipé (catégorie 🏆 PATREON, rôles Pit Wall + Écurie),
+5. Une **nouvelle** version de test (branche) est annoncée dans #versions-test (rôle Testeur gratuit + Pit Wall + Écurie, depuis le 25/12),
    secret `DISCORD_WEBHOOK_EARLY`. Paliers Patreon : Paddock 3 €, Pit Wall 6 € (accès anticipé), Écurie 12 € (accès anticipé,
    #suggestions et #retours réservés, traités en priorité).
 
@@ -46,7 +46,7 @@ Créateur : Laurent (pseudo lolotuner), francophone : **réponds-lui en françai
 - Patreon : https://www.patreon.com/lolotuner
 - Site Apex Radio : https://apex-radio.lolotuner.workers.dev (classement des chronos, setups, connexion Discord ; dossier `site/`, Cloudflare Workers + D1, déployé à chaque push sur `main` ; clés et modérateurs réglés dans Cloudflare, jamais dans le dépôt). Apex s'y relie par `siteapex.py`.
 - Ko-fi (dons ponctuels, PayPal relié) : https://ko-fi.com/apexradio — aussi dans le README, `.github/FUNDING.yml` (bouton Sponsor) et ⚙️ Réglages de l'appli.
-- Annonce Discord avec image sans navigateur : workflow `annonce.yml` (workflow_dispatch, message + image du dépôt, webhook #annonces-news ou #accès-anticipé).
+- Annonce Discord avec image sans navigateur : workflow `annonce.yml` (workflow_dispatch, message + image du dépôt, webhook #annonces-news ou #versions-test).
 - OverTake.gg : fiche « Apex Radio - Voice Race Engineer » (LMU Misc), validée le 07/11/2026 : publier une « mise à jour » à chaque version.
 - Reddit : publications retirées par les filtres anti-spam (compte récent). Attendre, participer, puis une seule publication à la fois.
 - Toujours demander à Laurent de valider un texte avant de le publier à son nom.

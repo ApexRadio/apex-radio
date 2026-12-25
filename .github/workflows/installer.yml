@@ -221,7 +221,7 @@ jobs:
             dist/*.exe
             dist/*.streamDeckPlugin
 
-      - name: Annonce accès anticipé sur Discord (nouvelle version de test seulement)
+      - name: Annonce de la version de test sur Discord (#versions-test, nouvelle version de test seulement)
         if: (github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/') && steps.knowntest.outputs.existed == 'false') && !inputs.essai_store && !inputs.sans_annonce
         continue-on-error: true
         shell: pwsh

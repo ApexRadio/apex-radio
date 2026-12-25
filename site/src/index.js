@@ -3,7 +3,7 @@
 // Réglages à mettre dans Cloudflare (jamais dans le code) : DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET (secret),
 // ADMIN_IDS (identifiants Discord des modérateurs, séparés par des virgules), DISCORD_BOT_TOKEN (secret, seulement pour
 // envoyer à Discord les critères des rôles liés, bouton dans « Mon compte » des modérateurs, et le rôle du champion du défi),
-// DISCORD_WEBHOOK_DEFI (secret : salon de l'annonce du défi), DISCORD_GUILD_ID et DISCORD_ROLE_CHAMPION (rôle du gagnant).
+// KOFI_TOKEN (secret : jeton de vérification du webhook Ko-fi, mur des soutiens), DISCORD_WEBHOOK_DEFI (secret : salon de l'annonce du défi), DISCORD_GUILD_ID et DISCORD_ROLE_CHAMPION (rôle du gagnant).
 import { MAX, PALIERS, TROPHEES, palier } from "../public/trophees-liste.js";
 import { SCHEMA } from "./schema.js";
 
@@ -1076,6 +1076,34 @@ async function voirSoutiens(req, env) {
   return json({ ok: true, soutiens: l.map((x) => (admin ? x : { nom: x.nom })), admin });
 }
 
+/** Ko-fi (webhook, 25/12) : chaque don ou abonnement PUBLIC ajoute le nom choisi par le donateur au mur des soutiens.
+ * Ko-fi envoie un formulaire avec un champ « data » (JSON) ; verification_token doit être celui de la page webhooks de Ko-fi
+ * (secret KOFI_TOKEN dans Cloudflare). Les achats en boutique et les dons privés ne sont pas affichés. */
+export async function recevoirKofi(req, env) {
+  if (!env.KOFI_TOKEN) return erreur(503, "reglage", "Ko-fi pas encore réglé");
+  if (Number(req.headers.get("content-length") || 0) > 16384) return erreur(413, "taille", "Trop gros");
+  let d = null;
+  try {
+    const f = new URLSearchParams(await req.text());
+    d = JSON.parse(f.get("data") || "null");
+  } catch {
+    d = null;
+  }
+  if (!d || typeof d !== "object") return erreur(400, "donnees", "Données illisibles");
+  const a = enc.encode(String(d.verification_token || ""));
+  const b = enc.encode(String(env.KOFI_TOKEN));
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a[i] || 0) ^ (b[i] || 0);
+  if (diff) return erreur(403, "jeton", "Jeton refusé");
+  const nom = texte(d.from_name, 40, 2);
+  const essai = /@example\.com$/i.test(String(d.email || "")); // bouton « envoyer un test » de Ko-fi
+  if (d.is_public === true && (d.type === "Donation" || d.type === "Subscription") && nom && !essai) {
+    const deja = await env.DB.prepare("SELECT id FROM soutiens WHERE nom = ?").bind(nom).first();
+    if (!deja) await env.DB.prepare("INSERT INTO soutiens (nom, ajoute) VALUES (?, ?)").bind(nom, Date.now()).run();
+  }
+  return json({ ok: true });
+}
+
 async function changerSoutiens(req, env) {
   if (!memeOrigine(req)) return erreur(403, "origine", "Envoi refusé");
   const j = await joueurSession(req, env);
@@ -1115,6 +1143,7 @@ async function aiguiller(req, env, url) {
   if (p === "/api/apex/trophees" && m === "POST") return recevoirTrophees(req, env);
   if (p === "/api/apex/trophees/effacer" && m === "POST") return effacerTrophees(req, env);
   if (p === "/api/soutiens" && m === "GET") return voirSoutiens(req, env);
+  if (p === "/kofi" && m === "POST") return recevoirKofi(req, env);
   if (p === "/api/admin/soutiens" && m === "POST") return changerSoutiens(req, env);
   if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
   if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);

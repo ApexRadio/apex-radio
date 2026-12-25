@@ -133,3 +133,27 @@ test("mur des soutiens : public en lecture, les modérateurs ajoutent et retiren
   await appel("/api/admin/soutiens", { methode: "POST", corps: { effacer: r.soutiens[0].id }, entetes: modo });
   assert.deepEqual((await (await appel("/api/soutiens")).json()).soutiens, []);
 });
+
+test("Ko-fi : un don public ajoute le nom au mur, une fois ; les dons privés, la boutique et les faux envois non", async () => {
+  env.KOFI_TOKEN = "jeton-kofi-essai";
+  const kofi = (d) =>
+    worker.fetch(
+      new Request(SITE + "/kofi", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ data: JSON.stringify(d) }).toString(),
+      }),
+      env,
+    );
+  const don = { verification_token: "jeton-kofi-essai", type: "Donation", is_public: true, from_name: "Jacky R.", email: "j@mail.fr" };
+  assert.equal((await kofi(don)).status, 200);
+  assert.equal((await kofi(don)).status, 200); // deuxième don : pas de doublon
+  assert.equal((await kofi({ ...don, from_name: "Prive", is_public: false })).status, 200);
+  assert.equal((await kofi({ ...don, from_name: "Boutique", type: "Shop Order" })).status, 200);
+  assert.equal((await kofi({ ...don, from_name: "Jo Example", email: "jo.example@example.com" })).status, 200);
+  assert.equal((await kofi({ ...don, from_name: "Pirate", verification_token: "faux" })).status, 403);
+  const noms = (await (await appel("/api/soutiens")).json()).soutiens.map((s) => s.nom);
+  assert.deepEqual(noms, ["Jacky R."]);
+  delete env.KOFI_TOKEN;
+  assert.equal((await kofi(don)).status, 503);
+});

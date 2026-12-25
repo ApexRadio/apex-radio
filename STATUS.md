@@ -2,6 +2,16 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 25/12/2026 (soir) — 1.5.9-test publiée (branche `nouveautes` poussée)
+- Notes validées par Laurent (« go », 20:35), ligne AC EVO réduite au partage sur Discord (le partage .carsetup sur le site
+  n'est pas sur `main`). Workflow Installateur Windows OK : pré-version v1.5.9-test (installateur 139,6 Mo + plugin Stream Deck),
+  annonce postée toute seule dans #versions-test (nouveau webhook mis par Laurent dans `DISCORD_WEBHOOK_EARLY`).
+- Discord : rôle Testeur (jaune), salon privé #versions-test (Testeur, Pit Wall, Écurie), invitation dans #annonces-news
+  avec la réaction 🧪 (carl-bot, droit « Gérer les rôles » donné avec l'accord de Laurent). Pas de #accès-anticipé sur le serveur.
+- Journal d'un joueur (Monza 90 min) : « pas de réparation » pris pour « ratio », et retour à 2 arrêts non annoncé (95800e2).
+- À faire : retours des testeurs, essai de Laurent en jeu, puis version publique (main) ; annonce du défi à ce moment-là ;
+  supprimer la pré-version v1.5.9-test une fois la publique sortie (proposé à Laurent).
+
 ## 25/12/2026 (après-midi) — défi de la semaine, daltonien, overlays (branche `nouveautes`, pas poussée)
 - Overlay carte : recharge le tracé quand le circuit change (6cf24d2). Overlays cachés quand la voiture est arrêtée dans son
   box (`overlays.driving`, `mInGarageStall` de LMU, f676562) : **pas vu dans le vrai jeu**.

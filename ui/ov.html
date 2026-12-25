@@ -186,7 +186,7 @@ const ACC = { bleu: "#22d3ee", violet: "#a78bfa", orange: "#f97316", vert: "#4ad
 document.getElementById(B).hidden = false;
 const $ = id => document.getElementById(id);
 const fmt = t => { if (t == null || t <= 0) return "—"; const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(3).padStart(6, "0")}`; };
-let lastH = 0, scale = 1, moving = false, mapPts = null, mapBox = null, mapAt = 0, mapLine = "", mapSecs = [[], [], []], mapYel = null;
+let lastH = 0, scale = 1, moving = false, mapPts = null, mapVer = null, mapTrk = null, mapBox = null, mapAt = 0, mapLine = "", mapSecs = [[], [], []], mapYel = null;
 const INP = [];
 let REF = null, REFT = -1e9;  // tour de référence de l'overlay « inputs »
 let mapFrom = [], mapTo = [], mapCur = [], mapT0 = 0, mapAcc = "#22d3ee";
@@ -325,9 +325,19 @@ async function tick() {
         g.rows.map(r => r.gapline ? `<div class="dots">···</div>` :
           `<div class="cr${r.me ? " me" : ""}"><span class="p">${r.cp}</span><span${r.pits ? ' style="color:#9a9a9a"' : ""}>${esc(r.name)}${r.pits ? " (stand)" : ""}</span><span class="g">${r.gap == null ? "" : (r.gap > 0 ? "-" : "+") + Math.abs(r.gap).toFixed(1)}</span></div>`).join("")).join("");
     } else if (B === "carte") {
-      if (!mapPts && Date.now() - mapAt > 5000) {
+      if (d.mapt && d.mapt !== mapTrk) {  // nouveau circuit : on oublie le tracé de l'ancien
+        mapTrk = d.mapt; mapPts = null; mapBox = null; mapLine = ""; mapAt = 0;
+      }
+      const vNew = d.mapv != null && d.mapv !== mapVer;
+      if ((!mapPts || vNew) && Date.now() - mapAt > (mapPts ? 3000 : 1500)) {
         mapAt = Date.now();
-        fetch("/api/map").then(r => r.json()).then(j => { const pts = (j.points || []).filter(Boolean); if (pts.length > 10) mapPts = pts; }).catch(() => {});
+        const t = mapTrk, v = d.mapv;
+        fetch("/api/map").then(r => r.json()).then(j => {
+          const pts = (j.points || []).filter(Boolean);
+          if (t !== mapTrk || (j.track && t && j.track !== t)) return;
+          mapVer = v;
+          if (pts.length > 10) { mapPts = pts; mapBox = null; mapLine = ""; }
+        }).catch(() => {});
       }
       const clsCol = c => /hyper/i.test(c) ? "#ef4444" : /p2|lmp/i.test(c) ? "#3b82f6" : /gt/i.test(c) ? "#f59e0b" : "#9a9a9a";
       if (mapPts) {

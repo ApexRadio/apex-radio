@@ -2438,6 +2438,9 @@ def ov_data(state, need: str | None = None) -> dict:
     if cfg.get("radar"):
         out["radar"] = rd.view(ci, cfg.get("radar_range", 30)) if rd else {"cars": [], "live": False}
     out["moving"] = bool(ov and ov.moving)
+    mp = getattr(state, "map", None)
+    if mp is not None:  # la carte recharge son tracé quand on change de circuit (ou quand il s'apprend)
+        out["mapv"], out["mapt"] = mp.version, mp.track
     d_ = getattr(state, "disc", None)
     if d_ is not None and d_.on:
         snap_ = getattr(state, "snap", None)

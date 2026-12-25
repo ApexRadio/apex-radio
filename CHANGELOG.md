@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Overlay carte** : quand tu changes de circuit, la carte affiche maintenant le nouveau tracé (elle restait sur l'ancien).
+- 🇬🇧 **Map overlay**: when you change track, the map now shows the new layout (it stayed on the old one).
 - 🇫🇷 **Trophées** 🏆 : 20 trophées bronze, argent et or (54 niveaux) à gagner en roulant avec Apex : courses, victoires, podiums, heures, tours, circuits, voitures, records, courses propres, relais en équipe, arrêts aux stands, setups partagés, questions à l'ingé… Bouton « 🏆 TROPHÉES » en haut du tableau de bord. Tes courses passées comptent déjà ; les questions, courses propres, relais et partages se comptent à partir de cette version.
 - 🇬🇧 **Trophies** 🏆: 20 bronze, silver and gold trophies (54 levels) to earn by driving with Apex: races, wins, podiums, hours, laps, tracks, cars, records, clean races, team stints, pit stops, shared setups, questions to the engineer… "🏆 TROPHIES" button at the top of the dashboard. Your past races already count; questions, clean races, stints and shares count from this version.
 - 🇫🇷 **Rôles Discord automatiques** : ⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées (site et rôles Discord) » (coupé par défaut), puis sur Discord : nom du serveur → Rôles liés. Rookie, Pilote, Pilote confirmé, Pro ou Légende selon ton nombre de trophées, plus Vainqueur (1 victoire) et Marathonien (100 h). Tes trophées s'affichent aussi sur le site (Mon compte, et à côté de ton pseudo au classement).

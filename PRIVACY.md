@@ -27,6 +27,7 @@ Tes réglages, records, débriefs, setups et journaux sont enregistrés dans `Do
 Si tu relies Apex au site Apex Radio (https://apex-radio.lolotuner.workers.dev, dans ⚙️ Réglages → Site Apex Radio), tu te connectes sur le site avec ton compte Discord. Le site garde ton identifiant Discord et ton pseudo, pas ton e-mail ni tes messages. Ensuite, Apex envoie au site :
 
 - **tes records perso**, seulement si tu coches « Envoyer mes records perso au classement » : jeu, circuit, voiture, catégorie, temps du tour et des secteurs, date et version d'Apex (tes meilleurs tours valides, sur le sec) ;
+- **ton meilleur tour de la semaine au défi**, avec la même case : sur le circuit et dans la catégorie du défi de la semaine, ton meilleur tour valide sur le sec (voiture, temps du tour et des secteurs, date). Apex lit aussi le défi en cours sur le site (même sans compte relié) ;
 - **un setup**, seulement quand tu cliques sur « Partager sur le site » ;
 - **tes trophées**, seulement si tu coches « Envoyer mes trophées » : le niveau de chaque trophée, tes heures avec Apex, tes victoires, tes relais en équipe et la date de ta première séance. Décocher la case les retire du site.
 

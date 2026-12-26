@@ -1888,6 +1888,11 @@ class Weather:
         if not tt or tt < -20 or tt > 80:
             return
         key = (s.track, s.session_code)
+        if getattr(s, "done", False) or getattr(s, "in_garage", False):
+            # 26/12 (Laurent, AC EVO, Brands Hatch) : « la piste se refroidit, 20 degrés, 10 de moins » après le damier,
+            # en revenant au menu (le jeu redonne une température par défaut) : plus rien après l'arrivée ni au garage
+            self._tt_key = None
+            return
         if getattr(self, "_tt_key", None) != key:
             self._tt_key, self._tt_ref, self._tt_t0 = key, None, time.monotonic()
             return

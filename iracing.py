@@ -466,6 +466,11 @@ class IRacingSource:
                 s.finish_status = 1
 
         s.fuel = float(d.get("FuelLevel") or 0)
+        # 26/12 (joueur iRacing) : « il ne détecte pas les collisions ni les dégâts ». iRacing ne donne pas les bosses
+        # comme LMU, mais le temps de réparation au stand (obligatoire / facultatif) et tes points d'incident
+        s.ir_incidents = int(d.get("PlayerCarMyIncidentCount") or 0)
+        s.ir_repair = max(0.0, float(d.get("PitRepairLeft") or 0))
+        s.ir_repair_opt = max(0.0, float(d.get("PitOptRepairLeft") or 0))
         s.fuel_capacity = _num(di.get("DriverCarFuelMaxLtr")) * (_num(di.get("DriverCarMaxFuelPct"), 1.0) or 1.0)
         s.energy = None
         s.speed = max(0.0, float(d.get("Speed") or 0))

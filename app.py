@@ -606,7 +606,7 @@ def loop(state: State, demo: bool) -> None:
                     if n_ok and (k_rate == 0 or rate < 35 or k_rate % 15 == 0):
                         print(f"  Lecture rapide : {rate:.0f}/s")
                     sn = state.snap
-                    if sn.on_track and not sn.in_pits:  # pour vérifier les températures pneus face au jeu
+                    if sn.on_track and not sn.in_pits and max(sn.tyre_surface_temp or [-273]) > -270:  # pas iRacing (inconnues)
                         r = lambda v: "/".join(f"{x:.0f}" for x in v)
                         print(
                             f"  Pneus °C (AVG/AVD/ARG/ARD) surface {r(sn.tyre_surface_temp)} · couche {r(sn.tyre_inner_temp)}"

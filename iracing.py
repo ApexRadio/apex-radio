@@ -692,7 +692,7 @@ def set_pit(fuel_add: float | None, tyres) -> list[str]:
         else:
             n = int(math.ceil(fuel_add))
             pit_command(PIT_FUEL, n)
-            done.append(L(f"{n} litres d'essence", f"{n} litres of fuel"))
+            done.append(L("1 litre d'essence", "1 litre of fuel") if n == 1 else L(f"{n} litres d'essence", f"{n} litres of fuel"))
         time.sleep(0.05)
     if tyres == "keep":
         pit_command(PIT_CLEAR_TIRES)

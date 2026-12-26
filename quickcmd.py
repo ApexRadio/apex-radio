@@ -223,6 +223,29 @@ TUTO = {
 
 MIN_CONF = 0.92  # confiance mini de chaque mot
 
+# 26/12 (journal d'un joueur, 1.5.8 Store) : « Windows fatal exception: access violation » dans vosk AcceptWaveform,
+# Apex fermé net en pleine séance. Un plantage du moteur natif ne se rattrape pas en Python : on pose un témoin avant
+# chaque reconnaissance et on l'enlève après. S'il est encore là au lancement suivant, Apex a planté dedans :
+# commandes rapides coupées pour cette version (la reconnaissance normale, Whisper, répond à tout).
+CRASH_FILE = LOCAL / "commandes_rapides_plantage.txt"
+
+
+def _version() -> str:
+    try:
+        import updates
+
+        return updates.current()
+    except Exception:
+        return "?"
+
+
+def crashed_before() -> bool:
+    """Vrai si les commandes rapides ont fait planter Apex avec cette version."""
+    try:
+        return CRASH_FILE.read_text(encoding="utf-8").split()[0] == _version()
+    except (OSError, IndexError):
+        return False
+
 
 class Quick:
     def __init__(self) -> None:
@@ -230,10 +253,16 @@ class Quick:
         self.lang = None
         self.grammar = ""
         self._loading = False
+        self._lock = threading.Lock()  # une reconnaissance à la fois
+        self.off = None  # None = pas encore vérifié ; True = coupées après un plantage
 
     def load(self, lang: str) -> None:
         """Charge (et télécharge la 1re fois) le petit modèle de la langue, en arrière-plan."""
-        if lang not in MODELS or self._loading or (self.model is not None and self.lang == lang):
+        if self.off is None:
+            self.off = crashed_before()
+            if self.off:
+                print("  Commandes rapides coupées : elles ont fait planter Apex la dernière fois (la reconnaissance normale reste active)")
+        if self.off or lang not in MODELS or self._loading or (self.model is not None and self.lang == lang):
             return
         self._loading = True
         threading.Thread(target=self._load, args=(lang,), daemon=True).start()
@@ -279,17 +308,28 @@ class Quick:
 
     def recognize(self, audio, lang: str) -> str | None:
         """La commande reconnue, ou None si ce n'est pas clairement une des questions connues."""
-        if self.model is None or self.lang != lang:
+        if self.off or self.model is None or self.lang != lang:
             return None
         try:
             import numpy as np
             from vosk import KaldiRecognizer
 
-            pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
-            r = KaldiRecognizer(self.model, 16000, self.grammar)
-            r.SetWords(True)
-            r.AcceptWaveform(pcm)
-            res = json.loads(r.FinalResult())
+            a = np.nan_to_num(np.asarray(audio, dtype="float32").ravel())
+            if not 1600 <= a.size <= 16000 * 30:
+                return None  # moins de 0,1 s ou plus de 30 s : pas une commande rapide
+            pcm = (np.clip(a, -1, 1) * 32767).astype("<i2").tobytes()
+            with self._lock:
+                try:
+                    CRASH_FILE.write_text(_version() + "\n", encoding="utf-8")
+                except OSError:
+                    pass
+                try:
+                    r = KaldiRecognizer(self.model, 16000, self.grammar)
+                    r.SetWords(True)
+                    r.AcceptWaveform(pcm)
+                    res = json.loads(r.FinalResult())
+                finally:  # une erreur Python passe ici ; un plantage natif, non : le témoin reste
+                    CRASH_FILE.unlink(missing_ok=True)
             text = (res.get("text") or "").strip()
             words = res.get("result") or []
             if not text or "[unk]" in text or text not in self.phrases or not words:

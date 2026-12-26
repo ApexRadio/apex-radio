@@ -2019,10 +2019,23 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
         if not m:
             return None
         add = float(m.group(2).replace(",", "."))
-        litres = (float(getattr(s, "fuel", 0) or 0) + add) if s is not None else add
+        now = float(getattr(s, "fuel", 0) or 0) if s is not None else 0.0
+        litres = now + add
         cap = float(getattr(s, "fuel_capacity", 0) or 0)
-        if cap:
-            litres = min(cap, litres)
+        if cap and litres > cap:
+            litres = cap
+            room = max(0.0, cap - now)
+            if room < add - 0.5:
+                # 26/12 (iRacing) : « rajoute 10 litres » avec 32 litres sur 33 : « on remplit jusqu'à 33 » puis « 1 litres »
+                full = room < 1
+                if AMOUNT_SET is not None and not full:
+                    AMOUNT_SET(litres, None)
+                if full:
+                    return L("Le réservoir est déjà plein, je n'ajoute rien.", "The tank is already full, I'm not adding any.")
+                return L(
+                    f"Il ne reste de la place que pour {room:.0f} litres : on fait le plein au prochain arrêt.",
+                    f"There's only room for {room:.0f} litres: full tank at the next stop.",
+                )
     if AMOUNT_SET is None:
         return L("Je ne peux pas changer le menu des stands pour l'instant.", "I can't change the pit menu right now.")
     menu = AMOUNT_SET(litres, energy)

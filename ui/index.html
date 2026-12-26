@@ -1669,9 +1669,25 @@ $("wsevocreate").onclick = async () => {
   if (!ids.length) return;
   const r = await (await fetch("/api/setup/acevo/create", { method: "POST", body: JSON.stringify({ ids }) })).json();
   $("wsevores").innerHTML = r.ok ? T(`<span class="good">✓ ${esc(r.file.replace(/\.carsetup$/i, ""))} créé</span> — charge-le au garage dans AC EVO et vérifie les valeurs.`, `<span class="good">✓ ${esc(r.file.replace(/\.carsetup$/i, ""))} created</span> — load it in the AC EVO garage and check the values.`)
+      + evoLimits(r.changes || [])
     : `<span class="bad">${esc(r.error || "")}</span>`;
   wsLoad(false);
 };
+// 26/12 : AC EVO ne donne pas les limites des réglages ; au bout, le jeu garde l'ancienne valeur sans rien dire.
+// Un clic « pas pris » : Apex retient la limite pour cette voiture et remet la valeur dans son fichier.
+function evoLimits(ch) {
+  if (!ch.length) return "";
+  return `<div class="why" style="margin-top:6px">${T("Une valeur n'a pas bougé au garage ? Clique dessus : c'était la limite du réglage, Apex s'en souviendra.", "A value didn't change in the garage? Click it: it was the setting's limit, Apex will remember.")}</div>`
+    + ch.map(c => `<button class="pill evolim" data-id="${esc(c.id)}" data-from="${c.from}" data-to="${c.to}">${esc(c.label)} : ${esc(c.to_disp)} ${T("pas pris", "not taken")}</button>`).join(" ");
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".evolim");
+  if (!b) return;
+  const r = await (await fetch("/api/setup/acevo/limite", { method: "POST", body: JSON.stringify({ id: b.dataset.id, from: +b.dataset.from, to: +b.dataset.to }) })).json();
+  b.disabled = true;
+  b.textContent = r.ok ? T("✓ Limite retenue", "✓ Limit saved") : T("Impossible", "Not possible");
+  wsLoad(false);
+});
 async function wsLoad(keepChecks) {
   const checks = keepChecks ? new Set([...document.querySelectorAll(".wschk:checked")].map(c => c.value)) : null;
   const evoChecks = keepChecks ? new Set([...document.querySelectorAll(".evochk:checked")].map(c => c.value)) : null;

@@ -27,6 +27,7 @@ def evo(tmp_path, monkeypatch):
     shutil.copy(VRAI, d / "test pour apex radio.carsetup")
     monkeypatch.setattr(a, "STATE", tmp_path / "acevo_setups.json")
     monkeypatch.setattr(a, "BACKUPS", tmp_path / "setup_backups" / "acevo")
+    monkeypatch.setattr(a, "LIMITS_FILE", tmp_path / "acevo_limites.json")
     w = a.Workshop(base)
     w.car, w.track = "BMW M4 GT3 Evo", "Brands Hatch Indy (AC EVO)"
     return w, d
@@ -144,7 +145,8 @@ def test_atelier_choisir_puis_creer(evo):
     assert {c["id"] for c in st["changes"]} == {"arb_av", "pression.FR"} and len(st["values"]) == 19
     assert st["wheels"] == ["AVG", "AVD", "ARG", "ARD"]  # les noms des roues du tableau, dans la langue d'Apex
     r = w.create(["arb_av"], issues, [("pressure_up", 1)])
-    assert r == {"ok": True, "file": "APEX Brands Hatch Indy Course.carsetup", "n": 1}
+    assert {k: r[k] for k in ("ok", "file", "n")} == {"ok": True, "file": "APEX Brands Hatch Indy Course.carsetup", "n": 1}
+    assert r["changes"][0]["id"] == "arb_av" and r["changes"][0]["from"] == 42500 and r["changes"][0]["to"] == 40000
     assert hashlib.md5((d / "test pour apex radio.carsetup").read_bytes()).hexdigest() == before  # ton setup n'a pas bougé
     apex = a.CarSetup(d / r["file"])
     assert apex.get("arb_av") == 40000 and apex.get("pression", "FR") == pytest.approx(26.0, abs=1e-4)  # pas coché
@@ -201,3 +203,21 @@ def test_sauvegardes_des_versions_apex(tmp_path, monkeypatch):
         a._backup(f, "BMW M4 GT3 Evo|Brands Hatch Indy", keep=20)
     files = sorted((tmp_path / "b").rglob("*.carsetup"), key=lambda p: int(p.stem[1:]))
     assert len(files) == 20 and files[0].stem == "v5" and files[-1].read_bytes() == bytes([10, 24])  # les 20 dernières
+
+
+def test_limites_des_reglages(evo):
+    """26/12 (Brands Hatch) : barre arrière à 12 500 dans le fichier APEX, le garage restait à 15 000 (son minimum)."""
+    w, d = evo
+    s = a.CarSetup(VRAI)
+    over_mid = [{"kind": "survirage", "where": "milieu", "corner": 2, "text": "survirage au milieu du virage 2", "fast": False}] * 3
+    ch = a.propose(s, over_mid, [])
+    assert ch[0]["id"] != "arb_ar"  # déjà au minimum connu sur la BMW : le conseil suivant (ressorts arrière)
+    assert ch[0]["id"] == "ressort.RL"
+    # une limite apprise au garage (« pas pris ») : la barre avant ne monte plus
+    w.select("test pour apex radio.carsetup")
+    under_mid = [{"kind": "sous-virage", "where": "milieu", "corner": 0, "text": "x"}]
+    r = w.create(["arb_av"], under_mid)
+    assert w.limit_hit("arb_av", 42500, 40000)["ok"]
+    assert a.limits("ks_bmw_m4_gt3")["arb_av"] == {"min": 42500}
+    assert a.CarSetup(d / r["file"]).get("arb_av") == 42500  # remis à la valeur que le jeu garde
+    assert a.propose(a.CarSetup(d / r["file"]), under_mid, [])[0]["id"] != "arb_av"

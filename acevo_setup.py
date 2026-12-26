@@ -309,6 +309,51 @@ def apex_name(track: str, mode: str = "Course") -> str:
     return f"APEX {t} {'Qualif' if mode == 'Qualif' else 'Course'}.carsetup"
 
 
+# ===================================================================== limites des réglages
+# AC EVO ne donne pas les limites de chaque réglage : une valeur hors limites dans le fichier est ramenée à la limite
+# par le jeu, sans rien dire. 26/12 (Laurent, BMW M4 GT3 Evo, Brands Hatch) : barre antiroulis arrière mise à 12500
+# par Apex, le garage affichait toujours 15000 (curseur tout à gauche). Limites vues dans le garage (curseur au bout),
+# par voiture (identifiant du fichier, ex. ks_bmw_m4_gt3), complétées par celles apprises (acevo_limites.json).
+KNOWN_LIMITS = {
+    "ks_bmw_m4_gt3": {
+        "arb_ar": {"min": 15000},
+        "taux_butee.RL": {"min": 500},
+        "taux_butee.RR": {"min": 500},
+        "pincement.FL": {"min": -0.15},
+        "pincement.FR": {"min": -0.15},
+        "couple_frein": {"max": 100},
+    },
+}
+LIMITS_FILE = DATA / "acevo_limites.json"
+
+
+def limits(car_id: str) -> dict:
+    out = {k: dict(v) for k, v in KNOWN_LIMITS.get(car_id, {}).items()}
+    try:
+        learned = json.loads(LIMITS_FILE.read_text(encoding="utf-8")).get(car_id) or {}
+        for k, v in learned.items():
+            out.setdefault(k, {}).update({b: float(x) for b, x in v.items() if b in ("min", "max")})
+    except Exception:
+        pass
+    return out
+
+
+def learn_limit(car_id: str, key_id: str, value: float, side: str) -> None:
+    """Note une limite vue au garage (« ce réglage n'a pas bougé ») : Apex ne la dépassera plus sur cette voiture."""
+    if side not in ("min", "max") or not car_id:
+        return
+    try:
+        d = json.loads(LIMITS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        d = {}
+    d.setdefault(car_id, {}).setdefault(key_id, {})[side] = float(value)
+    try:
+        LIMITS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        LIMITS_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError:
+        pass
+
+
 # ===================================================================== conseils
 def _step(s: CarSetup, key: str, wheel: str | None, clicks: float) -> float | None:
     v = s.get(key, wheel)
@@ -318,6 +363,9 @@ def _step(s: CarSetup, key: str, wheel: str | None, clicks: float) -> float | No
     new = round(v + clicks * step, max(dec, 2))
     if key in NOT_NEGATIVE and new < 0:
         return None
+    lim = limits(getattr(s, "car_id", "")).get(pid(key, wheel)) or {}
+    if ("min" in lim and new < lim["min"] - 1e-6) or ("max" in lim and new > lim["max"] + 1e-6):
+        return None  # au bout du réglage pour cette voiture : on passe au conseil suivant
     return new
 
 
@@ -593,7 +641,28 @@ class Workshop:
             h["created"] = h["created"][-20:]
             h["current"] = dest.name  # le prochain conseil partira de la version APEX
             _save(st)
-        return {"ok": True, "file": dest.name, "n": len(todo)}
+        return {
+            "ok": True,
+            "file": dest.name,
+            "n": len(todo),
+            "changes": [{k: c[k] for k in ("id", "label", "from", "to", "from_disp", "to_disp")} for c in todo.values()],
+        }
+
+    def limit_hit(self, key_id: str, value_from: float, value_to: float) -> dict:
+        """« Le jeu ne l'a pas pris » : la valeur de départ était la limite de ce réglage sur cette voiture.
+        Apex la retient (plus de proposition au-delà) et remet cette valeur dans son fichier APEX."""
+        s = self.setup()
+        if s is None or key_id not in s.where:
+            return {"ok": False}
+        learn_limit(s.car_id, key_id, value_from, "min" if value_to < value_from else "max")
+        with _lock:
+            mine = s.path.name in _load().get(_skey(self.car, self.track), {}).get("mine", [])
+        if mine:
+            try:
+                s.write_copy(s.path, {key_id: value_from}, overwrite=True)
+            except OSError:
+                pass
+        return {"ok": True}
 
     def share_file(self) -> Path | None:
         """Le setup à partager : la version APEX de ce circuit si elle existe, sinon le setup choisi."""

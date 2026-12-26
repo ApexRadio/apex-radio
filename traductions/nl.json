@@ -46,69 +46,75 @@
    "texte": "RA"
   },
   {
+   "fr": "min",
+   "en": "max",
+   "ou": "acevo_setup.py:343",
+   "texte": "min"
+  },
+  {
    "fr": "pneu plus chaud à l'intérieur : un peu moins de carrossage",
    "en": "tyre hotter on the inside: a bit less camber",
-   "ou": "acevo_setup.py:435",
+   "ou": "acevo_setup.py:483",
    "texte": "band binnenkant warmer: iets minder camber"
   },
   {
    "fr": "pneu plus chaud à l'extérieur : un peu plus de carrossage",
    "en": "tyre hotter on the outside: a bit more camber",
-   "ou": "acevo_setup.py:442",
+   "ou": "acevo_setup.py:490",
    "texte": "band buitenkant warmer: iets meer camber"
   },
   {
    "fr": "milieu du pneu trop chaud : moins de pression",
    "en": "tyre centre too hot: less pressure",
-   "ou": "acevo_setup.py:445",
+   "ou": "acevo_setup.py:493",
    "texte": "midden van de band te warm: minder druk"
   },
   {
    "fr": "bords du pneu trop chauds : plus de pression",
    "en": "tyre edges too hot: more pressure",
-   "ou": "acevo_setup.py:447",
+   "ou": "acevo_setup.py:495",
    "texte": "randen van de band te warm: meer druk"
   },
   {
    "fr": "Va en piste avec la voiture dans AC EVO : Apex trouve alors ses setups.",
    "en": "Get on track with the car in AC EVO: Apex then finds its setups.",
-   "ou": "acevo_setup.py:532",
+   "ou": "acevo_setup.py:580",
    "texte": "Ga met de auto de baan op in AC EVO: dan vindt Apex de setups."
   },
   {
    "fr": "Aucun setup enregistré pour la {0} sur ce circuit. Dans le garage d'AC EVO, enregistre ton setup (par exemple « Base »), puis reviens ici.",
    "en": "No saved setup for the {0} on this track. In the AC EVO garage, save your setup (for example \"Base\"), then come back here.",
-   "ou": "acevo_setup.py:538",
+   "ou": "acevo_setup.py:586",
    "texte": "Geen opgeslagen setup voor de {0} op dit circuit. Sla je setup op in de garage van AC EVO (bijvoorbeeld ‘Base’) en kom dan terug."
   },
   {
    "fr": "Ce setup ne se lit pas : choisis-en un autre.",
    "en": "This setup can't be read: pick another one.",
-   "ou": "acevo_setup.py:549",
+   "ou": "acevo_setup.py:597",
    "texte": "Deze setup is niet te lezen: kies een andere."
   },
   {
    "fr": "Choisis d'abord le setup chargé dans le jeu.",
    "en": "First choose the setup loaded in the game.",
-   "ou": "acevo_setup.py:559",
+   "ou": "acevo_setup.py:607",
    "texte": "Kies eerst de setup die in de game geladen is."
   },
   {
    "fr": "Coche au moins un réglage.",
    "en": "Tick at least one setting.",
-   "ou": "acevo_setup.py:562",
+   "ou": "acevo_setup.py:610",
    "texte": "Vink minstens één instelling aan."
   },
   {
    "fr": "Un fichier de ce nom existe et n'est pas à Apex : rien n'a été écrit.",
    "en": "A file with that name exists and isn't Apex's: nothing was written.",
-   "ou": "acevo_setup.py:574",
+   "ou": "acevo_setup.py:622",
    "texte": "Er bestaat al een bestand met die naam en het is niet van Apex: er is niets geschreven."
   },
   {
    "fr": "Écriture impossible ({0}).",
    "en": "Can't write the file ({0}).",
-   "ou": "acevo_setup.py:580",
+   "ou": "acevo_setup.py:628",
    "texte": "Schrijven niet mogelijk ({0})."
   },
   {
@@ -1200,92 +1206,80 @@
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1910",
+   "ou": "alerts.py:1915",
    "texte": "De baan koelt af: {0} graden, {1} minder. Iets minder grip, let op bij het remmen."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1918",
+   "ou": "alerts.py:1923",
    "texte": "De baan warmt op: {0} graden, {1} meer. Let op je banden."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:2006",
+   "ou": "alerts.py:2011",
    "texte": "Weer: regen waarschijnlijk over ongeveer {0} minuten, {1} % kans."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:2015",
+   "ou": "alerts.py:2020",
    "texte": "Weer: het droogt op over ongeveer {0} minuten."
   },
   {
    "fr": "Caution, on fait le point.",
    "en": "Caution, here's the picture.",
-   "ou": "alerts.py:2064",
+   "ou": "alerts.py:2069",
    "texte": "Caution, even de stand van zaken."
   },
   {
    "fr": "Stands ouverts.",
    "en": "Pits are open.",
-   "ou": "alerts.py:2067",
+   "ou": "alerts.py:2072",
    "texte": "Pits open."
   },
   {
    "fr": "Stands fermés pour l'instant.",
    "en": "Pits closed for now.",
-   "ou": "alerts.py:2067",
+   "ou": "alerts.py:2072",
    "texte": "Pits voorlopig dicht."
   },
   {
    "fr": "Il reste environ {0} tour{1}.",
    "en": "About {0} lap{1} to go.",
-   "ou": "alerts.py:2074",
+   "ou": "alerts.py:2079",
    "texte": "Nog ongeveer {0} {1?ronden:ronde}."
   },
   {
    "fr": "Les stands sont ouverts. ",
    "en": "Pits are open. ",
-   "ou": "alerts.py:2080",
+   "ou": "alerts.py:2085",
    "texte": "De pits zijn open. "
   },
   {
    "fr": "{0} voiture{1} au stand pendant la caution.",
    "en": "{0} car{1} pitting under the caution.",
-   "ou": "alerts.py:2087",
+   "ou": "alerts.py:2092",
    "texte": "{0} {1?auto's:auto} in de pits tijdens de caution."
   },
   {
    "fr": "Tes pneus ont {0} tours.",
    "en": "Your tyres have {0} laps.",
-   "ou": "alerts.py:2099",
+   "ou": "alerts.py:2104",
    "texte": "Je banden hebben {0} ronden."
   },
   {
    "fr": " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
    "en": " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
-   "ou": "alerts.py:2102",
+   "ou": "alerts.py:2107",
    "texte": " Brandstof is goed: kom binnen voor nieuwe banden als je wilt, anders blijf buiten om je plek te houden."
   },
   {
    "fr": " Reste dehors.",
    "en": " Stay out.",
-   "ou": "alerts.py:2107",
+   "ou": "alerts.py:2112",
    "texte": " Blijf buiten."
-  },
-  {
-   "fr": "L'essence suffit jusqu'à l'arrivée.",
-   "en": "Fuel is good to the end.",
-   "ou": "alerts.py:2115",
-   "texte": "De brandstof is genoeg tot de finish."
-  },
-  {
-   "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
-   "en": "You need {0} litres to finish: this is the time to pit.",
-   "ou": "alerts.py:2119",
-   "texte": "Je hebt {0} liter nodig om te finishen: dit is het moment om binnen te komen."
   },
   {
    "fr": "Des deux côtés !",
@@ -1294,9 +1288,21 @@
    "texte": "Drie naast elkaar!"
   },
   {
+   "fr": "L'essence suffit jusqu'à l'arrivée.",
+   "en": "Fuel is good to the end.",
+   "ou": "alerts.py:2120",
+   "texte": "De brandstof is genoeg tot de finish."
+  },
+  {
+   "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
+   "en": "You need {0} litres to finish: this is the time to pit.",
+   "ou": "alerts.py:2124",
+   "texte": "Je hebt {0} liter nodig om te finishen: dit is het moment om binnen te komen."
+  },
+  {
    "fr": "Il te faudra {0} litres pour finir, prépare-toi à rentrer.",
    "en": "You'll need {0} litres to finish, get ready to pit.",
-   "ou": "alerts.py:2123",
+   "ou": "alerts.py:2128",
    "texte": "Je hebt {0} liter nodig om te finishen, maak je klaar om binnen te komen."
   },
   {
@@ -1318,51 +1324,51 @@
    "texte": "Vrij!"
   },
   {
-   "fr": "intérieure",
-   "en": "inside",
-   "ou": "alerts.py:2155",
-   "texte": "binnen"
-  },
-  {
-   "fr": "extérieure",
-   "en": "outside",
-   "ou": "alerts.py:2155",
-   "texte": "buiten"
-  },
-  {
-   "fr": "la pace car",
-   "en": "the pace car",
-   "ou": "alerts.py:2156",
-   "texte": "de pace car"
-  },
-  {
-   "fr": "la {0}",
-   "en": "the number {0}",
-   "ou": "alerts.py:2156",
-   "texte": "de {0}"
-  },
-  {
-   "fr": "File {0}, derrière {1}.",
-   "en": "{0} line, behind {1}.",
-   "ou": "alerts.py:2157",
-   "texte": "Rij {0}, achter {1}."
-  },
-  {
    "fr": "Deux à gauche !",
    "en": "Two cars left!",
    "ou": "alerts.py:216",
    "texte": "Twee links!"
   },
   {
+   "fr": "intérieure",
+   "en": "inside",
+   "ou": "alerts.py:2160",
+   "texte": "binnen"
+  },
+  {
+   "fr": "extérieure",
+   "en": "outside",
+   "ou": "alerts.py:2160",
+   "texte": "buiten"
+  },
+  {
+   "fr": "la pace car",
+   "en": "the pace car",
+   "ou": "alerts.py:2161",
+   "texte": "de pace car"
+  },
+  {
+   "fr": "la {0}",
+   "en": "the number {0}",
+   "ou": "alerts.py:2161",
+   "texte": "de {0}"
+  },
+  {
+   "fr": "File {0}, derrière {1}.",
+   "en": "{0} line, behind {1}.",
+   "ou": "alerts.py:2162",
+   "texte": "Rij {0}, achter {1}."
+  },
+  {
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
-   "ou": "alerts.py:2160",
+   "ou": "alerts.py:2165",
    "texte": "Je hebt de free pass: je krijgt je ronde terug."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
    "en": "Wave around: go past the pace car and join the end of the line.",
-   "ou": "alerts.py:2164",
+   "ou": "alerts.py:2169",
    "texte": "Wave around: rijd langs de pace car en sluit achteraan aan."
   },
   {
@@ -1374,61 +1380,61 @@
   {
    "fr": "Tu pars en fin de file.",
    "en": "You start at the end of the line.",
-   "ou": "alerts.py:2171",
+   "ou": "alerts.py:2176",
    "texte": "Je start achteraan."
   },
   {
    "fr": "La pace car rentre à la fin de ce tour, prépare la relance.",
    "en": "Pace car is in this lap, get ready for the restart.",
-   "ou": "alerts.py:2178",
+   "ou": "alerts.py:2183",
    "texte": "De pace car gaat aan het eind van deze ronde naar binnen, klaar voor de herstart."
   },
   {
    "fr": "Vert, vert, vert ! C'est parti !",
    "en": "Green, green, green! Go!",
-   "ou": "alerts.py:2182",
+   "ou": "alerts.py:2187",
    "texte": "Groen, groen, groen! Gaan!"
   },
   {
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
-   "ou": "alerts.py:2247",
+   "ou": "alerts.py:2252",
    "texte": "Te snel in de pitstraat! Limiet {0} km/u."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
-   "ou": "alerts.py:2255",
+   "ou": "alerts.py:2260",
    "texte": "Nog steeds te snel, je krijgt een straf!"
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:2260",
+   "ou": "alerts.py:2265",
    "texte": "Pitlimiter!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:2263",
+   "ou": "alerts.py:2268",
    "texte": "Pitlimiter, anders krijg je een straf!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:2297",
+   "ou": "alerts.py:2302",
    "texte": "Let op bij de uitgang, er komt een {0} aan, hou je lijn."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:2303",
+   "ou": "alerts.py:2308",
    "texte": "Let op bij de uitgang, er komen {0} auto's aan, hou je lijn."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:2310",
+   "ou": "alerts.py:2315",
    "texte": "Pituitgang is vrij."
   },
   {
@@ -2106,13 +2112,13 @@
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1566",
+   "ou": "app.py:1571",
    "texte": "Deze setup bestaat niet meer."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1579",
+   "ou": "app.py:1584",
    "texte": "Opgeslagen in {0}. Laad het in de garage."
   },
   {
@@ -2124,7 +2130,7 @@
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1611",
+   "ou": "app.py:1616",
    "texte": "Setup teruggezet naar versie {0}. Laad het opnieuw in de garage."
   },
   {
@@ -2136,31 +2142,31 @@
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1646",
+   "ou": "app.py:1651",
    "texte": "Opgeslagen in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1653",
+   "ou": "app.py:1658",
    "texte": "Setup {0} bijgewerkt, versie {1}. Laad het opnieuw in de garage, ik analyseer opnieuw."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1681",
+   "ou": "app.py:1686",
    "texte": "Radiocheck, hoor je me hier?"
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1701",
+   "ou": "app.py:1706",
    "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1708",
+   "ou": "app.py:1713",
    "texte": "Radiocheck. Hoor je me? We zijn klaar om te racen."
   },
   {
@@ -2178,7 +2184,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2096",
+   "ou": "app.py:2101",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -2492,12 +2498,6 @@
    "en": "exit",
    "ou": "behavior.py:176",
    "texte": "de uitgang"
-  },
-  {
-   "fr": "min",
-   "en": "bout",
-   "ou": "behavior.py:211",
-   "texte": "min"
   },
   {
    "fr": "max",
@@ -11512,627 +11512,651 @@
    "texte": "<span class=\"good\">✓ {0} gemaakt</span> — laad het in de garage van AC EVO en controleer de waarden."
   },
   {
+   "fr": "Une valeur n'a pas bougé au garage ? Clique dessus : c'était la limite du réglage, Apex s'en souviendra.",
+   "en": "A value didn't change in the garage? Click it: it was the setting's limit, Apex will remember.",
+   "ou": "ui/index.html:1676",
+   "texte": "Is een waarde in de garage niet veranderd? Klik erop: dat was de limiet van de instelling, Apex onthoudt het."
+  },
+  {
+   "fr": "pas pris",
+   "en": "not taken",
+   "ou": "ui/index.html:1677",
+   "texte": "niet overgenomen"
+  },
+  {
+   "fr": "✓ Limite retenue",
+   "en": "✓ Limit saved",
+   "ou": "ui/index.html:1684",
+   "texte": "✓ Limiet opgeslagen"
+  },
+  {
+   "fr": "Impossible",
+   "en": "Not possible",
+   "ou": "ui/index.html:1684",
+   "texte": "Niet mogelijk"
+  },
+  {
    "fr": "Copie le fichier du setup et ouvre le forum setups AC EVO sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the AC EVO setups forum on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:1678",
+   "ou": "ui/index.html:1694",
    "texte": "Kopieert het setupbestand en opent het AC EVO-setupforum op Discord: druk gewoon op Ctrl+V."
   },
   {
    "fr": "Copie le fichier du setup et ouvre le salon setups LMU sur Discord : il ne reste qu'à faire Ctrl+V.",
    "en": "Copies the setup file and opens the LMU setups channel on Discord: just press Ctrl+V.",
-   "ou": "ui/index.html:1679",
+   "ou": "ui/index.html:1695",
    "texte": "Kopieert het setupbestand en opent het LMU-setupkanaal op Discord: je hoeft alleen nog Ctrl+V te doen."
   },
   {
    "fr": "Circuit détecté : {0}",
    "en": "Track detected: {0}",
-   "ou": "ui/index.html:1681",
+   "ou": "ui/index.html:1697",
    "texte": "Circuit gevonden: {0}"
   },
   {
    "fr": "Aucun circuit détecté pour l'instant (lance le jeu, ou choisis le dossier).",
    "en": "No track detected yet (start the game, or choose the folder).",
-   "ou": "ui/index.html:1688",
+   "ou": "ui/index.html:1704",
    "texte": "Nog geen circuit gevonden (start het spel of kies de map)."
   },
   {
    "fr": "Dossier des setups LMU introuvable : {0}",
    "en": "LMU setups folder not found: {0}",
-   "ou": "ui/index.html:1689",
+   "ou": "ui/index.html:1705",
    "texte": "LMU-setupmap niet gevonden: {0}"
   },
   {
    "fr": "Setup en cours : setup d'usine (pas encore enregistré)",
    "en": "Current setup: default setup (not saved yet)",
-   "ou": "ui/index.html:1703",
+   "ou": "ui/index.html:1719",
    "texte": "Huidige setup: standaardsetup (nog niet opgeslagen)"
   },
   {
    "fr": "Ce setup a été fait pour la {0}, mais tu es en {1}.",
    "en": "This setup was made for the {0}, but you're in the {1}.",
-   "ou": "ui/index.html:1706",
+   "ou": "ui/index.html:1722",
    "texte": "Deze setup is gemaakt voor de {0}, maar je rijdt in de {1}."
   },
   {
    "fr": "Même voiture : la copie APEX sera convertie pour ta version.",
    "en": "Same car: the APEX copy will be converted for your version.",
-   "ou": "ui/index.html:1707",
+   "ou": "ui/index.html:1723",
    "texte": "Zelfde auto: de APEX-kopie wordt omgezet voor jouw versie."
   },
   {
    "fr": "FAIT EN PISTE",
    "en": "SET ON TRACK",
-   "ou": "ui/index.html:1718",
+   "ou": "ui/index.html:1734",
    "texte": "INGESTELD OP DE BAAN"
   },
   {
    "fr": "ESSENCE",
    "en": "FUEL",
-   "ou": "ui/index.html:1718",
+   "ou": "ui/index.html:1734",
    "texte": "BRANDSTOF"
   },
   {
    "fr": "Conseillé",
    "en": "Suggested",
-   "ou": "ui/index.html:1729",
+   "ou": "ui/index.html:1745",
    "texte": "Aanbevolen"
   },
   {
    "fr": "v1 · ton setup de départ ({0})",
    "en": "v1 · your starting setup ({0})",
-   "ou": "ui/index.html:1738",
+   "ou": "ui/index.html:1754",
    "texte": "v1 · je startsetup ({0})"
   },
   {
    "fr": "depuis",
    "en": "from",
-   "ou": "ui/index.html:1738",
+   "ou": "ui/index.html:1754",
    "texte": "vanaf"
   },
   {
    "fr": "la plus rapide",
    "en": "fastest",
-   "ou": "ui/index.html:1739",
+   "ou": "ui/index.html:1755",
    "texte": "de snelste"
   },
   {
    "fr": "dans le fichier APEX",
    "en": "in the APEX file",
-   "ou": "ui/index.html:1740",
+   "ou": "ui/index.html:1756",
    "texte": "in het APEX-bestand"
   },
   {
    "fr": "Remettre cette version",
    "en": "Restore this version",
-   "ou": "ui/index.html:1743",
+   "ou": "ui/index.html:1759",
    "texte": "Deze versie terugzetten"
   },
   {
    "fr": "setup de départ",
    "en": "starting setup",
-   "ou": "ui/index.html:1745",
+   "ou": "ui/index.html:1761",
    "texte": "startsetup"
   },
   {
    "fr": "Fichier dans LMU : <b>{0}</b> (un seul fichier {1}, mis à jour à chaque version)",
    "en": "File in LMU: <b>{0}</b> (one {1} file, updated with each version)",
-   "ou": "ui/index.html:1746",
+   "ou": "ui/index.html:1762",
    "texte": "Bestand in LMU: <b>{0}</b> (één enkel {1}-bestand, bijgewerkt bij elke versie)"
   },
   {
    "fr": "Bilan",
    "en": "Review",
-   "ou": "ui/index.html:1748",
+   "ou": "ui/index.html:1764",
    "texte": "Balans"
   },
   {
    "fr": "Revenir à",
    "en": "Go back to",
-   "ou": "ui/index.html:1749",
+   "ou": "ui/index.html:1765",
    "texte": "Terug naar"
   },
   {
    "fr": "<br>Pas encore de version créée par Apex Radio sur ce circuit.",
    "en": "<br>No version created by Apex Radio on this track yet.",
-   "ou": "ui/index.html:1751",
+   "ou": "ui/index.html:1767",
    "texte": "<br>Apex Radio heeft op dit circuit nog geen versie gemaakt."
   },
   {
    "fr": "<span class=\"good\">{0} remis en {1}</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} restored to {1}</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1754",
+   "ou": "ui/index.html:1770",
    "texte": "<span class=\"good\">{0} teruggezet naar {1}</span> — laad het opnieuw in de LMU-garage."
   },
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1775",
+   "ou": "ui/index.html:1791",
    "texte": "gemeten verbruik {0} L/ronde"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1775",
+   "ou": "ui/index.html:1791",
    "texte": "verbruik nog niet gemeten"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1776",
+   "ou": "ui/index.html:1792",
    "texte": "bij de start"
   },
   {
    "fr": "Durée de la qualif",
    "en": "Qualifying length",
-   "ou": "ui/index.html:1777",
+   "ou": "ui/index.html:1793",
    "texte": "Duur van de kwalificatie"
   },
   {
    "fr": "Durée de la qualif en minutes",
    "en": "Qualifying length in minutes",
-   "ou": "ui/index.html:1777",
+   "ou": "ui/index.html:1793",
    "texte": "Duur van de kwalificatie in minuten"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1777",
+   "ou": "ui/index.html:1793",
    "texte": "Raceduur in minuten"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1778",
+   "ou": "ui/index.html:1794",
    "texte": "of"
   },
   {
    "fr": "Nombre de tours lancés",
    "en": "Number of flying laps",
-   "ou": "ui/index.html:1778",
+   "ou": "ui/index.html:1794",
    "texte": "Aantal vliegende rondes"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1778",
+   "ou": "ui/index.html:1794",
    "texte": "Aantal ronden"
   },
   {
    "fr": "tours lancés",
    "en": "flying laps",
-   "ou": "ui/index.html:1778",
+   "ou": "ui/index.html:1794",
    "texte": "vliegende rondes"
   },
   {
    "fr": "Dégâts",
    "en": "Damage",
-   "ou": "ui/index.html:1816",
+   "ou": "ui/index.html:1832",
    "texte": "Schade"
   },
   {
    "fr": "arraché",
    "en": "off",
-   "ou": "ui/index.html:1817",
+   "ou": "ui/index.html:1833",
    "texte": "eraf"
   },
   {
    "fr": "gros dégâts",
    "en": "heavy",
-   "ou": "ui/index.html:1817",
+   "ou": "ui/index.html:1833",
    "texte": "zware schade"
   },
   {
    "fr": "léger",
    "en": "light",
-   "ou": "ui/index.html:1817",
+   "ou": "ui/index.html:1833",
    "texte": "licht"
   },
   {
    "fr": "Crevaison",
    "en": "Puncture",
-   "ou": "ui/index.html:1821",
+   "ou": "ui/index.html:1837",
    "texte": "Lekke band"
   },
   {
    "fr": "Roue perdue",
    "en": "Wheel lost",
-   "ou": "ui/index.html:1822",
+   "ou": "ui/index.html:1838",
    "texte": "Wiel verloren"
   },
   {
    "fr": "Aéro",
    "en": "Aero",
-   "ou": "ui/index.html:1823",
+   "ou": "ui/index.html:1839",
    "texte": "Aero"
   },
   {
    "fr": "Suspension",
    "en": "Suspension",
-   "ou": "ui/index.html:1824",
+   "ou": "ui/index.html:1840",
    "texte": "Ophanging"
   },
   {
    "fr": "Voiture intacte",
    "en": "No damage",
-   "ou": "ui/index.html:1825",
+   "ou": "ui/index.html:1841",
    "texte": "Geen schade"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1831",
+   "ou": "ui/index.html:1847",
    "texte": "Kies je radioknop (stuur of toetsenbord)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1832",
+   "ou": "ui/index.html:1848",
    "texte": "Test de stem van de engineer"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1833",
+   "ou": "ui/index.html:1849",
    "texte": "Hou je radioknop ingedrukt en zeg „hoor je me?\""
   },
   {
    "fr": "Lance ton jeu",
    "en": "Start your game",
-   "ou": "ui/index.html:1834",
+   "ou": "ui/index.html:1850",
    "texte": "Start je game"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1840",
+   "ou": "ui/index.html:1856",
    "texte": "▶ Starten"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1840",
+   "ou": "ui/index.html:1856",
    "texte": "Instellen"
   },
   {
    "fr": "Merci à ceux qui soutiennent Apex : {0}.",
    "en": "Thanks to the people who support Apex: {0}.",
-   "ou": "ui/index.html:1855",
+   "ou": "ui/index.html:1871",
    "texte": "Bedankt aan iedereen die Apex steunt: {0}."
   },
   {
    "fr": "Apex t'accompagne depuis {0} h et {1} courses. Il reste gratuit grâce à ceux qui le soutiennent : si tu veux donner un coup de main, même un café, ça aide vraiment.",
    "en": "Apex has been with you for {0} h and {1} races. It stays free thanks to the people who support it: if you'd like to help, even a coffee really makes a difference.",
-   "ou": "ui/index.html:1863",
+   "ou": "ui/index.html:1879",
    "texte": "Apex is al {0} u en {1} races bij je. Het blijft gratis dankzij de mensen die het steunen: wil je een handje helpen, dan helpt zelfs een koffie echt."
   },
   {
    "fr": "fr-FR",
    "en": "en-GB",
-   "ou": "ui/index.html:1876",
+   "ou": "ui/index.html:1891",
    "texte": "nl-NL"
   },
   {
    "fr": "Ton meilleur : {0}, {1}e sur {2}.",
    "en": "Your best: {0}, P{1} of {2}.",
-   "ou": "ui/index.html:1879",
+   "ou": "ui/index.html:1894",
    "texte": "Je beste: {0}, P{1} van {2}."
   },
   {
    "fr": "Ton meilleur : {0}.",
    "en": "Your best: {0}.",
-   "ou": "ui/index.html:1880",
+   "ou": "ui/index.html:1895",
    "texte": "Je beste: {0}."
   },
   {
    "fr": "Pour participer : ⚙️ Réglages → Site Apex Radio, relie ton compte et coche « Envoyer mes records perso ».",
    "en": "To take part: ⚙️ Settings → Apex Radio website, link your account and tick « Send my personal bests ».",
-   "ou": "ui/index.html:1881",
+   "ou": "ui/index.html:1896",
    "texte": "Om mee te doen: ⚙️ Instellingen → Apex Radio-website, koppel je account en vink « Mijn persoonlijke records versturen » aan."
   },
   {
    "fr": "Pour participer : coche « Envoyer mes records perso » (⚙️ Réglages → Site Apex Radio).",
    "en": "To take part: tick « Send my personal bests » (⚙️ Settings → Apex Radio website).",
-   "ou": "ui/index.html:1882",
+   "ou": "ui/index.html:1897",
    "texte": "Om mee te doen: vink « Mijn persoonlijke records versturen » aan (⚙️ Instellingen → Apex Radio-website)."
   },
   {
    "fr": "Roule-y avec Apex : ton meilleur tour valide sur le sec compte tout seul.",
    "en": "Drive there with Apex: your best valid dry lap counts by itself.",
-   "ou": "ui/index.html:1883",
+   "ou": "ui/index.html:1898",
    "texte": "Rijd daar met Apex: je beste geldige ronde op droge baan telt vanzelf."
   },
   {
    "fr": "{0} · {1} (Le Mans Ultimate), jusqu'à {2}.",
    "en": "{0} · {1} (Le Mans Ultimate), until {2}.",
-   "ou": "ui/index.html:1884",
+   "ou": "ui/index.html:1899",
    "texte": "{0} · {1} (Le Mans Ultimate), tot {2}."
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1922",
+   "ou": "ui/index.html:1937",
    "texte": "⏳ Wordt gestart…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1942",
+   "ou": "ui/index.html:1957",
    "texte": "Weer tonen"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1971",
+   "ou": "ui/index.html:1986",
    "texte": "Plak eerst de webhook-link."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1972",
+   "ou": "ui/index.html:1987",
    "texte": "Bezig met testen…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1974",
+   "ou": "ui/index.html:1989",
    "texte": "✓ Gekoppeld! Er is een testbericht in het kanaal aangekomen."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1975",
+   "ou": "ui/index.html:1990",
    "texte": "Deze link is geen Discord-webhook."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1979",
+   "ou": "ui/index.html:1994",
    "texte": "Webhook verwijderd."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le forum setups AC EVO : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the AC EVO setups forum: press Ctrl+V.",
-   "ou": "ui/index.html:1983",
+   "ou": "ui/index.html:1998",
    "texte": "✓ ‘{0}’ gekopieerd, Discord opent het AC EVO-setupforum: druk op Ctrl+V."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1984",
+   "ou": "ui/index.html:1999",
    "texte": "✓ '{0}' gekopieerd, Discord opent het LMU-setupkanaal: druk op Ctrl+V."
   },
   {
    "fr": "Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.",
    "en": "No track detected: start the game and go to the track (the garage is enough), then try again.",
-   "ou": "ui/index.html:1985",
+   "ou": "ui/index.html:2000",
    "texte": "Geen circuit herkend: start het spel en ga naar het circuit (de garage is genoeg), en probeer het dan opnieuw."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:1986",
+   "ou": "ui/index.html:2001",
    "texte": "Nog geen setup voor dit circuit: kies hem in stap 1 of maak het APEX-bestand."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:1987",
+   "ou": "ui/index.html:2002",
    "texte": "Kan het bestand niet kopiëren."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:1990",
+   "ou": "ui/index.html:2005",
    "texte": "Versturen…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:1992",
+   "ou": "ui/index.html:2007",
    "texte": "✓ '{0}' verstuurd naar het teamkanaal."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:1994",
+   "ou": "ui/index.html:2009",
    "texte": "Nog geen setup voor dit circuit."
   },
   {
    "fr": "Pas de confirmation reçue : relance la liaison.",
    "en": "No confirmation received: start the link again.",
-   "ou": "ui/index.html:2002",
+   "ou": "ui/index.html:2017",
    "texte": "Geen bevestiging ontvangen: start het koppelen opnieuw."
   },
   {
    "fr": "Le site a refusé la liaison : relance-la.",
    "en": "The website refused the link: start it again.",
-   "ou": "ui/index.html:2003",
+   "ou": "ui/index.html:2018",
    "texte": "De website heeft het koppelen geweigerd: start het opnieuw."
   },
   {
    "fr": "Apex a été délié depuis le site.",
    "en": "Apex was unlinked from the website.",
-   "ou": "ui/index.html:2004",
+   "ou": "ui/index.html:2019",
    "texte": "Apex is via de website ontkoppeld."
   },
   {
    "fr": "Site injoignable pour l'instant : Apex réessaiera tout seul.",
    "en": "Website unreachable for now: Apex will try again by itself.",
-   "ou": "ui/index.html:2005",
+   "ou": "ui/index.html:2020",
    "texte": "Website nu niet bereikbaar: Apex probeert het zelf opnieuw."
   },
   {
    "fr": "Impossible d'ouvrir le navigateur.",
    "en": "Couldn't open the browser.",
-   "ou": "ui/index.html:2006",
+   "ou": "ui/index.html:2021",
    "texte": "De browser kan niet worden geopend."
   },
   {
    "fr": "Liaison gardée pour cette séance seulement : Windows refuse l'enregistrement.",
    "en": "Link kept for this session only: Windows refused to save it.",
-   "ou": "ui/index.html:2007",
+   "ou": "ui/index.html:2022",
    "texte": "Koppeling alleen voor deze sessie: Windows weigert het opslaan."
   },
   {
    "fr": "Souci avec le site ({0}).",
    "en": "Problem with the website ({0}).",
-   "ou": "ui/index.html:2008",
+   "ou": "ui/index.html:2023",
    "texte": "Probleem met de website ({0})."
   },
   {
    "fr": "Une page du site s'ouvre dans ton navigateur : connecte-toi avec Discord, puis clique sur « Relier ».",
    "en": "A website page opens in your browser: log in with Discord, then click \"Link\".",
-   "ou": "ui/index.html:2013",
+   "ou": "ui/index.html:2028",
    "texte": "Er opent een pagina van de website in je browser: log in met Discord en klik daarna op ‘Link’."
   },
   {
    "fr": "Impossible de lancer la liaison.",
    "en": "Couldn't start the link.",
-   "ou": "ui/index.html:2014",
+   "ou": "ui/index.html:2029",
    "texte": "Het koppelen kan niet worden gestart."
   },
   {
    "fr": "Apex n'est plus relié au site.",
    "en": "Apex is no longer linked to the website.",
-   "ou": "ui/index.html:2017",
+   "ou": "ui/index.html:2032",
    "texte": "Apex is niet meer aan de website gekoppeld."
   },
   {
    "fr": "Tes records partent au classement dans quelques secondes.",
    "en": "Your personal bests go to the leaderboard in a few seconds.",
-   "ou": "ui/index.html:2021",
+   "ou": "ui/index.html:2036",
    "texte": "Je persoonlijke records gaan over een paar seconden naar het klassement."
   },
   {
    "fr": "Tes prochains records ne seront plus envoyés.",
    "en": "Your next personal bests won't be sent.",
-   "ou": "ui/index.html:2022",
+   "ou": "ui/index.html:2037",
    "texte": "Je volgende records worden niet meer verstuurd."
   },
   {
    "fr": "Tes trophées partent sur le site dans quelques secondes.",
    "en": "Your trophies go to the website in a few seconds.",
-   "ou": "ui/index.html:2027",
+   "ou": "ui/index.html:2042",
    "texte": "Je trofeeën gaan over een paar seconden naar de website."
   },
   {
    "fr": "Tes trophées sont retirés du site.",
    "en": "Your trophies are removed from the website.",
-   "ou": "ui/index.html:2028",
+   "ou": "ui/index.html:2043",
    "texte": "Je trofeeën worden van de website gehaald."
   },
   {
    "fr": "✓ Setup en ligne sur le site.",
    "en": "✓ Setup is online on the website.",
-   "ou": "ui/index.html:2033",
+   "ou": "ui/index.html:2048",
    "texte": "✓ Setup staat online op de website."
   },
   {
    "fr": "Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.",
    "en": "Link Apex to the website first: ⚙️ Settings → Apex Radio website.",
-   "ou": "ui/index.html:2034",
+   "ou": "ui/index.html:2049",
    "texte": "Koppel Apex eerst aan de website: ⚙️ Instellingen → Apex Radio-website."
   },
   {
    "fr": "Envoi impossible ({0}).",
    "en": "Couldn't send ({0}).",
-   "ou": "ui/index.html:2037",
+   "ou": "ui/index.html:2052",
    "texte": "Versturen niet mogelijk ({0})."
   },
   {
    "fr": "Voir sur le site",
    "en": "View on the website",
-   "ou": "ui/index.html:2040",
+   "ou": "ui/index.html:2055",
    "texte": "Bekijk op de website"
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:2048",
+   "ou": "ui/index.html:2063",
    "texte": "Update wordt geïnstalleerd… Apex sluit en opent daarna vanzelf weer."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:2054",
+   "ou": "ui/index.html:2069",
    "texte": "Installeren lukt niet, gebruik de knop DOWNLOADEN."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:2091",
+   "ou": "ui/index.html:2106",
    "texte": "<span class=\"good\">{0} opgeslagen</span> — je gewone APEX-bestand is niet veranderd. Laad deze nieuwe setup in de LMU-garage om hem te proberen."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:2103",
+   "ou": "ui/index.html:2118",
    "texte": "<span class=\"good\">{0} bijgewerkt ({1})</span> — laad hem opnieuw in de LMU-garage."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:2116",
+   "ou": "ui/index.html:2131",
    "texte": "<span class=\"good\">{0} bijgewerkt ({1})</span> — laad het opnieuw in de LMU-garage en rij dan een paar ronden om te vergelijken."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:2117",
+   "ou": "ui/index.html:2132",
    "texte": "Je basissetup was {0}: ik heb de APEX-kopie omgezet voor de LMP2 {1} (zelfde auto, Oreca 07). Controleer de instellingen in de garage voor je gaat rijden."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:2135",
+   "ou": "ui/index.html:2150",
    "texte": "✓ Klaar, vastzetten"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:2135",
+   "ou": "ui/index.html:2150",
    "texte": "Overlays plaatsen"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:2136",
+   "ou": "ui/index.html:2151",
    "texte": "Alles tonen"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:2136",
+   "ou": "ui/index.html:2151",
    "texte": "Alles verbergen"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:2137",
+   "ou": "ui/index.html:2152",
    "texte": "Beschikbaar in het Apex Radio-venster (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:2138",
+   "ou": "ui/index.html:2153",
    "texte": "Sleep elk blok met de muis, scrollwiel (of − / +) voor de grootte en klik dan op „Klaar”."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:2152",
+   "ou": "ui/index.html:2167",
    "texte": "Kan het logboek niet kopiëren."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:2153",
+   "ou": "ui/index.html:2168",
    "texte": "Logboek gekopieerd! Plak het (Ctrl+V) op Discord, kanaal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:2154",
+   "ou": "ui/index.html:2169",
    "texte": "Logboek opgeslagen: sleep het bestand dat in de Verkenner is geopend naar Discord."
   },
   {

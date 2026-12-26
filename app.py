@@ -1549,12 +1549,17 @@ def make_handler(state: State):
             elif self.path == "/api/shortcut/clear":
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.clear_shortcut(json.loads(self.rfile.read(n) or b"{}").get("target", ""))
-            elif self.path in {"/api/setup/acevo/select", "/api/setup/acevo/create"}:
+            elif self.path in {"/api/setup/acevo/select", "/api/setup/acevo/create", "/api/setup/acevo/limite"}:
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
                 aw = state.acevo_ws
                 if aw is None:
                     out = {"ok": False, "error": L("L'atelier AC EVO n'est pas prêt.", "The AC EVO workshop isn't ready.")}
+                elif self.path.endswith("limite"):  # « le jeu ne l'a pas pris » : limite du réglage sur cette voiture
+                    try:
+                        out = aw.limit_hit(str(req.get("id") or ""), float(req.get("from")), float(req.get("to")))
+                    except (TypeError, ValueError):
+                        out = {"ok": False}
                 elif self.path.endswith("select"):
                     prev = aw.current()
                     try:

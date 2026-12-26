@@ -596,6 +596,9 @@ class ACEvoSource:
         self._t0 = time.monotonic()
         self._sess_key = None
         self._raw_seen = None
+        self._run = 0  # courses relancées dans la même séance (« Recommencer ») : chacune est une nouvelle course
+        self._laps_seen = 0
+        self._phase_seen = None
         self._roam_said = False
         self._prev = {}  # dernière position de chaque voiture (vitesse)
         self._stops = 0
@@ -759,10 +762,14 @@ class ACEvoSource:
         s.session, s.session_code = _session(sname, st.session)
         phase_name = _txt(g.session.phaseName)
         s.game_phase = _phase(phase_name)
+        if phase_name != self._phase_seen:
+            self._phase_seen = phase_name  # nom exact de la phase dans le journal (grille, départ, fin…)
+            print(f"  AC EVO : phase « {phase_name} »")
 
         key = (track, sname, st.sessionId, st.eventId)
         if key != self._sess_key:
             self._sess_key = key
+            self._laps_seen = 0
             self._t0 = time.monotonic()
             self._stops = 0
             self._prev.clear()
@@ -786,6 +793,17 @@ class ACEvoSource:
             s.max_laps = int(g.session.totalLap)
 
         s.laps_done = max(0, int(g.totalLapCount))
+        if s.session == "course" and s.laps_done < self._laps_seen:
+            # 26/12 : deux courses de suite à Brands Hatch, la 2e sans briefing ni départ (même séance pour le jeu)
+            self._run += 1
+            self._t0 = time.monotonic()
+            self._stops = 0
+            self._prev.clear()
+            self._prog.clear()
+            s.elapsed = 0.0
+            print(f"  AC EVO : course relancée (n° {self._run + 1} dans cette séance)")
+        self._laps_seen = s.laps_done
+        s.session_code += 100 * self._run  # clé de course nouvelle : départ, briefing, pneus froids refont leur travail
         s.lap_frac = min(1.0, max(0.0, float(g.npos)))
         s.last_lap = g.lastLapMs / 1000 if 0 < g.lastLapMs < 3_600_000 else None
         s.best_lap = g.bestLapMs / 1000 if 0 < g.bestLapMs < 3_600_000 else None

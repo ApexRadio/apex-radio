@@ -572,6 +572,12 @@ def loop(state: State, demo: bool) -> None:
         import behavior as _bh_mod
 
         _bh_mod.CAN_TYRE = lambda kind, i: state.workshop.can_tyre(kind, i)  # pas de conseil pneu impossible
+
+        def _evo_at_limit(car: str, param: str) -> bool:
+            aw = state.acevo_ws  # AC EVO : setup chargé de cette voiture (pas de conseil au-delà de ses limites)
+            return bool(aw is not None and car and aw.car == car and acevo_setup.at_limit(aw.setup(), param))
+
+        _bh_mod.AT_LIMIT = _evo_at_limit
     except Exception:
         pass
     print(f"  Setups LMU : {state.workshop.dir} ({'trouvé' if state.workshop.ok() else 'introuvable'})")

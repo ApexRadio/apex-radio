@@ -354,6 +354,19 @@ def learn_limit(car_id: str, key_id: str, value: float, side: str) -> None:
         pass
 
 
+# réglage conseillé à la radio (behavior._GARAGE_PARAM) -> (réglage AC EVO, sens du changement)
+RADIO_PARAMS = {"arb_f": ("arb_av", -1), "arb_r": ("arb_ar", -1), "wing": ("aileron", +1)}
+
+
+def at_limit(s: "CarSetup | None", param: str) -> bool:
+    """Vrai si le conseil radio (« barre antiroulis arrière plus souple ») est impossible avec ce setup : déjà au bout
+    pour cette voiture (26/12 : Apex conseillait la barre arrière plus souple, déjà au minimum sur la BMW M4)."""
+    k = RADIO_PARAMS.get(param)
+    if s is None or not k or s.get(k[0]) is None:
+        return False
+    return _step(s, k[0], None, k[1]) is None
+
+
 # ===================================================================== conseils
 def _step(s: CarSetup, key: str, wheel: str | None, clicks: float) -> float | None:
     v = s.get(key, wheel)

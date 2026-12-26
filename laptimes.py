@@ -262,8 +262,9 @@ class LapTimes:
         self._tl = tl
         if not s.lap_invalid or self._invalid or s.in_pits or getattr(self, "_told", False):
             return
-        if getattr(s, "session", "") == "course" and 0 < (getattr(s, "game_phase", 0) or 0) < 5:
-            return  # avant le feu vert (grille, tour de formation) : AC EVO marque le tour invalide, 21/12
+        phase = getattr(s, "game_phase", 0) or 0
+        if getattr(s, "session", "") == "course" and (0 < phase < 5 or (phase != 5 and not getattr(s, "laps_done", 0))):
+            return  # avant le feu vert (grille, tour de formation) : AC EVO marque le tour invalide, 21/12 et 26/12
 
         now = time.monotonic()
         if now - getattr(self, "_lap_t0", 0.0) < 2.0:  # début de tour : l'info du tour d'avant traîne parfois

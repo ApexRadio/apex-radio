@@ -205,6 +205,7 @@ def _tip(k: str, w: str) -> str:
 VEHICLE = ""  # voiture en cours (pour les réglages que le pilote dit déjà au bout)
 LAST_PARAM = None  # dernier réglage conseillé à la radio (« je suis déjà au mini » s'y rapporte)
 CAN_TYRE = None  # branché par app.py : atelier.can_tyre(kind, roue) -> le réglage n'est-il pas déjà au bout ?
+AT_LIMIT = None  # branché par app.py : AT_LIMIT(voiture, réglage) -> vrai si le setup chargé est déjà au bout (AC EVO, 26/12)
 
 # conseil garage -> (réglage, bout qui l'empêche)
 _GARAGE_PARAM = [
@@ -229,6 +230,12 @@ def _drop_blocked(text: str) -> str:
         hit = next(((pname, sides) for sub, pname, sides in _GARAGE_PARAM if sub in part), None)
         if hit and dl.blocked(VEHICLE, hit[0]) in hit[1]:
             continue
+        if hit and AT_LIMIT is not None:
+            try:
+                if AT_LIMIT(VEHICLE, hit[0]):
+                    continue  # AC EVO : barre arrière déjà au minimum dans le setup chargé, 26/12
+            except Exception:
+                pass
         if hit:
             LAST_PARAM = hit[0]
         keep.append(part)

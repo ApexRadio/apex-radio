@@ -78,14 +78,25 @@ def _faux_obs(tmp_path, password="secret"):
                     if name == "Webcam"
                     else []
                 }
-            elif kind == "TriggerHotkeyByName":
-                seen.append(("hotkey", m["d"]["requestData"]["hotkeyName"], m["d"]["requestData"]["contextName"]))
+            elif kind == "CallVendorRequest":
+                rq = m["d"]["requestData"]
+                seen.append(("vendor", rq["vendorName"], rq["requestType"], rq["requestData"]["source"]))
+                data = {"vendorName": rq["vendorName"], "requestType": rq["requestType"], "responseData": {"success": True}}
             elif kind not in ("SaveReplayBuffer", "CreateRecordChapter"):
                 ok = False
             send(
                 c,
                 {"op": 7, "d": {"requestType": kind, "requestId": rid, "requestStatus": {"result": ok, "code": 100}, "responseData": data}},
             )
+            if kind == "CallVendorRequest" and m["d"]["requestData"]["requestType"] == "replay_buffer_save":
+                cam = tmp_path / "2026-12-24 21-03-12 webcam.mkv"
+                cam.write_bytes(b"cam")
+                ev = {
+                    "vendorName": "source-record",
+                    "eventType": "replay_buffer_saved",
+                    "eventData": {"path": str(cam), "source": "Webcam"},
+                }
+                send(c, {"op": 5, "d": {"eventType": "VendorEvent", "eventIntent": 512, "eventData": ev}})
             if kind == "SaveReplayBuffer":
                 replay.write_bytes(b"video")
                 send(
@@ -110,7 +121,8 @@ def test_clip_garde_renomme_et_note(tmp_path):
     c._clip("depassement", {"pos": 3})
     assert (tmp_path / "Replay 2026-12-24 21-03-11 - Dépassement P3.mkv").exists()
     assert "SaveReplayBuffer" in seen and "CreateRecordChapter" in seen
-    assert ("hotkey", "ReplayBuffer.Save", "Webcam - Source Record") in seen  # le clip de la webcam, à part (26/12)
+    assert ("vendor", "source-record", "replay_buffer_save", "Webcam") in seen  # le clip de la webcam, à part (26/12)
+    assert (tmp_path / "2026-12-24 21-03-12 webcam - Dépassement P3.mkv").exists()  # renommé avec le moment
     note = next((tmp_path / "Clips").glob("moments *.txt")).read_text(encoding="utf-8")
     assert "enregistrement 00:12:34 · Spa · tour 5 · Dépassement P3 · Replay 2026-12-24 21-03-11 - Dépassement P3.mkv" in note
 

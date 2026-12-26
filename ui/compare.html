@@ -31,6 +31,10 @@
   .pick .grp { display:flex; align-items:center; gap:8px; min-width:0; }
   .dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; }
   #msg { flex-basis:100%; font-size:12px; color:var(--muted); }
+  #sitebox { flex-basis:100%; font-size:13px; }
+  #sitebox table { width:100%; border-collapse:collapse; margin-top:8px; }
+  #sitebox td { padding:5px 8px; border-top:1px solid var(--line2); }
+  #sitebox td.t { font-family:var(--mono, monospace); text-align:right; }
   body.drag main { outline:2px dashed var(--accent); outline-offset:4px; border-radius:16px; }
   /* cartes pilotes */
   .drivers { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; }
@@ -106,10 +110,12 @@
     <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
       <button id="shareA" class="btn">⇪ <span id="tsa">Partager A</span></button>
       <button id="shareB" class="btn">⇪ <span id="tsb">Partager B</span></button>
+      <button id="siteb" class="btn">🌐 <span id="tsite">Tours du site</span></button>
       <button id="imp" class="btn">⇩ <span id="timp">Importer un tour</span></button>
       <input id="file" type="file" accept=".apexlap,.json" multiple hidden>
     </span>
     <div id="msg"></div>
+    <div id="sitebox" hidden></div>
   </div>
   <div id="none" class="card empty" hidden></div>
   <div id="view" hidden>
@@ -227,7 +233,7 @@ async function init() {
   await loadTr();  // italien, allemand… : les traductions du dossier traductions (20/12, retour OverTake)
   document.documentElement.lang = LANG;
   const tx = { title: T("Comparer mes tours", "Compare my laps"), tback: T("Tableau de bord", "Dashboard"), lt: T("Circuit · voiture", "Track · car"),
-    tsa: T("Partager A", "Share A"), tsb: T("Partager B", "Share B"), timp: T("Importer un tour", "Import a lap"), hmap: T("Circuit · à l'instant choisi", "Track · at the chosen moment"),  mvf: T("Suivi", "Follow"), mvc: T("Circuit", "Track"), ttalk: T("Commentée", "Commentary"),
+    tsa: T("Partager A", "Share A"), tsb: T("Partager B", "Share B"), timp: T("Importer un tour", "Import a lap"), tsite: T("Tours du site", "Website laps"), hmap: T("Circuit · à l'instant choisi", "Track · at the chosen moment"),  mvf: T("Suivi", "Follow"), mvc: T("Circuit", "Track"), ttalk: T("Commentée", "Commentary"),
     lg1: T("B gagne", "B gains"), lg2: T("B perd", "B loses"), ttel: T("Télémétrie", "Telemetry"), l0: T("Écart B − A (s)", "Gap B − A (s)"),
     l1: T("Gaz (%)", "Throttle (%)"), l2: T("Frein (%)", "Brake (%)"), l3: T("Vitesse (km/h)", "Speed (km/h)"), l4: T("Volant (% du braquage)", "Steering (% of lock)"), htraj: T("Trajectoires dans ce virage", "Lines through this corner"), hcorn: T("Tous les virages", "All corners"),
     mt: T("Temps", "Time"), md: T("Distance", "Distance") };
@@ -276,13 +282,43 @@ async function importFiles(files) {
     $("msg").textContent = T(`✓ Tour importé (${last.track} · ${last.car}). Il est dans la liste avec 👤.`, `✓ Lap imported (${last.track} · ${last.car}). It's in the list with 👤.`);
   } else if (bad) $("msg").textContent = T("Ce fichier n'est pas un tour Apex Radio (.apexlap).", "This file isn't an Apex Radio lap (.apexlap).");
 }
-async function reloadList(id) {
+// ------------------------------------------------------------ tours des autres pilotes sur le site Apex (26/12)
+async function siteList(groupe) {
+  const box = $("sitebox"); box.hidden = false;
+  box.textContent = T("Lecture du classement du site…", "Reading the website leaderboard…");
+  let r;
+  try { r = await (await fetch("/api/laps-site?id=" + encodeURIComponent($("sess").value) + (groupe ? "&groupe=" + encodeURIComponent(groupe) : ""))).json(); }
+  catch (e) { r = { ok: false, error: "reseau" }; }
+  if (!r.ok) { box.textContent = r.error === "reseau" ? T("Le site ne répond pas (pas d'Internet ?).", "The website doesn't answer (no Internet?).") : T("Le site n'a pas pu répondre, réessaie plus tard.", "The website couldn't answer, try again later."); return; }
+  if (!r.lignes.length) { box.textContent = T(`Personne n'a encore de chrono sur ${r.circuit} sur le site.`, `Nobody has a lap time on ${r.circuit} on the website yet.`); return; }
+  const sel = r.groupes.length > 1 ? `<select id="sitegrp">${r.groupes.map(g => `<option${g === r.groupe ? " selected" : ""}>${esc(g)}</option>`).join("")}</select>` : `<b>${esc(r.groupe)}</b>`;
+  box.innerHTML = `${T("Classement du site", "Website leaderboard")} · ${esc(r.circuit)} · ${sel} <button id="siteclose" class="btn">✕</button>
+    <table>${r.lignes.map((l, i) => `<tr><td>${i + 1}</td><td>${esc(l.pseudo)}</td><td class="sub">${esc(l.voiture)}</td><td class="t">${fmt(l.lap)}</td>
+    <td>${l.trace ? `<button class="btn" data-trace="${esc(l.trace)}" data-who="${esc(l.pseudo)}">${T("Comparer", "Compare")}</button>` : `<span class="sub">${T("pas de tracé", "no trace")}</span>`}</td></tr>`).join("")}</table>`;
+  if ($("sitegrp")) $("sitegrp").onchange = e => siteList(e.target.value);
+  $("siteclose").onclick = () => { box.hidden = true; };
+  box.querySelectorAll("button[data-trace]").forEach(b => b.onclick = () => siteLoad(b.dataset.trace, b, b.dataset.who));
+}
+async function siteLoad(trace, btn, who) {
+  btn.disabled = true; btn.textContent = "…";
+  let r;
+  try { r = await (await fetch("/api/laps/site", { method: "POST", body: JSON.stringify({ id: $("sess").value, trace }) })).json(); }
+  catch (e) { r = { ok: false }; }
+  if (!r.ok) { btn.disabled = false; btn.textContent = T("Réessayer", "Retry"); return; }
+  $("sitebox").hidden = true;
+  await reloadList(r.id, "🌐 " + who);
+  $("msg").textContent = T("✓ Tour du site chargé : il est en B, avec 🌐 devant le pseudo.", "✓ Website lap loaded: it's in B, with 🌐 before the name.");
+}
+$("siteb").onclick = () => siteList("");
+
+async function reloadList(id, who) {
   const list = await (await fetch("/api/laps")).json();
   SESS = list; $("none").hidden = true; $("shareA").hidden = $("shareB").hidden = false;
   $("sess").innerHTML = list.map(s => `<option value="${s.id}">${sessLabel(s)}</option>`).join("");
   $("sess").value = id;
   D = await (await fetch("/api/laps/" + id)).json();
-  want = (D.shared || []).length ? "s0" : null;
+  const iw = who ? (D.shared || []).findIndex(l => l.driver === who) : -1;
+  want = iw >= 0 ? "s" + iw : (D.shared || []).length ? "s0" : null;
   load(id);
 }
 $("shareA").onclick = () => share("la");

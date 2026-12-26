@@ -32,7 +32,7 @@ COMPARE_EVERY = 5  # annonce de comparaison tous les 5 tours
 MAX_SECTOR_GAP = 2.5  # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
 NOTABLE = 0.25  # écart de secteur (s) jugé important
 RECORD_HOOKS: list = []  # appelés après l'enregistrement d'un nouveau record perso (envoi au site, siteapex.kick)
-LAP_HOOKS: list = []  # appelés avec (snap, tour, secteurs) après chaque tour valide sur le sec (défi de la semaine)
+LAP_HOOKS: list = []  # (snap, tour, secteurs) après chaque tour valide sur le sec (défi, record du site) ; une phrase rendue est dite
 
 
 def fmt_lap(t: float | None) -> str:
@@ -446,9 +446,11 @@ class LapTimes:
         if valid and not self._mixed and not self._wet_lap:
             for hook in LAP_HOOKS:
                 try:
-                    hook(s, lap, sec)
+                    msg = hook(s, lap, sec)
                 except Exception:
-                    pass
+                    msg = None
+                if isinstance(msg, str) and msg and talk:  # une phrase rendue par le crochet (record du site Apex)
+                    say(None, msg, elapsed=et)
         if new_record:
             for hook in RECORD_HOOKS:
                 try:

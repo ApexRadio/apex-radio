@@ -204,3 +204,58 @@ def import_lap(x: dict) -> dict:
         f.write_text(json.dumps(d, separators=(",", ":")), encoding="utf-8")
     f = files[0][0]
     return {"ok": True, "id": f.stem, "track": x["track"], "car": x["car"]}
+
+
+# ------------------------------------------------------------------ tours des autres pilotes sur le site Apex (26/12)
+def site_list(name: str, groupe: str = "") -> dict:
+    """Le classement du site pour le circuit de ce fichier de tours : qui a un tracé à comparer."""
+    d = get(name)
+    if not d:
+        return {"ok": False, "error": "tour"}
+    import siteapex
+    from urllib.parse import urlencode
+
+    jeu, circuit = siteapex._game(str(d.get("track") or ""))
+    q = {"jeu": jeu, "circuit": circuit}
+    if groupe:
+        q["groupe"] = groupe
+    code, res = siteapex._call("GET", "/api/classement?" + urlencode(q))
+    if code != 200 or not res.get("ok"):
+        return {"ok": False, "error": "reseau" if code == 0 else "site"}
+    lignes = [
+        {
+            "pseudo": str(x.get("pseudo") or "?")[:40],
+            "voiture": str(x.get("voiture") or "")[:80],
+            "lap": (x.get("temps_ms") or 0) / 1000,
+            "trace": x.get("trace"),
+        }
+        for x in (res.get("lignes") or [])[:50]
+        if isinstance(x, dict)
+    ]
+    groupes = [str(g.get("groupe") or "") for g in (res.get("groupes") or []) if isinstance(g, dict)]
+    return {"ok": True, "circuit": circuit, "groupe": res.get("groupe"), "groupes": groupes, "lignes": lignes}
+
+
+def site_load(name: str, trace: str) -> dict:
+    """Charge le tracé d'un pilote du site et le range avec tes tours de ce circuit (comme un .apexlap importé)."""
+    d = get(name)
+    if not d or not re.fullmatch(r"[A-Za-z0-9_-]{8,24}", trace or ""):
+        return {"ok": False, "error": "tour"}
+    import siteapex
+
+    code, x = siteapex._call("GET", "/api/traces/" + trace, timeout=20)
+    if code != 200 or not x.get("ok"):
+        return {"ok": False, "error": "reseau" if code == 0 else "site"}
+    lap = {
+        "apexlap": 1,
+        "game": d.get("game") or "lmu",
+        "track": d.get("track"),  # le nom local du circuit (avec « (AC EVO) »…), pour le ranger avec tes tours
+        "car": x.get("car") or d.get("car"),
+        "wet": False,
+        "driver": "🌐 " + str(x.get("driver") or "?")[:36],
+        "lap": x.get("lap"),
+        "date": x.get("date"),
+        "L": x.get("L"),
+        **{k: x[k] for k in ("v", "b", "t", "s", "x", "z") if isinstance(x.get(k), list)},
+    }
+    return import_lap(lap)

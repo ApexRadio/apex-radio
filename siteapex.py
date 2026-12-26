@@ -104,6 +104,7 @@ def ui() -> dict:
         "linked": bool(JETON_RX.match(str(d.get("jeton") or ""))),
         "pseudo": str(d.get("pseudo") or ""),
         "laps": bool(CFG.get("site_tours")),
+        "traces": bool(CFG.get("site_traces", True)),
         "trophies": bool(CFG.get("site_trophees")),
         "tro": d.get("trophees") if isinstance(d.get("trophees"), dict) else None,  # dernier envoi : total, rôle, Discord
         "waiting": _state["waiting"],
@@ -259,6 +260,24 @@ def set_laps(on: bool) -> None:
     save_config(CFG)
     if on:
         kick()
+
+
+def set_traces(on: bool) -> None:
+    """Case « Partager aussi le tracé de mes records » (26/12, cochée par défaut) : pour COMPARER des autres pilotes."""
+    from radio import save_config
+
+    CFG["site_traces"] = bool(on)
+    save_config(CFG)
+    with _lock:
+        d = _load()
+        if d.get("traces"):
+            d["traces"] = {}  # recochée : on renvoie tout ; décochée : le site efface tes tracés (ci-dessous)
+            _save(d)
+    tok = str(_load().get("jeton") or "")
+    if on:
+        kick()
+    elif JETON_RX.match(tok):
+        threading.Thread(target=_call, args=("POST", "/api/apex/traces/effacer", {}, tok), daemon=True, name="site-traces").start()
 
 
 def set_trophies(on: bool) -> None:
@@ -474,6 +493,81 @@ def _check() -> None:
                 _save(cur)
 
 
+# ------------------------------------------------------------------ tracés (26/12)
+def lap_curves(track: str, lap: float) -> dict | None:
+    """Les courbes du tour `lap` sur `track` gardées pour COMPARER (meilleur tour ou un des 10 derniers), sinon None."""
+    from reflap import LAPS
+
+    for f in sorted(LAPS.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("track") != track or d.get("wet"):
+            continue
+        for item in [d.get("best") or {}] + list(d.get("recent") or []):
+            try:
+                if abs(float(item.get("lap") or 0) - lap) < 0.002 and all(isinstance(item.get(k), list) for k in ("v", "b", "t")):
+                    out = {k: item[k] for k in ("v", "b", "t", "s", "x", "z") if isinstance(item.get(k), list)}
+                    if item.get("L"):
+                        out["L"] = item["L"]
+                    return out
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
+def sync_traces(records: dict | None = None) -> int:
+    """Envoie le tracé des records déjà au classement (site_traces, cochée par défaut). Renvoie le nombre envoyé."""
+    with _lock:
+        d = _load()
+    tok = str(d.get("jeton") or "")
+    if not JETON_RX.match(tok) or not CFG.get("site_tours") or not CFG.get("site_traces", True):
+        return 0
+    if records is None:
+        try:
+            records = json.loads(RECORDS.read_text(encoding="utf-8"))
+        except Exception:
+            return 0
+    sent, done = dict(d.get("envoyes") or {}), dict(d.get("traces") or {})
+    n = 0
+    for k, r in (records or {}).items():
+        body = entry(k, r)
+        if not body or int(sent.get(k) or 0) != body["temps_ms"] or int(done.get(k) or 0) == body["temps_ms"]:
+            continue  # pas encore au classement, ou tracé déjà envoyé
+        track = [p.strip() for p in str(k).split(" | ")][0]
+        curves = lap_curves(track, body["temps_ms"] / 1000)
+        if not curves:
+            done[k] = body["temps_ms"]  # pas de courbes gardées pour ce tour (vieux record) : rien à envoyer
+            continue
+        if n:
+            time.sleep(PAUSE)
+        groupe = body["classe"] or body["voiture"]
+        code, res = _call(
+            "POST",
+            "/api/apex/trace",
+            {"jeu": body["jeu"], "circuit": body["circuit"], "groupe": groupe, "temps_ms": body["temps_ms"], "courbes": curves},
+            tok,
+            timeout=20,
+        )
+        if code == 401:
+            _forget("delie")
+            return n
+        if code == 200 and res.get("ok"):
+            n += 1
+        elif code not in (400, 409):
+            break  # site injoignable : plus tard
+        done[k] = body["temps_ms"]
+    with _lock:
+        cur = _load()
+        if cur.get("jeton") == tok:
+            cur["traces"] = {**(cur.get("traces") or {}), **done}
+            _save(cur)
+    if n:
+        print(f"  Site Apex : {n} tracé(s) envoyé(s) (pour COMPARER des autres pilotes).")
+    return n
+
+
 # ------------------------------------------------------------------ fil d'envoi
 def kick(*_args) -> None:
     """Réveille le fil d'envoi (nouveau record, fin de course, case cochée, compte relié)."""
@@ -487,6 +581,7 @@ def _run(first_delay: float) -> None:
         try:
             _check()
             sync()
+            sync_traces()
             send_trophies()
             _defi()
             _soutiens()

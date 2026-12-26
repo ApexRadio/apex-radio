@@ -107,4 +107,17 @@ export const SCHEMA = [
     nom TEXT NOT NULL,
     ajoute INTEGER NOT NULL
   )`,
+  // tracé du meilleur tour d'un joueur (26/12) : vitesse, gaz, frein, volant, trajectoire, ~500 points, pour que les autres
+  // puissent s'y comparer dans la page COMPARER d'Apex. Seulement le tour qui est au classement (même temps que dans « tours »).
+  `CREATE TABLE IF NOT EXISTS traces (
+    id TEXT PRIMARY KEY,
+    joueur TEXT NOT NULL,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    groupe TEXT NOT NULL,
+    temps_ms INTEGER NOT NULL,
+    donnees TEXT NOT NULL,
+    quand INTEGER NOT NULL,
+    UNIQUE (joueur, jeu, circuit, groupe)
+  )`,
 ];

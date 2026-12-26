@@ -1079,6 +1079,12 @@ def make_handler(state: State):
                 body, ctype = f.read_bytes(), "image/webp"
             elif self.path.split("?")[0].rstrip("/") == "/compare":  # comparer deux tours (courbes + carte)
                 body, ctype = (HERE / "ui" / "compare.html").read_bytes(), "text/html; charset=utf-8"
+            elif self.path.split("?")[0] == "/api/laps-site":  # COMPARER : tours des autres pilotes sur le site Apex
+                import compare
+
+                q = parse_qs(urlparse(self.path).query)
+                data = compare.site_list((q.get("id") or [""])[0], (q.get("groupe") or [""])[0])
+                body, ctype = json.dumps(data).encode(), "application/json"
             elif self.path.split("?")[0].startswith("/api/laps"):
                 import compare
 
@@ -1151,7 +1157,7 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
-            elif self.path in ("/api/laps/export", "/api/laps/import"):
+            elif self.path in ("/api/laps/export", "/api/laps/import", "/api/laps/site"):
                 import compare
 
                 n = int(self.headers.get("Content-Length") or 0)
@@ -1159,6 +1165,8 @@ def make_handler(state: State):
                 if self.path.endswith("export"):
                     drv = state.radio.cfg.get("driver_name") or getattr(state.snap, "driver", "") or ""
                     res = compare.export(str(req.get("id") or ""), str(req.get("k") or ""), drv)
+                elif self.path.endswith("site"):
+                    res = compare.site_load(str(req.get("id") or ""), str(req.get("trace") or ""))
                 else:
                     res = compare.import_lap(req.get("lap") or {})
                 body = json.dumps(res).encode()
@@ -1436,6 +1444,9 @@ def make_handler(state: State):
                     out = {"ok": True}
                 elif what == "trophees":
                     siteapex.set_trophies(bool(req.get("on")))
+                    out = {"ok": True}
+                elif what == "traces":
+                    siteapex.set_traces(bool(req.get("on")))
                     out = {"ok": True}
                 elif what == "setup":
                     import share
@@ -2547,6 +2558,9 @@ def main() -> None:
         import defi
 
         laptimes.LAP_HOOKS.append(defi.on_lap)  # défi de la semaine (meilleur tour de la semaine sur le circuit tiré)
+        import siterecord
+
+        laptimes.LAP_HOOKS.append(siterecord.on_lap)  # record de la catégorie sur le site Apex, dit à la radio
         import debrief as _deb
 
         def _trophees_plus_tard() -> None:  # au damier : une minute plus tard, le dernier tour est dans le débrief

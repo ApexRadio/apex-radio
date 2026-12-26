@@ -23,6 +23,7 @@ const LIAISON_MIN = 10;
 const MAX_SETUP = 64 * 1024; // un setup LMU fait environ 6 Ko
 const MAX_SETUPS_JOUEUR = 300;
 const MAX_TOURS_JOUEUR = 2000;
+const MAX_TRACE = 96 * 1024; // un tracé fait environ 20 Ko (6 courbes de ~500 points)
 const EXT_SETUP = [".svm", ".json", ".ini", ".carsetup"]; // .carsetup : AC EVO (binaire, envoyé en base64)
 const BINAIRE = "b64:"; // contenu binaire gardé en base64 dans la colonne texte
 const DISCORD_API = "https://discord.com/api/v10";
@@ -493,13 +494,14 @@ async function moi(req, env) {
 async function mesDonnees(req, env) {
   const j = await joueurSession(req, env);
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
-  const [tours, setups, apex, tro, roles, defis] = await env.DB.batch([
+  const [tours, setups, apex, tro, roles, defis, traces] = await env.DB.batch([
     env.DB.prepare("SELECT jeu, circuit, groupe, voiture, temps_ms, quand FROM tours WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT id, jeu, circuit, voiture, titre, nom_fichier, taille, quand, telechargements FROM setups WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT COUNT(*) AS n FROM jetons WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT total, palier, niveaux, chiffres, quand FROM trophees WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT cree_le FROM roles_discord WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT t.semaine, d.circuit, d.groupe, t.voiture, t.temps_ms, t.quand FROM defi_tours t JOIN defis d ON d.semaine = t.semaine WHERE t.joueur = ? ORDER BY t.semaine DESC").bind(j.id),
+    env.DB.prepare("SELECT jeu, circuit, groupe, temps_ms, quand FROM traces WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
   ]);
   const t = tro.results[0];
   return json({
@@ -512,6 +514,7 @@ async function mesDonnees(req, env) {
     trophees: t ? { total: t.total, max: MAX, palier: t.palier, niveaux: JSON.parse(t.niveaux), chiffres: JSON.parse(t.chiffres), quand: t.quand } : null,
     roles: { relie: !!roles.results[0], depuis: roles.results[0]?.cree_le || null },
     defis: defis.results,
+    traces: traces.results,
     admin: estAdmin(env, j),
   });
 }
@@ -542,7 +545,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
+    ["tours", "traces", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -720,6 +723,8 @@ async function envoyerTour(req, env) {
   )
     .bind(j.id, jeu, circuit, groupe, voiture, classe || null, t, secteurs, quand, version)
     .run();
+  // l'ancien tracé n'est plus celui du tour au classement : Apex enverra le nouveau
+  await env.DB.prepare("DELETE FROM traces WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND temps_ms <> ?").bind(j.id, jeu, circuit, groupe, t).run();
   return json({ ok: true, ameliore: true, record: t });
 }
 
@@ -751,8 +756,9 @@ async function classement(req, env, url) {
   let lignes = [];
   if (groupe) {
     const r = await env.DB.prepare(
-      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees FROM tours t
+      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees, tc.id AS trace FROM tours t
        JOIN joueurs j ON j.id = t.joueur LEFT JOIN trophees tr ON tr.joueur = t.joueur
+       LEFT JOIN traces tc ON tc.joueur = t.joueur AND tc.jeu = t.jeu AND tc.circuit = t.circuit AND tc.groupe = t.groupe AND tc.temps_ms = t.temps_ms
        WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? ORDER BY t.temps_ms, t.quand LIMIT 100`,
     )
       .bind(jeu, circuit, groupe)
@@ -764,6 +770,7 @@ async function classement(req, env, url) {
       secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
       quand: x.quand,
       trophees: x.trophees ?? null,
+      trace: x.trace || null,
       moi: !!j && x.joueur === j.id,
       ...(admin ? { joueur: x.joueur } : {}),
     }));
@@ -782,7 +789,85 @@ async function effacerTour(req, env) {
   const r = await env.DB.prepare("DELETE FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?")
     .bind(qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || ""))
     .run();
+  await env.DB.prepare("DELETE FROM traces WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?")
+    .bind(qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || ""))
+    .run();
   return json({ ok: true, efface: r.meta.changes });
+}
+
+// ------------------------------------------------------------------ tracés des meilleurs tours (26/12)
+// Apex envoie le tracé du tour qui est au classement ; les autres le chargent dans leur page COMPARER.
+const COURBES = { v: [0, 600], b: [0, 1], t: [0, 1], s: [-1.5, 1.5], x: [-1e5, 1e5], z: [-1e5, 1e5] };
+
+/** Courbes d'un tracé envoyé par Apex : v, b, t obligatoires (400 à 600 points), s, x, z facultatifs. null si mauvais. */
+export function lireCourbes(c) {
+  if (!c || typeof c !== "object") return null;
+  const out = {};
+  for (const [k, [lo, hi]] of Object.entries(COURBES)) {
+    const a = c[k];
+    if (a == null && !["v", "b", "t"].includes(k)) continue;
+    if (!Array.isArray(a) || a.length < 400 || a.length > 600) return null;
+    if (!a.every((v) => (v === null && "sxz".includes(k)) || (typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi))) return null;
+    out[k] = a.map((v) => (v === null ? null : Math.round(v * 1000) / 1000));
+  }
+  if (out.v.length !== out.b.length || out.v.length !== out.t.length) return null;
+  const L = Number(c.L);
+  if (Number.isFinite(L) && L > 500 && L < 100000) out.L = Math.round(L);
+  return out;
+}
+
+async function envoyerTrace(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const d = await lireJson(req, MAX_TRACE);
+  if (!d) return erreur(400, "donnees", "Tracé illisible");
+  const jeu = Object.hasOwn(JEUX, d.jeu) ? d.jeu : null;
+  const circuit = texte(d.circuit, 80);
+  const groupe = texte(d.groupe, 80);
+  const courbes = lireCourbes(d.courbes);
+  if (!jeu || !circuit || !groupe || !Number.isInteger(d.temps_ms) || !courbes) return erreur(400, "donnees", "Tracé incomplet");
+  // seulement le tour qui est au classement : même joueur, même endroit, même temps
+  const tour = await env.DB.prepare("SELECT temps_ms FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?").bind(j.id, jeu, circuit, groupe).first();
+  if (!tour || tour.temps_ms !== d.temps_ms) return erreur(409, "tour", "Ce n'est pas le tour du classement");
+  await env.DB.prepare(
+    `INSERT INTO traces (id, joueur, jeu, circuit, groupe, temps_ms, donnees, quand) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET id = excluded.id, temps_ms = excluded.temps_ms, donnees = excluded.donnees, quand = excluded.quand`,
+  )
+    .bind(aleatoire(12), j.id, jeu, circuit, groupe, d.temps_ms, JSON.stringify(courbes), Date.now())
+    .run();
+  return json({ ok: true });
+}
+
+/** Case « Partager aussi le tracé » décochée dans Apex : ses tracés sont retirés (ses chronos restent). */
+async function effacerTraces(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const r = await env.DB.prepare("DELETE FROM traces WHERE joueur = ?").bind(j.id).run();
+  return json({ ok: true, efface: r.meta.changes });
+}
+
+/** Un tracé, au format .apexlap d'Apex (le nom du pilote est son pseudo du site). */
+async function voirTrace(env, id) {
+  const r = await env.DB.prepare(
+    `SELECT c.jeu, c.circuit, c.groupe, c.temps_ms, c.donnees, c.quand, t.voiture, j.pseudo FROM traces c
+     JOIN tours t ON t.joueur = c.joueur AND t.jeu = c.jeu AND t.circuit = c.circuit AND t.groupe = c.groupe AND t.temps_ms = c.temps_ms
+     JOIN joueurs j ON j.id = c.joueur WHERE c.id = ?`,
+  )
+    .bind(id)
+    .first();
+  if (!r) return erreur(404, "introuvable", "Tracé introuvable");
+  return json({
+    ok: true,
+    apexlap: 1,
+    jeu: r.jeu,
+    circuit: r.circuit,
+    groupe: r.groupe,
+    car: r.voiture,
+    driver: r.pseudo,
+    lap: r.temps_ms / 1000,
+    date: new Date(r.quand).toISOString().slice(0, 16).replace("T", " "),
+    ...JSON.parse(r.donnees),
+  });
 }
 
 // ------------------------------------------------------------------ setups
@@ -1177,6 +1262,9 @@ async function aiguiller(req, env, url) {
   if (p === "/api/classement" && m === "GET") return classement(req, env, url);
   if (p === "/api/tours" && m === "POST") return envoyerTour(req, env);
   if (p === "/api/tours/effacer" && m === "POST") return effacerTour(req, env);
+  if (p === "/api/apex/trace" && m === "POST") return envoyerTrace(req, env);
+  if (p === "/api/apex/traces/effacer" && m === "POST") return effacerTraces(req, env);
+  if ((x = p.match(/^\/api\/traces\/([A-Za-z0-9_-]{8,24})$/)) && m === "GET") return voirTrace(env, x[1]);
   if (p === "/api/setups" && m === "GET") return listeSetups(req, env, url);
   if (p === "/api/setups" && m === "POST") return deposerSetup(req, env);
   if ((x = p.match(/^\/api\/setups\/([A-Za-z0-9_-]{6,20})\/effacer$/)) && m === "POST") return effacerSetup(req, env, x[1]);

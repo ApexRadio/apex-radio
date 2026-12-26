@@ -10,6 +10,8 @@
 - 🇫🇷 **AC EVO** : plus de « la piste se refroidit » après le drapeau à damier, en revenant au menu.
 - 🇬🇧 **AC EVO**: no more "the track is cooling down" after the chequered flag, back in the menu.
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
+- 🇫🇷 **Clips OBS + webcam à part** : si ta webcam a le filtre Source Record avec « Tampon de relecture » coché, Apex garde aussi son clip, en même temps que celui du jeu.
+- 🇬🇧 **OBS clips + separate webcam**: if your webcam has the Source Record filter with « Replay Buffer » ticked, Apex also keeps its clip, at the same time as the game clip.
 - 🇬🇧 **AC EVO setup workshop**: no more values beyond known limits; if a value didn't change in the garage, click « not taken » and Apex remembers the limit for this car.
 - 🇫🇷 **« Pas de réparation » corrigé** : la commande était prise pour une question sur le ratio d'essence (« répa-ratio-n ») et la réparation restait dans le menu des stands.
 - 🇬🇧 **"No repair" fixed** (French): the command was taken for a fuel ratio question and the repair stayed in the pit menu.

@@ -7,7 +7,7 @@
   classement lu en fond, annonce hors course seulement, pas pour son propre record.
 - Tracés : table D1 `traces`, `POST /api/apex/trace` (seulement le tour au classement), `GET /api/traces/<id>` (format .apexlap,
   pseudo du site), `POST /api/apex/traces/effacer` ; `classement` donne `trace`. Apex : `siteapex.sync_traces()` après les chronos,
-  case « Partager aussi le tracé de mes records » (`site_traces`, cochée par défaut). COMPARER : bouton « 🌐 Tours du site ».
+  case « Partager aussi le tracé de mes records » (`site_traces`, décochée par défaut, carte « Partager tes tracés ? » une fois à l'accueil, 26/12). COMPARER : bouton « 🌐 Tours du site ».
 - Le site n'est déployé qu'au push sur `main` : à fusionner avec la 1.6.0, après la 1.5.9 publique.
 - Livrées : Oreca WEC « Racing Team » (v13) et Peugeot 9X8 2024 (v5) publiées dans #livrées-liveries-lmu (`docs/livree/`).
 

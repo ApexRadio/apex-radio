@@ -368,6 +368,14 @@
         <div class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px" data-en="Put your lap times on the leaderboard and share your setups, with your Discord account.">Mets tes chronos au classement et partage tes setups, avec ton compte Discord.</div>
         <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px"><button id="sitenewgo" class="pill" data-en="🔗 Link my account">🔗 Relier mon compte</button><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="See the website">Voir le site</a></div>
       </section>
+      <section class="card" id="tracehome" hidden>
+        <h2 style="margin:0">📈 <span data-en="Share your traces?">Partager tes tracés ?</span></h2>
+        <div class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px" data-en="Your lap times are on the website. If you also share the trace of your personal bests (speed, brake, throttle), other drivers can compare with you, and you with them. You can stop at any time in ⚙️ Settings.">Tes chronos sont sur le site. Si tu partages aussi le tracé de tes records (vitesse, frein, accélérateur), les autres pilotes pourront se comparer à toi, et toi à eux. Tu peux arrêter quand tu veux dans ⚙️ Réglages.</div>
+        <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:10px">
+          <button id="traceyes" class="pill" data-en="Yes, share">Oui, partager</button>
+          <button id="traceno" class="pill" data-en="No thanks">Non merci</button>
+        </div>
+      </section>
       <section class="card" id="southome" hidden>
         <h2 style="margin:0">❤️ <span data-en="Apex Radio is free">Apex Radio est gratuit</span></h2>
         <div id="souttxt" class="sub" style="font-family:inherit;letter-spacing:0;font-size:14px;margin-top:6px"></div>
@@ -1050,6 +1058,7 @@ function render(d) {
   renderSiteNew(d);
   window.lastD = d;
   renderDefi(d);
+  renderTraceAsk(d);
   renderSoutien(d);
   renderMerci(d);
   if (document.activeElement !== $("coaching")) $("coaching").checked = d.coaching !== false;
@@ -1878,11 +1887,24 @@ function soutOff() { try { return Number(localStorage.getItem("apex_soutien_jusq
 function soutHide(days) { try { localStorage.setItem("apex_soutien_jusqua", String(Date.now() + days * 86400000)); } catch (e) {} $("southome").hidden = true; }
 function renderSoutien(d) {
   const u = d.usage;
-  const show = !!u && u.heures >= 10 && u.courses >= 3 && Date.now() > soutOff() && !(d.snap || {}).on_track && $("onboard").hidden && $("sitenew").hidden;
+  const show = !!u && u.heures >= 10 && u.courses >= 3 && Date.now() > soutOff() && !(d.snap || {}).on_track && $("onboard").hidden && $("sitenew").hidden && $("tracehome").hidden;
   $("southome").hidden = !show;
   if (show) $("souttxt").textContent = T(`Apex t'accompagne depuis ${u.heures} h et ${u.courses} courses. Il reste gratuit grâce à ceux qui le soutiennent : si tu veux donner un coup de main, même un café, ça aide vraiment.`,
     `Apex has been with you for ${u.heures} h and ${u.courses} races. It stays free thanks to the people who support it: if you'd like to help, even a coffee really makes a difference.`);
 }
+// ---- carte « Partager tes tracés ? » (26/12, Laurent : décochée par défaut, mais il faut des données) : une seule fois,
+// quand tes chronos partent déjà au site, jamais en piste
+function renderTraceAsk(d) {
+  const site = d.site || {};
+  $("tracehome").hidden = !site.linked || !site.laps || !!site.traces_asked || !!(d.snap || {}).on_track || !$("onboard").hidden;
+}
+async function traceAnswer(on) {
+  $("tracehome").hidden = true;
+  await sitePost("traces", { on });
+  if (on) siteSay(T("Le tracé de tes records part sur le site dans quelques secondes.", "The trace of your personal bests goes to the website in a few seconds."));
+}
+$("traceyes").onclick = () => traceAnswer(true);
+$("traceno").onclick = () => traceAnswer(false);
 $("soutlater").onclick = () => soutHide(30);
 $("soutdone").onclick = () => soutHide(90);
 // ---- carte « Défi de la semaine » (25/12, idée de Laurent) : jamais en piste ; fermée, elle revient au défi suivant

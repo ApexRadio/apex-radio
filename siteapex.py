@@ -104,7 +104,8 @@ def ui() -> dict:
         "linked": bool(JETON_RX.match(str(d.get("jeton") or ""))),
         "pseudo": str(d.get("pseudo") or ""),
         "laps": bool(CFG.get("site_tours")),
-        "traces": bool(CFG.get("site_traces", True)),
+        "traces": bool(CFG.get("site_traces", False)),
+        "traces_asked": "site_traces" in CFG,  # pas encore répondu : la carte d'accueil le propose une fois
         "trophies": bool(CFG.get("site_trophees")),
         "tro": d.get("trophees") if isinstance(d.get("trophees"), dict) else None,  # dernier envoi : total, rôle, Discord
         "waiting": _state["waiting"],
@@ -263,7 +264,8 @@ def set_laps(on: bool) -> None:
 
 
 def set_traces(on: bool) -> None:
-    """Case « Partager aussi le tracé de mes records » (26/12, cochée par défaut) : pour COMPARER des autres pilotes."""
+    """Case « Partager aussi le tracé de mes records » (26/12, décochée par défaut, proposée une fois à l'accueil) :
+    pour COMPARER des autres pilotes."""
     from radio import save_config
 
     CFG["site_traces"] = bool(on)
@@ -518,11 +520,11 @@ def lap_curves(track: str, lap: float) -> dict | None:
 
 
 def sync_traces(records: dict | None = None) -> int:
-    """Envoie le tracé des records déjà au classement (site_traces, cochée par défaut). Renvoie le nombre envoyé."""
+    """Envoie le tracé des records déjà au classement (site_traces, décochée par défaut). Renvoie le nombre envoyé."""
     with _lock:
         d = _load()
     tok = str(d.get("jeton") or "")
-    if not JETON_RX.match(tok) or not CFG.get("site_tours") or not CFG.get("site_traces", True):
+    if not JETON_RX.match(tok) or not CFG.get("site_tours") or not CFG.get("site_traces", False):
         return 0
     if records is None:
         try:

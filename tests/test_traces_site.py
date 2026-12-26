@@ -23,7 +23,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(compare, "LAPS", laps)
     monkeypatch.setattr(siteapex, "FILE", tmp_path / "site.json")
     monkeypatch.setattr(siteapex, "_cache", None)
-    monkeypatch.setattr(siteapex, "CFG", {"site_tours": True})
+    monkeypatch.setattr(siteapex, "CFG", {"site_tours": True, "site_traces": True})
     siteapex._save({"jeton": "jetonessai1234567890abcdefghijkl", "pseudo": "lolotuner", "envoyes": {}})
     calls = []
     monkeypatch.setattr(
@@ -110,3 +110,11 @@ def test_comparer_charge_le_tour_d_un_pilote_du_site(env, monkeypatch):
     d = json.loads(env["file"].read_text(encoding="utf-8"))
     assert d["shared"][0]["driver"] == "🌐 Max" and d["shared"][0]["lap"] == 91.8
     assert compare.site_load(name, "../../x")["ok"] is False  # identifiant de tracé refusé
+
+
+def test_traces_decochees_par_defaut_et_proposees_une_fois(monkeypatch, tmp_path):
+    monkeypatch.setattr(siteapex, "CFG", {"site_tours": True})
+    u = siteapex.ui()
+    assert u["traces"] is False and u["traces_asked"] is False  # la carte d'accueil le propose
+    monkeypatch.setattr(siteapex, "CFG", {"site_tours": True, "site_traces": False})
+    assert siteapex.ui()["traces_asked"] is True  # « Non merci » : plus de carte

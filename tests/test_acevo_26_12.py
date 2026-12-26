@@ -93,3 +93,20 @@ def test_course_relancee_est_une_nouvelle_course(capsys):
     assert "course relancée" in capsys.readouterr().out
     g.totalLapCount = 1
     assert src.read().session_code == s2.session_code
+
+
+def test_course_finie_le_reste_meme_si_le_drapeau_retombe():
+    src = acevo.ACEvoSource.__new__(acevo.ACEvoSource)
+    g, p, st = acevo.Graphics(), acevo.Physics(), acevo.Static()
+    src.__init__()
+    src.pages = {"graphics": _Page(g), "physics": _Page(p), "static": _Page(st)}
+    src.alive = lambda: True
+    g.status, st.sessionName, st.session, st.track = 2, b"Race", 1, b"brands_hatch"
+    g.totalLapCount = 3
+    assert not src.read().done
+    g.flag, g.totalLapCount = 8, 4  # damier
+    assert src.read().done
+    g.flag = 0  # AC EVO remet le drapeau à 0 au tour de décélération
+    assert src.read().done
+    g.totalLapCount = 0  # « Recommencer » : nouvelle course
+    assert not src.read().done

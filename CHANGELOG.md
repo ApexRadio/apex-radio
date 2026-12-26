@@ -12,6 +12,8 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **AC EVO** : après le drapeau à damier, la course reste finie (plus de « les pneus ont du mal à monter » au tour de décélération).
+- 🇬🇧 **AC EVO**: after the chequered flag, the race stays finished (no more "tyres are struggling to warm up" on the cool-down lap).
 - 🇫🇷 **AC EVO** : plus de « Tour invalidé » sur la grille avant le départ ; une course relancée (« Recommencer ») est une vraie nouvelle course (départ, briefing, pneus froids).
 - 🇬🇧 **AC EVO**: no more "Lap invalidated" on the grid before the start; a restarted race is a real new race (start, briefing, cold tyres).
 - 🇫🇷 **Clips OBS + webcam à part** : si ta webcam a le filtre Source Record avec « Tampon de relecture » coché, Apex garde aussi son clip, en même temps que celui du jeu, renommé avec le moment (ex. « webcam - Dépassement P3 »).

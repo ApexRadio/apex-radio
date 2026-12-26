@@ -92,3 +92,18 @@ def test_plus_de_pneus_neufs_disponibles():
     new, changes = pitmenu.plan_menu(menu, None, (0, 1, 2, 3), "Medium", None)
     assert any("plus de pneus neufs" in c for c in changes)
     assert all(it["currentSetting"] == 0 for it in new)
+
+
+def test_track_temp_silencieuse_apres_le_damier():
+    """26/12 (AC EVO, Brands Hatch) : « la piste se refroidit, 20 degrés » en revenant au menu après l'arrivée."""
+    from types import SimpleNamespace
+
+    w = alerts.Weather()
+    said = []
+    s = SimpleNamespace(track="Brands Hatch", session_code=1, track_temp=20.0, done=True, in_garage=False)
+    w._tt_key, w._tt_ref, w._tt_ref_t = (s.track, s.session_code), 30.0, time.monotonic() - 1000
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert not said
+    s.done = False  # même retour en piste ensuite : nouvelle référence, pas d'annonce
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert not said

@@ -7,6 +7,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (ticked by default, with « Send my personal bests »).
 
 ## 1.5.9
+- 🇫🇷 **AC EVO** : plus de « la piste se refroidit » après le drapeau à damier, en revenant au menu.
+- 🇬🇧 **AC EVO**: no more "the track is cooling down" after the chequered flag, back in the menu.
 - 🇫🇷 **« Pas de réparation » corrigé** : la commande était prise pour une question sur le ratio d'essence (« répa-ratio-n ») et la réparation restait dans le menu des stands.
 - 🇬🇧 **"No repair" fixed** (French): the command was taken for a fuel ratio question and the repair stayed in the pit menu.
 - 🇫🇷 **Changement de plan annoncé** : quand l'économie d'essence ou d'énergie n'est pas tenue et qu'on repasse à un arrêt de plus, l'ingé le dit (et pourquoi il ne fait plus le plein à chaque arrêt).

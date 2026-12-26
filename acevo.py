@@ -599,6 +599,7 @@ class ACEvoSource:
         self._run = 0  # courses relancées dans la même séance (« Recommencer ») : chacune est une nouvelle course
         self._laps_seen = 0
         self._phase_seen = None
+        self._finished = False  # tu as passé le damier de cette course
         self._roam_said = False
         self._prev = {}  # dernière position de chaque voiture (vitesse)
         self._stops = 0
@@ -770,6 +771,7 @@ class ACEvoSource:
         if key != self._sess_key:
             self._sess_key = key
             self._laps_seen = 0
+            self._finished = False
             self._t0 = time.monotonic()
             self._stops = 0
             self._prev.clear()
@@ -796,6 +798,7 @@ class ACEvoSource:
         if s.session == "course" and s.laps_done < self._laps_seen:
             # 26/12 : deux courses de suite à Brands Hatch, la 2e sans briefing ni départ (même séance pour le jeu)
             self._run += 1
+            self._finished = False
             self._t0 = time.monotonic()
             self._stops = 0
             self._prev.clear()
@@ -816,6 +819,11 @@ class ACEvoSource:
         s.lap_invalid = not bool(g.validLap)
         s.driver = (_txt(g.driverName) + " " + _txt(g.driverSurname)).strip()
         s.finish_status = 1 if s.game_phase == 8 or (g.flag == 8 and s.session == "course") else 0
+        if s.session == "course":
+            # 26/12 : après le damier, le drapeau d'AC EVO repasse à 0 (puis 8, puis 0) et Apex croyait la course
+            # repartie (« les pneus ont du mal à monter en température » au tour de décélération) : fini, c'est fini
+            self._finished = self._finished or bool(s.finish_status)
+            s.finish_status = 1 if self._finished else 0
 
         s.fuel = float(g.fuelL)
         s.fuel_capacity = float(g.maxFuel)

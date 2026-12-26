@@ -4236,37 +4236,43 @@
   {
    "fr": "enregistrement {0}",
    "en": "recording {0}",
-   "ou": "obsclips.py:372",
+   "ou": "obsclips.py:397",
    "texte": "Aufnahme {0}"
   },
   {
    "fr": "tour {0}",
    "en": "lap {0}",
-   "ou": "obsclips.py:376",
+   "ou": "obsclips.py:401",
    "texte": "Runde {0}"
   },
   {
    "fr": "OBS relié, tampon de relecture en marche.",
    "en": "OBS connected, replay buffer running.",
-   "ou": "obsclips.py:387",
+   "ou": "obsclips.py:412",
    "texte": "OBS verbunden, Wiederholungspuffer läuft."
+  },
+  {
+   "fr": "OBS relié, tampon de relecture en marche, et la webcam gardée à part (Source Record).",
+   "en": "OBS connected, replay buffer running, and the webcam kept separately (Source Record).",
+   "ou": "obsclips.py:413",
+   "texte": "OBS verbunden, Wiederholungspuffer läuft, und die Webcam wird separat gespeichert (Source Record)."
   },
   {
    "fr": "OBS n'est pas ouvert, ou son serveur WebSocket est coupé (Outils → Paramètres du serveur WebSocket).",
    "en": "OBS isn't open, or its WebSocket server is off (Tools → WebSocket Server Settings).",
-   "ou": "obsclips.py:388",
+   "ou": "obsclips.py:417",
    "texte": "OBS ist nicht geöffnet oder sein WebSocket-Server ist aus (Werkzeuge → WebSocket-Servereinstellungen)."
   },
   {
    "fr": "OBS refuse le mot de passe : recopie-le depuis OBS.",
    "en": "OBS refuses the password: copy it again from OBS.",
-   "ou": "obsclips.py:392",
+   "ou": "obsclips.py:421",
    "texte": "OBS lehnt das Passwort ab: Kopiere es erneut aus OBS."
   },
   {
    "fr": "OBS est relié, mais le tampon de relecture est désactivé : Paramètres → Sortie → Tampon de relecture.",
    "en": "OBS is connected, but the replay buffer is disabled: Settings → Output → Replay Buffer.",
-   "ou": "obsclips.py:393",
+   "ou": "obsclips.py:422",
    "texte": "OBS ist verbunden, aber der Wiederholungspuffer ist deaktiviert: Einstellungen → Ausgabe → Wiederholungspuffer."
   },
   {

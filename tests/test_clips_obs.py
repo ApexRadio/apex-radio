@@ -69,6 +69,17 @@ def _faux_obs(tmp_path, password="secret"):
                 data = {"outputActive": True}
             elif kind == "GetRecordStatus":
                 data = {"outputActive": True, "outputTimecode": "00:12:34.567"}
+            elif kind == "GetInputList":
+                data = {"inputs": [{"inputName": "Webcam"}, {"inputName": "Jeu"}]}
+            elif kind == "GetSourceFilterList":
+                name = m["d"]["requestData"]["sourceName"]
+                data = {
+                    "filters": [{"filterKind": "source_record_filter", "filterName": "Source Record", "filterEnabled": True}]
+                    if name == "Webcam"
+                    else []
+                }
+            elif kind == "TriggerHotkeyByName":
+                seen.append(("hotkey", m["d"]["requestData"]["hotkeyName"], m["d"]["requestData"]["contextName"]))
             elif kind not in ("SaveReplayBuffer", "CreateRecordChapter"):
                 ok = False
             send(
@@ -99,6 +110,7 @@ def test_clip_garde_renomme_et_note(tmp_path):
     c._clip("depassement", {"pos": 3})
     assert (tmp_path / "Replay 2026-12-24 21-03-11 - Dépassement P3.mkv").exists()
     assert "SaveReplayBuffer" in seen and "CreateRecordChapter" in seen
+    assert ("hotkey", "ReplayBuffer.Save", "Webcam - Source Record") in seen  # le clip de la webcam, à part (26/12)
     note = next((tmp_path / "Clips").glob("moments *.txt")).read_text(encoding="utf-8")
     assert "enregistrement 00:12:34 · Spa · tour 5 · Dépassement P3 · Replay 2026-12-24 21-03-11 - Dépassement P3.mkv" in note
 

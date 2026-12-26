@@ -230,6 +230,7 @@ class Clips:
         self.session_key = None
         self.thread = None
         self.dir = DATA / "Clips"
+        self.cams: list[str] | None = None  # filtres Source Record (webcam à part) : « source - filtre », cherchés à la connexion
 
     def configure(self, on: bool, port: int | None = None, password: str | None = None) -> None:
         self.on = bool(on)
@@ -265,6 +266,26 @@ class Clips:
         if self.obs is not None:
             self.obs.close()
         self.obs = None
+        self.cams = None
+
+    def _find_cams(self, obs) -> list[str]:
+        """26/12 (Laurent) : la webcam dans un fichier à part, avec le module Source Record d'OBS (filtre sur la source,
+        « Tampon de relecture » coché). Apex garde son clip en même temps que celui du jeu, par son raccourci
+        « Enregistrer la relecture » (TriggerHotkeyByName ReplayBuffer.Save, contexte « source - filtre », d'après l'auteur)."""
+        if self.cams is not None:
+            return self.cams
+        cams = []
+        ok, d = obs.request("GetInputList")
+        for inp in (d.get("inputs") or []) if ok else []:
+            name = inp.get("inputName")
+            if not name:
+                continue
+            ok2, f = obs.request("GetSourceFilterList", {"sourceName": name})
+            for flt in (f.get("filters") or []) if ok2 else []:
+                if flt.get("filterKind") == "source_record_filter" and flt.get("filterEnabled", True):
+                    cams.append(f"{name} - {flt.get('filterName')}")
+        self.cams = cams
+        return cams
 
     def _connect(self) -> Obs | None:
         if self.obs is None:
@@ -316,6 +337,8 @@ class Clips:
             self.status = "ok" if ok else "no_buffer"
         else:
             self.status = "ok"
+        if self.status == "ok" and self._find_cams(obs):
+            self.status = "ok_cam"
 
     def _test(self) -> None:
         self._drop()
@@ -334,6 +357,8 @@ class Clips:
         if ok and d.get("outputActive") and time.monotonic() - self.last_save >= GAP:
             ok, _ = obs.request("SaveReplayBuffer")
             if ok:
+                for ctx in self._find_cams(obs):  # le clip de la webcam (fichier à part), au même moment
+                    obs.request("TriggerHotkeyByName", {"hotkeyName": "ReplayBuffer.Save", "contextName": ctx})
                 self.last_save = time.monotonic()
                 ev = obs.wait_event("ReplayBufferSaved", WAIT_SAVED)
                 path = (ev or {}).get("savedReplayPath")
@@ -385,6 +410,10 @@ class Clips:
     def status_text(self) -> str:
         return {
             "ok": L("OBS relié, tampon de relecture en marche.", "OBS connected, replay buffer running."),
+            "ok_cam": L(
+                "OBS relié, tampon de relecture en marche, et la webcam gardée à part (Source Record).",
+                "OBS connected, replay buffer running, and the webcam kept separately (Source Record).",
+            ),
             "closed": L(
                 "OBS n'est pas ouvert, ou son serveur WebSocket est coupé (Outils → Paramètres du serveur WebSocket).",
                 "OBS isn't open, or its WebSocket server is off (Tools → WebSocket Server Settings).",

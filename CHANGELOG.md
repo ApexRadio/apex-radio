@@ -12,6 +12,10 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **iRacing, spotter** : « libre » annoncé tout de suite (iRacing le dit déjà lui-même ; Apex attendait encore plus de 2 s).
+- 🇬🇧 **iRacing, spotter**: "clear" called right away (iRacing already says it; Apex waited over 2 s more).
+- 🇫🇷 **iRacing, contacts et dégâts** : Apex annonce les contacts (points d'incident) et les dégâts, avec le temps de réparation au stand (obligatoire ou facultatif) ; « comment est la voiture ? » en tient compte.
+- 🇬🇧 **iRacing, contacts and damage**: Apex calls contacts (incident points) and damage, with the pit repair time (mandatory or optional); "how's the car?" takes it into account.
 - 🇫🇷 **Commandes rapides** : si leur petit moteur de reconnaissance fait planter Apex (vu chez un joueur), Apex les coupe au lancement suivant, pour cette version ; la reconnaissance normale répond à tout.
 - 🇬🇧 **Quick commands**: if their small recognition engine crashes Apex (seen on a player's PC), Apex turns them off at the next launch, for this version; normal recognition answers everything.
 - 🇫🇷 **« Rajoute 10 litres »** avec un réservoir presque plein : Apex dit qu'il ne reste de la place que pour 3 litres (ou que c'est déjà plein), au lieu de « on remplit jusqu'à 33 litres » puis « 1 litres d'essence » (iRacing).

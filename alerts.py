@@ -133,6 +133,11 @@ class Spotter:
             if m.get("speed", 99) < 8:
                 self._set(False, False, now, quiet=True)
                 return
+            if not getattr(self, "_ir_fast", False):
+                # 26/12 (joueur iRacing) : « libre » annoncé trop tard. Ces délais servent à LMU, où Apex calcule
+                # lui-même la position des voitures ; iRacing dit déjà quand c'est libre
+                self._ir_fast = True
+                self.CLEAR_DELAY, self.CLEAR_SAY, self.CONFIRM, self.CLEAR_MIN_BUSY = 0.3, 0.3, 0.1, 1.5
             left, right = lr in (2, 4, 5), lr in (3, 4, 6)
             self.two = "left" if lr == 5 else "right" if lr == 6 else None
             self._sides(left, right, now)
@@ -1651,6 +1656,9 @@ class Damage:
             self._session = key
             self.repair, self.choice, self.wear, self.dents, self.all = False, None, None, None, False
             self.flat_said = [False] * 4
+        if getattr(s, "game", "") == "iracing":
+            self._iracing(s, say)
+            return
         me = next((c for c in s.cars if c.get("me")), None)
         moving = me is not None and me.get("spd", 0) > 5 and not s.in_pits
         if self.dents is None or not moving:
@@ -1719,6 +1727,56 @@ class Damage:
         self._poll_api(say)
         self._verdict(say)
         self._apply(s)
+
+    IR_WAIT = 2.0  # s : iRacing met le temps de réparation à jour un peu après le choc
+
+    def _iracing(self, s, say) -> None:
+        """iRacing : un choc = points d'incident qui montent ; les dégâts = temps de réparation au stand qui monte
+        (obligatoire : la voiture est vraiment touchée ; facultatif : surtout la carrosserie). 26/12, joueur iRacing."""
+        inc, rep, opt = getattr(s, "ir_incidents", 0), getattr(s, "ir_repair", 0.0), getattr(s, "ir_repair_opt", 0.0)
+        now = time.monotonic()
+        prev = getattr(self, "_ir", None)
+        self._ir = (inc, rep, opt)
+        self.repair = rep > 0.5 or opt > 5  # « comment est la voiture ? » et le plan d'arrêt
+        self.all = rep > 0.5
+        s.repair = self.repair if self.choice is None else self.choice
+        s.no_repair = self.choice is False
+        s.repair_all = s.repair and self.all
+        if prev is None or s.in_pits or inc < prev[0] or (rep < prev[1] - 0.5 and opt < prev[2] - 0.5):
+            self._ir_hit = None  # début de séance, au stand, ou réparé : on repart de là
+            return
+        if inc > prev[0] and getattr(self, "_ir_hit", None) is None:
+            self._ir_hit = (now, inc - prev[0], prev[1], prev[2])  # choc : on attend la mise à jour des dégâts
+        elif getattr(self, "_ir_hit", None) is not None:
+            t0, pts, rep0, opt0 = self._ir_hit
+            self._ir_hit = (t0, pts + max(0, inc - prev[0]), rep0, opt0)
+        hit = getattr(self, "_ir_hit", None)
+        if hit is None or now - hit[0] < self.IR_WAIT:
+            if hit is None and (rep > prev[1] + 0.5 or opt > prev[2] + 3):
+                self._ir_hit = (now, 0, prev[1], prev[2])  # dégâts sans incident compté (frottement)
+            return
+        t0, pts, rep0, opt0 = hit
+        self._ir_hit = None
+        finished = s.game_phase == 8 or getattr(s, "finish_status", 0) == 1
+        if rep > rep0 + 0.5 and not finished:
+            say(
+                None,
+                L(
+                    f"Contact ! Dégâts sérieux : {rep:.0f} secondes de réparation obligatoire au stand.",
+                    f"Contact! Serious damage: {rep:.0f} seconds of mandatory repair in the pits.",
+                ),
+                urgent=True,
+            )
+        elif opt > opt0 + 3 and not finished:
+            say(
+                None,
+                L(
+                    f"Contact, dégâts légers : {opt:.0f} secondes de réparation si tu passes au stand.",
+                    f"Contact, light damage: {opt:.0f} seconds of repair if you pit.",
+                ),
+            )
+        elif pts >= 4:
+            say(None, L("Contact ! Pas de dégâts.", "Contact! No damage."))
 
     def _where_txt(self, s) -> str:
         """« Avant gauche. Voiture à 94 %. » : les zones qui viennent d'être touchées, et l'état général."""

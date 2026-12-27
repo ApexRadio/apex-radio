@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Carte du circuit (AC EVO)** : plus de carte pleine de traits en étoile quand tu changes de configuration sur le même circuit (Brands Hatch Indy puis GP). Une carte incohérente n'est plus enregistrée, et une carte fausse déjà enregistrée est refaite.
+- 🇬🇧 **Track map (AC EVO)**: no more map full of star-shaped lines when you switch layouts on the same track (Brands Hatch Indy then GP). An incoherent map is no longer saved, and a wrong saved map is rebuilt.
 - 🇫🇷 **Places** : une grosse perte d'un coup (tête-à-queue, contact) est annoncée, au lieu d'un « une place de plus » qui sonnait faux juste après.
 - 🇬🇧 **Positions**: a big loss at once (spin, contact) is now called, instead of a confusing "one place gained" right after.
 - 🇫🇷 **AC EVO** : plus de « la piste se refroidit » quand tu quittes une course avant la fin.

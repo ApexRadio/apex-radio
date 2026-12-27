@@ -777,8 +777,10 @@ class ACEvoSource:
             self._prev.clear()
             self._prog.clear()
             self._opt_said = False
-            if self.line.track != track:
-                self.line.reset(track)
+            # 27/12 (Laurent, Brands Hatch Indy puis GP) : comparé au nom sans la configuration, le tracé appris sur
+            # Indy servait encore sur le GP : les autres voitures étaient mal placées et la carte était fausse
+            if self.line.track != s.track:
+                self.line.reset(s.track)
                 self.pit_cells = set()
         s.elapsed = time.monotonic() - self._t0
 

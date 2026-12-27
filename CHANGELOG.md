@@ -7,6 +7,10 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Places** : une grosse perte d'un coup (tête-à-queue, contact) est annoncée, au lieu d'un « une place de plus » qui sonnait faux juste après.
+- 🇬🇧 **Positions**: a big loss at once (spin, contact) is now called, instead of a confusing "one place gained" right after.
+- 🇫🇷 **AC EVO** : plus de « la piste se refroidit » quand tu quittes une course avant la fin.
+- 🇬🇧 **AC EVO**: no more "the track is cooling down" when you leave a race before the end.
 - 🇫🇷 **Tuto en anglais** : les étapes de l'arrêt aux stands se cochent aussi avec « set the pit menu », « pit stop » ou « change the wet tire » (le tuto restait bloqué).
 - 🇬🇧 **Tutorial in English**: the pit stop steps now also tick with "set the pit menu", "pit stop" or "change the wet tire" (the tutorial got stuck).
 - 🇫🇷 **AC EVO** : plus de « la piste se refroidit » après le drapeau à damier, en revenant au menu.

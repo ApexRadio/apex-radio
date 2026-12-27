@@ -110,3 +110,33 @@ def test_course_finie_le_reste_meme_si_le_drapeau_retombe():
     assert src.read().done
     g.totalLapCount = 0  # « Recommencer » : nouvelle course
     assert not src.read().done
+
+
+def test_grosse_perte_de_places_annoncee():
+    """27/12 (Laurent, AC EVO) : P5, contact, P9 sans rien dire, puis « Une place de plus, tu es P8 »."""
+    from types import SimpleNamespace as NS
+
+    import alerts
+
+    pl, dit = alerts.Places(), []
+    pl.key = ("brands", 1)
+    pl.start, pl.told_start, pl.last_said, pl.last_t, pl.cand = 0, True, 5, -999.0, 9
+    pl.cand_t = 0.0
+    s = NS(
+        on_track=True,
+        session="course",
+        done=False,
+        class_position=9,
+        position=9,
+        track="brands",
+        session_code=1,
+        in_pits=False,
+        elapsed=100.0,
+        laps_done=1,
+        cars=[{"me": True, "cls": "GT"}],
+        ahead={},
+        behind={},
+        game="acevo",
+    )
+    pl.update(s, lambda _k, m, **kw: dit.append(m))
+    assert dit and "4 places" in dit[0] and "P9" in dit[0]

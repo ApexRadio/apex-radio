@@ -36,6 +36,23 @@ def _fold(t: str) -> str:
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
 
 
+def lmu_gap(a, b, lap: float, track_len: float) -> float | None:
+    """Écart en secondes entre deux voitures LMU (b derrière a), via l'écart au leader.
+    27/12 (journal d'un joueur, course multiclasse) : quand le leader général a pris un tour à l'une des deux voitures
+    et pas à l'autre, cette formule se trompe d'un tour (« P2 à 129,6 secondes » au lieu de 7, ou rien du tout :
+    « il me faut un tour complet » pendant toute la course). On la vérifie avec la position sur la piste."""
+    g = (b.mTimeBehindLeader - a.mTimeBehindLeader) + (b.mLapsBehindLeader - a.mLapsBehindLeader) * lap
+    if lap > 0 and track_len > 0:
+        pa = getattr(a, "mTotalLaps", None), getattr(a, "mLapDist", None)
+        pb = getattr(b, "mTotalLaps", None), getattr(b, "mLapDist", None)
+        if None in pa or None in pb:
+            return g if g > 0 else None
+        est = ((pa[0] + pa[1] / track_len) - (pb[0] + pb[1] / track_len)) * lap
+        if est > 0 and (g <= 0 or abs(g - est) > 0.5 * lap):
+            g = est
+    return g if g > 0 else None
+
+
 @dataclass
 class Snapshot:
     connected: bool = False  # le jeu est-il lancé
@@ -384,8 +401,8 @@ class LMUSource:
         lap = car.mLastLapTime if car.mLastLapTime > 0 else (car.mBestLapTime if car.mBestLapTime > 0 else 0)
 
         def gap(a, b):
-            g = (b.mTimeBehindLeader - a.mTimeBehindLeader) + (b.mLapsBehindLeader - a.mLapsBehindLeader) * lap
-            return round(g, 1) if g > 0 else None
+            g = lmu_gap(a, b, lap, getattr(info, "mLapDist", 0) or 0)
+            return round(g, 1) if g is not None else None
 
         ahead = same[k - 1] if k > 0 else None
         behind = same[k + 1] if k + 1 < len(same) else None
@@ -555,8 +572,7 @@ class LMUSource:
         def gap(a, b):
             """Écart en secondes entre deux voitures (b derrière a), via l'écart au leader."""
             lap = sc.mLastLapTime if sc.mLastLapTime > 0 else (sc.mBestLapTime if sc.mBestLapTime > 0 else 0)
-            g = (b.mTimeBehindLeader - a.mTimeBehindLeader) + (b.mLapsBehindLeader - a.mLapsBehindLeader) * lap
-            return g if g > 0 else None
+            return lmu_gap(a, b, lap, info.mLapDist)
 
         def other(v):
             return {

@@ -18,7 +18,7 @@
   #bar { position: relative; height: 6px; background: #111; }
   #bar i { position: absolute; top: 1px; height: 4px; }
   #bar b { position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: #fff; }
-  #radio { display: flex; min-height: 32px; }
+  #radio { display: flex; min-height: 32px; transition: opacity .4s; }
   #tuto { background: rgba(8, 18, 30, .82); }
   #tut { padding: 8px 12px 4px; font: 600 18px/1.35 system-ui, "Segoe UI", sans-serif; color: #fff; }
   #tuo { padding: 0 12px 9px; font: 600 14px/1.3 system-ui, "Segoe UI", sans-serif; }
@@ -471,6 +471,8 @@ async function tick() {
       $("rl").style.color = r && r.urgent ? "#fff" : "#000";
       $("rt").textContent = r ? r.text : "";
       $("ra").textContent = r && r.age != null ? `${r.age}s` : "";
+      // 27/12 (joueur, OBS) : le bloc disparaît quand la radio se tait, et revient à la phrase suivante
+      $("radio").style.opacity = r ? "1" : "0";
     }
     fit();
   } catch (e) { /* Apex redémarre : on réessaie */ }

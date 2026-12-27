@@ -23,6 +23,19 @@ BINS = 400
 SAMPLES = 6  # points moyennés par case avant de la figer
 
 
+def plausible(points: list) -> bool:
+    """Une vraie carte avance par petits pas réguliers : quelques sauts énormes = des points mal placés."""
+    import math
+
+    pts = [p for p in points if p]
+    if len(pts) < 10:
+        return False
+    steps = sorted(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:] + pts[:1]))
+    med = steps[len(steps) // 2] or 0.1
+    big = sum(1 for d in steps if d > max(60.0, 6 * med))
+    return big <= 10  # 27/12 : les bonnes cartes de Laurent en ont 0 à 3, la fausse 125
+
+
 def _fname(track: str) -> Path:
     return MAPS / (re.sub(r"[^A-Za-z0-9_-]+", "_", track).strip("_") + ".json")
 
@@ -51,6 +64,9 @@ class TrackMap:
             pass
         try:
             d = json.loads(_fname(track).read_text(encoding="utf-8"))
+            if not plausible(d["points"]):
+                print(f"  Carte enregistrée incohérente, je la refais : {track}")
+                return
             for i, (x, z, sec) in enumerate(d["points"]):
                 self.sum[i] = [x * SAMPLES, z * SAMPLES]
                 self.count[i] = SAMPLES
@@ -86,6 +102,12 @@ class TrackMap:
             self.version += 1
         if self.coverage() >= 0.97:
             self._fill_gaps()
+            if not plausible(self.points()):
+                # 27/12 (AC EVO, Brands Hatch) : carte pleine de traits en étoile, des points mal placés. On recommence
+                # plutôt que d'enregistrer une carte fausse
+                print(f"  Carte refusée (points incohérents), on recommence : {self.track}")
+                self._load(self.track)
+                return
             MAPS.mkdir(parents=True, exist_ok=True)
             _fname(self.track).write_text(json.dumps({"track": self.track, "points": self.points()}), encoding="utf-8")
             self.saved = True

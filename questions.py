@@ -838,6 +838,44 @@ def repair_time(s: Snapshot, p: Plan) -> str:
     return msg
 
 
+def stop_cost(s: Snapshot, p: Plan) -> str:
+    """« Combien de temps va me coûter l'arrêt ? » (27/12, joueur : Apex répondait le tour d'arrêt).
+    Le temps perdu, appris sur les arrêts vus ici, et le temps à l'arrêt estimé par LMU avec le menu actuel."""
+    lost = None
+    try:
+        import tactics
+
+        me = next((c for c in s.cars if c.get("me")), None)
+        lost = tactics.PITS.estimate(s, (me or {}).get("cls"))
+    except Exception:
+        lost = None
+    stop = 0.0
+    if getattr(s, "game", "lmu") == "lmu":
+        try:
+            import pitmenu
+
+            _st, j = pitmenu._req("GET", "/rest/garage/UIScreen/RepairAndRefuel")
+            stop = float((j.get("pitStopLength") or {}).get("timeInSeconds") or 0)
+        except Exception:
+            stop = 0.0
+    if lost and stop > 0:
+        return L(
+            f"Un arrêt te coûte environ {round(lost)} secondes en tout, dont {round(stop)} à l'arrêt avec le menu actuel.",
+            f"A stop costs you about {round(lost)} seconds in total, {round(stop)} of them stationary with the current menu.",
+        )
+    if lost:
+        return L(f"Un arrêt te coûte environ {round(lost)} secondes en tout.", f"A stop costs you about {round(lost)} seconds in total.")
+    if stop > 0:
+        return L(
+            f"Le jeu estime l'arrêt à {round(stop)} secondes avec le menu actuel, plus le passage dans la voie des stands.",
+            f"The game estimates the stop at {round(stop)} seconds with the current menu, plus the pit lane.",
+        )
+    return L(
+        "Je ne connais pas encore le temps perdu au stand ici : je l'apprends sur les premiers arrêts.",
+        "I don't know the pit loss here yet: I learn it from the first stops.",
+    )
+
+
 TOPICS = [
     # (mots-clés, fonction)
     (r"essence|des sens|d sens|carbu|fuel|conso|litre|reservoir|jus|gasoil|\bgas\b|petrol|consumption|\btank", fuel),
@@ -1529,6 +1567,11 @@ TOPICS[:0] = [
     (
         r"\bv ?max\b|vitesse (max|maxi|maximale|de pointe)|vitesse de point|pointe de vitesse|perdu (de la )?vitesse|je perds de la vitesse|top speed|losing speed|lost speed",
         vmax,
+    ),
+    (
+        r"(combien de temps|combien|temps|secondes).{0,30}(coute|couter|perd|perdre|prend|prendre).{0,15}(l |un |cet |mon |le )?(arret|stand|pit)|"
+        r"(arret|stand|pit).{0,20}(coute|couter) combien|temps perdu (au|aux|par l) ?(stand|arret)|how much (time )?(does )?(a |the )?(pit )?stop cost|pit loss",
+        stop_cost,
     ),
     (
         r"(combien de temps|temps|long|secondes|duree).{0,25}(repar(?!ti)|reparation)|(repar(?!ti)|reparation).{0,30}(combien|temps|long|secondes|duree)|how long.{0,20}repair|repair time",

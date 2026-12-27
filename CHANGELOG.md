@@ -6,6 +6,12 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **« Combien de temps va me coûter l'arrêt ? »** : Apex répond le temps perdu (appris sur les arrêts vus ici) et le temps à l'arrêt estimé par LMU, au lieu du tour d'arrêt.
+- 🇬🇧 **"How much time will the stop cost?"**: Apex gives the time lost (learned from the stops seen here) and LMU's stationary time, instead of the stop lap.
+- 🇫🇷 **Dégâts** : plus de « Contact, pas de dégâts » juste après « Roue perdue ! » ou une crevaison.
+- 🇬🇧 **Damage**: no more "Contact, no damage" right after "Wheel lost!" or a puncture.
+- 🇫🇷 **Mode équipier en ligne** : une voiture inconnue avec le nom générique « … Custom Team … » ne passe plus pour ton coéquipier.
+- 🇬🇧 **Teammate mode online**: an unknown car with the generic "… Custom Team …" name is no longer taken for your teammate.
 - 🇫🇷 **Stratégie (LMU)** : quand le jeu donne un réservoir plus petit que l'essence déjà dans la voiture, Apex annonçait un arrêt de trop (Peugeot 9X8 à Monza : « 2 arrêts », un seul a suffi) ; il ne le croit plus.
 - 🇬🇧 **Strategy (LMU)**: when the game reports a tank smaller than the fuel already in the car, Apex called one stop too many (Peugeot 9X8 at Monza: "2 stops", one was enough); it no longer trusts it.
 - 🇫🇷 **Au stand** : ce qui a été annoncé (« box box, énergie à 100 % ») est ce qui part au menu, plus 97 % recalculé à l'entrée des stands.

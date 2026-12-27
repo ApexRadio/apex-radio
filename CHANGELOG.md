@@ -12,6 +12,16 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **Écart avec P2 en course multiclasse (LMU)** : quand le leader général prend un tour à une seule des deux voitures, Apex se trompait d'un tour (« P2 à 129,6 secondes », ou « il me faut un tour complet » toute la course).
+- 🇬🇧 **Gap to P2 in multiclass races (LMU)**: when the overall leader laps only one of the two cars, Apex was off by a lap ("P2 129.6 seconds behind", or "I need a full lap" all race long).
+- 🇫🇷 **« Règle le stand avec 5 % d'énergie »** avec déjà 50 % : Apex explique que le stand n'en remettrait pas, au lieu de « énergie à 5 % » puis « pas d'énergie » ; « rajoute 5 % d'énergie » ajoute 5 % à ce que tu as.
+- 🇬🇧 **"Set the pit to 5 % energy"** with 50 % already: Apex explains the pit wouldn't add any, instead of "energy to 5 %" then "no energy"; "add 5 % energy" adds 5 % to what you have.
+- 🇫🇷 **Questions mieux comprises** : « température de pistes » (c'était les pneus), « combien de temps de course », « où sont mes concurrents », « ma régularité ».
+- 🇬🇧 **Better understood questions**: "track temperature" with a plural, "how much race time", "where are my rivals", "my consistency".
+- 🇫🇷 **Briefing** : plus de « un arrêt prévu, vers le tour 28 » sur une course de 28 tours ; Apex dit que c'est juste pour aller au bout.
+- 🇬🇧 **Briefing**: no more "one stop planned, around lap 28" in a 28-lap race; Apex says it's tight to go to the end.
+- 🇫🇷 **Overlay radio (OBS et en jeu)** : il disparaît quand la radio se tait et revient à la phrase suivante.
+- 🇬🇧 **Radio overlay (OBS and in game)**: it fades out when the radio is silent and comes back with the next message.
 - 🇫🇷 **iRacing, spotter** : « libre » annoncé tout de suite (iRacing le dit déjà lui-même ; Apex attendait encore plus de 2 s).
 - 🇬🇧 **iRacing, spotter**: "clear" called right away (iRacing already says it; Apex waited over 2 s more).
 - 🇫🇷 **iRacing, contacts et dégâts** : Apex annonce les contacts (points d'incident) et les dégâts, avec le temps de réparation au stand (obligatoire ou facultatif) ; « comment est la voiture ? » en tient compte.

@@ -854,6 +854,15 @@ class FuelBook:
             st = self._stops(s, n)
             if st and st[0] == 0:
                 parts.append(L("Pas d'arrêt nécessaire pour l'essence.", "No fuel stop needed."))
+            elif st and st[0] == 1 and st[1] >= laps - 1:
+                # 27/12 (journal d'un joueur) : « Un arrêt prévu, vers le tour 28 » sur 28 tours : c'est presque juste,
+                # en économisant un peu on va au bout
+                parts.append(
+                    L(
+                        "Pars le réservoir plein : c'est juste pour aller au bout sans s'arrêter, il faudra économiser un peu.",
+                        "Start with a full tank: it's tight to go to the end without stopping, you'll have to save a little.",
+                    )
+                )
             elif st and st[0] == 1:
                 parts.append(
                     L(

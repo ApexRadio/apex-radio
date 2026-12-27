@@ -771,6 +771,11 @@ def weather_garage(s: Snapshot, p: Plan) -> str | None:
 
 
 def laptimes(s: Snapshot, p: Plan) -> str:
+    if not s.best_lap or not s.last_lap:
+        if s.last_lap or s.best_lap:  # 27/12 : « meilleur en pas encore de temps »
+            t = s.last_lap or s.best_lap
+            return L(f"Dernier tour en {_laptime(t)}.", f"Last lap {_laptime(t)}.")
+        return L("Pas encore de tour chronométré.", "No timed lap yet.")
     return L(
         f"Dernier tour en {_laptime(s.last_lap)}, meilleur en {_laptime(s.best_lap)}.",
         f"Last lap {_laptime(s.last_lap)}, best {_laptime(s.best_lap)}.",
@@ -843,7 +848,7 @@ TOPICS = [
         tyres,
     ),
     (
-        r"ecart|devant|derriere|\bgap|attaque|rattrap|revient|remont|rapproch|monte fort|montant fort|ahead|behind|in front|catching|closing",
+        r"ecart|devant|derriere|\bgap|\b(mes |les )?(concurrents|adversaires|rivaux)\b|attaque|rattrap|revient|remont|rapproch|monte fort|montant fort|ahead|behind|in front|catching|closing",
         gaps,
     ),
     (
@@ -855,12 +860,15 @@ TOPICS = [
         position,
     ),
     (
-        r"meteo|pluie|pleut|pleuvoir|mouill|humid|sec\b|temperature (de la piste|piste|de l air|exterieur)|nuage|quel temps|temps qu il fait|temps il fait|sous la pluie|a la pluie|qualif|calif|weather|\brain|\bwet\b|\bdry\b|cloud",
+        r"meteo|pluie|pleut|pleuvoir|mouill|humid|sec\b|temperature (de (la )?pistes?|pistes?|de l air|exterieur)|\btemp(erature)? (de (la )?)?pistes?\b|nuage|quel temps|temps qu il fait|temps il fait|sous la pluie|a la pluie|qualif|calif|weather|\brain|\bwet\b|\bdry\b|cloud",
         weather,
     ),
-    (r"chrono|dernier tour|meilleur tour|temps au tour|mon tour|rythme|tourne en|je tourne|lap time|last lap|best lap|\bpace\b", laptimes),
     (
-        r"combien de tour|combien de toi\b|tours restant|reste.*tour|temps restant|reste.*minute|reste combien de temps|combien de temps.*reste|\bfin\b|arrivee|damier|how many laps|laps (left|to go|remaining)|time (left|remaining)|finish",
+        r"chrono|dernier tour|meilleur tour|temps au tour|mon tour|rythme|regularite|regulier|constance|tourne en|je tourne|lap time|last lap|best lap|\bpace\b",
+        laptimes,
+    ),
+    (
+        r"combien de tour|combien de toi\b|tours restant|reste.*tour|temps restant|reste.*minute|reste combien de temps|combien de temps.*reste|combien de temps (de|d) (la )?course|temps de course|duree de (la )?course|\bfin\b|arrivee|damier|how many laps|laps (left|to go|remaining)|time (left|remaining)|finish",
         laps,
     ),
     (
@@ -1996,9 +2004,20 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
         )
         or re.search(rf"\b{_NUM}\s*(pour ?cent|percent)?\s*(d |de |en |of )?(energie|energy|ve|ev|nrg)\b", t)
     )
+    plus = re.search(r"\b(ajoute|ajouter|rajoute|rajouter|remets|remet|remettre|add|en plus|de plus|supplementaire)\b", t)
+    cur_e = getattr(s, "energy", None) if s is not None else None
     if m:
         v = float(next(g for g in m.groups() if g and re.match(r"^\d", g)).replace(",", "."))
         energy = max(0.0, min(1.0, v / 100))
+        if plus and cur_e is not None:
+            energy = max(0.0, min(1.0, cur_e + v / 100))  # « rajoute 5 % d'énergie » : 5 % de plus que maintenant
+        elif cur_e is not None and energy < cur_e - 0.005:
+            # 27/12 (joueur) : « règle le stand avec 5 % d'énergie » avec 50 % dans la voiture : « énergie à 5 % »
+            # puis « stand réglé : pas d'énergie ». Le menu de LMU donne le niveau à l'arrivée, pas ce qu'on ajoute
+            return L(
+                f"Tu as déjà {cur_e * 100:.0f} % d'énergie, le stand n'en remet donc pas pour arriver à {v:.0f} %. Pour en ajouter, dis « rajoute {v:.0f} % d'énergie ».",
+                f"You already have {cur_e * 100:.0f} % energy, so the pit won't add any to reach {v:.0f} %. To add some, say \"add {v:.0f} % energy\".",
+            )
     elif not re.search(
         r"\b(pas|sans|jamais|aucun|plus) (besoin )?(de |d |du |le |un )?(faire |mettre )?(le |un )?plein\b", t
     ) and re.search(

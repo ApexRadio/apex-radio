@@ -232,6 +232,7 @@ class Clips:
         self.session_key = None
         self.thread = None
         self.dir = DATA / "Clips"
+        self._last_game: str | None = None  # chemin du dernier clip du jeu (pour ne pas le reprendre)
         self.cams: list[str] | None = None  # filtres Source Record (webcam à part) : « source - filtre », cherchés à la connexion
 
     def configure(self, on: bool, port: int | None = None, password: str | None = None) -> None:
@@ -291,6 +292,7 @@ class Clips:
     def _cam_clips(self, obs, name: str) -> None:
         """Le clip de chaque webcam Source Record, renommé avec le moment comme celui du jeu."""
         for src in self._find_cams(obs):
+            obs.events.clear()
             ok, d = obs.request(
                 "CallVendorRequest", {"vendorName": SOURCE_RECORD, "requestType": "replay_buffer_save", "requestData": {"source": src}}
             )
@@ -374,14 +376,27 @@ class Clips:
         saved = None
         ok, d = obs.request("GetReplayBufferStatus")
         if ok and d.get("outputActive") and time.monotonic() - self.last_save >= GAP:
+            # 27/12 (Laurent) : chaque clip du jeu portait le nom du moment d'avant (« Départ » sur le record perso…).
+            # Un vieil événement « clip enregistré », arrivé pendant l'attente du clip webcam, restait en file et était
+            # pris pour le nouveau : on vide la file avant de demander, et on refuse le chemin du clip précédent
+            obs.events.clear()
             ok, _ = obs.request("SaveReplayBuffer")
             if ok:
                 self.last_save = time.monotonic()
-                ev = obs.wait_event("ReplayBufferSaved", WAIT_SAVED)
-                path = (ev or {}).get("savedReplayPath")
+                end, path = time.monotonic() + WAIT_SAVED, None
+                while path is None and time.monotonic() < end:
+                    ev = obs.wait_event("ReplayBufferSaved", max(0.1, end - time.monotonic()))
+                    if ev is None:
+                        break
+                    path = ev.get("savedReplayPath")
+                    if path == self._last_game:
+                        path = None  # l'ancien clip : on attend le nouveau
                 if not path:
                     ok, d = obs.request("GetLastReplayBufferReplay")
                     path = d.get("savedReplayPath") if ok else None
+                    if path == self._last_game:
+                        path = None  # OBS n'a pas encore fini d'écrire le nouveau : on ne renomme pas l'ancien
+                self._last_game = path or self._last_game
                 saved = self._rename(path, name) if path else None
                 self._cam_clips(obs, name)  # le clip de la webcam (fichier à part), au même moment
         elif ok and not d.get("outputActive"):

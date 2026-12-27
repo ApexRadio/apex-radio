@@ -912,8 +912,10 @@ class Places:
             return
         diff = self.last_said - pos
         self.last_said, self.last_t = pos, s.elapsed
-        if abs(diff) > 3:
-            return  # gros saut : arrêts des autres, pénalité… pas un vrai dépassement
+        if diff > 3:
+            return  # gros gain d'un coup : arrêts des autres… pas un vrai dépassement
+        # 27/12 (Laurent, AC EVO) : P5, contact, P9 sans rien dire, puis « Une place de plus, tu es P8 ». Une grosse
+        # perte (tête-à-queue, contact) est bien réelle : on la dit, sinon le gain d'après sonne faux
         me_cls = next((c.get("cls") for c in (s.cars or []) if c.get("me")), None)
         boxing = sum(1 for c in (s.cars or []) if not c.get("me") and c.get("pits") and c.get("cls") == me_cls)
         if diff > 1 and boxing >= diff:
@@ -1996,6 +1998,12 @@ class Weather:
             return
         if getattr(self, "_tt_key", None) != key:
             self._tt_key, self._tt_ref, self._tt_t0 = key, None, time.monotonic()
+            return
+        last, self._tt_last = getattr(self, "_tt_last", None), tt
+        if last is not None and abs(tt - last) >= 3:
+            # 27/12 (Laurent, AC EVO, Brands Hatch Indy) : « la piste se refroidit, 25 degrés, 5 de moins » en quittant
+            # la course avant la fin : la vraie piste change peu à peu, un saut d'un coup vient du menu du jeu
+            self._tt_ref, self._tt_ref_t = tt, time.monotonic()
             return
         if self._tt_ref is None:
             if time.monotonic() - self._tt_t0 > 60:  # la valeur se stabilise au début de la séance

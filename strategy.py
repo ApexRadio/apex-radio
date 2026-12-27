@@ -245,6 +245,15 @@ class Engineer:
         if epl and s.energy is not None:
             epl_safe = self._per_lap("energy", safe=True) or epl
             p.energy_target = min(1.0, max(s.energy, (stint + max(MARGIN_LAPS, ENERGY_MARGIN_LAPS)) * max(epl, epl_safe)))
+        # 27/12 : « Box box ! énergie à 100 % » puis menu réglé à 97 % au stand (recalcul à l'entrée des stands).
+        # Ce qui a été annoncé pour cet arrêt reste le minimum : le pilote a entendu 100 %, on met 100 %
+        prev = getattr(self, "plan", None)
+        if prev is not None and getattr(prev, "ready", False) and not getattr(prev, "pit_now", False):
+            if p.energy_target is not None and getattr(prev, "energy_target", None):
+                p.energy_target = min(1.0, max(p.energy_target, prev.energy_target))
+            if getattr(prev, "fuel_total", None) and prev.fuel_total > p.fuel_total:
+                p.fuel_total = min(s.fuel_capacity or 999, prev.fuel_total)
+                p.fuel_to_add = max(0.0, p.fuel_total - s.fuel)
         if getattr(self, "relay_tyres", False):
             p.change_tyres = True
         p.pit_now = True

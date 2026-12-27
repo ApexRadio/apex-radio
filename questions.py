@@ -2025,7 +2025,8 @@ def amount_command(t: str, s: Snapshot | None = None) -> str | None:
         r"\b(fais|fait|faites|faire|mets|met|mettre|mettez|remets|remet|on fait|on met)( moi| nous| me| lui)? (le|un) plein\b|"
         r"^(bon |ok |allez )?(le |un )?plein\b|\bplein complet\b|^(mets|met)( moi)? le plan\b|\ble plein (s il|stp|merci|en|d|de)\b|"
         r"\bplein (d |de |en )(energie|energy|ev|ve|nrg|essence)\b|\b(full tank|fill (it|her) up|fill up|full energy)\b|"
-        r"\b(energie|energy|ev|ve|nrg) (au max|a fond|pleine|full|au maximum|a 100)\b",
+        r"\b(energie|energy|ev|ve|nrg) (au max|a fond|pleine|full|au maximum|a 100)\b|"
+        r"\b(c est|cest|mets|met|on met|fais|en) full\b|^full\b|\b100 (%|pour ?cent) ?\?? non\b",  # 27/12 : « 100 % ? Non, c'est full. »
         t,
     ):
         energy = 1.0

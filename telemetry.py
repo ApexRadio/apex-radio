@@ -36,6 +36,17 @@ def _fold(t: str) -> str:
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
 
 
+def tank_capacity(seen: dict, car: str, fuel: float, cap: float) -> float:
+    """Réservoir donné par le jeu, jamais plus petit que l'essence déjà vue à bord de cette voiture (27/12 :
+    Peugeot 9X8 avec 107 litres à bord et un réservoir lu plus petit : 2 arrêts annoncés au lieu d'un)."""
+    f = float(fuel or 0)
+    if car and f > seen.get(car, 0.0):
+        seen[car] = f
+    if car and cap and seen.get(car, 0.0) > cap + 0.5:
+        return seen[car]
+    return cap
+
+
 def lmu_gap(a, b, lap: float, track_len: float) -> float | None:
     """Écart en secondes entre deux voitures LMU (b derrière a), via l'écart au leader.
     27/12 (journal d'un joueur, course multiclasse) : quand le leader général a pris un tour à l'une des deux voitures
@@ -695,6 +706,12 @@ class LMUSource:
         except (AttributeError, ValueError):
             s.car_state = {}
         s.fuel_capacity = tel.mFuelCapacity
+        # 27/12 (Peugeot 9X8 à Monza, 90 min) : LMU donnait un réservoir plus petit que l'essence dans la voiture
+        # (107 litres à bord) ; Apex croyait le relais limité à ~17 tours et annonçait 2 arrêts au lieu d'un.
+        # Le réservoir ne peut pas être plus petit que ce qu'on y a déjà vu pour cette voiture
+        if getattr(self, "_fuel_seen", None) is None:
+            self._fuel_seen = {}
+        s.fuel_capacity = tank_capacity(self._fuel_seen, s.car, s.fuel, s.fuel_capacity)
         s.energy = tel.mVirtualEnergy if tel.mVirtualEnergy > 0 else None
 
         w = tel.mWheels

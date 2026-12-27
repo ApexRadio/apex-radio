@@ -73,3 +73,53 @@ def test_briefing_arret_au_dernier_tour():
     t.weather = None
     out = t.briefing(s)
     assert "vers le tour 28" not in out and "sans s'arrêter" in out
+
+
+def test_reservoir_jamais_plus_petit_que_l_essence_vue():
+    seen = {}
+    assert telemetry.tank_capacity(seen, "Peugeot", 107.0, 70.0) == 107.0  # 27/12 : 2 arrêts au lieu d'un
+    assert telemetry.tank_capacity(seen, "Peugeot", 33.0, 70.0) == 107.0  # même en fin de relais
+    assert telemetry.tank_capacity(seen, "BMW", 50.0, 100.0) == 100.0  # cas normal
+
+
+def test_pas_de_conseil_sur_un_reglage_na():
+    import setups
+
+    class S:
+        vehicle = "Peugeot 9X8"
+
+        def get(self, sec, key):
+            return (0, "N/A", "")
+
+    ws = setups.Workshop.__new__(setups.Workshop)
+    ws.catalog = {}
+    assert ws._step(S(), "REARWING", "RWSetting", 1) is None
+
+
+def test_c_est_full(monkeypatch):
+    import i18n
+    import questions as q
+    from strategy import Plan
+    from telemetry import Snapshot
+
+    i18n.set_lang("fr")
+    s = Snapshot()
+    s.on_track, s.session, s.energy, s.fuel_capacity, s.fuel = True, "course", 0.3, 110.0, 33.0
+    vu = []
+    monkeypatch.setattr(q, "AMOUNT_SET", lambda l, e: vu.append(e) or True)
+    assert "plein" in q.answer("100% ? Non, c'est full.", s, Plan()) and vu == [1.0]
+
+
+def test_au_stand_on_met_ce_qui_a_ete_annonce():
+    from types import SimpleNamespace as NS
+
+    import strategy
+
+    annonce = strategy.Plan()
+    annonce.ready, annonce.energy_target, annonce.fuel_total = True, 1.0, 70.0
+    eng = NS(_per_lap=lambda attr, safe=False: 0.022 if attr == "energy" else 2.5, relay_tyres=False, plan=annonce)
+    s = NS(fuel=33.0, fuel_capacity=110.0, energy=0.30)
+    p = strategy.Plan()
+    p.laps_to_finish = 28.0
+    strategy.Engineer._pit_now(eng, s, p, 2.5, 0.022)
+    assert p.energy_target == 1.0  # « box box, énergie à 100 % » : pas 97 % au menu (27/12)

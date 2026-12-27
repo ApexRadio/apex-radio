@@ -1658,17 +1658,28 @@ def make_handler(state: State):
                     )
                     keep = set(req.get("keys") or [])
                     chosen = [c for c in prop["changes"] if f"{c['section']}|{c['key']}" in keep]
-                    out = ws.create(tr, chosen, as_name=req.get("as_name"))
-                    if not out.get("error"):  # les conseils pas cochés : mis de côté pour plus tard
+                    # 27/12 : « version 11 » puis « version 12 » 12 s après, la même chose (double clic sur Créer)
+                    sig = (tr, ws.mode, tuple(sorted(keep)), req.get("as_name"))
+                    last = getattr(state, "_last_create", None)
+                    if last and last[0] == sig and time.monotonic() - last[1] < 60 and last[2]:
+                        out = dict(last[2], again=True)
+                    else:
+                        out = ws.create(tr, chosen, as_name=req.get("as_name"))
+                        state._last_create = (sig, time.monotonic(), out if not out.get("error") else None)
+                    if out.get("again"):
+                        pass  # déjà créé il y a quelques secondes : on ne refait ni fichier ni annonce
+                    elif not out.get("error"):  # les conseils pas cochés : mis de côté pour plus tard
                         ws.park(tr, [c for c in prop["changes"] if f"{c['section']}|{c['key']}" not in keep])
-                    if not out.get("error") and out.get("variant"):
+                    if out.get("again") or out.get("error"):
+                        pass
+                    elif out.get("variant"):
                         state.beh.reset_analysis()
                         state.eng.say(
                             None,
                             L(f"C'est enregistré dans {out['file'][:-4]}.", f"Saved as {out['file'][:-4]}."),
                             elapsed=state.snap.elapsed,
                         )
-                    elif not out.get("error"):
+                    else:
                         state.beh.reset_analysis()
                         state.eng.say(
                             None,

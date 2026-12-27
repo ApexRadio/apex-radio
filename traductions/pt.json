@@ -2154,26 +2154,20 @@
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1668",
+   "ou": "app.py:1679",
    "texte": "Guardado em {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1675",
+   "ou": "app.py:1686",
    "texte": "Setup {0} atualizado, versão {1}. Recarregue na garagem, eu refaço a análise."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1703",
+   "ou": "app.py:1714",
    "texte": "Teste de rádio, está me ouvindo aqui?"
-  },
-  {
-   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
-   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1723",
-   "texte": "Estou a descarregar a voz de {1}, {2} assume o rádio dentro de um minuto."
   },
   {
    "fr": "Spotter activé.",
@@ -2188,15 +2182,21 @@
    "texte": "Spotter desligado."
   },
   {
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
+   "ou": "app.py:1734",
+   "texte": "Estou a descarregar a voz de {1}, {2} assume o rádio dentro de um minuto."
+  },
+  {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1730",
+   "ou": "app.py:1741",
    "texte": "Teste de rádio. Na escuta? Estamos prontos para correr."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2118",
+   "ou": "app.py:2129",
    "texte": "Esta pasta não contém setups do LMU."
   },
   {

@@ -278,10 +278,14 @@ class Traffic:
     # « Drapeau bleu » anticipé (retours pilotes : l'annonce arrivait trop tard). On prévient quand la voiture
     # plus rapide passe sous BLUE_GAP secondes derrière toi ; 10 s quand c'est un prototype qui arrive sur une GT
     # (l'écart fond beaucoup plus vite).
-    BLUE_GAP = 5.0
+    # 27/12 (joueur, LMP2 / LMP3 / GT3) : « les drapeaux bleus pas bien annoncés ; sur un autre ingé, un peu plus tôt
+    # et aussi quand il y a plus d'une voiture : 3 LMP2 arrivent à 10 secondes, puis de nouveau à 2 secondes ».
+    # Une 1re annonce plus tôt qui compte les voitures du groupe, puis une 2e courte quand elles sont dans tes roues.
+    BLUE_GAP = 7.0
     BLUE_GAP_PROTO_ON_GT = 10.0
+    CLOSE_GAP = 2.0  # 2e annonce : « ils sont là »
     BLUE_EVERY = 8.0  # s entre deux annonces « derrière » (indépendant des annonces de trafic devant)
-    CLASS_EVERY = 180.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (pas pour un tour pris)
+    CLASS_EVERY = 45.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (avant : 180 s, trop peu)
 
     def _faster_behind(self, s, me, pace, mine, speed, now, say) -> None:
         Lm = s.track_len
@@ -289,6 +293,9 @@ class Traffic:
         gt_me = my_name in ("GT3", "GTE")
         my_laps = me.get("laps")
         cands = []
+        close = []
+        near = {}  # catégorie -> voitures plus rapides dans les 12 s derrière toi (pour compter le groupe)
+        tight = {}  # catégorie -> nombre de voitures plus rapides dans les 4 s
         for c in s.cars:
             if c.get("me") or c.get("pits") or c.get("dnf"):
                 continue
@@ -307,11 +314,30 @@ class Traffic:
             self.prev_gap[key] = gap
             proto = class_name(c.get("cls", "")) in ("Hypercar", "LMP2", "LMP3")
             limit = self.BLUE_GAP_PROTO_ON_GT if (gt_me and proto) else self.BLUE_GAP
+            if not lapping and gap < limit + 3:
+                near.setdefault(c["c"], []).append(c)
+                if gap < 4.0:
+                    tight[c["c"]] = tight.get(c["c"], 0) + 1
+            if prev is not None and gap <= self.CLOSE_GAP < prev and gap > 0.3 and prev - gap < 3:
+                close.append((gap, c, lapping))
             if prev is None or not (gap <= limit < prev) or gap < 0.8 or prev - gap > 3:
                 continue  # pas en train de franchir la limite (ou saut : tour bouclé)
             if now - self.said.get(key, -999) < 90:
                 continue
             cands.append((gap, c, key, lapping))
+        if close and now - getattr(self, "close_last", -999) > 12 and not cands:
+            gap, c, lapping = min(close, key=lambda x: x[0])
+            self.close_last = self.blue_last = now
+            n = 1 if lapping else max(1, tight.get(c["c"], 1))
+            name = class_name(c.get("cls", ""))
+            if lapping:
+                msg = L_("Il est dans tes roues, laisse-le passer.", "He's right behind you, let him through.")
+            elif n > 1:
+                msg = L_(f"Les {n} {name} sont là, garde ta ligne.", f"The {n} {name} cars are here, hold your line.")
+            else:
+                msg = L_(f"{name} dans tes roues, garde ta ligne.", f"{name} right behind, hold your line.")
+            say(None, msg, urgent=True)
+            return
         if not cands or now - getattr(self, "blue_last", -999) < self.BLUE_EVERY:
             return
         cands.sort(key=lambda x: x[0])
@@ -319,6 +345,13 @@ class Traffic:
         group = [x for x in cands if x[1]["c"] == c["c"]]
         for x in group:
             self.said[x[2]] = now
+        if not lapping:
+            # tout le groupe de cette catégorie dans les secondes qui suivent, pas seulement ceux qui passent la limite
+            ids = {x[1]["id"] for x in group}
+            for o in near.get(c["c"], []):
+                if o["id"] not in ids:
+                    group.append((None, o, (o["id"], "back"), False))
+                    self.said[(o["id"], "back")] = now
         self.blue_last = now
         name = class_name(c.get("cls", ""))
         secs = int(round(gap))

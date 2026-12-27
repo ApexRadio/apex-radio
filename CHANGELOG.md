@@ -6,6 +6,12 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **« Garde les pneus »** ne touche plus qu'aux pneus dans le menu des stands : l'essence se règle à l'approche de l'arrêt, comme d'habitude (avant, elle était ajoutée tout de suite).
+- 🇬🇧 **"Keep the tyres"** only changes the tyres in the pit menu: fuel is set as the stop approaches, as usual (before, it was added right away).
+- 🇫🇷 **« Dernier tour ! »** annoncé en passant la ligne (course aux tours ou au temps).
+- 🇬🇧 **"Last lap!"** called as you cross the line (lap or timed races).
+- 🇫🇷 **Places** : plus de « 3 places de plus » pendant que les autres sont aux stands.
+- 🇬🇧 **Positions**: no more "3 places gained" while the others are in the pits.
 - 🇫🇷 **« Combien de temps va me coûter l'arrêt ? »** : Apex répond le temps perdu (appris sur les arrêts vus ici) et le temps à l'arrêt estimé par LMU, au lieu du tour d'arrêt.
 - 🇬🇧 **"How much time will the stop cost?"**: Apex gives the time lost (learned from the stops seen here) and LMU's stationary time, instead of the stop lap.
 - 🇫🇷 **Dégâts** : plus de « Contact, pas de dégâts » juste après « Roue perdue ! » ou une crevaison.

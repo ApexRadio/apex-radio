@@ -69,3 +69,47 @@ def test_degats_iracing(monkeypatch):
     time.sleep(0.06)
     d.update(_s(inc=12), say)
     assert len(dit) == n + 1
+
+
+def test_dernier_tour_et_debris_iracing():
+    from types import SimpleNamespace as N2
+
+    i18n.set_lang("fr")
+    ll, dit = alerts.LastLap(), []
+    say = lambda _k, m, **kw: dit.append(m)
+
+    def s(laps, white=False, debris=False):
+        return N2(
+            session="course",
+            on_track=True,
+            done=False,
+            in_pits=False,
+            laps_done=laps,
+            max_laps=None,
+            time_left=100.0,
+            track="spa",
+            session_code=10,
+            game="iracing",
+            white_flag=white,
+            debris=debris,
+        )
+
+    ll.update(s(10), say)
+    ll.update(s(10, debris=True), say)
+    ll.update(s(10, debris=True), say)
+    ll.update(s(11, white=True), say)
+    ll.update(s(11, white=True), say)
+    assert dit == ["Attention, débris sur la piste !", "Dernier tour !"]
+
+
+def test_pneus_par_roue_iracing(monkeypatch):
+    import iracing
+
+    vu = []
+    monkeypatch.setattr(iracing, "pit_command", lambda *a: vu.append(a))
+    monkeypatch.setattr(iracing.time, "sleep", lambda x: None)
+    i18n.set_lang("fr")
+    assert iracing.set_pit(None, ()) == ["on garde les pneus"] and vu == [(iracing.PIT_CLEAR_TIRES,)]
+    vu.clear()
+    out = iracing.set_pit(None, (0, 1))  # « change juste les avant » : avant, aucune roue
+    assert (iracing.PIT_LF, 0) in vu and (iracing.PIT_RF, 0) in vu and out == ["2 pneus neufs"]

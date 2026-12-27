@@ -1372,105 +1372,111 @@
    "texte": "Letzte Runde!"
   },
   {
+   "fr": "Attention, débris sur la piste !",
+   "en": "Careful, debris on track!",
+   "ou": "alerts.py:2244",
+   "texte": "Achtung, Trümmer auf der Strecke!"
+  },
+  {
    "fr": "intérieure",
    "en": "inside",
-   "ou": "alerts.py:2252",
+   "ou": "alerts.py:2273",
    "texte": "innen"
   },
   {
    "fr": "extérieure",
    "en": "outside",
-   "ou": "alerts.py:2252",
+   "ou": "alerts.py:2273",
    "texte": "außen"
   },
   {
    "fr": "la pace car",
    "en": "the pace car",
-   "ou": "alerts.py:2253",
+   "ou": "alerts.py:2274",
    "texte": "dem Pace Car"
   },
   {
    "fr": "la {0}",
    "en": "the number {0}",
-   "ou": "alerts.py:2253",
+   "ou": "alerts.py:2274",
    "texte": "der {0}"
   },
   {
    "fr": "File {0}, derrière {1}.",
    "en": "{0} line, behind {1}.",
-   "ou": "alerts.py:2254",
+   "ou": "alerts.py:2275",
    "texte": "Reihe {0}, hinter {1}."
   },
   {
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
-   "ou": "alerts.py:2257",
+   "ou": "alerts.py:2278",
    "texte": "Du hast den Free Pass: du bekommst deine Runde zurück."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
    "en": "Wave around: go past the pace car and join the end of the line.",
-   "ou": "alerts.py:2261",
+   "ou": "alerts.py:2282",
    "texte": "Wave around: fahr am Pace Car vorbei und reih dich hinten ein."
   },
   {
    "fr": "Tu pars en fin de file.",
    "en": "You start at the end of the line.",
-   "ou": "alerts.py:2268",
+   "ou": "alerts.py:2289",
    "texte": "Du startest am Ende der Reihe."
   },
   {
    "fr": "La pace car rentre à la fin de ce tour, prépare la relance.",
    "en": "Pace car is in this lap, get ready for the restart.",
-   "ou": "alerts.py:2275",
+   "ou": "alerts.py:2296",
    "texte": "Das Pace Car geht am Ende dieser Runde rein, bereit für den Restart."
   },
   {
    "fr": "Vert, vert, vert ! C'est parti !",
    "en": "Green, green, green! Go!",
-   "ou": "alerts.py:2279",
+   "ou": "alerts.py:2300",
    "texte": "Grün, grün, grün! Los!"
   },
   {
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
-   "ou": "alerts.py:2344",
+   "ou": "alerts.py:2365",
    "texte": "Zu schnell in der Boxengasse! Limit {0} km/h."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
-   "ou": "alerts.py:2352",
+   "ou": "alerts.py:2373",
    "texte": "Immer noch zu schnell, du bekommst eine Strafe!"
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:2357",
+   "ou": "alerts.py:2378",
    "texte": "Limiter!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:2360",
+   "ou": "alerts.py:2381",
    "texte": "Limiter, sonst gibt's eine Strafe!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:2394",
+   "ou": "alerts.py:2415",
    "texte": "Achtung bei der Ausfahrt, {0} kommt, bleib auf deiner Linie."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:2400",
+   "ou": "alerts.py:2421",
    "texte": "Achtung bei der Ausfahrt, {0} Autos kommen, bleib auf deiner Linie."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:2407",
+   "ou": "alerts.py:2428",
    "texte": "Boxenausfahrt ist frei."
   },
   {
@@ -4044,37 +4050,37 @@
   {
    "fr": "pas d'essence",
    "en": "no fuel",
-   "ou": "iracing.py:696",
+   "ou": "iracing.py:712",
    "texte": "kein Sprit"
   },
   {
    "fr": "1 litre d'essence",
    "en": "1 litre of fuel",
-   "ou": "iracing.py:700",
+   "ou": "iracing.py:716",
    "texte": "1 Liter Benzin"
   },
   {
    "fr": "{0} litres d'essence",
    "en": "{0} litres of fuel",
-   "ou": "iracing.py:700",
+   "ou": "iracing.py:716",
    "texte": "{0} Liter Sprit"
   },
   {
    "fr": "on garde les pneus",
    "en": "keep the tyres",
-   "ou": "iracing.py:704",
+   "ou": "iracing.py:727",
    "texte": "Reifen bleiben drauf"
   },
   {
    "fr": "4 pneus neufs",
    "en": "4 new tyres",
-   "ou": "iracing.py:713",
+   "ou": "iracing.py:736",
    "texte": "4 neue Reifen"
   },
   {
    "fr": "{0} pneus neufs",
    "en": "{0} new tyres",
-   "ou": "iracing.py:713",
+   "ou": "iracing.py:736",
    "texte": "{0} neue Reifen"
   },
   {

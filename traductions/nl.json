@@ -1372,105 +1372,111 @@
    "texte": "Laatste ronde!"
   },
   {
+   "fr": "Attention, débris sur la piste !",
+   "en": "Careful, debris on track!",
+   "ou": "alerts.py:2244",
+   "texte": "Let op, brokstukken op de baan!"
+  },
+  {
    "fr": "intérieure",
    "en": "inside",
-   "ou": "alerts.py:2252",
+   "ou": "alerts.py:2273",
    "texte": "binnen"
   },
   {
    "fr": "extérieure",
    "en": "outside",
-   "ou": "alerts.py:2252",
+   "ou": "alerts.py:2273",
    "texte": "buiten"
   },
   {
    "fr": "la pace car",
    "en": "the pace car",
-   "ou": "alerts.py:2253",
+   "ou": "alerts.py:2274",
    "texte": "de pace car"
   },
   {
    "fr": "la {0}",
    "en": "the number {0}",
-   "ou": "alerts.py:2253",
+   "ou": "alerts.py:2274",
    "texte": "de {0}"
   },
   {
    "fr": "File {0}, derrière {1}.",
    "en": "{0} line, behind {1}.",
-   "ou": "alerts.py:2254",
+   "ou": "alerts.py:2275",
    "texte": "Rij {0}, achter {1}."
   },
   {
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
-   "ou": "alerts.py:2257",
+   "ou": "alerts.py:2278",
    "texte": "Je hebt de free pass: je krijgt je ronde terug."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
    "en": "Wave around: go past the pace car and join the end of the line.",
-   "ou": "alerts.py:2261",
+   "ou": "alerts.py:2282",
    "texte": "Wave around: rijd langs de pace car en sluit achteraan aan."
   },
   {
    "fr": "Tu pars en fin de file.",
    "en": "You start at the end of the line.",
-   "ou": "alerts.py:2268",
+   "ou": "alerts.py:2289",
    "texte": "Je start achteraan."
   },
   {
    "fr": "La pace car rentre à la fin de ce tour, prépare la relance.",
    "en": "Pace car is in this lap, get ready for the restart.",
-   "ou": "alerts.py:2275",
+   "ou": "alerts.py:2296",
    "texte": "De pace car gaat aan het eind van deze ronde naar binnen, klaar voor de herstart."
   },
   {
    "fr": "Vert, vert, vert ! C'est parti !",
    "en": "Green, green, green! Go!",
-   "ou": "alerts.py:2279",
+   "ou": "alerts.py:2300",
    "texte": "Groen, groen, groen! Gaan!"
   },
   {
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
-   "ou": "alerts.py:2344",
+   "ou": "alerts.py:2365",
    "texte": "Te snel in de pitstraat! Limiet {0} km/u."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
-   "ou": "alerts.py:2352",
+   "ou": "alerts.py:2373",
    "texte": "Nog steeds te snel, je krijgt een straf!"
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:2357",
+   "ou": "alerts.py:2378",
    "texte": "Pitlimiter!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:2360",
+   "ou": "alerts.py:2381",
    "texte": "Pitlimiter, anders krijg je een straf!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:2394",
+   "ou": "alerts.py:2415",
    "texte": "Let op bij de uitgang, er komt een {0} aan, hou je lijn."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:2400",
+   "ou": "alerts.py:2421",
    "texte": "Let op bij de uitgang, er komen {0} auto's aan, hou je lijn."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:2407",
+   "ou": "alerts.py:2428",
    "texte": "Pituitgang is vrij."
   },
   {
@@ -4044,37 +4050,37 @@
   {
    "fr": "pas d'essence",
    "en": "no fuel",
-   "ou": "iracing.py:696",
+   "ou": "iracing.py:712",
    "texte": "geen brandstof"
   },
   {
    "fr": "1 litre d'essence",
    "en": "1 litre of fuel",
-   "ou": "iracing.py:700",
+   "ou": "iracing.py:716",
    "texte": "1 liter brandstof"
   },
   {
    "fr": "{0} litres d'essence",
    "en": "{0} litres of fuel",
-   "ou": "iracing.py:700",
+   "ou": "iracing.py:716",
    "texte": "{0} liter brandstof"
   },
   {
    "fr": "on garde les pneus",
    "en": "keep the tyres",
-   "ou": "iracing.py:704",
+   "ou": "iracing.py:727",
    "texte": "banden blijven erop"
   },
   {
    "fr": "4 pneus neufs",
    "en": "4 new tyres",
-   "ou": "iracing.py:713",
+   "ou": "iracing.py:736",
    "texte": "vier nieuwe banden"
   },
   {
    "fr": "{0} pneus neufs",
    "en": "{0} new tyres",
-   "ou": "iracing.py:713",
+   "ou": "iracing.py:736",
    "texte": "{0} nieuwe banden"
   },
   {

@@ -2212,16 +2212,37 @@ class LastLap:
         if s.session != "course" or not s.on_track or s.done or s.in_pits:
             self.laps = s.laps_done if s.on_track else None
             return
+        self._debris(s, say)
         prev, self.laps = self.laps, s.laps_done
+        if (
+            getattr(s, "game", "") == "iracing"
+            and getattr(s, "white_flag", False)
+            and prev is not None
+            and self.key != (s.track, s.session_code)
+        ):
+            self.key = (s.track, s.session_code)
+            say(None, L("Dernier tour !", "Last lap!"), urgent=True)
+            return
         if prev is None or s.laps_done != prev + 1:
             return  # on n'annonce qu'au passage de la ligne
         last = (s.max_laps and s.laps_done == s.max_laps - 1) or (
             not s.max_laps and s.time_left is not None and s.time_left <= 0 and s.laps_done >= 1
         )
+        if getattr(s, "game", "") == "iracing":
+            last = bool(getattr(s, "white_flag", False))  # iRacing le dit lui-même : drapeau blanc
         key = (s.track, s.session_code, s.laps_done)
-        if last and self.key != key[:2]:
+        if last and self.key != key[:2] and getattr(s, "game", "") != "iracing":
             self.key = key[:2]
             say(None, L("Dernier tour !", "Last lap!"), urgent=True)
+
+    def _debris(self, s, say) -> None:
+        """iRacing : drapeau « débris » (27/12, joueur : « il n'annonce pas les débris sur la route »).
+        LMU ne donne pas cette information."""
+        d = bool(getattr(s, "debris", False))
+        if d and not getattr(self, "_deb", False) and time.monotonic() - getattr(self, "_deb_t", -1e9) > 60:
+            self._deb_t = time.monotonic()
+            say(None, L("Attention, débris sur la piste !", "Careful, debris on track!"), urgent=True)
+        self._deb = d
 
 
 class PaceCar:

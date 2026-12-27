@@ -29,6 +29,7 @@ TYPES = {0: (C.c_char, 1), 1: (C.c_bool, 1), 2: (C.c_int32, 4), 3: (C.c_uint32, 
 # drapeaux de séance (irsdk_Flags)
 F_YELLOW, F_YELLOW_WAVING, F_CAUTION, F_CAUTION_WAVING = 0x0008, 0x0100, 0x4000, 0x8000
 F_BLACK = 0x00010000
+F_WHITE, F_DEBRIS = 0x0002, 0x0040  # irsdk_white (dernier tour), irsdk_debris (débris sur la piste)
 PIT_LIMITER = 0x10  # EngineWarnings : limiteur des stands
 WHEELBASE = 2.7  # m : empattement supposé (iRacing ne le donne pas), sert à estimer le sous/survirage
 
@@ -441,6 +442,8 @@ class IRacingSource:
         s.game_phase = 8 if state >= 5 else 4 if state in (1, 2, 3) else 6 if flags & (F_CAUTION | F_CAUTION_WAVING) else 5
         s.yellow = bool(flags & (F_YELLOW | F_YELLOW_WAVING | F_CAUTION | F_CAUTION_WAVING))  # caution = drapeau jaune
         s.one_to_green = bool(flags & 0x0200)
+        s.white_flag = bool(flags & F_WHITE)  # 27/12 (joueur iRacing) : dernier tour et débris pas annoncés
+        s.debris = bool(flags & F_DEBRIS)
         s.elapsed = float(d.get("SessionTime") or 0)
         rem = float(d.get("SessionTimeRemain") or -1)
         total_laps = int(d.get("SessionLapsTotal") or 32767)
@@ -600,8 +603,21 @@ class IRacingSource:
             g = (float(est[i]) - float(est[me])) % lap_ref
             return g  # temps pour que TOI tu arrives où elle est (devant)
 
+        live = s.session == "course" and state == 4 and len(laps) > 0
+        if live:
+            # 26/12 (joueur iRacing) : « il se trompe dans le classement de temps en temps ». iRacing ne met à jour
+            # les positions qu'en passant la ligne : un dépassement en début de tour restait faux tout le tour.
+            # En course, on classe d'après la piste (tours bouclés + avancée dans le tour), comme le fait iRacing à la ligne
+            def prog(i):
+                return (int(laps[i]) if i < len(laps) else 0) + (float(lapd[i]) if i < len(lapd) else 0.0)
+
+            same = [(-prog(i), i, drv) for _cp, i, drv in same]
         same.sort()
         k_me = next((k for k, x in enumerate(same) if x[1] == me), None)
+        if live and k_me is not None:
+            s.class_position = k_me + 1
+            allc = sorted((c for c in s.cars), key=lambda c: -prog(c["id"]))
+            s.position = next((k + 1 for k, c in enumerate(allc) if c["me"]), s.position)
 
         def other(i, drv):
             return {
@@ -699,6 +715,13 @@ def set_pit(fuel_add: float | None, tyres) -> list[str]:
             pit_command(PIT_FUEL, n)
             done.append(L("1 litre d'essence", "1 litre of fuel") if n == 1 else L(f"{n} litres d'essence", f"{n} litres of fuel"))
         time.sleep(0.05)
+    if isinstance(tyres, tuple):
+        # « garde les pneus » = () ; « change les avant » = (0, 1) : numéros de roue (AVG, AVD, ARG, ARD) -> noms.
+        # Avant, les numéros ne correspondaient à aucun nom : « change les avant » ne changeait rien (27/12)
+        names = ("FL", "FR", "RL", "RR")
+        tyres = tuple(names[w] if isinstance(w, int) and 0 <= w < 4 else w for w in tyres)
+        if not tyres:
+            tyres = "keep"
     if tyres == "keep":
         pit_command(PIT_CLEAR_TIRES)
         done.append(L("on garde les pneus", "keep the tyres"))

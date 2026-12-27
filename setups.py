@@ -742,6 +742,8 @@ class Workshop:
         if disp.startswith("APEX"):
             disp = known.get(idx, f"cran {idx}")
         new = idx + delta
+        if re.fullmatch(r"\s*(n/?a|-+|—)\s*", disp or "", re.I):
+            return None  # 27/12 : « Aileron arrière de N/A à +1 cran » (Peugeot 9X8) : pas réglable, même si le garage donne une plage
         game = game_limits(setup.vehicle)
         if game is not None:
             # voiture relevée dans le garage de LMU : on connaît la VRAIE plage, plus besoin de deviner

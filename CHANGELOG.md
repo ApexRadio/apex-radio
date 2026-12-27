@@ -6,6 +6,14 @@
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.
 - 🇫🇷 **AC EVO, conseils setup à la radio** : plus de « barre antiroulis arrière plus souple » quand elle est déjà au minimum dans ton setup chargé.
 - 🇬🇧 **AC EVO, setup advice on the radio**: no more "softer rear anti-roll bar" when it's already at its minimum in your loaded setup.
+- 🇫🇷 **Stratégie (LMU)** : quand le jeu donne un réservoir plus petit que l'essence déjà dans la voiture, Apex annonçait un arrêt de trop (Peugeot 9X8 à Monza : « 2 arrêts », un seul a suffi) ; il ne le croit plus.
+- 🇬🇧 **Strategy (LMU)**: when the game reports a tank smaller than the fuel already in the car, Apex called one stop too many (Peugeot 9X8 at Monza: "2 stops", one was enough); it no longer trusts it.
+- 🇫🇷 **Au stand** : ce qui a été annoncé (« box box, énergie à 100 % ») est ce qui part au menu, plus 97 % recalculé à l'entrée des stands.
+- 🇬🇧 **In the pits**: what was announced ("box box, energy to 100 %") is what goes to the menu, no more 97 % recalculated at pit entry.
+- 🇫🇷 **Setup** : plus de conseil sur un réglage marqué N/A (« Aileron arrière de N/A à +1 cran ») ; un double clic sur Créer ne fait plus deux versions.
+- 🇬🇧 **Setup**: no more advice on a setting shown as N/A ("Rear wing from N/A to +1 click"); a double click on Create no longer makes two versions.
+- 🇫🇷 **« C'est full »** compris comme « fais le plein ».
+- 🇬🇧 **"It's full"** understood as "fill it up".
 - 🇫🇷 **Écart avec P2 en course multiclasse (LMU)** : quand le leader général prend un tour à une seule des deux voitures, Apex se trompait d'un tour (« P2 à 129,6 secondes », ou « il me faut un tour complet » toute la course).
 - 🇬🇧 **Gap to P2 in multiclass races (LMU)**: when the overall leader laps only one of the two cars, Apex was off by a lap ("P2 129.6 seconds behind", or "I need a full lap" all race long).
 - 🇫🇷 **« Règle le stand avec 5 % d'énergie »** avec déjà 50 % : Apex explique que le stand n'en remettrait pas, au lieu de « énergie à 5 % » puis « pas d'énergie » ; « rajoute 5 % d'énergie » ajoute 5 % à ce que tu as.

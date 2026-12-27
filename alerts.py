@@ -881,6 +881,12 @@ class Places:
         self.last_said, self.last_t = pos, s.elapsed
         if abs(diff) > 3:
             return  # gros saut : arrêts des autres, pénalité… pas un vrai dépassement
+        me_cls = next((c.get("cls") for c in (s.cars or []) if c.get("me")), None)
+        boxing = sum(1 for c in (s.cars or []) if not c.get("me") and c.get("pits") and c.get("cls") == me_cls)
+        if diff > 1 and boxing >= diff:
+            # 27/12 (Laurent, Monza) : « 3 places de plus, tu es P4 » pendant que les autres s'arrêtaient, puis P13
+            # après ton arrêt. Ces places-là ne comptent pas (et un joueur : « il se trompe dans le classement »)
+            return
         if diff < 0:
             evenements.noter("perte_places", decalage=self.STABLE, pos=pos, places=-diff)
         if diff > 0:
@@ -2192,6 +2198,30 @@ class Caution:
                 f"You'll need {litres} litres to finish, get ready to pit.",
             )
         return ""
+
+
+class LastLap:
+    """« Dernier tour ! » en franchissant la ligne pour le dernier tour (27/12, joueur : « il n'annonce pas le dernier
+    tour »). Course aux tours : il reste 1 tour. Course au temps : le chrono est à zéro et pas encore de damier pour toi."""
+
+    def __init__(self) -> None:
+        self.key = None
+        self.laps = None
+
+    def update(self, s, say) -> None:
+        if s.session != "course" or not s.on_track or s.done or s.in_pits:
+            self.laps = s.laps_done if s.on_track else None
+            return
+        prev, self.laps = self.laps, s.laps_done
+        if prev is None or s.laps_done != prev + 1:
+            return  # on n'annonce qu'au passage de la ligne
+        last = (s.max_laps and s.laps_done == s.max_laps - 1) or (
+            not s.max_laps and s.time_left is not None and s.time_left <= 0 and s.laps_done >= 1
+        )
+        key = (s.track, s.session_code, s.laps_done)
+        if last and self.key != key[:2]:
+            self.key = key[:2]
+            say(None, L("Dernier tour !", "Last lap!"), urgent=True)
 
 
 class PaceCar:

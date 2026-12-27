@@ -311,6 +311,9 @@ def loop(state: State, demo: bool) -> None:
         state.ov.radar = radar
     traffic, trend, limits, damage = Traffic(beh), GapTrend(), TrackLimits(beh), Damage()
     caution, pacecar = Caution(), PaceCar()  # neutralisations et pace car (iRacing)
+    from alerts import LastLap
+
+    lastlap = LastLap()  # « Dernier tour ! » au passage de la ligne
     pitlane = PitLane()
     warmup, carinfo, places, morale = WarmUp(), CarInfo(), Places(), Morale()
     set_encourage(state.radio.cfg.get("encourage", "normal"))
@@ -413,7 +416,7 @@ def loop(state: State, demo: bool) -> None:
 
     questions.SETUP_AFTER = setup_after
 
-    def apply_now() -> bool:
+    def apply_now(only: str | None = None) -> bool:
         """Ordre du pilote pour le prochain arrêt : on règle le menu des stands tout de suite (sans attendre l'approche
         de l'arrêt), sans marquer l'arrêt comme préparé : la préparation automatique pourra encore ajuster l'essence."""
         sn = state.snap
@@ -423,7 +426,7 @@ def loop(state: State, demo: bool) -> None:
 
         if not pitmenu.orders_open(sn):
             return False  # 24/12 (tuto) : après le damier, rien ne bouge au menu : l'ingé ne dit plus « je corrige le menu »
-        crew.prepare(sn, state.plan, asked=True, mark_done=crew.done_for == sn.pit_stops)
+        crew.prepare(sn, state.plan, asked=True, mark_done=crew.done_for == sn.pit_stops, only=only)
         return True
 
     def set_no_fuel() -> bool:
@@ -437,7 +440,7 @@ def loop(state: State, demo: bool) -> None:
         """Le pilote dit « change juste les deux avant » / « garde les pneus » : valable pour le prochain arrêt."""
         order = (state.snap.pit_stops, tuple(wheels)) if state.snap is not None else None
         crew.tyres_for = eng.tyre_order = order
-        return apply_now()
+        return apply_now(only="tyres")
 
     questions.TYRES_SET = set_tyres
 
@@ -667,6 +670,7 @@ def loop(state: State, demo: bool) -> None:
                     beh.new_session()
                 beh._key = bkey
             pitlane.update(snap, say)
+            lastlap.update(snap, say)
             if getattr(snap, "game", "lmu") == "iracing":
                 caution.update(snap, plan, say)
                 pacecar.update(snap, say)

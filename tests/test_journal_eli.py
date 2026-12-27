@@ -146,3 +146,112 @@ def test_journal_27_12_seiya(monkeypatch):
     d._last_fetch, d._fetching = 1.0, False
     d._verdict(lambda _k, m, **kw: dit.append(m))
     assert not dit  # pas de « Contact, pas de dégâts » juste après « Roue avant droite perdue ! »
+
+
+def test_garder_les_pneus_ne_touche_pas_a_l_essence(monkeypatch):
+    """27/12 (joueur) : « quand je lui dis de ne pas remplacer les pneus, il rajoute automatiquement de l'essence »."""
+    from types import SimpleNamespace as NS
+
+    import pitmenu
+
+    vu = []
+
+    class T:
+        def __init__(self, target, args, daemon):
+            self.a = args
+
+        def start(self):
+            vu.append(self.a)
+
+    monkeypatch.setattr(pitmenu.threading, "Thread", T)
+    monkeypatch.setattr(pitmenu, "orders_open", lambda s: True)
+    crew = pitmenu.PitCrew({})
+    s = NS(game="lmu", pit_stops=0, energy=0.6, fuel=50.0, fuel_capacity=110.0, compound="Medium")
+    p = NS(fuel_to_add=40.0, fuel_total=90.0, energy_target=0.95, tyre_compound=None, change_tyres=None, repair=False, no_repair=False)
+    crew.tyres_for = (0, ())
+    crew.prepare(s, p, asked=True, mark_done=False, only="tyres")
+    fuel_total, energy_total, _now, tyres = vu[-1][:4]
+    assert fuel_total is None and energy_total is None and tyres == ()
+    crew.busy = False
+    crew.prepare(s, p, asked=True, mark_done=False)  # à l'approche de l'arrêt : l'essence est réglée comme d'habitude
+    assert vu[-1][0] == 90.0
+
+
+def test_dernier_tour_annonce():
+    from types import SimpleNamespace as NS
+
+    import alerts
+    import i18n
+
+    i18n.set_lang("fr")
+    ll, dit = alerts.LastLap(), []
+    say = lambda _k, m, **kw: dit.append(m)
+
+    def s(laps, left, done=False):
+        return NS(
+            session="course",
+            on_track=True,
+            done=done,
+            in_pits=False,
+            laps_done=laps,
+            max_laps=None,
+            time_left=left,
+            track="monza",
+            session_code=10,
+        )
+
+    ll.update(s(58, 30.0), say)
+    ll.update(s(59, -3.0), say)  # chrono à zéro en passant la ligne : dernier tour
+    ll.update(s(59, -50.0), say)
+    assert dit == ["Dernier tour !"]
+    ll.update(s(60, -90.0, done=True), say)
+    assert dit == ["Dernier tour !"]
+    lt, dit2 = alerts.LastLap(), []
+    for n in (8, 9):
+        lt.update(
+            NS(
+                session="course",
+                on_track=True,
+                done=False,
+                in_pits=False,
+                laps_done=n,
+                max_laps=10,
+                time_left=None,
+                track="x",
+                session_code=10,
+            ),
+            lambda _k, m, **kw: dit2.append(m),
+        )
+    assert dit2 == ["Dernier tour !"]
+
+
+def test_places_gagnees_pendant_les_arrets_des_autres():
+    from types import SimpleNamespace as NS
+
+    import alerts
+    import i18n
+
+    i18n.set_lang("fr")
+    pl, dit = alerts.Places(), []
+    pl.key = ("monza", 10)
+    pl.start, pl.told_start, pl.last_said, pl.last_t, pl.cand = 12, True, 7, -999.0, 4
+    pl.cand_t = 0.0
+    cars = [{"me": True, "cls": "HY"}] + [{"name": f"x{i}", "cls": "HY", "pits": True} for i in range(3)]
+    s = NS(
+        on_track=True,
+        session="course",
+        done=False,
+        class_position=4,
+        position=10,
+        track="monza",
+        session_code=10,
+        in_pits=False,
+        elapsed=100.0,
+        laps_done=30,
+        cars=cars,
+        ahead={},
+        behind={},
+        game="lmu",
+    )
+    pl.update(s, lambda _k, m, **kw: dit.append(m))
+    assert not dit  # avant : « 3 places de plus, tu es P4 »

@@ -123,3 +123,26 @@ def test_au_stand_on_met_ce_qui_a_ete_annonce():
     p.laps_to_finish = 28.0
     strategy.Engineer._pit_now(eng, s, p, 2.5, 0.022)
     assert p.energy_target == 1.0  # « box box, énergie à 100 % » : pas 97 % au menu (27/12)
+
+
+def test_journal_27_12_seiya(monkeypatch):
+    """Même course de 90 min à Monza, autre split : arrêt, roue perdue, voiture « Custom Team »."""
+    import alerts
+    import i18n
+    import questions as q
+    from strategy import Plan
+    from telemetry import Snapshot
+
+    i18n.set_lang("fr")
+    s = Snapshot()
+    s.on_track, s.session, s.game = True, "course", "acevo"
+    r = q.answer("Combien de temps va me coûter l'arrêt ?", s, Plan())
+    assert "temps perdu au stand" in r and "tour" not in r.split(":")[0]  # avant : « tu rentres à la fin du tour 47 »
+    d = alerts.Damage()
+    dit = []
+    d._check = (0.0, None)
+    d._big_hit = __import__("time").monotonic()
+    d.wear = {"aero": 0.0, "susp": [0, 0, 0, 0]}
+    d._last_fetch, d._fetching = 1.0, False
+    d._verdict(lambda _k, m, **kw: dit.append(m))
+    assert not dit  # pas de « Contact, pas de dégâts » juste après « Roue avant droite perdue ! »

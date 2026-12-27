@@ -400,6 +400,10 @@ class LMUSource:
             # alors qu'on roule seul (retour du 06/12)
             same_name = [v for v in vs if _txt(v.mVehicleName) == self._team_car]
             car = same_name[0] if len(same_name) == 1 else None
+            if car is not None and re.search(r"custom team", self._team_car, re.I):
+                # 27/12 (joueur en ligne) : « 9x8 Wing Custom Team 2026 #397 » est le nom générique des voitures
+                # aux couleurs perso : un inconnu avec le même nom passait pour le coéquipier (« c'est Personne qui roule »)
+                car = None
         if car is None or (getattr(self, "_me_name", "") and _txt(car.mDriverName) == self._me_name):
             return None  # personne d'autre au volant (c'est toi, au garage ou en spectateur)
         if not getattr(self, "_team_logged", False) or self._team_logged != _txt(car.mDriverName):

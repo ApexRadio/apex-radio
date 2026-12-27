@@ -1715,9 +1715,11 @@ class Damage:
                     urgent=True,
                 )
                 self.repair = self.all = True
+                self._big_hit = time.monotonic()
             if s.wheel_off[i] and not self.wheel_off[i]:
                 say(None, L(f"Roue {WHEEL_NAME(i)} perdue ! Rentre au stand.", f"Lost the {WHEEL_NAME(i)} wheel! Box now."), urgent=True)
                 self.repair = self.all = True
+                self._big_hit = time.monotonic()  # 27/12 : « Roue perdue ! » puis « Contact, pas de dégâts. »
         self.flat, self.wheel_off = list(s.flat), list(s.wheel_off)
         if s.part_off and not self.part_off:
             say(None, L("Une pièce s'est détachée de la voiture.", "A part has come off the car."), urgent=True)
@@ -1813,6 +1815,8 @@ class Damage:
         self._light_said = time.monotonic()
         w = self.wear or {}
         susp = [v for v in (w.get("susp") or []) if isinstance(v, (int, float))]
+        if time.monotonic() - getattr(self, "_big_hit", -99) < 30 or any(getattr(self, "flat", None) or []):
+            return  # roue perdue ou crevaison juste annoncée : « pas de dégâts » serait faux (les dégâts se relisent après)
         if (w.get("aero") or 0) >= 0.01 or any(v >= 0.01 for v in susp):
             # sous 10 % : rien à réparer
             say(None, L("Contact, dégâts légers.", "Contact, light damage.") + getattr(self, "_where", ""))

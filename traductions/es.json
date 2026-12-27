@@ -1164,139 +1164,139 @@
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1719",
+   "ou": "alerts.py:1720",
    "texte": "¡Has perdido la rueda {0}! Box ya."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1723",
+   "ou": "alerts.py:1725",
    "texte": "Se ha soltado una pieza del coche."
   },
   {
    "fr": "Contact ! Dégâts sérieux : {0} secondes de réparation obligatoire au stand.",
    "en": "Contact! Serious damage: {0} seconds of mandatory repair in the pits.",
-   "ou": "alerts.py:1764",
+   "ou": "alerts.py:1766",
    "texte": "¡Contacto! Daños serios: {0} segundos de reparación obligatoria en boxes."
   },
   {
    "fr": "Contact, dégâts légers : {0} secondes de réparation si tu passes au stand.",
    "en": "Contact, light damage: {0} seconds of repair if you pit.",
-   "ou": "alerts.py:1773",
+   "ou": "alerts.py:1775",
    "texte": "Contacto, daños leves: {0} segundos de reparación si entras a boxes."
   },
   {
    "fr": "Contact ! Pas de dégâts.",
    "en": "Contact! No damage.",
-   "ou": "alerts.py:1779",
+   "ou": "alerts.py:1781",
    "texte": "¡Contacto! Sin daños."
   },
   {
    "fr": " Voiture à {0} %.",
    "en": " Car at {0} %.",
-   "ou": "alerts.py:1791",
+   "ou": "alerts.py:1793",
    "texte": " Coche al {0} %."
   },
   {
    "fr": "Contact, dégâts légers.",
    "en": "Contact, light damage.",
-   "ou": "alerts.py:1818",
+   "ou": "alerts.py:1822",
    "texte": "Contacto, daños leves."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1820",
+   "ou": "alerts.py:1824",
    "texte": "Contacto, sin daños."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1860",
+   "ou": "alerts.py:1864",
    "texte": "Aerodinámica dañada {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1861",
+   "ou": "alerts.py:1865",
    "texte": " Lo arreglamos en la próxima parada."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1871",
+   "ou": "alerts.py:1875",
    "texte": "Suspensión {0} dañada {1} %. Ojo con el comportamiento."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:1973",
+   "ou": "alerts.py:1977",
    "texte": "La pista se enfría: {0} grados, {1} menos. Un poco menos de agarre, cuidado en las frenadas."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:1981",
+   "ou": "alerts.py:1985",
    "texte": "La pista se calienta: {0} grados, {1} más. Vigila tus neumáticos."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:2069",
+   "ou": "alerts.py:2073",
    "texte": "Meteo: probable lluvia en unos {0} minutos, {1} % de probabilidad."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:2078",
+   "ou": "alerts.py:2082",
    "texte": "Meteo: se seca en unos {0} minutos."
   },
   {
    "fr": "Caution, on fait le point.",
    "en": "Caution, here's the picture.",
-   "ou": "alerts.py:2127",
+   "ou": "alerts.py:2131",
    "texte": "Caution, hacemos balance."
   },
   {
    "fr": "Stands ouverts.",
    "en": "Pits are open.",
-   "ou": "alerts.py:2130",
+   "ou": "alerts.py:2134",
    "texte": "Boxes abiertos."
   },
   {
    "fr": "Stands fermés pour l'instant.",
    "en": "Pits closed for now.",
-   "ou": "alerts.py:2130",
+   "ou": "alerts.py:2134",
    "texte": "Boxes cerrados por ahora."
   },
   {
    "fr": "Il reste environ {0} tour{1}.",
    "en": "About {0} lap{1} to go.",
-   "ou": "alerts.py:2137",
+   "ou": "alerts.py:2141",
    "texte": "Quedan unas {0} {1?vueltas:vuelta}."
   },
   {
    "fr": "Les stands sont ouverts. ",
    "en": "Pits are open. ",
-   "ou": "alerts.py:2143",
+   "ou": "alerts.py:2147",
    "texte": "Los boxes están abiertos. "
   },
   {
    "fr": "{0} voiture{1} au stand pendant la caution.",
    "en": "{0} car{1} pitting under the caution.",
-   "ou": "alerts.py:2150",
+   "ou": "alerts.py:2154",
    "texte": "{0} {1?coches:coche} en boxes durante la caution."
   },
   {
    "fr": "Tes pneus ont {0} tours.",
    "en": "Your tyres have {0} laps.",
-   "ou": "alerts.py:2162",
+   "ou": "alerts.py:2166",
    "texte": "Tus neumáticos tienen {0} vueltas."
   },
   {
    "fr": " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
    "en": " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
-   "ou": "alerts.py:2165",
+   "ou": "alerts.py:2169",
    "texte": " Combustible bien: entra a por neumáticos nuevos si quieres, si no quédate fuera para mantener tu posición."
   },
   {
@@ -1308,14 +1308,8 @@
   {
    "fr": " Reste dehors.",
    "en": " Stay out.",
-   "ou": "alerts.py:2170",
+   "ou": "alerts.py:2174",
    "texte": " Quédate fuera."
-  },
-  {
-   "fr": "L'essence suffit jusqu'à l'arrivée.",
-   "en": "Fuel is good to the end.",
-   "ou": "alerts.py:2178",
-   "texte": "El combustible llega hasta el final."
   },
   {
    "fr": "À gauche !",
@@ -1324,22 +1318,28 @@
    "texte": "¡Coche a la izquierda!"
   },
   {
-   "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
-   "en": "You need {0} litres to finish: this is the time to pit.",
+   "fr": "L'essence suffit jusqu'à l'arrivée.",
+   "en": "Fuel is good to the end.",
    "ou": "alerts.py:2182",
-   "texte": "Necesitas {0} litros para acabar: es el momento de entrar."
+   "texte": "El combustible llega hasta el final."
   },
   {
-   "fr": "Il te faudra {0} litres pour finir, prépare-toi à rentrer.",
-   "en": "You'll need {0} litres to finish, get ready to pit.",
+   "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
+   "en": "You need {0} litres to finish: this is the time to pit.",
    "ou": "alerts.py:2186",
-   "texte": "Necesitarás {0} litros para acabar, prepárate para entrar."
+   "texte": "Necesitas {0} litros para acabar: es el momento de entrar."
   },
   {
    "fr": "À droite !",
    "en": "Car right!",
    "ou": "alerts.py:219",
    "texte": "¡Coche a la derecha!"
+  },
+  {
+   "fr": "Il te faudra {0} litres pour finir, prépare-toi à rentrer.",
+   "en": "You'll need {0} litres to finish, get ready to pit.",
+   "ou": "alerts.py:2190",
+   "texte": "Necesitarás {0} litros para acabar, prepárate para entrar."
   },
   {
    "fr": "C'est libre !",
@@ -1354,111 +1354,111 @@
    "texte": "¡Dos a la izquierda!"
   },
   {
-   "fr": "intérieure",
-   "en": "inside",
-   "ou": "alerts.py:2218",
-   "texte": "interior"
-  },
-  {
-   "fr": "extérieure",
-   "en": "outside",
-   "ou": "alerts.py:2218",
-   "texte": "exterior"
-  },
-  {
-   "fr": "la pace car",
-   "en": "the pace car",
-   "ou": "alerts.py:2219",
-   "texte": "el pace car"
-  },
-  {
-   "fr": "la {0}",
-   "en": "the number {0}",
-   "ou": "alerts.py:2219",
-   "texte": "el {0}"
-  },
-  {
    "fr": "Deux à droite !",
    "en": "Two cars right!",
    "ou": "alerts.py:222",
    "texte": "¡Dos a la derecha!"
   },
   {
+   "fr": "intérieure",
+   "en": "inside",
+   "ou": "alerts.py:2222",
+   "texte": "interior"
+  },
+  {
+   "fr": "extérieure",
+   "en": "outside",
+   "ou": "alerts.py:2222",
+   "texte": "exterior"
+  },
+  {
+   "fr": "la pace car",
+   "en": "the pace car",
+   "ou": "alerts.py:2223",
+   "texte": "el pace car"
+  },
+  {
+   "fr": "la {0}",
+   "en": "the number {0}",
+   "ou": "alerts.py:2223",
+   "texte": "el {0}"
+  },
+  {
    "fr": "File {0}, derrière {1}.",
    "en": "{0} line, behind {1}.",
-   "ou": "alerts.py:2220",
+   "ou": "alerts.py:2224",
    "texte": "Fila {0}, detrás de {1}."
   },
   {
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
-   "ou": "alerts.py:2223",
+   "ou": "alerts.py:2227",
    "texte": "Tienes el free pass: recuperas tu vuelta."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
    "en": "Wave around: go past the pace car and join the end of the line.",
-   "ou": "alerts.py:2227",
+   "ou": "alerts.py:2231",
    "texte": "Wave around: pasa el pace car y vuelve al final de la fila."
   },
   {
    "fr": "Tu pars en fin de file.",
    "en": "You start at the end of the line.",
-   "ou": "alerts.py:2234",
+   "ou": "alerts.py:2238",
    "texte": "Sales al final de la fila."
   },
   {
    "fr": "La pace car rentre à la fin de ce tour, prépare la relance.",
    "en": "Pace car is in this lap, get ready for the restart.",
-   "ou": "alerts.py:2241",
+   "ou": "alerts.py:2245",
    "texte": "El pace car entra al final de esta vuelta, prepara la relanzada."
   },
   {
    "fr": "Vert, vert, vert ! C'est parti !",
    "en": "Green, green, green! Go!",
-   "ou": "alerts.py:2245",
+   "ou": "alerts.py:2249",
    "texte": "¡Verde, verde, verde! ¡Vamos!"
   },
   {
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
-   "ou": "alerts.py:2310",
+   "ou": "alerts.py:2314",
    "texte": "¡Demasiado rápido en boxes! Límite {0} km/h."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
-   "ou": "alerts.py:2318",
+   "ou": "alerts.py:2322",
    "texte": "¡Sigues demasiado rápido, te van a sancionar!"
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:2323",
+   "ou": "alerts.py:2327",
    "texte": "¡Limitador!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:2326",
+   "ou": "alerts.py:2330",
    "texte": "¡Limitador, te van a sancionar!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:2360",
+   "ou": "alerts.py:2364",
    "texte": "Cuidado a la salida, viene un {0}, mantén tu línea."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:2366",
+   "ou": "alerts.py:2370",
    "texte": "Cuidado a la salida, vienen {0} coches, mantén tu línea."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:2373",
+   "ou": "alerts.py:2377",
    "texte": "Salida de boxes despejada."
   },
   {
@@ -5002,22 +5002,28 @@
    "texte": "k"
   },
   {
-   "fr": "Tu as {0} pénalité{1} à purger. {2}",
-   "en": "You have {0} penalt{1} to serve. {2}",
-   "ou": "questions.py:1003",
-   "texte": "Tienes {0} {1?sanciones:sanción} por cumplir. {2}"
+   "fr": "Fais quelques tours propres, je te dirai ensuite où tu peux gagner du temps.",
+   "en": "Do a few clean laps, then I'll tell you where you can gain time.",
+   "ou": "questions.py:1002",
+   "texte": "Haz unas vueltas limpias y luego te digo dónde puedes ganar tiempo."
   },
   {
-   "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
-   "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
-   "ou": "questions.py:1007",
-   "texte": "Tienes {0} {1?sanciones:sanción} que cumplir en boxes. Mira la pantalla para ver el tipo."
+   "fr": "Pas de tour de référence.",
+   "en": "No reference lap.",
+   "ou": "questions.py:1009",
+   "texte": "No hay vuelta de referencia."
   },
   {
-   "fr": "Parfait, alors on garde ce réglage. Dis-moi si ça change.",
-   "en": "Great, then we keep this setup. Tell me if it changes.",
-   "ou": "questions.py:1015",
-   "texte": "Perfecto, entonces mantenemos este ajuste. Avísame si cambia."
+   "fr": "Il me faut un tour complet et valide pour comparer les secteurs.",
+   "en": "I need a full valid lap to compare sectors.",
+   "ou": "questions.py:1016",
+   "texte": "Necesito una vuelta completa válida para comparar sectores."
+  },
+  {
+   "fr": "Pas de voiture à comparer autour de toi pour l'instant.",
+   "en": "No car to compare with around you yet.",
+   "ou": "questions.py:1018",
+   "texte": "Aún no hay ningún coche cerca con el que comparar."
   },
   {
    "fr": "Rien, tu as assez d'énergie pour finir, avec {0} tour de marge.",
@@ -5026,22 +5032,40 @@
    "texte": "Nada, tienes energía suficiente para acabar, con {0} vuelta de margen."
   },
   {
-   "fr": "Je n'ai pas la température des freins.",
-   "en": "No brake temperature data.",
-   "ou": "questions.py:1057",
-   "texte": "No tengo datos de temperatura de frenos."
+   "fr": "Pas de comparaison possible avec la voiture devant pour l'instant.",
+   "en": "Can't compare with the car ahead yet.",
+   "ou": "questions.py:1023",
+   "texte": "Aún no puedo comparar con el coche de delante."
   },
   {
-   "fr": "Freins à {0} degrés devant et {1} derrière.",
-   "en": "Brakes at {0} degrees front and {1} rear.",
-   "ou": "questions.py:1061",
-   "texte": "Frenos a {0} grados delante y {1} detrás."
+   "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
+   "en": "Can't compare with the car behind yet.",
+   "ou": "questions.py:1028",
+   "texte": "Aún no puedo comparar con el coche de detrás."
   },
   {
-   "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
-   "en": "The {0} is very hot, ease the big stops or open the ducts.",
-   "ou": "questions.py:1065",
-   "texte": "{0}: se calienta mucho, cuida las frenadas fuertes o abre las tomas."
+   "fr": "Aucune pénalité en cours.",
+   "en": "No penalty pending.",
+   "ou": "questions.py:1033",
+   "texte": "Ninguna sanción pendiente."
+  },
+  {
+   "fr": "Tu as {0} pénalité{1} à purger. {2}",
+   "en": "You have {0} penalt{1} to serve. {2}",
+   "ou": "questions.py:1041",
+   "texte": "Tienes {0} {1?sanciones:sanción} por cumplir. {2}"
+  },
+  {
+   "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
+   "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
+   "ou": "questions.py:1045",
+   "texte": "Tienes {0} {1?sanciones:sanción} que cumplir en boxes. Mira la pantalla para ver el tipo."
+  },
+  {
+   "fr": "Parfait, alors on garde ce réglage. Dis-moi si ça change.",
+   "en": "Great, then we keep this setup. Tell me if it changes.",
+   "ou": "questions.py:1053",
+   "texte": "Perfecto, entonces mantenemos este ajuste. Avísame si cambia."
   },
   {
    "fr": "C'est l'énergie virtuelle qui limite, pas l'essence. ",
@@ -5050,58 +5074,28 @@
    "texte": "Lo que limita es la energía virtual, no la gasolina. "
   },
   {
+   "fr": "Je n'ai pas la température des freins.",
+   "en": "No brake temperature data.",
+   "ou": "questions.py:1095",
+   "texte": "No tengo datos de temperatura de frenos."
+  },
+  {
+   "fr": "Freins à {0} degrés devant et {1} derrière.",
+   "en": "Brakes at {0} degrees front and {1} rear.",
+   "ou": "questions.py:1099",
+   "texte": "Frenos a {0} grados delante y {1} detrás."
+  },
+  {
+   "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
+   "en": "The {0} is very hot, ease the big stops or open the ducts.",
+   "ou": "questions.py:1103",
+   "texte": "{0}: se calienta mucho, cuida las frenadas fuertes o abre las tomas."
+  },
+  {
    "fr": "Ils sont froids, appuie fort sur les premiers freinages.",
    "en": "They're cold, brake hard to warm them.",
-   "ou": "questions.py:1070",
+   "ou": "questions.py:1108",
    "texte": "Están fríos, frena fuerte para calentarlos."
-  },
-  {
-   "fr": "C'est dans la bonne fenêtre.",
-   "en": "That's in the window.",
-   "ou": "questions.py:1072",
-   "texte": "Está en la ventana."
-  },
-  {
-   "fr": "Répartition à {0} % sur l'avant.",
-   "en": "Brake bias at {0}% front.",
-   "ou": "questions.py:1079",
-   "texte": "Reparto de frenada al {0} % delante."
-  },
-  {
-   "fr": "Il me faut encore deux ou trois tours propres pour juger.",
-   "en": "I need two or three more clean laps to judge.",
-   "ou": "questions.py:1083",
-   "texte": "Necesito dos o tres vueltas limpias más para juzgar."
-  },
-  {
-   "fr": "Tu bloques l'avant au freinage : recule-la d'un demi-point.",
-   "en": "You're locking the fronts: move it back half a point.",
-   "ou": "questions.py:1090",
-   "texte": "Bloqueas delante en la frenada: retrásalo medio punto."
-  },
-  {
-   "fr": "Tu bloques l'arrière au freinage : avance-la d'un demi-point.",
-   "en": "You're locking the rears: move it forward half a point.",
-   "ou": "questions.py:1092",
-   "texte": "Bloqueas detrás en la frenada: adelántalo medio punto."
-  },
-  {
-   "fr": "L'arrière bouge à l'entrée des virages : un demi-point vers l'avant le calmera.",
-   "en": "The rear moves on corner entry: half a point forward will settle it.",
-   "ou": "questions.py:1094",
-   "texte": "La trasera se mueve al entrar en las curvas: medio punto hacia delante la calmará."
-  },
-  {
-   "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
-   "en": "Understeer on entry: half a point back will help it turn in.",
-   "ou": "questions.py:1099",
-   "texte": "Subvira en la entrada: medio punto hacia atrás ayudará al coche a girar."
-  },
-  {
-   "fr": "Elle me paraît bonne : pas de blocage qui se répète.",
-   "en": "Looks good to me: no repeated lock-ups.",
-   "ou": "questions.py:1104",
-   "texte": "Me parece bien: no hay bloqueos repetidos."
   },
   {
    "fr": "Il te manque environ {0} % d'énergie pour aller au bout.",
@@ -5110,124 +5104,88 @@
    "texte": "Te falta alrededor de un {0} % de energía para llegar al final."
   },
   {
+   "fr": "C'est dans la bonne fenêtre.",
+   "en": "That's in the window.",
+   "ou": "questions.py:1110",
+   "texte": "Está en la ventana."
+  },
+  {
+   "fr": "Répartition à {0} % sur l'avant.",
+   "en": "Brake bias at {0}% front.",
+   "ou": "questions.py:1117",
+   "texte": "Reparto de frenada al {0} % delante."
+  },
+  {
+   "fr": "Il me faut encore deux ou trois tours propres pour juger.",
+   "en": "I need two or three more clean laps to judge.",
+   "ou": "questions.py:1121",
+   "texte": "Necesito dos o tres vueltas limpias más para juzgar."
+  },
+  {
+   "fr": "Tu bloques l'avant au freinage : recule-la d'un demi-point.",
+   "en": "You're locking the fronts: move it back half a point.",
+   "ou": "questions.py:1128",
+   "texte": "Bloqueas delante en la frenada: retrásalo medio punto."
+  },
+  {
+   "fr": "Tu bloques l'arrière au freinage : avance-la d'un demi-point.",
+   "en": "You're locking the rears: move it forward half a point.",
+   "ou": "questions.py:1130",
+   "texte": "Bloqueas detrás en la frenada: adelántalo medio punto."
+  },
+  {
+   "fr": "L'arrière bouge à l'entrée des virages : un demi-point vers l'avant le calmera.",
+   "en": "The rear moves on corner entry: half a point forward will settle it.",
+   "ou": "questions.py:1132",
+   "texte": "La trasera se mueve al entrar en las curvas: medio punto hacia delante la calmará."
+  },
+  {
+   "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
+   "en": "Understeer on entry: half a point back will help it turn in.",
+   "ou": "questions.py:1137",
+   "texte": "Subvira en la entrada: medio punto hacia atrás ayudará al coche a girar."
+  },
+  {
+   "fr": "Elle me paraît bonne : pas de blocage qui se répète.",
+   "en": "Looks good to me: no repeated lock-ups.",
+   "ou": "questions.py:1142",
+   "texte": "Me parece bien: no hay bloqueos repetidos."
+  },
+  {
    "fr": "Limites de piste : {0} point{1} sur {2}.",
    "en": "Track limits: {3} of {4} points.",
-   "ou": "questions.py:1118",
+   "ou": "questions.py:1156",
    "texte": "Límites de pista: {0} {1?puntos:punto} de {2}."
   },
   {
    "fr": "Encore une sortie et c'est la pénalité, reste bien dans les lignes.",
    "en": "One more and it's a penalty, stay inside the lines.",
-   "ou": "questions.py:1120",
+   "ou": "questions.py:1158",
    "texte": "Una salida más y es sanción, quédate dentro de las líneas."
   },
   {
    "fr": "Ce tour est invalidé, il ne comptera pas.",
    "en": "This lap is invalidated, it won't count.",
-   "ou": "questions.py:1128",
+   "ou": "questions.py:1166",
    "texte": "Esta vuelta está invalidada, no contará."
   },
   {
    "fr": "Pour l'instant ton tour est valide.",
    "en": "Your lap is valid so far.",
-   "ou": "questions.py:1129",
+   "ou": "questions.py:1167",
    "texte": "Por ahora tu vuelta es válida."
   },
   {
    "fr": " {0} est à {1}.",
    "en": " {0} is {1} back.",
-   "ou": "questions.py:1137",
+   "ou": "questions.py:1175",
    "texte": " {0} está a {1} por detrás."
   },
   {
    "fr": "C'est toi qui mènes ta catégorie !",
    "en": "You're leading your class!",
-   "ou": "questions.py:1141",
+   "ou": "questions.py:1179",
    "texte": "¡Vas líder de tu clase!"
-  },
-  {
-   "fr": "Je ne vois pas encore le leader de ta catégorie.",
-   "en": "I can't see your class leader yet.",
-   "ou": "questions.py:1144",
-   "texte": "Aún no veo al líder de tu clase."
-  },
-  {
-   "fr": "le leader",
-   "en": "the leader",
-   "ou": "questions.py:1145",
-   "texte": "el líder"
-  },
-  {
-   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
-   "en": "The leader, {0}, is in the pits. You're P{1}.",
-   "ou": "questions.py:1148",
-   "texte": "El líder, {0}, está en boxes. Vas P{1}."
-  },
-  {
-   "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
-   "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
-   "ou": "questions.py:1150",
-   "texte": "El líder de tu clase es {0}, al menos una vuelta por delante. Vas P{1}."
-  },
-  {
-   "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
-   "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
-   "ou": "questions.py:1154",
-   "texte": "El líder de tu clase es {0}, a {1} por delante. Vas P{2}."
-  },
-  {
-   "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
-   "en": "Nobody ahead in your class, you're leading!",
-   "ou": "questions.py:1163",
-   "texte": "¡No hay nadie delante en tu clase, vas líder!"
-  },
-  {
-   "fr": "Personne derrière toi dans ta catégorie.",
-   "en": "Nobody behind you in your class.",
-   "ou": "questions.py:1165",
-   "texte": "No hay nadie detrás en tu clase."
-  },
-  {
-   "fr": "un pilote",
-   "en": "a driver",
-   "ou": "questions.py:1167",
-   "texte": "un piloto"
-  },
-  {
-   "fr": "devant",
-   "en": "ahead",
-   "ou": "questions.py:1168",
-   "texte": "por delante"
-  },
-  {
-   "fr": "derrière",
-   "en": "behind",
-   "ou": "questions.py:1168",
-   "texte": "por detrás"
-  },
-  {
-   "fr": "{0}, c'est {1}",
-   "en": "{0} is {1}",
-   "ou": "questions.py:1169",
-   "texte": "{0} está {1}"
-  },
-  {
-   "fr": ", en {0}",
-   "en": ", in the {0}",
-   "ou": "questions.py:1171",
-   "texte": ", en el {0}"
-  },
-  {
-   "fr": ", il est aux stands.",
-   "en": ", he's in the pits.",
-   "ou": "questions.py:1173",
-   "texte": ", está en boxes."
-  },
-  {
-   "fr": ", à {0}",
-   "en": ", {0} away",
-   "ou": "questions.py:1175",
-   "texte": ", a {0}"
   },
   {
    "fr": "Rien, tu as assez d'essence pour finir, avec {0} tour de marge.",
@@ -5236,70 +5194,88 @@
    "texte": "Nada, tienes gasolina suficiente para acabar, con {0} vuelta de margen."
   },
   {
-   "fr": "Tu n'as pas encore fait d'arrêt.",
-   "en": "You haven't pitted yet.",
-   "ou": "questions.py:1194",
-   "texte": "Aún no has parado en boxes."
+   "fr": "Je ne vois pas encore le leader de ta catégorie.",
+   "en": "I can't see your class leader yet.",
+   "ou": "questions.py:1182",
+   "texte": "Aún no veo al líder de tu clase."
   },
   {
-   "fr": "Tu as fait {0} arrêt{1}.",
-   "en": "You've made {0} stop{1}.",
-   "ou": "questions.py:1195",
-   "texte": "Has hecho {0} {1?paradas:parada}."
+   "fr": "le leader",
+   "en": "the leader",
+   "ou": "questions.py:1183",
+   "texte": "el líder"
   },
   {
-   "fr": "Devant, {0} ne s'est pas encore arrêté.",
-   "en": "Ahead, {0} hasn't pitted yet.",
-   "ou": "questions.py:1202",
-   "texte": "Delante, {0} todavía no ha parado."
+   "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
+   "en": "The leader, {0}, is in the pits. You're P{1}.",
+   "ou": "questions.py:1186",
+   "texte": "El líder, {0}, está en boxes. Vas P{1}."
   },
   {
-   "fr": "Devant, {0} s'est arrêté autant de fois que toi.",
-   "en": "Ahead, {0} has pitted as many times as you.",
-   "ou": "questions.py:1204",
-   "texte": "Delante, {0} ha parado las mismas veces que tú."
+   "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
+   "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
+   "ou": "questions.py:1188",
+   "texte": "El líder de tu clase es {0}, al menos una vuelta por delante. Vas P{1}."
   },
   {
-   "fr": "Devant, {0} s'est arrêté une fois de plus que toi.",
-   "en": "Ahead, {0} has pitted once more than you.",
+   "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
+   "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
+   "ou": "questions.py:1192",
+   "texte": "El líder de tu clase es {0}, a {1} por delante. Vas P{2}."
+  },
+  {
+   "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
+   "en": "Nobody ahead in your class, you're leading!",
+   "ou": "questions.py:1201",
+   "texte": "¡No hay nadie delante en tu clase, vas líder!"
+  },
+  {
+   "fr": "Personne derrière toi dans ta catégorie.",
+   "en": "Nobody behind you in your class.",
+   "ou": "questions.py:1203",
+   "texte": "No hay nadie detrás en tu clase."
+  },
+  {
+   "fr": "un pilote",
+   "en": "a driver",
+   "ou": "questions.py:1205",
+   "texte": "un piloto"
+  },
+  {
+   "fr": "devant",
+   "en": "ahead",
    "ou": "questions.py:1206",
-   "texte": "Delante, {0} ha parado una vez más que tú."
+   "texte": "por delante"
   },
   {
-   "fr": "Devant, {0} s'est arrêté {1} fois de plus que toi.",
-   "en": "Ahead, {0} has pitted {1} more times than you.",
-   "ou": "questions.py:1208",
-   "texte": "Delante, {0} ha parado {1} veces más que tú."
+   "fr": "derrière",
+   "en": "behind",
+   "ou": "questions.py:1206",
+   "texte": "por detrás"
   },
   {
-   "fr": "Devant, {0} s'est arrêté une fois de moins que toi.",
-   "en": "Ahead, {0} has pitted once less than you.",
-   "ou": "questions.py:1210",
-   "texte": "Delante, {0} ha parado una vez menos que tú."
+   "fr": "{0}, c'est {1}",
+   "en": "{0} is {1}",
+   "ou": "questions.py:1207",
+   "texte": "{0} está {1}"
   },
   {
-   "fr": "Devant, {0} s'est arrêté {1} fois de moins que toi.",
-   "en": "Ahead, {0} has pitted {1} fewer times than you.",
-   "ou": "questions.py:1212",
-   "texte": "Delante, {0} ha parado {1} veces menos que tú."
+   "fr": ", en {0}",
+   "en": ", in the {0}",
+   "ou": "questions.py:1209",
+   "texte": ", en el {0}"
   },
   {
-   "fr": "Derrière, {0} ne s'est pas encore arrêté.",
-   "en": "Behind, {0} hasn't pitted yet.",
-   "ou": "questions.py:1214",
-   "texte": "Detrás, {0} todavía no ha parado."
+   "fr": ", il est aux stands.",
+   "en": ", he's in the pits.",
+   "ou": "questions.py:1211",
+   "texte": ", está en boxes."
   },
   {
-   "fr": "Derrière, {0} s'est arrêté autant de fois que toi.",
-   "en": "Behind, {0} has pitted as many times as you.",
-   "ou": "questions.py:1216",
-   "texte": "Detrás, {0} ha parado las mismas veces que tú."
-  },
-  {
-   "fr": "Derrière, {0} s'est arrêté une fois de plus que toi.",
-   "en": "Behind, {0} has pitted once more than you.",
-   "ou": "questions.py:1218",
-   "texte": "Detrás, {0} ha parado una vez más que tú."
+   "fr": ", à {0}",
+   "en": ", {0} away",
+   "ou": "questions.py:1213",
+   "texte": ", a {0}"
   },
   {
    "fr": "Il te manque environ {0} litres pour aller au bout.",
@@ -5308,34 +5284,16 @@
    "texte": "Te faltan unos {0} litros para llegar al final."
   },
   {
-   "fr": "Derrière, {0} s'est arrêté {1} fois de plus que toi.",
-   "en": "Behind, {0} has pitted {1} more times than you.",
-   "ou": "questions.py:1220",
-   "texte": "Detrás, {0} ha parado {1} veces más que tú."
+   "fr": "Tu n'as pas encore fait d'arrêt.",
+   "en": "You haven't pitted yet.",
+   "ou": "questions.py:1232",
+   "texte": "Aún no has parado en boxes."
   },
   {
-   "fr": "Derrière, {0} s'est arrêté une fois de moins que toi.",
-   "en": "Behind, {0} has pitted once less than you.",
-   "ou": "questions.py:1222",
-   "texte": "Detrás, {0} ha parado una vez menos que tú."
-  },
-  {
-   "fr": "Derrière, {0} s'est arrêté {1} fois de moins que toi.",
-   "en": "Behind, {0} has pitted {1} fewer times than you.",
-   "ou": "questions.py:1224",
-   "texte": "Detrás, {0} ha parado {1} veces menos que tú."
-  },
-  {
-   "fr": "Je suis la stratégie des rivaux seulement en course.",
-   "en": "I only follow the rivals' strategy in the race.",
-   "ou": "questions.py:1234",
-   "texte": "Solo sigo la estrategia de los rivales en carrera."
-  },
-  {
-   "fr": "Dans ce jeu, je ne vois pas les arrêts des autres voitures.",
-   "en": "In this game I can't see the other cars' pit stops.",
-   "ou": "questions.py:1236",
-   "texte": "En este juego no veo las paradas de los demás coches."
+   "fr": "Tu as fait {0} arrêt{1}.",
+   "en": "You've made {0} stop{1}.",
+   "ou": "questions.py:1233",
+   "texte": "Has hecho {0} {1?paradas:parada}."
   },
   {
    "fr": "Je n'ai pas encore ta consommation, fais un ou deux tours propres.",
@@ -5344,70 +5302,148 @@
    "texte": "Aún no tengo tu consumo, haz una o dos vueltas limpias."
   },
   {
+   "fr": "Devant, {0} ne s'est pas encore arrêté.",
+   "en": "Ahead, {0} hasn't pitted yet.",
+   "ou": "questions.py:1240",
+   "texte": "Delante, {0} todavía no ha parado."
+  },
+  {
+   "fr": "Devant, {0} s'est arrêté autant de fois que toi.",
+   "en": "Ahead, {0} has pitted as many times as you.",
+   "ou": "questions.py:1242",
+   "texte": "Delante, {0} ha parado las mismas veces que tú."
+  },
+  {
+   "fr": "Devant, {0} s'est arrêté une fois de plus que toi.",
+   "en": "Ahead, {0} has pitted once more than you.",
+   "ou": "questions.py:1244",
+   "texte": "Delante, {0} ha parado una vez más que tú."
+  },
+  {
+   "fr": "Devant, {0} s'est arrêté {1} fois de plus que toi.",
+   "en": "Ahead, {0} has pitted {1} more times than you.",
+   "ou": "questions.py:1246",
+   "texte": "Delante, {0} ha parado {1} veces más que tú."
+  },
+  {
+   "fr": "Devant, {0} s'est arrêté une fois de moins que toi.",
+   "en": "Ahead, {0} has pitted once less than you.",
+   "ou": "questions.py:1248",
+   "texte": "Delante, {0} ha parado una vez menos que tú."
+  },
+  {
+   "fr": "Devant, {0} s'est arrêté {1} fois de moins que toi.",
+   "en": "Ahead, {0} has pitted {1} fewer times than you.",
+   "ou": "questions.py:1250",
+   "texte": "Delante, {0} ha parado {1} veces menos que tú."
+  },
+  {
+   "fr": "Derrière, {0} ne s'est pas encore arrêté.",
+   "en": "Behind, {0} hasn't pitted yet.",
+   "ou": "questions.py:1252",
+   "texte": "Detrás, {0} todavía no ha parado."
+  },
+  {
+   "fr": "Derrière, {0} s'est arrêté autant de fois que toi.",
+   "en": "Behind, {0} has pitted as many times as you.",
+   "ou": "questions.py:1254",
+   "texte": "Detrás, {0} ha parado las mismas veces que tú."
+  },
+  {
+   "fr": "Derrière, {0} s'est arrêté une fois de plus que toi.",
+   "en": "Behind, {0} has pitted once more than you.",
+   "ou": "questions.py:1256",
+   "texte": "Detrás, {0} ha parado una vez más que tú."
+  },
+  {
+   "fr": "Derrière, {0} s'est arrêté {1} fois de plus que toi.",
+   "en": "Behind, {0} has pitted {1} more times than you.",
+   "ou": "questions.py:1258",
+   "texte": "Detrás, {0} ha parado {1} veces más que tú."
+  },
+  {
+   "fr": "Derrière, {0} s'est arrêté une fois de moins que toi.",
+   "en": "Behind, {0} has pitted once less than you.",
+   "ou": "questions.py:1260",
+   "texte": "Detrás, {0} ha parado una vez menos que tú."
+  },
+  {
+   "fr": "Derrière, {0} s'est arrêté {1} fois de moins que toi.",
+   "en": "Behind, {0} has pitted {1} fewer times than you.",
+   "ou": "questions.py:1262",
+   "texte": "Detrás, {0} ha parado {1} veces menos que tú."
+  },
+  {
+   "fr": "Je suis la stratégie des rivaux seulement en course.",
+   "en": "I only follow the rivals' strategy in the race.",
+   "ou": "questions.py:1272",
+   "texte": "Solo sigo la estrategia de los rivales en carrera."
+  },
+  {
+   "fr": "Dans ce jeu, je ne vois pas les arrêts des autres voitures.",
+   "en": "In this game I can't see the other cars' pit stops.",
+   "ou": "questions.py:1274",
+   "texte": "En este juego no veo las paradas de los demás coches."
+  },
+  {
    "fr": "Il est aux stands en ce moment.",
    "en": "He's in the pits right now.",
-   "ou": "questions.py:1276",
+   "ou": "questions.py:1314",
    "texte": "Está en boxes ahora mismo."
   },
   {
    "fr": "Il ne devrait plus s'arrêter.",
    "en": "He shouldn't stop again.",
-   "ou": "questions.py:1283",
+   "ou": "questions.py:1321",
    "texte": "No debería volver a parar."
   },
   {
    "fr": "Il devrait rentrer d'un moment à l'autre.",
    "en": "He should pit any moment now.",
-   "ou": "questions.py:1286",
+   "ou": "questions.py:1324",
    "texte": "Debería entrar en cualquier momento."
   },
   {
    "fr": "Il devrait rentrer au prochain tour.",
    "en": "He should pit next lap.",
-   "ou": "questions.py:1288",
+   "ou": "questions.py:1326",
    "texte": "Debería entrar en la próxima vuelta."
   },
   {
    "fr": "Il devrait rentrer dans {0} tours.",
    "en": "He should pit in {0} laps.",
-   "ou": "questions.py:1290",
+   "ou": "questions.py:1328",
    "texte": "Debería entrar dentro de {0} vueltas."
   },
   {
    "fr": "Rentre comme prévu : avec des pneus neufs, tu peux le passer à l'undercut.",
    "en": "Pit as planned: on new tyres you can undercut him.",
-   "ou": "questions.py:1294",
+   "ou": "questions.py:1332",
    "texte": "Entra como está previsto: con neumáticos nuevos puedes hacerle el undercut."
   },
   {
    "fr": "Il rentre avant toi : reste dehors et pousse pendant qu'il ressort avec des pneus froids.",
    "en": "He pits before you: stay out and push while he's on cold tyres.",
-   "ou": "questions.py:1299",
+   "ou": "questions.py:1337",
    "texte": "Entra antes que tú: quédate fuera y aprieta mientras sale con neumáticos fríos."
   },
   {
    "fr": "Attention à l'undercut : avance ton arrêt d'un tour pour le couvrir.",
    "en": "Watch the undercut: bring your stop forward a lap to cover it.",
-   "ou": "questions.py:1304",
+   "ou": "questions.py:1342",
    "texte": "Cuidado con el undercut: adelanta tu parada una vuelta para cubrirlo."
   },
   {
    "fr": "Je n'ai pas encore assez d'infos sur les arrêts des autres.",
    "en": "I don't have enough on the others' stops yet.",
-   "ou": "questions.py:1309",
+   "ou": "questions.py:1347",
    "texte": "Todavía no tengo suficiente información sobre las paradas de los demás."
   },
   {
    "fr": "Toi, tu vas au bout sans t'arrêter.",
    "en": "You go to the end without stopping.",
-   "ou": "questions.py:1311",
+   "ou": "questions.py:1349",
    "texte": "Tú llegas al final sin parar."
-  },
-  {
-   "fr": "Ton arrêt prévu tient.",
-   "en": "Your planned stop holds.",
-   "ou": "questions.py:1313",
-   "texte": "Tu parada prevista se mantiene."
   },
   {
    "fr": " Si tu veux quand même le plein, dis-moi « fais le plein ».",
@@ -5416,16 +5452,10 @@
    "texte": " Si aun así quieres llenar el depósito, dime «llena el depósito»."
   },
   {
-   "fr": "C'est gardé.",
-   "en": "Saved.",
+   "fr": "Ton arrêt prévu tient.",
+   "en": "Your planned stop holds.",
    "ou": "questions.py:1351",
-   "texte": "Guardado."
-  },
-  {
-   "fr": "C'est noté dans le journal. Pour garder la vidéo, active les clips OBS dans les réglages.",
-   "en": "Noted in the log. To keep the video, turn on OBS clips in the settings.",
-   "ou": "questions.py:1352",
-   "texte": "Anotado en el registro. Para guardar el vídeo, activa los clips de OBS en los ajustes."
+   "texte": "Tu parada prevista se mantiene."
   },
   {
    "fr": "Je n'ai pas encore assez de tours pour choisir, je te dis ça dans un ou deux tours.",
@@ -5434,70 +5464,40 @@
    "texte": "Aún no tengo suficientes vueltas para decidir, te lo digo en una o dos vueltas."
   },
   {
+   "fr": "C'est gardé.",
+   "en": "Saved.",
+   "ou": "questions.py:1389",
+   "texte": "Guardado."
+  },
+  {
+   "fr": "C'est noté dans le journal. Pour garder la vidéo, active les clips OBS dans les réglages.",
+   "en": "Noted in the log. To keep the video, turn on OBS clips in the settings.",
+   "ou": "questions.py:1390",
+   "texte": "Anotado en el registro. Para guardar el vídeo, activa los clips de OBS en los ajustes."
+  },
+  {
    "fr": "Je calcule où tu ressors seulement en course.",
    "en": "I only work out where you'd rejoin in the race.",
-   "ou": "questions.py:1371",
+   "ou": "questions.py:1409",
    "texte": "Solo calculo dónde sales en carrera."
   },
   {
    "fr": "Tu es déjà aux stands.",
    "en": "You're already in the pits.",
-   "ou": "questions.py:1373",
+   "ou": "questions.py:1411",
    "texte": "Ya estás en boxes."
   },
   {
    "fr": "Dans ce jeu, je ne vois pas assez bien les autres voitures pour savoir où tu ressors.",
    "en": "In this game I can't see the other cars well enough to tell where you'd rejoin.",
-   "ou": "questions.py:1376",
+   "ou": "questions.py:1414",
    "texte": "En este juego no veo bien a los demás coches para saber dónde sales."
   },
   {
    "fr": "Je ne sais pas encore combien de temps on perd au stand ici. Je le saurai au premier arrêt, le tien ou celui d'un autre.",
    "en": "I don't know yet how much time a stop costs here. I'll know after the first stop, yours or someone else's.",
-   "ou": "questions.py:1387",
+   "ou": "questions.py:1425",
    "texte": "Todavía no sé cuánto tiempo se pierde en boxes aquí. Lo sabré en la primera parada, la tuya o la de otro."
-  },
-  {
-   "fr": "Donne-moi un tour complet, je n'ai pas encore ton rythme.",
-   "en": "Give me a full lap, I don't have your pace yet.",
-   "ou": "questions.py:1393",
-   "texte": "Dame una vuelta completa, todavía no tengo tu ritmo."
-  },
-  {
-   "fr": "Si tu rentres maintenant, l'arrêt te coûte environ {0} secondes.",
-   "en": "If you pit now, the stop costs you about {0} seconds.",
-   "ou": "questions.py:1400",
-   "texte": "Si entras ahora, la parada te cuesta unos {0} segundos."
-  },
-  {
-   "fr": "Tu ressors P{0}.",
-   "en": "You rejoin P{0}.",
-   "ou": "questions.py:1406",
-   "texte": "Sales P{0}."
-  },
-  {
-   "fr": "Devant toi à la sortie : {0}, à {1}.",
-   "en": "Ahead when you rejoin: {0}, {1} up the road.",
-   "ou": "questions.py:1412",
-   "texte": "Delante al salir: {0}, a {1}."
-  },
-  {
-   "fr": "Derrière toi : {0}, à {1}.",
-   "en": "Behind you: {0}, {1} back.",
-   "ou": "questions.py:1420",
-   "texte": "Detrás: {0}, a {1}."
-  },
-  {
-   "fr": "Tu ressors en air libre.",
-   "en": "You rejoin in clean air.",
-   "ou": "questions.py:1424",
-   "texte": "Sales con aire limpio."
-  },
-  {
-   "fr": "Tu ressors dans le trafic, avec une voiture à moins de 2 secondes.",
-   "en": "You rejoin in traffic, with one car within 2 seconds.",
-   "ou": "questions.py:1427",
-   "texte": "Sales en tráfico, con un coche a menos de 2 segundos."
   },
   {
    "fr": "Parce qu'avec {0} arrêts, chaque ravitaillement est court et la voiture reste légère. Le plein complet, c'est un arrêt plus long et une voiture plus lourde, pour rien : il faudra s'arrêter quand même.",
@@ -5506,118 +5506,118 @@
    "texte": "Porque con {0} paradas cada repostaje es corto y el coche sigue ligero. Llenar del todo es una parada más larga y un coche más pesado, para nada: habría que parar igual."
   },
   {
+   "fr": "Donne-moi un tour complet, je n'ai pas encore ton rythme.",
+   "en": "Give me a full lap, I don't have your pace yet.",
+   "ou": "questions.py:1431",
+   "texte": "Dame una vuelta completa, todavía no tengo tu ritmo."
+  },
+  {
+   "fr": "Si tu rentres maintenant, l'arrêt te coûte environ {0} secondes.",
+   "en": "If you pit now, the stop costs you about {0} seconds.",
+   "ou": "questions.py:1438",
+   "texte": "Si entras ahora, la parada te cuesta unos {0} segundos."
+  },
+  {
+   "fr": "Tu ressors P{0}.",
+   "en": "You rejoin P{0}.",
+   "ou": "questions.py:1444",
+   "texte": "Sales P{0}."
+  },
+  {
+   "fr": "Devant toi à la sortie : {0}, à {1}.",
+   "en": "Ahead when you rejoin: {0}, {1} up the road.",
+   "ou": "questions.py:1450",
+   "texte": "Delante al salir: {0}, a {1}."
+  },
+  {
+   "fr": "Derrière toi : {0}, à {1}.",
+   "en": "Behind you: {0}, {1} back.",
+   "ou": "questions.py:1458",
+   "texte": "Detrás: {0}, a {1}."
+  },
+  {
+   "fr": "Tu ressors en air libre.",
+   "en": "You rejoin in clean air.",
+   "ou": "questions.py:1462",
+   "texte": "Sales con aire limpio."
+  },
+  {
+   "fr": "Tu ressors dans le trafic, avec une voiture à moins de 2 secondes.",
+   "en": "You rejoin in traffic, with one car within 2 seconds.",
+   "ou": "questions.py:1465",
+   "texte": "Sales en tráfico, con un coche a menos de 2 segundos."
+  },
+  {
    "fr": "Tu ressors dans le trafic, avec {0} voitures à moins de 2 secondes.",
    "en": "You rejoin in traffic, with {0} cars within 2 seconds.",
-   "ou": "questions.py:1431",
+   "ou": "questions.py:1469",
    "texte": "Sales en tráfico, con {0} coches a menos de 2 segundos."
   },
   {
    "fr": "Neutralisation en cours, safety car ou full course yellow. Pas de dépassement, respecte la vitesse.",
    "en": "Neutralisation, safety car or full course yellow. No overtaking, watch your speed.",
-   "ou": "questions.py:1444",
+   "ou": "questions.py:1482",
    "texte": "Neutralización, safety car o full course yellow. No adelantes, controla tu velocidad."
   },
   {
    "fr": "La course est arrêtée, drapeau rouge.",
    "en": "The race is stopped, red flag.",
-   "ou": "questions.py:1449",
+   "ou": "questions.py:1487",
    "texte": "La carrera está detenida, bandera roja."
   },
   {
    "fr": "Drapeau à damier, c'est le dernier tour pour toi.",
    "en": "Chequered flag is out, last lap for you.",
-   "ou": "questions.py:1451",
+   "ou": "questions.py:1489",
    "texte": "Ha salido la bandera a cuadros, última vuelta para ti."
   },
   {
    "fr": "Drapeau jaune sur la piste, prudence et pas de dépassement dans la zone.",
    "en": "Yellow flag on track, careful and no overtaking in the zone.",
-   "ou": "questions.py:1453",
+   "ou": "questions.py:1491",
    "texte": "Bandera amarilla en pista, cuidado y sin adelantar en la zona."
   },
   {
    "fr": "Piste libre, drapeau vert.",
    "en": "Track is clear, green flag.",
-   "ou": "questions.py:1457",
+   "ou": "questions.py:1495",
    "texte": "Pista libre, bandera verde."
   },
   {
    "fr": "{0} voitures dans ta catégorie, {1} en tout.",
    "en": "{0} cars in your class, {1} overall.",
-   "ou": "questions.py:1463",
+   "ou": "questions.py:1501",
    "texte": "{0} coches en tu clase, {1} en total."
   },
   {
    "fr": "{0} voitures en piste.",
    "en": "{0} cars on track.",
-   "ou": "questions.py:1465",
+   "ou": "questions.py:1503",
    "texte": "{0} coches en pista."
   },
   {
    "fr": "Je ne vois pas encore les autres voitures.",
    "en": "I can't see the other cars yet.",
-   "ou": "questions.py:1466",
+   "ou": "questions.py:1504",
    "texte": "Aún no veo los otros coches."
   },
   {
    "fr": "Il me faut un tour chrono de toi et des autres pour comparer.",
    "en": "I need lap times from you and the others to compare.",
-   "ou": "questions.py:1473",
+   "ou": "questions.py:1511",
    "texte": "Necesito tiempos tuyos y de los demás para comparar."
   },
   {
    "fr": "Tu as le meilleur tour de ta catégorie, {0}. Le plus proche est à {1} seconde.",
    "en": "You have the fastest lap in your class, {0}. Next best is {1} s slower.",
-   "ou": "questions.py:1478",
+   "ou": "questions.py:1516",
    "texte": "Tienes la vuelta más rápida de tu clase, {0}. El siguiente es {1} s más lento."
   },
   {
    "fr": "Ton meilleur tour est le {0}e sur {1} de ta catégorie. Le plus rapide, c'est {2} en {3}, {4} seconde devant toi.",
    "en": "Your best lap ranks {0} of {1} in class. Fastest is {2} with {3}, {4} s quicker.",
-   "ou": "questions.py:1482",
+   "ou": "questions.py:1520",
    "texte": "Tu mejor vuelta es la {0} de {1} en tu clase. La más rápida es de {2} con {3}, {4} s más rápido."
-  },
-  {
-   "fr": "Le planning de relais n'est pas disponible.",
-   "en": "The stint planner isn't available.",
-   "ou": "questions.py:1496",
-   "texte": "La planificación de relevos no está disponible."
-  },
-  {
-   "fr": "Pas encore de Vmax, finis un tour d'abord.",
-   "en": "No top speed yet, finish a lap first.",
-   "ou": "questions.py:1505",
-   "texte": "Todavía no hay velocidad punta, termina primero una vuelta."
-  },
-  {
-   "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
-   "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
-   "ou": "questions.py:1508",
-   "texte": "Velocidad punta {0} en esta vuelta. Aún no hay referencia, dame dos o tres vueltas limpias."
-  },
-  {
-   "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
-   "en": "Top speed {0}, {1} up on the start, you had a tow.",
-   "ou": "questions.py:1514",
-   "texte": "Velocidad punta {0}, {1} más que al principio, has cogido rebufo."
-  },
-  {
-   "fr": "Vmax {0} sur ce tour, comme au départ.",
-   "en": "Top speed {0} this lap, same as at the start.",
-   "ou": "questions.py:1516",
-   "texte": "Velocidad punta {0} en esta vuelta, como al principio."
-  },
-  {
-   "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
-   "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
-   "ou": "questions.py:1518",
-   "texte": "Velocidad punta {0}, {1} menos que al principio. Puede que tengas la aerodinámica dañada."
-  },
-  {
-   "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
-   "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
-   "ou": "questions.py:1522",
-   "texte": "Velocidad punta {0}, {1} menos que al principio. Pregúntame el tiempo de reparación si dudas en entrar."
   },
   {
    "fr": "Parce qu'on met juste ce qu'il faut pour finir, avec une marge. Plus, ce serait du temps perdu au stand et des kilos en trop dans la voiture.",
@@ -5626,46 +5626,46 @@
    "texte": "Porque solo ponemos lo necesario para acabar, con margen. Más sería tiempo perdido en boxes y kilos de más en el coche."
   },
   {
-   "fr": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
-   "en": "quiet",
-   "ou": "questions.py:1574",
-   "texte": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent"
+   "fr": "Le planning de relais n'est pas disponible.",
+   "en": "The stint planner isn't available.",
+   "ou": "questions.py:1534",
+   "texte": "La planificación de relevos no está disponible."
   },
   {
-   "fr": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
-   "en": "talk",
-   "ou": "questions.py:1578",
-   "texte": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
+   "fr": "Pas encore de Vmax, finis un tour d'abord.",
+   "en": "No top speed yet, finish a lap first.",
+   "ou": "questions.py:1543",
+   "texte": "Todavía no hay velocidad punta, termina primero una vuelta."
   },
   {
-   "fr": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say",
-   "en": "repeat",
-   "ou": "questions.py:1583",
-   "texte": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say"
+   "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
+   "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
+   "ou": "questions.py:1546",
+   "texte": "Velocidad punta {0} en esta vuelta. Aún no hay referencia, dame dos o tres vueltas limpias."
   },
   {
-   "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
-   "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
-   "ou": "questions.py:1598",
-   "texte": "Recibido, a partir de ahora solo avisos urgentes. Di «vuelve a hablar» para oírlo todo."
+   "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
+   "en": "Top speed {0}, {1} up on the start, you had a tow.",
+   "ou": "questions.py:1552",
+   "texte": "Velocidad punta {0}, {1} más que al principio, has cogido rebufo."
   },
   {
-   "fr": "C'est noté, je te redonne toutes les infos.",
-   "en": "Copy, back to full info.",
-   "ou": "questions.py:1604",
-   "texte": "Recibido, vuelve toda la información."
+   "fr": "Vmax {0} sur ce tour, comme au départ.",
+   "en": "Top speed {0} this lap, same as at the start.",
+   "ou": "questions.py:1554",
+   "texte": "Velocidad punta {0} en esta vuelta, como al principio."
   },
   {
-   "fr": "Je répète : {0}",
-   "en": "I repeat: {0}",
-   "ou": "questions.py:1609",
-   "texte": "Repito: {0}"
+   "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
+   "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
+   "ou": "questions.py:1556",
+   "texte": "Velocidad punta {0}, {1} menos que al principio. Puede que tengas la aerodinámica dañada."
   },
   {
-   "fr": "Je n'ai encore rien dit.",
-   "en": "I haven't said anything yet.",
-   "ou": "questions.py:1609",
-   "texte": "Todavía no he dicho nada."
+   "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
+   "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
+   "ou": "questions.py:1560",
+   "texte": "Velocidad punta {0}, {1} menos que al principio. Pregúntame el tiempo de reparación si dudas en entrar."
   },
   {
    "fr": "Parce que tu as déjà de quoi finir : pas besoin de rentrer.",
@@ -5674,82 +5674,46 @@
    "texte": "Porque ya tienes para acabar: no hace falta entrar."
   },
   {
-   "fr": "Oui, je t'entends, cinq sur cinq.",
-   "en": "Yes, I hear you loud and clear.",
-   "ou": "questions.py:1619",
-   "texte": "Sí, te oigo alto y claro."
+   "fr": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
+   "en": "quiet",
+   "ou": "questions.py:1617",
+   "texte": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent"
   },
   {
-   "fr": "Cinq sur cinq, je te reçois parfaitement.",
-   "en": "Five by five, reading you perfectly.",
-   "ou": "questions.py:1620",
-   "texte": "Cinco de cinco, te recibo perfectamente."
-  },
-  {
-   "fr": "Reçu fort et clair.",
-   "en": "Loud and clear.",
+   "fr": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
+   "en": "talk",
    "ou": "questions.py:1621",
-   "texte": "Alto y claro."
+   "texte": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
   },
   {
-   "fr": "Je suis là, je t'écoute.",
-   "en": "I'm here, go ahead.",
-   "ou": "questions.py:1630",
-   "texte": "Aquí estoy, adelante."
+   "fr": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say",
+   "en": "repeat",
+   "ou": "questions.py:1626",
+   "texte": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say"
   },
   {
-   "fr": "Toujours là, vas-y.",
-   "en": "Still here, go ahead.",
-   "ou": "questions.py:1631",
-   "texte": "Sigo aquí, adelante."
+   "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
+   "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
+   "ou": "questions.py:1641",
+   "texte": "Recibido, a partir de ahora solo avisos urgentes. Di «vuelve a hablar» para oírlo todo."
   },
   {
-   "fr": "Présent, je t'écoute.",
-   "en": "Here, listening.",
-   "ou": "questions.py:1632",
-   "texte": "Aquí, te escucho."
-  },
-  {
-   "fr": "Salut ! Ça fait plaisir de t'entendre, on roule quand tu veux.",
-   "en": "Hi! Great to hear you, we roll whenever you're ready.",
-   "ou": "questions.py:1644",
-   "texte": "¡Hola! Qué gusto oírte, rodamos cuando quieras."
-  },
-  {
-   "fr": "Salut ! Tu m'as manqué. Enfin, presque.",
-   "en": "Hi! I missed you. Well, almost.",
-   "ou": "questions.py:1646",
-   "texte": "¡Hola! Te he echado de menos. Bueno, casi."
-  },
-  {
-   "fr": "Salut ! Je suis là, {0} quand tu veux.",
-   "en": "Hi! I'm here, ready when you are.",
+   "fr": "C'est noté, je te redonne toutes les infos.",
+   "en": "Copy, back to full info.",
    "ou": "questions.py:1647",
-   "texte": "¡Hola! Aquí estoy, listo cuando quieras."
+   "texte": "Recibido, vuelve toda la información."
   },
   {
-   "fr": "Avec plaisir.",
-   "en": "You're welcome.",
-   "ou": "questions.py:1654",
-   "texte": "De nada."
+   "fr": "Je répète : {0}",
+   "en": "I repeat: {0}",
+   "ou": "questions.py:1652",
+   "texte": "Repito: {0}"
   },
   {
-   "fr": "De rien, c'est mon boulot.",
-   "en": "No problem, that's my job.",
-   "ou": "questions.py:1655",
-   "texte": "Sin problema, es mi trabajo."
-  },
-  {
-   "fr": "Pas de quoi, on fait équipe.",
-   "en": "Anytime, we're a team.",
-   "ou": "questions.py:1656",
-   "texte": "Cuando quieras, somos un equipo."
-  },
-  {
-   "fr": "Avec grand plaisir !",
-   "en": "My pleasure!",
-   "ou": "questions.py:1659",
-   "texte": "¡Con mucho gusto!"
+   "fr": "Je n'ai encore rien dit.",
+   "en": "I haven't said anything yet.",
+   "ou": "questions.py:1652",
+   "texte": "Todavía no he dicho nada."
   },
   {
    "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
@@ -5758,52 +5722,52 @@
    "texte": "Este coche no tiene energía virtual, lo que cuenta es el combustible."
   },
   {
-   "fr": "Merci à toi, c'est toi qui pilotes.",
-   "en": "Thank you, you're the one driving.",
-   "ou": "questions.py:1660",
-   "texte": "Gracias a ti, tú eres quien conduce."
+   "fr": "Oui, je t'entends, cinq sur cinq.",
+   "en": "Yes, I hear you loud and clear.",
+   "ou": "questions.py:1662",
+   "texte": "Sí, te oigo alto y claro."
   },
   {
-   "fr": "De rien, je mets ça sur ta note.",
-   "en": "No problem, I'll put it on your tab.",
+   "fr": "Cinq sur cinq, je te reçois parfaitement.",
+   "en": "Five by five, reading you perfectly.",
    "ou": "questions.py:1663",
-   "texte": "De nada, lo apunto en tu cuenta."
+   "texte": "Cinco de cinco, te recibo perfectamente."
   },
   {
-   "fr": "Pas de quoi, on me paie en chronos.",
-   "en": "Don't mention it, I'm paid in lap times.",
+   "fr": "Reçu fort et clair.",
+   "en": "Loud and clear.",
    "ou": "questions.py:1664",
-   "texte": "No hay de qué, me pagan en tiempos de vuelta."
+   "texte": "Alto y claro."
   },
   {
-   "fr": "C'est noté.",
-   "en": "Noted.",
-   "ou": "questions.py:1672",
-   "texte": "Anotado."
-  },
-  {
-   "fr": "Bien reçu, merci !",
-   "en": "Copy that, thanks!",
+   "fr": "Je suis là, je t'écoute.",
+   "en": "I'm here, go ahead.",
    "ou": "questions.py:1673",
-   "texte": "¡Recibido, gracias!"
+   "texte": "Aquí estoy, adelante."
   },
   {
-   "fr": "C'est noté, merci.",
-   "en": "Noted, thanks.",
-   "ou": "questions.py:1673",
-   "texte": "Anotado, gracias."
-  },
-  {
-   "fr": "C'est noté, en gros et en rouge.",
-   "en": "Noted, in big red letters.",
+   "fr": "Toujours là, vas-y.",
+   "en": "Still here, go ahead.",
    "ou": "questions.py:1674",
-   "texte": "Anotado, en grande y en rojo."
+   "texte": "Sigo aquí, adelante."
   },
   {
-   "fr": "Je suis {0}, ton {1} de course.",
-   "en": "I'm {0}, your race engineer.",
-   "ou": "questions.py:1682",
-   "texte": "Soy {0}, tu ingeniero de carrera."
+   "fr": "Présent, je t'écoute.",
+   "en": "Here, listening.",
+   "ou": "questions.py:1675",
+   "texte": "Aquí, te escucho."
+  },
+  {
+   "fr": "Salut ! Ça fait plaisir de t'entendre, on roule quand tu veux.",
+   "en": "Hi! Great to hear you, we roll whenever you're ready.",
+   "ou": "questions.py:1687",
+   "texte": "¡Hola! Qué gusto oírte, rodamos cuando quieras."
+  },
+  {
+   "fr": "Salut ! Tu m'as manqué. Enfin, presque.",
+   "en": "Hi! I missed you. Well, almost.",
+   "ou": "questions.py:1689",
+   "texte": "¡Hola! Te he echado de menos. Bueno, casi."
   },
   {
    "fr": "Énergie à {0} %.",
@@ -5812,82 +5776,130 @@
    "texte": "Energía al {0} %."
   },
   {
+   "fr": "Salut ! Je suis là, {0} quand tu veux.",
+   "en": "Hi! I'm here, ready when you are.",
+   "ou": "questions.py:1690",
+   "texte": "¡Hola! Aquí estoy, listo cuando quieras."
+  },
+  {
+   "fr": "Avec plaisir.",
+   "en": "You're welcome.",
+   "ou": "questions.py:1697",
+   "texte": "De nada."
+  },
+  {
+   "fr": "De rien, c'est mon boulot.",
+   "en": "No problem, that's my job.",
+   "ou": "questions.py:1698",
+   "texte": "Sin problema, es mi trabajo."
+  },
+  {
+   "fr": "Pas de quoi, on fait équipe.",
+   "en": "Anytime, we're a team.",
+   "ou": "questions.py:1699",
+   "texte": "Cuando quieras, somos un equipo."
+  },
+  {
+   "fr": "Avec grand plaisir !",
+   "en": "My pleasure!",
+   "ou": "questions.py:1702",
+   "texte": "¡Con mucho gusto!"
+  },
+  {
+   "fr": "Merci à toi, c'est toi qui pilotes.",
+   "en": "Thank you, you're the one driving.",
+   "ou": "questions.py:1703",
+   "texte": "Gracias a ti, tú eres quien conduce."
+  },
+  {
+   "fr": "De rien, je mets ça sur ta note.",
+   "en": "No problem, I'll put it on your tab.",
+   "ou": "questions.py:1706",
+   "texte": "De nada, lo apunto en tu cuenta."
+  },
+  {
+   "fr": "Pas de quoi, on me paie en chronos.",
+   "en": "Don't mention it, I'm paid in lap times.",
+   "ou": "questions.py:1707",
+   "texte": "No hay de qué, me pagan en tiempos de vuelta."
+  },
+  {
    "fr": " {0} % par tour, soit {1} tours.",
    "en": " {0} % a lap, so {1} laps.",
    "ou": "questions.py:171",
    "texte": " {0} % por vuelta, o sea {1} vueltas."
   },
   {
+   "fr": "C'est noté.",
+   "en": "Noted.",
+   "ou": "questions.py:1715",
+   "texte": "Anotado."
+  },
+  {
+   "fr": "Bien reçu, merci !",
+   "en": "Copy that, thanks!",
+   "ou": "questions.py:1716",
+   "texte": "¡Recibido, gracias!"
+  },
+  {
+   "fr": "C'est noté, merci.",
+   "en": "Noted, thanks.",
+   "ou": "questions.py:1716",
+   "texte": "Anotado, gracias."
+  },
+  {
+   "fr": "C'est noté, en gros et en rouge.",
+   "en": "Noted, in big red letters.",
+   "ou": "questions.py:1717",
+   "texte": "Anotado, en grande y en rojo."
+  },
+  {
+   "fr": "Je suis {0}, ton {1} de course.",
+   "en": "I'm {0}, your race engineer.",
+   "ou": "questions.py:1725",
+   "texte": "Soy {0}, tu ingeniero de carrera."
+  },
+  {
    "fr": "Ça va très bien, merci ! Et de ton côté, on est bons pour la course ?",
    "en": "All good, thanks! And you, all set for the race?",
-   "ou": "questions.py:1710",
+   "ou": "questions.py:1753",
    "texte": "¡Muy bien, gracias! ¿Y tú, todo listo para la carrera?"
   },
   {
    "fr": "Ça va, à part que tu ne me laisses jamais le volant.",
    "en": "Fine, except you never let me drive.",
-   "ou": "questions.py:1712",
+   "ou": "questions.py:1755",
    "texte": "Bien, salvo que nunca me dejas el volante."
   },
   {
    "fr": "Ça va très bien, merci ! {0} pour la course.",
    "en": "All good, thanks! Ready for the race.",
-   "ou": "questions.py:1713",
+   "ou": "questions.py:1756",
    "texte": "¡Todo bien, gracias! Listo para la carrera."
   },
   {
    "fr": "Une journée d'IA bien remplie : j'ai compté des tours et surveillé ta conso. Le meilleur moment, c'est maintenant.",
    "en": "A busy AI day: counting laps and watching your fuel. Best part is right now.",
-   "ou": "questions.py:1729",
+   "ou": "questions.py:1772",
    "texte": "Un día de IA bien completo: he contado vueltas y vigilado tu consumo. El mejor momento es ahora."
   },
   {
    "fr": "Très bonne, merci ! Je n'ai pas de week-end, mais j'ai des courses. Et toi, prêt à attaquer ?",
    "en": "Great, thanks! No weekends for me, but plenty of races. You ready to push?",
-   "ou": "questions.py:1733",
+   "ou": "questions.py:1776",
    "texte": "¡Muy bien, gracias! No tengo fines de semana, pero tengo carreras. ¿Y tú, listo para apretar?"
   },
   {
    "fr": "Tranquille, j'ai fait le plein de données. On se concentre sur la tienne de journée !",
    "en": "Easy, I've filled up on data. Let's focus on your day!",
-   "ou": "questions.py:1737",
+   "ou": "questions.py:1780",
    "texte": "Tranquilo, he llenado el depósito de datos. ¡Centrémonos en tu día!"
   },
   {
    "fr": "Les blagues, c'est après le drapeau à damier. Reste concentré !",
    "en": "Jokes are for after the chequered flag. Stay focused!",
-   "ou": "questions.py:1746",
+   "ou": "questions.py:1789",
    "texte": "Los chistes, después de la bandera a cuadros. ¡Concéntrate!"
-  },
-  {
-   "fr": "Je ne peux pas changer les réparations pour l'instant.",
-   "en": "I can't change the repairs right now.",
-   "ou": "questions.py:1826",
-   "texte": "Ahora mismo no puedo cambiar las reparaciones."
-  },
-  {
-   "fr": "C'est noté, on ne répare pas au prochain arrêt.",
-   "en": "Copy, no repairs at the next stop.",
-   "ou": "questions.py:1830",
-   "texte": "Recibido, sin reparaciones en la próxima parada."
-  },
-  {
-   "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
-   "en": "Copy, bodywork only at the next stop.",
-   "ou": "questions.py:1832",
-   "texte": "Recibido, solo carrocería en la próxima parada."
-  },
-  {
-   "fr": "C'est noté, on répare tout au prochain arrêt.",
-   "en": "Copy, full repairs at the next stop.",
-   "ou": "questions.py:1834",
-   "texte": "Recibido, reparamos todo en la próxima parada."
-  },
-  {
-   "fr": " Je corrige le menu des stands.",
-   "en": " Updating the pit menu.",
-   "ou": "questions.py:1836",
-   "texte": " Actualizo el menú de boxes."
   },
   {
    "fr": "Il reste {0} tours.",
@@ -5896,28 +5908,40 @@
    "texte": "Quedan {0} vueltas."
   },
   {
+   "fr": "Je ne peux pas changer les réparations pour l'instant.",
+   "en": "I can't change the repairs right now.",
+   "ou": "questions.py:1869",
+   "texte": "Ahora mismo no puedo cambiar las reparaciones."
+  },
+  {
    "fr": "Encore {0} tours.",
    "en": "{0} more laps.",
    "ou": "questions.py:187",
    "texte": "{0} vueltas más."
   },
   {
-   "fr": "Je ne peux pas changer le menu des stands pour l'instant.",
-   "en": "I can't change the pit menu right now.",
-   "ou": "questions.py:1872",
-   "texte": "Ahora mismo no puedo cambiar el menú de boxes."
+   "fr": "C'est noté, on ne répare pas au prochain arrêt.",
+   "en": "Copy, no repairs at the next stop.",
+   "ou": "questions.py:1873",
+   "texte": "Recibido, sin reparaciones en la próxima parada."
   },
   {
-   "fr": "C'est annulé pour les pneus, je reviens à mon plan.",
-   "en": "Tyre change cancelled, back to my plan.",
-   "ou": "questions.py:1874",
-   "texte": "Cancelado lo de los neumáticos, vuelvo a mi plan."
+   "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
+   "en": "Copy, bodywork only at the next stop.",
+   "ou": "questions.py:1875",
+   "texte": "Recibido, solo carrocería en la próxima parada."
   },
   {
-   "fr": "C'est annulé pour l'essence, je reviens à mon plan.",
-   "en": "Fuel order cancelled, back to my plan.",
-   "ou": "questions.py:1876",
-   "texte": "Cancelado lo del combustible, vuelvo a mi plan."
+   "fr": "C'est noté, on répare tout au prochain arrêt.",
+   "en": "Copy, full repairs at the next stop.",
+   "ou": "questions.py:1877",
+   "texte": "Recibido, reparamos todo en la próxima parada."
+  },
+  {
+   "fr": " Je corrige le menu des stands.",
+   "en": " Updating the pit menu.",
+   "ou": "questions.py:1879",
+   "texte": " Actualizo el menú de boxes."
   },
   {
    "fr": "Plus que {0} tours avant l'arrivée.",
@@ -5926,52 +5950,40 @@
    "texte": "Solo {0} vueltas hasta el final."
   },
   {
+   "fr": "Je ne peux pas changer le menu des stands pour l'instant.",
+   "en": "I can't change the pit menu right now.",
+   "ou": "questions.py:1915",
+   "texte": "Ahora mismo no puedo cambiar el menú de boxes."
+  },
+  {
+   "fr": "C'est annulé pour les pneus, je reviens à mon plan.",
+   "en": "Tyre change cancelled, back to my plan.",
+   "ou": "questions.py:1917",
+   "texte": "Cancelado lo de los neumáticos, vuelvo a mi plan."
+  },
+  {
+   "fr": "C'est annulé pour l'essence, je reviens à mon plan.",
+   "en": "Fuel order cancelled, back to my plan.",
+   "ou": "questions.py:1919",
+   "texte": "Cancelado lo del combustible, vuelvo a mi plan."
+  },
+  {
    "fr": "C'est annulé, je reviens à mon plan pour le prochain arrêt.",
    "en": "Cancelled, back to my plan for the next stop.",
-   "ou": "questions.py:1880",
+   "ou": "questions.py:1923",
    "texte": "Cancelado, vuelvo a mi plan para la próxima parada."
   },
   {
    "fr": "Je ne peux pas changer l'essence pour l'instant.",
    "en": "I can't change the fuel right now.",
-   "ou": "questions.py:1900",
+   "ou": "questions.py:1943",
    "texte": "Ahora mismo no puedo cambiar el combustible."
   },
   {
    "fr": "C'est noté, pas d'essence au prochain arrêt.",
    "en": "Copy, no fuel at the next stop.",
-   "ou": "questions.py:1902",
+   "ou": "questions.py:1945",
    "texte": "Recibido, sin combustible en la próxima parada."
-  },
-  {
-   "fr": "C'est noté, je choisis la stratégie moi-même.",
-   "en": "Copy, I'll choose the strategy myself.",
-   "ou": "questions.py:1935",
-   "texte": "Entendido, elijo yo la estrategia."
-  },
-  {
-   "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
-   "en": "Not enough laps yet for the strategy.",
-   "ou": "questions.py:1941",
-   "texte": "Todavía no tengo suficientes vueltas para la estrategia."
-  },
-  {
-   "fr": "C'est déjà le plan : {0} arrêt{1}.",
-   "en": "That's already the plan: {0} stop{1}.",
-   "ou": "questions.py:1943",
-   "texte": "Ya es el plan: {0} {1?paradas:parada}."
-  },
-  {
-   "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
-   "en": "{0} stop{1} isn't possible: the plan is {2}.",
-   "ou": "questions.py:1946",
-   "texte": "{0} {1?paradas:parada} no es posible: el plan es {2}."
-  },
-  {
-   "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
-   "en": "Copy, I'll use it as soon as I have the fuel usage.",
-   "ou": "questions.py:1958",
-   "texte": "Entendido, lo tendré en cuenta en cuanto tenga el consumo."
   },
   {
    "fr": "C'est le dernier tour, donne tout !",
@@ -5980,28 +5992,28 @@
    "texte": "¡Es la última vuelta, dalo todo!"
   },
   {
-   "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
-   "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
-   "ou": "questions.py:1964",
-   "texte": "Ya vamos a {0} {1?paradas:parada}: ahorra {2} litros por vuelta."
+   "fr": "C'est noté, je choisis la stratégie moi-même.",
+   "en": "Copy, I'll choose the strategy myself.",
+   "ou": "questions.py:1978",
+   "texte": "Entendido, elijo yo la estrategia."
   },
   {
-   "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
-   "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
-   "ou": "questions.py:1971",
-   "texte": "Entendido, vamos a {0} {1?paradas:parada}: ahorra {2} litros por vuelta, lleno el depósito en cada parada."
+   "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
+   "en": "Not enough laps yet for the strategy.",
+   "ou": "questions.py:1984",
+   "texte": "Todavía no tengo suficientes vueltas para la estrategia."
   },
   {
-   "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
-   "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
-   "ou": "questions.py:1977",
-   "texte": "No se puede quitar una parada, habría que ahorrar demasiado. Seguimos con {0} {1?paradas:parada}."
+   "fr": "C'est déjà le plan : {0} arrêt{1}.",
+   "en": "That's already the plan: {0} stop{1}.",
+   "ou": "questions.py:1986",
+   "texte": "Ya es el plan: {0} {1?paradas:parada}."
   },
   {
-   "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
-   "en": "Copy, no fuel saving, push: {0} stop{1}.",
-   "ou": "questions.py:1983",
-   "texte": "Entendido, sin ahorrar, aprieta: {0} {1?paradas:parada}."
+   "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
+   "en": "{0} stop{1} isn't possible: the plan is {2}.",
+   "ou": "questions.py:1989",
+   "texte": "{0} {1?paradas:parada} no es posible: el plan es {2}."
   },
   {
    "fr": "Moins d'une minute, encore environ {0} tours.",
@@ -6010,16 +6022,40 @@
    "texte": "Menos de un minuto, quedan unas {0} vueltas."
   },
   {
+   "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
+   "en": "Copy, I'll use it as soon as I have the fuel usage.",
+   "ou": "questions.py:2001",
+   "texte": "Entendido, lo tendré en cuenta en cuanto tenga el consumo."
+  },
+  {
+   "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
+   "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
+   "ou": "questions.py:2007",
+   "texte": "Ya vamos a {0} {1?paradas:parada}: ahorra {2} litros por vuelta."
+  },
+  {
    "fr": "Moins d'une minute.",
    "en": "Under a minute to go.",
    "ou": "questions.py:201",
    "texte": "Queda menos de un minuto."
   },
   {
-   "fr": "Tu as déjà {0} % d'énergie, le stand n'en remet donc pas pour arriver à {1} %. Pour en ajouter, dis « rajoute {1} % d'énergie ».",
-   "en": "You already have {0} % energy, so the pit won't add any to reach {1} %. To add some, say \"add {1} % energy\".",
-   "ou": "questions.py:2017",
-   "texte": "Ya tienes {0} % de energía, así que en boxes no añadirán nada para llegar a {1} %. Para añadir, di «añade {1} % de energía»."
+   "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
+   "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
+   "ou": "questions.py:2014",
+   "texte": "Entendido, vamos a {0} {1?paradas:parada}: ahorra {2} litros por vuelta, lleno el depósito en cada parada."
+  },
+  {
+   "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
+   "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
+   "ou": "questions.py:2020",
+   "texte": "No se puede quitar una parada, habría que ahorrar demasiado. Seguimos con {0} {1?paradas:parada}."
+  },
+  {
+   "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
+   "en": "Copy, no fuel saving, push: {0} stop{1}.",
+   "ou": "questions.py:2026",
+   "texte": "Entendido, sin ahorrar, aprieta: {0} {1?paradas:parada}."
   },
   {
    "fr": "Il reste {0} minute{1}",
@@ -6028,40 +6064,16 @@
    "texte": "Quedan {0} {1?minutos:minuto}"
   },
   {
-   "fr": "Le réservoir est déjà plein, je n'ajoute rien.",
-   "en": "The tank is already full, I'm not adding any.",
-   "ou": "questions.py:2054",
-   "texte": "El depósito ya está lleno, no añado nada."
-  },
-  {
-   "fr": "Il ne reste de la place que pour {0} litres : on fait le plein au prochain arrêt.",
-   "en": "There's only room for {0} litres: full tank at the next stop.",
-   "ou": "questions.py:2055",
-   "texte": "Solo queda sitio para {0} litros: depósito lleno en la próxima parada."
-  },
-  {
    "fr": ", environ {0} tours.",
    "en": ", about {0} laps.",
    "ou": "questions.py:206",
    "texte": ", unas {0} vueltas."
   },
   {
-   "fr": "C'est noté, on fait le plein au prochain arrêt.",
-   "en": "Copy, full tank at the next stop.",
-   "ou": "questions.py:2063",
-   "texte": "Anotado, llenamos el depósito en la próxima parada."
-  },
-  {
-   "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
-   "en": "Copy, energy to {0} % at the next stop.",
-   "ou": "questions.py:2065",
-   "texte": "Anotado, energía al {0} % en la próxima parada."
-  },
-  {
-   "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
-   "en": "Copy, we fill up to {0} litres at the next stop.",
-   "ou": "questions.py:2067",
-   "texte": "Anotado, llenamos hasta {0} litros en la próxima parada."
+   "fr": "Tu as déjà {0} % d'énergie, le stand n'en remet donc pas pour arriver à {1} %. Pour en ajouter, dis « rajoute {1} % d'énergie ».",
+   "en": "You already have {0} % energy, so the pit won't add any to reach {1} %. To add some, say \"add {1} % energy\".",
+   "ou": "questions.py:2060",
+   "texte": "Ya tienes {0} % de energía, así que en boxes no añadirán nada para llegar a {1} %. Para añadir, di «añade {1} % de energía»."
   },
   {
    "fr": "Tu as bouclé {0} tours.",
@@ -6070,148 +6082,142 @@
    "texte": "Has hecho {0} vueltas."
   },
   {
+   "fr": "Le réservoir est déjà plein, je n'ajoute rien.",
+   "en": "The tank is already full, I'm not adding any.",
+   "ou": "questions.py:2097",
+   "texte": "El depósito ya está lleno, no añado nada."
+  },
+  {
+   "fr": "Il ne reste de la place que pour {0} litres : on fait le plein au prochain arrêt.",
+   "en": "There's only room for {0} litres: full tank at the next stop.",
+   "ou": "questions.py:2098",
+   "texte": "Solo queda sitio para {0} litros: depósito lleno en la próxima parada."
+  },
+  {
+   "fr": "C'est noté, on fait le plein au prochain arrêt.",
+   "en": "Copy, full tank at the next stop.",
+   "ou": "questions.py:2106",
+   "texte": "Anotado, llenamos el depósito en la próxima parada."
+  },
+  {
+   "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
+   "en": "Copy, energy to {0} % at the next stop.",
+   "ou": "questions.py:2108",
+   "texte": "Anotado, energía al {0} % en la próxima parada."
+  },
+  {
+   "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
+   "en": "Copy, we fill up to {0} litres at the next stop.",
+   "ou": "questions.py:2110",
+   "texte": "Anotado, llenamos hasta {0} litros en la próxima parada."
+  },
+  {
    "fr": "Je ne peux pas changer les pneus pour l'instant.",
    "en": "I can't change the tyres right now.",
-   "ou": "questions.py:2090",
+   "ou": "questions.py:2133",
    "texte": "Ahora mismo no puedo cambiar los neumáticos."
   },
   {
    "fr": "C'est noté, pneus pluie au prochain arrêt.",
    "en": "Copy, wet tyres at the next stop.",
-   "ou": "questions.py:2093",
+   "ou": "questions.py:2136",
    "texte": "Anotado, neumáticos de lluvia en la próxima parada."
   },
   {
    "fr": "C'est noté, slicks au prochain arrêt.",
    "en": "Copy, slicks at the next stop.",
-   "ou": "questions.py:2095",
+   "ou": "questions.py:2138",
    "texte": "Anotado, slicks en la próxima parada."
   },
   {
    "fr": "les quatre pneus",
    "en": "all four tyres",
-   "ou": "questions.py:2110",
+   "ou": "questions.py:2153",
    "texte": "los cuatro neumáticos"
   },
   {
    "fr": "les deux pneus avant",
    "en": "the two fronts",
-   "ou": "questions.py:2111",
+   "ou": "questions.py:2154",
    "texte": "los dos delanteros"
   },
   {
    "fr": "les deux pneus arrière",
    "en": "the two rears",
-   "ou": "questions.py:2112",
+   "ou": "questions.py:2155",
    "texte": "los dos traseros"
   },
   {
    "fr": "les deux pneus gauches",
    "en": "the two left tyres",
-   "ou": "questions.py:2113",
+   "ou": "questions.py:2156",
    "texte": "los dos neumáticos izquierdos"
   },
   {
    "fr": "les deux pneus droits",
    "en": "the two right tyres",
-   "ou": "questions.py:2114",
+   "ou": "questions.py:2157",
    "texte": "los dos neumáticos derechos"
   },
   {
    "fr": "le pneu {0}",
    "en": "the {0} tyre",
-   "ou": "questions.py:2119",
+   "ou": "questions.py:2162",
    "texte": "el neumático {0}"
   },
   {
    "fr": "les pneus ",
    "en": "the ",
-   "ou": "questions.py:2121",
+   "ou": "questions.py:2164",
    "texte": "los neumáticos "
   },
   {
    "fr": "C'est noté, on garde les pneus au prochain arrêt.",
    "en": "Copy, we keep the tyres at the next stop.",
-   "ou": "questions.py:2187",
+   "ou": "questions.py:2230",
    "texte": "Recibido, mantenemos los neumáticos en la próxima parada."
   },
   {
    "fr": "C'est noté, on change {0} au prochain arrêt.",
    "en": "Copy, we change {0} at the next stop.",
-   "ou": "questions.py:2190",
+   "ou": "questions.py:2233",
    "texte": "Recibido, cambiamos {0} en la próxima parada."
   },
   {
    "fr": "un",
    "en": "premier",
-   "ou": "questions.py:2222",
+   "ou": "questions.py:2265",
    "texte": "un"
   },
   {
    "fr": "P{0} est {1} devant toi.",
    "en": "P{0} is {1} ahead of you.",
-   "ou": "questions.py:2249",
+   "ou": "questions.py:2292",
    "texte": "P{0} está a {1} por delante."
   },
   {
    "fr": "P{0} est {1} derrière toi.",
    "en": "P{0} is {1} behind you.",
-   "ou": "questions.py:2251",
+   "ou": "questions.py:2294",
    "texte": "P{0} está a {1} por detrás."
   },
   {
    "fr": "Dans ce jeu, je ne vois que la voiture juste devant et juste derrière toi, pas P{0}.",
    "en": "In this game I can only see the car just ahead and just behind you, not P{0}.",
-   "ou": "questions.py:2252",
+   "ou": "questions.py:2295",
    "texte": "En este juego solo veo el coche justo delante y justo detrás de ti, no P{0}."
   },
   {
    "fr": "P{0}, c'est toi !",
    "en": "P{0}, that's you!",
-   "ou": "questions.py:2257",
+   "ou": "questions.py:2300",
    "texte": "¡P{0}, eres tú!"
   },
   {
    "fr": "Je ne vois pas de P{0} dans ta catégorie.",
    "en": "I can't see a P{0} in your class.",
-   "ou": "questions.py:2261",
-   "texte": "No veo ningún P{0} en tu clase."
-  },
-  {
-   "fr": "{0} est aux stands.",
-   "en": "{0} is in the pits.",
-   "ou": "questions.py:2267",
-   "texte": "{0} está en boxes."
-  },
-  {
-   "fr": "{0} est {1} {2} toi.",
-   "en": "{0} is {1} {2} you.",
-   "ou": "questions.py:2279",
-   "texte": "{0} está a {1} {2}."
-  },
-  {
-   "fr": "Je n'ai pas encore l'écart avec {0}, il me faut un tour complet.",
-   "en": "I don't have the gap to {0} yet, I need a full lap.",
-   "ou": "questions.py:2286",
-   "texte": "Aún no tengo la diferencia con {0}, necesito una vuelta completa."
-  },
-  {
-   "fr": "{0} n'est pas dans le même tour que toi.",
-   "en": "{0} isn't on the same lap as you.",
-   "ou": "questions.py:2292",
-   "texte": "{0} no está en la misma vuelta que tú."
-  },
-  {
-   "fr": "Vous tournez dans le même rythme.",
-   "en": "You're lapping at the same pace.",
-   "ou": "questions.py:2299",
-   "texte": "Vais al mismo ritmo."
-  },
-  {
-   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
-   "en": "He was {0} s quicker than you last lap.",
    "ou": "questions.py:2304",
-   "texte": "Fue {0} s más rápido que tú en la última vuelta."
+   "texte": "No veo ningún P{0} en tu clase."
   },
   {
    "fr": "Tu as déjà assez d'essence pour finir, pas besoin de t'arrêter.",
@@ -6220,82 +6226,40 @@
    "texte": "Ya tienes gasolina suficiente para terminar, no hace falta parar."
   },
   {
-   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
-   "en": "He was {0} s slower than you last lap.",
-   "ou": "questions.py:2311",
-   "texte": "Fue {0} s más lento que tú en la última vuelta."
+   "fr": "{0} est aux stands.",
+   "en": "{0} is in the pits.",
+   "ou": "questions.py:2310",
+   "texte": "{0} está en boxes."
   },
   {
-   "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
-   "en": "He's quickest against you in sector {0}, {1} s.",
-   "ou": "questions.py:2323",
-   "texte": "Donde más te saca es en el sector {0}, {1} s."
+   "fr": "{0} est {1} {2} toi.",
+   "en": "{0} is {1} {2} you.",
+   "ou": "questions.py:2322",
+   "texte": "{0} está a {1} {2}."
   },
   {
-   "fr": "Tu es plus rapide que lui dans les trois secteurs.",
-   "en": "You're quicker than him in all three sectors.",
+   "fr": "Je n'ai pas encore l'écart avec {0}, il me faut un tour complet.",
+   "en": "I don't have the gap to {0} yet, I need a full lap.",
    "ou": "questions.py:2329",
-   "texte": "Eres más rápido que él en los tres sectores."
+   "texte": "Aún no tengo la diferencia con {0}, necesito una vuelta completa."
   },
   {
-   "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
-   "en": "comment sont mes pneus",
-   "ou": "questions.py:2336",
-   "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
+   "fr": "{0} n'est pas dans le même tour que toi.",
+   "en": "{0} isn't on the same lap as you.",
+   "ou": "questions.py:2335",
+   "texte": "{0} no está en la misma vuelta que tú."
   },
   {
-   "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
-   "en": "etat des pneus",
-   "ou": "questions.py:2337",
-   "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
+   "fr": "Vous tournez dans le même rythme.",
+   "en": "You're lapping at the same pace.",
+   "ou": "questions.py:2342",
+   "texte": "Vais al mismo ritmo."
   },
   {
-   "fr": "\\bon (ne )?repart pas\\b",
-   "en": "on ne repare pas",
-   "ou": "questions.py:2338",
-   "texte": "\\bon (ne )?repart pas\\b"
-  },
-  {
-   "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
-   "en": "arret au stand",
-   "ou": "questions.py:2339",
-   "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
-  },
-  {
-   "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
-   "en": "assez d essence",
-   "ou": "questions.py:2340",
-   "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
-  },
-  {
-   "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
-   "en": "\\1 p1",
-   "ou": "questions.py:2341",
-   "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
-  },
-  {
-   "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
-   "en": "prepare\\2 \\3\\4",
-   "ou": "questions.py:2343",
-   "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
-  },
-  {
-   "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
-   "en": "prepare l arret au stand",
+   "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
+   "en": "He was {0} s quicker than you last lap.",
    "ou": "questions.py:2347",
-   "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
-  },
-  {
-   "fr": "^mes temps$",
-   "en": "mes temps au tour",
-   "ou": "questions.py:2348",
-   "texte": "^mes temps$"
-  },
-  {
-   "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
-   "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:2349",
-   "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
+   "texte": "Fue {0} s más rápido que tú en la última vuelta."
   },
   {
    "fr": " et tu finis sans autre arrêt.",
@@ -6304,16 +6268,16 @@
    "texte": " y terminas sin otra parada."
   },
   {
-   "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
-   "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:2351",
-   "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
+   "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
+   "en": "He was {0} s slower than you last lap.",
+   "ou": "questions.py:2354",
+   "texte": "Fue {0} s más lento que tú en la última vuelta."
   },
   {
-   "fr": "\\bpenalite d ete\\b",
-   "en": "penalite",
-   "ou": "questions.py:2355",
-   "texte": "\\bpenalite d ete\\b"
+   "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
+   "en": "He's quickest against you in sector {0}, {1} s.",
+   "ou": "questions.py:2366",
+   "texte": "Donde más te saca es en el sector {0}, {1} s."
   },
   {
    "fr": " et il faudra encore {0} arrêt{1}.",
@@ -6322,148 +6286,226 @@
    "texte": " y necesitarás {0} {1?paradas:parada} más."
   },
   {
+   "fr": "Tu es plus rapide que lui dans les trois secteurs.",
+   "en": "You're quicker than him in all three sectors.",
+   "ou": "questions.py:2372",
+   "texte": "Eres más rápido que él en los tres sectores."
+  },
+  {
+   "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
+   "en": "comment sont mes pneus",
+   "ou": "questions.py:2379",
+   "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
+  },
+  {
+   "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
+   "en": "etat des pneus",
+   "ou": "questions.py:2380",
+   "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
+  },
+  {
+   "fr": "\\bon (ne )?repart pas\\b",
+   "en": "on ne repare pas",
+   "ou": "questions.py:2381",
+   "texte": "\\bon (ne )?repart pas\\b"
+  },
+  {
+   "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
+   "en": "arret au stand",
+   "ou": "questions.py:2382",
+   "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
+  },
+  {
+   "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
+   "en": "assez d essence",
+   "ou": "questions.py:2383",
+   "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
+  },
+  {
+   "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
+   "en": "\\1 p1",
+   "ou": "questions.py:2384",
+   "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
+  },
+  {
+   "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
+   "en": "prepare\\2 \\3\\4",
+   "ou": "questions.py:2386",
+   "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
+  },
+  {
+   "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
+   "en": "prepare l arret au stand",
+   "ou": "questions.py:2390",
+   "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
+  },
+  {
+   "fr": "^mes temps$",
+   "en": "mes temps au tour",
+   "ou": "questions.py:2391",
+   "texte": "^mes temps$"
+  },
+  {
+   "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
+   "en": "est ce que j ai assez d essence pour finir",
+   "ou": "questions.py:2392",
+   "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
+  },
+  {
+   "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
+   "en": "est ce que j ai assez d essence pour finir",
+   "ou": "questions.py:2394",
+   "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
+  },
+  {
+   "fr": "\\bpenalite d ete\\b",
+   "en": "penalite",
+   "ou": "questions.py:2398",
+   "texte": "\\bpenalite d ete\\b"
+  },
+  {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:2382",
+   "ou": "questions.py:2425",
    "texte": "comment sont mes pneus"
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:2383",
+   "ou": "questions.py:2426",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:2384",
+   "ou": "questions.py:2427",
    "texte": "usure des pneus"
   },
   {
    "fr": "temperature des pneus",
    "en": "tyres",
-   "ou": "questions.py:2385",
+   "ou": "questions.py:2428",
    "texte": "temperature des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2386",
+   "ou": "questions.py:2429",
    "texte": "combien d essence"
-  },
-  {
-   "fr": "il me reste combien d essence",
-   "en": "fuel",
-   "ou": "questions.py:2387",
-   "texte": "il me reste combien d essence"
-  },
-  {
-   "fr": "assez d essence pour finir",
-   "en": "to_finish",
-   "ou": "questions.py:2388",
-   "texte": "assez d essence pour finir"
-  },
-  {
-   "fr": "quand est ce que je rentre au stand",
-   "en": "pit",
-   "ou": "questions.py:2389",
-   "texte": "quand est ce que je rentre au stand"
-  },
-  {
-   "fr": "a quel tour je m arrete",
-   "en": "pit",
-   "ou": "questions.py:2390",
-   "texte": "a quel tour je m arrete"
-  },
-  {
-   "fr": "prepare l arret au stand",
-   "en": "pit",
-   "ou": "questions.py:2391",
-   "texte": "prepare l arret au stand"
-  },
-  {
-   "fr": "les ecarts",
-   "en": "gaps",
-   "ou": "questions.py:2392",
-   "texte": "les ecarts"
-  },
-  {
-   "fr": "ecart devant",
-   "en": "gaps",
-   "ou": "questions.py:2393",
-   "texte": "ecart devant"
-  },
-  {
-   "fr": "ecart derriere",
-   "en": "gaps",
-   "ou": "questions.py:2394",
-   "texte": "ecart derriere"
-  },
-  {
-   "fr": "ma position",
-   "en": "position",
-   "ou": "questions.py:2395",
-   "texte": "ma position"
-  },
-  {
-   "fr": "je suis combien",
-   "en": "position",
-   "ou": "questions.py:2396",
-   "texte": "je suis combien"
-  },
-  {
-   "fr": "est ce que j ai des degats",
-   "en": "repairs",
-   "ou": "questions.py:2397",
-   "texte": "est ce que j ai des degats"
-  },
-  {
-   "fr": "les degats",
-   "en": "repairs",
-   "ou": "questions.py:2398",
-   "texte": "les degats"
-  },
-  {
-   "fr": "la meteo",
-   "en": "weather",
-   "ou": "questions.py:2399",
-   "texte": "la meteo"
-  },
-  {
-   "fr": "il va pleuvoir",
-   "en": "weather",
-   "ou": "questions.py:2400",
-   "texte": "il va pleuvoir"
-  },
-  {
-   "fr": "mes temps au tour",
-   "en": "laptimes",
-   "ou": "questions.py:2401",
-   "texte": "mes temps au tour"
-  },
-  {
-   "fr": "mon meilleur tour",
-   "en": "record",
-   "ou": "questions.py:2402",
-   "texte": "mon meilleur tour"
-  },
-  {
-   "fr": "dans quel secteur je perds du temps",
-   "en": "sectors",
-   "ou": "questions.py:2403",
-   "texte": "dans quel secteur je perds du temps"
-  },
-  {
-   "fr": "mes freins",
-   "en": "brakes",
-   "ou": "questions.py:2404",
-   "texte": "mes freins"
   },
   {
    "fr": "Si tu rentres maintenant, on met {0} litres",
    "en": "If you pit now, we put in {0} litres",
    "ou": "questions.py:243",
    "texte": "Si entras ahora, ponemos {0} litros"
+  },
+  {
+   "fr": "il me reste combien d essence",
+   "en": "fuel",
+   "ou": "questions.py:2430",
+   "texte": "il me reste combien d essence"
+  },
+  {
+   "fr": "assez d essence pour finir",
+   "en": "to_finish",
+   "ou": "questions.py:2431",
+   "texte": "assez d essence pour finir"
+  },
+  {
+   "fr": "quand est ce que je rentre au stand",
+   "en": "pit",
+   "ou": "questions.py:2432",
+   "texte": "quand est ce que je rentre au stand"
+  },
+  {
+   "fr": "a quel tour je m arrete",
+   "en": "pit",
+   "ou": "questions.py:2433",
+   "texte": "a quel tour je m arrete"
+  },
+  {
+   "fr": "prepare l arret au stand",
+   "en": "pit",
+   "ou": "questions.py:2434",
+   "texte": "prepare l arret au stand"
+  },
+  {
+   "fr": "les ecarts",
+   "en": "gaps",
+   "ou": "questions.py:2435",
+   "texte": "les ecarts"
+  },
+  {
+   "fr": "ecart devant",
+   "en": "gaps",
+   "ou": "questions.py:2436",
+   "texte": "ecart devant"
+  },
+  {
+   "fr": "ecart derriere",
+   "en": "gaps",
+   "ou": "questions.py:2437",
+   "texte": "ecart derriere"
+  },
+  {
+   "fr": "ma position",
+   "en": "position",
+   "ou": "questions.py:2438",
+   "texte": "ma position"
+  },
+  {
+   "fr": "je suis combien",
+   "en": "position",
+   "ou": "questions.py:2439",
+   "texte": "je suis combien"
+  },
+  {
+   "fr": "est ce que j ai des degats",
+   "en": "repairs",
+   "ou": "questions.py:2440",
+   "texte": "est ce que j ai des degats"
+  },
+  {
+   "fr": "les degats",
+   "en": "repairs",
+   "ou": "questions.py:2441",
+   "texte": "les degats"
+  },
+  {
+   "fr": "la meteo",
+   "en": "weather",
+   "ou": "questions.py:2442",
+   "texte": "la meteo"
+  },
+  {
+   "fr": "il va pleuvoir",
+   "en": "weather",
+   "ou": "questions.py:2443",
+   "texte": "il va pleuvoir"
+  },
+  {
+   "fr": "mes temps au tour",
+   "en": "laptimes",
+   "ou": "questions.py:2444",
+   "texte": "mes temps au tour"
+  },
+  {
+   "fr": "mon meilleur tour",
+   "en": "record",
+   "ou": "questions.py:2445",
+   "texte": "mon meilleur tour"
+  },
+  {
+   "fr": "dans quel secteur je perds du temps",
+   "en": "sectors",
+   "ou": "questions.py:2446",
+   "texte": "dans quel secteur je perds du temps"
+  },
+  {
+   "fr": "mes freins",
+   "en": "brakes",
+   "ou": "questions.py:2447",
+   "texte": "mes freins"
   },
   {
    "fr": " Je règle le menu à l'entrée des stands.",
@@ -6474,38 +6516,8 @@
   {
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
-   "ou": "questions.py:2488",
+   "ou": "questions.py:2531",
    "texte": "Entendido, ratio de combustible a {0} en la próxima parada."
-  },
-  {
-   "fr": "Je n'ai rien entendu, répète.",
-   "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:2502",
-   "texte": "No he oído nada, repite."
-  },
-  {
-   "fr": "au bout",
-   "en": "at its limit",
-   "ou": "questions.py:2517",
-   "texte": "al límite"
-  },
-  {
-   "fr": "au minimum",
-   "en": "at minimum",
-   "ou": "questions.py:2517",
-   "texte": "al mínimo"
-  },
-  {
-   "fr": "au maximum",
-   "en": "at maximum",
-   "ou": "questions.py:2517",
-   "texte": "al máximo"
-  },
-  {
-   "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
-   "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:2518",
-   "texte": "Anotado, {0} ya está {1}. No te lo vuelvo a proponer con este coche."
   },
   {
    "fr": "On n'est pas en course, pas de stratégie d'arrêt pour l'instant.",
@@ -6514,40 +6526,58 @@
    "texte": "No estamos en carrera, de momento no hay estrategia de boxes."
   },
   {
-   "fr": "C'est noté, ",
-   "en": "Copy, ",
-   "ou": "questions.py:2569",
-   "texte": "Recibido, "
+   "fr": "Je n'ai rien entendu, répète.",
+   "en": "I didn't hear anything, say again.",
+   "ou": "questions.py:2545",
+   "texte": "No he oído nada, repite."
   },
   {
-   "fr": "Et ",
-   "en": "And ",
-   "ou": "questions.py:2569",
-   "texte": "Y "
+   "fr": "au bout",
+   "en": "at its limit",
+   "ou": "questions.py:2560",
+   "texte": "al límite"
   },
   {
-   "fr": " au prochain arrêt",
-   "en": " at the next stop",
-   "ou": "questions.py:2571",
-   "texte": " en la próxima parada"
+   "fr": "au minimum",
+   "en": "at minimum",
+   "ou": "questions.py:2560",
+   "texte": "al mínimo"
   },
   {
-   "fr": "Je n'ai pas encore de données, monte dans la voiture.",
-   "en": "No data yet, get in the car.",
-   "ou": "questions.py:2600",
-   "texte": "Aún no hay datos, súbete al coche."
+   "fr": "au maximum",
+   "en": "at maximum",
+   "ou": "questions.py:2560",
+   "texte": "al máximo"
   },
   {
-   "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
-   "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:2603",
-   "texte": "Te oigo, pero no te he entendido. Cuando estés en pista, pregúntame por el combustible, los neumáticos, la parada, las diferencias, la posición o la meteo."
+   "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
+   "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
+   "ou": "questions.py:2561",
+   "texte": "Anotado, {0} ya está {1}. No te lo vuelvo a proponer con este coche."
   },
   {
    "fr": "Pas besoin de rentrer, tu as de quoi finir.",
    "en": "No need to pit, you can make the finish.",
    "ou": "questions.py:261",
    "texte": "No hace falta parar, llegas al final."
+  },
+  {
+   "fr": "C'est noté, ",
+   "en": "Copy, ",
+   "ou": "questions.py:2612",
+   "texte": "Recibido, "
+  },
+  {
+   "fr": "Et ",
+   "en": "And ",
+   "ou": "questions.py:2612",
+   "texte": "Y "
+  },
+  {
+   "fr": " au prochain arrêt",
+   "en": " at the next stop",
+   "ou": "questions.py:2614",
+   "texte": " en la próxima parada"
   },
   {
    "fr": "Aucun arrêt prévu, on va au bout comme ça.",
@@ -6562,94 +6592,106 @@
    "texte": "No hay más paradas, tienes todo lo que necesitas."
   },
   {
-   "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
-   "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:2660",
-   "texte": "No he entendido tu pregunta. Hazla en una frase corta."
+   "fr": "Je n'ai pas encore de données, monte dans la voiture.",
+   "en": "No data yet, get in the car.",
+   "ou": "questions.py:2643",
+   "texte": "Aún no hay datos, súbete al coche."
   },
   {
-   "fr": "Les pneus ?",
-   "en": "Tyres?",
-   "ou": "questions.py:2667",
-   "texte": "¿Los neumáticos?"
-  },
-  {
-   "fr": "L'essence ?",
-   "en": "Fuel?",
-   "ou": "questions.py:2668",
-   "texte": "¿La gasolina?"
-  },
-  {
-   "fr": "L'essence pour finir ?",
-   "en": "Fuel to the end?",
-   "ou": "questions.py:2669",
-   "texte": "¿La gasolina para acabar?"
-  },
-  {
-   "fr": "L'arrêt au stand ?",
-   "en": "The pit stop?",
-   "ou": "questions.py:2670",
-   "texte": "¿La parada en boxes?"
-  },
-  {
-   "fr": "Les écarts ?",
-   "en": "The gaps?",
-   "ou": "questions.py:2671",
-   "texte": "¿Las diferencias?"
-  },
-  {
-   "fr": "Ta position ?",
-   "en": "Your position?",
-   "ou": "questions.py:2672",
-   "texte": "¿Tu posición?"
-  },
-  {
-   "fr": "Les dégâts ?",
-   "en": "Damage?",
-   "ou": "questions.py:2673",
-   "texte": "¿Los daños?"
-  },
-  {
-   "fr": "Tes temps ?",
-   "en": "Your lap times?",
-   "ou": "questions.py:2675",
-   "texte": "¿Tus tiempos?"
-  },
-  {
-   "fr": "Ton record ?",
-   "en": "Your best lap?",
-   "ou": "questions.py:2676",
-   "texte": "¿Tu récord?"
-  },
-  {
-   "fr": "Les secteurs ?",
-   "en": "Sectors?",
-   "ou": "questions.py:2677",
-   "texte": "¿Los sectores?"
-  },
-  {
-   "fr": "Les freins ?",
-   "en": "Brakes?",
-   "ou": "questions.py:2678",
-   "texte": "¿Los frenos?"
-  },
-  {
-   "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
-   "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:2681",
-   "texte": "No estoy seguro de haberte entendido. {0} Repíteme."
-  },
-  {
-   "fr": "Pas compris, répète ?",
-   "en": "Didn't get that, say again?",
-   "ou": "questions.py:2683",
-   "texte": "No te he entendido, ¿repites?"
+   "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
+   "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
+   "ou": "questions.py:2646",
+   "texte": "Te oigo, pero no te he entendido. Cuando estés en pista, pregúntame por el combustible, los neumáticos, la parada, las diferencias, la posición o la meteo."
   },
   {
    "fr": "Box ce tour.",
    "en": "Box this lap.",
    "ou": "questions.py:269",
    "texte": "Box en esta vuelta."
+  },
+  {
+   "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
+   "en": "I didn't get your question. Ask me in one short sentence.",
+   "ou": "questions.py:2703",
+   "texte": "No he entendido tu pregunta. Hazla en una frase corta."
+  },
+  {
+   "fr": "Les pneus ?",
+   "en": "Tyres?",
+   "ou": "questions.py:2710",
+   "texte": "¿Los neumáticos?"
+  },
+  {
+   "fr": "L'essence ?",
+   "en": "Fuel?",
+   "ou": "questions.py:2711",
+   "texte": "¿La gasolina?"
+  },
+  {
+   "fr": "L'essence pour finir ?",
+   "en": "Fuel to the end?",
+   "ou": "questions.py:2712",
+   "texte": "¿La gasolina para acabar?"
+  },
+  {
+   "fr": "L'arrêt au stand ?",
+   "en": "The pit stop?",
+   "ou": "questions.py:2713",
+   "texte": "¿La parada en boxes?"
+  },
+  {
+   "fr": "Les écarts ?",
+   "en": "The gaps?",
+   "ou": "questions.py:2714",
+   "texte": "¿Las diferencias?"
+  },
+  {
+   "fr": "Ta position ?",
+   "en": "Your position?",
+   "ou": "questions.py:2715",
+   "texte": "¿Tu posición?"
+  },
+  {
+   "fr": "Les dégâts ?",
+   "en": "Damage?",
+   "ou": "questions.py:2716",
+   "texte": "¿Los daños?"
+  },
+  {
+   "fr": "Tes temps ?",
+   "en": "Your lap times?",
+   "ou": "questions.py:2718",
+   "texte": "¿Tus tiempos?"
+  },
+  {
+   "fr": "Ton record ?",
+   "en": "Your best lap?",
+   "ou": "questions.py:2719",
+   "texte": "¿Tu récord?"
+  },
+  {
+   "fr": "Les secteurs ?",
+   "en": "Sectors?",
+   "ou": "questions.py:2720",
+   "texte": "¿Los sectores?"
+  },
+  {
+   "fr": "Les freins ?",
+   "en": "Brakes?",
+   "ou": "questions.py:2721",
+   "texte": "¿Los frenos?"
+  },
+  {
+   "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
+   "en": "Not sure I got that. {0} Say again.",
+   "ou": "questions.py:2724",
+   "texte": "No estoy seguro de haberte entendido. {0} Repíteme."
+  },
+  {
+   "fr": "Pas compris, répète ?",
+   "en": "Didn't get that, say again?",
+   "ou": "questions.py:2726",
+   "texte": "No te he entendido, ¿repites?"
   },
   {
    "fr": "Tu rentres à la fin du tour {0}, dans {1} tours.",
@@ -7270,52 +7312,58 @@
    "texte": "Sin reparación, el juego estima la parada en {0} segundos."
   },
   {
+   "fr": "Un arrêt te coûte environ {0} secondes en tout, dont {1} à l'arrêt avec le menu actuel.",
+   "en": "A stop costs you about {0} seconds in total, {1} of them stationary with the current menu.",
+   "ou": "questions.py:862",
+   "texte": "Una parada te cuesta unos {0} segundos en total, {1} de ellos parado con el menú actual."
+  },
+  {
+   "fr": "Un arrêt te coûte environ {0} secondes en tout.",
+   "en": "A stop costs you about {0} seconds in total.",
+   "ou": "questions.py:867",
+   "texte": "Una parada te cuesta unos {0} segundos en total."
+  },
+  {
+   "fr": "Le jeu estime l'arrêt à {0} secondes avec le menu actuel, plus le passage dans la voie des stands.",
+   "en": "The game estimates the stop at {0} seconds with the current menu, plus the pit lane.",
+   "ou": "questions.py:869",
+   "texte": "El juego estima la parada en {0} segundos con el menú actual, más el pit lane."
+  },
+  {
    "fr": " Si tu économises {0} litre par tour, on évite l'arrêt.",
    "en": " Save {0} litres a lap and we skip the stop.",
    "ou": "questions.py:87",
    "texte": " Ahorra {0} litros por vuelta y nos saltamos la parada."
   },
   {
+   "fr": "Je ne connais pas encore le temps perdu au stand ici : je l'apprends sur les premiers arrêts.",
+   "en": "I don't know the pit loss here yet: I learn it from the first stops.",
+   "ou": "questions.py:873",
+   "texte": "Todavía no sé cuánto se pierde en boxes aquí: lo aprendo en las primeras paradas."
+  },
+  {
    "fr": "Je ne peux pas régler le menu des stands dans ce jeu, fais-le dans le jeu. ",
    "en": "I can't set the pit menu in this game, do it in the game. ",
-   "ou": "questions.py:892",
+   "ou": "questions.py:930",
    "texte": "No puedo ajustar el menú de boxes en este juego, hazlo en el juego. "
   },
   {
    "fr": "Je ne peux pas régler le stand pour l'instant.",
    "en": "I can't set the pit menu right now.",
-   "ou": "questions.py:898",
+   "ou": "questions.py:936",
    "texte": "Ahora mismo no puedo ajustar el menú de boxes."
   },
   {
    "fr": "Je règle le menu des stands.",
    "en": "Setting up the pit menu.",
-   "ou": "questions.py:900",
+   "ou": "questions.py:938",
    "texte": "Ajusto el menú de boxes."
   },
   {
    "fr": "Je n'ai pas encore assez de tours pour te conseiller un réglage : fais-en au moins trois, puis redemande-moi.",
    "en": "I don't have enough laps yet to suggest a setup change: do at least three, then ask me again.",
-   "ou": "questions.py:929",
+   "ou": "questions.py:967",
    "texte": "Todavía no tengo suficientes vueltas para aconsejarte un cambio de setup: haz al menos tres y vuelve a preguntarme."
-  },
-  {
-   "fr": "Analyse du comportement indisponible.",
-   "en": "Handling analysis unavailable.",
-   "ou": "questions.py:938",
-   "texte": "Análisis del comportamiento no disponible."
-  },
-  {
-   "fr": "Pas de chronos enregistrés.",
-   "en": "No lap times recorded.",
-   "ou": "questions.py:952",
-   "texte": "No hay tiempos por vuelta grabados."
-  },
-  {
-   "fr": "Fais quelques tours propres, je te dirai ensuite où tu peux gagner du temps.",
-   "en": "Do a few clean laps, then I'll tell you where you can gain time.",
-   "ou": "questions.py:964",
-   "texte": "Haz unas vueltas limpias y luego te digo dónde puedes ganar tiempo."
   },
   {
    "fr": "Je calcule encore, donne-moi un ou deux tours propres.",
@@ -7324,40 +7372,16 @@
    "texte": "Sigo calculando, dame una o dos vueltas limpias."
   },
   {
-   "fr": "Pas de tour de référence.",
-   "en": "No reference lap.",
-   "ou": "questions.py:971",
-   "texte": "No hay vuelta de referencia."
+   "fr": "Analyse du comportement indisponible.",
+   "en": "Handling analysis unavailable.",
+   "ou": "questions.py:976",
+   "texte": "Análisis del comportamiento no disponible."
   },
   {
-   "fr": "Il me faut un tour complet et valide pour comparer les secteurs.",
-   "en": "I need a full valid lap to compare sectors.",
-   "ou": "questions.py:978",
-   "texte": "Necesito una vuelta completa válida para comparar sectores."
-  },
-  {
-   "fr": "Pas de voiture à comparer autour de toi pour l'instant.",
-   "en": "No car to compare with around you yet.",
-   "ou": "questions.py:980",
-   "texte": "Aún no hay ningún coche cerca con el que comparar."
-  },
-  {
-   "fr": "Pas de comparaison possible avec la voiture devant pour l'instant.",
-   "en": "Can't compare with the car ahead yet.",
-   "ou": "questions.py:985",
-   "texte": "Aún no puedo comparar con el coche de delante."
-  },
-  {
-   "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
-   "en": "Can't compare with the car behind yet.",
+   "fr": "Pas de chronos enregistrés.",
+   "en": "No lap times recorded.",
    "ou": "questions.py:990",
-   "texte": "Aún no puedo comparar con el coche de detrás."
-  },
-  {
-   "fr": "Aucune pénalité en cours.",
-   "en": "No penalty pending.",
-   "ou": "questions.py:995",
-   "texte": "Ninguna sanción pendiente."
+   "texte": "No hay tiempos por vuelta grabados."
   },
   {
    "fr": "vosk-model-small-fr-0.22",

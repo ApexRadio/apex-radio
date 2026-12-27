@@ -2052,99 +2052,55 @@
   {
    "fr": "/tel",
    "en": "/phone",
-<<<<<<< HEAD
-   "ou": "app.py:1107",
-=======
-   "ou": "app.py:1105",
->>>>>>> nouveautes
+   "ou": "app.py:1111",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-<<<<<<< HEAD
-   "ou": "app.py:1126",
-=======
-   "ou": "app.py:1124",
->>>>>>> nouveautes
+   "ou": "app.py:1130",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-<<<<<<< HEAD
-   "ou": "app.py:1130",
-=======
-   "ou": "app.py:1128",
->>>>>>> nouveautes
+   "ou": "app.py:1134",
    "texte": "Todavía nada que repetir."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-<<<<<<< HEAD
-   "ou": "app.py:1138",
+   "ou": "app.py:1142",
    "texte": "Radio en español."
   },
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1236",
-=======
-   "ou": "app.py:1136",
-   "texte": "Radio en español."
-  },
-  {
-   "fr": "/api/laps/export",
-   "en": "/api/laps/import",
-   "ou": "app.py:1164",
-   "texte": "/api/laps/export"
-  },
-  {
-   "fr": "Radio check, voilà le son.",
-   "en": "Radio check, this is the sound.",
-   "ou": "app.py:1232",
->>>>>>> nouveautes
+   "ou": "app.py:1240",
    "texte": "Prueba de radio, así suena."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-<<<<<<< HEAD
-   "ou": "app.py:1243",
-=======
-   "ou": "app.py:1239",
->>>>>>> nouveautes
+   "ou": "app.py:1247",
    "texte": "Prueba de radio, nivel de volumen."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-<<<<<<< HEAD
-   "ou": "app.py:1248",
-=======
-   "ou": "app.py:1244",
->>>>>>> nouveautes
+   "ou": "app.py:1252",
    "texte": "/api/lmu/key"
   },
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-<<<<<<< HEAD
-   "ou": "app.py:1409",
-=======
-   "ou": "app.py:1405",
->>>>>>> nouveautes
+   "ou": "app.py:1413",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-<<<<<<< HEAD
-   "ou": "app.py:1429",
-=======
-   "ou": "app.py:1425",
->>>>>>> nouveautes
+   "ou": "app.py:1433",
    "texte": "Recibido, {0}."
   },
   {
@@ -2156,11 +2112,7 @@
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-<<<<<<< HEAD
-   "ou": "app.py:1499",
-=======
-   "ou": "app.py:1492",
->>>>>>> nouveautes
+   "ou": "app.py:1503",
    "texte": "✅ Apex Radio está vinculado a este canal: los tiempos, setups y resúmenes que comparta el equipo llegarán aquí."
   },
   {
@@ -2172,31 +2124,19 @@
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-<<<<<<< HEAD
-   "ou": "app.py:1574",
-=======
-   "ou": "app.py:1567",
->>>>>>> nouveautes
+   "ou": "app.py:1578",
    "texte": "El taller de AC EVO no está listo."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-<<<<<<< HEAD
-   "ou": "app.py:1588",
-=======
-   "ou": "app.py:1581",
->>>>>>> nouveautes
+   "ou": "app.py:1592",
    "texte": "Este setup ya no existe."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-<<<<<<< HEAD
-   "ou": "app.py:1601",
-=======
-   "ou": "app.py:1594",
->>>>>>> nouveautes
+   "ou": "app.py:1605",
    "texte": "Guardado en {0}. Cárgalo en el garaje."
   },
   {
@@ -2206,15 +2146,6 @@
    "texte": "Modo silencio: solo avisos urgentes."
   },
   {
-<<<<<<< HEAD
-=======
-   "fr": "Setup remis en version {0}. Recharge-le au garage.",
-   "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1626",
-   "texte": "Setup restaurado a la versión {0}. Recárgalo en el garaje."
-  },
-  {
->>>>>>> nouveautes
    "fr": "Fin du silence, je te redonne toutes les infos.",
    "en": "Quiet mode off, back to full info.",
    "ou": "app.py:163",
@@ -2223,49 +2154,28 @@
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1633",
+   "ou": "app.py:1637",
    "texte": "Setup restaurado a la versión {0}. Recárgalo en el garaje."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-<<<<<<< HEAD
-   "ou": "app.py:1679",
-=======
-   "ou": "app.py:1672",
->>>>>>> nouveautes
+   "ou": "app.py:1683",
    "texte": "Guardado en {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-<<<<<<< HEAD
-   "ou": "app.py:1686",
-=======
-   "ou": "app.py:1679",
->>>>>>> nouveautes
+   "ou": "app.py:1690",
    "texte": "Setup {0} actualizado, versión {1}. Recárgalo en el garaje, rehago el análisis."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-<<<<<<< HEAD
-   "ou": "app.py:1714",
+   "ou": "app.py:1718",
    "texte": "Prueba de radio, ¿me oyes aquí?"
   },
   {
-=======
-   "ou": "app.py:1707",
-   "texte": "Prueba de radio, ¿me oyes aquí?"
-  },
-  {
-   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
-   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1727",
-   "texte": "Descargo la voz de {1}, {2} toma la radio en un minuto."
-  },
-  {
->>>>>>> nouveautes
    "fr": "Spotter activé.",
    "en": "Spotter on.",
    "ou": "app.py:173",
@@ -2280,27 +2190,19 @@
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1734",
+   "ou": "app.py:1738",
    "texte": "Descargo la voz de {1}, {2} toma la radio en un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-<<<<<<< HEAD
-   "ou": "app.py:1741",
-=======
-   "ou": "app.py:1734",
->>>>>>> nouveautes
+   "ou": "app.py:1745",
    "texte": "Prueba de radio. ¿Me recibes? Estamos listos para correr."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-<<<<<<< HEAD
-   "ou": "app.py:2129",
-=======
-   "ou": "app.py:2122",
->>>>>>> nouveautes
+   "ou": "app.py:2133",
    "texte": "Esta carpeta no contiene setups de LMU."
   },
   {

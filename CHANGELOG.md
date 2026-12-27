@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Tuto en anglais** : les étapes de l'arrêt aux stands se cochent aussi avec « set the pit menu », « pit stop » ou « change the wet tire » (le tuto restait bloqué).
+- 🇬🇧 **Tutorial in English**: the pit stop steps now also tick with "set the pit menu", "pit stop" or "change the wet tire" (the tutorial got stuck).
 - 🇫🇷 **AC EVO** : plus de « la piste se refroidit » après le drapeau à damier, en revenant au menu.
 - 🇬🇧 **AC EVO**: no more "the track is cooling down" after the chequered flag, back in the menu.
 - 🇫🇷 **Atelier setup AC EVO** : Apex ne propose plus de valeur au-delà des limites connues (ex. barre antiroulis arrière de la BMW M4 GT3 au minimum à 15 000) ; si une valeur n'a pas bougé au garage, un clic « pas pris » et Apex retient la limite pour cette voiture.

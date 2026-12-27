@@ -193,3 +193,46 @@ def test_garde_ce_moment(monkeypatch):
     i18n.set_lang("en")
     assert questions.answer("clip that", s, Plan()) == "Saved."
     i18n.set_lang("fr")
+
+
+def test_clip_pas_decale_d_un_moment(tmp_path, monkeypatch):
+    """27/12 (Laurent) : chaque clip du jeu portait le nom du moment d'avant (vieil événement resté en file)."""
+    import obsclips
+
+    old = tmp_path / "Replay 15-27-22.mkv"
+    new = tmp_path / "Replay 15-30-04.mkv"
+    old.write_bytes(b"x")
+    new.write_bytes(b"y")
+
+    class FakeObs:
+        def __init__(self):
+            self.events = [{"eventType": "ReplayBufferSaved", "eventData": {"savedReplayPath": str(old)}}]
+            self.queue = [
+                {"eventType": "ReplayBufferSaved", "eventData": {"savedReplayPath": str(old)}},
+                {"eventType": "ReplayBufferSaved", "eventData": {"savedReplayPath": str(new)}},
+            ]
+
+        def request(self, kind, data=None):
+            if kind == "GetReplayBufferStatus":
+                return True, {"outputActive": True}
+            if kind == "GetLastReplayBufferReplay":
+                return True, {"savedReplayPath": str(old)}
+            return kind == "SaveReplayBuffer", {}
+
+        def wait_event(self, kind, timeout):
+            for i, e in enumerate(self.events):
+                if e["eventType"] == kind:
+                    return self.events.pop(i)["eventData"]
+            if self.queue:
+                return self.queue.pop(0)["eventData"]
+            return None
+
+    c = obsclips.Clips()
+    c._last_game = str(old)
+    c.dir = tmp_path
+    monkeypatch.setattr(c, "_connect", lambda: FakeObs())
+    monkeypatch.setattr(c, "_cam_clips", lambda obs, name: None)
+    monkeypatch.setattr(c, "_note", lambda *a: None)
+    c._clip("record", {})
+    assert old.exists()  # l'ancien clip garde son nom
+    assert not new.exists() and any("15-30-04 - " in p.name for p in tmp_path.iterdir())

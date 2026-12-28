@@ -42,6 +42,25 @@ export const SCHEMA = [
     PRIMARY KEY (joueur, jeu, circuit, groupe)
   )`,
   `CREATE INDEX IF NOT EXISTS tours_classement ON tours(jeu, circuit, groupe, temps_ms)`,
+  // 28/12 (idée de Laurent) : aussi le meilleur tour de chaque joueur avec chaque voiture, pour filtrer le classement par
+  // voiture. « tours » garde le meilleur de la catégorie (toutes voitures confondues), comme avant
+  `CREATE TABLE IF NOT EXISTS tours_voitures (
+    joueur TEXT NOT NULL,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    groupe TEXT NOT NULL,
+    voiture TEXT NOT NULL,
+    classe TEXT,
+    temps_ms INTEGER NOT NULL,
+    secteurs TEXT,
+    quand INTEGER NOT NULL,
+    version TEXT,
+    PRIMARY KEY (joueur, jeu, circuit, groupe, voiture)
+  )`,
+  `CREATE INDEX IF NOT EXISTS tours_voitures_classement ON tours_voitures(jeu, circuit, groupe, voiture, temps_ms)`,
+  // les records d'avant le 28/12 : chacun avec sa voiture (rien à faire s'ils y sont déjà)
+  `INSERT OR IGNORE INTO tours_voitures (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version)
+    SELECT joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version FROM tours`,
   `CREATE TABLE IF NOT EXISTS setups (
     id TEXT PRIMARY KEY,
     joueur TEXT NOT NULL,

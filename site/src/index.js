@@ -523,7 +523,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
+    ["tours", "tours_voitures", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -687,20 +687,29 @@ async function envoyerTour(req, env) {
   const quand = Number.isInteger(d.quand) && d.quand > Date.UTC(2020, 0, 1) && d.quand < maintenant + JOUR ? d.quand : maintenant;
   const version = d.version == null ? null : texte(d.version, 20);
   const groupe = classe || voiture;
-  const existe = await env.DB.prepare("SELECT temps_ms FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?").bind(j.id, jeu, circuit, groupe).first();
+  // record avec cette voiture (28/12 : classement filtrable par voiture), puis meilleur de la catégorie
+  const existe = await env.DB.prepare("SELECT temps_ms FROM tours_voitures WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND voiture = ?")
+    .bind(j.id, jeu, circuit, groupe, voiture)
+    .first();
   if (!existe) {
-    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM tours WHERE joueur = ?").bind(j.id).first("n");
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM tours_voitures WHERE joueur = ?").bind(j.id).first("n");
     if (n >= MAX_TOURS_JOUEUR) return erreur(429, "limite", "Trop de chronos pour un seul joueur");
   } else if (existe.temps_ms <= t) {
     return json({ ok: true, ameliore: false, record: existe.temps_ms });
   }
-  await env.DB.prepare(
-    `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET voiture = excluded.voiture, classe = excluded.classe, temps_ms = excluded.temps_ms,
-     secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours.temps_ms`,
-  )
-    .bind(j.id, jeu, circuit, groupe, voiture, classe || null, t, secteurs, quand, version)
-    .run();
+  const valeurs = [j.id, jeu, circuit, groupe, voiture, classe || null, t, secteurs, quand, version];
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO tours_voitures (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe, voiture) DO UPDATE SET classe = excluded.classe, temps_ms = excluded.temps_ms,
+       secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours_voitures.temps_ms`,
+    ).bind(...valeurs),
+    env.DB.prepare(
+      `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET voiture = excluded.voiture, classe = excluded.classe, temps_ms = excluded.temps_ms,
+       secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours.temps_ms`,
+    ).bind(...valeurs),
+  ]);
   return json({ ok: true, ameliore: true, record: t });
 }
 
@@ -730,13 +739,26 @@ async function classement(req, env, url) {
   const j = await joueurSession(req, env);
   const admin = estAdmin(env, j);
   let lignes = [];
+  let voitures = [];
+  let voiture = null;
   if (groupe) {
+    // 28/12 : les voitures de la catégorie (nombre de pilotes), pour filtrer ; sans filtre, le meilleur de chacun toutes voitures
+    voitures = (
+      await env.DB.prepare(
+        "SELECT voiture, COUNT(*) AS n FROM tours_voitures WHERE jeu = ? AND circuit = ? AND groupe = ? GROUP BY voiture ORDER BY n DESC, voiture",
+      )
+        .bind(jeu, circuit, groupe)
+        .all()
+    ).results;
+    const vv = url.searchParams.get("voiture");
+    voiture = voitures.some((v) => v.voiture === vv) ? vv : null;
+    const table = voiture ? "tours_voitures" : "tours";
     const r = await env.DB.prepare(
-      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees FROM tours t
+      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees FROM ${table} t
        JOIN joueurs j ON j.id = t.joueur LEFT JOIN trophees tr ON tr.joueur = t.joueur
-       WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? ORDER BY t.temps_ms, t.quand LIMIT 100`,
+       WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? AND (? IS NULL OR t.voiture = ?) ORDER BY t.temps_ms, t.quand LIMIT 100`,
     )
-      .bind(jeu, circuit, groupe)
+      .bind(jeu, circuit, groupe, voiture, voiture)
       .all();
     lignes = r.results.map((x) => ({
       pseudo: x.pseudo,
@@ -749,7 +771,7 @@ async function classement(req, env, url) {
       ...(admin ? { joueur: x.joueur } : {}),
     }));
   }
-  return json({ ok: true, jeu, circuit, groupe: groupe || null, groupes, lignes });
+  return json({ ok: true, jeu, circuit, groupe: groupe || null, groupes, voitures, voiture, lignes });
 }
 
 /** Effacer un chrono : le sien, ou n'importe lequel pour un modérateur. */
@@ -760,10 +782,27 @@ async function effacerTour(req, env) {
   const d = await lireJson(req, 1024);
   if (!d) return erreur(400, "donnees", "Demande illisible");
   const qui = estAdmin(env, j) && typeof d.joueur === "string" ? d.joueur : j.id;
-  const r = await env.DB.prepare("DELETE FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?")
-    .bind(qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || ""))
-    .run();
-  return json({ ok: true, efface: r.meta.changes });
+  const cle = [qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || "")];
+  const ou = "joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?";
+  if (typeof d.voiture !== "string" || !d.voiture) {
+    // toute la catégorie, toutes voitures
+    const r = await env.DB.batch([
+      env.DB.prepare(`DELETE FROM tours_voitures WHERE ${ou}`).bind(...cle),
+      env.DB.prepare(`DELETE FROM tours WHERE ${ou}`).bind(...cle),
+    ]);
+    return json({ ok: true, efface: r[1].meta.changes || r[0].meta.changes });
+  }
+  // une seule voiture (28/12) : le meilleur de la catégorie est recalculé avec les autres voitures du joueur
+  const r = await env.DB.batch([
+    env.DB.prepare(`DELETE FROM tours_voitures WHERE ${ou} AND voiture = ?`).bind(...cle, d.voiture),
+    env.DB.prepare(`DELETE FROM tours WHERE ${ou}`).bind(...cle),
+    env.DB.prepare(
+      `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version)
+       SELECT joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version FROM tours_voitures
+       WHERE ${ou} ORDER BY temps_ms, quand LIMIT 1`,
+    ).bind(...cle),
+  ]);
+  return json({ ok: true, efface: r[0].meta.changes });
 }
 
 // ------------------------------------------------------------------ setups

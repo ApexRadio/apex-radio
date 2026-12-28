@@ -7,6 +7,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Moins de chutes d'images/s quand l'ingé parle** (voix Estelle, Paul et le pack) : la voix se calcule sur un seul cœur, étalé sur la phrase, et en priorité la plus basse de Windows, le jeu passe avant.
+- 🇬🇧 **Fewer FPS drops while the engineer talks** (Estelle, Paul and the voice pack): the voice is computed on a single core, spread over the sentence, at Windows' lowest priority, so the game comes first.
 - 🇫🇷 **Setup fixe** : nouvelle case dans l'atelier setup (sous la durée de course). Cochée, l'ingé ne propose plus aucun changement de réglages (en piste, en fin de séance, à la voix), seulement des conseils de pilotage et d'aides en course.
 - 🇬🇧 **Fixed setup**: new box in the setup workshop (under the race length). Ticked, the engineer no longer suggests setup changes (on track, after the session, by voice), only driving and in-car aid tips.
 - 🇫🇷 **Overlays en jeu** : plus de grand carré noir autour des blocs (carte, radar…) : on voit le jeu à travers. L'opacité n'atténue plus que ce qui est dessiné, et elle est à 100 % par défaut.

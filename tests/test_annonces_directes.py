@@ -48,3 +48,21 @@ def test_drapeaux_en_cache_sont_les_phrases_dites():
 
     src = inspect.getsource(strategy)
     assert all(t in src for t in voice.WARM_URGENT)
+
+
+def test_silence_du_debut_retire():
+    import io
+    import wave
+
+    import numpy as np
+
+    rate = 24000
+    x = np.zeros(int(1.3 * rate), dtype=np.int16)
+    x[int(0.27 * rate) : int(0.8 * rate)] = 8000  # 0,27 s de silence, puis la voix
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(rate), w.writeframes(x.tobytes())
+    with wave.open(io.BytesIO(voice.trim_wav(buf.getvalue()))) as w:
+        y = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    debut = np.nonzero(y)[0][0] / rate
+    assert debut <= 0.035 and len(y) / rate < 0.7

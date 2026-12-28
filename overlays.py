@@ -58,7 +58,7 @@ DEFAULT = {
     "radar_colors": "cls",
     "delta_ref": "session",  # delta au meilleur tour de la séance (« session ») ou au record (« record »), 23/12  # « cls » : couleur de la catégorie ; « danger » : gris, rose seulement les voitures collées
     "scale": 1.0,
-    "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
+    "alpha": 1.0,  # opacité de ce qui est dessiné (0,4 à 1) ; le fond, lui, est invisible (couleur clé, 28/12)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
     "track_only": True,
     "pos": {},
@@ -73,6 +73,19 @@ WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_NOACTIVATE = 0x08000000
 WS_EX_APPWINDOW = 0x00040000  # « fenêtre d'application » : la fait apparaître dans Alt+Tab et la barre des tâches
 LWA_ALPHA = 0x2
+LWA_COLORKEY = 0x1
+# 28/12 (un joueur) : « ce gros carré noir en fond bloque la vision périphérique ». Le fond de la fenêtre a une couleur
+# qui n'apparaît jamais dans les blocs, et Windows la rend invisible (couleur clé) : autour de la carte, du radar…
+# on voit le jeu. L'opacité ne sert plus qu'à atténuer ce qui est dessiné.
+KEY = "#010203"
+
+
+def key_colorref(hexcol: str = KEY) -> int:
+    """Couleur Windows (COLORREF = 0x00BBGGRR) de la couleur clé."""
+    r, g, b = (int(hexcol[i : i + 2], 16) for i in (1, 3, 5))
+    return r | (g << 8) | (b << 16)
+
+
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
@@ -638,7 +651,7 @@ class Overlays:
             focus=False,
             easy_drag=True,
             resizable=False,
-            background_color="#000000",
+            background_color=KEY,
             hidden=True,
         )
         self.wins[name] = {"win": win, "hwnd": None, "shown": False, "h": h}
@@ -674,7 +687,7 @@ class Overlays:
         ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
-        u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
+        u.SetLayeredWindowAttributes(h, key_colorref(), int(255 * self.cfg["alpha"]), LWA_ALPHA | LWA_COLORKEY)
         u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
         if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):
             # Windows ne retire une fenêtre déjà affichée d'Alt+Tab qu'après l'avoir cachée puis remontrée

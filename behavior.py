@@ -205,6 +205,9 @@ def _tip(k: str, w: str) -> str:
 VEHICLE = ""  # voiture en cours (pour les réglages que le pilote dit déjà au bout)
 LAST_PARAM = None  # dernier réglage conseillé à la radio (« je suis déjà au mini » s'y rapporte)
 CAN_TYRE = None  # branché par app.py : atelier.can_tyre(kind, roue) -> le réglage n'est-il pas déjà au bout ?
+# 28/12 (un joueur) : « avec un setup fixe, l'ingé propose quand même des modifications ». Coché dans l'atelier setup :
+# plus aucun conseil de garage (réglages, carrossage, pressions), seulement le pilotage et les aides en course
+FIXED = False
 AT_LIMIT = None  # branché par app.py : AT_LIMIT(voiture, réglage) -> vrai si le setup chargé est déjà au bout (AC EVO, 26/12)
 
 # conseil garage -> (réglage, bout qui l'empêche)
@@ -304,6 +307,8 @@ def feel_phase(t: str) -> str | None:
 
 
 def _garage(k: str, w) -> str:
+    if FIXED:
+        return ""
     fr = GARAGE_TIPS.get((k, w)) or GARAGE_TIPS.get((k, None)) or ""
     if not fr:
         return ""
@@ -789,6 +794,8 @@ class Behavior:
                         ),
                     )
                 else:
+                    if FIXED:
+                        continue  # setup fixe : rien à changer au garage
                     if self.repeats[(k, corners[0], w)] > 1:
                         continue  # problème de garage : dit une seule fois en piste
                     if time.monotonic() - self.garage_said < {"discret": 45, "normal": 20, "motivant": 10}[lvl] * 60:
@@ -881,7 +888,7 @@ class Behavior:
         # pneus : seulement si le constat change, ou un rappel tous les 10 tours
         key = tuple(self.tyre_tips[:2])
         said, when = self.tyre_said
-        if self.say and key and said is None and self.laps_seen - self.last_say >= 1:
+        if self.say and key and said is None and self.laps_seen - self.last_say >= 1 and not FIXED:
             self.tyre_said = (key, self.laps_seen)
             global LAST_PARAM
             k0, i0 = findings[0] if findings else (None, 0)
@@ -998,6 +1005,8 @@ class Behavior:
 
     def end_of_session(self) -> str | None:
         """Résumé des changements à faire au garage, dit une fois la session terminée."""
+        if FIXED:
+            return None  # setup fixe : pas de changements de garage à proposer
         with self.lock:
             notes = list(self.garage_notes.values())
             for i in self.issues:

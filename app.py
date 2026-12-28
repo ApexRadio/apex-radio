@@ -38,6 +38,7 @@ from i18n import L
 from questions import answer
 from laptimes import LapTimes
 from trackmap import TrackMap
+import behavior as _bh_mod
 from behavior import Behavior
 from setups import Workshop
 import acevo_setup
@@ -361,6 +362,8 @@ def loop(state: State, demo: bool) -> None:
 
     def setup_summary(sn) -> str | None:
         """Fin de session : on annonce exactement ce que l'atelier propose (pas des conseils qu'il ne peut pas appliquer)."""
+        if _bh_mod.FIXED:
+            return None  # 28/12 : setup fixe coché dans l'atelier, pas de propositions
         try:
             ws, tr = state.workshop, sn.track
             if not ws.state(tr).get("current"):
@@ -409,6 +412,11 @@ def loop(state: State, demo: bool) -> None:
         « je n'ai pas encore de données »). Même conseil qu'au drapeau à damier ; l'atelier s'ouvre comme à ce moment-là."""
         sn = state.snap
         lmu = sn is not None and getattr(sn, "game", "lmu") == "lmu"
+        if _bh_mod.FIXED:
+            return i18n.L(
+                "Tu roules en setup fixe : je ne propose pas de changement de réglages, seulement des conseils de pilotage.",
+                "You're on a fixed setup: I don't suggest setup changes, only driving tips.",
+            )
         msg = (setup_summary(sn) if lmu and sn.track else None) or state.beh.end_of_session()
         if msg and lmu:
             session_end["prompt"] += 1
@@ -420,6 +428,11 @@ def loop(state: State, demo: bool) -> None:
         """« Enregistre le setup » (28/12, demandé par un joueur) : comme le bouton Créer de l'atelier, avec tous les
         conseils proposés (cochés par défaut dans l'atelier). Écrit seulement le fichier APEX, jamais le setup du joueur."""
         ws, tr = state.workshop, state.track()
+        if _bh_mod.FIXED:
+            return i18n.L(
+                "Tu roules en setup fixe : je n'enregistre pas de setup. Décoche « Setup fixe » dans l'atelier si ce n'est plus le cas.",
+                "You're on a fixed setup: I don't save a setup. Untick \"Fixed setup\" in the workshop if that's no longer the case.",
+            )
         if not ws.state(tr).get("current"):
             return i18n.L(
                 "Dis-moi d'abord quel setup tu as chargé : atelier setup, étape 1. Ensuite je pourrai l'enregistrer.",
@@ -620,9 +633,8 @@ def loop(state: State, demo: bool) -> None:
         state.acevo_ws.car = state.radio.cfg.get("last_acevo_car", "")
         state.acevo_ws.track = state.radio.cfg.get("last_acevo_track", "")
     state.workshop.scan(force=True)
+    _bh_mod.FIXED = bool(state.radio.cfg.get("setup_fixe"))  # 28/12 : case « Setup fixe » de l'atelier
     try:
-        import behavior as _bh_mod
-
         _bh_mod.CAN_TYRE = lambda kind, i: state.workshop.can_tyre(kind, i)  # pas de conseil pneu impossible
 
         def _evo_at_limit(car: str, param: str) -> bool:
@@ -1061,6 +1073,7 @@ def make_handler(state: State):
                         **ws.propose(tr, beh.issues, beh.setup_findings(), beh.live_controls(tr), fuel, beh.brake_peaks, beh.engine_peaks),
                         "folders": ws.folders(),
                         "analysis_laps": beh.laps_seen,
+                        "fixed": _bh_mod.FIXED,
                         "fuel": fuel,
                         "parked": ws.parked(tr),
                         "variant_name": ws.variant_name(tr),
@@ -1238,7 +1251,13 @@ def make_handler(state: State):
             elif self.path == "/api/setup/race":
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
-                state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"), req.get("mode") or "Course")
+                if "fixed" in req:  # 28/12 : case « Setup fixe » de l'atelier
+                    _bh_mod.FIXED = bool(req["fixed"])
+                    state.radio.cfg["setup_fixe"] = _bh_mod.FIXED
+                    if not state.demo:
+                        save_config(state.radio.cfg)
+                else:
+                    state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"), req.get("mode") or "Course")
             elif self.path == "/api/pit/mode":
                 n = int(self.headers.get("Content-Length") or 0)
                 mode = json.loads(self.rfile.read(n) or b"{}").get("mode")

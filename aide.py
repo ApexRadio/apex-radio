@@ -61,6 +61,8 @@ def sections() -> list:
                 L("Change juste les deux avant", "Change just the two fronts"),
                 L("Mets les pneus pluie", "Put the wet tyres on"),
                 L("Mets 40 litres", "Put 40 litres"),
+                L("60 litres dans le réservoir", "60 litres in the tank"),
+                L("Retire 10 litres", "Remove 10 litres"),
                 L("Pas d'essence", "No fuel"),
                 L("Mets le plein (essence ou énergie)", "Fill it up (fuel or energy)"),
                 L("Mets 80 % d'énergie", "Put 80 % energy"),

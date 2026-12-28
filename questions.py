@@ -2001,6 +2001,7 @@ RATIO_INFO = None  # fonction() -> texte : le « fuel ratio » conseillé (Hyper
 RATIO_SET = None  # fonction(ratio, appliquer) -> bool : « mets le ratio à 0,96 » pour le prochain arrêt
 TRAFFIC_INFO = None  # fonction() -> texte : voitures plus lentes devant
 AMOUNT_SET = None  # fonction(litres_total|None, energie 0..1|None) : quantité voulue au prochain arrêt
+AMOUNT_GET = None  # fonction() -> (n° d'arrêt, litres|None, énergie|None) | None : ordre du pilote en cours
 COMPOUND_SET = None  # fonction("Wet" | "dry") : type de pneus voulu au prochain arrêt
 
 # ------------------------------------------------------------ stratégie à la voix (13/12)
@@ -2083,11 +2084,66 @@ def strategy_command(t: str, s, p) -> str | None:
 _NUM = r"(\d+(?:[.,]\d+)?)"
 
 
-def amount_command(t: str, s: Snapshot | None = None) -> str | None:
+# 28/12 (joueur, vocal) : en course, on pense au total dans le réservoir, pas à ce qu'il faut ajouter
+_TOTAL_RX = (
+    rf"\bjusqu (a|au) {_NUM} ?(litres?|l)\b|"
+    rf"\b{_NUM} ?(litres?|l) (dans le reservoir|dans la voiture|au total|en tout|de total|total)\b|"
+    rf"\b(reservoir|tank) (a|au|sur|de|to|at) {_NUM}\b|"
+    rf"\bfill (it |her )?(up )?to {_NUM}\b|\b{_NUM} ?(litres?|liters?|l) (in the tank|in total|total)\b"
+)
+_LESS_RX = (
+    rf"\b(retire|retirer|retirez|enleve|enlever|enlevez|ote|oter|remove|take off|take away) {_NUM} ?(litres?|l|liters?)\b|"
+    rf"\b{_NUM} ?(litres?|l|liters?) (de moins|en moins|less)\b|\b(met|mets|mettez|put) {_NUM} ?(litres?|l|liters?) de moins\b"
+)
+
+
+def _num_in(m) -> float:
+    return float(next(g for g in m.groups() if g and re.match(r"^\d", g)).replace(",", "."))
+
+
+def _fuel_target(t: str, s, p) -> tuple[float | None, str | None]:
+    """Total voulu dans le réservoir (« 60 litres dans le réservoir », « retire 10 litres »), ou un message."""
+    m = re.search(_TOTAL_RX, t)
+    if m:
+        return _num_in(m), None
+    m = re.search(_LESS_RX, t)
+    if not m:
+        return None, None
+    less = _num_in(m)
+    cur = AMOUNT_GET() if AMOUNT_GET is not None else None
+    base = None
+    if cur and s is not None and cur[0] == getattr(s, "pit_stops", None) and cur[1]:
+        base = float(cur[1])  # le pilote a déjà donné une quantité pour cet arrêt : on part de là
+    elif p is not None and getattr(p, "fuel_total", None):
+        base = float(p.fuel_total)
+    if base is None:
+        return None, L(
+            "Je n'ai pas encore de plan d'essence pour le prochain arrêt. Dis-moi plutôt le total voulu, par exemple « 60 litres dans le réservoir ».",
+            "I don't have a fuel plan for the next stop yet. Tell me the total you want instead, like \"60 litres in the tank\".",
+        )
+    return max(0.0, base - less), None
+
+
+def amount_command(t: str, s: Snapshot | None = None, p=None) -> str | None:
     """« mets l'énergie à 100 % » / « fais le plein » / « mets 40 litres » : quantité voulue au prochain arrêt."""
     if re.search(r"^(il faut|faut il|est ce qu|on doit|je dois|tu crois|ca vaut|combien|quel)", t):
         return None
     energy = litres = None
+    target, msg = (None, None) if re.search(r"\b(energie|energy|ve|ev|nrg)\b", t) else _fuel_target(t, s, p)
+    if msg:
+        return msg
+    if target is not None:
+        if AMOUNT_SET is None:
+            return L("Je ne peux pas changer le menu des stands pour l'instant.", "I can't change the pit menu right now.")
+        cap = float(getattr(s, "fuel_capacity", 0) or 0) if s is not None else 0.0
+        if cap and target > cap:
+            target = cap
+        menu = AMOUNT_SET(target, None)
+        out = L(
+            f"C'est noté, {target:.0f} litres dans le réservoir à la sortie du prochain arrêt.",
+            f"Copy, {target:.0f} litres in the tank leaving the next stop.",
+        )
+        return out + (L(" Je corrige le menu des stands.", " Updating the pit menu.") if menu else "")
     # (le « % » disparaît dans le texte nettoyé : « énergie à 100 % » devient « energie a 100 »)
     m = (
         re.search(rf"\b(energie|energy|ve|ev|nrg|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t)
@@ -2652,7 +2708,7 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return st
     # ordres pour le prochain arrêt : réparations et/ou essence (« répare mais sans ravitaillement »)
     f = fuel_command(t)
-    a = None if f else amount_command(t, s)
+    a = None if f else amount_command(t, s, p)
     r = repair_command(t)
     cp = compound_command(t)
     w = None if cp else tyre_command(t, s)

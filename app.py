@@ -513,6 +513,7 @@ def loop(state: State, demo: bool) -> None:
         return apply_now()
 
     questions.AMOUNT_SET = set_amount
+    questions.AMOUNT_GET = lambda: crew.amount_for
 
     def set_ratio(ratio: float, apply: bool = True) -> bool:
         """« mets le ratio à 0,96 » : ratio d'essence voulu au prochain arrêt (le pilote décide)."""

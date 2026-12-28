@@ -7,6 +7,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Essence à la voix, en total** : « 60 litres dans le réservoir », « remplis jusqu'à 60 litres » règle le total voulu à la sortie de l'arrêt, sans calcul à faire. « Retire 10 litres » enlève 10 litres à ce qui était prévu.
+- 🇬🇧 **Fuel by voice, as a total**: "60 litres in the tank", "fill up to 60 litres" sets the total you want leaving the stop, no maths needed. "Remove 10 litres" takes 10 litres off what was planned.
 - 🇫🇷 **Nouvelle voix d'homme en italien** : Nicola (Kokoro), en plus de Paola.
 - 🇬🇧 **New male voice in Italian**: Nicola (Kokoro), alongside Paola.
 - 🇫🇷 **iRacing** : les sorties de piste (1x) et pertes de contrôle (2x) sont annoncées avec ton total d'incidents, et combien il en reste avant la pénalité s'il y a une limite. Drapeau noir à rond orange annoncé. iRating : « quel iRating ? », et dans « qui est devant / derrière ». Aux stands, Apex garde les pneus si tu ne demandes rien (iRacing ne donne l'usure qu'au stand et cochait les 4 pneus tout seul) : dis « change les pneus ».

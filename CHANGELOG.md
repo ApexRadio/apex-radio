@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Places** : « Tu récupères une place, … est en difficulté » n'est plus dit deux fois de suite pour la même voiture.
+- 🇬🇧 **Positions**: "You pick up a place, … is in trouble" is no longer said twice in a row for the same car.
 - 🇫🇷 **Clips OBS** : chaque clip du jeu porte enfin le nom de son moment (avant, il prenait celui du moment d'avant : « Départ » sur le record perso…).
 - 🇬🇧 **OBS clips**: each game clip now gets the name of its own moment (before, it took the previous one: "Start" on the personal best…).
 - 🇫🇷 **Carte du circuit (AC EVO)** : plus de carte pleine de traits en étoile quand tu changes de configuration sur le même circuit (Brands Hatch Indy puis GP). Une carte incohérente n'est plus enregistrée, et une carte fausse déjà enregistrée est refaite.

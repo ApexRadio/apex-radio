@@ -523,7 +523,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "tours_voitures", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
+    ["tours", "tours_voitures", "cles_records", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -687,6 +687,15 @@ async function envoyerTour(req, env) {
   const quand = Number.isInteger(d.quand) && d.quand > Date.UTC(2020, 0, 1) && d.quand < maintenant + JOUR ? d.quand : maintenant;
   const version = d.version == null ? null : texte(d.version, 20);
   const groupe = classe || voiture;
+  // 28/12 : clé du record dans Apex (gardée même si le tour n'est pas meilleur : sert à « Récupérer mes records »)
+  const cleApex = typeof d.cle === "string" && d.cle.length <= 200 && !/[\u0000-\u001f]/.test(d.cle) ? d.cle : null;
+  if (cleApex)
+    await env.DB.prepare(
+      `INSERT INTO cles_records (joueur, jeu, circuit, groupe, voiture, cle) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe, voiture) DO UPDATE SET cle = excluded.cle`,
+    )
+      .bind(j.id, jeu, circuit, groupe, voiture, cleApex)
+      .run();
   // record avec cette voiture (28/12 : classement filtrable par voiture), puis meilleur de la catégorie
   const existe = await env.DB.prepare("SELECT temps_ms FROM tours_voitures WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND voiture = ?")
     .bind(j.id, jeu, circuit, groupe, voiture)
@@ -711,6 +720,20 @@ async function envoyerTour(req, env) {
     ).bind(...valeurs),
   ]);
   return json({ ok: true, ameliore: true, record: t });
+}
+
+/** 28/12 : « Récupérer mes records » dans Apex, après une réinstallation : tous les records de ce joueur. */
+async function mesTours(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const r = await env.DB.prepare(
+    `SELECT t.jeu, t.circuit, t.groupe, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, c.cle FROM tours_voitures t
+     LEFT JOIN cles_records c ON c.joueur = t.joueur AND c.jeu = t.jeu AND c.circuit = t.circuit AND c.groupe = t.groupe AND c.voiture = t.voiture
+     WHERE t.joueur = ? ORDER BY t.quand DESC LIMIT ?`,
+  )
+    .bind(j.id, MAX_TOURS_JOUEUR)
+    .all();
+  return json({ ok: true, tours: r.results.map((x) => ({ ...x, secteurs: x.secteurs ? JSON.parse(x.secteurs) : null })) });
 }
 
 async function jeux(env) {
@@ -1211,6 +1234,7 @@ async function aiguiller(req, env, url) {
   if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
   if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);
   if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);
+  if (p === "/api/apex/mes-tours" && m === "GET") return mesTours(req, env);
   if (p === "/api/admin/defi/tourner" && m === "POST") return tournerDefisAdmin(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
   if (p === "/api/circuits" && m === "GET") return circuits(env, url);

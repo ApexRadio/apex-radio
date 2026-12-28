@@ -158,6 +158,23 @@ test("records d'avant le 28/12 : retrouvés avec leur voiture", async () => {
   );
 });
 
+test("récupérer mes records (28/12) : mes tours seulement, avec la clé d'Apex", async () => {
+  const SEB = { jeu: "acevo", circuit: "Sebring essai", classe: "", voiture: "BMW M4 GT3", temps_ms: 125000, secteurs: [40000, 45000, 40000] };
+  const cle = "Sebring essai (AC EVO) | AC EVO | BMW M4 GT3";
+  await appel("/api/tours", { methode: "POST", corps: { ...SEB, cle }, entetes: jeton() });
+  await appel("/api/tours", { methode: "POST", corps: { ...SEB, temps_ms: 124000 }, entetes: jeton(JETON_AUTRE) });
+  const r = await json(await appel("/api/apex/mes-tours", { entetes: jeton() }));
+  const t = r.tours.find((x) => x.circuit === SEB.circuit);
+  assert.deepEqual([t.temps_ms, t.cle, t.voiture, t.secteurs], [125000, cle, "BMW M4 GT3", [40000, 45000, 40000]]);
+  assert.ok(r.tours.every((x) => x.temps_ms !== 124000)); // pas les tours des autres
+  assert.equal((await appel("/api/apex/mes-tours")).status, 401);
+  // une clé trop longue ou avec des caractères de contrôle est ignorée, le tour reste accepté
+  const r2 = await json(await appel("/api/tours", { methode: "POST", corps: { ...SEB, circuit: "Autre essai", cle: "x\u0001y" }, entetes: jeton() }));
+  assert.equal(r2.ok, true);
+  const t2 = (await json(await appel("/api/apex/mes-tours", { entetes: jeton() }))).tours.find((x) => x.circuit === "Autre essai");
+  assert.equal(t2.cle, null);
+});
+
 test("chronos refusés : sans jeton, jeu inconnu, temps impossible, pas du JSON", async () => {
   assert.equal((await appel("/api/tours", { methode: "POST", corps: TOUR })).status, 401);
   assert.equal((await appel("/api/tours", { methode: "POST", corps: { ...TOUR, jeu: "xxx" }, entetes: jeton() })).status, 400);
@@ -219,7 +236,7 @@ test("mon compte : pseudo, puis tout effacer", async () => {
   assert.equal((await json(await appel("/api/moi/pseudo", { methode: "POST", corps: { pseudo: "  Lolo   Tuner " }, entetes: { ...session(), ...ORIGINE } }))).pseudo, "Lolo Tuner");
   assert.equal((await appel("/api/moi/pseudo", { methode: "POST", corps: { pseudo: "x" }, entetes: { ...session(), ...ORIGINE } })).status, 400);
   const d = await json(await appel("/api/moi/donnees", { entetes: session() }));
-  assert.equal(d.tours.length, 2); // Watkins Glen + Monza (test des voitures)
+  assert.equal(d.tours.length, 4); // Watkins Glen + Monza (test des voitures) + Sebring et Autre (récupérer mes records)
   assert.equal((await appel("/api/moi/effacer", { methode: "POST", entetes: session() })).status, 403);
   assert.equal((await appel("/api/moi/effacer", { methode: "POST", entetes: { ...session(), ...ORIGINE } })).status, 200);
   assert.equal((await json(await appel("/api/moi", { entetes: session() }))).connecte, false);

@@ -207,6 +207,33 @@ EXCLAIM = True  # voix Pocket : les « ! » sont gardés (le ton change : « Vic
 RADIO_EFFECT = False
 
 
+def trim_wav(wav: bytes, lead: float = 0.03, tail: float = 0.12) -> bytes:
+    """28/12 (joueurs LMU : « le spotter annonce tard ») : les voix commencent par ~0,25 s de silence, entendu comme du
+    retard. On le retire des phrases prêtes à l'avance (spotter, drapeaux), en gardant un souffle avant et après."""
+    try:
+        import numpy as np
+
+        with wave.open(io.BytesIO(wav)) as w:
+            rate, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+            x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        if sw != 2 or ch != 1 or not len(x):
+            return wav
+        a = np.abs(x.astype(np.int32))
+        loud = np.nonzero(a > 0.05 * a.max())[0]
+        if not len(loud):
+            return wav
+        i, j = max(0, loud[0] - int(lead * rate)), min(len(x), loud[-1] + int(tail * rate))
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(x[i:j].tobytes())
+        return buf.getvalue()
+    except Exception:
+        return wav
+
+
 # 28/12 : drapeaux préparés à l'avance (phrases figées de strategy._flags), comme le spotter
 WARM_URGENT = (
     "Drapeau jaune ! Ralentis.",
@@ -905,6 +932,7 @@ class Voice:
         else:
             wav = self._render_piper(spoken(text), rate=rate)
         if spot or (urgent and text in WARM_URGENT):
+            wav = trim_wav(wav)
             self._spot_cache[key] = wav
         return wav
 

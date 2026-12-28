@@ -574,729 +574,735 @@
    "texte": "Hoeveel ronden nog?"
   },
   {
+   "fr": "Tu perds {0} place{1}, P{2}. ",
+   "en": "You lose {0} place{1}, P{2}. ",
+   "ou": "alerts.py:1001",
+   "texte": "Je verliest {0} {1?plaatsen:plaats}, P{2}."
+  },
+  {
    "fr": "Accroche-toi, on va la reprendre.",
    "en": "Hang on, we'll get it back.",
-   "ou": "alerts.py:1000",
+   "ou": "alerts.py:1008",
    "texte": "Volhouden, die halen we terug."
   },
   {
    "fr": "Pas grave, reste concentré.",
    "en": "No worries, stay focused.",
-   "ou": "alerts.py:1001",
+   "ou": "alerts.py:1009",
    "texte": "Geen zorgen, blijf gefocust."
   },
   {
    "fr": "Respire, la course est longue.",
    "en": "Breathe, it's a long race.",
-   "ou": "alerts.py:1002",
+   "ou": "alerts.py:1010",
    "texte": "Adem in, het is een lange race."
   },
   {
    "fr": "Ce n'est rien, tu vas la reprendre.",
    "en": "It's nothing, you'll get it back.",
-   "ou": "alerts.py:1005",
+   "ou": "alerts.py:1013",
    "texte": "Geeft niks, je pakt die plaats wel terug."
   },
   {
    "fr": "On garde le moral, la course est longue.",
    "en": "Chin up, it's a long race.",
-   "ou": "alerts.py:1006",
+   "ou": "alerts.py:1014",
    "texte": "Kop op, de race is lang."
   },
   {
    "fr": "Il te l'a empruntée, on va la récupérer.",
    "en": "He borrowed it, we'll take it back.",
-   "ou": "alerts.py:1009",
+   "ou": "alerts.py:1017",
    "texte": "Hij heeft hem even geleend, we halen hem terug."
   },
   {
    "fr": "Laisse-le croire qu'il est plus rapide.",
    "en": "Let him think he's quicker.",
-   "ou": "alerts.py:1010",
+   "ou": "alerts.py:1018",
    "texte": "Laat hem maar denken dat hij sneller is."
   },
   {
    "fr": "Premier tour bouclé, tu es P{0}.",
    "en": "First lap done, you're P{0}.",
-   "ou": "alerts.py:1034",
+   "ou": "alerts.py:1042",
    "texte": "Eerste ronde voltooid, je bent P{0}."
   },
   {
    "fr": "Bon départ, tu as gagné {0} place{1}, tu es P{2}.",
    "en": "Good start, you gained {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:1039",
+   "ou": "alerts.py:1047",
    "texte": "Goede start, je hebt {0} {1?plaatsen:plaats} gewonnen, je ligt P{2}."
   },
   {
    "fr": "Superbe !",
    "en": "Superb!",
-   "ou": "alerts.py:1047",
+   "ou": "alerts.py:1055",
    "texte": "Super!"
   },
   {
    "fr": "Continue comme ça !",
    "en": "Keep it up!",
-   "ou": "alerts.py:1048",
+   "ou": "alerts.py:1056",
    "texte": "Ga zo door!"
   },
   {
    "fr": "Excellent premier tour !",
    "en": "Excellent first lap!",
-   "ou": "alerts.py:1049",
+   "ou": "alerts.py:1057",
    "texte": "Uitstekende eerste ronde!"
   },
   {
    "fr": "Magnifique départ, bravo !",
    "en": "Beautiful start, well done!",
-   "ou": "alerts.py:1052",
+   "ou": "alerts.py:1060",
    "texte": "Prachtige start, bravo!"
   },
   {
    "fr": "Quel départ, continue !",
    "en": "What a start, keep going!",
-   "ou": "alerts.py:1053",
+   "ou": "alerts.py:1061",
    "texte": "Wat een start, ga zo door!"
   },
   {
    "fr": "Ils dorment encore derrière.",
    "en": "They're still asleep back there.",
-   "ou": "alerts.py:1056",
+   "ou": "alerts.py:1064",
    "texte": "Ze slapen nog, daar achter."
   },
   {
    "fr": "Départ canon, les autres cherchent encore leur première.",
    "en": "Rocket start, the others are still looking for first gear.",
-   "ou": "alerts.py:1057",
+   "ou": "alerts.py:1065",
    "texte": "Raketstart, de rest zoekt nog naar de eerste versnelling."
   },
   {
    "fr": "Premier tour difficile, tu as perdu {0} place{1}, tu es P{2}.",
    "en": "Tough first lap, you lost {0} place{1}, you're P{2}.",
-   "ou": "alerts.py:1064",
+   "ou": "alerts.py:1072",
    "texte": "Lastige eerste ronde, je hebt {0} {1?plaatsen:plaats} verloren, je ligt P{2}."
   },
   {
    "fr": "Pas grave, on va les reprendre.",
    "en": "No worries, we'll get them back.",
-   "ou": "alerts.py:1072",
+   "ou": "alerts.py:1080",
    "texte": "Geen zorgen, die halen we terug."
   },
   {
    "fr": "La course est longue, reste calme.",
    "en": "It's a long race, stay calm.",
-   "ou": "alerts.py:1073",
+   "ou": "alerts.py:1081",
    "texte": "Het is een lange race, blijf rustig."
   },
   {
    "fr": "Ce n'est que le début, on va remonter ensemble.",
    "en": "It's only the start, we'll climb back together.",
-   "ou": "alerts.py:1076",
+   "ou": "alerts.py:1084",
    "texte": "Dit is pas het begin, samen klimmen we terug."
   },
   {
    "fr": "Respire, tu as tout le temps de les reprendre.",
    "en": "Breathe, you've got all the time to get them back.",
-   "ou": "alerts.py:1077",
+   "ou": "alerts.py:1085",
    "texte": "Adem rustig, je hebt alle tijd om ze terug te pakken."
   },
   {
    "fr": "Tu leur as laissé de l'avance, c'est gentil.",
    "en": "You gave them a head start, that's kind.",
-   "ou": "alerts.py:1080",
+   "ou": "alerts.py:1088",
    "texte": "Je gaf ze een voorsprong, aardig van je."
   },
   {
    "fr": "Bon, on va dire que c'était un échauffement.",
    "en": "Right, let's call that a warm-up.",
-   "ou": "alerts.py:1081",
+   "ou": "alerts.py:1089",
    "texte": "Goed, laten we zeggen dat het de opwarming was."
   },
   {
    "fr": "Premier tour agité, mais tu gardes ta place, P{0}.",
    "en": "Eventful first lap, but you hold your place, P{0}.",
-   "ou": "alerts.py:1086",
+   "ou": "alerts.py:1094",
    "texte": "Onrustige eerste ronde, maar je houdt je plaats, P{0}."
   },
   {
    "fr": "Premier tour propre, tu gardes ta place, P{0}.",
    "en": "Clean first lap, you hold your place, P{0}.",
-   "ou": "alerts.py:1088",
+   "ou": "alerts.py:1096",
    "texte": "Nette eerste ronde, je houdt je plek, P{0}."
   },
   {
    "fr": "Maintenant, on attaque !",
    "en": "Now let's attack!",
-   "ou": "alerts.py:1092",
+   "ou": "alerts.py:1100",
    "texte": "Nu gaan we aanvallen!"
   },
   {
    "fr": "Parfait, maintenant on attaque !",
    "en": "Perfect, now let's attack!",
-   "ou": "alerts.py:1093",
+   "ou": "alerts.py:1101",
    "texte": "Perfect, nu gaan we aanvallen!"
   },
   {
    "fr": "Bon, les présentations sont faites, on attaque.",
    "en": "Right, introductions done, let's attack.",
-   "ou": "alerts.py:1094",
+   "ou": "alerts.py:1102",
    "texte": "Goed, kennismaken is gedaan, nu aanvallen."
   },
   {
    "fr": "Super tour, {0} {1} de mieux que le précédent !",
    "en": "Great lap, {2} seconds quicker than the last one!",
-   "ou": "alerts.py:1151",
+   "ou": "alerts.py:1159",
    "texte": "Super ronde, {0} seconden sneller dan de vorige!"
   },
   {
    "fr": "Gros tour ! {0} {1} de mieux.",
    "en": "Big lap! {2} seconds quicker.",
-   "ou": "alerts.py:1152",
+   "ou": "alerts.py:1160",
    "texte": "Sterke ronde! {0} seconden sneller."
   },
   {
    "fr": "Excellent, tu as gagné {0} {1} sur ce tour.",
    "en": "Excellent, you found {2} seconds on that lap.",
-   "ou": "alerts.py:1153",
+   "ou": "alerts.py:1161",
    "texte": "Uitstekend, je hebt {0} seconden gewonnen in deze ronde."
   },
   {
    "fr": "Superbe tour, {0} de mieux que le précédent, bravo !",
    "en": "Superb lap, {0} better than the last one, well done!",
-   "ou": "alerts.py:1156",
+   "ou": "alerts.py:1164",
    "texte": "Geweldige ronde, {0} beter dan de vorige, bravo!"
   },
   {
    "fr": "Quel tour ! {0} de mieux, c'est magnifique.",
    "en": "What a lap! {0} better, beautiful.",
-   "ou": "alerts.py:1160",
+   "ou": "alerts.py:1168",
    "texte": "Wat een ronde! {0} beter, prachtig."
   },
   {
    "fr": "{0} de mieux, le chrono commence à avoir peur.",
    "en": "{0} quicker, the stopwatch is getting scared.",
-   "ou": "alerts.py:1163",
+   "ou": "alerts.py:1171",
    "texte": "{0} sneller, de stopwatch wordt bang."
   },
   {
    "fr": "Tiens, {0} de mieux, tu avais oublié le frein à main ?",
    "en": "Oh, {0} quicker, had you left the handbrake on?",
-   "ou": "alerts.py:1164",
+   "ou": "alerts.py:1172",
    "texte": "Kijk, {0} sneller, stond de handrem er nog op?"
   },
   {
    "fr": "Belle régularité, continue sur ce rythme.",
    "en": "Nice and consistent, keep this pace.",
-   "ou": "alerts.py:1176",
+   "ou": "alerts.py:1184",
    "texte": "Mooi constant, hou dit tempo vast."
   },
   {
    "fr": "Très régulier, c'est parfait.",
    "en": "Very consistent, that's perfect.",
-   "ou": "alerts.py:1177",
+   "ou": "alerts.py:1185",
    "texte": "Heel constant, perfect."
   },
   {
    "fr": "Même chrono que le tour d'avant, super régularité.",
    "en": "Same time as last lap, great consistency.",
-   "ou": "alerts.py:1178",
+   "ou": "alerts.py:1186",
    "texte": "Zelfde tijd als vorige ronde, sterke constantheid."
   },
   {
    "fr": "Quelle régularité, c'est un vrai plaisir.",
    "en": "Such consistency, a real pleasure.",
-   "ou": "alerts.py:1181",
+   "ou": "alerts.py:1189",
    "texte": "Wat een regelmaat, een waar genoegen."
   },
   {
    "fr": "Régulier comme une horloge, bravo.",
    "en": "Steady as clockwork, well done.",
-   "ou": "alerts.py:1182",
+   "ou": "alerts.py:1190",
    "texte": "Regelmatig als een klok, bravo."
   },
   {
    "fr": "Même chrono, tu as un métronome dans le baquet ?",
    "en": "Same time again, got a metronome in the seat?",
-   "ou": "alerts.py:1185",
+   "ou": "alerts.py:1193",
    "texte": "Zelfde tijd, zit er een metronoom in je stoel?"
   },
   {
    "fr": "Régulier, on pourrait régler les montres sur toi.",
    "en": "So consistent we could set our watches by you.",
-   "ou": "alerts.py:1186",
+   "ou": "alerts.py:1194",
    "texte": "Zo regelmatig dat we onze horloges op jou kunnen gelijkzetten."
   },
   {
    "fr": "On a eu un coup dur, mais tu remontes. Continue comme ça !",
    "en": "We had a tough moment, but you're coming back. Keep it up!",
-   "ou": "alerts.py:1200",
+   "ou": "alerts.py:1208",
    "texte": "We hadden een lastig moment, maar je komt terug. Ga zo door!"
   },
   {
    "fr": "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
    "en": "Forget the incident, look ahead, you're quicker than them.",
-   "ou": "alerts.py:1204",
+   "ou": "alerts.py:1212",
    "texte": "Vergeet het incident, kijk vooruit, je bent sneller dan zij."
   },
   {
    "fr": "Belle réaction après le pépin, je sens que tu vas remonter.",
    "en": "Great reaction after the trouble, I can feel you climbing back.",
-   "ou": "alerts.py:1208",
+   "ou": "alerts.py:1216",
    "texte": "Sterke reactie na het probleem, ik voel dat je terugkomt."
   },
   {
    "fr": "Malgré le coup dur, tu remontes, continue !",
    "en": "Despite the setback, you're climbing, keep going!",
-   "ou": "alerts.py:1214",
+   "ou": "alerts.py:1222",
    "texte": "Ondanks de tegenslag klim je terug, ga door!"
   },
   {
    "fr": "L'incident est derrière toi, tu fais une belle course.",
    "en": "The incident's behind you, you're having a great race.",
-   "ou": "alerts.py:1215",
+   "ou": "alerts.py:1223",
    "texte": "Het incident ligt achter je, je rijdt een mooie race."
   },
   {
    "fr": "Le pépin ? Quel pépin ? Tu remontes déjà.",
    "en": "The trouble? What trouble? You're already climbing.",
-   "ou": "alerts.py:1221",
+   "ou": "alerts.py:1229",
    "texte": "Het probleem? Welk probleem? Je klimt al terug."
   },
   {
    "fr": "Tu as décidé de faire le spectacle, j'aime bien.",
    "en": "You decided to put on a show, I like it.",
-   "ou": "alerts.py:1222",
+   "ou": "alerts.py:1230",
    "texte": "Je hebt besloten een show te geven, dat vind ik leuk."
   },
   {
    "fr": "Tu es en tête, garde la tête froide !",
    "en": "You're leading, stay cool!",
-   "ou": "alerts.py:1231",
+   "ou": "alerts.py:1239",
    "texte": "Je ligt aan de leiding, blijf koel!"
   },
   {
    "fr": "Tu es en tête, magnifique, garde la tête froide !",
    "en": "You're leading, wonderful, stay cool!",
-   "ou": "alerts.py:1232",
+   "ou": "alerts.py:1240",
    "texte": "Je ligt aan de leiding, prachtig, blijf koel!"
   },
   {
    "fr": "Tu es en tête, tout le monde regarde tes feux arrière.",
    "en": "You're leading, everyone's looking at your tail lights.",
-   "ou": "alerts.py:1234",
+   "ou": "alerts.py:1242",
    "texte": "Je ligt aan de leiding, iedereen kijkt naar je achterlichten."
   },
   {
    "fr": "P{0}, tu es sur le podium, garde la tête froide !",
    "en": "P{0}, you're on the podium, stay cool!",
-   "ou": "alerts.py:1246",
+   "ou": "alerts.py:1254",
    "texte": "P{0}, je staat op het podium, blijf koel!"
   },
   {
    "fr": "P{0}, tu es sur le podium, bravo, on garde ça !",
    "en": "P{0}, you're on the podium, well done, let's keep it!",
-   "ou": "alerts.py:1248",
+   "ou": "alerts.py:1256",
    "texte": "P{0}, je staat op het podium, bravo, dat houden we vast!"
   },
   {
    "fr": "P{0}, sur le podium, mets le champagne au frais, mais pas trop vite.",
    "en": "P{0}, on the podium, chill the champagne, but not too fast.",
-   "ou": "alerts.py:1254",
+   "ou": "alerts.py:1262",
    "texte": "P{0}, op het podium, zet de champagne koud, maar niet te snel."
   },
   {
    "fr": " au virage {0}",
    "en": " at turn {0}",
-   "ou": "alerts.py:1290",
+   "ou": "alerts.py:1298",
    "texte": " in bocht {0}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}.",
    "en": "Track limits{0}: {4} of {5} points.",
-   "ou": "alerts.py:1303",
+   "ou": "alerts.py:1311",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt} van {3}."
   },
   {
    "fr": "la prochaine, c'est la pénalité !",
    "en": "next one is a penalty!",
-   "ou": "alerts.py:1310",
+   "ou": "alerts.py:1318",
    "texte": "de volgende is een straf!"
   },
   {
    "fr": "encore {0} point{1} avant la pénalité.",
    "en": "{2} more points before a penalty.",
-   "ou": "alerts.py:1312",
+   "ou": "alerts.py:1320",
    "texte": "nog {0} {1?punten:punt} voor de straf."
   },
   {
    "fr": "Limites de piste{0} : {1} point{2} sur {3}, {4}",
    "en": "Track limits{0}: {5} of {6} points, {4}",
-   "ou": "alerts.py:1318",
+   "ou": "alerts.py:1326",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt} van {3}, {4}"
   },
   {
    "fr": "Limites de piste{0} : {1} point{2}.",
    "en": "Track limits{0}: {1} point{2}.",
-   "ou": "alerts.py:1327",
+   "ou": "alerts.py:1335",
    "texte": "Baanlimieten{0}: {1} {2?punten:punt}."
   },
   {
    "fr": "Drapeau à damier ! Tu finis P{0}.",
    "en": "Chequered flag! You finish P{0}.",
-   "ou": "alerts.py:1356",
+   "ou": "alerts.py:1364",
    "texte": "Geblokte vlag! Je finisht P{0}."
   },
   {
    "fr": "Drapeau à damier ! Victoire, bravo, superbe course !",
    "en": "Chequered flag! You win it, superb race!",
-   "ou": "alerts.py:1360",
+   "ou": "alerts.py:1368",
    "texte": "Geblokte vlag! Gewonnen, bravo, super race!"
   },
   {
    "fr": "Drapeau à damier ! Victoire ! Quelle course, toute l'équipe est fière de toi !",
    "en": "Chequered flag! You win! What a race, the whole team is proud of you!",
-   "ou": "alerts.py:1362",
+   "ou": "alerts.py:1370",
    "texte": "Geblokte vlag! Overwinning! Wat een race, het hele team is trots op je!"
   },
   {
    "fr": "Drapeau à damier ! Victoire ! Les autres ont regardé ta course de derrière.",
    "en": "Chequered flag! You win! The others watched your race from behind.",
-   "ou": "alerts.py:1368",
+   "ou": "alerts.py:1376",
    "texte": "Geblokte vlag! Overwinning! De anderen keken van achteren naar je race."
   },
   {
    "fr": " Sur le podium !",
    "en": " On the podium!",
-   "ou": "alerts.py:1377",
+   "ou": "alerts.py:1385",
    "texte": " Op het podium!"
   },
   {
    "fr": " Sur le podium, bravo !",
    "en": " On the podium, well done!",
-   "ou": "alerts.py:1378",
+   "ou": "alerts.py:1386",
    "texte": " Op het podium, bravo!"
   },
   {
    "fr": " Sur le podium, pense à sourire pour la photo !",
    "en": " On the podium, remember to smile for the photo!",
-   "ou": "alerts.py:1379",
+   "ou": "alerts.py:1387",
    "texte": " Op het podium, vergeet niet te lachen voor de foto!"
   },
   {
    "fr": " Bien joué.",
    "en": " Well done.",
-   "ou": "alerts.py:1385",
+   "ou": "alerts.py:1393",
    "texte": " Goed gedaan."
   },
   {
    "fr": " {0} places de gagnées, belle remontée !",
    "en": " {0} places gained, great comeback!",
-   "ou": "alerts.py:1390",
+   "ou": "alerts.py:1398",
    "texte": " {0} plaatsen gewonnen, mooie inhaalrace!"
   },
   {
    "fr": " {0} places de gagnées, quelle remontée, bravo !",
    "en": " {0} places gained, what a comeback, well done!",
-   "ou": "alerts.py:1391",
+   "ou": "alerts.py:1399",
    "texte": " {0} plaatsen gewonnen, wat een inhaalrace, bravo!"
   },
   {
    "fr": " {0} places de gagnées, ils ne t'ont pas vu passer.",
    "en": " {0} places gained, they never saw you go by.",
-   "ou": "alerts.py:1392",
+   "ou": "alerts.py:1400",
    "texte": " {0} plaatsen gewonnen, ze zagen je niet langskomen."
   },
   {
    "fr": " Une place de gagnée, bien joué.",
    "en": " One place gained, well done.",
-   "ou": "alerts.py:1397",
+   "ou": "alerts.py:1405",
    "texte": " Eén plaats gewonnen, goed gedaan."
   },
   {
    "fr": " Une place de gagnée, très bien joué !",
    "en": " One place gained, really well done!",
-   "ou": "alerts.py:1398",
+   "ou": "alerts.py:1406",
    "texte": " Eén plaats gewonnen, heel goed gedaan!"
   },
   {
    "fr": " Une place de gagnée, c'est toujours ça de pris.",
    "en": " One place gained, always worth having.",
-   "ou": "alerts.py:1399",
+   "ou": "alerts.py:1407",
    "texte": " Eén plaats gewonnen, altijd meegenomen."
   },
   {
    "fr": " {0} places de gagnées, bien joué.",
    "en": " {0} places gained, well done.",
-   "ou": "alerts.py:1404",
+   "ou": "alerts.py:1412",
    "texte": " {0} plaatsen gewonnen, goed gedaan."
   },
   {
    "fr": " {0} places de gagnées, superbe !",
    "en": " {0} places gained, superb!",
-   "ou": "alerts.py:1405",
+   "ou": "alerts.py:1413",
    "texte": " {0} plaatsen gewonnen, geweldig!"
   },
   {
    "fr": " {0} places de gagnées, tu as fait tes courses.",
    "en": " {0} places gained, you did your shopping.",
-   "ou": "alerts.py:1406",
+   "ou": "alerts.py:1414",
    "texte": " {0} plaatsen gewonnen, je hebt boodschappen gedaan."
   },
   {
    "fr": " Place conservée malgré les accrochages.",
    "en": " Place held despite the incidents.",
-   "ou": "alerts.py:1411",
+   "ou": "alerts.py:1419",
    "texte": " Plaats behouden ondanks de incidenten."
   },
   {
    "fr": " Place conservée malgré les accrochages, bravo pour le sang-froid.",
    "en": " Place held despite the incidents, well done keeping cool.",
-   "ou": "alerts.py:1413",
+   "ou": "alerts.py:1421",
    "texte": " Plaats behouden ondanks de incidenten, knap dat je koel bleef."
   },
   {
    "fr": " Place conservée, et la carrosserie a souffert pour toi.",
    "en": " Place held, and the bodywork took one for the team.",
-   "ou": "alerts.py:1418",
+   "ou": "alerts.py:1426",
    "texte": " Plaats behouden, en de carrosserie heeft voor je geleden."
   },
   {
    "fr": " Place conservée, course solide.",
    "en": " Place held, solid race.",
-   "ou": "alerts.py:1423",
+   "ou": "alerts.py:1431",
    "texte": " Plaats behouden, solide race."
   },
   {
    "fr": " Place conservée, belle course solide.",
    "en": " Place held, a nice solid race.",
-   "ou": "alerts.py:1424",
+   "ou": "alerts.py:1432",
    "texte": " Plaats behouden, een mooie solide race."
   },
   {
    "fr": " Place conservée, mission accomplie sans faire de vagues.",
    "en": " Place held, mission done without making waves.",
-   "ou": "alerts.py:1425",
+   "ou": "alerts.py:1433",
    "texte": " Plaats behouden, missie volbracht zonder ophef."
   },
   {
    "fr": " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
    "en": " Tough race, but you brought it home. We'll go over it in the debrief.",
-   "ou": "alerts.py:1431",
+   "ou": "alerts.py:1439",
    "texte": " Lastige race, maar je hebt hem uitgereden. We bespreken het bij de debriefing."
   },
   {
    "fr": " Course compliquée, mais tu as tenu jusqu'au bout. On en reparle au débrief.",
    "en": " Tough race, but you held on to the end. We'll talk it over in the debrief.",
-   "ou": "alerts.py:1437",
+   "ou": "alerts.py:1445",
    "texte": " Lastige race, maar je hebt volgehouden tot het einde. We bespreken het bij de debriefing."
   },
   {
    "fr": " Course agitée, on en reparle au débrief, avec un café.",
    "en": " Eventful race, we'll go over it in the debrief, with a coffee.",
-   "ou": "alerts.py:1443",
+   "ou": "alerts.py:1451",
    "texte": " Woelige race, we bespreken het bij de debriefing, met een koffie."
   },
   {
    "fr": " Pas notre meilleure course, on regardera ça au débrief.",
    "en": " Not our best race, we'll look at it in the debrief.",
-   "ou": "alerts.py:1452",
+   "ou": "alerts.py:1460",
    "texte": " Niet onze beste race, we bekijken het bij de debriefing."
   },
   {
    "fr": " Pas notre meilleure course, mais on apprend, on regarde ça ensemble au débrief.",
    "en": " Not our best race, but we learn, we'll look at it together in the debrief.",
-   "ou": "alerts.py:1454",
+   "ou": "alerts.py:1462",
    "texte": " Niet onze beste race, maar we leren ervan, we bekijken het samen bij de debriefing."
   },
   {
    "fr": " Pas la course du siècle, on regardera ça au débrief.",
    "en": " Not the race of the century, we'll look at it in the debrief.",
-   "ou": "alerts.py:1460",
+   "ou": "alerts.py:1468",
    "texte": " Niet de race van de eeuw, we bekijken het bij de debriefing."
   },
   {
    "fr": "Pneus en température, tu peux attaquer. Les freins restent un peu froids, prudence aux gros freinages.",
    "en": "Tyres are up to temperature, you can push. Brakes are still a bit cold, careful in the big braking zones.",
-   "ou": "alerts.py:1538",
+   "ou": "alerts.py:1546",
    "texte": "Banden op temperatuur, je kunt pushen. De remmen zijn nog wat koud, voorzichtig in de zware remzones."
   },
   {
    "fr": "Les pneus ont du mal à monter en température. Fais-les travailler un peu plus, prudence.",
    "en": "The tyres are struggling to warm up. Work them a bit harder, and stay careful.",
-   "ou": "alerts.py:1549",
+   "ou": "alerts.py:1557",
    "texte": "De banden komen moeilijk op temperatuur. Laat ze wat harder werken, voorzichtig."
   },
   {
    "fr": "Attention, pneus froids et freins froids. Doucement au premier freinage.",
    "en": "Careful, cold tyres and cold brakes. Easy on the first braking zone.",
-   "ou": "alerts.py:1564",
+   "ou": "alerts.py:1572",
    "texte": "Let op, koude banden en koude remmen. Rustig bij het eerste rempunt."
   },
   {
    "fr": "Attention, pneus froids. Fais-les monter en température avant d'attaquer.",
    "en": "Careful, cold tyres. Bring them up to temperature before you push.",
-   "ou": "alerts.py:1572",
+   "ou": "alerts.py:1580",
    "texte": "Let op, koude banden. Breng ze op temperatuur voor je pusht."
   },
   {
    "fr": "Attention, freins froids. Freine plus tôt les premiers virages.",
    "en": "Careful, cold brakes. Brake earlier for the first few corners.",
-   "ou": "alerts.py:1580",
+   "ou": "alerts.py:1588",
    "texte": "Let op, koude remmen. Rem eerder in de eerste bochten."
   },
   {
    "fr": "Pneus en température. Tu peux attaquer !",
    "en": "Tyres are up to temperature. You can push now!",
-   "ou": "alerts.py:1593",
+   "ou": "alerts.py:1601",
    "texte": "Banden op temperatuur. Je kunt pushen!"
   },
   {
    "fr": "Pneus et freins en température. C'est le moment d'attaquer !",
    "en": "Tyres and brakes are up to temperature. Go on, you can push now!",
-   "ou": "alerts.py:1600",
+   "ou": "alerts.py:1608",
    "texte": "Banden en remmen op temperatuur. Nu kun je pushen!"
   },
   {
    "fr": "Tout est chaud, pneus et freins. À toi de jouer !",
    "en": "Everything's warm, tyres and brakes. Over to you!",
-   "ou": "alerts.py:1604",
+   "ou": "alerts.py:1612",
    "texte": "Alles warm, banden en remmen. Aan jou!"
   },
   {
    "fr": "C'est bon, pneus et freins sont prêts. Tu peux pousser !",
    "en": "All good, tyres and brakes are ready. You can push!",
-   "ou": "alerts.py:1605",
+   "ou": "alerts.py:1613",
    "texte": "Alles goed, banden en remmen zijn klaar. Je kunt pushen!"
   },
   {
    "fr": "{0}, version {1}",
    "en": "{0}, {1} version",
-   "ou": "alerts.py:1618",
+   "ou": "alerts.py:1626",
    "texte": "{0}, versie {1}"
   },
   {
    "fr": "Je ne vois pas encore ta voiture. Va au garage ou monte dans la voiture.",
    "en": "I can't see your car yet. Go to the garage or get in the car.",
-   "ou": "alerts.py:1623",
+   "ou": "alerts.py:1631",
    "texte": "Ik zie je auto nog niet. Ga naar de garage of stap in de auto."
   },
   {
    "fr": "Tu es en catégorie {0}, sur la {1}.",
    "en": "You're in the {0} class, in the {1}.",
-   "ou": "alerts.py:1640",
+   "ou": "alerts.py:1648",
    "texte": "Je zit in de klasse {0}, in de {1}."
   },
   {
    "fr": "Tu es en {0}.",
    "en": "You're in the {0}.",
-   "ou": "alerts.py:1644",
+   "ou": "alerts.py:1652",
    "texte": "Je rijdt in de {0}."
   },
   {
    "fr": " Charge bien un setup fait pour la {0} {1}.",
    "en": " Make sure you load a setup made for the {1} {0}.",
-   "ou": "alerts.py:1647",
+   "ou": "alerts.py:1655",
    "texte": " Laad een setup die gemaakt is voor de {1} {0}."
   },
   {
    "fr": "Contact ! Gros dégâts à la carrosserie.",
    "en": "Contact! Heavy body damage.",
-   "ou": "alerts.py:1730",
+   "ou": "alerts.py:1738",
    "texte": "Contact! Zware schade aan de carrosserie."
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand, doucement.",
    "en": "Puncture {0}! Box, take it easy.",
-   "ou": "alerts.py:1753",
+   "ou": "alerts.py:1761",
    "texte": "Lekke band {0}! Box, rustig aan."
   },
   {
    "fr": "Roue {0} perdue ! Rentre au stand.",
    "en": "Lost the {0} wheel! Box now.",
-   "ou": "alerts.py:1759",
+   "ou": "alerts.py:1767",
    "texte": "Wiel {0} verloren! Nu naar binnen."
   },
   {
    "fr": "Une pièce s'est détachée de la voiture.",
    "en": "A part has come off the car.",
-   "ou": "alerts.py:1764",
+   "ou": "alerts.py:1772",
    "texte": "Er is een onderdeel van de auto losgekomen."
   },
   {
    "fr": "Contact ! Dégâts sérieux : {0} secondes de réparation obligatoire au stand.",
    "en": "Contact! Serious damage: {0} seconds of mandatory repair in the pits.",
-   "ou": "alerts.py:1805",
+   "ou": "alerts.py:1813",
    "texte": "Contact! Serieuze schade: {0} seconden verplichte reparatie in de pits."
   },
   {
    "fr": "Contact, dégâts légers : {0} secondes de réparation si tu passes au stand.",
    "en": "Contact, light damage: {0} seconds of repair if you pit.",
-   "ou": "alerts.py:1814",
+   "ou": "alerts.py:1822",
    "texte": "Contact, lichte schade: {0} seconden reparatie als je de pits in gaat."
   },
   {
    "fr": "Contact ! Pas de dégâts.",
    "en": "Contact! No damage.",
-   "ou": "alerts.py:1820",
+   "ou": "alerts.py:1828",
    "texte": "Contact! Geen schade."
   },
   {
    "fr": " Voiture à {0} %.",
    "en": " Car at {0} %.",
-   "ou": "alerts.py:1832",
+   "ou": "alerts.py:1840",
    "texte": " Auto op {0} %."
   },
   {
    "fr": "Contact, dégâts légers.",
    "en": "Contact, light damage.",
-   "ou": "alerts.py:1861",
+   "ou": "alerts.py:1869",
    "texte": "Contact, lichte schade."
   },
   {
    "fr": "Contact, pas de dégâts.",
    "en": "Contact, no damage.",
-   "ou": "alerts.py:1863",
+   "ou": "alerts.py:1871",
    "texte": "Contact, geen schade."
   },
   {
    "fr": "Aéro endommagé à {0} %.",
    "en": "Aero damaged {0} %.",
-   "ou": "alerts.py:1903",
+   "ou": "alerts.py:1911",
    "texte": "Aero beschadigd, {0} %."
   },
   {
    "fr": " On répare au prochain arrêt.",
    "en": " We'll fix it at the next stop.",
-   "ou": "alerts.py:1904",
+   "ou": "alerts.py:1912",
    "texte": " We repareren het bij de volgende stop."
   },
   {
    "fr": "Suspension {0} touchée à {1} %. Attention au comportement.",
    "en": "{0} suspension damaged {1} %. Watch the handling.",
-   "ou": "alerts.py:1914",
+   "ou": "alerts.py:1922",
    "texte": "Ophanging {0} beschadigd, {1} %. Let op het rijgedrag."
   },
   {
    "fr": "La piste se refroidit : {0} degrés, {1} de moins. Un peu moins de grip, attention aux freinages.",
    "en": "The track is cooling down: {0} degrees, {1} less. A bit less grip, careful under braking.",
-   "ou": "alerts.py:2016",
+   "ou": "alerts.py:2030",
    "texte": "De baan koelt af: {0} graden, {1} minder. Iets minder grip, let op bij het remmen."
   },
   {
    "fr": "La piste chauffe : {0} degrés, {1} de plus. Surveille tes pneus.",
    "en": "The track is heating up: {0} degrees, {1} more. Keep an eye on your tyres.",
-   "ou": "alerts.py:2024",
+   "ou": "alerts.py:2038",
    "texte": "De baan warmt op: {0} graden, {1} meer. Let op je banden."
   },
   {
    "fr": "Météo : pluie probable dans environ {0} minutes, {1} % de risque.",
    "en": "Weather: rain likely in about {0} minutes, {1} % chance.",
-   "ou": "alerts.py:2112",
+   "ou": "alerts.py:2126",
    "texte": "Weer: regen waarschijnlijk over ongeveer {0} minuten, {1} % kans."
   },
   {
    "fr": "Météo : éclaircie prévue dans environ {0} minutes.",
    "en": "Weather: drying up in about {0} minutes.",
-   "ou": "alerts.py:2121",
+   "ou": "alerts.py:2135",
    "texte": "Weer: het droogt op over ongeveer {0} minuten."
   },
   {
@@ -1306,40 +1312,28 @@
    "texte": "Drie naast elkaar!"
   },
   {
-   "fr": "Caution, on fait le point.",
-   "en": "Caution, here's the picture.",
-   "ou": "alerts.py:2170",
-   "texte": "Caution, even de stand van zaken."
-  },
-  {
-   "fr": "Stands ouverts.",
-   "en": "Pits are open.",
-   "ou": "alerts.py:2173",
-   "texte": "Pits open."
-  },
-  {
-   "fr": "Stands fermés pour l'instant.",
-   "en": "Pits closed for now.",
-   "ou": "alerts.py:2173",
-   "texte": "Pits voorlopig dicht."
-  },
-  {
    "fr": "À gauche !",
    "en": "Car left!",
    "ou": "alerts.py:218",
    "texte": "Auto links!"
   },
   {
-   "fr": "Il reste environ {0} tour{1}.",
-   "en": "About {0} lap{1} to go.",
-   "ou": "alerts.py:2180",
-   "texte": "Nog ongeveer {0} {1?ronden:ronde}."
+   "fr": "Caution, on fait le point.",
+   "en": "Caution, here's the picture.",
+   "ou": "alerts.py:2184",
+   "texte": "Caution, even de stand van zaken."
   },
   {
-   "fr": "Les stands sont ouverts. ",
-   "en": "Pits are open. ",
-   "ou": "alerts.py:2186",
-   "texte": "De pits zijn open. "
+   "fr": "Stands ouverts.",
+   "en": "Pits are open.",
+   "ou": "alerts.py:2187",
+   "texte": "Pits open."
+  },
+  {
+   "fr": "Stands fermés pour l'instant.",
+   "en": "Pits closed for now.",
+   "ou": "alerts.py:2187",
+   "texte": "Pits voorlopig dicht."
   },
   {
    "fr": "À droite !",
@@ -1348,10 +1342,10 @@
    "texte": "Auto rechts!"
   },
   {
-   "fr": "{0} voiture{1} au stand pendant la caution.",
-   "en": "{0} car{1} pitting under the caution.",
-   "ou": "alerts.py:2193",
-   "texte": "{0} {1?auto's:auto} in de pits tijdens de caution."
+   "fr": "Il reste environ {0} tour{1}.",
+   "en": "About {0} lap{1} to go.",
+   "ou": "alerts.py:2194",
+   "texte": "Nog ongeveer {0} {1?ronden:ronde}."
   },
   {
    "fr": "C'est libre !",
@@ -1360,16 +1354,16 @@
    "texte": "Vrij!"
   },
   {
-   "fr": "Tes pneus ont {0} tours.",
-   "en": "Your tyres have {0} laps.",
-   "ou": "alerts.py:2205",
-   "texte": "Je banden hebben {0} ronden."
+   "fr": "Les stands sont ouverts. ",
+   "en": "Pits are open. ",
+   "ou": "alerts.py:2200",
+   "texte": "De pits zijn open. "
   },
   {
-   "fr": " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
-   "en": " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
-   "ou": "alerts.py:2208",
-   "texte": " Brandstof is goed: kom binnen voor nieuwe banden als je wilt, anders blijf buiten om je plek te houden."
+   "fr": "{0} voiture{1} au stand pendant la caution.",
+   "en": "{0} car{1} pitting under the caution.",
+   "ou": "alerts.py:2207",
+   "texte": "{0} {1?auto's:auto} in de pits tijdens de caution."
   },
   {
    "fr": "Deux à gauche !",
@@ -1378,10 +1372,10 @@
    "texte": "Twee links!"
   },
   {
-   "fr": " Reste dehors.",
-   "en": " Stay out.",
-   "ou": "alerts.py:2213",
-   "texte": " Blijf buiten."
+   "fr": "Tes pneus ont {0} tours.",
+   "en": "Your tyres have {0} laps.",
+   "ou": "alerts.py:2219",
+   "texte": "Je banden hebben {0} ronden."
   },
   {
    "fr": "Deux à droite !",
@@ -1390,135 +1384,147 @@
    "texte": "Twee rechts!"
   },
   {
+   "fr": " Essence bonne : rentre pour des pneus neufs si tu veux, sinon reste dehors pour garder ta place.",
+   "en": " Fuel is fine: pit for fresh tyres if you want, otherwise stay out to keep track position.",
+   "ou": "alerts.py:2222",
+   "texte": " Brandstof is goed: kom binnen voor nieuwe banden als je wilt, anders blijf buiten om je plek te houden."
+  },
+  {
+   "fr": " Reste dehors.",
+   "en": " Stay out.",
+   "ou": "alerts.py:2227",
+   "texte": " Blijf buiten."
+  },
+  {
    "fr": "L'essence suffit jusqu'à l'arrivée.",
    "en": "Fuel is good to the end.",
-   "ou": "alerts.py:2221",
+   "ou": "alerts.py:2235",
    "texte": "De brandstof is genoeg tot de finish."
   },
   {
    "fr": "Il te faut {0} litres pour finir : c'est le moment de rentrer.",
    "en": "You need {0} litres to finish: this is the time to pit.",
-   "ou": "alerts.py:2225",
+   "ou": "alerts.py:2239",
    "texte": "Je hebt {0} liter nodig om te finishen: dit is het moment om binnen te komen."
   },
   {
    "fr": "Il te faudra {0} litres pour finir, prépare-toi à rentrer.",
    "en": "You'll need {0} litres to finish, get ready to pit.",
-   "ou": "alerts.py:2229",
+   "ou": "alerts.py:2243",
    "texte": "Je hebt {0} liter nodig om te finishen, maak je klaar om binnen te komen."
   },
   {
    "fr": "Dernier tour !",
    "en": "Last lap!",
-   "ou": "alerts.py:2257",
+   "ou": "alerts.py:2271",
    "texte": "Laatste ronde!"
   },
   {
    "fr": "Attention, débris sur la piste !",
    "en": "Careful, debris on track!",
-   "ou": "alerts.py:2277",
+   "ou": "alerts.py:2291",
    "texte": "Let op, brokstukken op de baan!"
   },
   {
    "fr": "intérieure",
    "en": "inside",
-   "ou": "alerts.py:2306",
+   "ou": "alerts.py:2320",
    "texte": "binnen"
   },
   {
    "fr": "extérieure",
    "en": "outside",
-   "ou": "alerts.py:2306",
+   "ou": "alerts.py:2320",
    "texte": "buiten"
   },
   {
    "fr": "la pace car",
    "en": "the pace car",
-   "ou": "alerts.py:2307",
+   "ou": "alerts.py:2321",
    "texte": "de pace car"
   },
   {
    "fr": "la {0}",
    "en": "the number {0}",
-   "ou": "alerts.py:2307",
+   "ou": "alerts.py:2321",
    "texte": "de {0}"
   },
   {
    "fr": "File {0}, derrière {1}.",
    "en": "{0} line, behind {1}.",
-   "ou": "alerts.py:2308",
+   "ou": "alerts.py:2322",
    "texte": "Rij {0}, achter {1}."
   },
   {
    "fr": "Tu as le free pass : tu récupères ton tour.",
    "en": "You got the free pass: you get your lap back.",
-   "ou": "alerts.py:2311",
+   "ou": "alerts.py:2325",
    "texte": "Je hebt de free pass: je krijgt je ronde terug."
   },
   {
    "fr": "Wave around : tu passes la pace car et tu repars en fin de file.",
    "en": "Wave around: go past the pace car and join the end of the line.",
-   "ou": "alerts.py:2315",
+   "ou": "alerts.py:2329",
    "texte": "Wave around: rijd langs de pace car en sluit achteraan aan."
   },
   {
    "fr": "Tu pars en fin de file.",
    "en": "You start at the end of the line.",
-   "ou": "alerts.py:2322",
+   "ou": "alerts.py:2336",
    "texte": "Je start achteraan."
   },
   {
    "fr": "La pace car rentre à la fin de ce tour, prépare la relance.",
    "en": "Pace car is in this lap, get ready for the restart.",
-   "ou": "alerts.py:2329",
+   "ou": "alerts.py:2343",
    "texte": "De pace car gaat aan het eind van deze ronde naar binnen, klaar voor de herstart."
   },
   {
    "fr": "Vert, vert, vert ! C'est parti !",
    "en": "Green, green, green! Go!",
-   "ou": "alerts.py:2333",
+   "ou": "alerts.py:2347",
    "texte": "Groen, groen, groen! Gaan!"
   },
   {
    "fr": "Trop vite dans les stands ! Limite {0} kilomètres heure.",
    "en": "Too fast in the pit lane! Limit {0} k p h.",
-   "ou": "alerts.py:2398",
+   "ou": "alerts.py:2412",
    "texte": "Te snel in de pitstraat! Limiet {0} km/u."
   },
   {
    "fr": "Toujours trop vite, tu vas prendre une pénalité !",
    "en": "Still too fast, you'll get a penalty!",
-   "ou": "alerts.py:2406",
+   "ou": "alerts.py:2420",
    "texte": "Nog steeds te snel, je krijgt een straf!"
   },
   {
    "fr": "Limiteur !",
    "en": "Pit limiter!",
-   "ou": "alerts.py:2411",
+   "ou": "alerts.py:2425",
    "texte": "Pitlimiter!"
   },
   {
    "fr": "Limiteur, tu vas prendre une pénalité !",
    "en": "Pit limiter, you'll get a penalty!",
-   "ou": "alerts.py:2414",
+   "ou": "alerts.py:2428",
    "texte": "Pitlimiter, anders krijg je een straf!"
   },
   {
    "fr": "Attention en sortie, {0} qui arrive, reste sur ta ligne.",
    "en": "Careful on exit, {0} coming, hold your line.",
-   "ou": "alerts.py:2448",
+   "ou": "alerts.py:2462",
    "texte": "Let op bij de uitgang, er komt een {0} aan, hou je lijn."
   },
   {
    "fr": "Attention en sortie, {0} voitures qui arrivent, reste sur ta ligne.",
    "en": "Careful on exit, {0} cars coming, hold your line.",
-   "ou": "alerts.py:2454",
+   "ou": "alerts.py:2468",
    "texte": "Let op bij de uitgang, er komen {0} auto's aan, hou je lijn."
   },
   {
    "fr": "Sortie des stands dégagée.",
    "en": "Pit exit is clear.",
-   "ou": "alerts.py:2461",
+   "ou": "alerts.py:2475",
    "texte": "Pituitgang is vrij."
   },
   {
@@ -1926,98 +1932,56 @@
   {
    "fr": "pass",
    "en": "?",
-   "ou": "alerts.py:933",
+   "ou": "alerts.py:935",
    "texte": "pass"
   },
   {
    "fr": "{0} s'arrête aux stands",
    "en": "{0} is pitting",
-   "ou": "alerts.py:941",
+   "ou": "alerts.py:949",
    "texte": "{0} gaat de pits in"
   },
   {
    "fr": "{0} a abandonné",
    "en": "{0} has retired",
-   "ou": "alerts.py:942",
+   "ou": "alerts.py:950",
    "texte": "{0} is uitgevallen"
   },
   {
    "fr": "{0} est en difficulté",
    "en": "{0} is in trouble",
-   "ou": "alerts.py:943",
+   "ou": "alerts.py:951",
    "texte": "{0} heeft problemen"
   },
   {
    "fr": "Tu récupères une place, {0}. Tu es P{1}.",
    "en": "You pick up a place, {0}. You're P{1}.",
-   "ou": "alerts.py:945",
+   "ou": "alerts.py:953",
    "texte": "Je wint een plek, {0}. Je bent P{1}."
   },
   {
    "fr": "{0} places de plus",
    "en": "{0} places gained",
-   "ou": "alerts.py:948",
+   "ou": "alerts.py:956",
    "texte": "{0} plaatsen gewonnen"
   },
   {
    "fr": "Une place de plus",
    "en": "One place up",
-   "ou": "alerts.py:953",
+   "ou": "alerts.py:961",
    "texte": "Eén plek omhoog"
   },
   {
    "fr": "Et une place de gagnée",
    "en": "And that's a place gained",
-   "ou": "alerts.py:954",
+   "ou": "alerts.py:962",
    "texte": "En dat is een plek gewonnen"
   },
   {
    "fr": "Tu gagnes une place",
    "en": "You gain a place",
-   "ou": "alerts.py:955",
+   "ou": "alerts.py:963",
    "texte": "Je wint een plek"
-  },
-  {
-   "fr": "Bien joué !",
-   "en": "Nice one!",
-   "ou": "alerts.py:962",
-   "texte": "Mooi zo!"
-  },
-  {
-   "fr": "Superbe dépassement !",
-   "en": "Great move!",
-   "ou": "alerts.py:962",
-   "texte": "Mooie inhaalactie!"
-  },
-  {
-   "fr": "Continue !",
-   "en": "Keep going!",
-   "ou": "alerts.py:962",
-   "texte": "Ga zo door!"
-  },
-  {
-   "fr": "Magnifique dépassement, bravo !",
-   "en": "Beautiful move, well done!",
-   "ou": "alerts.py:964",
-   "texte": "Prachtige inhaalactie, bravo!"
-  },
-  {
-   "fr": "Superbe, tu l'as bien préparé !",
-   "en": "Superb, you set that up nicely!",
-   "ou": "alerts.py:965",
-   "texte": "Geweldig, dat had je goed voorbereid!"
-  },
-  {
-   "fr": "Et hop, un de moins !",
-   "en": "And that's one less!",
-   "ou": "alerts.py:968",
-   "texte": "En hop, eentje minder!"
-  },
-  {
-   "fr": "Il ne t'a même pas vu arriver.",
-   "en": "He never saw you coming.",
-   "ou": "alerts.py:969",
-   "texte": "Hij zag je niet eens aankomen."
   },
   {
    "fr": "{0} seconde{1}",
@@ -2026,10 +1990,46 @@
    "texte": "{0} {1?seconden:seconde}"
   },
   {
-   "fr": "C'est bien, garde ce rythme.",
-   "en": "Good, keep this pace.",
-   "ou": "alerts.py:978",
-   "texte": "Goed, houd dit tempo vast."
+   "fr": "Bien joué !",
+   "en": "Nice one!",
+   "ou": "alerts.py:970",
+   "texte": "Mooi zo!"
+  },
+  {
+   "fr": "Superbe dépassement !",
+   "en": "Great move!",
+   "ou": "alerts.py:970",
+   "texte": "Mooie inhaalactie!"
+  },
+  {
+   "fr": "Continue !",
+   "en": "Keep going!",
+   "ou": "alerts.py:970",
+   "texte": "Ga zo door!"
+  },
+  {
+   "fr": "Magnifique dépassement, bravo !",
+   "en": "Beautiful move, well done!",
+   "ou": "alerts.py:972",
+   "texte": "Prachtige inhaalactie, bravo!"
+  },
+  {
+   "fr": "Superbe, tu l'as bien préparé !",
+   "en": "Superb, you set that up nicely!",
+   "ou": "alerts.py:973",
+   "texte": "Geweldig, dat had je goed voorbereid!"
+  },
+  {
+   "fr": "Et hop, un de moins !",
+   "en": "And that's one less!",
+   "ou": "alerts.py:976",
+   "texte": "En hop, eentje minder!"
+  },
+  {
+   "fr": "Il ne t'a même pas vu arriver.",
+   "en": "He never saw you coming.",
+   "ou": "alerts.py:977",
+   "texte": "Hij zag je niet eens aankomen."
   },
   {
    "fr": "{0} dixième{1}",
@@ -2038,40 +2038,40 @@
    "texte": "{0} {1?tienden:tiende}"
   },
   {
+   "fr": "C'est bien, garde ce rythme.",
+   "en": "Good, keep this pace.",
+   "ou": "alerts.py:986",
+   "texte": "Goed, houd dit tempo vast."
+  },
+  {
    "fr": "Super, continue comme ça !",
    "en": "Great, keep it up!",
-   "ou": "alerts.py:981",
+   "ou": "alerts.py:989",
    "texte": "Super, ga zo door!"
   },
   {
    "fr": "C'est un plaisir de te voir remonter.",
    "en": "Love seeing you climb.",
-   "ou": "alerts.py:982",
+   "ou": "alerts.py:990",
    "texte": "Wat fijn om je te zien opklimmen."
   },
   {
    "fr": "Je prends, merci !",
    "en": "I'll take it, thanks!",
-   "ou": "alerts.py:984",
+   "ou": "alerts.py:992",
    "texte": "Die pak ik, bedankt!"
   },
   {
    "fr": "Ça monte, ça monte !",
    "en": "Up we go!",
-   "ou": "alerts.py:984",
+   "ou": "alerts.py:992",
    "texte": "Omhoog, omhoog!"
   },
   {
    "fr": "{0}, tu es P{1}. ",
    "en": "{0}, you're P{1}. ",
-   "ou": "alerts.py:988",
+   "ou": "alerts.py:996",
    "texte": "{0}, je ligt P{1}."
-  },
-  {
-   "fr": "Tu perds {0} place{1}, P{2}. ",
-   "en": "You lose {0} place{1}, P{2}. ",
-   "ou": "alerts.py:993",
-   "texte": "Je verliest {0} {1?plaatsen:plaats}, P{2}."
   },
   {
    "fr": "/tel",
@@ -3426,265 +3426,265 @@
   {
    "fr": "Salut, je suis ton ingénieur de course. Pour me parler, appuie sur ton bouton radio, parle, puis relâche. Essaie : dis « radio check ».",
    "en": "Hi, I'm your race engineer. To talk to me, press your radio button, speak, then let go. Try it: say \"radio check\".",
-   "ou": "decouverte.py:107",
+   "ou": "decouverte.py:111",
    "texte": "Hoi, ik ben je race-engineer. Om met me te praten, houd je je radioknop ingedrukt, spreek je en laat je hem weer los. Probeer het: zeg «radio check»."
   },
   {
    "fr": "Tu peux me demander plein de choses. Avant une course, essaie : « fais-moi le briefing ».",
    "en": "You can ask me lots of things. Before a race, try: \"give me the briefing\".",
-   "ou": "decouverte.py:115",
+   "ou": "decouverte.py:119",
    "texte": "Je kunt me van alles vragen. Probeer voor een race: «geef me de briefing»."
   },
   {
    "fr": "Si je parle trop, tu peux me faire taire. Essaie : dis « silence ».",
    "en": "If I talk too much, you can make me quiet. Try it: say \"quiet\".",
-   "ou": "decouverte.py:123",
+   "ou": "decouverte.py:127",
    "texte": "Als ik te veel praat, kun je me laten zwijgen. Probeer het: zeg «stilte»."
   },
   {
    "fr": "Mon tableau de bord est aussi sur ton téléphone : l'adresse est dans la fenêtre d'Apex.",
    "en": "My dashboard is on your phone too: the address is in the Apex window.",
-   "ou": "decouverte.py:131",
+   "ou": "decouverte.py:135",
    "texte": "Mijn dashboard staat ook op je telefoon: het adres vind je in het Apex-venster."
   },
   {
    "fr": "Demande-moi ton essence quand tu veux. Essaie : « combien d'essence ».",
    "en": "Ask me about your fuel any time. Try: \"how much fuel\".",
-   "ou": "decouverte.py:139",
+   "ou": "decouverte.py:143",
    "texte": "Vraag me wanneer je wilt naar je brandstof. Probeer eens: «hoeveel brandstof heb ik?»."
   },
   {
    "fr": "Pour tes pneus, demande-moi « comment sont mes pneus ».",
    "en": "For your tyres, ask me \"how are my tyres\".",
-   "ou": "decouverte.py:147",
+   "ou": "decouverte.py:151",
    "texte": "Vraag me over je banden: «Hoe zijn mijn banden?»"
   },
   {
    "fr": "Quand une voiture est à côté de toi, mon spotter te prévient. Tu préfères des bips ? Réglages, Annonces.",
    "en": "When a car is alongside, my spotter tells you. Prefer beeps? Settings, Calls.",
-   "ou": "decouverte.py:155",
+   "ou": "decouverte.py:159",
    "texte": "Als er een auto naast je rijdt, waarschuwt mijn spotter je. Liever piepjes? Instellingen, Meldingen."
   },
   {
    "fr": "Je compare chaque tour à ton meilleur. Demande-moi « où je perds du temps ».",
    "en": "I compare every lap to your best. Ask me \"where am I losing time\".",
-   "ou": "decouverte.py:163",
+   "ou": "decouverte.py:167",
    "texte": "Ik vergelijk elke ronde met je beste tijd. Vraag me: «Waar verlies ik tijd?»"
   },
   {
    "fr": "En essais, je te donne des conseils de pilotage. En course, je me tais.",
    "en": "In practice I give you driving tips. In the race, I keep quiet.",
-   "ou": "decouverte.py:171",
+   "ou": "decouverte.py:175",
    "texte": "Tijdens trainingen geef ik je rijtips. Tijdens de race houd ik me stil."
   },
   {
    "fr": "Un souci avec la voiture ? Dis « je perds l'avant » ou « je perds l'arrière » : je te dis si c'est le pilotage ou le réglage.",
    "en": "Trouble with the car? Say \"I'm losing the front\" or \"I'm losing the rear\": I'll tell you if it's driving or setup.",
-   "ou": "decouverte.py:179",
+   "ou": "decouverte.py:183",
    "texte": "Problemen met de auto? Zeg «ik verlies de voorkant» of «ik verlies de achterkant»: ik vertel je of het aan je rijstijl of setup ligt."
   },
   {
    "fr": "Pour tout savoir d'un coup, dis « fais-moi le point ».",
    "en": "To hear everything at once, say \"give me an update\".",
-   "ou": "decouverte.py:187",
+   "ou": "decouverte.py:191",
    "texte": "Wil je alles in één keer weten? Zeg «geef me een overzicht»."
   },
   {
    "fr": "En course, je ne dis que l'essentiel, comme un vrai ingénieur.",
    "en": "In the race, I only say what matters, like a real engineer.",
-   "ou": "decouverte.py:192",
+   "ou": "decouverte.py:196",
    "texte": "Tijdens de race zeg ik alleen wat belangrijk is, net als een echte race-engineer."
   },
   {
    "fr": "Pour les écarts, dis « l'écart devant » ou « l'écart derrière ».",
    "en": "For gaps, say \"gap ahead\" or \"gap behind\".",
-   "ou": "decouverte.py:200",
+   "ou": "decouverte.py:204",
    "texte": "Voor de verschillen zeg je «afstand tot de voorganger» of «afstand tot de achterligger»."
   },
   {
    "fr": "Après chaque séance, je fais ton débrief : chronos, essence et pneus. Ouvre la page Débrief du tableau de bord.",
    "en": "After each session, I do your debrief: lap times, fuel and tyres. Open the Debrief page on the dashboard.",
-   "ou": "decouverte.py:206",
+   "ou": "decouverte.py:210",
    "texte": "Na elke sessie maak ik je debrief: rondetijden, brandstof en banden. Open de pagina Debrief op het dashboard."
   },
   {
    "fr": "Tu peux comparer tes tours, et te comparer à un autre pilote en important son tour. Ouvre la page Comparer.",
    "en": "You can compare your laps, and compare yourself with another driver by importing their lap. Open the Compare page.",
-   "ou": "decouverte.py:214",
+   "ou": "decouverte.py:218",
    "texte": "Je kunt je ronden vergelijken, en jezelf met een andere coureur vergelijken door zijn ronde te importeren. Open de pagina Vergelijken."
   },
   {
    "fr": "J'ai des conseils de réglage pour toi : page Atelier setup. Je ne touche jamais à tes setups.",
    "en": "I have setup tips for you: Setup workshop page. I never touch your setups.",
-   "ou": "decouverte.py:222",
+   "ou": "decouverte.py:226",
    "texte": "Ik heb setuptips voor je: op de pagina Setupwerkplaats. Ik verander nooit je setups."
   },
   {
    "fr": "Je peux afficher des infos par-dessus le jeu, et dans OBS. Va dans les Réglages, Overlays, et active-en un.",
    "en": "I can show info on top of the game, and in OBS. Go to Settings, Overlays, and turn one on.",
-   "ou": "decouverte.py:230",
+   "ou": "decouverte.py:234",
    "texte": "Ik kan info boven op de game en in OBS tonen. Ga naar Instellingen, Overlays, en zet er een aan."
   },
   {
    "fr": "Pour une endurance à plusieurs, je prépare vos relais. Ouvre la page Relais.",
    "en": "For a team endurance race, I plan your stints. Open the Stints page.",
-   "ou": "decouverte.py:238",
+   "ou": "decouverte.py:242",
    "texte": "Voor een endurancerace met meerdere coureurs plan ik jullie stints. Open de pagina Stints."
   },
   {
    "fr": "Encore une chose : sur le site Apex Radio, tes chronos peuvent aller au classement et tu peux partager tes setups. Dans les Réglages, partie Site Apex Radio, clique sur « Relier mon compte ».",
    "en": "One more thing: on the Apex Radio website, your lap times can go on the leaderboard and you can share your setups. In Settings, Apex Radio website section, click \"Link my account\".",
-   "ou": "decouverte.py:246",
+   "ou": "decouverte.py:250",
    "texte": "Nog één ding: op de Apex Radio-website kunnen je rondetijden in het klassement komen en kun je je setups delen. Klik in Instellingen, onderdeel Apex Radio-website, op ‘Mijn account koppelen’."
   },
   {
    "fr": "Tu as fait le tour de ce que je sais faire. Une idée pour m'améliorer ? Viens sur le Discord. Et si tu veux soutenir Apex, il y a Patreon et Ko-fi.",
    "en": "You've seen everything I can do. An idea to make me better? Come to the Discord. And if you want to support Apex, there's Patreon and Ko-fi.",
-   "ou": "decouverte.py:256",
+   "ou": "decouverte.py:260",
    "texte": "Nu ken je alles wat ik kan. Heb je een idee om me te verbeteren? Kom naar Discord. En als je Apex wilt steunen, zijn er Patreon en Ko-fi."
   },
   {
    "fr": "Avant de partir, ouvre les Réglages d'Apex, la roue dentée : tu peux y changer ma voix, mon volume, l'effet radio et ton bouton radio.",
    "en": "Before you go, open Apex's Settings, the cog: there you can change my voice, my volume, the radio effect and your radio button.",
-   "ou": "decouverte.py:264",
+   "ou": "decouverte.py:268",
    "texte": "Open voor je vertrekt de Instellingen van Apex, het tandwiel: daar kun je mijn stem, mijn volume, het radio-effect en je radioknop wijzigen."
   },
   {
    "fr": "Dans les Réglages, tu choisis aussi comment je parle, discret, normal ou motivant, et des bips pour le spotter.",
    "en": "In Settings you also choose how I talk, quiet, normal or motivating, and beeps for the spotter.",
-   "ou": "decouverte.py:272",
+   "ou": "decouverte.py:276",
    "texte": "In de Instellingen kies je ook hoe ik praat, ingetogen, normaal of motiverend, en piepjes voor de spotter."
   },
   {
    "fr": "Et pour me réveiller, dis « reparle ».",
    "en": "And to wake me up, say \"talk again\".",
-   "ou": "decouverte.py:280",
+   "ou": "decouverte.py:284",
    "texte": "En om me weer wakker te maken, zeg «praat weer»."
   },
   {
    "fr": "Pour ta place, dis « quelle position ».",
    "en": "For your place, say \"what position\".",
-   "ou": "decouverte.py:283",
+   "ou": "decouverte.py:287",
    "texte": "Voor je plaats, zeg «welke positie»."
   },
   {
    "fr": "Pour tes chronos, dis « mon dernier tour ».",
    "en": "For your lap times, say \"my last lap\".",
-   "ou": "decouverte.py:284",
+   "ou": "decouverte.py:288",
    "texte": "Voor je rondetijden, zeg «mijn laatste ronde»."
   },
   {
    "fr": "Pour tes freins, dis « température des freins ».",
    "en": "For your brakes, say \"brake temperature\".",
-   "ou": "decouverte.py:285",
+   "ou": "decouverte.py:289",
    "texte": "Voor je remmen, zeg «remtemperatuur»."
   },
   {
    "fr": "Après un contact, dis « état de la voiture » : je te dis les dégâts.",
    "en": "After contact, say \"car damage\": I'll tell you the damage.",
-   "ou": "decouverte.py:288",
+   "ou": "decouverte.py:292",
    "texte": "Na een contact, zeg «staat van de auto»: ik vertel je de schade."
   },
   {
    "fr": "Tu as raté une phrase ? Dis « répète ».",
    "en": "Missed something? Say \"repeat\".",
-   "ou": "decouverte.py:294",
+   "ou": "decouverte.py:298",
    "texte": "Een zin gemist? Zeg «herhaal»."
   },
   {
    "fr": "Pour la météo à venir, dis « est-ce qu'il va pleuvoir ».",
    "en": "For the forecast, say \"is it going to rain\".",
-   "ou": "decouverte.py:297",
+   "ou": "decouverte.py:301",
    "texte": "Voor het komende weer, zeg «gaat het regenen»."
   },
   {
    "fr": "Pour l'arrêt, tu peux tout me demander : « change seulement les deux avant », « garde les pneus », ou « mets les pneus pluie ».",
    "en": "For the stop, you can ask me anything: \"change only the two fronts\", \"keep the tyres\", or \"fit the wet tyres\".",
-   "ou": "decouverte.py:302",
+   "ou": "decouverte.py:306",
    "texte": "Voor de pitstop kun je alles vragen: «wissel alleen de twee voorbanden», «houd de banden» of «zet regenbanden erop»."
   },
   {
    "fr": "Pareil pour les réparations et l'essence : « répare la carrosserie », ou « pas d'essence au prochain arrêt ». Je règle le menu des stands tout seul.",
    "en": "Same for repairs and fuel: \"fix the bodywork\", or \"no fuel at the next stop\". I set the pit menu myself.",
-   "ou": "decouverte.py:310",
+   "ou": "decouverte.py:314",
    "texte": "Hetzelfde voor reparaties en brandstof: «repareer de carrosserie» of «geen brandstof bij de volgende stop». Ik stel het pitmenu zelf in."
   },
   {
    "fr": "Tu as changé d'avis ? J'annule aussi. Essaie : « annule le changement de pneus ».",
    "en": "Changed your mind? I can cancel too. Try: \"cancel the tyre change\".",
-   "ou": "decouverte.py:318",
+   "ou": "decouverte.py:322",
    "texte": "Van gedachten veranderd? Ik kan ook annuleren. Probeer: «annuleer de bandenwissel»."
   },
   {
    "fr": "Demande-moi aussi « qu'est-ce que tu changerais au setup » : je te dis quoi régler d'après tes tours.",
    "en": "Ask me too \"what would you change on the setup\": I'll tell you what to adjust from your laps.",
-   "ou": "decouverte.py:326",
+   "ou": "decouverte.py:330",
    "texte": "Vraag me ook «wat zou je aan de setup veranderen»: ik vertel je wat je moet afstellen op basis van je ronden."
   },
   {
    "fr": "Maintenant, le setup : ouvre la page Atelier setup du tableau de bord. D'après tes tours, je te prépare deux setups, un pour la qualif et un pour la course, à charger dans le garage. Je ne touche jamais à tes setups à toi.",
    "en": "Now, the setup: open the Setup workshop page on the dashboard. From your laps, I prepare two setups, one for qualifying and one for the race, to load in the garage. I never touch your own setups.",
-   "ou": "decouverte.py:340",
+   "ou": "decouverte.py:344",
    "texte": "Nu de setup: open de pagina Setup-werkplaats op het dashboard. Op basis van je ronden maak ik twee setups voor je, een voor de kwalificatie en een voor de race, om in de garage te laden. Aan je eigen setups kom ik nooit."
   },
   {
    "fr": "Maintenant, le setup : sur ce jeu, je te conseille à la radio. Les fichiers de setup tout prêts, c'est pour l'instant sur Le Mans Ultimate.",
    "en": "Now, the setup: in this game, I give you advice on the radio. Ready-made setup files are only for Le Mans Ultimate for now.",
-   "ou": "decouverte.py:346",
+   "ou": "decouverte.py:350",
    "texte": "Nu de setup: in deze game geef ik je advies via de radio. Kant-en-klare setupbestanden zijn er voorlopig alleen voor Le Mans Ultimate."
   },
   {
    "fr": "Pour ton arrêt, dis « prépare-moi l'arrêt » : je règle le menu des stands.",
    "en": "For your stop, say \"prepare the pit stop\": I'll set the pit menu.",
-   "ou": "decouverte.py:352",
+   "ou": "decouverte.py:356",
    "texte": "Voor je pitstop zeg je «bereid mijn pitstop voor»: ik stel het pitmenu in."
   },
   {
    "fr": "Pour savoir quand rentrer, dis « quand est-ce que je rentre ».",
    "en": "To know when to pit, say \"when do I pit\".",
-   "ou": "decouverte.py:356",
+   "ou": "decouverte.py:360",
    "texte": "Om te weten wanneer je naar de pits moet, zeg je «wanneer moet ik pitten?»."
   },
   {
    "fr": "Maintenant, lance un week-end de course avec une course de 5 minutes, et prends la piste.",
    "en": "Now start a race weekend with a 5-minute race, and go on track.",
-   "ou": "decouverte.py:362",
+   "ou": "decouverte.py:366",
    "texte": "Start nu een raceweekend met een race van 5 minuten en ga de baan op."
   },
   {
    "fr": "À toi : fais-le sur le tableau de bord.",
    "en": "Your turn: do it on the dashboard.",
-   "ou": "decouverte.py:450",
+   "ou": "decouverte.py:454",
    "texte": "Jij bent aan de beurt: doe het op het dashboard."
   },
   {
    "fr": "À toi : appuie sur ton bouton radio et dis la phrase.",
    "en": "Your turn: press your radio button and say the phrase.",
-   "ou": "decouverte.py:452",
+   "ou": "decouverte.py:456",
    "texte": "Jij bent aan de beurt: druk op je radioknop en zeg de zin."
   },
   {
    "fr": "Au garage, écoute l'ingé.",
    "en": "In the garage, listen to the engineer.",
-   "ou": "decouverte.py:457",
+   "ou": "decouverte.py:461",
    "texte": "Luister in de garage naar je engineer."
   },
   {
    "fr": "Écoute l'ingé : on termine les dernières étapes ici.",
    "en": "Listen to the engineer: we finish the last steps here.",
-   "ou": "decouverte.py:460",
+   "ou": "decouverte.py:464",
    "texte": "Luister naar je engineer: we maken de laatste stappen hier af."
   },
   {
    "fr": "Lance un week-end de course avec une course de 5 minutes, et prends la piste.",
    "en": "Start a race weekend with a 5-minute race, and go on track.",
-   "ou": "decouverte.py:461",
+   "ou": "decouverte.py:465",
    "texte": "Start een raceweekend met een race van 5 minuten en ga de baan op."
   },
   {
    "fr": "Finis la course, puis reviens au garage.",
    "en": "Finish the race, then go back to the garage.",
-   "ou": "decouverte.py:465",
+   "ou": "decouverte.py:469",
    "texte": "Finish de race en keer daarna terug naar de garage."
   },
   {
@@ -3708,14 +3708,8 @@
   {
    "fr": "D'accord, j'arrête le tuto. Tu le retrouves dans les Réglages.",
    "en": "OK, tutorial stopped. You'll find it in Settings.",
-   "ou": "decouverte.py:552",
+   "ou": "decouverte.py:556",
    "texte": "Prima, ik stop de tutorial. Je vindt hem terug bij Instellingen."
-  },
-  {
-   "fr": "C'est reparti de zéro.",
-   "en": "Starting over.",
-   "ou": "decouverte.py:557",
-   "texte": "We beginnen helemaal opnieuw."
   },
   {
    "fr": "Voilà, c'est ça. ",
@@ -3724,81 +3718,87 @@
    "texte": "Zo, dat is het. "
   },
   {
+   "fr": "C'est reparti de zéro.",
+   "en": "Starting over.",
+   "ou": "decouverte.py:561",
+   "texte": "We beginnen helemaal opnieuw."
+  },
+  {
    "fr": "D'accord, on y va.",
    "en": "OK, let's go.",
-   "ou": "decouverte.py:560",
+   "ou": "decouverte.py:564",
    "texte": "Prima, daar gaan we."
   },
   {
    "fr": "D'accord, on passe à la suite.",
    "en": "OK, moving on.",
-   "ou": "decouverte.py:565",
+   "ou": "decouverte.py:569",
    "texte": "Oké, we gaan verder."
   },
   {
    "fr": "Plein de choses ! Pour tout voir en 5 minutes, dis « lance le tuto ».",
    "en": "Lots of things! To see it all in 5 minutes, say \"start the tutorial\".",
-   "ou": "decouverte.py:569",
+   "ou": "decouverte.py:573",
    "texte": "Van alles! Wil je alles in 5 minuten zien? Zeg «start de tutorial»."
   },
   {
    "fr": "fr",
    "en": "en",
-   "ou": "decouverte.py:598",
+   "ou": "decouverte.py:602",
    "texte": "fr"
   },
   {
    "fr": "C'est parti pour le tuto, il dure 5 minutes. On commence ici, au garage : je te dirai quand lancer la course. Pendant le tuto, je ne te parle que de lui. Pour voir chaque étape par-dessus le jeu, mets le jeu en mode fenêtré sans bordure ; sinon, elles sont sur le tableau de bord d'Apex.",
    "en": "Here we go, the tutorial takes 5 minutes. We start here, in the garage: I'll tell you when to start the race. During the tutorial, that's all I'll talk about. To see each step on top of the game, set the game to borderless windowed mode; otherwise, they're on the Apex dashboard.",
-   "ou": "decouverte.py:606",
+   "ou": "decouverte.py:610",
    "texte": "We beginnen met de tutorial, die duurt 5 minuten. We starten hier, in de garage: ik zeg je wanneer je de race start. Tijdens de tutorial praat ik alleen daarover. Om elke stap boven op de game te zien, zet je de game in randloos venster; anders staan ze op het Apex-dashboard."
   },
   {
    "fr": "On reprend le tuto à l'étape {0}. Pendant le tuto, je ne te parle que de lui.",
    "en": "Back to the tutorial, step {0}. During the tutorial, that's all I'll talk about.",
-   "ou": "decouverte.py:614",
+   "ou": "decouverte.py:618",
    "texte": "We hervatten de tutorial bij stap {0}. Tijdens de tutorial praat ik alleen daarover."
   },
   {
    "fr": "Pas tout à fait. ",
    "en": "Not quite. ",
-   "ou": "decouverte.py:643",
+   "ou": "decouverte.py:647",
    "texte": "Niet helemaal. "
   },
   {
    "fr": "À toi. ",
    "en": "Your turn. ",
-   "ou": "decouverte.py:643",
+   "ou": "decouverte.py:647",
    "texte": "Jij bent aan de beurt. "
   },
   {
    "fr": "Si ça ne marche pas, dis « étape suivante », ou clique sur Étape suivante.",
    "en": "If it doesn't work, say \"next step\", or click Next step.",
-   "ou": "decouverte.py:647",
+   "ou": "decouverte.py:651",
    "texte": "Als het niet lukt, zeg «volgende stap» of klik op Volgende stap."
   },
   {
    "fr": "On termine les dernières étapes ici. ",
    "en": "Let's finish the last steps here. ",
-   "ou": "decouverte.py:670",
+   "ou": "decouverte.py:674",
    "texte": "We maken de laatste stappen hier af. "
   },
   {
    "fr": "Je te laisse finir la course, je reprends la radio normale. Après le drapeau à damier, rentre au garage pour la fin du tuto.",
    "en": "I'll let you finish the race, normal radio is back. After the chequered flag, go back to the garage for the end of the tutorial.",
-   "ou": "decouverte.py:699",
+   "ou": "decouverte.py:703",
    "texte": "Ik laat je de race uitrijden, de normale radio is terug. Ga na de geblokte vlag terug naar de garage voor het einde van de tutorial."
   },
   {
    "fr": "Rentre au garage pour la fin du tuto.",
    "en": "Head back to the garage for the end of the tutorial.",
-   "ou": "decouverte.py:704",
+   "ou": "decouverte.py:708",
    "texte": "Ga terug naar de garage voor het einde van de tutorial."
   },
   {
    "fr": "Fin du tuto, je reprends mon travail normal.",
    "en": "That's the end of the tutorial, back to normal.",
-   "ou": "decouverte.py:707",
+   "ou": "decouverte.py:711",
    "texte": "De tutorial is afgelopen, ik ga weer normaal aan het werk."
   },
   {
@@ -4284,43 +4284,43 @@
   {
    "fr": "enregistrement {0}",
    "en": "recording {0}",
-   "ou": "obsclips.py:415",
+   "ou": "obsclips.py:430",
    "texte": "opname {0}"
   },
   {
    "fr": "tour {0}",
    "en": "lap {0}",
-   "ou": "obsclips.py:419",
+   "ou": "obsclips.py:434",
    "texte": "ronde {0}"
   },
   {
    "fr": "OBS relié, tampon de relecture en marche.",
    "en": "OBS connected, replay buffer running.",
-   "ou": "obsclips.py:430",
+   "ou": "obsclips.py:445",
    "texte": "OBS verbonden, replaybuffer loopt."
   },
   {
    "fr": "OBS relié, tampon de relecture en marche, et la webcam gardée à part (Source Record).",
    "en": "OBS connected, replay buffer running, and the webcam kept separately (Source Record).",
-   "ou": "obsclips.py:431",
+   "ou": "obsclips.py:446",
    "texte": "OBS verbonden, replaybuffer actief, en de webcam apart bewaard (Source Record)."
   },
   {
    "fr": "OBS n'est pas ouvert, ou son serveur WebSocket est coupé (Outils → Paramètres du serveur WebSocket).",
    "en": "OBS isn't open, or its WebSocket server is off (Tools → WebSocket Server Settings).",
-   "ou": "obsclips.py:435",
+   "ou": "obsclips.py:450",
    "texte": "OBS is niet open, of de WebSocket-server staat uit (Extra → WebSocket-serverinstellingen)."
   },
   {
    "fr": "OBS refuse le mot de passe : recopie-le depuis OBS.",
    "en": "OBS refuses the password: copy it again from OBS.",
-   "ou": "obsclips.py:439",
+   "ou": "obsclips.py:454",
    "texte": "OBS weigert het wachtwoord: kopieer het opnieuw uit OBS."
   },
   {
    "fr": "OBS est relié, mais le tampon de relecture est désactivé : Paramètres → Sortie → Tampon de relecture.",
    "en": "OBS is connected, but the replay buffer is disabled: Settings → Output → Replay Buffer.",
-   "ou": "obsclips.py:440",
+   "ou": "obsclips.py:455",
    "texte": "OBS is verbonden, maar de replaybuffer staat uit: Instellingen → Uitvoer → Replaybuffer."
   },
   {
@@ -10484,6 +10484,12 @@
    "en": "Pierre",
    "ou": "voice.py:182",
    "texte": "paul"
+  },
+  {
+   "fr": "Je n'ai pas pu télécharger la voix {0}. Je garde la voix actuelle.",
+   "en": "I couldn't download the {0} voice. I'm keeping the current one.",
+   "ou": "voice.py:690",
+   "texte": "Ik kon de stem {0} niet downloaden. Ik houd de huidige stem."
   },
   {
    "fr": "Virage",

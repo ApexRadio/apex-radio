@@ -1240,16 +1240,40 @@ def _who_line(car, gap, ahead: bool) -> str:
     return txt + "."
 
 
+def _irating_txt(car) -> str:
+    """iRacing (28/12, joueur iRacing, comme CrewChief) : l'iRating du pilote devant ou derrière."""
+    ir = (car or {}).get("irating") or 0
+    return L(f" Il a {ir} d'iRating.", f" iRating {ir}.") if ir > 0 else ""
+
+
 def who_ahead(s: Snapshot, p: Plan) -> str:
     from pilotes import PILOTES
 
-    return _who_line(s.ahead, s.gap_class_ahead, True) + PILOTES.suffixe(s.ahead)  # « tu l'as noté dangereux »
+    return _who_line(s.ahead, s.gap_class_ahead, True) + _irating_txt(s.ahead) + PILOTES.suffixe(s.ahead)  # « tu l'as noté dangereux »
 
 
 def who_behind(s: Snapshot, p: Plan) -> str:
     from pilotes import PILOTES
 
-    return _who_line(s.behind, s.gap_class_behind, False) + PILOTES.suffixe(s.behind)
+    return _who_line(s.behind, s.gap_class_behind, False) + _irating_txt(s.behind) + PILOTES.suffixe(s.behind)
+
+
+def iratings(s: Snapshot, p: Plan) -> str:
+    """« Quel iRating ? » : le tien, et ceux de devant et derrière (iRacing seulement)."""
+    if getattr(s, "game", "") != "iracing":
+        return L("L'iRating n'existe que sur iRacing.", "iRating only exists on iRacing.")
+    parts = []
+    mine = getattr(s, "irating", 0) or 0
+    if mine:
+        parts.append(L(f"Tu as {mine} d'iRating.", f"Your iRating is {mine}."))
+    for car, ahead in ((s.ahead, True), (s.behind, False)):
+        ir = (car or {}).get("irating") or 0
+        name = _last_name(car) if car else ""
+        if ir and name:
+            parts.append(
+                L(f"Devant, {name} : {ir}.", f"Ahead, {name}: {ir}.") if ahead else L(f"Derrière, {name} : {ir}.", f"Behind, {name}: {ir}.")
+            )
+    return " ".join(parts) or L("Je n'ai pas l'iRating des pilotes pour l'instant.", "I don't have the drivers' iRating yet.")
 
 
 def stops_count(s: Snapshot, p: Plan) -> str:
@@ -1624,6 +1648,7 @@ TOPICS[:0] = [
         r"\bleader\b|qui (mene|est premier|est en tete|gagne)|en tete de|premier de (la |ma )?(categorie|classe)|ecart (avec|sur|au) (le )?(premier|leader)|(du|au|sur le|avec le) (premier|p1)\b|who s leading|class leader",
         leader,
     ),
+    (r"\bi ?rating|\baille rating|\bai rating", iratings),
     (r"(c est )?qui (est |c est )?devant|who s (ahead|in front)|who is (ahead|in front)", who_ahead),
     (r"(c est )?qui (est |c est )?derriere|who s behind|who is behind", who_behind),
     (r"combien d arrets|nombre d arrets|(arrets|arret) (j ai|deja) fait|how many (stops|pit stops)", stops_count),

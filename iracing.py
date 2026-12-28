@@ -29,6 +29,7 @@ TYPES = {0: (C.c_char, 1), 1: (C.c_bool, 1), 2: (C.c_int32, 4), 3: (C.c_uint32, 
 # drapeaux de séance (irsdk_Flags)
 F_YELLOW, F_YELLOW_WAVING, F_CAUTION, F_CAUTION_WAVING = 0x0008, 0x0100, 0x4000, 0x8000
 F_BLACK = 0x00010000
+F_REPAIR = 0x00100000  # irsdk_repair : drapeau noir à rond orange (« meatball »), réparation obligatoire
 F_WHITE, F_DEBRIS = 0x0002, 0x0040  # irsdk_white (dernier tour), irsdk_debris (débris sur la piste)
 PIT_LIMITER = 0x10  # EngineWarnings : limiteur des stands
 WHEELBASE = 2.7  # m : empattement supposé (iRacing ne le donne pas), sert à estimer le sous/survirage
@@ -418,6 +419,7 @@ class IRacingSource:
         s.car = mine.get("CarScreenName", "")
         s.car_class = mine.get("CarClassShortName") or s.car or "iRacing"
         s.driver = mine.get("UserName", "")
+        s.irating = int(_num(mine.get("IRating"), 0))
 
         snum = int(d.get("SessionNum") or 0)
         sessions = {int(_num(x.get("SessionNum"), -1)): x for x in info.get("SessionInfo", {}).get("_Sessions", [])}
@@ -472,6 +474,8 @@ class IRacingSource:
         # 26/12 (joueur iRacing) : « il ne détecte pas les collisions ni les dégâts ». iRacing ne donne pas les bosses
         # comme LMU, mais le temps de réparation au stand (obligatoire / facultatif) et tes points d'incident
         s.ir_incidents = int(d.get("PlayerCarMyIncidentCount") or 0)
+        lim = str(wk.get("IncidentLimit", "")).strip()
+        s.ir_incident_limit = int(lim) if lim.isdigit() and int(lim) > 0 else None  # « unlimited » : pas de limite
         s.ir_repair = max(0.0, float(d.get("PitRepairLeft") or 0))
         s.ir_repair_opt = max(0.0, float(d.get("PitOptRepairLeft") or 0))
         s.fuel_capacity = _num(di.get("DriverCarFuelMaxLtr")) * (_num(di.get("DriverCarMaxFuelPct"), 1.0) or 1.0)
@@ -510,6 +514,7 @@ class IRacingSource:
         s.pit_stops = self._stops
         cf = d.get("CarIdxSessionFlags") or []
         s.penalties = 1 if me < len(cf) and int(cf[me]) & F_BLACK else 0
+        s.meatball = bool(me < len(cf) and int(cf[me]) & F_REPAIR)  # 28/12 (joueur iRacing) : les drapeaux
         s.blue = bool(me < len(cf) and int(cf[me]) & 0x0020)  # drapeau bleu montré à ta voiture
 
         # météo
@@ -622,6 +627,7 @@ class IRacingSource:
         def other(i, drv):
             return {
                 "name": drv.get("UserName", ""),
+                "irating": int(_num(drv.get("IRating"), 0)),  # 28/12 (joueur iRacing, comme CrewChief)
                 "car": drv.get("CarScreenName", ""),
                 "laps": int(laps[i]) if i < len(laps) else 0,
                 "place": int(pos[i]) if i < len(pos) else 0,
@@ -706,6 +712,10 @@ def set_pit(fuel_add: float | None, tyres) -> list[str]:
     from i18n import L
 
     done = []
+    if tyres is None:
+        # 28/12 (joueur iRacing) : iRacing ne donne l'usure des pneus qu'au stand, donc Apex ne sait pas s'il faut les
+        # changer ; et iRacing coche les 4 pneus tout seul à chaque arrêt. Sans ordre du pilote, on les garde.
+        tyres = "keep_unknown"
     if fuel_add is not None:
         if fuel_add <= 0.2:
             pit_command(PIT_CLEAR_FUEL)
@@ -725,6 +735,11 @@ def set_pit(fuel_add: float | None, tyres) -> list[str]:
     if tyres == "keep":
         pit_command(PIT_CLEAR_TIRES)
         done.append(L("on garde les pneus", "keep the tyres"))
+    elif tyres == "keep_unknown":
+        pit_command(PIT_CLEAR_TIRES)
+        done.append(
+            L("on garde les pneus, dis « change les pneus » si tu en veux", "keep the tyres, say \"change the tyres\" if you want new ones")
+        )
     elif tyres in ("same", "dry", "Wet") or isinstance(tyres, tuple):
         wheels = {"FL": PIT_LF, "FR": PIT_RF, "RL": PIT_LR, "RR": PIT_RR}
         want = list(wheels) if not isinstance(tyres, tuple) else [w for w in tyres if w in wheels]

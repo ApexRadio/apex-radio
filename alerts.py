@@ -1784,6 +1784,18 @@ class Damage:
         (obligatoire : la voiture est vraiment touchée ; facultatif : surtout la carrosserie). 26/12, joueur iRacing."""
         inc, rep, opt = getattr(s, "ir_incidents", 0), getattr(s, "ir_repair", 0.0), getattr(s, "ir_repair_opt", 0.0)
         now = time.monotonic()
+        meat = bool(getattr(s, "meatball", False))
+        if meat and not getattr(self, "_meat", False):
+            # 28/12 (joueur iRacing : « les drapeaux ») : drapeau noir à rond orange, la voiture doit être réparée
+            say(
+                None,
+                L(
+                    "Drapeau noir à rond orange : rentre au stand pour réparer, c'est obligatoire.",
+                    "Meatball flag: box to repair the car, it's mandatory.",
+                ),
+                urgent=True,
+            )
+        self._meat = meat
         prev = getattr(self, "_ir", None)
         self._ir = (inc, rep, opt)
         self.repair = rep > 0.5 or opt > 5  # « comment est la voiture ? » et le plan d'arrêt
@@ -1826,6 +1838,25 @@ class Damage:
             )
         elif pts >= 4:
             say(None, L("Contact ! Pas de dégâts.", "Contact! No damage."))
+        elif 0 < pts < 4 and not finished:
+            say(None, self._ir_incident_txt(pts, inc, getattr(s, "ir_incident_limit", None)))
+
+    @staticmethod
+    def _ir_incident_txt(pts: int, inc: int, limit) -> str:
+        """28/12 (joueur iRacing) : les sorties de piste (1x) et pertes de contrôle (2x), avec le total d'incidents
+        et, s'il y a une limite, combien il en reste avant la pénalité."""
+        what = (
+            L("Hors piste, 1 incident.", "Off track, 1x.")
+            if pts == 1
+            else L(f"Perte de contrôle, {pts} incidents.", f"Loss of control, {pts}x.")
+        )
+        if limit:
+            left = limit - inc
+            tot = L(f" Tu en es à {inc} sur {limit}.", f" You're at {inc} out of {limit}.")
+            if 0 < left <= 4:
+                tot += L(f" Attention, plus que {left} avant la pénalité.", f" Careful, only {left} left before the penalty.")
+            return what + tot
+        return what + L(f" Tu en es à {inc}.", f" You're at {inc}x.")
 
     def _where_txt(self, s) -> str:
         """« Avant gauche. Voiture à 94 %. » : les zones qui viennent d'être touchées, et l'état général."""

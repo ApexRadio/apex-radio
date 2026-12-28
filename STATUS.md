@@ -107,7 +107,7 @@
   anglais) »), taille à télécharger juste (`voice._size_mb`). Licences vérifiées sur le README de kyutai/tts-voices :
   VCTK et alba-mackenna CC BY 4.0, voice-zero et voice-donations CC0 ; Cosette (Expresso) et Jean (EARS) écartées (NC).
   Crédits dans THIRD_PARTY_LICENSES. Fichiers à joindre à `voix-pocket-1` par le workflow `voix-pocket-pack.yml`
-  (**pas lancé : attendre l'accord de Laurent**).
+  (**lancé le 28/12 avec l'accord de Laurent**, depuis la branche `voix-pack` : les 15 voix sont sur `voix-pocket-1`, George vérifié ; branche `voix-pack` à supprimer par Laurent).
 - **Intonation** : 0,2 s de pause entre deux phrases (`pocket.PAUSE`), « ! » gardés pour Pocket (`voice.EXCLAIM`,
   `spoken(exclaim=True)` ; avant, « Victoire ! » devenait « Victoire . »), spotter et alertes urgentes de 5 mots au plus
   8 % plus vite pour toutes les voix (`voice.FAST`, `voice.debit`, `pocket.tempo` = WSOLA sans changer la hauteur ;

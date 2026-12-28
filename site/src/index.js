@@ -1054,6 +1054,14 @@ async function roleChampion(env, ancien, nouveau) {
   return "ok";
 }
 
+/** Lien du webhook du défi, ou null. 28/12 : tolère les espaces copiés avec, et les liens de Discord PTB / Canary. */
+export function webhookDefi(env) {
+  const h = String(env.DISCORD_WEBHOOK_DEFI || "")
+    .trim()
+    .replace(/^["']|["']$/g, "");
+  return /^https:\/\/(?:(?:ptb|canary)\.)?(?:discord\.com|discordapp\.com)\/api\/webhooks\/\d+\/[\w-]+$/.test(h) ? h : null;
+}
+
 /** Clôture les défis finis (podium, annonce, rôle) et prépare celui de la semaine. Appelé chaque lundi (cron) et à la demande d'un modérateur. */
 export async function tournerDefis(env, maintenant = Date.now()) {
   const finis = (await env.DB.prepare("SELECT * FROM defis WHERE resultat IS NULL AND fin <= ? ORDER BY debut").bind(maintenant).all()).results;
@@ -1066,17 +1074,32 @@ export async function tournerDefis(env, maintenant = Date.now()) {
     fait.push({ f, podium });
   }
   const dernier = fait[fait.length - 1];
+  // 28/12 : résultats clos mais jamais postés (lien du webhook refusé) : on les annonce la fois suivante
+  let rattrape = null;
+  if (!dernier) {
+    const v = await env.DB.prepare("SELECT * FROM defis WHERE resultat IS NOT NULL ORDER BY debut DESC LIMIT 1").first();
+    const res = v ? JSON.parse(v.resultat) : null;
+    if (res && !res.poste) rattrape = { f: v, podium: res.podium || [], res };
+  }
+  const aDire = dernier || rattrape;
   let annonce = "rien";
-  if (dernier || (suivant && !suivant.annonce)) {
-    if (env.DISCORD_WEBHOOK_DEFI && /^https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\//.test(env.DISCORD_WEBHOOK_DEFI)) {
-      const r = await fetch(env.DISCORD_WEBHOOK_DEFI, {
+  if (aDire || (suivant && !suivant.annonce)) {
+    const hook = webhookDefi(env);
+    if (hook) {
+      const r = await fetch(hook, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ content: texteAnnonce(dernier?.f, dernier?.podium || [], suivant && !suivant.annonce ? suivant : null), allowed_mentions: { parse: [] } }),
+        body: JSON.stringify({ content: texteAnnonce(aDire?.f, aDire?.podium || [], suivant && !suivant.annonce ? suivant : null), allowed_mentions: { parse: [] } }),
       });
       annonce = r.ok ? "ok" : "refuse " + r.status;
     } else annonce = "sans-reglage";
-    if (suivant && annonce === "ok") await env.DB.prepare("UPDATE defis SET annonce = 1 WHERE semaine = ?").bind(suivant.semaine).run();
+    if (annonce === "ok") {
+      if (suivant) await env.DB.prepare("UPDATE defis SET annonce = 1 WHERE semaine = ?").bind(suivant.semaine).run();
+      for (const x of rattrape ? [rattrape] : fait) {
+        const res = rattrape ? rattrape.res : JSON.parse((await env.DB.prepare("SELECT resultat FROM defis WHERE semaine = ?").bind(x.f.semaine).first("resultat")) || "{}");
+        await env.DB.prepare("UPDATE defis SET resultat = ? WHERE semaine = ?").bind(JSON.stringify({ ...res, poste: true }), x.f.semaine).run();
+      }
+    }
   }
   let role = "rien";
   if (dernier) {

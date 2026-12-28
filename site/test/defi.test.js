@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { getPlatformProxy } from "wrangler";
-import worker, { debutSemaine, empreinte, idSemaine, texteAnnonce, tirage, tournerDefis } from "../src/index.js";
+import worker, { debutSemaine, empreinte, idSemaine, texteAnnonce, tirage, tournerDefis, webhookDefi } from "../src/index.js";
 
 const SITE = "https://apex.example";
 let proxy;
@@ -102,6 +102,27 @@ test("défi : tirage parmi les chronos, meilleur tour gardé, rang, clôture et 
   const moiA = await (await appel("/api/apex/defi/moi", { entetes: jeton(JA) })).json();
   assert.deepEqual([moiA.participations, moiA.podiums, moiA.victoires], [1, 1, 0]);
   assert.equal((await tournerDefis(env, d.fin + 120000)).clotures, 0); // déjà clos
+  // 28/12 : résultats clos mais jamais postés (webhook refusé) : rattrapés à la fois suivante, une seule fois
+  const vus = [];
+  const vrai = globalThis.fetch;
+  globalThis.fetch = async (u, o) => (vus.push(JSON.parse(o.body).content), new Response(null, { status: 204 }));
+  try {
+    const e2 = { ...env, DISCORD_WEBHOOK_DEFI: " https://discord.com/api/webhooks/123456/abc-DEF_9 " };
+    assert.equal((await tournerDefis(e2, d.fin + 180000)).annonce, "ok");
+    assert.ok(vus[0].includes("Bob") && vus[0].includes("terminé"), vus[0]);
+    assert.equal((await tournerDefis(e2, d.fin + 240000)).annonce, "rien"); // pas deux fois
+  } finally {
+    globalThis.fetch = vrai;
+  }
+});
+
+test("lien du webhook : espaces, guillemets, Discord PTB acceptés ; le reste refusé", () => {
+  const ok = "https://discord.com/api/webhooks/123456/abc-DEF_9";
+  assert.equal(webhookDefi({ DISCORD_WEBHOOK_DEFI: ` ${ok}\n` }), ok);
+  assert.equal(webhookDefi({ DISCORD_WEBHOOK_DEFI: `"${ok}"` }), ok);
+  assert.ok(webhookDefi({ DISCORD_WEBHOOK_DEFI: "https://ptb.discord.com/api/webhooks/1/x" }));
+  assert.equal(webhookDefi({ DISCORD_WEBHOOK_DEFI: "https://exemple.com/api/webhooks/1/x" }), null);
+  assert.equal(webhookDefi({}), null);
 });
 
 test("annonce Discord : podium et nouveau défi, FR + EN", () => {

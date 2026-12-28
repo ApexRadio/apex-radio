@@ -937,6 +937,12 @@ class Places:
             if how in ("pits", "out", "slow"):
                 # pas un dépassement : la voiture devant est rentrée aux stands, a abandonné ou s'est arrêtée
                 who = _driver(getattr(self, "prev_ahead", None))
+                last = getattr(self, "_reprise", None)
+                self._reprise = (pos, who, how, s.elapsed)
+                if last and last[:3] == (pos, who, how) and s.elapsed - last[3] < 120:
+                    # 27/12 (journal d'un joueur, LMU) : « Tu récupères une place, Szydlo, qui était devant toi, est en
+                    # difficulté. Tu es P13. » dit deux fois de suite : la place avait bougé d'un cran puis était revenue
+                    return
                 fr = f"{who}, qui était devant toi," if who else "la voiture devant"
                 en = f"{who}, who was ahead of you," if who else "the car ahead"
                 why = {

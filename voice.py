@@ -207,6 +207,21 @@ EXCLAIM = True  # voix Pocket : les « ! » sont gardés (le ton change : « Vic
 RADIO_EFFECT = False
 
 
+# 28/12 : drapeaux préparés à l'avance (phrases figées de strategy._flags), comme le spotter
+WARM_URGENT = (
+    "Drapeau jaune ! Ralentis.",
+    "Drapeau jaune sur tout le circuit, on ralentit !",
+    "Drapeau jaune ! Pas de dépassement, on lève le pied.",
+    "Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.",
+    "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
+    "Full course yellow! Slow down.",
+    "Full course yellow, slow it down!",
+    "Full course yellow! No overtaking, ease off.",
+    "Blue flag, faster car behind. Let it through.",
+    "Blue flag! Faster car coming, hold your line and let it by.",
+)
+
+
 def debit(text: str, spot: bool = False, urgent: bool = False) -> float:
     """Débit d'une phrase : le spotter et les alertes courtes (« Box, box ! », « Limiteur ! ») un peu plus vite ;
     les infos et les réponses à tes questions (urgentes elles aussi, mais plus longues) au débit normal."""
@@ -579,6 +594,7 @@ class Voice:
         self._cut = threading.Event()  # une annonce du spotter arrive : on coupe la phrase en cours
         self._busy = None  # None, "spot" ou "info" : ce qui est en train d'être dit
         self._spot_cache = {}  # phrases du spotter déjà prêtes (pas de calcul au moment de parler)
+        self._now_lock = threading.Lock()  # phrases prêtes jouées tout de suite (spotter, drapeaux)
         threading.Thread(target=self._worker, daemon=True).start()
 
     # ------------------------------------------------------------ chargement
@@ -758,6 +774,18 @@ class Voice:
         self.flush()
         self._hush.set()
 
+    def _play_now(self, wav: bytes) -> None:
+        try:
+            import numpy as np
+
+            with wave.open(io.BytesIO(wav)) as w:
+                rate = w.getframerate() or 22050
+                x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype("float32") / 32768.0
+            with self._now_lock:  # deux « à gauche » de suite : l'un après l'autre, pas l'un sur l'autre
+                play_stream(x, rate, output_index(self.out_name), stop=self._hush.is_set, latency="low")
+        except Exception as e:
+            print(f"  [radio direct] {e!r}")
+
     def spot_beep(self, side: str) -> None:
         """Spotter en bips (17/12) : deux bips dans l'oreille gauche (voiture à gauche), droite, les deux (des deux
         côtés), un bip grave et doux dans les deux oreilles quand c'est libre. Joué à part, sans couper la voix."""
@@ -792,8 +820,19 @@ class Voice:
 
         if spot and text.strip(" .!").lower() not in ("dégagé", "clear", "c'est libre"):
             self.spot_calls = getattr(self, "spot_calls", 0) + 1  # mode découverte : le spotter a parlé
+        libre = text.strip(" .!").lower() in ("dégagé", "clear", "c'est libre")
+        wav = self._ready(text, spot, urgent) if (spot or urgent) and not libre else None
+        if wav is not None and self._has_engine():
+            # 28/12 (joueurs : spotter et drapeaux en retard) : déjà prête, elle part tout de suite dans un flux à elle,
+            # au lieu d'attendre que la voix finisse de calculer la phrase en cours (plus lent depuis le cœur unique)
+            print(f"  [radio] {text}")
+            evenements.noter("radio", texte=text, urgent=True if urgent and not spot else None, spot=True if spot else None)
+            if self._busy == "info":
+                self._cut.set()
+            threading.Thread(target=self._play_now, args=(wav,), daemon=True).start()
+            return
         self._q.put((-1 if spot else 0 if urgent else 1, self._n, text, _t.monotonic(), spot, False))
-        if spot and self._busy == "info" and text.strip(" .!").lower() not in ("dégagé", "clear", "c'est libre"):
+        if spot and self._busy == "info" and not libre:
             self._cut.set()  # (« Dégagé » ne coupe personne : il attend la fin de la phrase)      # « à gauche ! » ne doit pas attendre la fin d'une phrase d'info
 
     # ------------------------------------------------------------ rendu
@@ -851,7 +890,7 @@ class Voice:
     def _wav(self, text: str, spot: bool, urgent: bool = False) -> bytes:
         rate = debit(text, spot, urgent)
         key = (self.loaded, self.volume, RADIO_EFFECT, rate, text)
-        if spot and key in self._spot_cache:
+        if (spot or urgent) and key in self._spot_cache:
             return self._spot_cache[key]
         kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
         # 23/12 au soir (Laurent) : le spotter parle avec la voix choisie pour l'ingé (avant, Siwis à part avec Estelle / Paul)
@@ -865,9 +904,14 @@ class Voice:
             wav = self._render_kokoro(spoken(text), rate)
         else:
             wav = self._render_piper(spoken(text), rate=rate)
-        if spot:
+        if spot or (urgent and text in WARM_URGENT):
             self._spot_cache[key] = wav
         return wav
+
+    def _ready(self, text: str, spot: bool, urgent: bool) -> bytes | None:
+        """La phrase est déjà prête (spotter, drapeaux) : elle peut partir tout de suite, sans attendre la voix."""
+        key = (self.loaded, self.volume, RADIO_EFFECT, debit(text, spot, urgent), text)
+        return self._spot_cache.get(key)
 
     def _has_engine(self) -> bool:
         """Une voix est chargée : Piper, Kokoro ou Pocket. 22/12 : avec Estelle choisie au démarrage, Piper n'était
@@ -886,6 +930,11 @@ class Voice:
         ):
             try:
                 self._wav(t, True)
+            except Exception:
+                pass
+        for t in WARM_URGENT[:5] if fr else WARM_URGENT[5:]:  # 28/12 : drapeaux prêts à l'avance (joueurs : en retard)
+            try:
+                self._wav(t, False, urgent=True)
             except Exception:
                 pass
 

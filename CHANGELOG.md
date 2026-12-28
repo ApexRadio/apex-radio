@@ -7,6 +7,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Spotter et drapeaux sans retard** : les annonces prêtes à l'avance (« à gauche », drapeau jaune, drapeau bleu) partent tout de suite, au lieu d'attendre que la voix finisse de préparer une autre phrase.
+- 🇬🇧 **Spotter and flags without delay**: calls prepared in advance ("car left", yellow flag, blue flag) go out at once, instead of waiting for the voice to finish preparing another sentence.
 - 🇫🇷 **Essais et qualif** : Apex annonce maintenant aussi les voitures plus rapides qui arrivent derrière, le trafic devant, le spotter et les voitures arrêtées devant (avant : en course seulement, alors qu'en multiclasse tout le monde roule ensemble).
 - 🇬🇧 **Practice and qualifying**: Apex now also calls faster cars coming up behind, traffic ahead, the spotter and cars stopped ahead (before: race only, though in multiclass everyone is on track together).
 - 🇫🇷 **Essence à la voix, en total** : « 60 litres dans le réservoir », « remplis jusqu'à 60 litres » règle le total voulu à la sortie de l'arrêt, sans calcul à faire. « Retire 10 litres » enlève 10 litres à ce qui était prévu.

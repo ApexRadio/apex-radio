@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Nouvelle voix d'homme en italien** : Nicola (Kokoro), en plus de Paola.
+- 🇬🇧 **New male voice in Italian**: Nicola (Kokoro), alongside Paola.
 - 🇫🇷 **iRacing** : les sorties de piste (1x) et pertes de contrôle (2x) sont annoncées avec ton total d'incidents, et combien il en reste avant la pénalité s'il y a une limite. Drapeau noir à rond orange annoncé. iRating : « quel iRating ? », et dans « qui est devant / derrière ». Aux stands, Apex garde les pneus si tu ne demandes rien (iRacing ne donne l'usure qu'au stand et cochait les 4 pneus tout seul) : dis « change les pneus ».
 - 🇬🇧 **iRacing**: off-tracks (1x) and loss of control (2x) are called with your incident total, and how many are left before the penalty if there's a limit. Meatball flag called. iRating: "what's the iRating?", and in "who's ahead / behind". In the pits, Apex keeps the tyres unless you ask (iRacing only gives wear in the pits and ticked all 4 tyres by itself): say "change the tyres".
 - 🇫🇷 **Moins de chutes d'images/s quand l'ingé parle** (voix Estelle, Paul et le pack) : la voix se calcule sur un seul cœur, étalé sur la phrase, et en priorité la plus basse de Windows, le jeu passe avant.

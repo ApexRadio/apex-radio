@@ -35,6 +35,8 @@ KOKORO = "kokoro"  # « dossier » des voix Kokoro (pas sur le dépôt des voix 
 KOKORO_MODEL = "kokoro-v1.0"
 KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KOKORO_RATE = 24000
+# 1re lettre du nom de la voix Kokoro -> langue espeak-ng (a : américain, b : britannique, i : italien)
+KOKORO_LANG = {"a": "en-us", "b": "en-gb-x-rp", "i": "it"}
 # Voix Pocket TTS (Kyutai, modèle français 6 couches, CC BY 4.0), converties pour Apex Radio sans PyTorch (pocket.py,
 # tools/pocket_export.py). Fichiers joints à une version de test du dépôt (jamais « latest »), pas d'autre hébergeur.
 POCKET = "pocket"
@@ -93,6 +95,8 @@ VOICES = {
     "sharvard": ("es", "es_ES-sharvard-medium", "es/es_ES/sharvard/medium/", 1, "Sharvard", True, 77),
     "davefx": ("es", "es_ES-davefx-medium", "es/es_ES/davefx/medium/", 0, "Davefx", False, 63),
     "paola": ("it", "it_IT-paola-medium", "it/it_IT/paola/medium/", 0, "Paola", True, 63),
+    # 28/12 : voix d'homme en italien (un joueur n'avait que Paola) ; Kokoro-82M, Apache 2.0
+    "nicola": ("it", KOKORO_MODEL, KOKORO, "im_nicola", "Nicola (Kokoro)", False, 350),
     "faber": ("pt", "pt_BR-faber-medium", "pt/pt_BR/faber/medium/", 0, "Faber", False, 63),
     "cadu": ("pt", "pt_BR-cadu-medium", "pt/pt_BR/cadu/medium/", 0, "Cadu", False, 63),
     "nathalie": ("nl", "nl_BE-nathalie-medium", "nl/nl_BE/nathalie/medium/", 0, "Nathalie", True, 63),
@@ -388,7 +392,7 @@ def light_session(model):
 
 class KokoroEngine:
     """Kokoro-82M (Apache 2.0) en ONNX, sans nouvelle dépendance : onnxruntime et numpy (déjà là pour Piper), et
-    l'espeak-ng de Piper pour les phonèmes (comme kokoro-onnx). Anglais seulement (la voix française de Kokoro est la
+    l'espeak-ng de Piper pour les phonèmes (comme kokoro-onnx). Anglais et italien (la voix française de Kokoro est la
     même personne que Siwis, en à peine mieux)."""
 
     def __init__(self, model: Path, voices: Path) -> None:
@@ -426,7 +430,7 @@ class KokoroEngine:
     def synth(self, text: str, voice: str, speed: float = 1.05) -> bytes:
         import numpy as np
 
-        lang = "en-gb-x-rp" if voice.startswith("b") else "en-us"
+        lang = KOKORO_LANG.get(voice[:1], "en-us")
         style_all = self.voices[voice]
         tok_name = "input_ids" if "input_ids" in self.inputs else "tokens"
         audio = []

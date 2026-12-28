@@ -118,6 +118,11 @@ PHRASES = {
         "note le pilote devant dangereux",
         "note le pilote derrière dangereux",
         "oublie ce pilote",
+        # 28/12 : « enregistre le setup » (au garage, comme le bouton Créer de l'atelier)
+        "enregistre le setup",
+        "enregistre mon setup",
+        "sauvegarde le setup",
+        "crée le setup",
     ],
     "en": [
         "fuel",
@@ -193,6 +198,8 @@ PHRASES = {
         "fix the bodywork",
         "no fuel at the next stop",
         "what would you change on the setup",
+        "save the setup",
+        "save my setup",
     ],
 }
 

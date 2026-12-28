@@ -953,6 +953,32 @@ SETUP_ASK = (
 )
 
 
+SETUP_CREATE = None  # branché par app.py : comme le bouton Créer de l'atelier setup (conseils proposés), renvoie la phrase
+# 28/12 (un joueur : « enregistre mon setup », Apex donnait ses conseils et semblait l'avoir fait). « garde ce setup »
+# n'en fait pas partie : c'est « on garde ce réglage » (pas de changement)
+SETUP_SAVE = (
+    r"\b(enregistr|sauvegard|sauve|cree|creer|fabrique|applique|ecri)\w*\b( moi| me| nous)?( le| la| les| mon| ma| mes| ce| ces| un| une| ton| les nouveaux| le nouveau)?"
+    r"( nouveaux?| nouvelles?)? (setup|reglages?|satope|set up)\b"
+    r"|\b(save|create|apply|write|make)( me)?( the| my| a| this| that| new)* (setup|set up)\b"
+)
+
+
+def setup_save(s) -> str:
+    """« Enregistre le setup » : au garage, l'atelier écrit son fichier APEX avec les conseils proposés."""
+    if getattr(s, "game", "lmu") != "lmu":
+        return L(
+            "L'atelier setup ne marche que sur Le Mans Ultimate pour l'instant.",
+            "The setup workshop only works on Le Mans Ultimate for now.",
+        )
+    if getattr(s, "on_track", False) and not (getattr(s, "in_pits", False) and getattr(s, "speed", 0) < 1):
+        return L(
+            "Je le fais au garage : redemande-le-moi une fois rentré, je n'écris pas de setup pendant que tu roules.",
+            "I'll do it in the garage: ask me again once you're in, I don't write a setup while you're driving.",
+        )
+    r = SETUP_CREATE() if SETUP_CREATE else None
+    return r or L("Je n'ai rien à changer au setup pour l'instant.", "Nothing to change in the setup for now.")
+
+
 def setup_after() -> str | None:
     """Au garage : ce que je changerais au setup d'après la séance qui vient de finir (None : pas de tours analysés)."""
     if SETUP_AFTER:
@@ -2577,6 +2603,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return why_strategy(s, p)
     if re.search(CLIP_RX, t):
         return clip_now(s, p)  # « garde ce moment » : clip OBS des dernières secondes
+    if re.search(SETUP_SAVE, t):
+        return setup_save(s)
     from pilotes import PILOTES
 
     r = PILOTES.reponse(t, s, _wanted_place(t))  # « note ce pilote dangereux », « oublie ce pilote »…

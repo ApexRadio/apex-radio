@@ -416,6 +416,55 @@ def loop(state: State, demo: bool) -> None:
 
     questions.SETUP_AFTER = setup_after
 
+    def setup_create_voice() -> str:
+        """« Enregistre le setup » (28/12, demandé par un joueur) : comme le bouton Créer de l'atelier, avec tous les
+        conseils proposés (cochés par défaut dans l'atelier). Écrit seulement le fichier APEX, jamais le setup du joueur."""
+        ws, tr = state.workshop, state.track()
+        if not ws.state(tr).get("current"):
+            return i18n.L(
+                "Dis-moi d'abord quel setup tu as chargé : atelier setup, étape 1. Ensuite je pourrai l'enregistrer.",
+                "First tell me which setup you loaded: setup workshop, step 1. Then I can save it.",
+            )
+        prop = ws.propose(
+            tr,
+            state.beh.issues,
+            state.beh.setup_findings(),
+            state.beh.live_controls(tr),
+            state.fuel.suggest(tr, getattr(ws, "mode", "Course")),
+            state.beh.brake_peaks,
+            state.beh.engine_peaks,
+        )
+        if prop.get("error"):
+            return prop["error"]
+        changes = prop.get("changes") or []
+        if not changes:
+            return i18n.L(
+                "Rien à changer au setup pour l'instant : je n'ai rien enregistré.",
+                "Nothing to change in the setup for now: I didn't save anything.",
+            )
+        if (getattr(state.beh, "laps_seen", 0) or 0) < 3 and not any(c.get("live") or c.get("fuel") for c in changes):
+            return i18n.L(
+                "Fais d'abord quelques tours propres, il m'en faut au moins 3 pour proposer un setup.",
+                "Do a few clean laps first, I need at least 3 to suggest a setup.",
+            )
+        keep = [f"{c['section']}|{c['key']}" for c in changes]
+        sig = (tr, ws.mode, tuple(sorted(keep)), None)
+        last = getattr(state, "_last_create", None)
+        if last and last[0] == sig and time.monotonic() - last[1] < 60 and last[2]:
+            out = dict(last[2])
+        else:
+            out = ws.create(tr, changes)
+            state._last_create = (sig, time.monotonic(), out if not out.get("error") else None)
+            if out.get("error"):
+                return out["error"]
+            state.beh.reset_analysis()
+        return i18n.L(
+            f"C'est fait : setup mis à jour, version {out['version'][1:]}. Recharge-le au garage, je refais l'analyse.",
+            f"Done: setup updated, version {out['version'][1:]}. Reload it in the garage, I'll redo the analysis.",
+        )
+
+    questions.SETUP_CREATE = setup_create_voice
+
     def apply_now(only: str | None = None) -> bool:
         """Ordre du pilote pour le prochain arrêt : on règle le menu des stands tout de suite (sans attendre l'approche
         de l'arrêt), sans marquer l'arrêt comme préparé : la préparation automatique pourra encore ajuster l'essence."""

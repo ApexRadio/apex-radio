@@ -8,6 +8,16 @@ function vide(texte) {
   $("bloc").hidden = true;
 }
 
+function ilYa(ms) {
+  // 28/12 : quand le tour a été fait (« il y a 12 min »)
+  const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if (m < 1) return T("à l'instant", "just now");
+  if (m < 60) return T(`il y a ${m} min`, `${m} min ago`);
+  const h = Math.round(m / 60);
+  if (h < 48) return T(`il y a ${h} h`, `${h} h ago`);
+  return T(`il y a ${Math.round(h / 24)} jours`, `${Math.round(h / 24)} days ago`);
+}
+
 function finDans(ms) {
   const h = Math.max(0, Math.round((ms - Date.now()) / 3600000));
   return h >= 48 ? T(`encore ${Math.round(h / 24)} jours`, `${Math.round(h / 24)} days left`) : T(`encore ${h} h`, `${h} h left`);
@@ -28,6 +38,14 @@ async function charger() {
     $("titre").textContent = `🏁 ${d.defi.circuit} · ${d.defi.groupe}`;
     const fin = new Date(d.defi.fin).toLocaleString(T("fr-FR", "en-GB"), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     $("fin").textContent = T(`Le Mans Ultimate · jusqu'au ${fin} (${finDans(d.defi.fin)})`, `Le Mans Ultimate · until ${fin} (${finDans(d.defi.fin)})`);
+    const t = d.lignes[0];
+    // 28/12 (idée de Laurent) : le meilleur du moment en gros, mis à jour tout seul
+    $("tete").hidden = !t;
+    if (t) $("tete").textContent = T(`🥇 En tête : ${t.pseudo} en ${chrono(t.temps_ms)} (${t.voiture}), ${ilYa(t.quand)}`, `🥇 Leading: ${t.pseudo} in ${chrono(t.temps_ms)} (${t.voiture}), ${ilYa(t.quand)}`);
+    $("maj").textContent = T(
+      `Mis à jour tout seul toutes les 30 secondes · dernière mise à jour ${new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`,
+      `Updates by itself every 30 seconds · last update ${new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`,
+    );
     if (!d.lignes.length) vide(T("Personne n'a encore roulé ce défi : à toi de jouer !", "Nobody has driven this challenge yet: your turn!"));
     else {
       const premier = d.lignes[0].temps_ms;
@@ -41,6 +59,7 @@ async function charger() {
             el("td", { class: "masquer-mobile", text: l.voiture }),
             el("td", { class: "temps", text: chrono(l.temps_ms), title: l.secteurs ? l.secteurs.map(chrono).join(" · ") : null }),
             el("td", { class: "ecart", text: ecart(l.temps_ms - premier) }),
+            el("td", { class: "masquer-mobile", text: l.quand ? ilYa(l.quand) : "" }),
           ),
         ),
       );
@@ -78,3 +97,7 @@ $("tourner").addEventListener("click", async () => {
 });
 
 charger();
+// 28/12 : classement en direct, relu toutes les 30 s quand la page est affichée
+setInterval(() => {
+  if (!document.hidden) charger().catch(() => {});
+}, 30000);

@@ -156,3 +156,7 @@ footer a { color: var(--muted); }
 /* mur des soutiens (accueil) */
 .pastille { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); font-size: 14px; }
 .pastille button { padding: 0 6px; font-size: 12px; }
+
+/* 28/12 : défi de la semaine, le meilleur du moment */
+.tete { font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0 0.2rem; }
+.petit-texte { font-size: 0.8rem; opacity: 0.7; }

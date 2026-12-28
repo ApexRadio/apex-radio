@@ -949,6 +949,7 @@ async function voirDefi(req, env) {
         voiture: x.voiture,
         temps_ms: x.temps_ms,
         secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
+        quand: x.quand, // 28/12 : « fait il y a 12 min » sur la page du défi
         moi: !!j && x.joueur === j.id,
       }))
     : [];

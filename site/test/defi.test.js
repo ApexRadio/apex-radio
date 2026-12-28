@@ -86,6 +86,7 @@ test("défi : tirage parmi les chronos, meilleur tour gardé, rang, clôture et 
     ],
   );
   assert.ok(!("joueur" in vue.lignes[0])); // les identifiants Discord ne sortent pas
+  assert.ok(Number.isInteger(vue.lignes[0].quand)); // 28/12 : « fait il y a 12 min » sur la page
   // une semaine plus tard : clôture, podium gardé, rien posté sans réglage
   const res = await tournerDefis(env, d.fin + 60000);
   assert.equal(res.clotures, 1);

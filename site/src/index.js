@@ -630,12 +630,36 @@ export function lireTrophees(d) {
   return { niveaux, chiffres, total, palier: palier(total) };
 }
 
+/** 28/12 : un PC réinitialisé renvoie des trophées presque à zéro : on garde le meilleur niveau jamais atteint. */
+export function garderMeilleurs(t, ancien) {
+  if (!ancien) return t;
+  let av, ac;
+  try {
+    av = JSON.parse(ancien.niveaux || "{}");
+    ac = JSON.parse(ancien.chiffres || "{}");
+  } catch {
+    return t;
+  }
+  const niveaux = {};
+  let total = 0;
+  for (const id of Object.keys(t.niveaux)) {
+    const a = Number.isInteger(av[id]) ? av[id] : 0;
+    niveaux[id] = Math.max(t.niveaux[id], a);
+    total += niveaux[id];
+  }
+  const chiffres = { ...t.chiffres };
+  for (const k of ["heures", "victoires", "relais"]) if (Number.isInteger(ac[k])) chiffres[k] = Math.max(chiffres[k], ac[k]);
+  if (typeof ac.depuis === "string" && ac.depuis && (!chiffres.depuis || ac.depuis < chiffres.depuis)) chiffres.depuis = ac.depuis;
+  return { niveaux, chiffres, total, palier: palier(total) };
+}
+
 async function recevoirTrophees(req, env) {
   const j = await joueurJeton(req, env);
   if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
   const d = await lireJson(req, 4096);
-  const t = lireTrophees(d);
-  if (!t) return erreur(400, "donnees", "Trophées illisibles");
+  const lu = lireTrophees(d);
+  if (!lu) return erreur(400, "donnees", "Trophées illisibles");
+  const t = garderMeilleurs(lu, await env.DB.prepare("SELECT niveaux, chiffres FROM trophees WHERE joueur = ?").bind(j.id).first());
   const version = d.version == null ? null : texte(d.version, 20);
   await env.DB.prepare(
     `INSERT INTO trophees (joueur, total, palier, niveaux, chiffres, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?)

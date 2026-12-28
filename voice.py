@@ -346,17 +346,38 @@ def _radio(pcm16: bytes, rate: int, volume: float = 1.3) -> bytes:
     return (np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()
 
 
-def light_options():
+def light_options(threads: int = 2):
     """Réglages du calcul de la voix : peu de cœurs, et pas d'attente active entre deux calculs, pour que le jeu
     garde ses images par seconde (retour d'un pilote, 20/12 : grosse chute d'images/s à chaque phrase)."""
     import onnxruntime as ort
 
     so = ort.SessionOptions()
-    so.intra_op_num_threads = 2
+    so.intra_op_num_threads = threads
     so.inter_op_num_threads = 1
     so.add_session_config_entry("session.intra_op.allow_spinning", "0")
     so.add_session_config_entry("session.inter_op.allow_spinning", "0")
     return so
+
+
+# 28/12 (plusieurs joueurs, dont un Ryzen 7 5700X avec Paul : chutes d'images/s quand l'ingé parle). Les voix Pocket
+# (Estelle, Paul, le pack) se calculent pendant que l'ingé parle. Mesuré : le même travail au total sur 1 ou 2 cœurs
+# (≈ 0,4 s de calcul par seconde de voix), mais sur 1 seul cœur il est étalé au lieu de prendre deux cœurs d'un coup,
+# et reste plus de 2 fois plus rapide que la parole, même sur un petit processeur. Le fil de la voix passe aussi en
+# priorité la plus basse de Windows (Voice._worker) : le jeu passe avant.
+POCKET_THREADS = 1
+
+
+def lower_this_thread() -> bool:
+    """Le fil qui calcule la voix passe en priorité « la plus basse » (Windows seulement, ce fil seulement)."""
+    if sys.platform != "win32":
+        return False
+    try:
+        import ctypes
+
+        k = ctypes.windll.kernel32
+        return bool(k.SetThreadPriority(k.GetCurrentThread(), -2))  # THREAD_PRIORITY_LOWEST
+    except Exception:
+        return False
 
 
 def light_session(model):
@@ -581,7 +602,7 @@ class Voice:
                 if pk is None:
                     import pocket
 
-                    self._pocket = pocket.PocketVoice(onnx.parent, speaker, sess_options=light_options())
+                    self._pocket = pocket.PocketVoice(onnx.parent, speaker, sess_options=light_options(POCKET_THREADS))
                 elif getattr(self, "speaker", None) != speaker:
                     self._pocket.set_voice(speaker)
                 self._model, self.speaker = name, speaker
@@ -956,6 +977,7 @@ class Voice:
         return 45.0 if prio <= 0 else 25.0  # urgent / réponse à ta question : plus de patience
 
     def _worker(self) -> None:
+        lower_this_thread()
         self._load()
         self._warm()
         while True:

@@ -681,6 +681,7 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Speed, throttle, brake, steering and line of the lap on the leaderboard, so other drivers can compare with it in COMPARE.">Vitesse, gaz, frein, volant et trajectoire du tour au classement, pour que les autres pilotes s'y comparent dans COMPARER.</div>
       <div class="setrow"><label for="sitetroph" data-en="Send my trophies (website and Discord roles)">Envoyer mes trophées (site et rôles Discord)</label><div class="setctl"><input type="checkbox" id="sitetroph"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Your 🏆 trophies show on your account and next to your name on the leaderboard. On the Apex Radio Discord, your role follows them: click the server name → « Linked Roles ».">Tes 🏆 trophées s'affichent dans ton compte et à côté de ton pseudo au classement. Sur le Discord Apex Radio, ton rôle les suit : clique sur le nom du serveur → « Rôles liés ».</div>
+      <div class="setrow"><span data-en="Reinstalled Apex or changed PC? Get your personal bests back from the website.">Apex réinstallé ou nouveau PC ? Reprends tes records perso depuis le site.</span><div class="setctl"><button id="siterestore" class="pill" data-en="⬇️ Get my records back">⬇️ Récupérer mes records</button></div></div>
       <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap;align-items:center"><a class="pill" href="https://apex-radio.lolotuner.workers.dev" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none" data-en="Open the website">Ouvrir le site</a><span id="sitemsg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
     <section class="setsec" id="dsec" hidden><h2>🎮 <span data-en="Discord status">Statut Discord</span></h2>
@@ -2086,6 +2087,18 @@ $("sitetroph").onchange = async e => {
   await sitePost("trophees", { on });
   siteSay(on ? T("Tes trophées partent sur le site dans quelques secondes.", "Your trophies go to the website in a few seconds.")
     : T("Tes trophées sont retirés du site.", "Your trophies are removed from the website."));
+};
+$("siterestore").onclick = async () => {
+  siteSay(T("Récupération de tes records…", "Getting your records back…"));
+  const j = await sitePost("recuperer");
+  if (!j.ok) {
+    siteSay(j.why === "not-linked" ? T("Relie d'abord Apex au site avec « Relier mon compte ».", "Link Apex to the website first with \"Link my account\".") : siteError(j.why || "?"));
+    return;
+  }
+  const n = (j.added || 0) + (j.better || 0);
+  siteSay(n ? T(`✓ ${n} record(s) récupéré(s) depuis le site. Ils sont dans RECORDS.`, `✓ ${n} record(s) restored from the website. They're in RECORDS.`)
+    : j.total ? T("Tes records sont déjà à jour ici.", "Your records are already up to date here.")
+    : T("Aucun record sur le site pour ce compte.", "No records on the website for this account."));
 };
 $("wssitego").onclick = async () => {
   $("wssharemsg").textContent = T("Envoi…", "Sending…");

@@ -428,6 +428,7 @@ def entry(key: str, rec: dict) -> dict | None:
     v = _version()
     if v:
         body["version"] = v[:20]
+    body["cle"] = str(key)[:200]  # 28/12 : pour « Récupérer mes records » après une réinstallation
     return body
 
 
@@ -444,10 +445,11 @@ def sync(records: dict | None = None) -> int:
         except Exception:
             return 0  # pas de records, ou fichier en cours d'écriture : ce sera pour la prochaine fois
     sent = dict(d.get("envoyes") or {})
+    keyed = set(d.get("cles") or [])  # 28/12 : records dont le site connaît la clé d'Apex
     todo = []
     for k, r in (records or {}).items():
         body = entry(k, r)
-        if body and body["temps_ms"] < int(sent.get(k) or 10**9):
+        if body and (body["temps_ms"] < int(sent.get(k) or 10**9) or k not in keyed):
             todo.append((k, body))
     n = 0
     for i, (k, body) in enumerate(todo[:MAX_PAR_ENVOI]):
@@ -458,10 +460,13 @@ def sync(records: dict | None = None) -> int:
             _forget("delie")
             return n
         if code == 200 and res.get("ok"):
-            sent[k] = body["temps_ms"]
-            n += 1
+            keyed.add(k)
+            if body["temps_ms"] < int(sent.get(k) or 10**9):
+                n += 1  # nouveau record (pas un simple envoi de la clé d'un record déjà sur le site)
+            sent[k] = min(body["temps_ms"], int(sent.get(k) or 10**9))
         elif code == 400:
             sent[k] = body["temps_ms"]  # refusé par le site (données incomplètes) : inutile de réessayer
+            keyed.add(k)
         else:
             _state["error"] = "reseau" if code == 0 else f"site {code}"
             break  # site injoignable ou limite atteinte : on réessaiera plus tard
@@ -469,6 +474,7 @@ def sync(records: dict | None = None) -> int:
         cur = _load()
         if cur.get("jeton") == tok:  # pas délié entre-temps
             cur["envoyes"] = {**(cur.get("envoyes") or {}), **sent}
+            cur["cles"] = sorted(set(cur.get("cles") or []) | keyed)
             _save(cur)
     if n:
         _state["sent"] += n
@@ -476,6 +482,98 @@ def sync(records: dict | None = None) -> int:
             _state["error"] = ""  # le site répond de nouveau
         print(f"  Site Apex : {n} chrono(s) envoyé(s) au classement.")
     return n
+
+
+# ------------------------------------------------------------------ récupérer ses records (28/12)
+GAME_SUFFIX = {v: k for k, v in SUFFIXES.items()}  # jeu du site -> fin du nom du circuit dans Apex
+DEFAULT_CLASS = {"lmu": "Inconnue", "acevo": "AC EVO", "ac": "AC1", "ams2": "AMS2", "iracing": "iRacing"}
+LAPTIMES = None  # les records en mémoire d'Apex (laptimes.LapTimes), branché par app.py
+
+
+def rebuild_key(t: dict) -> str:
+    """Clé de records.json pour un tour du site sans clé d'Apex (envoyé avant le 28/12) : la plus proche possible."""
+    jeu = str(t.get("jeu") or "lmu")
+    track = str(t.get("circuit") or "") + GAME_SUFFIX.get(jeu, "")
+    cls = str(t.get("classe") or "") or DEFAULT_CLASS.get(jeu, "Inconnue")
+    car = str(t.get("voiture") or "")
+    return f"{track} | {cls}" + (f" | {car}" if car and car != cls else "")
+
+
+def site_record(t: dict) -> tuple[str, dict] | None:
+    """Un tour du site -> (clé, record) pour records.json, ou None s'il ne tient pas debout."""
+    try:
+        ms = int(t.get("temps_ms"))
+    except (TypeError, ValueError):
+        return None
+    if not 20000 <= ms <= 3600000 or not t.get("circuit"):
+        return None
+    cle = t.get("cle")
+    key = cle if isinstance(cle, str) and " | " in cle and len(cle) <= 200 else rebuild_key(t)
+    rec = {"lap": ms / 1000.0, "car": str(t.get("voiture") or ""), "site": True}
+    try:
+        rec["date"] = datetime.fromtimestamp(int(t.get("quand")) / 1000).strftime("%d/%m/%Y")
+    except (TypeError, ValueError, OverflowError, OSError):
+        pass
+    sec = t.get("secteurs")
+    if isinstance(sec, list) and 2 <= len(sec) <= 3 and all(isinstance(x, int) and x > 0 for x in sec):
+        rec["sectors"] = [x / 1000.0 for x in sec]
+    return key, rec
+
+
+def restore() -> dict:
+    """« Récupérer mes records » : les records du site qui manquent ici (ou meilleurs qu'ici) reviennent dans Apex.
+    Les records d'ici plus rapides ne sont jamais remplacés."""
+    tok = str(_load().get("jeton") or "")
+    if not JETON_RX.match(tok):
+        return {"ok": False, "why": "not-linked"}
+    code, res = _call("GET", "/api/apex/mes-tours", None, tok, timeout=20)
+    if code == 401:
+        _forget("delie")
+        return {"ok": False, "why": "delie"}
+    if code != 200 or not res.get("ok"):
+        return {"ok": False, "why": "reseau" if code == 0 else f"site {code}"}
+    lt = LAPTIMES
+    if lt is not None:
+        records = lt.records
+    else:
+        try:
+            records = json.loads(RECORDS.read_text(encoding="utf-8"))
+        except Exception:
+            records = {}
+    added = better = 0
+    got = {}
+    for t in res.get("tours") or []:
+        kr = site_record(t) if isinstance(t, dict) else None
+        if not kr:
+            continue
+        key, rec = kr
+        mine = records.get(key)
+        try:
+            mine_lap = float(mine.get("lap")) if isinstance(mine, dict) else None
+        except (TypeError, ValueError):
+            mine_lap = None
+        if mine_lap is not None and mine_lap <= rec["lap"] + 1e-6:
+            continue
+        added, better = (added + 1, better) if mine_lap is None else (added, better + 1)
+        records[key] = rec
+        got[key] = round(rec["lap"] * 1000)
+    if got:
+        try:
+            if lt is not None:
+                lt._save()
+            else:
+                RECORDS.parent.mkdir(parents=True, exist_ok=True)
+                RECORDS.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            return {"ok": False, "why": "fichier"}
+        with _lock:
+            cur = _load()
+            if cur.get("jeton") == tok:
+                cur["envoyes"] = {**(cur.get("envoyes") or {}), **got}  # déjà sur le site : pas renvoyés
+                cur["cles"] = sorted(set(cur.get("cles") or []) | set(got))
+                _save(cur)
+    print(f"  Site Apex : {added} record(s) récupéré(s), {better} amélioré(s).")
+    return {"ok": True, "added": added, "better": better, "total": len(res.get("tours") or [])}
 
 
 def _check() -> None:

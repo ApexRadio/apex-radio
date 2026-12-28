@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Récupérer mes records** (⚙️ Réglages → Site Apex) : après une réinstallation ou sur un nouveau PC, tes records perso reviennent depuis le site (si Apex y était relié). Un record d'ici plus rapide n'est jamais remplacé.
+- 🇬🇧 **Get my records back** (⚙️ Settings → Apex website): after a reinstall or on a new PC, your personal bests come back from the website (if Apex was linked to it). A faster record here is never replaced.
 - 🇫🇷 **Record du site à la radio** 🌐 : quand ton tour bat le meilleur temps du classement du site Apex sur ce circuit et dans ta catégorie, l'ingé le dit en une phrase (« Record du site Apex dans ta catégorie ! Tu passes devant Max. »). Compte relié et records partagés seulement, jamais en course.
 - 🇬🇧 **Website record on the radio** 🌐: when your lap beats the Apex website's best time on this track and in your class, the engineer says so in one line. Linked account and shared records only, never in a race.
 - 🇫🇷 **Compare-toi aux pilotes du site** 📈 : dans COMPARER, le bouton « 🌐 Tours du site » montre le classement du circuit ; « Comparer » charge le tour d'un autre pilote en B, virage par virage (vitesse, gaz, frein, volant, trajectoire). Nouvelle case ⚙️ Réglages → Site Apex : « Partager aussi le tracé de mes records » (décochée par défaut ; Apex te le propose une fois à l'accueil).

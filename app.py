@@ -273,6 +273,9 @@ def loop(state: State, demo: bool) -> None:
     questions.VOICE, questions.ENG = state.voice, eng
     lt = LapTimes()
     questions.LAPTIMES = lt
+    import siteapex as _site
+
+    _site.LAPTIMES = lt  # « Récupérer mes records » met à jour les records en mémoire, pas seulement le fichier
     beh = Behavior(state.map)
     lt.beh = beh  # pour dire dans quel virage le tour a été invalidé
     beh.say = lambda key, text, **kw: eng.say(key, text, elapsed=state.snap.elapsed)
@@ -1524,6 +1527,8 @@ def make_handler(state: State):
                 elif what == "trophees":
                     siteapex.set_trophies(bool(req.get("on")))
                     out = {"ok": True}
+                elif what == "recuperer":  # 28/12 : après une réinstallation, ses records reviennent du site
+                    out = siteapex.restore()
                 elif what == "traces":
                     siteapex.set_traces(bool(req.get("on")))
                     out = {"ok": True}

@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Essais et qualif** : Apex annonce maintenant aussi les voitures plus rapides qui arrivent derrière, le trafic devant, le spotter et les voitures arrêtées devant (avant : en course seulement, alors qu'en multiclasse tout le monde roule ensemble).
+- 🇬🇧 **Practice and qualifying**: Apex now also calls faster cars coming up behind, traffic ahead, the spotter and cars stopped ahead (before: race only, though in multiclass everyone is on track together).
 - 🇫🇷 **Essence à la voix, en total** : « 60 litres dans le réservoir », « remplis jusqu'à 60 litres » règle le total voulu à la sortie de l'arrêt, sans calcul à faire. « Retire 10 litres » enlève 10 litres à ce qui était prévu.
 - 🇬🇧 **Fuel by voice, as a total**: "60 litres in the tank", "fill up to 60 litres" sets the total you want leaving the stop, no maths needed. "Remove 10 litres" takes 10 litres off what was planned.
 - 🇫🇷 **Nouvelle voix d'homme en italien** : Nicola (Kokoro), en plus de Paola.

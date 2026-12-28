@@ -205,7 +205,8 @@ class Incidents:
         if not s.on_track or key != getattr(self, "_key", None):
             self._key = key
             self.moved, self.first, self.told = {}, {}, {}  # nouvelle séance : les numéros de voiture changent
-        if not s.on_track or s.game_phase not in (5, 6) or s.in_pits or s.session == "qualif":
+        # 28/12 (joueur) : aussi en qualif, une voiture arrêtée devant est aussi dangereuse qu'en course
+        if not s.on_track or s.game_phase not in (5, 6) or s.in_pits:
             self.since.clear()
             self.active = []
             return

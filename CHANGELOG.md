@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Atelier setup à la voix** : « enregistre le setup » (au garage, sur LMU) fait comme le bouton Créer : Apex met à jour son fichier APEX avec ses conseils, sans jamais toucher à ton setup. En piste, il attend que tu sois rentré.
+- 🇬🇧 **Setup workshop by voice**: "save the setup" (in the garage, on LMU) works like the Create button: Apex updates its APEX file with its advice, never touching your setup. On track, it waits until you're in.
 - 🇫🇷 **Voix** : si la voix choisie ne peut pas être téléchargée, Apex garde la voix actuelle et le dit (avant, il parlait avec une autre voix que celle choisie).
 - 🇬🇧 **Voice**: if the chosen voice can't be downloaded, Apex keeps the current one and says so (before, it spoke with a different voice).
 - 🇫🇷 **Places** : « Tu récupères une place, … est en difficulté » n'est plus dit deux fois de suite pour la même voiture.

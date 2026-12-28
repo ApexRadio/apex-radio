@@ -1722,12 +1722,13 @@ async function wsLoad(keepChecks) {
     $("wscurrent").textContent += "  ⚠️ " + T(`Ce setup a été fait pour la ${carLabel(WS.mismatch.setup)}, mais tu es en ${carLabel(WS.mismatch.car)}.`, `This setup was made for the ${carLabel(WS.mismatch.setup)}, but you're in the ${carLabel(WS.mismatch.car)}.`)
       + (lmp2 ? T(" Même voiture : la copie APEX sera convertie pour ta version.", " Same car: the APEX copy will be converted for your version.") : "");
   }
-  const ch = WS.changes || [];
+  const ch = WS.fixed ? (WS.changes || []).filter(c => c.live || c.fuel) : (WS.changes || []);
   if (WS.factory) $("wsstatus").textContent = WS.error || "";
   else if (!WS.current) $("wsstatus").textContent = T("Choisis d'abord le setup chargé dans le jeu (étape 1).", "First choose the setup loaded in the game (step 1).");
   renderRace();
   if (WS.factory || !WS.current) {}
   else if ((WS.analysis_laps || 0) < 3 && !ch.some(c => c.live || c.fuel)) $("wsstatus").textContent = T(`Fais quelques tours propres : l'analyse en a ${WS.analysis_laps || 0}, il en faut au moins 3.`, `Do a few clean laps: the analysis has ${WS.analysis_laps || 0}, it needs at least 3.`);
+  else if (WS.fixed && !ch.length) $("wsstatus").textContent = T("Setup fixe : pas de changement de réglages proposé.", "Fixed setup: no setup changes suggested.");
   else $("wsstatus").textContent = ch.length ? T("Coche les réglages à appliquer :", "Tick the changes to apply:") : T("Rien à changer pour l'instant : la voiture est équilibrée.", "Nothing to change for now: the car is balanced.");
   $("wstable").innerHTML = ch.length ? `<tr><th></th><th>${T("Réglage", "Setting")}</th><th>${T("Actuel", "Current")}</th><th>${T("Proposé", "Suggested")}</th></tr>` + ch.map(c => {
     const k = `${c.section}|${c.key}`, on = checks && wsSeen.has(k) ? checks.has(k) : true;
@@ -1783,16 +1784,28 @@ function fillFiles() {
 }
 $("wsfolder").onchange = () => { wsPick = { folder: $("wsfolder").value, file: null }; fillFiles(); };
 $("wsfile").onchange = () => { wsPick = { folder: $("wsfolder").value, file: $("wsfile").value }; };
+function fixedRow() {
+  // 28/12 (un joueur) : en setup fixe, l'ingé ne doit plus proposer de changements de réglages
+  return `<label class="race" style="cursor:pointer"><input type="checkbox" id="wsfixed" ${WS.fixed ? "checked" : ""}> <span>${T("Setup fixe (course à setup imposé) : pas de conseils de réglages, seulement le pilotage", "Fixed setup (setup-locked race): no setup advice, driving tips only")}</span></label>`;
+}
+function bindFixed() {
+  const c = $("wsfixed");
+  if (c) c.onchange = async () => {
+    await fetch("/api/setup/race", { method: "POST", body: JSON.stringify({ fixed: c.checked }) });
+    wsLoad(false);
+  };
+}
 function renderRace() {
   const f = WS.fuel || {}, box = $("wsrace");
-  if (WS.mode !== "Course" && WS.mode !== "Qualif") { box.innerHTML = ""; return; }
-  const q = WS.mode === "Qualif";
   if (document.activeElement && box.contains(document.activeElement)) return;
+  if (WS.mode !== "Course" && WS.mode !== "Qualif") { box.innerHTML = fixedRow(); bindFixed(); return; }
+  const q = WS.mode === "Qualif";
   const conso = f.fpl ? T(`conso mesurée ${f.fpl.toFixed(2).replace(".", ",")} L/tour`, `measured consumption ${f.fpl.toFixed(2)} L/lap`) : T("conso pas encore mesurée", "consumption not measured yet");
   const res = f.litres ? `<b style="color:#FFE500">${f.litres} L ${T("au départ", "at the start")}</b> (${esc(f.why)})` : esc(f.why || "");
   box.innerHTML = `<div class="race"><span>${q ? T("Durée de la qualif", "Qualifying length") : T("Durée de la course", "Race length")}</span><input id="racemin" type="number" min="1" max="1440" step="1" value="${f.race_min || ""}" aria-label="${q ? T("Durée de la qualif en minutes", "Qualifying length in minutes") : T("Durée de la course en minutes", "Race length in minutes")}"> min
     <span class="muted">${T("ou", "or")}</span><input id="racelaps" type="number" min="1" max="500" value="${f.race_laps || ""}" aria-label="${q ? T("Nombre de tours lancés", "Number of flying laps") : T("Nombre de tours", "Number of laps")}"> ${q ? T("tours lancés", "flying laps") : T("tours", "laps")}
-    <button id="raceok" class="pitm">OK</button></div><div>${conso} · ${res}</div>`;
+    <button id="raceok" class="pitm">OK</button></div><div>${conso} · ${res}</div>${fixedRow()}`;
+  bindFixed();
   const saveRace = async () => {
     const minutes = Number($("racemin").value) || null, laps = Number($("racelaps").value) || null;
     await fetch("/api/setup/race", { method: "POST", body: JSON.stringify({ minutes: laps ? null : minutes, laps, mode: WS.mode }) });

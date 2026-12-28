@@ -2076,290 +2076,290 @@
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:1154",
+   "ou": "app.py:1167",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:1173",
+   "ou": "app.py:1186",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:1177",
+   "ou": "app.py:1190",
    "texte": "Todavía nada que repetir."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:1185",
+   "ou": "app.py:1198",
    "texte": "Radio en español."
   },
   {
    "fr": "/api/laps/export",
    "en": "/api/laps/import",
-   "ou": "app.py:1213",
+   "ou": "app.py:1226",
    "texte": "/api/laps/export"
   },
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1281",
+   "ou": "app.py:1300",
    "texte": "Prueba de radio, así suena."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1288",
+   "ou": "app.py:1307",
    "texte": "Prueba de radio, nivel de volumen."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1293",
+   "ou": "app.py:1312",
    "texte": "/api/lmu/key"
-  },
-  {
-   "fr": "/api/setup/dir",
-   "en": "/api/setup/pickdir",
-   "ou": "app.py:1454",
-   "texte": "/api/setup/dir"
   },
   {
    "fr": "Radio coupée.",
    "en": "Radio off.",
-   "ou": "app.py:146",
+   "ou": "app.py:147",
    "texte": "Radio apagada."
+  },
+  {
+   "fr": "/api/setup/dir",
+   "en": "/api/setup/pickdir",
+   "ou": "app.py:1473",
+   "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1474",
+   "ou": "app.py:1493",
    "texte": "Recibido, {0}."
   },
   {
    "fr": "Radio active.",
    "en": "Radio on.",
-   "ou": "app.py:154",
+   "ou": "app.py:155",
    "texte": "Radio activada."
   },
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1541",
+   "ou": "app.py:1560",
    "texte": "✅ Apex Radio está vinculado a este canal: los tiempos, setups y resúmenes que comparta el equipo llegarán aquí."
   },
   {
    "fr": "Mode silence : je ne te dis plus que l'urgent.",
    "en": "Quiet mode: urgent calls only.",
-   "ou": "app.py:161",
+   "ou": "app.py:162",
    "texte": "Modo silencio: solo avisos urgentes."
   },
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-   "ou": "app.py:1616",
+   "ou": "app.py:1635",
    "texte": "El taller de AC EVO no está listo."
   },
   {
    "fr": "Fin du silence, je te redonne toutes les infos.",
    "en": "Quiet mode off, back to full info.",
-   "ou": "app.py:163",
+   "ou": "app.py:164",
    "texte": "Modo silencio desactivado, vuelve toda la información."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1630",
+   "ou": "app.py:1649",
    "texte": "Este setup ya no existe."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1643",
+   "ou": "app.py:1662",
    "texte": "Guardado en {0}. Cárgalo en el garaje."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1675",
+   "ou": "app.py:1694",
    "texte": "Setup restaurado a la versión {0}. Recárgalo en el garaje."
-  },
-  {
-   "fr": "C'est enregistré dans {0}.",
-   "en": "Saved as {0}.",
-   "ou": "app.py:1721",
-   "texte": "Guardado en {0}."
-  },
-  {
-   "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
-   "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1728",
-   "texte": "Setup {0} actualizado, versión {1}. Recárgalo en el garaje, rehago el análisis."
   },
   {
    "fr": "Spotter activé.",
    "en": "Spotter on.",
-   "ou": "app.py:173",
+   "ou": "app.py:174",
    "texte": "Spotter activado."
   },
   {
    "fr": "Spotter coupé.",
    "en": "Spotter off.",
-   "ou": "app.py:173",
+   "ou": "app.py:174",
    "texte": "Spotter desactivado."
+  },
+  {
+   "fr": "C'est enregistré dans {0}.",
+   "en": "Saved as {0}.",
+   "ou": "app.py:1740",
+   "texte": "Guardado en {0}."
+  },
+  {
+   "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
+   "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
+   "ou": "app.py:1747",
+   "texte": "Setup {0} actualizado, versión {1}. Recárgalo en el garaje, rehago el análisis."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1756",
+   "ou": "app.py:1775",
    "texte": "Prueba de radio, ¿me oyes aquí?"
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1776",
+   "ou": "app.py:1795",
    "texte": "Descargo la voz de {1}, {2} toma la radio en un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1783",
+   "ou": "app.py:1802",
    "texte": "Prueba de radio. ¿Me recibes? Estamos listos para correr."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2171",
+   "ou": "app.py:2190",
    "texte": "Esta carpeta no contiene setups de LMU."
   },
   {
    "fr": "{0} de {1} à {2}, pour {3}",
    "en": "{0} from {1} to {2}, for {3}",
-   "ou": "app.py:384",
+   "ou": "app.py:387",
    "texte": "{0} de {1} a {2}, para {3}"
   },
   {
    "fr": "Pour le setup, je te propose : ",
    "en": "For the setup, I suggest: ",
-   "ou": "app.py:391",
+   "ou": "app.py:394",
    "texte": "Para el setup, te propongo: "
   },
   {
    "fr": ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
    "en": ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-   "ou": "app.py:393",
+   "ou": "app.py:396",
    "texte": ". Está marcado en el taller de setup: haz clic en Crear y vuelve a cargar el setup en el garaje."
   },
   {
    "fr": "J'ai noté des choses à améliorer, mais les réglages qui les corrigent sont déjà au bout de leur plage sur ce setup. Rien de nouveau à changer pour l'instant.",
    "en": "I noted things to improve, but the settings that fix them are already at the end of their range on this setup. Nothing new to change for now.",
-   "ou": "app.py:399",
+   "ou": "app.py:402",
    "texte": "He anotado cosas a mejorar, pero los reglajes que las corrigen ya están al límite en este setup. Nada nuevo que cambiar por ahora."
+  },
+  {
+   "fr": "Tu roules en setup fixe : je ne propose pas de changement de réglages, seulement des conseils de pilotage.",
+   "en": "You're on a fixed setup: I don't suggest setup changes, only driving tips.",
+   "ou": "app.py:416",
+   "texte": "Corres con setup fijo: no propongo cambios de reglajes, solo consejos de pilotaje."
+  },
+  {
+   "fr": "Tu roules en setup fixe : je n'enregistre pas de setup. Décoche « Setup fixe » dans l'atelier si ce n'est plus le cas.",
+   "en": "You're on a fixed setup: I don't save a setup. Untick \"Fixed setup\" in the workshop if that's no longer the case.",
+   "ou": "app.py:432",
+   "texte": "Corres con setup fijo: no guardo ningún setup. Desmarca «Setup fijo» en el taller si ya no es el caso."
   },
   {
    "fr": "Dis-moi d'abord quel setup tu as chargé : atelier setup, étape 1. Ensuite je pourrai l'enregistrer.",
    "en": "First tell me which setup you loaded: setup workshop, step 1. Then I can save it.",
-   "ou": "app.py:424",
+   "ou": "app.py:437",
    "texte": "Dime primero qué setup has cargado: taller de setup, paso 1. Luego podré guardarlo."
   },
   {
    "fr": "Rien à changer au setup pour l'instant : je n'ai rien enregistré.",
    "en": "Nothing to change in the setup for now: I didn't save anything.",
-   "ou": "app.py:441",
+   "ou": "app.py:454",
    "texte": "Nada que cambiar en el setup por ahora: no he guardado nada."
   },
   {
    "fr": "Fais d'abord quelques tours propres, il m'en faut au moins 3 pour proposer un setup.",
    "en": "Do a few clean laps first, I need at least 3 to suggest a setup.",
-   "ou": "app.py:446",
+   "ou": "app.py:459",
    "texte": "Haz primero unas vueltas limpias, necesito al menos 3 para proponer un setup."
   },
   {
    "fr": "C'est fait : setup mis à jour, version {0}. Recharge-le au garage, je refais l'analyse.",
    "en": "Done: setup updated, version {0}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:461",
+   "ou": "app.py:474",
    "texte": "Hecho: setup actualizado, versión {0}. Vuelve a cargarlo en el garaje, rehago el análisis."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:521",
+   "ou": "app.py:534",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:578",
+   "ou": "app.py:591",
    "texte": "Tu setup {0} está hecho para el {1}, y vas en el {2}. Sin problema: es el mismo coche, convierto la copia APEX para tu versión."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:589",
+   "ou": "app.py:602",
    "texte": "Cuidado, tu setup {0} está hecho para el {1}, pero vas en el {2}. Mejor carga un setup hecho para este coche."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:787",
+   "ou": "app.py:799",
    "texte": "Cuidado, tienes cargado el setup de clasificación para la carrera. Si quieres el de carrera, cámbialo en el garaje antes de la salida."
   },
   {
    "fr": "Pour le setup, voici ce que je changerais : ",
    "en": "For the setup, here's what I'd change: ",
-   "ou": "behavior.py:1023",
+   "ou": "behavior.py:1032",
    "texte": "Para el setup, esto es lo que cambiaría: "
   },
   {
    "fr": ". J'ouvre l'atelier setup avec mes propositions.",
    "en": ". I'm opening the setup workshop with my suggestions.",
-   "ou": "behavior.py:1026",
+   "ou": "behavior.py:1035",
    "texte": ". Abro el taller de setup con mis sugerencias."
   },
   {
    "fr": "arrière instable, signalé par toi",
    "en": "unstable rear, reported by you",
-   "ou": "behavior.py:1043",
+   "ou": "behavior.py:1052",
    "texte": "trasera inestable, avisada por ti"
   },
   {
    "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
    "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
-   "ou": "behavior.py:1044",
+   "ou": "behavior.py:1053",
    "texte": "un punto más de control de tracción, frena un poco antes para entrar más despacio y acelera de forma más progresiva"
   },
   {
    "fr": "sous-virage, signalé par toi",
    "en": "understeer, reported by you",
-   "ou": "behavior.py:1049",
+   "ou": "behavior.py:1058",
    "texte": "subviraje, avisado por ti"
   },
   {
    "fr": "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
    "en": "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
-   "ou": "behavior.py:1050",
+   "ou": "behavior.py:1059",
    "texte": "frena un poco antes y en línea recta, espera a que el tren delantero muerda antes de acelerar"
   },
   {
    "fr": "{0} {1}, signalé par toi",
    "en": "{0} {1}, reported by you",
-   "ou": "behavior.py:1056",
+   "ou": "behavior.py:1065",
    "texte": "{0} {1}, indicado por ti"
-  },
-  {
-   "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
-   "en": "Copy, I see it in the data too{0}. ",
-   "ou": "behavior.py:1072",
-   "texte": "Recibido, también lo veo en los datos{0}. "
-  },
-  {
-   "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
-   "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
-   "ou": "behavior.py:1077",
-   "texte": "Recibido, te creo: los datos aún no lo muestran claro, lo anoto y lo vigilo. "
   },
   {
    "fr": "sous-virage",
@@ -2368,94 +2368,106 @@
    "texte": "subviraje"
   },
   {
+   "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
+   "en": "Copy, I see it in the data too{0}. ",
+   "ou": "behavior.py:1081",
+   "texte": "Recibido, también lo veo en los datos{0}. "
+  },
+  {
+   "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
+   "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
+   "ou": "behavior.py:1086",
+   "texte": "Recibido, te creo: los datos aún no lo muestran claro, lo anoto y lo vigilo. "
+  },
+  {
    "fr": "En attendant : ",
    "en": "Meanwhile: ",
-   "ou": "behavior.py:1084",
+   "ou": "behavior.py:1093",
    "texte": "Mientras tanto: "
   },
   {
    "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
    "en": "I see it in {0} corners: it's more likely the car setup.",
-   "ou": "behavior.py:1088",
+   "ou": "behavior.py:1097",
    "texte": "Lo veo en {0} curvas: viene más bien del reglaje."
   },
   {
    "fr": " et ",
    "en": " and ",
-   "ou": "behavior.py:1093",
+   "ou": "behavior.py:1102",
    "texte": " y "
   },
   {
    "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
    "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
-   "ou": "behavior.py:1094",
+   "ou": "behavior.py:1103",
    "texte": "Lo veo sobre todo en la curva {0}: en una o dos curvas suele ser el pilotaje."
   },
   {
    "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
    "en": "I don't see it in the data yet: try the driving first, I'm watching.",
-   "ou": "behavior.py:1099",
+   "ou": "behavior.py:1108",
    "texte": "Aún no lo veo en los datos: prueba primero con el pilotaje, lo vigilo."
   },
   {
    "fr": "Bien reçu, {0}. ",
    "en": "Copy, {0}. ",
-   "ou": "behavior.py:1103",
+   "ou": "behavior.py:1112",
    "texte": "Recibido, {0}. "
   },
   {
    "fr": "Pilotage : ",
    "en": "Driving: ",
-   "ou": "behavior.py:1103",
+   "ou": "behavior.py:1112",
    "texte": "Pilotaje: "
   },
   {
    "fr": "en course, ",
    "en": "on track, ",
-   "ou": "behavior.py:1106",
+   "ou": "behavior.py:1115",
    "texte": "en pista, "
   },
   {
    "fr": "au garage, ",
    "en": "in the garage, ",
-   "ou": "behavior.py:1107",
+   "ou": "behavior.py:1116",
    "texte": "en el garaje, "
   },
   {
    "fr": "Réglages : ",
    "en": "Setup: ",
-   "ou": "behavior.py:1109",
+   "ou": "behavior.py:1118",
    "texte": "Reglajes: "
   },
   {
    "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
    "en": "I need a full lap to learn the track before analysing the car.",
-   "ou": "behavior.py:1115",
+   "ou": "behavior.py:1124",
    "texte": "Necesito una vuelta completa para aprender el circuito antes de analizar el coche."
   },
   {
    "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
    "en": "Still analysing, I need two or three clean laps.",
-   "ou": "behavior.py:1120",
+   "ou": "behavior.py:1129",
    "texte": "Sigo analizando, necesito dos o tres vueltas limpias."
   },
   {
    "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
    "en": "The car is fairly balanced, nothing recurring to report.",
-   "ou": "behavior.py:1126",
+   "ou": "behavior.py:1135",
    "texte": "El coche está bastante equilibrado, nada recurrente que señalar."
-  },
-  {
-   "fr": "Pneus : ",
-   "en": "Tyres: ",
-   "ou": "behavior.py:1132",
-   "texte": "Neumáticos: "
   },
   {
    "fr": "blocage",
    "en": "avant",
    "ou": "behavior.py:114",
    "texte": "bloqueo"
+  },
+  {
+   "fr": "Pneus : ",
+   "en": "Tyres: ",
+   "ou": "behavior.py:1141",
+   "texte": "Neumáticos: "
   },
   {
    "fr": "surbraquage",
@@ -2574,85 +2586,85 @@
   {
    "fr": "max",
    "en": "bout",
-   "ou": "behavior.py:214",
+   "ou": "behavior.py:217",
    "texte": "max"
   },
   {
    "fr": " ou ",
    "en": " or ",
-   "ou": "behavior.py:242",
+   "ou": "behavior.py:245",
    "texte": " o "
   },
   {
    "fr": "au freinage",
    "en": "under braking",
-   "ou": "behavior.py:292",
+   "ou": "behavior.py:295",
    "texte": "al frenar"
   },
   {
    "fr": "au milieu du virage",
    "en": "mid-corner",
-   "ou": "behavior.py:292",
+   "ou": "behavior.py:295",
    "texte": "en mitad de la curva"
   },
   {
    "fr": "en sortie de virage",
    "en": "on corner exit",
-   "ou": "behavior.py:292",
+   "ou": "behavior.py:295",
    "texte": "a la salida de la curva"
   },
   {
    "fr": "Répartition de freinage",
    "en": "Brake bias",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "Reparto de frenada"
   },
   {
    "fr": "Contrôle de traction",
    "en": "Traction control",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "Control de tracción"
   },
   {
    "fr": "TC Slip",
    "en": "TC slip",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "TC Slip"
   },
   {
    "fr": "TC Cut",
    "en": "TC cut",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "TC Cut"
   },
   {
    "fr": "Cartographie moteur",
    "en": "Motor map",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "Mapa motor"
   },
   {
    "fr": "Barre antiroulis avant",
    "en": "Front anti-roll bar",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "Barra estabilizadora delantera"
   },
   {
    "fr": "Barre antiroulis arrière",
    "en": "Rear anti-roll bar",
-   "ou": "behavior.py:335",
+   "ou": "behavior.py:340",
    "texte": "Barra estabilizadora trasera"
   },
   {
    "fr": "tc",
    "en": "abs",
-   "ou": "behavior.py:395",
+   "ou": "behavior.py:400",
    "texte": "tc"
   },
   {
    "fr": "tccut",
    "en": "tcslip",
-   "ou": "behavior.py:398",
+   "ou": "behavior.py:403",
    "texte": "tccut"
   },
   {
@@ -2682,85 +2694,85 @@
   {
    "fr": "tcslip",
    "en": "tccut",
-   "ou": "behavior.py:605",
+   "ou": "behavior.py:610",
    "texte": "tcslip"
   },
   {
    "fr": "{0} modifié, je réévalue.",
    "en": "{0} changed, re-evaluating.",
-   "ou": "behavior.py:648",
+   "ou": "behavior.py:653",
    "texte": "{0} cambiado, vuelvo a evaluar."
   },
   {
    "fr": "{0} passée à {1} % à l'avant, je réévalue.",
    "en": "{0} now {1} % front, re-evaluating.",
-   "ou": "behavior.py:656",
+   "ou": "behavior.py:661",
    "texte": "{0} al {1} % delante, vuelvo a evaluar."
   },
   {
    "fr": "{0} passé sur {1}, je réévalue.",
    "en": "{0} now {1}, re-evaluating.",
-   "ou": "behavior.py:658",
+   "ou": "behavior.py:663",
    "texte": "{0} ahora en {1}, vuelvo a evaluar."
   },
   {
    "fr": "{0}. Conseil : {1}.",
    "en": "{0}. Tip: {1}.",
-   "ou": "behavior.py:785",
+   "ou": "behavior.py:790",
    "texte": "{0}. Consejo: {1}."
   },
   {
    "fr": "{0}. Mon conseil : {1}.",
    "en": "{0}. My tip: {1}.",
-   "ou": "behavior.py:786",
+   "ou": "behavior.py:791",
    "texte": "{0}. Mi consejo: {1}."
   },
   {
    "fr": "{0}. Petit conseil : {1}.",
    "en": "{0}. Quick tip: {1}.",
-   "ou": "behavior.py:787",
+   "ou": "behavior.py:792",
    "texte": "{0}. Un consejo: {1}."
   },
   {
    "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
    "en": "{0}. That's a garage fix, I'll remind you after the race.",
-   "ou": "behavior.py:799",
+   "ou": "behavior.py:806",
    "texte": "{0}. Eso se corrige en el garaje, te lo recuerdo después de la carrera."
   },
   {
    "fr": " et {0}",
    "en": " and {0}",
-   "ou": "behavior.py:812",
+   "ou": "behavior.py:819",
    "texte": " y {0}"
   },
   {
    "fr": "blocage {0} au freinage des virages {1}",
    "en": "{0} lock-up braking into turns {1}",
-   "ou": "behavior.py:814",
+   "ou": "behavior.py:821",
    "texte": "bloqueo {0} en la frenada de las curvas {1}"
   },
   {
    "fr": "patinage en sortie des virages {0}",
    "en": "wheelspin on exit of turns {0}",
-   "ou": "behavior.py:816",
+   "ou": "behavior.py:823",
    "texte": "patinaje a la salida de las curvas {0}"
   },
   {
    "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
    "en": "too much steering at turns {0}, the front is sliding",
-   "ou": "behavior.py:818",
+   "ou": "behavior.py:825",
    "texte": "demasiado ángulo de volante en las curvas {0}, el morro desliza"
   },
   {
    "fr": "{0} au milieu des virages {1}",
    "en": "mid-corner {0} at turns {1}",
-   "ou": "behavior.py:820",
+   "ou": "behavior.py:827",
    "texte": "{0} en el medio de las curvas {1}"
   },
   {
    "fr": "{0} en {1} des virages {2}",
    "en": "{0} on {1} at turns {2}",
-   "ou": "behavior.py:821",
+   "ou": "behavior.py:828",
    "texte": "{0} en {1} de las curvas {2}"
   },
   {
@@ -2770,195 +2782,195 @@
    "texte": "en la curva {0}"
   },
   {
-   "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
-   "en": "hotter on the inside{d}: a bit less camber",
-   "ou": "behavior.py:859",
-   "texte": "más caliente por dentro{d}: un poco menos de caída"
-  },
-  {
    "fr": "des virages {0} et {1}",
    "en": "at turns {0} and {1}",
    "ou": "behavior.py:86",
    "texte": "en las curvas {0} y {1}"
   },
   {
+   "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
+   "en": "hotter on the inside{d}: a bit less camber",
+   "ou": "behavior.py:866",
+   "texte": "más caliente por dentro{d}: un poco menos de caída"
+  },
+  {
    "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
    "en": "hotter on the outside: a bit more camber",
-   "ou": "behavior.py:860",
+   "ou": "behavior.py:867",
    "texte": "más caliente por fuera: un poco más de caída"
   },
   {
    "fr": "chaud{s} au centre : pression un peu trop haute",
    "en": "hot in the middle: pressure a bit too high",
-   "ou": "behavior.py:861",
+   "ou": "behavior.py:868",
    "texte": "caliente en el centro: presión un poco alta"
   },
   {
    "fr": "froid{s} au centre : pression un peu trop basse",
    "en": "cold in the middle: pressure a bit too low",
-   "ou": "behavior.py:862",
+   "ou": "behavior.py:869",
    "texte": "fría en el centro: presión un poco baja"
   },
   {
    "fr": "avant gauche|avant droit|arrière gauche|arrière droit",
    "en": "front left|front right|rear left|rear right",
-   "ou": "behavior.py:864",
+   "ou": "behavior.py:871",
    "texte": "delantera izquierda|delantera derecha|trasera izquierda|trasera derecha"
   },
   {
    "fr": "avant",
    "en": "front",
-   "ou": "behavior.py:868",
+   "ou": "behavior.py:875",
    "texte": "delanteros"
   },
   {
    "fr": "arrière",
    "en": "rear",
-   "ou": "behavior.py:868",
+   "ou": "behavior.py:875",
    "texte": "traseros"
   },
   {
    "fr": "pneus {0} ",
    "en": "{0} tyres ",
-   "ou": "behavior.py:872",
+   "ou": "behavior.py:879",
    "texte": "neumáticos {0} "
   },
   {
    "fr": "pneu {0} ",
    "en": "{0} tyre ",
-   "ou": "behavior.py:879",
+   "ou": "behavior.py:886",
    "texte": "neumático {0} "
   },
   {
    "fr": "Côté pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:894",
+   "ou": "behavior.py:901",
    "texte": "Neumáticos: "
   },
   {
    "fr": ". C'est pour le garage, je te le rappelle après la course.",
    "en": ". That's for the garage, I'll remind you after the race.",
-   "ou": "behavior.py:896",
+   "ou": "behavior.py:903",
    "texte": ". Eso es para el garaje, te lo recuerdo después de la carrera."
   },
   {
    "fr": "la voiture est globalement sous-vireuse",
    "en": "the car is understeering overall",
-   "ou": "behavior.py:907",
+   "ou": "behavior.py:914",
    "texte": "el coche subvira en general"
   },
   {
    "fr": "la voiture est globalement survireuse",
    "en": "the car is oversteering overall",
-   "ou": "behavior.py:909",
+   "ou": "behavior.py:916",
    "texte": "el coche sobrevira en general"
   },
   {
    "fr": "blocage {0} au freinage du virage {1}",
    "en": "{0} lock-up braking into turn {1}",
-   "ou": "behavior.py:912",
+   "ou": "behavior.py:919",
    "texte": "bloqueo {0} en la frenada de la curva {1}"
   },
   {
    "fr": "patinage en sortie du virage {0}",
    "en": "wheelspin on exit of turn {0}",
-   "ou": "behavior.py:914",
+   "ou": "behavior.py:921",
    "texte": "patinaje a la salida de la curva {0}"
   },
   {
    "fr": "trop d'angle de volant au virage {0}, l'avant glisse",
    "en": "too much steering at turn {0}, the front is sliding",
-   "ou": "behavior.py:916",
+   "ou": "behavior.py:923",
    "texte": "demasiado ángulo de volante en la curva {0}, el morro desliza"
   },
   {
    "fr": "{0} au milieu du virage {1}",
    "en": "mid-corner {0} at turn {1}",
-   "ou": "behavior.py:918",
+   "ou": "behavior.py:925",
    "texte": "{0} en el medio de la curva {1}"
   },
   {
    "fr": "{0} en {1} du virage {2}",
    "en": "{0} on {1} of turn {2}",
-   "ou": "behavior.py:919",
+   "ou": "behavior.py:926",
    "texte": "{0} en {1} de la curva {2}"
   },
   {
    "fr": "c'est le pilotage plutôt que le réglage, freine un peu moins fort à l'attaque et relâche plus progressivement",
    "en": "that's driving rather than setup, brake a little less hard at the start and release more progressively",
-   "ou": "behavior.py:933",
+   "ou": "behavior.py:940",
    "texte": "eso es pilotaje más que reglaje, frena un poco menos fuerte al principio y suelta el freno más progresivamente"
   },
   {
    "fr": "monte l'ABS d'un cran, de {0} à {1}",
    "en": "one more click of ABS, from {0} to {1}",
-   "ou": "behavior.py:940",
+   "ou": "behavior.py:947",
    "texte": "sube el ABS un punto, de {0} a {1}"
   },
   {
    "fr": "passe la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias from {0} to {1} % front",
-   "ou": "behavior.py:944",
+   "ou": "behavior.py:951",
    "texte": "pasa el reparto de frenada de {0} a {1} % delante"
   },
   {
    "fr": "freine un peu moins fort à l'attaque ; au garage, baisse un peu la pression de freinage",
    "en": "brake a little less hard at the start; in the garage, lower the brake pressure a little",
-   "ou": "behavior.py:950",
+   "ou": "behavior.py:957",
    "texte": "frena un poco menos fuerte al principio; en el garaje, baja un poco la presión de freno"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied pour stabiliser l'arrière",
    "en": "in the garage, a bit more diff coast lock to settle the rear",
-   "ou": "behavior.py:954",
+   "ou": "behavior.py:961",
    "texte": "en el garaje, un poco más de bloqueo del diferencial al levantar para estabilizar la trasera"
   },
   {
    "fr": "au garage, barre antiroulis avant plus souple ; la répartition a déjà été réglée",
    "en": "in the garage, softer front anti-roll bar; the brake bias is already set",
-   "ou": "behavior.py:961",
+   "ou": "behavior.py:968",
    "texte": "en el garaje, barra estabilizadora delantera más blanda; el reparto ya está ajustado"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied ; la répartition a déjà été réglée",
    "en": "in the garage, a bit more diff coast lock; the brake bias is already set",
-   "ou": "behavior.py:966",
+   "ou": "behavior.py:973",
    "texte": "en el garaje, un poco más de bloqueo del diferencial al levantar; el reparto ya está ajustado"
   },
   {
    "fr": "recule la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias back from {0} to {1} % front",
-   "ou": "behavior.py:972",
+   "ou": "behavior.py:979",
    "texte": "retrasa el reparto de frenada de {0} a {1} % delante"
   },
   {
    "fr": "recule un peu la répartition de freinage",
    "en": "move the brake bias back a little",
-   "ou": "behavior.py:977",
+   "ou": "behavior.py:984",
    "texte": "retrasa un poco el reparto de frenada"
   },
   {
    "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias forward from {0} to {1} % front",
-   "ou": "behavior.py:981",
+   "ou": "behavior.py:988",
    "texte": "adelanta el reparto de frenada de {0} a {1} % delante"
   },
   {
    "fr": "avance un peu la répartition de freinage",
    "en": "move the brake bias forward a little",
-   "ou": "behavior.py:986",
+   "ou": "behavior.py:993",
    "texte": "adelanta un poco el reparto de frenada"
   },
   {
    "fr": "dose l'accélération en sortie",
    "en": "be smoother on exit",
-   "ou": "behavior.py:990",
+   "ou": "behavior.py:997",
    "texte": "dosifica el acelerador a la salida"
   },
   {
    "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
    "en": "one more click of traction control, and be smoother on exit",
-   "ou": "behavior.py:991",
+   "ou": "behavior.py:998",
    "texte": "un clic más de control de tracción, y más suave a la salida"
   },
   {
@@ -4410,49 +4422,49 @@
   {
    "fr": "lmu",
    "en": "rf2",
-   "ou": "overlays.py:314",
+   "ou": "overlays.py:327",
    "texte": "lmu"
   },
   {
    "fr": "avant gauche",
    "en": "front left",
-   "ou": "overlays.py:328",
+   "ou": "overlays.py:341",
    "texte": "delantero izquierdo"
   },
   {
    "fr": "avant droit",
    "en": "front right",
-   "ou": "overlays.py:330",
+   "ou": "overlays.py:343",
    "texte": "delantero derecho"
   },
   {
    "fr": "flanc gauche",
    "en": "left side",
-   "ou": "overlays.py:331",
+   "ou": "overlays.py:344",
    "texte": "lateral izquierdo"
   },
   {
    "fr": "flanc droit",
    "en": "right side",
-   "ou": "overlays.py:332",
+   "ou": "overlays.py:345",
    "texte": "lateral derecho"
   },
   {
    "fr": "arrière gauche",
    "en": "rear left",
-   "ou": "overlays.py:333",
+   "ou": "overlays.py:346",
    "texte": "trasero izquierdo"
   },
   {
    "fr": "arrière droit",
    "en": "rear right",
-   "ou": "overlays.py:335",
+   "ou": "overlays.py:348",
    "texte": "trasero derecho"
   },
   {
    "fr": " (aileron arraché)",
    "en": " (wing off)",
-   "ou": "overlays.py:347",
+   "ou": "overlays.py:360",
    "texte": " (alerón arrancado)"
   },
   {
@@ -11752,579 +11764,591 @@
    "texte": "Mismo coche: la copia APEX se convertirá para tu versión."
   },
   {
+   "fr": "Setup fixe : pas de changement de réglages proposé.",
+   "en": "Fixed setup: no setup changes suggested.",
+   "ou": "ui/index.html:1731",
+   "texte": "Setup fijo: no se propone ningún cambio de reglajes."
+  },
+  {
    "fr": "FAIT EN PISTE",
    "en": "SET ON TRACK",
-   "ou": "ui/index.html:1734",
+   "ou": "ui/index.html:1735",
    "texte": "AJUSTADO EN PISTA"
   },
   {
    "fr": "ESSENCE",
    "en": "FUEL",
-   "ou": "ui/index.html:1734",
+   "ou": "ui/index.html:1735",
    "texte": "COMBUSTIBLE"
   },
   {
    "fr": "Conseillé",
    "en": "Suggested",
-   "ou": "ui/index.html:1745",
+   "ou": "ui/index.html:1746",
    "texte": "Aconsejado"
   },
   {
    "fr": "v1 · ton setup de départ ({0})",
    "en": "v1 · your starting setup ({0})",
-   "ou": "ui/index.html:1754",
+   "ou": "ui/index.html:1755",
    "texte": "v1 · tu setup de partida ({0})"
   },
   {
    "fr": "depuis",
    "en": "from",
-   "ou": "ui/index.html:1754",
+   "ou": "ui/index.html:1755",
    "texte": "desde"
   },
   {
    "fr": "la plus rapide",
    "en": "fastest",
-   "ou": "ui/index.html:1755",
+   "ou": "ui/index.html:1756",
    "texte": "la más rápida"
   },
   {
    "fr": "dans le fichier APEX",
    "en": "in the APEX file",
-   "ou": "ui/index.html:1756",
+   "ou": "ui/index.html:1757",
    "texte": "en el archivo APEX"
   },
   {
    "fr": "Remettre cette version",
    "en": "Restore this version",
-   "ou": "ui/index.html:1759",
+   "ou": "ui/index.html:1760",
    "texte": "Restaurar esta versión"
   },
   {
    "fr": "setup de départ",
    "en": "starting setup",
-   "ou": "ui/index.html:1761",
+   "ou": "ui/index.html:1762",
    "texte": "setup de partida"
   },
   {
    "fr": "Fichier dans LMU : <b>{0}</b> (un seul fichier {1}, mis à jour à chaque version)",
    "en": "File in LMU: <b>{0}</b> (one {1} file, updated with each version)",
-   "ou": "ui/index.html:1762",
+   "ou": "ui/index.html:1763",
    "texte": "Archivo en LMU: <b>{0}</b> (un único archivo {1}, actualizado en cada versión)"
   },
   {
    "fr": "Bilan",
    "en": "Review",
-   "ou": "ui/index.html:1764",
+   "ou": "ui/index.html:1765",
    "texte": "Balance"
   },
   {
    "fr": "Revenir à",
    "en": "Go back to",
-   "ou": "ui/index.html:1765",
+   "ou": "ui/index.html:1766",
    "texte": "Volver a"
   },
   {
    "fr": "<br>Pas encore de version créée par Apex Radio sur ce circuit.",
    "en": "<br>No version created by Apex Radio on this track yet.",
-   "ou": "ui/index.html:1767",
+   "ou": "ui/index.html:1768",
    "texte": "<br>Apex Radio aún no ha creado ninguna versión en este circuito."
   },
   {
    "fr": "<span class=\"good\">{0} remis en {1}</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} restored to {1}</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:1770",
+   "ou": "ui/index.html:1771",
    "texte": "<span class=\"good\">{0} restaurado a {1}</span> — recárgalo en el garaje de LMU."
+  },
+  {
+   "fr": "Setup fixe (course à setup imposé) : pas de conseils de réglages, seulement le pilotage",
+   "en": "Fixed setup (setup-locked race): no setup advice, driving tips only",
+   "ou": "ui/index.html:1789",
+   "texte": "Setup fijo (carrera con setup impuesto): sin consejos de reglajes, solo pilotaje"
   },
   {
    "fr": "conso mesurée {0} L/tour",
    "en": "measured consumption {0} L/lap",
-   "ou": "ui/index.html:1791",
+   "ou": "ui/index.html:1803",
    "texte": "consumo medido {0} L/vuelta"
   },
   {
    "fr": "conso pas encore mesurée",
    "en": "consumption not measured yet",
-   "ou": "ui/index.html:1791",
+   "ou": "ui/index.html:1803",
    "texte": "consumo aún sin medir"
   },
   {
    "fr": "au départ",
    "en": "at the start",
-   "ou": "ui/index.html:1792",
+   "ou": "ui/index.html:1804",
    "texte": "en la salida"
   },
   {
    "fr": "Durée de la qualif",
    "en": "Qualifying length",
-   "ou": "ui/index.html:1793",
+   "ou": "ui/index.html:1805",
    "texte": "Duración de la clasificación"
   },
   {
    "fr": "Durée de la qualif en minutes",
    "en": "Qualifying length in minutes",
-   "ou": "ui/index.html:1793",
+   "ou": "ui/index.html:1805",
    "texte": "Duración de la clasificación en minutos"
   },
   {
    "fr": "Durée de la course en minutes",
    "en": "Race length in minutes",
-   "ou": "ui/index.html:1793",
+   "ou": "ui/index.html:1805",
    "texte": "Duración de la carrera en minutos"
   },
   {
    "fr": "ou",
    "en": "or",
-   "ou": "ui/index.html:1794",
+   "ou": "ui/index.html:1806",
    "texte": "o"
   },
   {
    "fr": "Nombre de tours lancés",
    "en": "Number of flying laps",
-   "ou": "ui/index.html:1794",
+   "ou": "ui/index.html:1806",
    "texte": "Número de vueltas lanzadas"
   },
   {
    "fr": "Nombre de tours",
    "en": "Number of laps",
-   "ou": "ui/index.html:1794",
+   "ou": "ui/index.html:1806",
    "texte": "Número de vueltas"
   },
   {
    "fr": "tours lancés",
    "en": "flying laps",
-   "ou": "ui/index.html:1794",
+   "ou": "ui/index.html:1806",
    "texte": "vueltas lanzadas"
   },
   {
    "fr": "Dégâts",
    "en": "Damage",
-   "ou": "ui/index.html:1832",
+   "ou": "ui/index.html:1845",
    "texte": "Daños"
   },
   {
    "fr": "arraché",
    "en": "off",
-   "ou": "ui/index.html:1833",
+   "ou": "ui/index.html:1846",
    "texte": "arrancado"
   },
   {
    "fr": "gros dégâts",
    "en": "heavy",
-   "ou": "ui/index.html:1833",
+   "ou": "ui/index.html:1846",
    "texte": "daños graves"
   },
   {
    "fr": "léger",
    "en": "light",
-   "ou": "ui/index.html:1833",
+   "ou": "ui/index.html:1846",
    "texte": "leve"
   },
   {
    "fr": "Crevaison",
    "en": "Puncture",
-   "ou": "ui/index.html:1837",
+   "ou": "ui/index.html:1850",
    "texte": "Pinchazo"
   },
   {
    "fr": "Roue perdue",
    "en": "Wheel lost",
-   "ou": "ui/index.html:1838",
+   "ou": "ui/index.html:1851",
    "texte": "Rueda perdida"
   },
   {
    "fr": "Aéro",
    "en": "Aero",
-   "ou": "ui/index.html:1839",
+   "ou": "ui/index.html:1852",
    "texte": "Aero"
   },
   {
    "fr": "Suspension",
    "en": "Suspension",
-   "ou": "ui/index.html:1840",
+   "ou": "ui/index.html:1853",
    "texte": "Suspensión"
   },
   {
    "fr": "Voiture intacte",
    "en": "No damage",
-   "ou": "ui/index.html:1841",
+   "ou": "ui/index.html:1854",
    "texte": "Coche intacto"
   },
   {
    "fr": "Choisis ton bouton radio (volant ou clavier)",
    "en": "Pick your radio button (wheel or keyboard)",
-   "ou": "ui/index.html:1847",
+   "ou": "ui/index.html:1860",
    "texte": "Elige tu botón de radio (volante o teclado)"
   },
   {
    "fr": "Teste la voix de l'ingénieur",
    "en": "Test the engineer's voice",
-   "ou": "ui/index.html:1848",
+   "ou": "ui/index.html:1861",
    "texte": "Prueba la voz del ingeniero"
   },
   {
    "fr": "Appuie sur ton bouton radio et dis « tu m'entends ? »",
    "en": "Hold your radio button and say \"can you hear me?\"",
-   "ou": "ui/index.html:1849",
+   "ou": "ui/index.html:1862",
    "texte": "Mantén tu botón de radio y di «¿me oyes?»"
   },
   {
    "fr": "Lance ton jeu",
    "en": "Start your game",
-   "ou": "ui/index.html:1850",
+   "ou": "ui/index.html:1863",
    "texte": "Abre tu juego"
   },
   {
    "fr": "▶ Lancer",
    "en": "▶ Launch",
-   "ou": "ui/index.html:1856",
+   "ou": "ui/index.html:1869",
    "texte": "▶ Iniciar"
   },
   {
    "fr": "Régler",
    "en": "Set up",
-   "ou": "ui/index.html:1856",
+   "ou": "ui/index.html:1869",
    "texte": "Configurar"
   },
   {
    "fr": "Merci à ceux qui soutiennent Apex : {0}.",
    "en": "Thanks to the people who support Apex: {0}.",
-   "ou": "ui/index.html:1871",
+   "ou": "ui/index.html:1884",
    "texte": "Gracias a quienes apoyan Apex: {0}."
   },
   {
    "fr": "Apex t'accompagne depuis {0} h et {1} courses. Il reste gratuit grâce à ceux qui le soutiennent : si tu veux donner un coup de main, même un café, ça aide vraiment.",
    "en": "Apex has been with you for {0} h and {1} races. It stays free thanks to the people who support it: if you'd like to help, even a coffee really makes a difference.",
-   "ou": "ui/index.html:1879",
+   "ou": "ui/index.html:1892",
    "texte": "Apex te acompaña desde hace {0} h y {1} carreras. Sigue siendo gratis gracias a quienes lo apoyan: si quieres echar una mano, aunque sea un café, ayuda de verdad."
   },
   {
    "fr": "fr-FR",
    "en": "en-GB",
-   "ou": "ui/index.html:1891",
+   "ou": "ui/index.html:1904",
    "texte": "es-ES"
   },
   {
    "fr": "Ton meilleur : {0}, {1}e sur {2}.",
    "en": "Your best: {0}, P{1} of {2}.",
-   "ou": "ui/index.html:1894",
+   "ou": "ui/index.html:1907",
    "texte": "Tu mejor vuelta: {0}, {1}.º de {2}."
   },
   {
    "fr": "Ton meilleur : {0}.",
    "en": "Your best: {0}.",
-   "ou": "ui/index.html:1895",
+   "ou": "ui/index.html:1908",
    "texte": "Tu mejor vuelta: {0}."
   },
   {
    "fr": "Pour participer : ⚙️ Réglages → Site Apex Radio, relie ton compte et coche « Envoyer mes records perso ».",
    "en": "To take part: ⚙️ Settings → Apex Radio website, link your account and tick « Send my personal bests ».",
-   "ou": "ui/index.html:1896",
+   "ou": "ui/index.html:1909",
    "texte": "Para participar: ⚙️ Ajustes → Web de Apex Radio, vincula tu cuenta y marca «Enviar mis récords personales»."
   },
   {
    "fr": "Pour participer : coche « Envoyer mes records perso » (⚙️ Réglages → Site Apex Radio).",
    "en": "To take part: tick « Send my personal bests » (⚙️ Settings → Apex Radio website).",
-   "ou": "ui/index.html:1897",
+   "ou": "ui/index.html:1910",
    "texte": "Para participar: marca «Enviar mis récords personales» (⚙️ Ajustes → Web de Apex Radio)."
   },
   {
    "fr": "Roule-y avec Apex : ton meilleur tour valide sur le sec compte tout seul.",
    "en": "Drive there with Apex: your best valid dry lap counts by itself.",
-   "ou": "ui/index.html:1898",
+   "ou": "ui/index.html:1911",
    "texte": "Rueda allí con Apex: tu mejor vuelta válida en seco cuenta sola."
   },
   {
    "fr": "{0} · {1} (Le Mans Ultimate), jusqu'à {2}.",
    "en": "{0} · {1} (Le Mans Ultimate), until {2}.",
-   "ou": "ui/index.html:1899",
+   "ou": "ui/index.html:1912",
    "texte": "{0} · {1} (Le Mans Ultimate), hasta el {2}."
   },
   {
    "fr": "⏳ Lancement…",
    "en": "⏳ Launching…",
-   "ou": "ui/index.html:1937",
+   "ou": "ui/index.html:1950",
    "texte": "⏳ Iniciando…"
   },
   {
    "fr": "Réafficher",
    "en": "Show again",
-   "ou": "ui/index.html:1957",
+   "ou": "ui/index.html:1970",
    "texte": "Volver a mostrar"
   },
   {
    "fr": "Colle d'abord le lien du webhook.",
    "en": "Paste the webhook link first.",
-   "ou": "ui/index.html:1986",
+   "ou": "ui/index.html:1999",
    "texte": "Pega primero el enlace del webhook."
   },
   {
    "fr": "Test en cours…",
    "en": "Testing…",
-   "ou": "ui/index.html:1987",
+   "ou": "ui/index.html:2000",
    "texte": "Probando…"
   },
   {
    "fr": "✓ Relié ! Un message de test est arrivé dans le salon.",
    "en": "✓ Linked! A test message arrived in the channel.",
-   "ou": "ui/index.html:1989",
+   "ou": "ui/index.html:2002",
    "texte": "✓ ¡Vinculado! Ha llegado un mensaje de prueba al canal."
   },
   {
    "fr": "Ce lien n'est pas un webhook Discord.",
    "en": "That link isn't a Discord webhook.",
-   "ou": "ui/index.html:1990",
+   "ou": "ui/index.html:2003",
    "texte": "Este enlace no es un webhook de Discord."
   },
   {
    "fr": "Webhook retiré.",
    "en": "Webhook removed.",
-   "ou": "ui/index.html:1994",
+   "ou": "ui/index.html:2007",
    "texte": "Webhook eliminado."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le forum setups AC EVO : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the AC EVO setups forum: press Ctrl+V.",
-   "ou": "ui/index.html:1998",
+   "ou": "ui/index.html:2011",
    "texte": "✓ «{0}» copiado, Discord se abre en el foro de setups de AC EVO: pulsa Ctrl+V."
   },
   {
    "fr": "✓ « {0} » copié, Discord s'ouvre sur le salon setups LMU : fais Ctrl+V.",
    "en": "✓ \"{0}\" copied, Discord opens the LMU setups channel: press Ctrl+V.",
-   "ou": "ui/index.html:1999",
+   "ou": "ui/index.html:2012",
    "texte": "✓ «{0}» copiado, Discord se abre en el canal de setups LMU: pulsa Ctrl+V."
   },
   {
    "fr": "Aucun circuit détecté : lance le jeu et va sur le circuit (le garage suffit), puis réessaie.",
    "en": "No track detected: start the game and go to the track (the garage is enough), then try again.",
-   "ou": "ui/index.html:2000",
+   "ou": "ui/index.html:2013",
    "texte": "No se detecta ningún circuito: abre el juego y ve al circuito (basta con el garaje), luego vuelve a intentarlo."
   },
   {
    "fr": "Pas encore de setup pour ce circuit : choisis-le à l'étape 1 ou crée le fichier APEX.",
    "en": "No setup for this track yet: pick it in step 1 or create the APEX file.",
-   "ou": "ui/index.html:2001",
+   "ou": "ui/index.html:2014",
    "texte": "Aún no hay setup para este circuito: elígelo en el paso 1 o crea el archivo APEX."
   },
   {
    "fr": "Impossible de copier le fichier.",
    "en": "Couldn't copy the file.",
-   "ou": "ui/index.html:2002",
+   "ou": "ui/index.html:2015",
    "texte": "No se ha podido copiar el archivo."
   },
   {
    "fr": "Envoi…",
    "en": "Sending…",
-   "ou": "ui/index.html:2005",
+   "ou": "ui/index.html:2018",
    "texte": "Enviando…"
   },
   {
    "fr": "✓ « {0} » envoyé dans le salon de l'équipe.",
    "en": "✓ \"{0}\" sent to the team channel.",
-   "ou": "ui/index.html:2007",
+   "ou": "ui/index.html:2020",
    "texte": "✓ «{0}» enviado al canal del equipo."
   },
   {
    "fr": "Pas encore de setup pour ce circuit.",
    "en": "No setup for this track yet.",
-   "ou": "ui/index.html:2009",
+   "ou": "ui/index.html:2022",
    "texte": "Aún no hay setup para este circuito."
   },
   {
    "fr": "Pas de confirmation reçue : relance la liaison.",
    "en": "No confirmation received: start the link again.",
-   "ou": "ui/index.html:2017",
+   "ou": "ui/index.html:2030",
    "texte": "No se recibió confirmación: vuelve a iniciar la vinculación."
   },
   {
    "fr": "Le site a refusé la liaison : relance-la.",
    "en": "The website refused the link: start it again.",
-   "ou": "ui/index.html:2018",
+   "ou": "ui/index.html:2031",
    "texte": "La web rechazó la vinculación: vuelve a iniciarla."
   },
   {
    "fr": "Apex a été délié depuis le site.",
    "en": "Apex was unlinked from the website.",
-   "ou": "ui/index.html:2019",
+   "ou": "ui/index.html:2032",
    "texte": "Apex se desvinculó desde la web."
   },
   {
    "fr": "Site injoignable pour l'instant : Apex réessaiera tout seul.",
    "en": "Website unreachable for now: Apex will try again by itself.",
-   "ou": "ui/index.html:2020",
+   "ou": "ui/index.html:2033",
    "texte": "Web inaccesible por ahora: Apex lo volverá a intentar solo."
   },
   {
    "fr": "Impossible d'ouvrir le navigateur.",
    "en": "Couldn't open the browser.",
-   "ou": "ui/index.html:2021",
+   "ou": "ui/index.html:2034",
    "texte": "No se puede abrir el navegador."
   },
   {
    "fr": "Liaison gardée pour cette séance seulement : Windows refuse l'enregistrement.",
    "en": "Link kept for this session only: Windows refused to save it.",
-   "ou": "ui/index.html:2022",
+   "ou": "ui/index.html:2035",
    "texte": "Vinculación guardada solo para esta sesión: Windows no deja guardarla."
   },
   {
    "fr": "Souci avec le site ({0}).",
    "en": "Problem with the website ({0}).",
-   "ou": "ui/index.html:2023",
+   "ou": "ui/index.html:2036",
    "texte": "Problema con la web ({0})."
   },
   {
    "fr": "Une page du site s'ouvre dans ton navigateur : connecte-toi avec Discord, puis clique sur « Relier ».",
    "en": "A website page opens in your browser: log in with Discord, then click \"Link\".",
-   "ou": "ui/index.html:2028",
+   "ou": "ui/index.html:2041",
    "texte": "Se abre una página de la web en tu navegador: inicia sesión con Discord y luego haz clic en «Link»."
   },
   {
    "fr": "Impossible de lancer la liaison.",
    "en": "Couldn't start the link.",
-   "ou": "ui/index.html:2029",
+   "ou": "ui/index.html:2042",
    "texte": "No se puede iniciar la vinculación."
   },
   {
    "fr": "Apex n'est plus relié au site.",
    "en": "Apex is no longer linked to the website.",
-   "ou": "ui/index.html:2032",
+   "ou": "ui/index.html:2045",
    "texte": "Apex ya no está vinculado a la web."
   },
   {
    "fr": "Tes records partent au classement dans quelques secondes.",
    "en": "Your personal bests go to the leaderboard in a few seconds.",
-   "ou": "ui/index.html:2036",
+   "ou": "ui/index.html:2049",
    "texte": "Tus récords se envían a la clasificación en unos segundos."
   },
   {
    "fr": "Tes prochains records ne seront plus envoyés.",
    "en": "Your next personal bests won't be sent.",
-   "ou": "ui/index.html:2037",
+   "ou": "ui/index.html:2050",
    "texte": "Tus próximos récords ya no se enviarán."
   },
   {
    "fr": "Tes trophées partent sur le site dans quelques secondes.",
    "en": "Your trophies go to the website in a few seconds.",
-   "ou": "ui/index.html:2042",
+   "ou": "ui/index.html:2055",
    "texte": "Tus trofeos se envían a la web en unos segundos."
   },
   {
    "fr": "Tes trophées sont retirés du site.",
    "en": "Your trophies are removed from the website.",
-   "ou": "ui/index.html:2043",
+   "ou": "ui/index.html:2056",
    "texte": "Tus trofeos se quitan de la web."
   },
   {
    "fr": "✓ Setup en ligne sur le site.",
    "en": "✓ Setup is online on the website.",
-   "ou": "ui/index.html:2048",
+   "ou": "ui/index.html:2061",
    "texte": "✓ Setup publicado en la web."
   },
   {
    "fr": "Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.",
    "en": "Link Apex to the website first: ⚙️ Settings → Apex Radio website.",
-   "ou": "ui/index.html:2049",
+   "ou": "ui/index.html:2062",
    "texte": "Primero vincula Apex a la web: ⚙️ Ajustes → Web de Apex Radio."
   },
   {
    "fr": "Envoi impossible ({0}).",
    "en": "Couldn't send ({0}).",
-   "ou": "ui/index.html:2052",
+   "ou": "ui/index.html:2065",
    "texte": "No se puede enviar ({0})."
   },
   {
    "fr": "Voir sur le site",
    "en": "View on the website",
-   "ou": "ui/index.html:2055",
+   "ou": "ui/index.html:2068",
    "texte": "Ver en la web"
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:2063",
+   "ou": "ui/index.html:2076",
    "texte": "Instalando la actualización… Apex se cerrará y se volverá a abrir solo."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:2069",
+   "ou": "ui/index.html:2082",
    "texte": "No se puede instalar, usa el botón DESCARGAR."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:2106",
+   "ou": "ui/index.html:2119",
    "texte": "<span class=\"good\">{0} guardado</span> — tu archivo APEX habitual no ha cambiado. Carga este nuevo setup en el garaje de LMU para probarlo."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:2118",
+   "ou": "ui/index.html:2131",
    "texte": "<span class=\"good\">{0} actualizado ({1})</span> — vuelve a cargarlo en el garaje de LMU."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:2131",
+   "ou": "ui/index.html:2144",
    "texte": "<span class=\"good\">{0} actualizado ({1})</span> — recárgalo en el garaje de LMU y da unas vueltas para comparar."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:2132",
+   "ou": "ui/index.html:2145",
    "texte": "Tu setup de base era {0}: he convertido la copia APEX para el LMP2 {1} (mismo coche, Oreca 07). Revisa los ajustes en el garaje antes de salir."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:2150",
+   "ou": "ui/index.html:2163",
    "texte": "✓ Listo, fijar"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:2150",
+   "ou": "ui/index.html:2163",
    "texte": "Colocar los overlays"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:2151",
+   "ou": "ui/index.html:2164",
    "texte": "Mostrar todo"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:2151",
+   "ou": "ui/index.html:2164",
    "texte": "Ocultar todo"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:2152",
+   "ou": "ui/index.html:2165",
    "texte": "Disponible en la ventana de Apex Radio (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:2153",
+   "ou": "ui/index.html:2166",
    "texte": "Arrastra cada bloque con el ratón, rueda (o − / +) para su tamaño y pulsa «Listo»."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:2167",
+   "ou": "ui/index.html:2180",
    "texte": "No se ha podido copiar el registro."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:2168",
+   "ou": "ui/index.html:2181",
    "texte": "¡Registro copiado! Pégalo (Ctrl+V) en Discord, canal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:2169",
+   "ou": "ui/index.html:2182",
    "texte": "Registro guardado: arrastra a Discord el archivo abierto en el Explorador."
   },
   {

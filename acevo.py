@@ -646,6 +646,23 @@ class ACEvoSource:
                 return i
         return None
 
+    def _roam_trace(self, g) -> None:
+        """Free roam : la position de la voiture dans le journal toutes les 15 s (28/12 : on regarde si un GPS à la voix
+        est faisable, idée d'un joueur). Rien d'autre n'est fait dans ce mode."""
+        now = time.monotonic()
+        if now - getattr(self, "_roam_t", -1e9) < 15:
+            return
+        self._roam_t = now
+        try:
+            pi = self._player_index(g)
+            if pi is None:
+                print("  AC EVO free roam : pas de voiture du joueur trouvée")
+                return
+            x, y, z = g.carCoords[pi]
+            print(f"  AC EVO free roam : position x={x:.1f} y={y:.1f} z={z:.1f}, voitures {int(g.activeCars)}, état {int(g.status)}")
+        except Exception as e:
+            print(f"  AC EVO free roam : position illisible ({e!r})")
+
     def spot_sample(self) -> dict | None:
         if not self._open():
             return None
@@ -748,6 +765,7 @@ class ACEvoSource:
                 self._roam_said = True
                 print("  AC EVO : free roam (balade), Apex se met en pause")
             s.freeroam = True
+            self._roam_trace(g)
             return s
         self._roam_said = False
         s.on_track = True

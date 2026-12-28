@@ -125,8 +125,9 @@ class Spotter:
         self.last_said = {}
 
     def feed(self, m: dict | None) -> None:
-        if not m or not self.enabled or getattr(self, "session", "") == "qualif":
-            return  # en qualif tu es seul en piste : pas de spotter
+        # 28/12 (joueur) : plus de coupure en qualif : sur LMU (et en ligne), tout le monde roule en même temps
+        if not m or not self.enabled:
+            return
         now = time.monotonic()
         if "lr" in m:  # iRacing dit directement s'il y a une voiture à gauche / à droite
             lr = m["lr"]
@@ -253,7 +254,8 @@ class Traffic:
         self.last = -999.0
 
     def update(self, s, plan, say) -> None:
-        if not s.on_track or s.session != "course" or s.in_pits or not s.track_len:
+        # 28/12 (joueur) : aussi en essais et en qualif (multiclasse : les protos arrivent sur les GT pareil)
+        if not s.on_track or s.in_pits or not s.track_len:
             return
         me = next((c for c in s.cars if c.get("me")), None)
         if not me:
@@ -304,8 +306,9 @@ class Traffic:
                     continue  # pas une catégorie nettement plus rapide
                 lapping = False
             else:
-                # même catégorie : seulement une voiture qui va te prendre un tour
-                if my_laps is None or c.get("laps") is None or c["laps"] - my_laps < 0.5:
+                # même catégorie : seulement une voiture qui va te prendre un tour (en course : ailleurs, les tours
+                # de chacun ne veulent rien dire)
+                if s.session != "course" or my_laps is None or c.get("laps") is None or c["laps"] - my_laps < 0.5:
                     continue
                 lapping = True
             gap = ((me["f"] - c["f"]) % 1) * Lm / speed  # secondes derrière toi

@@ -679,7 +679,23 @@ class Voice:
                 _download(url + ".onnx", onnx, lambda pct: self.downloading and self.downloading.update(pct=pct))
         except Exception as e:
             print(f"  Téléchargement de la voix {shown} impossible : {e!r}")
-            self.loaded = (voice_lang(), vid)  # on n'insiste pas
+            self.downloading = None
+            old = self.loaded
+            if old and old[1] != vid and old[1] in VOICES and VOICES[old[1]][0] == VOICES[vid][0]:
+                # 28/12 (un testeur : « Paul -> George, il prend la voix féminine ») : la voix demandée n'a pas pu être
+                # téléchargée. Avant, Apex faisait comme si elle était chargée et parlait avec une autre voix. On garde
+                # la voix actuelle, et on le dit.
+                CHOICE[VOICES[vid][0]] = old[1]
+                self.say(
+                    i18n.L(
+                        f"Je n'ai pas pu télécharger la voix {shown}. Je garde la voix actuelle.",
+                        f"I couldn't download the {shown} voice. I'm keeping the current one.",
+                    ),
+                    urgent=True,
+                )
+            else:
+                self.loaded = (voice_lang(), vid)  # tout premier lancement : on n'insiste pas
+            return
         finally:
             self.downloading = None
         if threading.current_thread() is not threading.main_thread() and (self._piper or getattr(self, "_pocket", None)):

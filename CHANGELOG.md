@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Voix** : si la voix choisie ne peut pas être téléchargée, Apex garde la voix actuelle et le dit (avant, il parlait avec une autre voix que celle choisie).
+- 🇬🇧 **Voice**: if the chosen voice can't be downloaded, Apex keeps the current one and says so (before, it spoke with a different voice).
 - 🇫🇷 **Places** : « Tu récupères une place, … est en difficulté » n'est plus dit deux fois de suite pour la même voiture.
 - 🇬🇧 **Positions**: "You pick up a place, … is in trouble" is no longer said twice in a row for the same car.
 - 🇫🇷 **Clips OBS** : chaque clip du jeu porte enfin le nom de son moment (avant, il prenait celui du moment d'avant : « Départ » sur le record perso…).

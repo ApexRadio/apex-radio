@@ -29,6 +29,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Overlay carte plus discret** : plus de large bande grise autour du circuit, juste le tracé, fin et clair.
+- 🇬🇧 **Lighter map overlay**: no more wide grey band around the track, just a thin, light line.
 - 🇫🇷 **Spotter** : « C'est libre ! » dit plus tôt.
 - 🇬🇧 **Spotter**: "Clear" called sooner.
 - 🇫🇷 **Voitures plus lentes devant** : en plus de l'annonce 30 s avant, un court « Attention, GT3 plus lente devant » quand tu arrives dessus.

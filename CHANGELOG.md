@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
+- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
 - 🇫🇷 **« J'analyse encore »** dit maintenant où il en est : « j'ai un tour, il m'en faut trois ».
 - 🇬🇧 **"Still analysing"** now says how far along it is: "I have one lap, I need three".
 - 🇫🇷 **Carte et radar sans carré sombre** : ils sont dessinés dans une vraie fenêtre transparente. Autour du tracé et du disque du radar, on voit le jeu. La carte n'a plus qu'un trait fin et clair.

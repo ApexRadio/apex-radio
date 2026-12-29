@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Spotter** : de nouveau coupé en qualif (voitures fantômes sur LMU), et en pause 3 minutes si une voiture passe à travers la tienne.
+- 🇬🇧 **Spotter**: off again in qualifying (ghost cars in LMU), and paused for 3 minutes when a car drives through yours.
 - 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.
 - 🇬🇧 **Voices and updates that wouldn't download** ("certificate has expired" with the PC clock right): Apex retries with its own certificate list.
 - 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.

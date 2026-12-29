@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Spotter** : « C'est libre ! » dit plus tôt.
+- 🇬🇧 **Spotter**: "Clear" called sooner.
+- 🇫🇷 **Voitures plus lentes devant** : en plus de l'annonce 30 s avant, un court « Attention, GT3 plus lente devant » quand tu arrives dessus.
+- 🇬🇧 **Slower cars ahead**: on top of the call 30 s before, a short "Careful, slower GT3 ahead" when you're about to catch it.
 - 🇫🇷 **« Quelle heure est-il ? »** : l'ingé te donne l'heure, en un instant.
 - 🇬🇧 **"What time is it?"**: the engineer tells you the time, instantly.
 - 🇫🇷 **Voitures plus lentes devant** : annoncées plus souvent (au plus une toutes les 2 minutes, au lieu de 4).

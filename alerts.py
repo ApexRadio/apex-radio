@@ -106,10 +106,12 @@ class Spotter:
     # des voitures (5 m de long en Hypercar), lues 25 fois/s ; à 4,8 m on disait « dégagé » alors que l'arrière
     # de l'autre voiture était encore au niveau de ta roue arrière
     CAR_LEN_KEEP, SIDE_MAX_KEEP = 7.0, 5.0
-    CLEAR_DELAY = 1.2  # s : voie libre depuis 1,2 s avant de dire « dégagé »
+    CLEAR_DELAY = 0.8  # s : voie libre depuis 0,8 s avant de dire « dégagé » (29/12, Laurent : 1,2 s, « libre » trop tard)
     CONFIRM = 0.2  # s : la voiture doit rester à côté un instant (0,35 s : annonces trop tardives)
     SAME_SIDE_GAP = 4.0  # s : on ne répète pas le même côté trop vite
-    CLEAR_SAY = 1.0  # s : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
+    CLEAR_SAY = (
+        0.4  # s (29/12 : 1,0 s, trop tard) : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
+    )
     #                    chaque voiture quand plusieurs voitures te doublent à la suite, c'était trop)
     CLEAR_MIN_BUSY = 2.5  # s : après un dépassement rapide, pas de « libre » (15/12 : encore trop de « libre »).
     #                       On le dit après une voiture restée à côté longtemps, ou après « des deux côtés ».
@@ -447,6 +449,44 @@ class Traffic:
             f" {len(slow)} slower cars in the next 20 seconds.",
         )
 
+    # 29/12 (Laurent) : pas assez d'infos sur les voitures lentes. En plus de l'annonce 30 s avant (rare, prédite),
+    # une phrase courte quand tu arrives vraiment dessus : « Attention, GT3 plus lente devant. »
+    CLOSE_CATCH = (2.0, 10.0)  # s avant de la rattraper (mesuré)
+    CLOSE_EVERY = 40.0  # s entre deux « attention, plus lente devant »
+
+    def _slower_close(self, slow, hist, v_me, now, say) -> bool:
+        if now - getattr(self, "last_close", -999.0) < self.CLOSE_EVERY:
+            return False
+        said_close = getattr(self, "said_close", None)
+        if said_close is None:
+            said_close = self.said_close = {}
+        for gap, _prev, c, key in slow:
+            if now - self.said.get(key, -999) < 60 or now - said_close.get(key, -999) < 120:
+                continue  # déjà annoncée il y a peu
+            h = hist.get(key) or []
+            old = next(((t0, d0) for t0, d0 in h if now - t0 <= 20), None)
+            if not old or now - old[0] < 4:
+                continue
+            meas = (old[1] - h[-1][1]) / (now - old[0])  # m/s gagnés sur elle, mesurés
+            if meas < 1.0:
+                continue
+            t = gap * v_me / meas
+            if not (self.CLOSE_CATCH[0] < t < self.CLOSE_CATCH[1]):
+                continue
+            group = [x for x in slow if x[2]["c"] == c["c"] and 0 <= x[0] - gap < 2.0]
+            for x in group:
+                said_close[x[3]] = now
+            self.last_close = now
+            name = class_name(c["cls"])
+            n = len(group)
+            if n > 1:
+                msg = L_(f"Attention, {n} {name} plus lentes devant.", f"Careful, {n} slower {name} cars ahead.")
+            else:
+                msg = L_(f"Attention, {name} plus lente devant.", f"Careful, slower {name} ahead.")
+            say(None, msg)
+            return True
+        return False
+
     def _slower_ahead(self, s, me, pace, mine, speed, now, say) -> None:
         """Catégorie plus lente devant : on prévient où tu vas la rattraper, pour anticiper le dépassement.
         Une seule annonce à la fois (la plus proche), pas plus d'une fois toutes les 2 minutes par voiture."""
@@ -477,6 +517,8 @@ class Traffic:
         import annonces
 
         if not annonces.get("trafic", True):
+            return
+        if self._slower_close(slow, hist, v_me, now, say):
             return
         # en multiclasse, on double sans arrêt : 61 annonces en 1 h à Daytona (28/11). Normal : 1 toutes les 75 s au plus
         # Le style « motivant » ne doit pas multiplier le trafic : 45 annonces en 1 h à Fuji (06/12, motivant à 30 s)

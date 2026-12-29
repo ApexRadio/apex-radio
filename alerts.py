@@ -242,6 +242,9 @@ class Spotter:
 
 
 # ======================================================================= 2. trafic
+SLOWER_EVERY = 120.0  # s entre deux annonces « voiture plus lente devant » (29/12 : 4 min, trop rare)
+
+
 class Traffic:
     GLOBAL_GAP = 30.0  # s : pas plus d'une annonce de trafic toutes les 30 s
 
@@ -477,7 +480,9 @@ class Traffic:
             return
         # en multiclasse, on double sans arrêt : 61 annonces en 1 h à Daytona (28/11). Normal : 1 toutes les 75 s au plus
         # Le style « motivant » ne doit pas multiplier le trafic : 45 annonces en 1 h à Fuji (06/12, motivant à 30 s)
-        gap_min = 240.0  # 08/12 : encore ~35 annonces en 1 h à Fuji avec 120 s. Une toutes les 4 minutes au plus
+        # 08/12 : encore ~35 annonces en 1 h à Fuji avec 120 s, passé à 4 min. 29/12 (Laurent, LMP2 à Indianapolis) :
+        # plusieurs voitures lentes rattrapées sans annonce, on revient à 2 minutes au plus
+        gap_min = SLOWER_EVERY
         if now - self.last < gap_min:
             return
         # ~30 s avant sur les grands circuits ; sur un petit (tour de 50 s), 30 s c'est plus d'un demi-tour et trop

@@ -220,6 +220,18 @@ _GARAGE_PARAM = [
 ]
 
 
+def analysing(n: int) -> str:
+    """« J'analyse encore » en disant où on en est (29/12 : la phrase seule ne disait pas ce qu'il manquait)."""
+    if n <= 0:
+        return L(
+            "J'analyse encore : je n'ai pas encore de tour complet, il m'en faut trois.",
+            "Still analysing: no full lap yet, I need three.",
+        )
+    if n == 1:
+        return L("J'analyse encore : j'ai un tour, il m'en faut trois.", "Still analysing: I have one lap, I need three.")
+    return L("J'analyse encore : j'ai deux tours, encore un.", "Still analysing: I have two laps, one more.")
+
+
 def _drop_blocked(text: str) -> str:
     """Retire d'un conseil garage ce que le pilote a dit impossible (« la barre avant est déjà au minimum »)."""
     global LAST_PARAM
@@ -1126,7 +1138,7 @@ class Behavior:
                     "I need a full lap to learn the track before analysing the car.",
                 )
             if self.laps_seen < 3:
-                return L("J'analyse encore, il me faut deux ou trois tours propres.", "Still analysing, I need two or three clean laps.")
+                return analysing(self.laps_seen)
             out = []
             if self.issues:
                 out.append(L(" ; ", "; ").join(f"{i['text']}{L(' : ', ': ')}{i['tip']}" for i in self.issues[:3]) + ".")

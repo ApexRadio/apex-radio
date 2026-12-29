@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **« J'analyse encore »** dit maintenant où il en est : « j'ai un tour, il m'en faut trois ».
+- 🇬🇧 **"Still analysing"** now says how far along it is: "I have one lap, I need three".
 - 🇫🇷 **Carte et radar sans carré sombre** : ils sont dessinés dans une vraie fenêtre transparente. Autour du tracé et du disque du radar, on voit le jeu. La carte n'a plus qu'un trait fin et clair.
 - 🇬🇧 **Map and radar without the dark square**: they're drawn in a truly transparent window. Around the track and the radar disc, you see the game. The map is now just a thin, light line.
 - 🇫🇷 **Encore moins de réglages** : bip au point de freinage et bip du bouton radio (à la voix : « active le bip au point de freinage », « coupe le bip du bouton radio ») ; radar avec les réglages par défaut (position sur chaque voiture, couleurs de catégorie, caché quand personne n'est proche), seule la distance reste ; site : une seule case, tes records partent avec leur tracé.

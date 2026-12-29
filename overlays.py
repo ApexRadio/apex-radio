@@ -58,7 +58,7 @@ DEFAULT = {
     "radar_colors": "cls",
     "delta_ref": "session",  # delta au meilleur tour de la séance (« session ») ou au record (« record »), 23/12  # « cls » : couleur de la catégorie ; « danger » : gris, rose seulement les voitures collées
     "scale": 1.0,
-    "alpha": 1.0,  # opacité de ce qui est dessiné (0,4 à 1) ; le fond, lui, est invisible (couleur clé, 28/12)
+    "alpha": 0.85,  # opacité de la fenêtre (0,4 à 1)
     "hold": 10,  # secondes d'affichage d'une phrase (0 = toujours la dernière)
     "track_only": True,
     "pos": {},
@@ -73,22 +73,6 @@ WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_NOACTIVATE = 0x08000000
 WS_EX_APPWINDOW = 0x00040000  # « fenêtre d'application » : la fait apparaître dans Alt+Tab et la barre des tâches
 LWA_ALPHA = 0x2
-LWA_COLORKEY = 0x1
-# 28/12 (un joueur) : « ce gros carré noir en fond bloque la vision périphérique ». Le fond de la fenêtre a une couleur
-# qui n'apparaît jamais dans les blocs, et Windows la rend invisible (couleur clé) : autour de la carte, du radar…
-# on voit le jeu. L'opacité ne sert plus qu'à atténuer ce qui est dessiné.
-# 29/12 : #010203 ne marchait pas (carré sombre sur la capture de Laurent) : là où la page est transparente, la vue
-# web (WebView2) rend du noir pur, quelle que soit la couleur demandée. La couleur clé est donc le noir pur, et les
-# overlays n'utilisent jamais #000 (ov.html : #050505 à la place).
-KEY = "#000000"
-
-
-def key_colorref(hexcol: str = KEY) -> int:
-    """Couleur Windows (COLORREF = 0x00BBGGRR) de la couleur clé."""
-    r, g, b = (int(hexcol[i : i + 2], 16) for i in (1, 3, 5))
-    return r | (g << 8) | (b << 16)
-
-
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
@@ -530,12 +514,6 @@ class _Api:
         except Exception:
             pass
 
-    def shape(self, rects, page_w=None) -> None:
-        try:
-            self._mgr.shape(self._name, rects, page_w)
-        except Exception as e:
-            print(f"  Overlay {self._name} : découpe impossible ({e!r})")
-
 
 class Overlays:
     def __init__(self, base_url: str, cfg: dict, save, get_state) -> None:
@@ -656,14 +634,11 @@ class Overlays:
             x=x,
             y=y,
             frameless=True,
-            # 29/12 : avec l'ombre (défaut de pywebview), Windows étend son cadre sombre aux coins arrondis dans toute
-            # la fenêtre : c'était le carré sombre autour de la carte (capture de Laurent)
-            shadow=False,
             on_top=True,
             focus=False,
             easy_drag=True,
             resizable=False,
-            background_color=KEY,
+            background_color="#000000",
             hidden=True,
         )
         self.wins[name] = {"win": win, "hwnd": None, "shown": False, "h": h}
@@ -685,58 +660,6 @@ class Overlays:
             rec["hwnd"] = (u.GetAncestor(h, 2) or h) if h else None
         return rec["hwnd"]
 
-    def shape(self, name: str, rects, page_w=None) -> None:
-        """29/12 : la fenêtre ne garde que ces rectangles (en pixels de la page) ; rects vide = fenêtre entière.
-        La couleur clé de Windows ne marche pas avec la vue web : on découpe la fenêtre (SetWindowRgn) à la place."""
-        if sys.platform != "win32":
-            return
-        h = self._hwnd(name)
-        if not h:
-            return
-        import ctypes
-        from ctypes import wintypes
-
-        u, g = ctypes.windll.user32, ctypes.windll.gdi32
-        if not rects:
-            u.SetWindowRgn(h, None, True)
-            return
-        wr = wintypes.RECT()
-        u.GetWindowRect(h, ctypes.byref(wr))
-        k = (wr.right - wr.left) / float(page_w) if page_w else 1.0  # pixels de la page -> pixels de l'écran
-        rgn = g.CreateRectRgn(0, 0, 0, 0)
-        for x, y, w, hh in list(rects)[:20000]:
-            r = g.CreateRectRgn(int(x * k), int(y * k), int((x + w) * k + 0.999), int((y + hh) * k + 0.999))
-            g.CombineRgn(rgn, rgn, r, 2)  # RGN_OR
-            g.DeleteObject(r)
-        if not u.SetWindowRgn(h, rgn, True):  # réussi : Windows garde la région, on ne la libère pas
-            g.DeleteObject(rgn)
-
-    def _clear_bg(self, name: str) -> None:
-        """29/12 (Laurent, capture) : le carré sombre restait autour de la carte. La vue web peignait son fond
-        (#010203) elle-même, et Windows ne le reconnaissait pas comme couleur clé. Vue web transparente : c'est le
-        fond de la fenêtre (couleur clé exacte) qui se voit, et Windows l'efface."""
-        rec = self.wins.get(name)
-        if not rec or rec.get("bg_clear"):
-            return
-        try:
-            from System import Action  # pythonnet, fourni par pywebview sous Windows
-            from System.Drawing import ColorTranslator, Color
-
-            form = rec["win"].native
-
-            def go():
-                try:
-                    form.BackColor = ColorTranslator.FromHtml(KEY)
-                    form.webview.DefaultBackgroundColor = Color.Transparent
-                except Exception as e:
-                    print(f"  Overlay {name} : fond transparent impossible ({e!r})")
-
-            form.BeginInvoke(Action(go))  # sur le fil de la fenêtre, sans l'attendre (pas de blocage possible)
-            rec["bg_clear"] = True
-        except Exception as e:
-            rec["bg_clear"] = True  # une seule tentative : le reste des overlays marche comme avant
-            print(f"  Overlay {name} : fond transparent impossible ({e!r})")
-
     def _style(self, name: str) -> None:
         """Semi-transparent, sans focus, hors barre des tâches ; traversable par la souris sauf en « mode déplacer »."""
         h = self._hwnd(name)
@@ -751,8 +674,7 @@ class Overlays:
         ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
-        self._clear_bg(name)
-        u.SetLayeredWindowAttributes(h, key_colorref(), int(255 * self.cfg["alpha"]), LWA_ALPHA | LWA_COLORKEY)
+        u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
         u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
         if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):
             # Windows ne retire une fenêtre déjà affichée d'Alt+Tab qu'après l'avoir cachée puis remontrée

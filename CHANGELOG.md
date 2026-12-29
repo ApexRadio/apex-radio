@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Aileron au stand à la voix (LMU)** : « mets l'aileron à 9 », « monte l'aileron d'un cran », « remets l'aileron d'origine » règlent l'aileron arrière dans le menu des stands pour le prochain arrêt.
+- 🇬🇧 **Pit wing by voice (LMU)**: "set the wing to 9", "more wing", "wing back to the setup" set the rear wing in the pit menu for the next stop.
 - 🇫🇷 **Réglages à la voix** : « coupe les conseils setup », « active les conseils de course », « coupe les conseils de pilotage », « spotter en bips », « coupe le spotter », « plus fort », « coupe l'effet radio », « parle moins », « sois taquin », « les écarts à chaque tour », « affiche le radar », « cache la carte », « menu des stands en automatique »… Gardé pour les fois suivantes. Liste dans « Que puis-je demander ? ».
 - 🇬🇧 **Settings by voice**: "turn off the setup advice", "turn on race advice", "turn off driving tips", "spotter on beeps", "louder", "turn off the radio effect", "talk less", "be cheeky", "gaps every lap", "show the radar", "hide the map", "pit menu on auto"… Kept for next time. List in "What can I ask?".
 - 🇫🇷 **Trois catégories de conseils** dans ⚙️ Réglages : setup, pilotage, course (rythme, undercut, arrêts des rivaux). Le spotter, les drapeaux, les pénalités, l'essence et les arrêts ne sont jamais coupés.

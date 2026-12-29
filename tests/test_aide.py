@@ -15,7 +15,7 @@ def _understood(text: str) -> bool:
         return True
     if any(re.search(p, t) for p, _ in q.COMMANDS) or re.search(q.RACE_FUEL_RX, t):
         return True
-    if any(f(t) for f in ORDERS) or q.tyre_command(t, None) or q.amount_command(t, None):
+    if any(f(t) for f in ORDERS) or q.tyre_command(t, None) or q.amount_command(t, None) or q.wing_command(t):
         return True
     if any(re.search(p, t) for p in (q.STRAT_AUTO, q.STRAT_SAVE, q.STRAT_PUSH, q.STRAT_N)):
         return True

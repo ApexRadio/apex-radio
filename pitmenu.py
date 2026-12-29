@@ -365,6 +365,41 @@ def _plan_wheels(menu: list, wheels: tuple, compound: str, changes: list, repair
     return menu, changes
 
 
+# ------------------------------------------------------------------ aileron au stand (29/12, Papy : « l'aileron à 12 »)
+def wing_item(menu: list):
+    """La ligne « R WING » du menu des stands de LMU, si la voiture en a une."""
+    return next((it for it in menu if "WING" in str(it.get("name") or "").upper() and it.get("settings")), None)
+
+
+def wing_options(item: dict) -> list:
+    """[(numéro, degrés, écart au setup)] : « 7.3 deg (-4) » -> (i, 7.3, -4) ; « 9.0 deg » -> (i, 9.0, 0)."""
+    out = []
+    for i, x in enumerate(item.get("settings") or []):
+        txt = str(x.get("text") or "")
+        m = re.match(r"\s*(-?\d+(?:[.,]\d+)?)", txt)
+        if not m:
+            continue
+        off = re.search(r"\(([+-]\d+)\)", txt)
+        out.append((i, float(m.group(1).replace(",", ".")), int(off.group(1)) if off else 0))
+    return out
+
+
+def pick_wing(opts: list, cur: int, mode: str, val: float) -> int | None:
+    """Le cran voulu. mode : "deg" (valeur dite), "step" (+/- crans), "origin" (le cran du setup)."""
+    if not opts:
+        return None
+    idxs = [o[0] for o in opts]
+    if mode == "origin":
+        return next((o[0] for o in opts if o[2] == 0), None)
+    if mode == "step":
+        pos = idxs.index(cur) if cur in idxs else 0
+        return idxs[max(0, min(len(idxs) - 1, pos + int(val)))]
+    best = min(opts, key=lambda o: abs(o[1] - val))
+    if abs(best[1] - val) > 1.5 and float(val).is_integer() and 1 <= val <= len(opts):
+        return idxs[int(val) - 1]  # « aileron à 3 » sur une voiture de 6,3 à 12,3 degrés : le 3e cran
+    return best[0]
+
+
 def orders_open(s) -> bool:
     """Le menu des stands peut-il encore être réglé ? Plus après le drapeau à damier (la séance est finie)."""
     return not (getattr(s, "done", False) or (getattr(s, "session", "") == "course" and getattr(s, "game_phase", 0) == 8))
@@ -724,6 +759,39 @@ class PitCrew:
         finally:
             self.busy = False
             self.quiet_same = False
+
+    def set_wing(self, mode: str, val: float = 0) -> str:
+        """« mets l'aileron à 9 » : on règle tout de suite la ligne R WING du menu des stands (prochain arrêt).
+        Les autres réglages du stand (essence, pneus) ne la touchent pas : elle reste comme le pilote l'a voulue."""
+        if self.demo:
+            return L("Aileron réglé au prochain arrêt (démo).", "Wing set for the next stop (demo).")
+        try:
+            menu = read_menu()
+            it = wing_item(menu)
+            if it is None:
+                return L("Pas de réglage d'aileron au stand sur cette voiture.", "No pit wing adjustment on this car.")
+            opts = wing_options(it)
+            idx = pick_wing(opts, int(it.get("currentSetting") or 0), mode, val)
+            if idx is None:
+                return L("Je ne trouve pas le réglage d'origine de l'aileron.", "I can't find the wing's original setting.")
+            deg = next(o[1] for o in opts if o[0] == idx)
+            dfr = f"{deg:.1f}".replace(".", ",")
+            if idx == it.get("currentSetting"):
+                return L(f"L'aileron est déjà à {dfr} degrés.", f"The wing is already at {deg:.1f} degrees.")
+            it["currentSetting"] = idx
+            _req("POST", "/rest/garage/PitMenu/loadPitMenu", menu)
+            time.sleep(0.4)
+            chk = wing_item(read_menu())
+            if chk is None or chk.get("currentSetting") != idx:
+                return L(
+                    "Le jeu a refusé le changement d'aileron, vérifie le menu des stands.",
+                    "The game refused the wing change, check the pit menu.",
+                )
+            print(f"  Menu stand : aileron -> {opts[[o[0] for o in opts].index(idx)]}")
+            return L(f"Aileron à {dfr} degrés au prochain arrêt.", f"Wing at {deg:.1f} degrees at the next stop.")
+        except Exception as e:
+            print(f"  Menu stand : aileron, erreur {e!r}")
+            return L("Je n'arrive pas à régler l'aileron, fais-le à la main cette fois.", "I can't set the wing, do it manually this time.")
 
     def _say(self, text: str) -> None:
         if self.say:

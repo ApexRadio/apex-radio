@@ -517,6 +517,7 @@ def loop(state: State, demo: bool) -> None:
 
     questions.AMOUNT_SET = set_amount
     questions.AMOUNT_GET = lambda: crew.amount_for
+    questions.WING_SET = crew.set_wing  # 29/12 : « mets l'aileron à 9 »
 
     def voice_setting(key: str, val):
         """29/12 : réglages à la voix (reglagesvoix.parse). Même effet que dans ⚙️ Réglages, gardé pour la suite."""

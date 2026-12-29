@@ -153,6 +153,9 @@ PHRASES = {
         "remets l'effet radio",
         "parle moins",
         "parle normalement",
+        "monte l'aileron d'un cran",
+        "baisse l'aileron d'un cran",
+        "remets l'aileron d'origine",
     ],
     "en": [
         "fuel",
@@ -248,6 +251,8 @@ PHRASES = {
         "hide the radar",
         "show the map",
         "hide the map",
+        "more wing",
+        "less wing",
     ],
 }
 

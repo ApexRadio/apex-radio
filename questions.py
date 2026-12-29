@@ -2018,6 +2018,39 @@ STRAT_PUSH = (
 STRAT_N = r"\b(on fait|on part sur|on vise|on reste sur|fais|faisons|go for|we do|let s do|make)\s+(\d|zero|une?|deux|trois|quatre|cinq|one|two|three|four)\s+(arrets?|stops?)\b"
 
 
+WING_SET = None  # fonction(mode, valeur) -> phrase : aileron arrière au prochain arrêt (LMU), 29/12
+_NUMW = {"un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "one": 1, "two": 2, "three": 3}
+
+
+def wing_command(t: str, s=None) -> str | None:
+    """« mets l'aileron à 9 », « monte l'aileron d'un cran », « aileron d'origine » (menu des stands, LMU)."""
+    if not re.search(r"\b(aileron|ailerons|wing|rear wing)\b", t):
+        return None
+    if re.search(r"\b(quel|quelle|combien|pourquoi|est ce que|what|how|why)\b", t):
+        return None  # une question sur l'aileron, pas un ordre
+    # « 9,3 degrés » arrive en « 9 3 degres » (la ponctuation est enlevée) ou « 9 virgule 3 »
+    m = re.search(r"\b(\d+)(?:(?:[.,]| virgule | point )(\d+)| (\d)(?= deg))?\b", t)
+    n = re.search(r"\b(\d+|un|une|deux|trois|quatre|cinq|one|two|three)\s+(cran|crans|click|clicks|step|steps)\b", t)
+    up = re.search(r"\b(monte|monter|augmente|augmenter|plus d aileron|rajoute|ajoute|more wing|up|increase|raise)\b", t)
+    down = re.search(r"\b(baisse|baisser|diminue|diminuer|moins d aileron|enleve|retire|less wing|down|decrease|lower|reduce)\b", t)
+    if re.search(r"\b(d origine|du setup|de depart|remets? l aileron comme avant|original|back to (the )?setup)\b", t):
+        mode, val = "origin", 0.0
+    elif up or down or n:
+        k = n.group(1) if n else "1"
+        steps = float(_NUMW.get(k, k)) if (k.isdigit() or k in _NUMW) else 1.0
+        mode, val = "step", (-steps if down else steps)
+    elif m:
+        dec = m.group(2) or m.group(3)
+        mode, val = "deg", float(m.group(1) + ("." + dec if dec else ""))
+    else:
+        return None
+    if s is not None and getattr(s, "game", "lmu") != "lmu":
+        return L("Le réglage d'aileron au stand, c'est seulement sur Le Mans Ultimate.", "Pit wing adjustment is only on Le Mans Ultimate.")
+    if WING_SET is None:
+        return L("Je ne peux pas régler l'aileron pour l'instant.", "I can't set the wing right now.")
+    return WING_SET(mode, val)
+
+
 def strategy_command(t: str, s, p) -> str | None:
     """« on économise », « on pousse », « on fait 2 arrêts », « stratégie automatique » : réglé sur l'ingénieur.
     Avant, Apex choisissait seul de viser un arrêt de moins ; le pilote peut maintenant le décider à la radio."""
@@ -2483,6 +2516,7 @@ def rival(t: str, s: Snapshot) -> str | None:
 # Erreurs de reconnaissance vues dans les vraies questions des joueurs (dossier questions, 30/11/2026) :
 # ce que Whisper entend -> ce que le pilote a dit. Appliqué au texte normalisé (minuscules, sans accents).
 FIXES = [
+    (r"\b(leileron|l eileron|leyleron|l ailleron|lailleron|laileron)\b", "l aileron"),  # 29/12 (Papy : « Leileron à 12 »)
     (r"\bcommencons mes pneus\b|\bcomment son mes pneus\b|\bcomment sont les pneus\b", "comment sont mes pneus"),
     (r"\b(et )?t as des pneus\b|\betat de pneus?\b|\bles etats des pneus\b", "etat des pneus"),
     (r"\bon (ne )?repart pas\b", "on ne repare pas"),
@@ -2715,6 +2749,8 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     # ordres pour le prochain arrêt : réparations et/ou essence (« répare mais sans ravitaillement »)
     f = fuel_command(t)
     a = None if f else amount_command(t, s, p)
+    if not f and not a:
+        a = wing_command(t, s)
     r = repair_command(t)
     cp = compound_command(t)
     w = None if cp else tyre_command(t, s)

@@ -63,6 +63,8 @@ def sections() -> list:
                 L("Mets 40 litres", "Put 40 litres"),
                 L("60 litres dans le réservoir", "60 litres in the tank"),
                 L("Retire 10 litres", "Remove 10 litres"),
+                L("Mets l'aileron à 9 (LMU)", "Set the wing to 9 (LMU)"),
+                L("Monte l'aileron d'un cran (LMU)", "More wing (LMU)"),
                 L("Pas d'essence", "No fuel"),
                 L("Mets le plein (essence ou énergie)", "Fill it up (fuel or energy)"),
                 L("Mets 80 % d'énergie", "Put 80 % energy"),

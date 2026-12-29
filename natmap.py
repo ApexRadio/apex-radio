@@ -239,6 +239,7 @@ class NativeMap:
         self.size = int(size)
         self.moving = False
         self.alpha = 1.0
+        self.dpi = 1.0  # zoom de Windows (125 %, 150 %…) : comme les autres overlays (pywebview), la taille le suit
         self.hwnd = None
         self._x, self._y = int(x), int(y)
         self._ready = threading.Event()
@@ -271,7 +272,7 @@ class NativeMap:
         if self.kind != "carte":
             return
         b = box(d.get("points"))
-        s = self.size / 300.0
+        s = self.px() / 300.0
         to = []
         if b:
             for c in d.get("cars") or []:
@@ -282,6 +283,10 @@ class NativeMap:
         self._from = self._cars_now()
         self._to = to
         self._t0 = now
+
+    def px(self) -> int:
+        """Taille réelle à l'écran, en pixels."""
+        return max(40, round(self.size * self.dpi))
 
     def _cars_now(self) -> list:
         if not self._to:
@@ -389,25 +394,31 @@ class NativeMap:
 
         track = {"key": None, "img": None}
 
+        u.IsWindowVisible.argtypes = [vp]
+
         def frame() -> None:
+            if self.hwnd and not u.IsWindowVisible(self.hwnd):
+                self._last_key = None  # cachée (garage, radar sans voisin) : rien à calculer, on redessine en revenant
+                return
             self._refresh()
             d = self._data
             if self.kind == "radar":
-                key = (self.size, self.moving, round(self.alpha, 2), d.get("acc"), str(d.get("radar")), str(d.get("rcfg")))
+                key = (self.px(), self.moving, round(self.alpha, 2), d.get("acc"), str(d.get("radar")), str(d.get("rcfg")))
                 if key != self._last_key:
                     self._last_key = key
-                    push(render_radar(d, self.size, self.moving))
+                    push(render_radar(d, self.px(), self.moving))
                 return
             pts = d.get("points") or []
-            tkey = (self.size, self.moving, len(pts), str(pts[:3]), str(pts[-3:]), tuple(d.get("ysec") or []))
+            S = self.px()
+            tkey = (S, self.moving, len(pts), str(pts[:3]), str(pts[-3:]), tuple(d.get("ysec") or []))
             if tkey != track["key"]:
-                track["key"], track["img"] = tkey, render_track(d, self.size, self.moving)
+                track["key"], track["img"] = tkey, render_track(d, S, self.moving)
             cars = self._cars_now()
             key = (tkey, round(self.alpha, 2), d.get("acc"), tuple((round(c[0], 1), round(c[1], 1), c[2]) for c in cars))
             if key == self._last_key:
                 return
             self._last_key = key
-            push(draw_cars(track["img"], cars, self.size, d.get("acc")))
+            push(draw_cars(track["img"], cars, S, d.get("acc")))
 
         def proc(hwnd, msg, wp, lp):
             try:
@@ -442,6 +453,10 @@ class NativeMap:
         wc.hCursor = u.LoadCursorW(None, vp(32646))  # IDC_SIZEALL (seulement en mode déplacer : sinon la souris passe à travers)
         wc.lpszClassName = "ApexRadioOverlay"
         u.RegisterClassW(ctypes.byref(wc))  # déjà enregistrée (2e carte) : sans importance
+        try:
+            self.dpi = (u.GetDpiForSystem() or 96) / 96.0  # Windows 10 et plus
+        except Exception:
+            self.dpi = 1.0
         ex = 0x00080000 | 0x00000080 | 0x08000000 | 0x00000008 | 0x00000020  # LAYERED TOOLWINDOW NOACTIVATE TOPMOST TRANSPARENT
         self.hwnd = u.CreateWindowExW(
             ex,
@@ -450,8 +465,8 @@ class NativeMap:
             0x80000000,
             self._x,
             self._y,
-            self.size,
-            self.size,
+            self.px(),
+            self.px(),
             None,
             None,
             hinst,

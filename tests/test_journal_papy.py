@@ -19,3 +19,12 @@ def test_reconnaissance_pas_affamee():
     with GameFirst() as g:  # hors Windows : rien ne change, et pas d'erreur
         assert isinstance(g._done, threading.Event)
     assert g._done.is_set()
+
+
+def test_ecart_au_record_sans_le_chrono():
+    import i18n
+
+    i18n.set_lang("fr")
+    assert laptimes.slower_than_best(0.21) == "2 dixièmes plus lent que ton record."
+    assert laptimes.slower_than_best(1.6) == "1,6 seconde plus lent que ton record."
+    assert laptimes.slower_than_best(0.03).startswith("Pile sur ton record")

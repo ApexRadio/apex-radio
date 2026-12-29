@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Essais et qualif, plus court** : l'ingé ne redit plus le chrono à chaque tour, seulement l'écart à ton record (« 3 dixièmes plus lent que ton record. 2 dixièmes perdus au secteur 2. »). Les records restent annoncés avec leur temps.
+- 🇬🇧 **Practice and quali, shorter**: the engineer no longer repeats the lap time every lap, only the gap to your best ("3 tenths slower than your best. 2 tenths lost in sector 2."). Personal bests are still called with their time.
 - 🇫🇷 **Réglages de l'ingé simplifiés** : « Ce qu'il dit de lui-même » et « Personnaliser annonce par annonce » sont retirés (ton choix est gardé). Par défaut : chrono et secteurs en essais et qualif, encouragements normaux. À la voix : « parle moins », « parle plus », « parle normalement », « coupe les encouragements », « plus d'annonce des chronos ». Le choix voix ou bips du spotter reste dans les réglages.
 - 🇬🇧 **Simpler engineer settings**: "How much he talks" and "Customise call by call" are removed (your choice is kept). By default: lap time and sectors in practice and quali, normal encouragement. By voice: "talk less", "talk more", "talk normally", "turn off encouragement", "no more lap time calls". The spotter's voice or beeps choice stays in the settings.
 - 🇫🇷 **Coach de pilotage** : en essais et qualif par défaut, le choix est retiré des réglages (le tien est gardé). À la voix : « coupe les conseils de pilotage », « active les conseils de pilotage aussi en course », « conseils de pilotage seulement en essais ».

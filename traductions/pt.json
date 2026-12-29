@@ -2692,45 +2692,69 @@
    "texte": "Cuidado, o setup de classificação está carregado para a corrida. Se quiser o de corrida, troque na garagem antes da largada."
   },
   {
+   "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
+   "en": "move the brake bias forward from {0} to {1} % front",
+   "ou": "behavior.py:1000",
+   "texte": "leve o balanço de freio para frente, de {0} para {1} % na dianteira"
+  },
+  {
+   "fr": "avance un peu la répartition de freinage",
+   "en": "move the brake bias forward a little",
+   "ou": "behavior.py:1005",
+   "texte": "leve o balanço de freio um pouco para frente"
+  },
+  {
+   "fr": "dose l'accélération en sortie",
+   "en": "be smoother on exit",
+   "ou": "behavior.py:1009",
+   "texte": "doseia o acelerador à saída"
+  },
+  {
+   "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
+   "en": "one more click of traction control, and be smoother on exit",
+   "ou": "behavior.py:1010",
+   "texte": "um clique a mais de controle de tração, e mais suave na saída"
+  },
+  {
    "fr": "Pour le setup, voici ce que je changerais : ",
    "en": "For the setup, here's what I'd change: ",
-   "ou": "behavior.py:1032",
+   "ou": "behavior.py:1044",
    "texte": "Para o setup, eis o que eu mudaria: "
   },
   {
    "fr": ". J'ouvre l'atelier setup avec mes propositions.",
    "en": ". I'm opening the setup workshop with my suggestions.",
-   "ou": "behavior.py:1035",
+   "ou": "behavior.py:1047",
    "texte": ". Estou abrindo a oficina de setup com minhas sugestões."
   },
   {
    "fr": "arrière instable, signalé par toi",
    "en": "unstable rear, reported by you",
-   "ou": "behavior.py:1052",
+   "ou": "behavior.py:1064",
    "texte": "traseira instável, avisada por você"
   },
   {
    "fr": "un cran de contrôle de traction en plus, freine un peu plus tôt pour arriver moins vite en entrée, et accélère plus progressivement",
    "en": "one more click of traction control, brake a bit earlier to carry less entry speed, and be smoother on the throttle",
-   "ou": "behavior.py:1053",
+   "ou": "behavior.py:1065",
    "texte": "um clique a mais de controle de tração, freie um pouco antes para entrar mais devagar e acelere de forma mais progressiva"
   },
   {
    "fr": "sous-virage, signalé par toi",
    "en": "understeer, reported by you",
-   "ou": "behavior.py:1058",
+   "ou": "behavior.py:1070",
    "texte": "subesterço, avisado por você"
   },
   {
    "fr": "freine un peu plus tôt et en ligne droite, attends que l'avant morde avant de remettre les gaz",
    "en": "brake a bit earlier and in a straight line, wait for the front to bite before getting on the throttle",
-   "ou": "behavior.py:1059",
+   "ou": "behavior.py:1071",
    "texte": "freie um pouco antes e em linha reta, espere a frente morder antes de acelerar"
   },
   {
    "fr": "{0} {1}, signalé par toi",
    "en": "{0} {1}, reported by you",
-   "ou": "behavior.py:1065",
+   "ou": "behavior.py:1077",
    "texte": "{0} {1}, indicado por você"
   },
   {
@@ -2742,92 +2766,80 @@
   {
    "fr": "Bien reçu, je le vois aussi dans les mesures{0}. ",
    "en": "Copy, I see it in the data too{0}. ",
-   "ou": "behavior.py:1081",
+   "ou": "behavior.py:1093",
    "texte": "Entendido, também vejo isso nos dados{0}. "
   },
   {
    "fr": "Bien reçu, je te crois : les mesures ne le montrent pas encore clairement, je le note et je surveille. ",
    "en": "Copy, I believe you: the data doesn't show it clearly yet, I'm noting it and watching. ",
-   "ou": "behavior.py:1086",
+   "ou": "behavior.py:1098",
    "texte": "Entendido, acredito em você: os dados ainda não mostram claramente, vou anotar e ficar de olho. "
   },
   {
    "fr": "En attendant : ",
    "en": "Meanwhile: ",
-   "ou": "behavior.py:1093",
+   "ou": "behavior.py:1105",
    "texte": "Enquanto isso: "
   },
   {
    "fr": "Je le vois dans {0} virages : ça vient plutôt du réglage de la voiture.",
    "en": "I see it in {0} corners: it's more likely the car setup.",
-   "ou": "behavior.py:1097",
+   "ou": "behavior.py:1109",
    "texte": "Vejo isso em {0} curvas: vem mais do setup."
   },
   {
    "fr": " et ",
    "en": " and ",
-   "ou": "behavior.py:1102",
+   "ou": "behavior.py:1114",
    "texte": " e "
   },
   {
    "fr": "Je le vois surtout au virage {0} : sur un ou deux virages, c'est souvent le pilotage.",
    "en": "I mostly see it at turn {0}: on one or two corners it's usually driving.",
-   "ou": "behavior.py:1103",
+   "ou": "behavior.py:1115",
    "texte": "Vejo isso principalmente na curva {0}: em uma ou duas curvas, muitas vezes é a pilotagem."
   },
   {
    "fr": "Je ne le vois pas encore dans les mesures : essaie d'abord le pilotage, je surveille.",
    "en": "I don't see it in the data yet: try the driving first, I'm watching.",
-   "ou": "behavior.py:1108",
+   "ou": "behavior.py:1120",
    "texte": "Ainda não vejo isso nos dados: experimente primeiro na pilotagem, eu fico de olho."
   },
   {
    "fr": "Bien reçu, {0}. ",
    "en": "Copy, {0}. ",
-   "ou": "behavior.py:1112",
+   "ou": "behavior.py:1124",
    "texte": "Recebido, {0}. "
   },
   {
    "fr": "Pilotage : ",
    "en": "Driving: ",
-   "ou": "behavior.py:1112",
+   "ou": "behavior.py:1124",
    "texte": "Condução: "
   },
   {
    "fr": "en course, ",
    "en": "on track, ",
-   "ou": "behavior.py:1115",
+   "ou": "behavior.py:1127",
    "texte": "em pista, "
   },
   {
    "fr": "au garage, ",
    "en": "in the garage, ",
-   "ou": "behavior.py:1116",
+   "ou": "behavior.py:1128",
    "texte": "na garagem, "
   },
   {
    "fr": "Réglages : ",
    "en": "Setup: ",
-   "ou": "behavior.py:1118",
+   "ou": "behavior.py:1130",
    "texte": "Afinação: "
   },
   {
    "fr": "J'ai besoin d'un tour complet pour connaître le circuit avant d'analyser la voiture.",
    "en": "I need a full lap to learn the track before analysing the car.",
-   "ou": "behavior.py:1124",
+   "ou": "behavior.py:1136",
    "texte": "Preciso de uma volta completa para conhecer a pista antes de analisar o carro."
-  },
-  {
-   "fr": "J'analyse encore, il me faut deux ou trois tours propres.",
-   "en": "Still analysing, I need two or three clean laps.",
-   "ou": "behavior.py:1129",
-   "texte": "Ainda analisando, preciso de duas ou três voltas limpas."
-  },
-  {
-   "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
-   "en": "The car is fairly balanced, nothing recurring to report.",
-   "ou": "behavior.py:1135",
-   "texte": "O carro está bem equilibrado, nada recorrente para relatar."
   },
   {
    "fr": "blocage",
@@ -2836,9 +2848,15 @@
    "texte": "travamento"
   },
   {
+   "fr": "La voiture est plutôt équilibrée, rien de répétitif à signaler.",
+   "en": "The car is fairly balanced, nothing recurring to report.",
+   "ou": "behavior.py:1147",
+   "texte": "O carro está bem equilibrado, nada recorrente para relatar."
+  },
+  {
    "fr": "Pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:1141",
+   "ou": "behavior.py:1153",
    "texte": "Pneus: "
   },
   {
@@ -2962,81 +2980,99 @@
    "texte": "max"
   },
   {
+   "fr": "J'analyse encore : je n'ai pas encore de tour complet, il m'en faut trois.",
+   "en": "Still analysing: no full lap yet, I need three.",
+   "ou": "behavior.py:226",
+   "texte": "Ainda estou a analisar: ainda não tenho uma volta completa, preciso de três."
+  },
+  {
+   "fr": "J'analyse encore : j'ai un tour, il m'en faut trois.",
+   "en": "Still analysing: I have one lap, I need three.",
+   "ou": "behavior.py:231",
+   "texte": "Ainda estou a analisar: tenho uma volta, preciso de três."
+  },
+  {
+   "fr": "J'analyse encore : j'ai deux tours, encore un.",
+   "en": "Still analysing: I have two laps, one more.",
+   "ou": "behavior.py:232",
+   "texte": "Ainda estou a analisar: tenho duas voltas, mais uma."
+  },
+  {
    "fr": " ou ",
    "en": " or ",
-   "ou": "behavior.py:245",
+   "ou": "behavior.py:257",
    "texte": " ou "
   },
   {
    "fr": "au freinage",
    "en": "under braking",
-   "ou": "behavior.py:295",
+   "ou": "behavior.py:307",
    "texte": "na frenagem"
   },
   {
    "fr": "au milieu du virage",
    "en": "mid-corner",
-   "ou": "behavior.py:295",
+   "ou": "behavior.py:307",
    "texte": "a meio da curva"
   },
   {
    "fr": "en sortie de virage",
    "en": "on corner exit",
-   "ou": "behavior.py:295",
+   "ou": "behavior.py:307",
    "texte": "à saída da curva"
   },
   {
    "fr": "Répartition de freinage",
    "en": "Brake bias",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "Balanço de freio"
   },
   {
    "fr": "Contrôle de traction",
    "en": "Traction control",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "Controle de tração"
   },
   {
    "fr": "TC Slip",
    "en": "TC slip",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "TC Slip"
   },
   {
    "fr": "TC Cut",
    "en": "TC cut",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "TC Cut"
   },
   {
    "fr": "Cartographie moteur",
    "en": "Motor map",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "Mapa do motor"
   },
   {
    "fr": "Barre antiroulis avant",
    "en": "Front anti-roll bar",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "Barra estabilizadora dianteira"
   },
   {
    "fr": "Barre antiroulis arrière",
    "en": "Rear anti-roll bar",
-   "ou": "behavior.py:340",
+   "ou": "behavior.py:352",
    "texte": "Barra estabilizadora traseira"
   },
   {
    "fr": "tc",
    "en": "abs",
-   "ou": "behavior.py:400",
+   "ou": "behavior.py:412",
    "texte": "tc"
   },
   {
    "fr": "tccut",
    "en": "tcslip",
-   "ou": "behavior.py:403",
+   "ou": "behavior.py:415",
    "texte": "tccut"
   },
   {
@@ -3066,92 +3102,92 @@
   {
    "fr": "tcslip",
    "en": "tccut",
-   "ou": "behavior.py:610",
+   "ou": "behavior.py:622",
    "texte": "tcslip"
   },
   {
    "fr": "{0} modifié, je réévalue.",
    "en": "{0} changed, re-evaluating.",
-   "ou": "behavior.py:653",
+   "ou": "behavior.py:665",
    "texte": "{0} alterado, vou reavaliar."
   },
   {
    "fr": "{0} passée à {1} % à l'avant, je réévalue.",
    "en": "{0} now {1} % front, re-evaluating.",
-   "ou": "behavior.py:661",
+   "ou": "behavior.py:673",
    "texte": "{0} agora em {1} % na frente, vou reavaliar."
   },
   {
    "fr": "{0} passé sur {1}, je réévalue.",
    "en": "{0} now {1}, re-evaluating.",
-   "ou": "behavior.py:663",
+   "ou": "behavior.py:675",
    "texte": "{0} agora em {1}, vou reavaliar."
   },
   {
    "fr": "{0}. Conseil : {1}.",
    "en": "{0}. Tip: {1}.",
-   "ou": "behavior.py:790",
+   "ou": "behavior.py:802",
    "texte": "{0}. Dica: {1}."
   },
   {
    "fr": "{0}. Mon conseil : {1}.",
    "en": "{0}. My tip: {1}.",
-   "ou": "behavior.py:791",
+   "ou": "behavior.py:803",
    "texte": "{0}. Minha dica: {1}."
   },
   {
    "fr": "{0}. Petit conseil : {1}.",
    "en": "{0}. Quick tip: {1}.",
-   "ou": "behavior.py:792",
+   "ou": "behavior.py:804",
    "texte": "{0}. Uma dica: {1}."
   },
   {
    "fr": "{0}. Ça se corrige au garage, je te le rappelle après la course.",
    "en": "{0}. That's a garage fix, I'll remind you after the race.",
-   "ou": "behavior.py:806",
+   "ou": "behavior.py:818",
    "texte": "{0}. Isso se corrige na garagem, eu te lembro depois da corrida."
-  },
-  {
-   "fr": " et {0}",
-   "en": " and {0}",
-   "ou": "behavior.py:819",
-   "texte": " e {0}"
-  },
-  {
-   "fr": "blocage {0} au freinage des virages {1}",
-   "en": "{0} lock-up braking into turns {1}",
-   "ou": "behavior.py:821",
-   "texte": "travamento {0} na freada das curvas {1}"
-  },
-  {
-   "fr": "patinage en sortie des virages {0}",
-   "en": "wheelspin on exit of turns {0}",
-   "ou": "behavior.py:823",
-   "texte": "patinagem na saída das curvas {0}"
-  },
-  {
-   "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
-   "en": "too much steering at turns {0}, the front is sliding",
-   "ou": "behavior.py:825",
-   "texte": "volante demais nas curvas {0}, a dianteira está escorregando"
-  },
-  {
-   "fr": "{0} au milieu des virages {1}",
-   "en": "mid-corner {0} at turns {1}",
-   "ou": "behavior.py:827",
-   "texte": "{0} no meio das curvas {1}"
-  },
-  {
-   "fr": "{0} en {1} des virages {2}",
-   "en": "{0} on {1} at turns {2}",
-   "ou": "behavior.py:828",
-   "texte": "{0} na {1} das curvas {2}"
   },
   {
    "fr": "du virage {0}",
    "en": "at turn {0}",
    "ou": "behavior.py:83",
    "texte": "na curva {0}"
+  },
+  {
+   "fr": " et {0}",
+   "en": " and {0}",
+   "ou": "behavior.py:831",
+   "texte": " e {0}"
+  },
+  {
+   "fr": "blocage {0} au freinage des virages {1}",
+   "en": "{0} lock-up braking into turns {1}",
+   "ou": "behavior.py:833",
+   "texte": "travamento {0} na freada das curvas {1}"
+  },
+  {
+   "fr": "patinage en sortie des virages {0}",
+   "en": "wheelspin on exit of turns {0}",
+   "ou": "behavior.py:835",
+   "texte": "patinagem na saída das curvas {0}"
+  },
+  {
+   "fr": "trop d'angle de volant aux virages {0}, l'avant glisse",
+   "en": "too much steering at turns {0}, the front is sliding",
+   "ou": "behavior.py:837",
+   "texte": "volante demais nas curvas {0}, a dianteira está escorregando"
+  },
+  {
+   "fr": "{0} au milieu des virages {1}",
+   "en": "mid-corner {0} at turns {1}",
+   "ou": "behavior.py:839",
+   "texte": "{0} no meio das curvas {1}"
+  },
+  {
+   "fr": "{0} en {1} des virages {2}",
+   "en": "{0} on {1} at turns {2}",
+   "ou": "behavior.py:840",
+   "texte": "{0} na {1} das curvas {2}"
   },
   {
    "fr": "des virages {0} et {1}",
@@ -3162,188 +3198,164 @@
   {
    "fr": "plus chaud{s} à l'intérieur{d} : un peu moins de carrossage",
    "en": "hotter on the inside{d}: a bit less camber",
-   "ou": "behavior.py:866",
+   "ou": "behavior.py:878",
    "texte": "mais quente por dentro{d}: um pouco menos de cambagem"
   },
   {
    "fr": "plus chaud{s} à l'extérieur : un peu plus de carrossage",
    "en": "hotter on the outside: a bit more camber",
-   "ou": "behavior.py:867",
+   "ou": "behavior.py:879",
    "texte": "mais quente por fora: um pouco mais de cambagem"
   },
   {
    "fr": "chaud{s} au centre : pression un peu trop haute",
    "en": "hot in the middle: pressure a bit too high",
-   "ou": "behavior.py:868",
+   "ou": "behavior.py:880",
    "texte": "quente no centro: pressão um pouco alta demais"
   },
   {
    "fr": "froid{s} au centre : pression un peu trop basse",
    "en": "cold in the middle: pressure a bit too low",
-   "ou": "behavior.py:869",
+   "ou": "behavior.py:881",
    "texte": "fria no centro: pressão um pouco baixa demais"
   },
   {
    "fr": "avant gauche|avant droit|arrière gauche|arrière droit",
    "en": "front left|front right|rear left|rear right",
-   "ou": "behavior.py:871",
+   "ou": "behavior.py:883",
    "texte": "dianteiro esquerdo|dianteiro direito|traseiro esquerdo|traseiro direito"
   },
   {
    "fr": "avant",
    "en": "front",
-   "ou": "behavior.py:875",
+   "ou": "behavior.py:887",
    "texte": "dianteiros"
   },
   {
    "fr": "arrière",
    "en": "rear",
-   "ou": "behavior.py:875",
+   "ou": "behavior.py:887",
    "texte": "traseiros"
   },
   {
    "fr": "pneus {0} ",
    "en": "{0} tyres ",
-   "ou": "behavior.py:879",
+   "ou": "behavior.py:891",
    "texte": "pneus {0} "
   },
   {
    "fr": "pneu {0} ",
    "en": "{0} tyre ",
-   "ou": "behavior.py:886",
+   "ou": "behavior.py:898",
    "texte": "pneu {0} "
   },
   {
    "fr": "Côté pneus : ",
    "en": "Tyres: ",
-   "ou": "behavior.py:901",
+   "ou": "behavior.py:913",
    "texte": "Pneus: "
   },
   {
    "fr": ". C'est pour le garage, je te le rappelle après la course.",
    "en": ". That's for the garage, I'll remind you after the race.",
-   "ou": "behavior.py:903",
+   "ou": "behavior.py:915",
    "texte": ". Isso é para a garagem, eu te lembro depois da corrida."
   },
   {
    "fr": "la voiture est globalement sous-vireuse",
    "en": "the car is understeering overall",
-   "ou": "behavior.py:914",
+   "ou": "behavior.py:926",
    "texte": "o carro está saindo de frente no geral"
   },
   {
    "fr": "la voiture est globalement survireuse",
    "en": "the car is oversteering overall",
-   "ou": "behavior.py:916",
+   "ou": "behavior.py:928",
    "texte": "o carro está saindo de traseira no geral"
   },
   {
    "fr": "blocage {0} au freinage du virage {1}",
    "en": "{0} lock-up braking into turn {1}",
-   "ou": "behavior.py:919",
+   "ou": "behavior.py:931",
    "texte": "travamento {0} na freada da curva {1}"
   },
   {
    "fr": "patinage en sortie du virage {0}",
    "en": "wheelspin on exit of turn {0}",
-   "ou": "behavior.py:921",
+   "ou": "behavior.py:933",
    "texte": "patinagem na saída da curva {0}"
   },
   {
    "fr": "trop d'angle de volant au virage {0}, l'avant glisse",
    "en": "too much steering at turn {0}, the front is sliding",
-   "ou": "behavior.py:923",
+   "ou": "behavior.py:935",
    "texte": "volante demais na curva {0}, a dianteira está escorregando"
   },
   {
    "fr": "{0} au milieu du virage {1}",
    "en": "mid-corner {0} at turn {1}",
-   "ou": "behavior.py:925",
+   "ou": "behavior.py:937",
    "texte": "{0} no meio da curva {1}"
   },
   {
    "fr": "{0} en {1} du virage {2}",
    "en": "{0} on {1} of turn {2}",
-   "ou": "behavior.py:926",
+   "ou": "behavior.py:938",
    "texte": "{0} na {1} da curva {2}"
   },
   {
    "fr": "c'est le pilotage plutôt que le réglage, freine un peu moins fort à l'attaque et relâche plus progressivement",
    "en": "that's driving rather than setup, brake a little less hard at the start and release more progressively",
-   "ou": "behavior.py:940",
+   "ou": "behavior.py:952",
    "texte": "isso é pilotagem, não acerto: freie um pouco menos forte no início e solte o freio mais progressivamente"
   },
   {
    "fr": "monte l'ABS d'un cran, de {0} à {1}",
    "en": "one more click of ABS, from {0} to {1}",
-   "ou": "behavior.py:947",
+   "ou": "behavior.py:959",
    "texte": "suba o ABS um ponto, de {0} para {1}"
   },
   {
    "fr": "passe la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias from {0} to {1} % front",
-   "ou": "behavior.py:951",
+   "ou": "behavior.py:963",
    "texte": "mude o balanço de freio de {0} para {1} % na dianteira"
   },
   {
    "fr": "freine un peu moins fort à l'attaque ; au garage, baisse un peu la pression de freinage",
    "en": "brake a little less hard at the start; in the garage, lower the brake pressure a little",
-   "ou": "behavior.py:957",
+   "ou": "behavior.py:969",
    "texte": "freie um pouco menos forte no início; na garagem, baixe um pouco a pressão de freio"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied pour stabiliser l'arrière",
    "en": "in the garage, a bit more diff coast lock to settle the rear",
-   "ou": "behavior.py:961",
+   "ou": "behavior.py:973",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração para estabilizar a traseira"
   },
   {
    "fr": "au garage, barre antiroulis avant plus souple ; la répartition a déjà été réglée",
    "en": "in the garage, softer front anti-roll bar; the brake bias is already set",
-   "ou": "behavior.py:968",
+   "ou": "behavior.py:980",
    "texte": "na garagem, barra estabilizadora dianteira mais macia; a distribuição já foi ajustada"
   },
   {
    "fr": "au garage, un peu plus de blocage du différentiel au lever de pied ; la répartition a déjà été réglée",
    "en": "in the garage, a bit more diff coast lock; the brake bias is already set",
-   "ou": "behavior.py:973",
+   "ou": "behavior.py:985",
    "texte": "na garagem, um pouco mais de bloqueio do diferencial na desaceleração; a distribuição já foi ajustada"
   },
   {
    "fr": "recule la répartition de freinage de {0} à {1} % à l'avant",
    "en": "move the brake bias back from {0} to {1} % front",
-   "ou": "behavior.py:979",
+   "ou": "behavior.py:991",
    "texte": "leve o balanço de freio para trás, de {0} para {1} % na dianteira"
   },
   {
    "fr": "recule un peu la répartition de freinage",
    "en": "move the brake bias back a little",
-   "ou": "behavior.py:984",
+   "ou": "behavior.py:996",
    "texte": "leve o balanço de freio um pouco para trás"
-  },
-  {
-   "fr": "avance la répartition de freinage de {0} à {1} % à l'avant",
-   "en": "move the brake bias forward from {0} to {1} % front",
-   "ou": "behavior.py:988",
-   "texte": "leve o balanço de freio para frente, de {0} para {1} % na dianteira"
-  },
-  {
-   "fr": "avance un peu la répartition de freinage",
-   "en": "move the brake bias forward a little",
-   "ou": "behavior.py:993",
-   "texte": "leve o balanço de freio um pouco para frente"
-  },
-  {
-   "fr": "dose l'accélération en sortie",
-   "en": "be smoother on exit",
-   "ou": "behavior.py:997",
-   "texte": "doseia o acelerador à saída"
-  },
-  {
-   "fr": "monte le contrôle de traction d'un cran, et dose l'accélération en sortie",
-   "en": "one more click of traction control, and be smoother on exit",
-   "ou": "behavior.py:998",
-   "texte": "um clique a mais de controle de tração, e mais suave na saída"
   },
   {
    "fr": " 🌧️ (pluie)",
@@ -4806,49 +4818,49 @@
   {
    "fr": "lmu",
    "en": "rf2",
-   "ou": "overlays.py:325",
+   "ou": "overlays.py:312",
    "texte": "lmu"
   },
   {
    "fr": "avant gauche",
    "en": "front left",
-   "ou": "overlays.py:339",
+   "ou": "overlays.py:326",
    "texte": "dianteiro esquerdo"
   },
   {
    "fr": "avant droit",
    "en": "front right",
-   "ou": "overlays.py:341",
+   "ou": "overlays.py:328",
    "texte": "dianteiro direito"
   },
   {
    "fr": "flanc gauche",
    "en": "left side",
-   "ou": "overlays.py:342",
+   "ou": "overlays.py:329",
    "texte": "lateral esquerda"
   },
   {
    "fr": "flanc droit",
    "en": "right side",
-   "ou": "overlays.py:343",
+   "ou": "overlays.py:330",
    "texte": "lateral direita"
   },
   {
    "fr": "arrière gauche",
    "en": "rear left",
-   "ou": "overlays.py:344",
+   "ou": "overlays.py:331",
    "texte": "traseiro esquerdo"
   },
   {
    "fr": "arrière droit",
    "en": "rear right",
-   "ou": "overlays.py:346",
+   "ou": "overlays.py:333",
    "texte": "traseiro direito"
   },
   {
    "fr": " (aileron arraché)",
    "en": " (wing off)",
-   "ou": "overlays.py:358",
+   "ou": "overlays.py:345",
    "texte": " (asa arrancada)"
   },
   {

@@ -106,6 +106,8 @@ class Spotter:
     # des voitures (5 m de long en Hypercar), lues 25 fois/s ; à 4,8 m on disait « dégagé » alors que l'arrière
     # de l'autre voiture était encore au niveau de ta roue arrière
     CAR_LEN_KEEP, SIDE_MAX_KEEP = 7.0, 5.0
+    GHOST_SIDE, GHOST_ALONG = 0.9, 2.0  # m : centre d'une autre voiture dans la tienne = fantôme
+    GHOST_PAUSE = 180.0  # s sans spotter après un fantôme
     CLEAR_DELAY = 0.8  # s : voie libre depuis 0,8 s avant de dire « dégagé » (29/12, Laurent : 1,2 s, « libre » trop tard)
     CONFIRM = 0.2  # s : la voiture doit rester à côté un instant (0,35 s : annonces trop tardives)
     SAME_SIDE_GAP = 4.0  # s : on ne répète pas le même côté trop vite
@@ -127,10 +129,13 @@ class Spotter:
         self.last_said = {}
 
     def feed(self, m: dict | None) -> None:
-        # 28/12 (joueur) : plus de coupure en qualif : sur LMU (et en ligne), tout le monde roule en même temps
-        if not m or not self.enabled:
-            return
+        # 28/12 (joueur) : plus de coupure en qualif. 29/12 (Laurent, LMU) : en qualif les autres voitures sont souvent
+        # des fantômes (on passe à travers) et le spotter parlait pour rien : de nouveau coupé en qualif.
+        if not m or not self.enabled or ("lr" not in m and getattr(self, "session", "") == "qualif"):
+            return  # (iRacing dit lui-même s'il y a une vraie voiture à côté : pas concerné)
         now = time.monotonic()
+        if now < getattr(self, "ghost_until", 0.0):
+            return  # une voiture vient de passer à travers la tienne : ce sont des fantômes, on se tait un moment
         if "lr" in m:  # iRacing dit directement s'il y a une voiture à gauche / à droite
             lr = m["lr"]
             if m.get("speed", 99) < 8:
@@ -167,6 +172,13 @@ class Spotter:
             along = ddx * fx + ddz * fz
             side = ddx * lx + ddz * lz
             keep = self.left if side > 0 else self.right
+            if abs(side) < self.GHOST_SIDE and abs(along) < self.GHOST_ALONG:
+                # au milieu de ta voiture : impossible pour une vraie voiture, c'est un fantôme (essais en ligne)
+                if now >= getattr(self, "ghost_until", 0.0):
+                    print("  Spotter : voiture fantôme (elle passe à travers la tienne), spotter en pause 3 minutes")
+                self.ghost_until = now + self.GHOST_PAUSE
+                self._set(False, False, now, quiet=True)
+                return
             clen = self.CAR_LEN_KEEP if keep else self.CAR_LEN
             smax = self.SIDE_MAX_KEEP if keep else self.SIDE_MAX
             if abs(along) < clen and self.SIDE_MIN < abs(side) < smax:

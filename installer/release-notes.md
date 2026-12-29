@@ -6,10 +6,12 @@
 🇫🇷
 - **Voix qui ne se téléchargeaient pas** 🎙️ : si Windows refuse le certificat (« certificat expiré »), Apex réessaie avec sa propre liste. Vaut aussi pour la vérification des mises à jour.
 - **Moins de chutes d'images/s** 🖥️ : « température des pneus » est mieux compris par la reconnaissance rapide, même avec un micro faible.
+- **Spotter** 🚗 : il ne parle plus pour les voitures fantômes (qualif, essais en ligne).
 
 🇬🇧
 - **Voices that wouldn't download** 🎙️: if Windows rejects the certificate ("certificate has expired"), Apex retries with its own list. Same for the update check.
 - **Fewer FPS drops** 🖥️: "tyre temperatures" is better understood by the quick recognition, even with a quiet mic.
+- **Spotter** 🚗: no more calls for ghost cars (qualifying, online practice).
 
 ## 1.4.5
 🇫🇷

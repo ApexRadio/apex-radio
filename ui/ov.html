@@ -376,13 +376,13 @@ async function tick() {
             if (p[2] != null && nx[2] != null && nx[2] !== p[2]) { const [a, b] = P(nx[0], nx[1]); ticks += `<circle cx="${a}" cy="${b}" r="4" fill="#d0d0d0" stroke="#000"/>`; }
           });
           mapYel = null;
-          $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="#3a3a3a" stroke-width="9" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#777" stroke-width="2" stroke-linejoin="round"/><g id="myel"></g>${ticks}<g id="mdots"></g>`;
+          $("msvg").innerHTML = `<polygon points="${line}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="5" stroke-linejoin="round"/><polygon points="${line}" fill="none" stroke="#e6edf2" stroke-width="2.5" stroke-linejoin="round"/><g id="myel"></g>${ticks}<g id="mdots"></g>`;
         }
         // secteur sous drapeau jaune : en jaune (tout le circuit en FCY / safety car)
         const yel = (d.ysec || []).join(",");
         if (yel !== mapYel && $("myel")) {
           mapYel = yel;
-          $("myel").innerHTML = (d.ysec || []).map(n => (mapSecs[n - 1] || []).map(pl => `<polyline points="${pl}" fill="none" stroke="#FFD60A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
+          $("myel").innerHTML = (d.ysec || []).map(n => (mapSecs[n - 1] || []).map(pl => `<polyline points="${pl}" fill="none" stroke="#FFD60A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
         }
         // voitures : le jeu ne donne leur position que 5 fois/s ; on les fait glisser entre deux positions
         mapFrom = mapCur; mapTo = (d.cars || []).filter(c => !c.pits).map(c => ({ me: c.me, col: clsCol(c.cls), xy: P(c.x, c.z).map(Number) }));

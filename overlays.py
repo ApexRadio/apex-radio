@@ -73,6 +73,12 @@ WS_EX_TOOLWINDOW = 0x00000080
 WS_EX_NOACTIVATE = 0x08000000
 WS_EX_APPWINDOW = 0x00040000  # « fenêtre d'application » : la fait apparaître dans Alt+Tab et la barre des tâches
 LWA_ALPHA = 0x2
+LWA_COLORKEY = 0x1
+# Essai 29/12 : la vue web est transparente (pywebview transparent=True) ; derrière, le fond de la fenêtre est peint par
+# Windows dans cette couleur exacte, que Windows rend invisible (couleur clé). Avant, la vue web peignait elle-même son
+# fond et la couleur clé ne marchait pas (le carré sombre des captures de Laurent).
+KEY_RGB = (1, 2, 3)
+KEY_REF = KEY_RGB[0] | (KEY_RGB[1] << 8) | (KEY_RGB[2] << 16)
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
@@ -659,6 +665,28 @@ class Overlays:
             rec["hwnd"] = (u.GetAncestor(h, 2) or h) if h else None
         return rec["hwnd"]
 
+    def _key_bg(self, name: str) -> None:
+        """Fond de la fenêtre (derrière la vue web transparente) dans la couleur clé, une fois par fenêtre."""
+        rec = self.wins.get(name)
+        if not rec or rec.get("key_bg"):
+            return
+        rec["key_bg"] = True
+        try:
+            from System import Action  # pythonnet, fourni par pywebview sous Windows
+            from System.Drawing import Color
+
+            form = rec["win"].native
+
+            def go():
+                try:
+                    form.BackColor = Color.FromArgb(*KEY_RGB)
+                except Exception as e:
+                    print(f"  Overlay {name} : fond clé impossible ({e!r})")
+
+            form.BeginInvoke(Action(go))
+        except Exception as e:
+            print(f"  Overlay {name} : fond clé impossible ({e!r})")
+
     def _style(self, name: str) -> None:
         """Semi-transparent, sans focus, hors barre des tâches ; traversable par la souris sauf en « mode déplacer »."""
         h = self._hwnd(name)
@@ -673,7 +701,8 @@ class Overlays:
         ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
-        u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
+        self._key_bg(name)
+        u.SetLayeredWindowAttributes(h, KEY_REF, int(255 * self.cfg["alpha"]), LWA_ALPHA | LWA_COLORKEY)
         u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
         if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):
             # Windows ne retire une fenêtre déjà affichée d'Alt+Tab qu'après l'avoir cachée puis remontrée

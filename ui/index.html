@@ -584,8 +584,8 @@
       <div class="setrow" style="align-items:center"><span data-en="Mic">Micro</span><select id="mic" aria-label="Micro"></select></div>
     </section>
     <section class="setsec"><h2>🎙️ <span data-en="Engineer">Ingénieur</span></h2>
-      <div class="setrow"><span data-en="How much he talks">Ce qu'il dit de lui-même</span><div class="setctl"><select id="talk" aria-label="Ce qu'il dit de lui-même" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" id="talknote"></div>
+      <div hidden><div class="setrow"><span data-en="How much he talks">Ce qu'il dit de lui-même</span><div class="setctl"><select id="talk" aria-label="Ce qu'il dit de lui-même" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" id="talknote"></div></div>  <!-- 29/12 : « Ce qu'il dit de lui-même » caché (Laurent : réglé à la voix) ; les cases restent pour le code -->
       <div class="setrow"><span data-en="Engineer's personality">Personnalité de l'ingé</span><div class="setctl"><select id="tone" aria-label="Personnalité de l'ingé" data-en-aria="Engineer's personality" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Changes how the engineer talks, not how much: in the race, the radio sticks to what matters. Numbers, alerts and the spotter stay the same.">Change la façon de parler, pas la quantité : en course, la radio reste à l'essentiel. Les chiffres, les alertes et le spotter ne changent pas.</div>
       <div class="setrow"><label for="cs_setup" data-en="Setup advice (what to change in the garage)">Conseils setup (ce qu'il faut changer au garage)</label><div class="setctl"><input type="checkbox" id="cs_setup"></div></div>
@@ -595,7 +595,8 @@
       <div class="setrow"><label for="brakebeep" data-en="Beep at your braking point (practice)">Bip à ton point de freinage (essais)</label><div class="setctl"><input type="checkbox" id="brakebeep"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In practice only: a short beep where you started braking on your best lap, corner by corner, to find your marks.">En essais seulement : un petit bip là où tu commençais à freiner sur ton meilleur tour, virage par virage, pour trouver tes repères.</div>
       <div class="setrow"><span data-en="Your first name">Ton prénom</span><div class="setctl"><input id="drvname" maxlength="24" placeholder="ex. Laurent" data-en-placeholder="e.g. Laurent" aria-label="Ton prénom" style="max-width:160px"></div></div>
-      <details id="talkdetail" style="font-size:13px">
+      <div class="setrow"><label for="an_spot" data-en="Spotter: voice or beeps (in the ear on the car's side)">Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)</label><div class="setctl"><select id="an_spot"><option value="voix" data-en="Voice">La voix</option><option value="bips" data-en="Beeps">Des bips</option></select> <button id="an_spot_test" class="pill" data-en="Listen">Écouter</button></div></div>
+      <details id="talkdetail" hidden style="font-size:13px">
         <summary style="cursor:pointer;color:var(--muted)" data-en="Customise call by call">Personnaliser annonce par annonce</summary>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
           <div class="setrow"><span data-en="Encouragement">Encouragements</span><div class="setctl"><select id="encourage" aria-label="Encouragements" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
@@ -603,7 +604,6 @@
         <label><input type="checkbox" id="an_ch_essais"> <span data-en="Practice">Essais</span></label>
         <label><input type="checkbox" id="an_ch_qualif"> <span data-en="Quali">Qualif</span></label>
         <label><input type="checkbox" id="an_ch_course"> <span data-en="Race">Course</span></label></div></div>
-          <div class="setrow"><label for="an_spot" data-en="Spotter: voice or beeps (in the ear on the car's side)">Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)</label><div class="setctl"><select id="an_spot"><option value="voix" data-en="Voice">La voix</option><option value="bips" data-en="Beeps">Des bips</option></select> <button id="an_spot_test" class="pill" data-en="Listen">Écouter</button></div></div>
           <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only what the engineer says on his own. If you ask (&quot;what's my gap?&quot;, &quot;my sectors?&quot;), he always answers.">Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.</div>
         </div>
       </details>

@@ -77,6 +77,7 @@ SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
 # 29/12 : la carte est dessinée dans une vraie fenêtre transparente (natmap.py) au lieu d'une vue web : plus de carré
 # sombre autour du circuit. En cas d'échec, l'ancienne carte (vue web) revient toute seule.
 NATIVE_MAP = True
+NATIVE_BLOCKS = {"carte", "radar"}  # 29/12 : le radar aussi (même carré sombre autour du disque)
 HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
 
@@ -529,7 +530,7 @@ class Overlays:
         self._lock = threading.Lock()
         self.radar = None  # radar.Radar (app.py) : pour cacher le radar quand personne n'est proche
         self.tuto = None  # () -> bool (app.py) : le tuto est en cours, on montre son bloc par-dessus le jeu
-        self.map_src = None  # () -> dict (app.py) : tracé, voitures, secteurs jaunes, couleur, pour la carte transparente
+        self.native_src = None  # () -> dict (app.py) : données de la carte et du radar transparents (natmap.py)
 
     # ------------------------------------------------------------ réglages
     def ui(self) -> dict:
@@ -628,17 +629,17 @@ class Overlays:
     def _create(self, name: str) -> None:
         w, h = self._size(name)
         x, y = self.cfg["pos"].get(name) or self._default_pos(name)
-        if name == "carte" and NATIVE_MAP:
+        if name in NATIVE_BLOCKS and NATIVE_MAP:
             try:
                 import natmap
 
-                nm = natmap.NativeMap(self, x, y, w)
+                nm = natmap.NativeMap(self, x, y, w, name)
                 if nm.hwnd:
                     nm.alpha = self.cfg["alpha"]
                     self.wins[name] = {"win": None, "native": nm, "hwnd": nm.hwnd, "shown": False, "h": w}
                     return
             except Exception as e:
-                print(f"  Carte en fenêtre transparente impossible ({e!r}) : carte d'avant")
+                print(f"  Overlay {name} en fenêtre transparente impossible ({e!r}) : celui d'avant")
         import webview
 
         win = webview.create_window(

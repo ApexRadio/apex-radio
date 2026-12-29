@@ -44,3 +44,11 @@ def test_prémultiplié_bgra():
 def test_pas_de_trace_rien_de_dessine():
     img = natmap.render_track({"points": []}, 300, False)
     assert img.getbbox() is None
+
+
+def test_radar_disque_seulement():
+    d = {"radar": {"live": True, "rng": 30, "cars": [{"x": 2, "y": 8, "a": 0, "cls": "LMP2", "cp": 3, "lvl": 0}]}}
+    img = natmap.render_radar(d, 260, False)
+    assert img.size == (260, 260) and img.getpixel((3, 3))[3] == 0  # coin hors du disque : vide
+    assert img.getpixel((100, 70))[3] > 150  # dans le disque : le fond du radar
+    assert natmap.render_radar(d, 260, True).getpixel((3, 3))[3] > 0  # mode déplacer : attrapable partout

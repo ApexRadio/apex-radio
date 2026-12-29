@@ -47,6 +47,119 @@ def proj(b: dict, x: float, z: float, s: float) -> tuple:
     return ((x - b["x0"]) * b["k"] + b["ox"]) * s, ((b["z1"] - z) * b["k"] + b["oy"]) * s
 
 
+def move_frame(d, S: int, up: int) -> None:
+    """Mode déplacer : de quoi l'attraper à la souris (sans pixel visible, Windows laisse passer le clic)."""
+    d.rectangle([0, 0, S - 1, S - 1], fill=(8, 18, 30, 110))
+    step = 10 * up
+    for i in range(0, S, step * 2):
+        for seg in (
+            [(i, 0), (min(i + step, S - 1), 0)],
+            [(i, S - 1), (min(i + step, S - 1), S - 1)],
+            [(0, i), (0, min(i + step, S - 1))],
+            [(S - 1, i), (S - 1, min(i + step, S - 1))],
+        ):
+            d.line(seg, fill=rgb("#22d3ee"), width=2 * up)
+
+
+_FONTS: dict = {}
+
+
+def font(px: float):
+    """Police grasse pour les positions du radar (Arial gras sous Windows)."""
+    from PIL import ImageFont
+
+    px = max(6, int(px))
+    if px not in _FONTS:
+        f = None
+        for name in ("arialbd.ttf", "segoeuib.ttf", "DejaVuSans-Bold.ttf"):
+            try:
+                f = ImageFont.truetype(name, px)
+                break
+            except Exception:
+                continue
+        if f is None:
+            try:
+                f = ImageFont.load_default(px)
+            except Exception:
+                f = ImageFont.load_default()
+        _FONTS[px] = f
+    return _FONTS[px]
+
+
+def render_radar(data: dict, size: int, moving: bool):
+    """Radar (mêmes formes et couleurs que ov.html) : un disque, tes voisins à l'échelle, rien autour du disque."""
+    import math
+
+    from PIL import Image, ImageDraw
+
+    up = 2
+    S = size * up
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if moving:
+        move_frame(d, S, up)
+    sc = S / 260.0  # le dessin de la page fait 260 de large, centré
+    cx = cy = S / 2
+    R = data.get("radar") or {"cars": [], "live": False, "rng": 30}
+    rc = data.get("rcfg") or {}
+    dalto = bool(data.get("dalto"))
+    acc = data.get("acc") or "#22d3ee"
+    pink = "#ff3da5"
+    rng = R.get("rng") or 30
+    k = 118 / rng * sc  # pixels par mètre
+    Lc, Wc = 4.8 * k, 2.0 * k
+
+    def circ(r, **kw):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], **kw)
+
+    circ(126 * sc, fill=(13, 17, 23, 215), outline=rgb(acc, 90), width=up)
+    for m in range(10, int(rng) + 1, 10):
+        circ(m * k, outline=rgb(acc, 77 if m == rng else 38), width=up)
+    d.line([(cx, cy - 126 * sc), (cx, cy + 126 * sc)], fill=rgb(acc, 26), width=up)
+    d.line([(cx - 126 * sc, cy), (cx + 126 * sc, cy)], fill=rgb(acc, 26), width=up)
+
+    def rot(px, py, a):  # rotation dans le repère de la voiture (sens horaire, y vers le bas comme en SVG)
+        t = math.radians(a)
+        return px * math.cos(t) - py * math.sin(t), px * math.sin(t) + py * math.cos(t)
+
+    def car(x, y, a, fill, op=1.0, label=None, fast=False):
+        ox, oy = cx + x * k, cy - y * k
+        al = int(255 * op)
+        pts = [rot(px, py, a) for px, py in ((-Wc / 2, -Lc / 2), (Wc / 2, -Lc / 2), (Wc / 2, Lc / 2), (-Wc / 2, Lc / 2))]
+        d.polygon([(ox + px, oy + py) for px, py in pts], fill=rgb(fill, al), outline=(5, 5, 5, int(153 * op)))
+        if label:
+            d.text((ox, oy + 0.45 * k), str(label), fill=(5, 5, 5, al), font=font(max(9 * sc, 1.4 * k)), anchor="ms")
+        if fast:
+            ch = [rot(px, py, a) for px, py in ((-0.9 * k, -Lc / 2 - 0.9 * k), (0, -Lc / 2 - 2 * k), (0.9 * k, -Lc / 2 - 0.9 * k))]
+            d.line([(ox + px, oy + py) for px, py in ch], fill=rgb(pink, al), width=max(2, round(2.5 * sc)), joint="curve")
+
+    for side, sx in (("left", -1), ("right", 1)):  # à hauteur de ta voiture : barre rose (pâle = proche, vive = collée)
+        lv = R.get(side) or 0
+        if lv:
+            bw = max(4 * sc, 0.8 * k)
+            bx = cx + sx * 4.6 * k - (bw if sx < 0 else 0)
+            d.rounded_rectangle([bx, cy - 0.75 * Lc, bx + bw, cy + 0.75 * Lc], radius=bw / 2, fill=rgb(pink, 255 if lv > 1 else 115))
+    for c in R.get("cars") or []:
+        dist = math.hypot(c.get("x", 0), c.get("y", 0))
+        op = max(0.0, min(1.0, (rng + 3 - dist) / (rng * 0.2 + 3)))  # fondu au bord
+        if op <= 0:
+            continue
+        lvl = c.get("lvl") or 0
+        if lvl > 1:
+            fill = pink
+        elif rc.get("colors") == "danger":
+            fill = "#c77aa0" if lvl else "#6b7280"
+        else:
+            fill = class_color(c.get("cls", ""), dalto)
+        lab = c.get("cp") if rc.get("label") != "none" else None
+        car(c.get("x", 0), c.get("y", 0), c.get("a", 0), fill, op, lab, bool(c.get("fast")))
+    car(0, 0, 0, acc)
+    if not R.get("live"):
+        txt = "Radar: on track" if data.get("lang") == "en" else "Radar : en piste"
+        d.text((cx, cy + Lc / 2 + 22 * sc), txt, fill=(138, 138, 138, 255), font=font(12 * sc), anchor="mm")
+    return img.resize((size, size), Image.LANCZOS)
+
+
 def render_track(data: dict, size: int, moving: bool):
     """Image RGBA du tracé (sans les voitures) : dessinée une fois, gardée tant que rien ne change."""
     from PIL import Image, ImageDraw
@@ -56,17 +169,8 @@ def render_track(data: dict, size: int, moving: bool):
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     s = size / 300.0
-    if moving:  # de quoi l'attraper à la souris : sans pixel visible, Windows laisse passer le clic
-        d.rectangle([0, 0, S - 1, S - 1], fill=(8, 18, 30, 110))
-        step = 10 * up
-        for i in range(0, S, step * 2):
-            for seg in (
-                [(i, 0), (min(i + step, S - 1), 0)],
-                [(i, S - 1), (min(i + step, S - 1), S - 1)],
-                [(0, i), (0, min(i + step, S - 1))],
-                [(S - 1, i), (S - 1, min(i + step, S - 1))],
-            ):
-                d.line(seg, fill=rgb("#22d3ee"), width=2 * up)
+    if moving:
+        move_frame(d, S, up)
     b = box(data.get("points"))
     if b:
         pts = [p for p in data["points"] if p]
@@ -122,11 +226,16 @@ def premultiplied_bgra(img) -> bytes:
 
 
 class NativeMap:
-    TIMER_MS = 50  # 20 images/s
-    DATA_EVERY = 0.2  # le jeu donne les positions 5 fois/s : on glisse entre deux positions
+    """Une fenêtre transparente pixel par pixel : la carte (kind « carte ») ou le radar (kind « radar »)."""
 
-    def __init__(self, mgr, x: int, y: int, size: int) -> None:
+    TIMER_MS = 50  # 20 images/s
+    DATA_EVERY = 0.2  # carte : le jeu donne les positions 5 fois/s, on glisse entre deux positions
+
+    def __init__(self, mgr, x: int, y: int, size: int, kind: str = "carte") -> None:
         self.mgr = mgr
+        self.kind = kind
+        if kind == "radar":
+            self.DATA_EVERY = 0.05  # le radar suit ses voisins de près : pas de glissement, des données fraîches
         self.size = int(size)
         self.moving = False
         self.alpha = 1.0
@@ -139,7 +248,7 @@ class NativeMap:
         self._to: list = []
         self._t0 = 0.0
         self._last_key = None
-        threading.Thread(target=self._run, daemon=True, name="carte-native").start()
+        threading.Thread(target=self._run, daemon=True, name=f"{kind}-native").start()
         self._ready.wait(5)
 
     # ------------------------------------------------------------ données
@@ -148,7 +257,7 @@ class NativeMap:
         if now - self._t_data < self.DATA_EVERY:
             return
         self._t_data = now
-        src = getattr(self.mgr, "map_src", None)
+        src = getattr(self.mgr, "native_src", None)
         if not src:
             return
         try:
@@ -159,6 +268,8 @@ class NativeMap:
         acc = ACC.get(d.get("accent") or "bleu", "#22d3ee")
         d["acc"] = DALTO.get(acc, acc) if dalto else acc
         self._data = d
+        if self.kind != "carte":
+            return
         b = box(d.get("points"))
         s = self.size / 300.0
         to = []
@@ -281,6 +392,12 @@ class NativeMap:
         def frame() -> None:
             self._refresh()
             d = self._data
+            if self.kind == "radar":
+                key = (self.size, self.moving, round(self.alpha, 2), d.get("acc"), str(d.get("radar")), str(d.get("rcfg")))
+                if key != self._last_key:
+                    self._last_key = key
+                    push(render_radar(d, self.size, self.moving))
+                return
             pts = d.get("points") or []
             tkey = (self.size, self.moving, len(pts), str(pts[:3]), str(pts[-3:]), tuple(d.get("ysec") or []))
             if tkey != track["key"]:
@@ -305,7 +422,7 @@ class NativeMap:
                     return 0
                 if msg == 0x020A and self.moving:  # molette : plus grand / plus petit
                     delta = ctypes.c_short((wp >> 16) & 0xFFFF).value
-                    threading.Thread(target=self.mgr.zoom, args=("carte", 1 if delta > 0 else -1), daemon=True).start()
+                    threading.Thread(target=self.mgr.zoom, args=(self.kind, 1 if delta > 0 else -1), daemon=True).start()
                     return 0
                 if msg == 0x0010:  # WM_CLOSE
                     u.DestroyWindow(hwnd)
@@ -323,11 +440,22 @@ class NativeMap:
         wc.lpfnWndProc = self._proc
         wc.hInstance = hinst
         wc.hCursor = u.LoadCursorW(None, vp(32646))  # IDC_SIZEALL (seulement en mode déplacer : sinon la souris passe à travers)
-        wc.lpszClassName = "ApexRadioCarte"
+        wc.lpszClassName = "ApexRadioOverlay"
         u.RegisterClassW(ctypes.byref(wc))  # déjà enregistrée (2e carte) : sans importance
         ex = 0x00080000 | 0x00000080 | 0x08000000 | 0x00000008 | 0x00000020  # LAYERED TOOLWINDOW NOACTIVATE TOPMOST TRANSPARENT
         self.hwnd = u.CreateWindowExW(
-            ex, "ApexRadioCarte", "Apex Radio overlay carte", 0x80000000, self._x, self._y, self.size, self.size, None, None, hinst, None
+            ex,
+            "ApexRadioOverlay",
+            f"Apex Radio overlay {self.kind}",
+            0x80000000,
+            self._x,
+            self._y,
+            self.size,
+            self.size,
+            None,
+            None,
+            hinst,
+            None,
         )
         if not self.hwnd:
             print(f"  Carte (fenêtre) : création impossible ({ctypes.get_last_error()})")

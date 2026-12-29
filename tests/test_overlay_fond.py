@@ -7,7 +7,7 @@ import overlays
 
 def test_couleur_cle():
     assert overlays.key_colorref("#010203") == 0x030201
-    assert overlays.key_colorref() == 0x030201
+    assert overlays.key_colorref() == 0  # 29/12 : noir pur
 
 
 def test_fond_de_fenetre_est_la_couleur_cle():

@@ -77,7 +77,10 @@ LWA_COLORKEY = 0x1
 # 28/12 (un joueur) : « ce gros carré noir en fond bloque la vision périphérique ». Le fond de la fenêtre a une couleur
 # qui n'apparaît jamais dans les blocs, et Windows la rend invisible (couleur clé) : autour de la carte, du radar…
 # on voit le jeu. L'opacité ne sert plus qu'à atténuer ce qui est dessiné.
-KEY = "#010203"
+# 29/12 : #010203 ne marchait pas (carré sombre sur la capture de Laurent) : là où la page est transparente, la vue
+# web (WebView2) rend du noir pur, quelle que soit la couleur demandée. La couleur clé est donc le noir pur, et les
+# overlays n'utilisent jamais #000 (ov.html : #050505 à la place).
+KEY = "#000000"
 
 
 def key_colorref(hexcol: str = KEY) -> int:

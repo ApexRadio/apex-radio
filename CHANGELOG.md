@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.
+- 🇬🇧 **Voices and updates that wouldn't download** ("certificate has expired" with the PC clock right): Apex retries with its own certificate list.
 - 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
 - 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
 - 🇫🇷 **« J'analyse encore »** dit maintenant où il en est : « j'ai un tour, il m'en faut trois ».

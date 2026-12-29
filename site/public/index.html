@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.js"></script>
 <script type="module" src="/merci.js"></script>
+<script type="module" src="/accueil.js"></script>
 </head>
 <body>
 <header class="haut">
@@ -23,21 +24,31 @@
 </header>
 
 <main class="page">
-  <section class="heros">
-    <div>
-      <h1>APEX<i>//</i>RADIO</h1>
-      <p data-en="Your voice race engineer: it talks to you during the race, and you can answer. Free and open source.">Ton ingénieur de course à la voix : il te parle pendant la course, et tu peux lui répondre. Gratuit et open source.</p>
+  <section class="une">
+    <div class="une-photo" role="img" aria-label="Un pilote au simulateur, casque radio sur les oreilles" data-en-title="A driver in a sim rig, radio headset on"></div>
+    <div class="une-trait"></div>
+    <div class="une-texte">
+      <div class="une-logo"><img src="/logo.svg" alt=""><span>APEX<i>//</i>RADIO</span></div>
+      <h1><span data-en="Your engineer.">Ton ingé.</span><span data-en="Your radio.">Ta radio.</span><span data-en="Your race.">Ta course.</span><em data-en="Talk to it, it answers.">Parle-lui, il te répond.</em></h1>
+      <p data-en="The voice race engineer, free and open source: fuel, strategy, spotter and pit menu by voice. Le Mans Ultimate, iRacing, AC EVO and 5 more sims.">L'ingénieur de course vocal, gratuit et open source : essence, stratégie, spotter et menu des stands à la voix. Le Mans Ultimate, iRacing, AC EVO et 5 autres simulateurs.</p>
       <div class="actions">
-        <a class="bouton" href="https://github.com/ApexRadio/apex-radio/releases/latest" data-en="Download for Windows">Télécharger pour Windows</a>
-        <a class="bouton discord" href="https://discord.gg/ZHg4qXd26g" data-en="Join the Discord">Rejoindre le Discord</a>
+        <a class="bouton une-b" href="https://github.com/ApexRadio/apex-radio/releases/latest" data-en="Download for free">Télécharger gratuitement</a>
+        <a class="bouton creux une-b" href="https://discord.gg/ZHg4qXd26g" data-en="Join the Discord">Rejoindre le Discord</a>
       </div>
-      <ul class="jeux">
+    </div>
+    <div class="chiffres" id="chiffres" hidden>
+      <div><b id="ch-pilotes">–</b><span data-en="Drivers">Pilotes</span></div>
+      <div><b id="ch-records">–</b><span data-en="Personal bests">Records</span></div>
+      <div><b id="ch-circuits">–</b><span data-en="Tracks">Circuits</span></div>
+      <div><b id="ch-setups">–</b><span data-en="Shared setups">Setups partagés</span></div>
+      <div><b id="ch-trophees">–</b><span data-en="Trophies">Trophées</span></div>
+      <div><b id="ch-jeux">8</b><span data-en="Games">Jeux</span></div>
+    </div>
+  </section>
+  <ul class="jeux une-jeux">
         <li>Le Mans Ultimate</li><li>Assetto Corsa EVO</li><li>Assetto Corsa</li><li data-en="iRacing (beta)">iRacing (bêta)</li>
         <li>Assetto Corsa Competizione</li><li>Automobilista 2</li><li>RaceRoom</li><li>rFactor 2</li>
       </ul>
-    </div>
-    <img src="/logo.svg" alt="Apex Radio">
-  </section>
 
   <h2 data-en="What it does">Ce qu'il fait</h2>
   <div class="grille">

@@ -238,3 +238,13 @@ test("en-têtes de sécurité et page introuvable", async () => {
   assert.match(r.headers.get("content-security-policy"), /frame-ancestors 'none'/);
   assert.equal((await appel("/une-page-inconnue")).status, 404);
 });
+
+test("chiffres de l'accueil : en direct, gardés 5 minutes", async () => {
+  const r = await appel("/api/chiffres");
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("cache-control"), /max-age=300/);
+  const d = await json(r);
+  assert.equal(d.ok, true);
+  for (const k of ["pilotes", "records", "circuits", "setups", "trophees"]) assert.equal(typeof d[k], "number", k);
+  assert.equal(d.jeux, 8);
+});

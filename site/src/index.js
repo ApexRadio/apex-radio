@@ -713,6 +713,21 @@ async function envoyerTour(req, env) {
   return json({ ok: true, ameliore: true, record: t });
 }
 
+// 29/12 : la bande de chiffres de la page d'accueil (en direct, gardée 5 minutes en cache)
+async function chiffres(env) {
+  const un = (sql) => env.DB.prepare(sql).first("n");
+  const [pilotes, records, circuits, setups, trophees] = await Promise.all([
+    un("SELECT COUNT(*) AS n FROM joueurs"),
+    un("SELECT COUNT(*) AS n FROM tours_voitures"),
+    un("SELECT COUNT(*) AS n FROM (SELECT DISTINCT jeu, circuit FROM tours)"),
+    un("SELECT COUNT(*) AS n FROM setups"),
+    un("SELECT COALESCE(SUM(total), 0) AS n FROM trophees"),
+  ]);
+  const r = json({ ok: true, pilotes, records, circuits, setups, trophees, jeux: Object.keys(JEUX).length });
+  r.headers.set("cache-control", "public, max-age=300"); // json() met no-store : ces chiffres peuvent attendre 5 min
+  return r;
+}
+
 async function jeux(env) {
   const r = await env.DB.prepare("SELECT jeu, COUNT(*) AS n FROM tours GROUP BY jeu ORDER BY n DESC").all();
   return json({ ok: true, jeux: r.results.filter((x) => Object.hasOwn(JEUX, x.jeu)).map((x) => ({ ...x, nom: JEUX[x.jeu] })) });
@@ -1213,6 +1228,7 @@ async function aiguiller(req, env, url) {
   if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);
   if (p === "/api/admin/defi/tourner" && m === "POST") return tournerDefisAdmin(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
+  if (p === "/api/chiffres" && m === "GET") return chiffres(env);
   if (p === "/api/circuits" && m === "GET") return circuits(env, url);
   if (p === "/api/classement" && m === "GET") return classement(req, env, url);
   if (p === "/api/tours" && m === "POST") return envoyerTour(req, env);

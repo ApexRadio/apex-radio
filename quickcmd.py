@@ -371,7 +371,9 @@ class Quick:
 
                 tmp = root / (name + ".zip.part")
                 req = urllib.request.Request(url, headers={"User-Agent": "ApexRadio"})
-                with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
+                import net
+
+                with net.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
                     while True:
                         b = r.read(1 << 16)
                         if not b:

@@ -13,6 +13,7 @@ dependencies = [
     "pygame-ce>=2.5",
     "pystray>=0.19; sys_platform == 'win32'",
     "Pillow>=10",
+    "certifi>=2024.2.2",
     "pywebview>=5; sys_platform == 'win32'",
     "vosk>=0.3.45; sys_platform != 'darwin'",   # no macOS wheel; quickcmd.py falls back to Whisper
 ]   # pyLMUSharedMemory is vendored in vendor/ (added to sys.path by telemetry.py), not installed

@@ -267,6 +267,9 @@ class RefLap:
             if self.lap is None:
                 self.lap = m["lap"]
             if m["lap"] != self.lap:
+                if self.brake_beep and m["lap"] > self.lap and not (self.clean and len(self.trace) > 200 and self.trace[0][0] < 0.03):
+                    why = "tour invalide ou passage au stand" if not self.clean else "tour incomplet"
+                    print(f"  Bip de freinage : tour pas retenu ({why})")
                 if m["lap"] > self.lap and self.clean and len(self.trace) > 200 and self.trace[0][0] < 0.03:
                     self.pending = (self.trace, getattr(self, "mid_last", None), time.monotonic(), s.track_len, self.extra)
                     self.pending_calm = self.lap_calm
@@ -329,6 +332,8 @@ class RefLap:
                     self._add_stats(trace, L_m)
             if not self.ref or lap < self.ref.get("lap", 9e9) - 0.005:
                 corners = self._all_corners(trace, L_m)
+                if self.brake_beep and len(corners) < max(1, len(self.beh.map.corners()) // 2):
+                    print(f"  Bip de freinage : tour pas retenu ({len(corners)} virages mesurés sur {len(self.beh.map.corners())})")
                 if len(corners) >= max(1, len(self.beh.map.corners()) // 2):
                     self.ref = {"lap": round(lap, 3), "L": round(L_m, 1), "date": time.strftime("%Y-%m-%d %H:%M"), "corners": corners}
                     self._save(self.ref)

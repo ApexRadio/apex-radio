@@ -132,6 +132,10 @@ PHRASES = {
         "mon meilleur chrono",
         "meilleur chrono",
         "mon record",
+        # 29/12 (Laurent) : l'heure, sans réveiller la grande reconnaissance
+        "quelle heure est il",
+        "il est quelle heure",
+        "quelle heure",
     ],
     "en": [
         "fuel",
@@ -213,6 +217,7 @@ PHRASES = {
         "tire temperatures",
         "my best lap",
         "what's my best lap",
+        "what time is it",
     ],
 }
 

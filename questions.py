@@ -1858,7 +1858,7 @@ CHAT = [
     ),
     (r"qui es tu|t es qui|tu es qui|comment tu t appelles|ton nom|ton prenom|who are you|your name", _who),
     (r"que (peux|sais) tu|qu est ce que tu (peux|sais)|sais faire|tu peux faire quoi|tu fais quoi|\baide\b|\bhelp\b|what can you", _help),
-    (r"quelle heure|l heure qu il|what time", _time),
+    (r"quelle heure|l heure qu il|donne moi l heure|t as l heure|tu as l heure|^l heure$|what time|the time", _time),
     (r"\bca va\b|comment vas tu|how are you", _how_are_you),
     (r"blague|joke|funny", _joke),
     (

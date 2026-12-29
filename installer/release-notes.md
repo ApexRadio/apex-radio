@@ -4,34 +4,38 @@
 
 ## 🆕 1.5.9
 🇫🇷
-- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé (léger accent anglais), chacune avec sa fiche et son portrait. ⚙️ Réglages → Voix de l'ingénieur.
-- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité : en course, la radio reste à l'essentiel.
-- **Stratégie des rivaux** 🧠 : demande « quand s'arrête la voiture devant ? » ou « où je ressors si je rentre maintenant ? ». Apex suit les arrêts des autres, estime le prochain, te dit ta place à la sortie, le trafic, et si tu peux tenter l'undercut.
-- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus, et l'ingé te les rappelle au briefing de la course suivante.
-- **Mémoire des pilotes** 👥 : dis « note ce pilote dangereux » (ou « propre ») ; quand tu le recroises, l'ingé te prévient. La liste est dans ⚙️ Réglages → Pilotes notés.
-- **Bip au point de freinage** 🔔 (essais) : à activer dans ⚙️ Réglages, pour caler tes freinages sur ton meilleur tour.
-- **Trophées** 🏆 : 21 trophées bronze, argent et or à gagner en roulant avec Apex, une image à partager sur Discord, et des rôles Discord automatiques (⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées », puis sur Discord : nom du serveur → **Rôles liés**). Tes courses passées comptent déjà.
-- **Clips OBS** 🎬 : à activer dans ⚙️ Réglages. Aux moments forts (dépassement, accrochage, départ, arrivée, record, ou « garde ce moment »), OBS garde les dernières secondes, prêtes pour tes vidéos.
-- **Statut Discord** 🎮 : à activer dans ⚙️ Réglages, pour montrer ta course sur ton profil Discord.
-- **Défi de la semaine** 🏁 : chaque lundi, un circuit et une catégorie de LMU tirés au sort. Ton meilleur tour compte tout seul (compte relié au site, « Envoyer mes records perso » cochée). Classement sur le site, podium annoncé sur Discord, et un nouveau trophée.
-- **Mode daltonien** 🎨 (rouge-vert) : ⚙️ Réglages → Langue et apparence. Le vert devient bleu et le rouge orange, overlays compris.
-- **Atelier setup** 🔧 : maintenant sur AC EVO (ton setup n'est jamais modifié, vérifie les valeurs au garage), et plus complet sur LMU : hauteur de caisse, 3e élément, assiette. Partage des setups AC EVO sur Discord.
-- **Et aussi** : overlays cachés quand tu es au garage, la carte suit le changement de circuit, l'ingé annonce quand on repasse à un arrêt de plus, « pas de réparation » corrigé, intonation plus naturelle, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
+- **Spotter et drapeaux sans retard** ⚡ : « à gauche », drapeau jaune, drapeau bleu partent tout de suite, et « C'est libre ! » arrive plus tôt.
+- **Voitures plus lentes devant** 🚗 : annoncées plus souvent, avec un court « Attention, GT3 plus lente devant » quand tu arrives dessus.
+- **Plus léger pour le jeu** 🖥️ : moins de chutes d'images/s quand l'ingé parle ; « température des pneus », « meilleur chrono » et « quelle heure est-il ? » compris en un instant ; plus de question bloquée quand le jeu charge le processeur.
+- **Essais et qualif** 🏎️ : spotter, trafic, voitures plus rapides derrière et voitures arrêtées devant, comme en course.
+- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé, chacune avec sa fiche et son portrait. En italien, une voix d'homme : Nicola.
+- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité.
+- **Stratégie des rivaux** 🧠 : « quand s'arrête la voiture devant ? », « où je ressors si je rentre maintenant ? ».
+- **Essence à la voix, en total** ⛽ : « 60 litres dans le réservoir », « retire 10 litres ».
+- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus.
+- **Mémoire des pilotes** 👥 : « note ce pilote dangereux » (ou « propre »), l'ingé te prévient quand tu le recroises.
+- **Trophées et défi de la semaine** 🏆 : 21 trophées, des rôles Discord automatiques, et chaque lundi un circuit et une catégorie de LMU avec classement sur le site.
+- **Atelier setup** 🔧 : maintenant sur AC EVO, plus complet sur LMU, case « Setup fixe », et « enregistre le setup » à la voix.
+- **iRacing** 🏁 : contacts et dégâts, incidents, drapeaux blanc, débris et meatball, iRating, positions en direct.
+- **Clips OBS** 🎬, **statut Discord** 🎮, **bip au point de freinage** 🔔 et **mode daltonien** 🎨 : à activer dans ⚙️ Réglages. Overlays cachés quand tu es au garage.
+- **Et aussi** : beaucoup de corrections (places, stands, essence, AC EVO, traductions, merci Yoshitaka).
 
 🇬🇧
-- **Voice pack** 🎙️: 15 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
-- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how the engineer talks, never how much: in the race, the radio sticks to what matters.
-- **Rivals' strategy** 🧠: ask "when will the car ahead pit?" or "where do I rejoin if I pit now?". Apex follows the others' stops, estimates the next one, tells you your place when you rejoin, the traffic, and whether you can try the undercut.
-- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most, and the engineer reminds you at the briefing of your next race.
-- **Driver memory** 👥: say "mark this driver as dangerous" (or "clean"); when you meet him again, the engineer warns you. The list is in ⚙️ Settings → Marked drivers.
-- **Braking point beep** 🔔 (practice): turn it on in ⚙️ Settings to lock in your braking points from your best lap.
-- **Trophies** 🏆: 21 bronze, silver and gold trophies to earn by driving with Apex, an image to share on Discord, and automatic Discord roles (⚙️ Settings → Apex Radio website → "Send my trophies", then on Discord: server name → **Linked Roles**). Your past races already count.
-- **OBS clips** 🎬: turn them on in ⚙️ Settings. At the big moments (overtake, contact, start, finish, personal best, or "clip that"), OBS keeps the last seconds, ready for your videos.
-- **Discord status** 🎮: turn it on in ⚙️ Settings to show your race on your Discord profile.
-- **Weekly challenge** 🏁: every Monday, a track and a class of LMU are drawn. Your best lap counts by itself (account linked to the website, "Send my personal bests" ticked). Standings on the website, podium announced on Discord, and a new trophy.
-- **Colour-blind mode** 🎨 (red-green): ⚙️ Settings → Language & look. Green becomes blue and red becomes orange, overlays included.
-- **Setup workshop** 🔧: now on AC EVO (your setup is never changed, check the values in the garage), and more complete on LMU: ride height, third element, rake. Share AC EVO setups on Discord.
-- **Also**: overlays hidden while you're in the garage, the map follows a track change, the engineer tells you when the plan goes back to one more stop, "no repair" fixed, more natural intonation, fixed translations (thanks Yoshitaka), and two fixes in the workshop and on Assetto Corsa (2014).
+- **Spotter and flags without delay** ⚡: "left", yellow flag, blue flag go out right away, and "Clear" comes sooner.
+- **Slower cars ahead** 🚗: called more often, with a short "Careful, slower GT3 ahead" when you're about to catch it.
+- **Lighter on the game** 🖥️: fewer FPS drops when the engineer talks; "tyre temperatures", "best lap" and "what time is it?" understood instantly; no more stuck question when the game loads the CPU.
+- **Practice and quali** 🏎️: spotter, traffic, faster cars behind and stopped cars ahead, like in the race.
+- **Voice pack** 🎙️: 15 more French engineer voices, each with its card and portrait. In Italian, a male voice: Nicola.
+- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how he talks, never how much.
+- **Rivals' strategy** 🧠: "when will the car ahead pit?", "where do I rejoin if I pit now?".
+- **Fuel by voice, as a total** ⛽: "60 litres in the tank", "take out 10 litres".
+- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most.
+- **Driver memory** 👥: "mark this driver as dangerous" (or "clean"), the engineer warns you when you meet him again.
+- **Trophies and weekly challenge** 🏆: 21 trophies, automatic Discord roles, and every Monday an LMU track and class with standings on the website.
+- **Setup workshop** 🔧: now on AC EVO, more complete on LMU, "Fixed setup" box, and "save the setup" by voice.
+- **iRacing** 🏁: contacts and damage, incidents, white, debris and meatball flags, iRating, live positions.
+- **OBS clips** 🎬, **Discord status** 🎮, **braking point beep** 🔔 and **colour-blind mode** 🎨: turn them on in ⚙️ Settings. Overlays hidden while you're in the garage.
+- **Also**: lots of fixes (places, pit stops, fuel, AC EVO, translations, thanks Yoshitaka).
 
 ## 1.4.5
 🇫🇷

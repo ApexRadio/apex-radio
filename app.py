@@ -2885,6 +2885,20 @@ def main() -> None:
     )
     state.ov.radar = getattr(state, "radar", None)
     state.ov.tuto = lambda: bool(getattr(state, "disc", None) and state.disc.on)
+
+    def _map_src() -> dict:
+        """Carte transparente (natmap.py) : mêmes données que la carte de la page."""
+        d = ov_data(state)
+        mp = getattr(state, "map", None)
+        return {
+            "points": mp.points() if mp is not None else [],
+            "cars": d.get("cars") or [],
+            "ysec": d.get("ysec") or [],
+            "accent": d.get("accent"),
+            "dalto": d.get("dalto"),
+        }
+
+    state.ov.map_src = _map_src
     import laptimes
 
     laptimes.DELTA_REF = state.ov.cfg.get("delta_ref", "session")

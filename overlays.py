@@ -74,6 +74,9 @@ WS_EX_NOACTIVATE = 0x08000000
 WS_EX_APPWINDOW = 0x00040000  # « fenêtre d'application » : la fait apparaître dans Alt+Tab et la barre des tâches
 LWA_ALPHA = 0x2
 SW_HIDE, SW_SHOWNOACTIVATE = 0, 4
+# 29/12 : la carte est dessinée dans une vraie fenêtre transparente (natmap.py) au lieu d'une vue web : plus de carré
+# sombre autour du circuit. En cas d'échec, l'ancienne carte (vue web) revient toute seule.
+NATIVE_MAP = True
 HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
 
@@ -526,6 +529,7 @@ class Overlays:
         self._lock = threading.Lock()
         self.radar = None  # radar.Radar (app.py) : pour cacher le radar quand personne n'est proche
         self.tuto = None  # () -> bool (app.py) : le tuto est en cours, on montre son bloc par-dessus le jeu
+        self.map_src = None  # () -> dict (app.py) : tracé, voitures, secteurs jaunes, couleur, pour la carte transparente
 
     # ------------------------------------------------------------ réglages
     def ui(self) -> dict:
@@ -613,16 +617,30 @@ class Overlays:
         if rec:
             w, _ = self._size(name)
             rec["h"] = int(rec["h"] * new / cur)
+            if rec.get("native"):
+                rec["native"].size = w
+                return
             try:
                 rec["win"].resize(w, rec["h"])
             except Exception:
                 pass
 
     def _create(self, name: str) -> None:
-        import webview
-
         w, h = self._size(name)
         x, y = self.cfg["pos"].get(name) or self._default_pos(name)
+        if name == "carte" and NATIVE_MAP:
+            try:
+                import natmap
+
+                nm = natmap.NativeMap(self, x, y, w)
+                if nm.hwnd:
+                    nm.alpha = self.cfg["alpha"]
+                    self.wins[name] = {"win": None, "native": nm, "hwnd": nm.hwnd, "shown": False, "h": w}
+                    return
+            except Exception as e:
+                print(f"  Carte en fenêtre transparente impossible ({e!r}) : carte d'avant")
+        import webview
+
         win = webview.create_window(
             f"Apex Radio overlay {name}",
             f"{self.base}/ov?b={name}",
@@ -645,6 +663,8 @@ class Overlays:
         rec = self.wins.get(name)
         if not rec:
             return None
+        if rec.get("native"):
+            return rec["native"].hwnd
         if not rec["hwnd"]:
             import ctypes
 
@@ -672,7 +692,11 @@ class Overlays:
         ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
-        u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
+        nm = (self.wins.get(name) or {}).get("native")
+        if nm is not None:  # carte transparente : elle se dessine elle-même (UpdateLayeredWindow), pas d'opacité ici
+            nm.moving, nm.alpha = self.moving, self.cfg["alpha"]
+        else:
+            u.SetLayeredWindowAttributes(h, 0, int(255 * self.cfg["alpha"]), LWA_ALPHA)
         u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
         if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):
             # Windows ne retire une fenêtre déjà affichée d'Alt+Tab qu'après l'avoir cachée puis remontrée
@@ -696,7 +720,7 @@ class Overlays:
 
     def fit(self, name: str, h: int) -> None:
         rec = self.wins.get(name)
-        if not rec or h <= 0 or abs(h - rec["h"]) < 2:
+        if not rec or rec.get("native") or h <= 0 or abs(h - rec["h"]) < 2:
             return
         rec["h"] = h
         w, _ = self._size(name)
@@ -733,7 +757,10 @@ class Overlays:
                             import ctypes
 
                             ctypes.windll.user32.ShowWindow(h, SW_HIDE)
-                        rec["win"].destroy()
+                        if rec.get("native"):
+                            rec["native"].close()
+                        else:
+                            rec["win"].destroy()
                     except Exception as e:
                         print(f"  Overlay {name} (fermeture) : {e.__class__.__name__}: {e}")
                     continue
@@ -747,10 +774,13 @@ class Overlays:
                 rec = self.wins.get(name)
                 if rec:
                     w, _ = self._size(name)
-                    try:
-                        rec["win"].resize(w, rec["h"])
-                    except Exception:
-                        pass
+                    if rec.get("native"):
+                        rec["native"].size = w
+                    else:
+                        try:
+                            rec["win"].resize(w, rec["h"])
+                        except Exception:
+                            pass
                     self._style(name)
 
     def _loop(self) -> None:

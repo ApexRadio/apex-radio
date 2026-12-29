@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Écarts devant / derrière** : l'ingé ne les dit plus tout seul en course, seulement quand tu les demandes (« l'écart devant ? »). Le réglage est retiré.
+- 🇬🇧 **Gaps ahead / behind**: the engineer no longer calls them by himself in races, only when you ask ("gap ahead?"). The setting is removed.
 - 🇫🇷 **Voitures plus lentes devant (multiclasse)** : toujours annoncées, la case est retirée des réglages.
 - 🇬🇧 **Slower cars ahead (multiclass)**: always called, the box is removed from the settings.
 - 🇫🇷 **Réglages plus simples** : le choix du menu des stands (Auto / À la demande / Off) n'est plus dans ⚙️ Réglages. Il reste « À la demande » par défaut, ton choix est gardé, et il se change à la voix : « menu des stands en automatique », « menu des stands à la demande », « coupe le menu des stands ».

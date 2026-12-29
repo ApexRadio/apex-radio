@@ -145,7 +145,6 @@ def sections() -> list:
                 L("Coupe l'effet radio", "Turn off the radio effect"),
                 L("Parle moins / Parle normalement", "Talk less / Talk normally"),
                 L("Sois taquin / Sois sérieux", "Be cheeky / Be serious"),
-                L("Les écarts à chaque tour", "Gaps every lap"),
                 L("Affiche le radar / Cache la carte", "Show the radar / Hide the map"),
                 L("Menu des stands en automatique", "Pit menu on auto"),
             ],

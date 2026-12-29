@@ -10,7 +10,7 @@ Réglages compris :
 - volume : "+" / "-" ; effet_radio : True / False ; bip_bouton : True / False
 - bavard : "discret" / "normal" / "bavard" ; ton : "sobre" / "radio" / "chaleureux" / "taquin"
 - encourage : "discret" / "normal" / "motivant"
-- chrono : True / False ; ecarts : "chaque" / "normal" / "demande" (le trafic devant : toujours annoncé)
+- chrono : True / False (écarts : seulement sur demande ; trafic devant : toujours annoncé)
 - bip_freinage : True / False ; stands : "auto" / "demande" / "off"
 - overlay : (nom, True / False) ; overlays : True / False (tous)
 """
@@ -141,11 +141,6 @@ def parse(t: str):
     v = _act(t, r"chronos?|temps au tour|temps du tour|secteurs|lap times?|sectors")
     if v is not None:
         return "chrono", v
-    if re.search(r"\becarts?\b.{0,20}\b(chaque tour|a chaque tour|tous les tours)\b|\bgaps? every lap\b", t):
-        return _r("ecarts", "chaque")
-    v = _act(t, r"ecarts?|gaps?")
-    if v is not None:
-        return "ecarts", "normal" if v else "demande"
 
     # --- menu des stands
     if re.search(r"\b(menu des stands?|menu du stand|menu stands?|pit menu)\b", t):

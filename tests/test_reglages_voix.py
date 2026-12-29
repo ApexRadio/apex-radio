@@ -34,7 +34,7 @@ def test_reglages_courants():
     assert P("Sois taquin") == ("ton", "taquin")
     assert P("Sois sérieux") == ("ton", "sobre")
     assert P("Plus d'annonce des chronos") == ("chrono", False)
-    assert P("Donne-moi les écarts à chaque tour") == ("ecarts", "chaque")
+    assert P("Donne-moi les écarts à chaque tour") is None  # 29/12 : écarts seulement quand on les demande
     assert P("Coupe le trafic") is None  # 29/12 : le trafic devant est toujours annoncé
     assert P("Menu des stands en automatique") == ("stands", "auto")
     assert P("Affiche le radar") == ("overlay", ("radar", True))
@@ -132,6 +132,7 @@ def test_trafic_toujours_annonce():
     import annonces
 
     try:
-        assert annonces.load({"trafic": False})["trafic"] is True  # même un ancien réglage « coupé »
+        a = annonces.load({"trafic": False, "ecarts": "chaque"})
+        assert a["trafic"] is True and a["ecarts"] == "demande"  # anciens réglages ignorés (29/12)
     finally:
         annonces.load(None)

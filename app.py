@@ -518,6 +518,172 @@ def loop(state: State, demo: bool) -> None:
     questions.AMOUNT_SET = set_amount
     questions.AMOUNT_GET = lambda: crew.amount_for
 
+    def voice_setting(key: str, val):
+        """29/12 : réglages à la voix (reglagesvoix.parse). Même effet que dans ⚙️ Réglages, gardé pour la suite."""
+        import behavior as _bh
+
+        cfg = state.radio.cfg
+        ann = dict(annonces.CFG)
+        out = None
+        if key == "conseils_setup":
+            _bh.FIXED = not val
+            cfg["setup_fixe"] = _bh.FIXED
+            out = (
+                L("C'est noté, je te redonne les conseils de setup.", "Copy, setup advice back on.")
+                if val
+                else L("C'est noté, plus de conseils de setup.", "Copy, no more setup advice.")
+            )
+        elif key == "conseils_pilotage":
+            on = val is not False
+            cfg["coaching"] = on
+            _bh.set_coach(on)
+            if val == "toujours":
+                cfg["coach_race"] = True
+                _bh.set_coach_race(True)
+                out = L("C'est noté, conseils de pilotage aussi en course.", "Copy, driving tips in races too.")
+            else:
+                out = (
+                    L("C'est noté, je te redonne les conseils de pilotage.", "Copy, driving tips back on.")
+                    if on
+                    else L("C'est noté, plus de conseils de pilotage.", "Copy, no more driving tips.")
+                )
+        elif key == "conseils_course":
+            ann["conseils_course"] = bool(val)
+            out = (
+                L("C'est noté, je te redonne les conseils de course.", "Copy, race advice back on.")
+                if val
+                else L(
+                    "C'est noté, plus de conseils de course. Je réponds toujours à tes questions.",
+                    "Copy, no more race advice. I still answer your questions.",
+                )
+            )
+        elif key == "spotter":
+            sp = getattr(state, "spotter", None)
+            if sp is None:
+                return None
+            sp.enabled = bool(val)
+            cfg["spotter"] = sp.enabled
+            out = L("Spotter activé.", "Spotter on.") if val else L("Spotter coupé.", "Spotter off.")
+        elif key == "spotter_son":
+            ann["spotter_son"] = val
+            out = L("Spotter en bips.", "Spotter on beeps.") if val == "bips" else L("Spotter à la voix.", "Spotter by voice.")
+        elif key == "volume":
+            vo = state.voice
+            vo.volume = max(voices.VOL_MIN, min(voices.VOL_MAX, vo.volume * (1.25 if val == "+" else 0.8)))
+            cfg["volume"] = vo.volume
+            vo._spot_cache.clear()
+            out = L("Comme ça ?", "Like this?")
+        elif key == "effet_radio":
+            voices.RADIO_EFFECT = bool(val)
+            cfg["radio_fx"] = voices.RADIO_EFFECT
+            state.voice._spot_cache.clear()
+            out = (
+                L("Effet radio remis.", "Radio effect back on.")
+                if val
+                else L("Effet radio coupé, voix claire.", "Radio effect off, clear voice.")
+            )
+        elif key == "bip_bouton":
+            ann["bip"] = bool(val)
+            out = (
+                L("Bip du bouton radio remis.", "Radio button beep on.")
+                if val
+                else L("Plus de bip sur le bouton radio.", "No more radio button beep.")
+            )
+        elif key == "bip_freinage":
+            cfg["brake_beep"] = bool(val)
+            if getattr(state, "reflap", None) is not None:
+                state.reflap.brake_beep = bool(val)
+            out = (
+                L("Bip au point de freinage activé, en essais.", "Braking point beep on, in practice.")
+                if val
+                else L("Bip au point de freinage coupé.", "Braking point beep off.")
+            )
+        elif key == "bavard":
+            preset = {
+                "discret": ("discret", False, False, False, "demande", False),
+                "normal": ("normal", True, True, False, "normal", True),
+                "bavard": ("normal", True, True, True, "chaque", True),
+            }[val]
+            cfg["encourage"] = preset[0]
+            set_encourage(preset[0])
+            ann["chrono"] = {"essais": preset[1], "qualif": preset[2], "course": preset[3]}
+            ann["ecarts"], ann["trafic"] = preset[4], preset[5]
+            out = {
+                "discret": L("C'est noté, le strict nécessaire.", "Copy, essentials only."),
+                "normal": L("C'est noté, je reprends le rythme normal.", "Copy, back to normal."),
+                "bavard": L("C'est noté, je te dis tout.", "Copy, I'll tell you everything."),
+            }[val]
+        elif key == "ton":
+            cfg["tone"] = val
+            phrases.set_tone(val)
+            out = {
+                "sobre": L("Bien reçu. Sobre.", "Copy. Sober."),
+                "radio": L("C'est noté, ton pro.", "Copy, pro tone."),
+                "chaleureux": L("Avec plaisir, on reste détendus !", "With pleasure, let's keep it friendly!"),
+                "taquin": L("Tu l'auras voulu.", "You asked for it."),
+            }[val]
+        elif key == "encourage":
+            cfg["encourage"] = val
+            set_encourage(val)
+            out = {
+                "discret": L("C'est noté, moins d'encouragements.", "Copy, less encouragement."),
+                "normal": L("C'est noté, encouragements remis.", "Copy, encouragement back on."),
+                "motivant": L("Allez, on y va !", "Come on, let's go!"),
+            }[val]
+        elif key == "chrono":
+            ann["chrono"] = {k: bool(val) for k in annonces.SESSIONS}
+            out = (
+                L("Chrono et secteurs à chaque tour.", "Lap time and sectors every lap.")
+                if val
+                else L("Plus d'annonce du chrono. Demande-le quand tu veux.", "No more lap time calls. Ask whenever you want.")
+            )
+        elif key == "ecarts":
+            ann["ecarts"] = val
+            out = {
+                "chaque": L("Les écarts à chaque tour.", "Gaps every lap."),
+                "normal": L("Les écarts de temps en temps.", "Gaps now and then."),
+                "demande": L("Plus d'écarts tout seul, demande-les-moi.", "No more gap calls, just ask me."),
+            }[val]
+        elif key == "trafic":
+            ann["trafic"] = bool(val)
+            out = (
+                L("Je te redis le trafic devant.", "Traffic ahead calls back on.")
+                if val
+                else L("Plus d'annonce du trafic devant.", "No more traffic ahead calls.")
+            )
+        elif key == "stands":
+            crew.mode = val
+            cfg["pit_auto"] = val
+            out = {
+                "auto": L("Menu des stands en automatique.", "Pit menu on auto."),
+                "demande": L("Menu des stands seulement quand tu me le demandes.", "Pit menu only when you ask."),
+                "off": L("Je ne touche plus au menu des stands.", "I won't touch the pit menu."),
+            }[val]
+        elif key in {"overlay", "overlays"}:
+            ov = getattr(state, "ov", None)
+            if ov is None:
+                return L("Les overlays ne sont pas disponibles ici.", "Overlays aren't available here.")
+            if key == "overlays":
+                import overlays as _ovm
+
+                ov.set({k: bool(val) for k, d in _ovm.DEFAULT.items() if isinstance(d, bool) and k in _ovm.BLOCKS})
+                out = L("Overlays affichés.", "Overlays on.") if val else L("Overlays cachés.", "Overlays off.")
+            else:
+                name, on = val
+                ov.set({name: on})
+                out = L("C'est affiché.", "It's on screen.") if on else L("C'est caché.", "It's hidden.")
+        if out is None:
+            return None
+        if ann != annonces.CFG:
+            cfg["annonces"] = annonces.load(ann)
+        save_config(cfg)
+        print(f"  Réglage à la voix : {key} = {val}")
+        return out
+
+    import reglagesvoix as _rv
+
+    _rv.APPLY = voice_setting
+
     def set_ratio(ratio: float, apply: bool = True) -> bool:
         """« mets le ratio à 0,96 » : ratio d'essence voulu au prochain arrêt (le pilote décide)."""
         crew.ratio_force = (state.snap.pit_stops, ratio) if state.snap is not None else None
@@ -837,6 +1003,8 @@ def loop(state: State, demo: bool) -> None:
                 "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
+                "conseils_setup": not _bh_mod.FIXED,  # 29/12 : les trois catégories de conseils (aussi à la voix)
+                "conseils_course": bool(annonces.get("conseils_course", True)),
                 "coach_race": state.radio.cfg.get("coach_race", True),
                 "brake_beep": bool(state.radio.cfg.get("brake_beep")),
                 "pilotes_rev": pilotes.PILOTES.rev,  # la liste des pilotes notés a changé : la page la recharge
@@ -1408,6 +1576,13 @@ def make_handler(state: State):
                     d.later()
                 elif req.get("stop") or req.get("on") is False:
                     d.stop()
+            elif self.path == "/api/reglage":  # 29/12 : même chemin que les réglages à la voix
+                import reglagesvoix
+
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}")
+                if req.get("key") in {"conseils_setup", "conseils_course"} and reglagesvoix.APPLY is not None:
+                    reglagesvoix.APPLY(req["key"], bool(req.get("on")))
             elif self.path == "/api/coaching":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))

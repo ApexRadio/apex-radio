@@ -446,8 +446,12 @@ class Undercut:
         say(None, text)
 
     def update(self, s, plan, say) -> None:
+        import annonces
+
         STOPS.update(s)  # arrêts des rivaux, pour la question « quand s'arrête la voiture devant ? »
         PITS.update(s)  # temps perdu au stand, pour la question « où je ressors ? »
+        if not annonces.get("conseils_course", True):
+            return  # 29/12 : « coupe les conseils de course » (les réponses aux questions restent)
         if not s.on_track or s.session != "course" or s.game_phase != 5:
             self.prev = {"ahead": (None, False), "behind": (None, False)}
             return
@@ -545,6 +549,10 @@ class Pace:
         self.blocks = []  # pour le débrief : [(tours, moyenne, écart type)]
 
     def update(self, s, eng, say) -> None:
+        import annonces
+
+        if not annonces.get("conseils_course", True):
+            return  # 29/12 : « coupe les conseils de course »
         if not s.on_track:
             return
         key = (s.track, s.session_code)

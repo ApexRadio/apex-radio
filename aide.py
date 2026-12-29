@@ -130,6 +130,24 @@ def sections() -> list:
                 L("Tu m'entends ?", "Can you hear me?"),
             ],
         ),
+        (
+            "🎛️",
+            L("Réglages à la voix", "Settings by voice"),
+            [
+                L("Coupe les conseils setup", "Turn off the setup advice"),
+                L("Active les conseils de course", "Turn on race advice"),
+                L("Coupe les conseils de pilotage", "Turn off driving tips"),
+                L("Spotter en bips", "Spotter on beeps"),
+                L("Coupe le spotter", "Turn off the spotter"),
+                L("Plus fort / Moins fort", "Louder / Quieter"),
+                L("Coupe l'effet radio", "Turn off the radio effect"),
+                L("Parle moins / Parle normalement", "Talk less / Talk normally"),
+                L("Sois taquin / Sois sérieux", "Be cheeky / Be serious"),
+                L("Les écarts à chaque tour", "Gaps every lap"),
+                L("Affiche le radar / Cache la carte", "Show the radar / Hide the map"),
+                L("Menu des stands en automatique", "Pit menu on auto"),
+            ],
+        ),
     ]
 
 

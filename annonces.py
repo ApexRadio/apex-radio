@@ -20,6 +20,8 @@ DEFAULT = {
     "bip": True,  # petit bip quand on appuie sur le bouton radio
     # spotter : « voix » (« à gauche ! ») ou « bips » (bips dans l'oreille du côté de la voiture), 17/12
     "spotter_son": "voix",
+    # 29/12 : conseils de course (rythme, undercut, arrêts des rivaux) ; coupés, Apex répond toujours aux questions
+    "conseils_course": True,
 }
 
 CFG: dict = {}

@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Réglages à la voix** : « coupe les conseils setup », « active les conseils de course », « coupe les conseils de pilotage », « spotter en bips », « coupe le spotter », « plus fort », « coupe l'effet radio », « parle moins », « sois taquin », « les écarts à chaque tour », « affiche le radar », « cache la carte », « menu des stands en automatique »… Gardé pour les fois suivantes. Liste dans « Que puis-je demander ? ».
+- 🇬🇧 **Settings by voice**: "turn off the setup advice", "turn on race advice", "turn off driving tips", "spotter on beeps", "louder", "turn off the radio effect", "talk less", "be cheeky", "gaps every lap", "show the radar", "hide the map", "pit menu on auto"… Kept for next time. List in "What can I ask?".
+- 🇫🇷 **Trois catégories de conseils** dans ⚙️ Réglages : setup, pilotage, course (rythme, undercut, arrêts des rivaux). Le spotter, les drapeaux, les pénalités, l'essence et les arrêts ne sont jamais coupés.
+- 🇬🇧 **Three advice categories** in ⚙️ Settings: setup, driving, race (pace, undercut, rivals' stops). The spotter, flags, penalties, fuel and pit stops are never cut.
 - 🇫🇷 **Récupérer mes records** (⚙️ Réglages → Site Apex) : après une réinstallation ou sur un nouveau PC, tes records perso reviennent depuis le site (si Apex y était relié). Un record d'ici plus rapide n'est jamais remplacé.
 - 🇬🇧 **Get my records back** (⚙️ Settings → Apex website): after a reinstall or on a new PC, your personal bests come back from the website (if Apex was linked to it). A faster record here is never replaced.
 - 🇫🇷 **Record du site à la radio** 🌐 : quand ton tour bat le meilleur temps du classement du site Apex sur ce circuit et dans ta catégorie, l'ingé le dit en une phrase (« Record du site Apex dans ta catégorie ! Tu passes devant Max. »). Compte relié et records partagés seulement, jamais en course.

@@ -21,6 +21,10 @@ def _understood(text: str) -> bool:
         return True
     if re.search(r"ratio|\btrafic\b", t):  # ratio d'essence et trafic : traités en tête de answer()
         return True
+    import reglagesvoix
+
+    if all(reglagesvoix.parse(q._norm(x).strip()) for x in text.split(" / ")):
+        return True  # 29/12 : réglages à la voix (« Plus fort / Moins fort » : les deux)
     return q._wanted_place(t) is not None  # « où est P5 ? », « à combien est P3 ? »
 
 

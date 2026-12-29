@@ -2652,6 +2652,12 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
         return L("Je n'ai rien entendu, répète.", "I didn't hear anything, say again.")
     if not i18n.en():
         t = fix_mishearing(t)
+    # 29/12 : réglages à la voix (« coupe les conseils de setup », « spotter en bips », « affiche le radar »…)
+    import reglagesvoix
+
+    r = reglagesvoix.apply(t)
+    if r:
+        return r
     # « le carrossage avant est déjà au minimum » : on le retient et on arrête de le proposer
     if re.search(r"\b(deja|suis|est|sommes|on est|c est|already|i m|it s)\b", t):
         try:

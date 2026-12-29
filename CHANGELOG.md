@@ -29,6 +29,8 @@
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
 
 ## 1.5.9
+- 🇫🇷 **Voitures plus lentes devant** : annoncées plus souvent (au plus une toutes les 2 minutes, au lieu de 4).
+- 🇬🇧 **Slower cars ahead**: called more often (at most one every 2 minutes, instead of 4).
 - 🇫🇷 **Questions comprises plus vite quand le jeu charge le processeur** : si la compréhension traîne, Apex lui redonne la priorité normale après 4 secondes (un joueur attendait jusqu'à 2 minutes).
 - 🇬🇧 **Questions understood faster when the game loads the CPU**: if understanding drags on, Apex gives it normal priority back after 4 seconds (a player waited up to 2 minutes).
 - 🇫🇷 **Essais et qualif** : plus de comparaison au record pour un tour hors norme (« 7 minutes, à 338 secondes du record » après un passage au garage ou une sortie).

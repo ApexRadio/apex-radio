@@ -608,7 +608,7 @@ def loop(state: State, demo: bool) -> None:
             cfg["encourage"] = preset[0]
             set_encourage(preset[0])
             ann["chrono"] = {"essais": preset[1], "qualif": preset[2], "course": preset[3]}
-            ann["ecarts"], ann["trafic"] = preset[4], preset[5]
+            ann["ecarts"] = preset[4]
             out = {
                 "discret": L("C'est noté, le strict nécessaire.", "Copy, essentials only."),
                 "normal": L("C'est noté, je reprends le rythme normal.", "Copy, back to normal."),
@@ -645,13 +645,6 @@ def loop(state: State, demo: bool) -> None:
                 "normal": L("Les écarts de temps en temps.", "Gaps now and then."),
                 "demande": L("Plus d'écarts tout seul, demande-les-moi.", "No more gap calls, just ask me."),
             }[val]
-        elif key == "trafic":
-            ann["trafic"] = bool(val)
-            out = (
-                L("Je te redis le trafic devant.", "Traffic ahead calls back on.")
-                if val
-                else L("Plus d'annonce du trafic devant.", "No more traffic ahead calls.")
-            )
         elif key == "stands":
             crew.mode = val
             cfg["pit_auto"] = val

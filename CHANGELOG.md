@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Voitures plus lentes devant (multiclasse)** : toujours annoncées, la case est retirée des réglages.
+- 🇬🇧 **Slower cars ahead (multiclass)**: always called, the box is removed from the settings.
 - 🇫🇷 **Réglages plus simples** : le choix du menu des stands (Auto / À la demande / Off) n'est plus dans ⚙️ Réglages. Il reste « À la demande » par défaut, ton choix est gardé, et il se change à la voix : « menu des stands en automatique », « menu des stands à la demande », « coupe le menu des stands ».
 - 🇬🇧 **Simpler settings**: the pit menu choice (Auto / On request / Off) is no longer in ⚙️ Settings. It stays "On request" by default, your choice is kept, and it changes by voice: "pit menu on auto", "pit menu on request", "turn off the pit menu".
 - 🇫🇷 **Aileron au stand à la voix (LMU)** : « mets l'aileron à 9 », « monte l'aileron d'un cran », « remets l'aileron d'origine » règlent l'aileron arrière dans le menu des stands pour le prochain arrêt.

@@ -44,6 +44,7 @@ def load(saved: dict | None) -> dict:
     # drapeaux jaunes : plus d'option depuis le 10/12. Apex n'annonce que le danger réel (voiture arrêtée devant toi),
     # ça doit toujours passer ; « jaunes levés » ne sert plus à rien
     out["jaunes"], out["jaunes_leves"] = True, False
+    out["trafic"] = True  # 29/12 (Laurent) : plus d'option, les voitures plus lentes devant sont toujours annoncées
     CFG.clear()
     CFG.update(out)
     return out

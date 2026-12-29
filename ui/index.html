@@ -605,7 +605,6 @@
         <label><input type="checkbox" id="an_ch_qualif"> <span data-en="Quali">Qualif</span></label>
         <label><input type="checkbox" id="an_ch_course"> <span data-en="Race">Course</span></label></div></div>
           <div class="setrow"><span data-en="Gaps ahead / behind (race)">Écarts devant / derrière (course)</span><div class="setctl"><select id="an_ecarts" aria-label="Écarts" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
-          <div class="setrow"><label for="an_trafic" data-en="Slower cars ahead (multiclass)">Voitures plus lentes devant (multiclasse)</label><div class="setctl"><input type="checkbox" id="an_trafic"></div></div>
           <div class="setrow"><label for="an_spot" data-en="Spotter: voice or beeps (in the ear on the car's side)">Spotter : la voix ou des bips (dans l'oreille du côté de la voiture)</label><div class="setctl"><select id="an_spot"><option value="voix" data-en="Voice">La voix</option><option value="bips" data-en="Beeps">Des bips</option></select> <button id="an_spot_test" class="pill" data-en="Listen">Écouter</button></div></div>
           <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Only what the engineer says on his own. If you ask (&quot;what's my gap?&quot;, &quot;my sectors?&quot;), he always answers.">Seulement ce que l'ingé dit de lui-même. Si tu demandes (« mon écart ? », « mes secteurs ? »), il répond toujours.</div>
         </div>
@@ -1509,13 +1508,12 @@ $("discoff").onclick = () => discPost({ stop: true });
 $("discnext").onclick = () => discPost({ next: true });
 discLoad();
 setInterval(discLoad, 3000);
-const AN_IDS = ["an_ecarts", "an_trafic", "an_bip", "an_spot", ...AN_SESS.map(x => "an_ch_" + x)];
+const AN_IDS = ["an_ecarts", "an_bip", "an_spot", ...AN_SESS.map(x => "an_ch_" + x)];
 let anTouched = 0;
 function paintAnnonces(a) {
   if (Date.now() - anTouched < 3000 || AN_IDS.some(id => document.activeElement === $(id))) return;
   AN_SESS.forEach(x => $("an_ch_" + x).checked = !!(a.chrono || {})[x]);
   $("an_ecarts").value = a.ecarts || "normal";
-  $("an_trafic").checked = a.trafic !== false;
   $("an_bip").checked = a.bip !== false;
   $("an_spot").value = a.spotter_son || "voix";
 }
@@ -1523,16 +1521,16 @@ function sendAnnonces() {
   anTouched = Date.now();
   const chrono = {}; AN_SESS.forEach(x => chrono[x] = $("an_ch_" + x).checked);
   fetch("/api/annonces", { method: "POST", body: JSON.stringify({ chrono, ecarts: $("an_ecarts").value,
-    trafic: $("an_trafic").checked, bip: $("an_bip").checked, spotter_son: $("an_spot").value }) });
+    bip: $("an_bip").checked, spotter_son: $("an_spot").value }) });
 }
 $("an_spot_test").onclick = () => fetch("/api/spotter/test", { method: "POST", body: JSON.stringify({ mode: $("an_spot").value }) });
 AN_IDS.forEach(id => $(id).addEventListener("change", sendAnnonces));
 
 // ---- réglage simple : « Ce qu'il dit de lui-même » (regroupe encouragements + annonces)
 const TALK = {
-  discret: { encourage: "discret", essais: false, qualif: false, course: false, ecarts: "demande", trafic: false },
-  normal:  { encourage: "normal", essais: true, qualif: true, course: false, ecarts: "normal", trafic: true },
-  bavard:  { encourage: "normal", essais: true, qualif: true, course: true, ecarts: "chaque", trafic: true }};
+  discret: { encourage: "discret", essais: false, qualif: false, course: false, ecarts: "demande" },
+  normal:  { encourage: "normal", essais: true, qualif: true, course: false, ecarts: "normal" },
+  bavard:  { encourage: "normal", essais: true, qualif: true, course: true, ecarts: "chaque" }};
 const TALK_NOTE = {
   discret: () => T("Le strict nécessaire : drapeaux jaunes, alertes, stands. Tu lui demandes le reste.", "Only the essentials: yellow flags, warnings, pits. Ask him for the rest."),
   normal: () => T("Comme un vrai ingé : l'utile, sans bavarder. Chrono en essais et qualif, écarts de temps en temps en course.", "Like a real engineer: what matters, no chatter. Lap times in practice and quali, gaps now and then in races."),
@@ -1545,7 +1543,7 @@ function talkOptions(withPerso) {
 }
 function talkNow() {
   const v = { encourage: $("encourage").value, essais: $("an_ch_essais").checked, qualif: $("an_ch_qualif").checked,
-    course: $("an_ch_course").checked, ecarts: $("an_ecarts").value, trafic: $("an_trafic").checked };
+    course: $("an_ch_course").checked, ecarts: $("an_ecarts").value };
   return Object.keys(TALK).find(k => Object.keys(TALK[k]).every(x => TALK[k][x] === v[x])) || "perso";
 }
 function paintTalk() {
@@ -1560,7 +1558,7 @@ $("talk").onchange = e => {
   const p = TALK[e.target.value]; if (!p) return;
   if ($("encourage").value !== p.encourage) { $("encourage").value = p.encourage; $("encourage").dispatchEvent(new Event("change")); }
   AN_SESS.forEach(x => $("an_ch_" + x).checked = p[x]);
-  $("an_ecarts").value = p.ecarts; $("an_trafic").checked = p.trafic;
+  $("an_ecarts").value = p.ecarts;
   sendAnnonces(); $("talk").blur(); paintTalk();
 };
 ["encourage", ...AN_IDS].forEach(id => $(id).addEventListener("change", paintTalk));

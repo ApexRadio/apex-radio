@@ -35,7 +35,7 @@ def test_reglages_courants():
     assert P("Sois sérieux") == ("ton", "sobre")
     assert P("Plus d'annonce des chronos") == ("chrono", False)
     assert P("Donne-moi les écarts à chaque tour") == ("ecarts", "chaque")
-    assert P("Coupe le trafic") == ("trafic", False)
+    assert P("Coupe le trafic") is None  # 29/12 : le trafic devant est toujours annoncé
     assert P("Menu des stands en automatique") == ("stands", "auto")
     assert P("Affiche le radar") == ("overlay", ("radar", True))
     assert P("Cache la carte") == ("overlay", ("carte", False))
@@ -126,3 +126,12 @@ def test_phrases_rapides_des_reglages():
         assert t in PHRASES["fr"] and P(t), t
     for t in ("turn off the setup advice", "turn off race advice", "louder", "hide the map"):
         assert t in PHRASES["en"] and P(t), t
+
+
+def test_trafic_toujours_annonce():
+    import annonces
+
+    try:
+        assert annonces.load({"trafic": False})["trafic"] is True  # même un ancien réglage « coupé »
+    finally:
+        annonces.load(None)

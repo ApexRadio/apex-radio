@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
+- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
 - 🇫🇷 **« J'analyse encore »** dit maintenant où il en est : « j'ai un tour, il m'en faut trois ».
 - 🇬🇧 **"Still analysing"** now says how far along it is: "I have one lap, I need three".
 - 🇫🇷 **Encore moins de réglages** : bip au point de freinage et bip du bouton radio (à la voix : « active le bip au point de freinage », « coupe le bip du bouton radio ») ; radar avec les réglages par défaut (position sur chaque voiture, couleurs de catégorie, caché quand personne n'est proche), seule la distance reste ; site : une seule case, tes records partent avec leur tracé.

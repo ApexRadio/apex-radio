@@ -70,14 +70,17 @@ def parse(t: str):
 
     # --- les trois catégories de conseils
     for key, pat in (("conseils_setup", _SETUP), ("conseils_course", _RACE), ("conseils_pilotage", _DRIVE)):
+        if key == "conseils_pilotage" and re.search(rf"\b({pat})\b", t):
+            if re.search(r"\b(seulement en essais|qu en essais|pas en course|plus en course|only in practice|not in races?)\b", t):
+                return _r(key, "essais")  # « conseils de pilotage seulement en essais »
         v = _act(t, pat)
         if v is not None:
             if (
                 key == "conseils_pilotage"
                 and v
-                and re.search(r"\b(aussi en course|meme en course|en course aussi|toujours|also in races?|always)\b", t)
+                and re.search(r"\b(aussi en course|meme en course|en course aussi|toujours|also in races?|in races too|always)\b", t)
             ):
-                return key, "toujours"
+                return _r(key, "toujours")
             return key, v
 
     # --- spotter

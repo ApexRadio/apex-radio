@@ -328,7 +328,7 @@ def loop(state: State, demo: bool) -> None:
     import behavior as _bh
 
     _bh.set_coach(state.radio.cfg.get("coaching", True))
-    _bh.set_coach_race(state.radio.cfg.get("coach_race", True))
+    _bh.set_coach_race(state.radio.cfg.get("coach_race", False))  # 29/12 : par défaut en essais et qualif
     tone = state.radio.cfg.get("tone", "radio")
     state.radio.cfg["tone"] = phrases.ALIASES.get(tone, tone)  # « detente » (avant le 24/12) -> « chaleureux »
     phrases.set_tone(state.radio.cfg["tone"])
@@ -542,6 +542,18 @@ def loop(state: State, demo: bool) -> None:
                 cfg["coach_race"] = True
                 _bh.set_coach_race(True)
                 out = L("C'est noté, conseils de pilotage aussi en course.", "Copy, driving tips in races too.")
+            elif val == "essais":
+                cfg["coach_race"] = False
+                _bh.set_coach_race(False)
+                out = L(
+                    "C'est noté, conseils de pilotage en essais et en qualif seulement.", "Copy, driving tips in practice and quali only."
+                )
+            elif val == "essais":
+                cfg["coach_race"] = False
+                _bh.set_coach_race(False)
+                out = L(
+                    "C'est noté, conseils de pilotage en essais et en qualif seulement.", "Copy, driving tips in practice and quali only."
+                )
             else:
                 out = (
                     L("C'est noté, je te redonne les conseils de pilotage.", "Copy, driving tips back on.")
@@ -991,7 +1003,7 @@ def loop(state: State, demo: bool) -> None:
                 "coaching": state.radio.cfg.get("coaching", True),
                 "conseils_setup": not _bh_mod.FIXED,  # 29/12 : les trois catégories de conseils (aussi à la voix)
                 "conseils_course": bool(annonces.get("conseils_course", True)),
-                "coach_race": state.radio.cfg.get("coach_race", True),
+                "coach_race": state.radio.cfg.get("coach_race", False),
                 "brake_beep": bool(state.radio.cfg.get("brake_beep")),
                 "pilotes_rev": pilotes.PILOTES.rev,  # la liste des pilotes notés a changé : la page la recharge
                 "tone": state.radio.cfg.get("tone", "radio"),

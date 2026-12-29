@@ -590,8 +590,7 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Changes how the engineer talks, not how much: in the race, the radio sticks to what matters. Numbers, alerts and the spotter stay the same.">Change la façon de parler, pas la quantité : en course, la radio reste à l'essentiel. Les chiffres, les alertes et le spotter ne changent pas.</div>
       <div class="setrow"><label for="cs_setup" data-en="Setup advice (what to change in the garage)">Conseils setup (ce qu'il faut changer au garage)</label><div class="setctl"><input type="checkbox" id="cs_setup"></div></div>
       <div class="setrow"><label for="cs_course" data-en="Race advice (pace, undercut, rivals' stops)">Conseils course (rythme, undercut, arrêts des rivaux)</label><div class="setctl"><input type="checkbox" id="cs_course"></div></div>
-      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Also by voice: « turn off the setup advice », « turn on race advice », « turn off driving tips »… The spotter, flags, penalties, fuel and pit stops are never cut.">Aussi à la voix : « coupe les conseils setup », « active les conseils de course », « coupe les conseils de pilotage »… Le spotter, les drapeaux, les pénalités, l'essence et les arrêts ne sont jamais coupés.</div>
-      <div class="setrow"><span data-en="Driving coach">Coach de pilotage</span><div class="setctl"><select id="coachsel" aria-label="Coach" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Driving coach: in practice and quali. By voice: « turn off driving tips », « turn on driving tips in races too », « turn off the setup advice », « turn on race advice »… The spotter, flags, penalties, fuel and pit stops are never cut.">Coach de pilotage : en essais et qualif. À la voix : « coupe les conseils de pilotage », « active les conseils de pilotage aussi en course », « coupe les conseils setup », « active les conseils de course »… Le spotter, les drapeaux, les pénalités, l'essence et les arrêts ne sont jamais coupés.</div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Corner-by-corner tips (braking, entry, exit) and the time lost compared to your best lap.">Conseils virage par virage (freinage, entrée, sortie) et temps perdu par rapport à ton meilleur tour.</div>
       <div class="setrow"><label for="brakebeep" data-en="Beep at your braking point (practice)">Bip à ton point de freinage (essais)</label><div class="setctl"><input type="checkbox" id="brakebeep"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In practice only: a short beep where you started braking on your best lap, corner by corner, to find your marks.">En essais seulement : un petit bip là où tu commençais à freiner sur ton meilleur tour, virage par virage, pour trouver tes repères.</div>
@@ -1067,7 +1066,7 @@ function render(d) {
   if (document.activeElement !== $("coachrace")) $("coachrace").checked = d.coach_race !== false;
   if (d.encourage && document.activeElement !== $("encourage")) $("encourage").value = d.encourage;
   if (d.annonces) paintAnnonces(d.annonces);
-  if (typeof paintTalk === "function") { paintTalk(); paintCoach(); }
+  if (typeof paintTalk === "function") paintTalk();
   if (d.tone && document.activeElement !== $("tone")) $("tone").value = d.tone;
   if (document.activeElement !== $("brakebeep")) $("brakebeep").checked = !!d.brake_beep;
   if (d.pilotes_rev !== undefined && d.pilotes_rev !== pilRev) { pilRev = d.pilotes_rev; pilLoad(); }  // « note ce pilote » à la radio
@@ -1558,23 +1557,10 @@ $("talk").onchange = e => {
 };
 ["encourage", ...AN_IDS].forEach(id => $(id).addEventListener("change", paintTalk));
 
-// ---- réglage simple : coach (pilote les 2 anciennes cases cachées)
-$("coachsel").innerHTML = [["non", "Non", "Off"], ["essais", "En essais et qualif", "In practice and quali"],
-  ["toujours", "Toujours (aussi en course)", "Always (races too)"]].map(e => `<option value="${e[0]}" data-trf="${esc(e[1])}" data-tre="${esc(e[2])}">${T(e[1], e[2])}</option>`).join("");
-function paintCoach() {
-  if (document.activeElement === $("coachsel")) return;
-  $("coachsel").value = !$("coaching").checked ? "non" : ($("coachrace").checked ? "toujours" : "essais");
-}
 ["setup", "course"].forEach(k => $("cs_" + k).onchange = e => {
   fetch("/api/reglage", { method: "POST", body: JSON.stringify({ key: "conseils_" + k, on: e.target.checked }) });
   e.target.blur();
 });
-$("coachsel").onchange = e => {
-  const on = e.target.value !== "non", race = e.target.value === "toujours";
-  if ($("coaching").checked !== on) { $("coaching").checked = on; $("coaching").dispatchEvent(new Event("change")); }
-  if (on && $("coachrace").checked !== race) { $("coachrace").checked = race; $("coachrace").dispatchEvent(new Event("change")); }
-  $("coachsel").blur();
-};
 
 // ---- raccourcis : spotter, radio, mode silence
 const SC = [["spotter", "Spotter on / off", "Spotter on / off"], ["radio", "Radio on / off", "Radio on / off"],

@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Coach de pilotage** : en essais et qualif par défaut, le choix est retiré des réglages (le tien est gardé). À la voix : « coupe les conseils de pilotage », « active les conseils de pilotage aussi en course », « conseils de pilotage seulement en essais ».
+- 🇬🇧 **Driving coach**: practice and quali by default, the choice is removed from the settings (yours is kept). By voice: "turn off driving tips", "turn on driving tips in races too", "driving tips only in practice".
 - 🇫🇷 **Écarts devant / derrière** : l'ingé ne les dit plus tout seul en course, seulement quand tu les demandes (« l'écart devant ? »). Le réglage est retiré.
 - 🇬🇧 **Gaps ahead / behind**: the engineer no longer calls them by himself in races, only when you ask ("gap ahead?"). The setting is removed.
 - 🇫🇷 **Voitures plus lentes devant (multiclasse)** : toujours annoncées, la case est retirée des réglages.

@@ -47,7 +47,7 @@ TIPS_NO_AIDS = {
     ("patinage", ""): ("sois plus progressif à l'accélération", "be smoother on the throttle"),
 }
 
-COACH_RACE = True  # « tu perds du temps au virage X » aussi en course (réglage : certains pilotes préfèrent pas)
+COACH_RACE = False  # 29/12 : par défaut en essais et qualif seulement. « tu perds du temps au virage X » aussi en course (réglage : certains pilotes préfèrent pas)
 
 
 def _merge_notes(notes: list[str]) -> list[str]:

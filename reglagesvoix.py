@@ -87,7 +87,7 @@ def parse(t: str):
     if re.search(r"\bspott?er\b", t):
         if re.search(r"\b(bips?|beeps?|bip bip)\b", t):
             return _r("spotter_son", "bips")
-        if re.search(r"\b(voix|parle|mots?|voice|words?)\b", t):
+        if re.search(r"\b(voix|voie|vois|parle|mots?|voice|words?)\b", t):
             return _r("spotter_son", "voix")
         v = _act(t, r"spott?er")
         if v is not None:

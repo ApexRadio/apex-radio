@@ -973,11 +973,11 @@ def loop(state: State, demo: bool) -> None:
                         )
                 except Exception:
                     pass
-            L = lt.last
-            if L and L.get("lap") != last_lap_seen:
-                last_lap_seen = L.get("lap")
-                if L.get("valid") and lmu:
-                    rv = state.workshop.record_lap(snap.track, L["lap"], beh.issues)
+            lastl = lt.last  # 29/12 : s'appelait L, ce qui cachait la fonction L() aux réglages à la voix
+            if lastl and lastl.get("lap") != last_lap_seen:
+                last_lap_seen = lastl.get("lap")
+                if lastl.get("valid") and lmu:
+                    rv = state.workshop.record_lap(snap.track, lastl["lap"], beh.issues)
                     if rv:
                         say(None, rv)
             if (

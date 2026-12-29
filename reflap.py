@@ -267,6 +267,9 @@ class RefLap:
             if self.lap is None:
                 self.lap = m["lap"]
             if m["lap"] != self.lap:
+                if self.brake_beep and m["lap"] > self.lap and not (self.clean and len(self.trace) > 200 and self.trace[0][0] < 0.03):
+                    why = "tour invalide ou passage au stand" if not self.clean else "tour incomplet"
+                    print(f"  Bip de freinage : tour pas retenu ({why})")
                 if m["lap"] > self.lap and self.clean and len(self.trace) > 200 and self.trace[0][0] < 0.03:
                     self.pending = (self.trace, getattr(self, "mid_last", None), time.monotonic(), s.track_len, self.extra)
                     self.pending_calm = self.lap_calm
@@ -305,6 +308,9 @@ class RefLap:
                 self.lap_calm = False  # drapeau jaune, neutralisation, premier tour : pas compté dans les virages qui coûtent
             if self.brake_beep and self.beep and s.session not in {"course", "qualif"} and not s.yellow:
                 self._brake_cue(m["f"], m["speed"], L_m)
+            elif self.brake_beep and s.session in {"course", "qualif"} and not getattr(self, "_beep_note", False):
+                self._beep_note = True
+                print(f"  Bip de freinage : seulement en essais (séance actuelle : {s.session})")
             import behavior
 
             if self.ref and self.clean and calm and behavior.COACH:
@@ -326,6 +332,8 @@ class RefLap:
                     self._add_stats(trace, L_m)
             if not self.ref or lap < self.ref.get("lap", 9e9) - 0.005:
                 corners = self._all_corners(trace, L_m)
+                if self.brake_beep and len(corners) < max(1, len(self.beh.map.corners()) // 2):
+                    print(f"  Bip de freinage : tour pas retenu ({len(corners)} virages mesurés sur {len(self.beh.map.corners())})")
                 if len(corners) >= max(1, len(self.beh.map.corners()) // 2):
                     self.ref = {"lap": round(lap, 3), "L": round(L_m, 1), "date": time.strftime("%Y-%m-%d %H:%M"), "corners": corners}
                     self._save(self.ref)
@@ -624,6 +632,8 @@ class RefLap:
                 if c.get("b") is not None and c.get("s") is not None and L_ref:
                     pts.append(((c["s"] + c["b"] / L_ref) % 1, str(cid)))
             self._bp = (self.ref, sorted(pts))
+            if self.brake_beep:  # 29/12 (un joueur : « je n'entends pas le bip ») : dire dans le journal s'il est prêt
+                print(f"  Bip de freinage : {len(pts)} points de freinage pris sur ton meilleur tour")
         return self._bp[1]
 
     def _brake_cue(self, f: float, speed: float, L_m: float) -> None:

@@ -143,6 +143,8 @@ def sections() -> list:
                 L("Coupe le spotter", "Turn off the spotter"),
                 L("Plus fort / Moins fort", "Louder / Quieter"),
                 L("Coupe l'effet radio", "Turn off the radio effect"),
+                L("Coupe le bip du bouton radio", "Turn off the radio beep"),
+                L("Active le bip au point de freinage", "Turn on the brake beep"),
                 L("Parle moins / Parle normalement", "Talk less / Talk normally"),
                 L("Sois taquin / Sois sérieux", "Be cheeky / Be serious"),
                 L("Affiche le radar / Cache la carte", "Show the radar / Hide the map"),

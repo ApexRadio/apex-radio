@@ -97,7 +97,7 @@ def clean(cfg: dict | None) -> dict:
     c["pos"] = {}
     c["sizes"] = {}
     if isinstance(cfg, dict):
-        for k in (*BLOCKS, "track_only", "radar_hide"):
+        for k in (*BLOCKS, "track_only"):
             if k in cfg and k != "tuto":
                 c[k] = bool(cfg[k])
         try:
@@ -105,10 +105,8 @@ def clean(cfg: dict | None) -> dict:
             c["radar_range"] = r if r in RADAR_RANGES else 30
         except (TypeError, ValueError):
             pass
-        if cfg.get("radar_label") in {"pos", "none"}:
-            c["radar_label"] = cfg["radar_label"]
-        if cfg.get("radar_colors") in {"cls", "danger"}:
-            c["radar_colors"] = cfg["radar_colors"]
+        # 29/12 (Laurent) : plus de réglage pour ce qui est écrit sur les voitures du radar, ses couleurs et s'il se
+        # cache quand personne n'est proche : les valeurs par défaut pour tout le monde (position, catégorie, caché)
         if cfg.get("delta_ref") in {"session", "record"}:
             c["delta_ref"] = cfg["delta_ref"]
         try:

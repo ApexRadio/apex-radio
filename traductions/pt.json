@@ -316,57 +316,69 @@
    "texte": "Turn off the radio effect"
   },
   {
+   "fr": "Coupe le bip du bouton radio",
+   "en": "Turn off the radio beep",
+   "ou": "aide.py:146",
+   "texte": "Turn off the radio beep"
+  },
+  {
+   "fr": "Active le bip au point de freinage",
+   "en": "Turn on the brake beep",
+   "ou": "aide.py:147",
+   "texte": "Turn on the brake beep"
+  },
+  {
    "fr": "Parle moins / Parle normalement",
    "en": "Talk less / Talk normally",
-   "ou": "aide.py:146",
+   "ou": "aide.py:148",
    "texte": "Talk less / Talk normally"
   },
   {
    "fr": "Sois taquin / Sois sérieux",
    "en": "Be cheeky / Be serious",
-   "ou": "aide.py:147",
+   "ou": "aide.py:149",
    "texte": "Be cheeky / Be serious"
   },
   {
    "fr": "Affiche le radar / Cache la carte",
    "en": "Show the radar / Hide the map",
-   "ou": "aide.py:148",
+   "ou": "aide.py:150",
    "texte": "Show the radar / Hide the map"
   },
   {
    "fr": "Menu des stands en automatique",
    "en": "Pit menu on auto",
-   "ou": "aide.py:149",
+   "ou": "aide.py:151",
    "texte": "Pit menu on auto"
   },
   {
    "fr": "QUE PUIS-JE DEMANDER ?",
    "en": "WHAT CAN I ASK?",
-   "ou": "aide.py:163",
+   "ou": "aide.py:165",
    "texte": "O QUE POSSO PERGUNTAR?"
   },
   {
    "fr": "Appuie sur ton bouton radio et parle normalement : pas besoin de phrases exactes. Quelques exemples :",
    "en": "Press your radio button and talk normally, no exact wording needed. A few examples:",
-   "ou": "aide.py:164",
+   "ou": "aide.py:166",
    "texte": "Aperte o botão do rádio e fale normalmente, não precisa de frases exatas. Alguns exemplos:"
   },
   {
    "fr": "Une phrase pas comprise ? Dis-le sur le Discord, elle sera ajoutée.",
    "en": "A phrase not understood? Tell us on Discord and it will be added.",
-   "ou": "aide.py:168",
+   "ou": "aide.py:170",
    "texte": "Alguma frase não foi entendida? Avise no Discord e ela será adicionada."
   },
   {
    "fr": "Que puis-je demander ?",
    "en": "What can I ask?",
-   "ou": "aide.py:170",
+   "ou": "aide.py:172",
    "texte": "O que posso perguntar?"
   },
   {
    "fr": "Pose-moi tes questions normalement. Par exemple : combien d'essence, comment sont mes pneus, combien de temps pour réparer, où est P5, il va pleuvoir. Je peux aussi régler le menu des stands : dis on garde les pneus, ou mets 40 litres. Toute la liste est dans le bouton Aide du tableau de bord.",
    "en": "Just ask me normally. For example: how much fuel, how are my tyres, how long to repair, where is P5, is it going to rain. I can also set the pit menu: say keep the tyres, or put 40 litres. The full list is under the Help button on the dashboard.",
-   "ou": "aide.py:175",
+   "ou": "aide.py:177",
    "texte": "Faça suas perguntas normalmente. Por exemplo: quanto combustível, como estão meus pneus, quanto tempo para reparar, onde está o P5, vai chover. Também posso ajustar o menu dos boxes: diga mantém os pneus, ou coloca 40 litros. A lista completa está no botão Ajuda do painel."
   },
   {
@@ -4782,49 +4794,49 @@
   {
    "fr": "lmu",
    "en": "rf2",
-   "ou": "overlays.py:327",
+   "ou": "overlays.py:325",
    "texte": "lmu"
   },
   {
    "fr": "avant gauche",
    "en": "front left",
-   "ou": "overlays.py:341",
+   "ou": "overlays.py:339",
    "texte": "dianteiro esquerdo"
   },
   {
    "fr": "avant droit",
    "en": "front right",
-   "ou": "overlays.py:343",
+   "ou": "overlays.py:341",
    "texte": "dianteiro direito"
   },
   {
    "fr": "flanc gauche",
    "en": "left side",
-   "ou": "overlays.py:344",
+   "ou": "overlays.py:342",
    "texte": "lateral esquerda"
   },
   {
    "fr": "flanc droit",
    "en": "right side",
-   "ou": "overlays.py:345",
+   "ou": "overlays.py:343",
    "texte": "lateral direita"
   },
   {
    "fr": "arrière gauche",
    "en": "rear left",
-   "ou": "overlays.py:346",
+   "ou": "overlays.py:344",
    "texte": "traseiro esquerdo"
   },
   {
    "fr": "arrière droit",
    "en": "rear right",
-   "ou": "overlays.py:348",
+   "ou": "overlays.py:346",
    "texte": "traseiro direito"
   },
   {
    "fr": " (aileron arraché)",
    "en": " (wing off)",
-   "ou": "overlays.py:360",
+   "ou": "overlays.py:358",
    "texte": " (asa arrancada)"
   },
   {
@@ -12750,175 +12762,175 @@
   {
    "fr": "Tes records partent au classement dans quelques secondes.",
    "en": "Your personal bests go to the leaderboard in a few seconds.",
-   "ou": "ui/index.html:2060",
+   "ou": "ui/index.html:2061",
    "texte": "Seus recordes vão para a classificação em alguns segundos."
   },
   {
    "fr": "Tes prochains records ne seront plus envoyés.",
    "en": "Your next personal bests won't be sent.",
-   "ou": "ui/index.html:2061",
+   "ou": "ui/index.html:2062",
    "texte": "Seus próximos recordes não serão mais enviados."
   },
   {
    "fr": "Le tracé de tes records est retiré du site (tes chronos restent).",
    "en": "The trace of your personal bests is removed from the website (your lap times stay).",
-   "ou": "ui/index.html:2067",
+   "ou": "ui/index.html:2068",
    "texte": "O traçado dos seus recordes é retirado do site (seus tempos ficam)."
   },
   {
    "fr": "Tes trophées partent sur le site dans quelques secondes.",
    "en": "Your trophies go to the website in a few seconds.",
-   "ou": "ui/index.html:2072",
+   "ou": "ui/index.html:2073",
    "texte": "Seus troféus vão para o site em alguns segundos."
   },
   {
    "fr": "Tes trophées sont retirés du site.",
    "en": "Your trophies are removed from the website.",
-   "ou": "ui/index.html:2073",
+   "ou": "ui/index.html:2074",
    "texte": "Seus troféus são retirados do site."
   },
   {
    "fr": "Récupération de tes records…",
    "en": "Getting your records back…",
-   "ou": "ui/index.html:2076",
+   "ou": "ui/index.html:2077",
    "texte": "Recuperando seus recordes…"
   },
   {
    "fr": "Relie d'abord Apex au site avec « Relier mon compte ».",
    "en": "Link Apex to the website first with \"Link my account\".",
-   "ou": "ui/index.html:2079",
+   "ou": "ui/index.html:2080",
    "texte": "Primeiro conecte o Apex ao site com «Conectar minha conta»."
   },
   {
    "fr": "✓ {0} record(s) récupéré(s) depuis le site. Ils sont dans RECORDS.",
    "en": "✓ {0} record(s) restored from the website. They're in RECORDS.",
-   "ou": "ui/index.html:2083",
+   "ou": "ui/index.html:2084",
    "texte": "✓ {0} recorde(s) recuperado(s) do site. Estão em RECORDS."
   },
   {
    "fr": "Tes records sont déjà à jour ici.",
    "en": "Your records are already up to date here.",
-   "ou": "ui/index.html:2084",
+   "ou": "ui/index.html:2085",
    "texte": "Seus recordes já estão atualizados aqui."
   },
   {
    "fr": "Aucun record sur le site pour ce compte.",
    "en": "No records on the website for this account.",
-   "ou": "ui/index.html:2085",
+   "ou": "ui/index.html:2086",
    "texte": "Nenhum recorde no site para esta conta."
   },
   {
    "fr": "✓ Setup en ligne sur le site.",
    "en": "✓ Setup is online on the website.",
-   "ou": "ui/index.html:2090",
+   "ou": "ui/index.html:2091",
    "texte": "✓ Setup publicado no site."
   },
   {
    "fr": "Relie d'abord Apex au site : ⚙️ Réglages → Site Apex Radio.",
    "en": "Link Apex to the website first: ⚙️ Settings → Apex Radio website.",
-   "ou": "ui/index.html:2091",
+   "ou": "ui/index.html:2092",
    "texte": "Primeiro vincule o Apex ao site: ⚙️ Configurações → Site do Apex Radio."
   },
   {
    "fr": "Envoi impossible ({0}).",
    "en": "Couldn't send ({0}).",
-   "ou": "ui/index.html:2094",
+   "ou": "ui/index.html:2095",
    "texte": "Não foi possível enviar ({0})."
   },
   {
    "fr": "Voir sur le site",
    "en": "View on the website",
-   "ou": "ui/index.html:2097",
+   "ou": "ui/index.html:2098",
    "texte": "Ver no site"
   },
   {
    "fr": "Installation de la mise à jour… Apex va se fermer puis se rouvrir tout seul.",
    "en": "Installing the update… Apex will close and reopen by itself.",
-   "ou": "ui/index.html:2105",
+   "ou": "ui/index.html:2106",
    "texte": "Instalando a atualização… O Apex vai fechar e reabrir sozinho."
   },
   {
    "fr": "Installation impossible, utilise le bouton TÉLÉCHARGER.",
    "en": "Couldn't install, use the DOWNLOAD button.",
-   "ou": "ui/index.html:2111",
+   "ou": "ui/index.html:2112",
    "texte": "Não foi possível instalar, use o botão BAIXAR."
   },
   {
    "fr": "<span class=\"good\">{0} enregistré</span> — ton fichier APEX habituel n'a pas changé. Charge ce nouveau setup au garage dans LMU pour l'essayer.",
    "en": "<span class=\"good\">{0} saved</span> — your usual APEX file is unchanged. Load this new setup in the LMU garage to try it.",
-   "ou": "ui/index.html:2148",
+   "ou": "ui/index.html:2149",
    "texte": "<span class=\"good\">{0} salvo</span> — o seu arquivo APEX de sempre não mudou. Carregue esse novo setup na garagem do LMU para testá-lo."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage.",
-   "ou": "ui/index.html:2160",
+   "ou": "ui/index.html:2161",
    "texte": "<span class=\"good\">{0} atualizado ({1})</span> — recarrega-o na garagem do LMU."
   },
   {
    "fr": "<span class=\"good\">{0} mis à jour ({1})</span> — recharge-le au garage dans LMU, puis roule quelques tours pour comparer.",
    "en": "<span class=\"good\">{0} updated ({1})</span> — reload it in the LMU garage, then do a few laps to compare.",
-   "ou": "ui/index.html:2173",
+   "ou": "ui/index.html:2174",
    "texte": "<span class=\"good\">{0} atualizado ({1})</span> — recarregue na garagem do LMU e dê algumas voltas para comparar."
   },
   {
    "fr": "Ton setup de départ était {0} : j'ai converti la copie APEX pour la LMP2 {1} (même voiture, Oreca 07). Vérifie les réglages dans le garage avant de rouler.",
    "en": "Your base setup was {0}: I converted the APEX copy for the LMP2 {1} (same car, Oreca 07). Check the settings in the garage before driving.",
-   "ou": "ui/index.html:2174",
+   "ou": "ui/index.html:2175",
    "texte": "Seu setup base era {0}: converti a cópia APEX para o LMP2 {1} (mesmo carro, Oreca 07). Confira os ajustes na garagem antes de pilotar."
   },
   {
    "fr": "✓ Fini, je fige",
    "en": "✓ Done, lock them",
-   "ou": "ui/index.html:2192",
+   "ou": "ui/index.html:2193",
    "texte": "✓ Pronto, fixar"
   },
   {
    "fr": "Placer les overlays",
    "en": "Place the overlays",
-   "ou": "ui/index.html:2192",
+   "ou": "ui/index.html:2193",
    "texte": "Posicionar os overlays"
   },
   {
    "fr": "Tout montrer",
    "en": "Show all",
-   "ou": "ui/index.html:2193",
+   "ou": "ui/index.html:2194",
    "texte": "Mostrar tudo"
   },
   {
    "fr": "Tout cacher",
    "en": "Hide all",
-   "ou": "ui/index.html:2193",
+   "ou": "ui/index.html:2194",
    "texte": "Ocultar tudo"
   },
   {
    "fr": "Disponible dans la fenêtre Apex Radio (Windows).",
    "en": "Available in the Apex Radio window (Windows).",
-   "ou": "ui/index.html:2194",
+   "ou": "ui/index.html:2195",
    "texte": "Disponível na janela do Apex Radio (Windows)."
   },
   {
    "fr": "Glisse chaque bloc à la souris, molette (ou − / +) pour sa taille, puis clique sur « Fini ».",
    "en": "Drag each block with the mouse, scroll (or − / +) to resize it, then click « Done ».",
-   "ou": "ui/index.html:2195",
+   "ou": "ui/index.html:2196",
    "texte": "Arraste cada bloco com o mouse, roda (ou − / +) para o tamanho e clique em “Pronto”."
   },
   {
    "fr": "Impossible de copier le journal.",
    "en": "Couldn't copy the log.",
-   "ou": "ui/index.html:2209",
+   "ou": "ui/index.html:2210",
    "texte": "Não foi possível copiar o registro."
   },
   {
    "fr": "Journal copié ! Colle-le (Ctrl+V) dans Discord, salon #bugs.",
    "en": "Log copied! Paste it (Ctrl+V) on Discord, in #bugs.",
-   "ou": "ui/index.html:2210",
+   "ou": "ui/index.html:2211",
    "texte": "Registro copiado! Cole (Ctrl+V) no Discord, canal #bugs."
   },
   {
    "fr": "Journal enregistré : glisse le fichier ouvert dans l'Explorateur sur Discord.",
    "en": "Log saved: drag the file shown in Explorer onto Discord.",
-   "ou": "ui/index.html:2211",
+   "ou": "ui/index.html:2212",
    "texte": "Registro salvo: arraste para o Discord o arquivo aberto no Explorador."
   },
   {
@@ -14026,10 +14038,10 @@
    "texte": "Desvincular"
   },
   {
-   "fr": "Envoyer mes records perso au classement",
-   "en": "Send my personal bests to the leaderboard",
+   "fr": "Envoyer mes records perso (et leur tracé) au classement",
+   "en": "Send my personal bests (and their trace) to the leaderboard",
    "ou": "ui/index.html:678",
-   "texte": "Enviar meus recordes pessoais para a classificação"
+   "texte": "Enviar meus recordes pessoais (e o traçado) para a classificação"
   },
   {
    "fr": "Seulement tes meilleurs tours valides sur le sec, sous ton pseudo Discord. Tu peux les effacer sur le site (Mon compte).",

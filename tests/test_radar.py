@@ -93,8 +93,9 @@ def test_sens_lu_dans_la_matrice_lmu():
 
 def test_reglages_radar():
     c = overlays.clean({"radar": 1, "radar_range": 50, "radar_label": "none", "radar_colors": "danger", "radar_hide": 0})
-    assert c["radar"] is True and c["radar_range"] == 50 and c["radar_label"] == "none"
-    assert c["radar_colors"] == "danger" and c["radar_hide"] is False
+    assert c["radar"] is True and c["radar_range"] == 50
+    # 29/12 : plus de réglage, valeurs par défaut pour tout le monde (anciens réglages ignorés)
+    assert c["radar_label"] == "pos" and c["radar_colors"] == "cls" and c["radar_hide"] is True
     c = overlays.clean({"radar_range": 37, "radar_label": "x"})
     assert c["radar_range"] == 30 and c["radar_label"] == "pos" and c["radar"] is False
 

@@ -36,6 +36,13 @@ async function charger() {
   } else {
     $("encours").hidden = false;
     $("titre").textContent = `🏁 ${d.defi.circuit} · ${d.defi.groupe}`;
+    // 29/12 : les chiffres du bandeau en haut de la page
+    const h = Math.max(0, Math.round((d.defi.fin - Date.now()) / 3600000));
+    $("dc-quoi").textContent = `🏁 ${d.defi.circuit} · ${d.defi.groupe}`;
+    $("dc-quoi").hidden = false;
+    $("dc-pilotes").textContent = String(d.lignes.length);
+    $("dc-fin").textContent = h >= 48 ? T(`${Math.round(h / 24)} j`, `${Math.round(h / 24)} d`) : `${h} h`;
+    $("defi-chiffres").hidden = false;
     const fin = new Date(d.defi.fin).toLocaleString(T("fr-FR", "en-GB"), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
     $("fin").textContent = T(`Le Mans Ultimate · jusqu'au ${fin} (${finDans(d.defi.fin)})`, `Le Mans Ultimate · until ${fin} (${finDans(d.defi.fin)})`);
     const t = d.lignes[0];

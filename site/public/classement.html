@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/classement.js"></script>
+<script type="module" src="/chiffres.js"></script>
 </head>
 <body>
 <header class="haut">
@@ -21,7 +22,17 @@
 </header>
 
 <main class="page">
-  <h1 data-en="Leaderboard">Classement</h1>
+  <section class="bandeau b-classement">
+    <div class="bandeau-photo" role="img" aria-label="Volant et chrono d'un simulateur sous la pluie" data-en-title="Sim wheel and lap timer in the rain"></div><div class="bandeau-trait"></div>
+    <div class="bandeau-texte">
+      <h1><span data-en="Leaderboard">Le classement</span><em data-en="Every tenth counts.">Chaque dixième compte.</em></h1>
+      <div class="bandeau-chiffres" hidden>
+        <div><b data-ch="records">–</b><span data-en="Personal bests">Records</span></div>
+        <div><b data-ch="circuits">–</b><span data-en="Tracks">Circuits</span></div>
+        <div><b data-ch="pilotes">–</b><span data-en="Drivers">Pilotes</span></div>
+      </div>
+    </div>
+  </section>
   <p class="intro" data-en="The best lap of each Apex driver, by track and class, or with one car in particular. To appear here: in Apex, ⚙️ Settings → Apex Radio website, link your account and tick « Send my personal bests to the leaderboard ».">Le meilleur tour de chaque pilote Apex, par circuit et par catégorie, ou avec une voiture en particulier. Pour y apparaître : dans Apex, ⚙️ Réglages → Site Apex Radio, relie ton compte et coche « Envoyer mes records perso au classement ».</p>
   <div class="filtres">
     <label><span data-en="Game">Jeu</span><select id="jeu"></select></label>

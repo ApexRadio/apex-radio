@@ -716,14 +716,15 @@ async function envoyerTour(req, env) {
 // 29/12 : la bande de chiffres de la page d'accueil (en direct, gardée 5 minutes en cache)
 async function chiffres(env) {
   const un = (sql) => env.DB.prepare(sql).first("n");
-  const [pilotes, records, circuits, setups, trophees] = await Promise.all([
+  const [pilotes, records, circuits, setups, trophees, telechargements] = await Promise.all([
     un("SELECT COUNT(*) AS n FROM joueurs"),
     un("SELECT COUNT(*) AS n FROM tours_voitures"),
     un("SELECT COUNT(*) AS n FROM (SELECT DISTINCT jeu, circuit FROM tours)"),
     un("SELECT COUNT(*) AS n FROM setups"),
     un("SELECT COALESCE(SUM(total), 0) AS n FROM trophees"),
+    un("SELECT COALESCE(SUM(telechargements), 0) AS n FROM setups"),
   ]);
-  const r = json({ ok: true, pilotes, records, circuits, setups, trophees, jeux: Object.keys(JEUX).length });
+  const r = json({ ok: true, pilotes, records, circuits, setups, trophees, telechargements, jeux: Object.keys(JEUX).length });
   r.headers.set("cache-control", "public, max-age=300"); // json() met no-store : ces chiffres peuvent attendre 5 min
   return r;
 }

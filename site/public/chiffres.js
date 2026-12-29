@@ -1,4 +1,4 @@
-// Page d'accueil : la bande de chiffres de la bannière (29/12), en direct depuis la base du site.
+// Chiffres du site en direct (29/12) : la bande de l'accueil et les bandeaux des pages. Chaque <b data-ch="records"> est rempli.
 import { LANG } from "./app.js";
 
 // 1 234 -> « 1 234 » ; 18 600 -> « 18,6K » ; 2 270 000 -> « 2,27M » (le K et le M en couleur)
@@ -15,18 +15,15 @@ export function court(n) {
 }
 
 async function chiffres() {
-  const box = document.getElementById("chiffres");
-  if (!box) return;
+  const cases = document.querySelectorAll("[data-ch]");
+  if (!cases.length) return;
   try {
     const d = await (await fetch("/api/chiffres")).json();
     if (!d.ok) return;
-    for (const k of ["pilotes", "records", "circuits", "setups", "trophees", "jeux"]) {
-      const e = document.getElementById("ch-" + k);
-      if (e) e.innerHTML = court(d[k]);
-    }
-    box.hidden = false;
+    for (const e of cases) if (e.dataset.ch in d) e.innerHTML = court(d[e.dataset.ch]);
+    for (const box of document.querySelectorAll(".chiffres[hidden], .bandeau-chiffres[hidden]")) box.hidden = false;
   } catch {
-    // site injoignable : pas de bande de chiffres, la bannière reste
+    // site injoignable : pas de chiffres, le reste de la page marche
   }
 }
 

@@ -245,6 +245,6 @@ test("chiffres de l'accueil : en direct, gardés 5 minutes", async () => {
   assert.match(r.headers.get("cache-control"), /max-age=300/);
   const d = await json(r);
   assert.equal(d.ok, true);
-  for (const k of ["pilotes", "records", "circuits", "setups", "trophees"]) assert.equal(typeof d[k], "number", k);
+  for (const k of ["pilotes", "records", "circuits", "setups", "trophees", "telechargements"]) assert.equal(typeof d[k], "number", k);
   assert.equal(d.jeux, 8);
 });

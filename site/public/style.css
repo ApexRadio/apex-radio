@@ -172,8 +172,38 @@ pre.message { white-space: pre-wrap; font: 12px/1.5 var(--mono); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px 24px; text-align: center; }
 footer a { color: var(--muted); }
 
+/* 29/12 : bandeau en haut des pages (même style que la bannière d'accueil, en plus petit) */
+.bandeau { position: relative; min-height: 230px; margin: 8px 0 22px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  background: #05070b; display: flex; align-items: center; }
+.bandeau-photo { position: absolute; inset: 0 0 0 46%; background-position: center right; background-size: cover;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.bandeau-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #05070b 0%, rgba(5, 7, 11, 0.5) 25%, transparent 60%); }
+.b-classement .bandeau-photo { background-image: url(/bandeau-classement.webp); }
+.b-defi .bandeau-photo { background-image: url(/bandeau-defi.webp); }
+.b-setups .bandeau-photo { background-image: url(/bandeau-setups.webp); }
+.bandeau-trait { position: absolute; inset: 0 0 0 46%; pointer-events: none; background: var(--accent);
+  clip-path: polygon(12% 0, calc(12% + 3px) 0, 3px 100%, 0 100%); filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.9)); }
+.bandeau-texte { position: relative; z-index: 2; padding: 30px 40px; max-width: 54%; }
+.bandeau h1 { font-family: var(--titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.04; margin: 0; letter-spacing: 0.02em; }
+.bandeau h1 span { display: block; }
+.bandeau h1 em { display: block; font-style: italic; color: var(--accent); font-size: 0.42em; margin-top: 10px; letter-spacing: 0.05em; }
+.bandeau-quoi { margin: 16px 0 0; font-size: 20px; font-weight: 800; font-style: italic; color: var(--text); }
+.bandeau-quoi[hidden] { display: none; }
+.bandeau-chiffres { display: flex; gap: 10px 0; flex-wrap: wrap; margin-top: 22px; }
+.bandeau-chiffres[hidden] { display: none; }
+.bandeau-chiffres div { position: relative; padding: 0 22px; }
+.bandeau-chiffres div:first-child { padding-left: 0; }
+.bandeau-chiffres div + div::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #3a4558; transform: skewX(-18deg); }
+.bandeau-chiffres b { display: block; font-family: var(--titre); font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: 0.02em; white-space: nowrap; }
+.bandeau-chiffres b i { color: var(--accent); font-style: italic; }
+.bandeau-chiffres span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+
 @media (max-width: 760px) {
   .une-photo { inset: 0; clip-path: none; opacity: 0.45; }
+  .bandeau-photo { inset: 0; clip-path: none; opacity: 0.4; }
+  .bandeau-trait { display: none; }
+  .bandeau-texte { max-width: none; padding: 24px 20px; }
   .une-trait { display: none; }
   .une-texte { padding: 32px 22px; }
   .une-logo { margin-bottom: 28px; }

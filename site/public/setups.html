@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/setups.js"></script>
+<script type="module" src="/chiffres.js"></script>
 </head>
 <body>
 <header class="haut">
@@ -21,7 +22,16 @@
 </header>
 
 <main class="page">
-  <h1>Setups</h1>
+  <section class="bandeau b-setups">
+    <div class="bandeau-photo" role="img" aria-label="Une voiture de course au garage, la nuit" data-en-title="A race car in the garage at night"></div><div class="bandeau-trait"></div>
+    <div class="bandeau-texte">
+      <h1><span data-en="Setups">Les setups</span><em data-en="Share yours, take the others'.">Partage les tiens, prends ceux des autres.</em></h1>
+      <div class="bandeau-chiffres" hidden>
+        <div><b data-ch="setups">–</b><span data-en="Shared setups">Setups partagés</span></div>
+        <div><b data-ch="telechargements">–</b><span data-en="Downloads">Téléchargements</span></div>
+      </div>
+    </div>
+  </section>
   <p class="intro" data-en="Setups shared by Apex drivers. Download one, then put it in the game's setup folder (Le Mans Ultimate: UserData\player\Settings\ then the track folder).">Les setups partagés par les pilotes Apex. Télécharge-en un, puis mets-le dans le dossier des setups du jeu (Le Mans Ultimate : UserData\player\Settings\ puis le dossier du circuit).</p>
   <div class="filtres">
     <label><span data-en="Game">Jeu</span><select id="jeu"></select></label>

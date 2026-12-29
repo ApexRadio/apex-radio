@@ -30,6 +30,9 @@ TEMP = 0.3
 EOS_LOGIT = -4.0
 MIN_FRAMES_BEFORE_EOS = 6
 MAX_TOKENS = 50
+# 24/12 (intonation, idée de Laurent du 17/12 : débit selon l'urgence, pauses) : un petit silence entre deux phrases
+# (avant, elles s'enchaînaient sans respirer) et un débit un peu plus rapide pour le spotter et les messages urgents.
+PAUSE = 0.2  # secondes entre deux phrases
 REPLACE = {
     '"': "",
     "“": "",
@@ -341,8 +344,9 @@ class PocketVoice:
             out.append(seq)
         return np.concatenate(out, axis=1) if out else np.zeros((1, 0, LATENT), np.float32)
 
-    def synth(self, text: str) -> np.ndarray:
-        """Texte -> son int16 mono à 24 kHz."""
+    def synth(self, text: str, rate: float = 1.0, pause: float = PAUSE) -> np.ndarray:
+        """Texte -> son int16 mono à 24 kHz. rate > 1 : débit plus rapide (même hauteur de voix) ; pause : silence
+        entre deux phrases, en secondes."""
         parts = []
         for chunk in self.chunks(text):
             chunk, guess = prepare(chunk)
@@ -352,11 +356,42 @@ class PocketVoice:
             audio = self.mimi.run(None, {"latents": lat})[0].reshape(-1)
             n = min(len(audio), SAMPLE_RATE // 200)
             audio[:n] *= np.linspace(0, 1, n, dtype=np.float32)  # pas de clic au début (comme pocket_tts)
+            if parts and pause > 0:
+                parts.append(np.zeros(int(SAMPLE_RATE * pause), np.float32))
             parts.append(audio)
         if not parts:
             return np.zeros(0, np.int16)
-        a = np.concatenate(parts)
+        a = tempo(np.concatenate(parts), rate)
         return (np.clip(a, -1, 1) * 32767).astype(np.int16)
+
+
+def tempo(x: np.ndarray, rate: float, win_ms: float = 30.0, tol_ms: float = 8.0) -> np.ndarray:
+    """Change le débit sans changer la hauteur de la voix (WSOLA) : rate 1.1 = 10 % plus rapide.
+    Trames de 30 ms recollées là où le son se ressemble le plus (± 8 ms), pour ne pas faire de « vibrato »."""
+    if abs(rate - 1.0) < 1e-3:
+        return x
+    x = np.asarray(x, np.float32)
+    n = int(SAMPLE_RATE * win_ms / 1000) // 2 * 2
+    hs, tol = n // 2, int(SAMPLE_RATE * tol_ms / 1000)
+    ha = hs * rate
+    frames = int((len(x) - n) / ha)
+    if frames < 2:
+        return x
+    w = np.hanning(n).astype(np.float32)
+    pad = np.concatenate([np.zeros(tol, np.float32), x, np.zeros(n + 2 * tol, np.float32)])
+    y = np.zeros(frames * hs + n, np.float32)
+    ws = np.zeros_like(y)
+    prev = tol
+    y[:n] += pad[prev : prev + n] * w
+    ws[:n] += w
+    for k in range(1, frames):
+        ref = pad[prev + hs : prev + hs + n]  # la suite naturelle de la trame précédente
+        c = tol + int(round(k * ha))
+        pos = c - tol + int(np.argmax(np.correlate(pad[c - tol : c + tol + n], ref, mode="valid")))
+        y[k * hs : k * hs + n] += pad[pos : pos + n] * w
+        ws[k * hs : k * hs + n] += w
+        prev = pos
+    return y / np.maximum(ws, 1e-3)
 
 
 def voice_from_safetensors(path: str | Path, out: str | Path) -> None:

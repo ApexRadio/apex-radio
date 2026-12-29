@@ -10,7 +10,11 @@ Conseils (findings, utilisés par l'atelier setup), sur la moyenne des 3 dernier
 - roue qui décolle juste après un choc (charge du pneu presque nulle)
   -> détente rapide plus souple (la roue revient plus vite au sol) ;
 - suspension qui talonne sur sa butée (débattement bloqué au même maximum, chocs à ce moment-là), sans fond plat
-  qui touche -> un cran de butée en moins (plus de débattement).
+  qui touche -> un cran de butée en moins (plus de débattement) ;
+- fond plat qui touche le sol sur 2 des 3 derniers tours, par essieu : à haute vitesse (appui aéro) -> 3e élément
+  plus ferme ou caisse plus haute sur cet essieu ; à basse vitesse (bosses, vibreurs) -> caisse plus haute ;
+- fond qui reste à plus de 25 mm du sol aux deux essieux sur 3 tours -> à essayer : un cran plus bas partout
+  (plus d'appui, même assiette). Laurent (Oreca, 20/12 : 12 à 21 mm à l'avant) ne le déclenche pas.
 Seuils volontairement prudents : le relevé de Laurent (Oreca, Watkins Glen) n'en déclenche aucun.
 
 Données LMU uniquement (les autres jeux ne donnent pas ces valeurs : le relevé reste muet).
@@ -27,6 +31,8 @@ AIR_N = 300.0  # N : pneu presque sans charge = la roue décolle
 AIR_SAMPLES = 4  # ~0,08 s à 50 lectures par seconde
 AFTER_SHOCK = 25  # lectures (~0,5 s) après un choc où l'on surveille une roue qui décolle
 AT_STOP = 0.0007  # m : à moins de 0,7 mm du débattement maxi du tour = sur la butée
+FLOOR = 0.0005  # m : fond plat qui touche le sol
+HIGH = 0.025  # m : fond jamais à moins de 25 mm du sol = la voiture pourrait descendre d'un cran
 
 
 class SuspLog:
@@ -179,6 +185,16 @@ class SuspLog:
                 out.append(("fast_rebound_soft", name))
             if clamped and stop >= PER_LAP and not floor:
                 out.append(("packer_less", name))
+            # garde au sol de cet essieu
+            mins = [(x.get("rmin") or [None, None])[ax] for x in h]
+            spds = [(x.get("rspd") or [None, None])[ax] for x in h]
+            touch = [i for i, v in enumerate(mins) if v is not None and v <= FLOOR]
+            if len(touch) >= 2:
+                fast = sum(1 for i in touch if (spds[i] or 0.0) >= FAST)
+                out.append(("ride_up_fast" if fast * 2 > len(touch) else "ride_up", name))
+        # trop haute partout (les deux essieux, chaque tour) : un cran plus bas, sans changer l'assiette
+        if all(all(v is not None and v >= HIGH for v in ((x.get("rmin") or [None, None])[ax] for x in h)) for ax in (0, 1)):
+            out += [("ride_down", name) for name in "FR"]
         self.findings = out
 
     def _end(self, lap: int) -> None:
@@ -195,10 +211,20 @@ class SuspLog:
             for ax, (a, b) in enumerate(((0, 1), (2, 3))):
                 if axle_hi[ax] is not None and max(d[a], d[b]) >= axle_hi[ax] - AT_STOP:
                     stop_shocks[ax] += 1
-        floor = any(r is not None and r[0] <= 0.0005 for r in self.ride_min)
+        floor = any(r is not None and r[0] <= FLOOR for r in self.ride_min)
         self.history = (
             self.history
-            + [{"curb": list(self.curb_axle), "air": list(self.air), "stop_shocks": stop_shocks, "hi": axle_hi, "floor": floor}]
+            + [
+                {
+                    "curb": list(self.curb_axle),
+                    "air": list(self.air),
+                    "stop_shocks": stop_shocks,
+                    "hi": axle_hi,
+                    "floor": floor,
+                    "rmin": [r[0] if r else None for r in self.ride_min],  # garde au sol mini avant / arrière (m)
+                    "rspd": [r[2] if r else None for r in self.ride_min],  # vitesse à ce moment (m/s)
+                }
+            ]
         )[-10:]
         self._advise()
         parts = []

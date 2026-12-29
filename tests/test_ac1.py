@@ -1,6 +1,6 @@
 """Assetto Corsa 1 telemetry conversion helpers."""
 
-from ac1 import _lvl, _pct, _session, _tyre_opt, _wear
+from ac1 import _lcr, _lvl, _pct, _session, _tyre_opt, _wear
 
 
 def test_ac1_percent_and_level_normalization():
@@ -32,3 +32,14 @@ def test_ac1_tyre_wear_is_bounded_and_monotonic():
     assert 0 <= worn < fresh
     assert _wear(-10) >= 0
     assert _wear(150) <= 1
+
+
+def test_ac1_pneus_ranges_de_gauche_a_droite_comme_lmu():
+    """AC1 donne intérieur / milieu / extérieur ; l'analyse des pneus les lit de gauche à droite (comme LMU) :
+    roue gauche = extérieur à gauche, roue droite = intérieur à gauche (avant le 24/12 : inversé sur les roues gauches)."""
+    inner, mid, outer = [100, 101, 102, 103], [90, 91, 92, 93], [80, 81, 82, 83]
+    t = _lcr(inner, mid, outer)
+    assert t[0] == [80, 90, 100] and t[1] == [101, 91, 81]
+    for i in range(4):  # relu comme behavior._tyres : on retrouve bien l'intérieur et l'extérieur de chaque roue
+        out, mi, inn = (t[i][0], t[i][1], t[i][2]) if i % 2 == 0 else (t[i][2], t[i][1], t[i][0])
+        assert (inn, mi, out) == (inner[i], mid[i], outer[i])

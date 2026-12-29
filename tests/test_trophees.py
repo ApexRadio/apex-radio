@@ -78,6 +78,8 @@ def test_trophees_comptes_avec_les_debriefs(data):
     assert st["remontee"] == 9 and st["arrets"] == 2 and st["jeux"] == 2 and st["circuits"] == 2 and st["voitures"] == 2
     assert st["records"] == 3  # 99,0 puis 98,5 en essais, 98,0 en course ; le tout premier tour ne bat rien
     assert st["setups"] == 2 and st["partages"] == 1 and st["tuto"] == 1 and st["premiere"] == "2026-11-01"
+    trophees.count("atelier")  # un fichier APEX créé sur AC EVO compte aussi pour le trophée « Atelier »
+    assert trophees.stats()["setups"] == 3
     r = trophees.compute(st)
     lv = {x["id"]: x["level"] for x in r["items"]}
     assert lv["contact"] == lv["tuto"] == lv["course1"] == 1
@@ -186,3 +188,12 @@ def test_damier_previent_une_fois(tmp_path, monkeypatch):
     r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
     r.update(snap(laps_done=4, last_lap=98.5, fuel=48.0, finish_status=1), None, None, None)
     assert appels == [1]
+
+
+def test_defi_de_la_semaine_garde_le_meilleur(data):
+    """25/12 : trophée « Défi de la semaine » (1 participé, 2 podium, 3 victoire), lu sur le site ; ne redescend jamais."""
+    trophees.set_best("defi", 2)
+    trophees.set_best("defi", 1)
+    assert trophees.stats()["defi"] == 2
+    d = {t["id"]: t for t in trophees.compute()["items"]}
+    assert d["defi"]["level"] == 2

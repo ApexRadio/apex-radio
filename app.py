@@ -38,8 +38,10 @@ from i18n import L
 from questions import answer
 from laptimes import LapTimes
 from trackmap import TrackMap
+import behavior as _bh_mod
 from behavior import Behavior
 from setups import Workshop
+import acevo_setup
 from incidents import Incidents
 from lmu_probe import Probe
 import phrases
@@ -64,6 +66,10 @@ from alerts import (
     PitLane,
 )
 import debrief
+import discordrpc
+import evenements
+import obsclips
+import pilotes
 from pitmenu import PitCrew
 from radio import save_config
 from radio import Radio
@@ -120,6 +126,7 @@ class State:
         self.radio.on_hold = self.voice.set_hold
         self.radio.on_warn = lambda t: self.voice.say(t)
         self.workshop = None
+        self.acevo_ws = None  # atelier setup d'AC EVO (fichiers .carsetup)
         self.beh = None
         self.demo = False
         self.last_track = ""
@@ -272,6 +279,8 @@ def loop(state: State, demo: bool) -> None:
     questions.BEHAVIOR = beh
     reflap = RefLap(beh)
     state.reflap = reflap  # overlay « inputs » : courbes du tour de référence
+    reflap.brake_beep = bool(state.radio.cfg.get("brake_beep"))  # bip au point de freinage en essais : coupé par défaut
+    reflap.beep = state.voice.brake_beep
     from suspension import SuspLog
 
     from pitwall import Pitwall
@@ -303,6 +312,9 @@ def loop(state: State, demo: bool) -> None:
         state.ov.radar = radar
     traffic, trend, limits, damage = Traffic(beh), GapTrend(), TrackLimits(beh), Damage()
     caution, pacecar = Caution(), PaceCar()  # neutralisations et pace car (iRacing)
+    from alerts import LastLap
+
+    lastlap = LastLap()  # « Dernier tour ! » au passage de la ligne
     pitlane = PitLane()
     warmup, carinfo, places, morale = WarmUp(), CarInfo(), Places(), Morale()
     set_encourage(state.radio.cfg.get("encourage", "normal"))
@@ -314,10 +326,21 @@ def loop(state: State, demo: bool) -> None:
 
     _bh.set_coach(state.radio.cfg.get("coaching", True))
     _bh.set_coach_race(state.radio.cfg.get("coach_race", True))
-    phrases.set_tone(state.radio.cfg.get("tone", "radio"))
+    tone = state.radio.cfg.get("tone", "radio")
+    state.radio.cfg["tone"] = phrases.ALIASES.get(tone, tone)  # « detente » (avant le 24/12) -> « chaleureux »
+    phrases.set_tone(state.radio.cfg["tone"])
+    discordrpc.PRESENCE.set_on(bool(state.radio.cfg.get("discord_status")))  # statut Discord : coupé par défaut
+    obsclips.CLIPS.configure(  # clips OBS aux moments forts : coupés par défaut
+        bool(state.radio.cfg.get("obs_on")), state.radio.cfg.get("obs_port") or obsclips.PORT, state.radio.cfg.get("obs_password") or ""
+    )
+    if obsclips.CLIPS.event not in evenements.ECOUTEURS:
+        evenements.ECOUTEURS.append(obsclips.CLIPS.event)
+    if pilotes.PILOTES.on_event not in evenements.ECOUTEURS:
+        evenements.ECOUTEURS.append(pilotes.PILOTES.on_event)  # contact : on retient qui t'a touché (« note ce pilote »)
     phrases.set_driver(state.radio.cfg.get("driver_name", ""))
     weather = Weather(demo)
     recorder = debrief.Recorder()
+    debrief.COSTLY = reflap.costly  # débrief : les virages où tu perds le plus sur la séance
     session_end = {"key": None, "prompt": 0}
     crew = PitCrew(state.radio.cfg, demo)
     crew.say = say
@@ -339,6 +362,8 @@ def loop(state: State, demo: bool) -> None:
 
     def setup_summary(sn) -> str | None:
         """Fin de session : on annonce exactement ce que l'atelier propose (pas des conseils qu'il ne peut pas appliquer)."""
+        if _bh_mod.FIXED:
+            return None  # 28/12 : setup fixe coché dans l'atelier, pas de propositions
         try:
             ws, tr = state.workshop, sn.track
             if not ws.state(tr).get("current"):
@@ -387,6 +412,11 @@ def loop(state: State, demo: bool) -> None:
         « je n'ai pas encore de données »). Même conseil qu'au drapeau à damier ; l'atelier s'ouvre comme à ce moment-là."""
         sn = state.snap
         lmu = sn is not None and getattr(sn, "game", "lmu") == "lmu"
+        if _bh_mod.FIXED:
+            return i18n.L(
+                "Tu roules en setup fixe : je ne propose pas de changement de réglages, seulement des conseils de pilotage.",
+                "You're on a fixed setup: I don't suggest setup changes, only driving tips.",
+            )
         msg = (setup_summary(sn) if lmu and sn.track else None) or state.beh.end_of_session()
         if msg and lmu:
             session_end["prompt"] += 1
@@ -394,7 +424,61 @@ def loop(state: State, demo: bool) -> None:
 
     questions.SETUP_AFTER = setup_after
 
-    def apply_now() -> bool:
+    def setup_create_voice() -> str:
+        """« Enregistre le setup » (28/12, demandé par un joueur) : comme le bouton Créer de l'atelier, avec tous les
+        conseils proposés (cochés par défaut dans l'atelier). Écrit seulement le fichier APEX, jamais le setup du joueur."""
+        ws, tr = state.workshop, state.track()
+        if _bh_mod.FIXED:
+            return i18n.L(
+                "Tu roules en setup fixe : je n'enregistre pas de setup. Décoche « Setup fixe » dans l'atelier si ce n'est plus le cas.",
+                "You're on a fixed setup: I don't save a setup. Untick \"Fixed setup\" in the workshop if that's no longer the case.",
+            )
+        if not ws.state(tr).get("current"):
+            return i18n.L(
+                "Dis-moi d'abord quel setup tu as chargé : atelier setup, étape 1. Ensuite je pourrai l'enregistrer.",
+                "First tell me which setup you loaded: setup workshop, step 1. Then I can save it.",
+            )
+        prop = ws.propose(
+            tr,
+            state.beh.issues,
+            state.beh.setup_findings(),
+            state.beh.live_controls(tr),
+            state.fuel.suggest(tr, getattr(ws, "mode", "Course")),
+            state.beh.brake_peaks,
+            state.beh.engine_peaks,
+        )
+        if prop.get("error"):
+            return prop["error"]
+        changes = prop.get("changes") or []
+        if not changes:
+            return i18n.L(
+                "Rien à changer au setup pour l'instant : je n'ai rien enregistré.",
+                "Nothing to change in the setup for now: I didn't save anything.",
+            )
+        if (getattr(state.beh, "laps_seen", 0) or 0) < 3 and not any(c.get("live") or c.get("fuel") for c in changes):
+            return i18n.L(
+                "Fais d'abord quelques tours propres, il m'en faut au moins 3 pour proposer un setup.",
+                "Do a few clean laps first, I need at least 3 to suggest a setup.",
+            )
+        keep = [f"{c['section']}|{c['key']}" for c in changes]
+        sig = (tr, ws.mode, tuple(sorted(keep)), None)
+        last = getattr(state, "_last_create", None)
+        if last and last[0] == sig and time.monotonic() - last[1] < 60 and last[2]:
+            out = dict(last[2])
+        else:
+            out = ws.create(tr, changes)
+            state._last_create = (sig, time.monotonic(), out if not out.get("error") else None)
+            if out.get("error"):
+                return out["error"]
+            state.beh.reset_analysis()
+        return i18n.L(
+            f"C'est fait : setup mis à jour, version {out['version'][1:]}. Recharge-le au garage, je refais l'analyse.",
+            f"Done: setup updated, version {out['version'][1:]}. Reload it in the garage, I'll redo the analysis.",
+        )
+
+    questions.SETUP_CREATE = setup_create_voice
+
+    def apply_now(only: str | None = None) -> bool:
         """Ordre du pilote pour le prochain arrêt : on règle le menu des stands tout de suite (sans attendre l'approche
         de l'arrêt), sans marquer l'arrêt comme préparé : la préparation automatique pourra encore ajuster l'essence."""
         sn = state.snap
@@ -404,7 +488,7 @@ def loop(state: State, demo: bool) -> None:
 
         if not pitmenu.orders_open(sn):
             return False  # 24/12 (tuto) : après le damier, rien ne bouge au menu : l'ingé ne dit plus « je corrige le menu »
-        crew.prepare(sn, state.plan, asked=True, mark_done=crew.done_for == sn.pit_stops)
+        crew.prepare(sn, state.plan, asked=True, mark_done=crew.done_for == sn.pit_stops, only=only)
         return True
 
     def set_no_fuel() -> bool:
@@ -418,7 +502,7 @@ def loop(state: State, demo: bool) -> None:
         """Le pilote dit « change juste les deux avant » / « garde les pneus » : valable pour le prochain arrêt."""
         order = (state.snap.pit_stops, tuple(wheels)) if state.snap is not None else None
         crew.tyres_for = eng.tyre_order = order
-        return apply_now()
+        return apply_now(only="tyres")
 
     questions.TYRES_SET = set_tyres
 
@@ -429,6 +513,7 @@ def loop(state: State, demo: bool) -> None:
         return apply_now()
 
     questions.AMOUNT_SET = set_amount
+    questions.AMOUNT_GET = lambda: crew.amount_for
 
     def set_ratio(ratio: float, apply: bool = True) -> bool:
         """« mets le ratio à 0,96 » : ratio d'essence voulu au prochain arrêt (le pilote décide)."""
@@ -468,6 +553,8 @@ def loop(state: State, demo: bool) -> None:
     questions.CANCEL_SET = cancel_orders
     questions.RACE_FUEL = lambda: state.fuel.brief(state.snap) if state.snap else None
     questions.BRIEFING = lambda: state.fuel.briefing(state.snap) if state.snap else None
+    state.fuel.corners_hint = reflap.last_time_text  # briefing : là où tu perdais le plus la dernière fois ici
+    state.fuel.drivers_hint = pilotes.PILOTES.briefing  # briefing : les pilotes notés dangereux dans le plateau
     state.fuel.weather = lambda s: questions._forecast_text(
         Weather.LAST.forecast if Weather.LAST else [], 0.0, s.time_left, i18n.L("Météo", "Weather")
     )
@@ -523,8 +610,6 @@ def loop(state: State, demo: bool) -> None:
         )
 
     threading.Thread(target=setup_sync, daemon=True).start()
-    import evenements
-
     evenements.ACTIF = not demo  # la démo n'écrit pas de journal de course
     ma_voiture = evenements.MaVoiture(beh)
     inc = Incidents(beh)
@@ -535,16 +620,29 @@ def loop(state: State, demo: bool) -> None:
     if demo:
         demo_dir = make_demo_setups()
         state.workshop = Workshop({**state.radio.cfg, "setups_dir": str(demo_dir), "setup_folder_for": {}})
+        # démo : des pilotes déjà notés et le temps perdu au stand déjà connu, en mémoire seulement (24/12)
+        pilotes.PILOTES.demo(DemoSource.NOTED)
+        import tactics as _tactics  # (nom à part : un « import tactics » ici masquerait le module dans toute la boucle)
+
+        _tactics.PITS.demo({"Circuit de démo|Hypercar": DemoSource.PIT, "Circuit de démo|LMGT3": 39.0})
     else:
         state.workshop = Workshop(state.radio.cfg)
         # dernière voiture connue : l'atelier montre le bon historique (ELMS / WEC) même jeu fermé
         state.workshop.car_class = state.radio.cfg.get("last_car_class", "")
         state.workshop.car = state.radio.cfg.get("last_car", "")
+        state.acevo_ws = acevo_setup.Workshop()
+        state.acevo_ws.car = state.radio.cfg.get("last_acevo_car", "")
+        state.acevo_ws.track = state.radio.cfg.get("last_acevo_track", "")
     state.workshop.scan(force=True)
+    _bh_mod.FIXED = bool(state.radio.cfg.get("setup_fixe"))  # 28/12 : case « Setup fixe » de l'atelier
     try:
-        import behavior as _bh_mod
-
         _bh_mod.CAN_TYRE = lambda kind, i: state.workshop.can_tyre(kind, i)  # pas de conseil pneu impossible
+
+        def _evo_at_limit(car: str, param: str) -> bool:
+            aw = state.acevo_ws  # AC EVO : setup chargé de cette voiture (pas de conseil au-delà de ses limites)
+            return bool(aw is not None and car and aw.car == car and acevo_setup.at_limit(aw.setup(), param))
+
+        _bh_mod.AT_LIMIT = _evo_at_limit
     except Exception:
         pass
     print(f"  Setups LMU : {state.workshop.dir} ({'trouvé' if state.workshop.ok() else 'introuvable'})")
@@ -573,7 +671,7 @@ def loop(state: State, demo: bool) -> None:
                     if n_ok and (k_rate == 0 or rate < 35 or k_rate % 15 == 0):
                         print(f"  Lecture rapide : {rate:.0f}/s")
                     sn = state.snap
-                    if sn.on_track and not sn.in_pits:  # pour vérifier les températures pneus face au jeu
+                    if sn.on_track and not sn.in_pits and max(sn.tyre_surface_temp or [-273]) > -270:  # pas iRacing (inconnues)
                         r = lambda v: "/".join(f"{x:.0f}" for x in v)
                         print(
                             f"  Pneus °C (AVG/AVD/ARG/ARD) surface {r(sn.tyre_surface_temp)} · couche {r(sn.tyre_inner_temp)}"
@@ -601,6 +699,11 @@ def loop(state: State, demo: bool) -> None:
         try:
             snap = source.read()
             pitwall.feed(snap)
+            try:  # statut Discord et clips OBS (coupés par défaut)
+                discordrpc.PRESENCE.update(snap, GAME_NAMES.get(getattr(snap, "game", "lmu"), ""))
+                obsclips.CLIPS.update(snap)
+            except Exception:
+                pass
             damage.update(snap, say)
             plan = eng.update(snap)
             relay.update(snap, plan, say)
@@ -621,6 +724,7 @@ def loop(state: State, demo: bool) -> None:
             spotter.session = snap.session
             inc.update(snap)
             traffic.update(snap, plan, say)
+            pilotes.PILOTES.update(snap, say)  # pilotes notés : « attention, Dupont juste derrière »
             beh.game = getattr(snap, "game", "lmu")
             if snap.on_track and snap.track:
                 bkey = (beh.game, snap.track, snap.car)
@@ -628,6 +732,7 @@ def loop(state: State, demo: bool) -> None:
                     beh.new_session()
                 beh._key = bkey
             pitlane.update(snap, say)
+            lastlap.update(snap, say)
             if getattr(snap, "game", "lmu") == "iracing":
                 caution.update(snap, plan, say)
                 pacecar.update(snap, say)
@@ -643,6 +748,12 @@ def loop(state: State, demo: bool) -> None:
                 state.workshop.car_class, state.workshop.car = snap.car_class, snap.car
                 if state.radio.cfg.get("last_car_class") != snap.car_class or state.radio.cfg.get("last_car") != snap.car:
                     state.radio.cfg["last_car_class"], state.radio.cfg["last_car"] = snap.car_class, snap.car
+                    save_config(state.radio.cfg)
+            aw = state.acevo_ws  # AC EVO : l'atelier cherche les setups de cette voiture sur ce circuit
+            if aw is not None and getattr(snap, "game", "") == "acevo" and snap.car and snap.track:
+                if (aw.car, aw.track) != (snap.car, snap.track):
+                    aw.car, aw.track = snap.car, snap.track
+                    state.radio.cfg["last_acevo_car"], state.radio.cfg["last_acevo_track"] = snap.car, snap.track
                     save_config(state.radio.cfg)
             weather.update(snap, say)
             crew.update(snap, plan)
@@ -718,11 +829,26 @@ def loop(state: State, demo: bool) -> None:
                 "damage": damage_ui(snap, damage),
                 "radio": list(eng.radio),
                 "accent": state.radio.cfg.get("accent", "bleu"),
+                "daltonien": bool(state.radio.cfg.get("daltonien")),  # couleurs pour daltonien rouge-vert (25/12)
+                "usage": USAGE.get("v"),  # heures et courses avec Apex (carte « soutenir », 25/12)
                 "encourage": "discret" if state.radio.cfg.get("encourage") == "discret" else "normal",
                 "annonces": annonces.CFG,
                 "coaching": state.radio.cfg.get("coaching", True),
                 "coach_race": state.radio.cfg.get("coach_race", True),
+                "brake_beep": bool(state.radio.cfg.get("brake_beep")),
+                "pilotes_rev": pilotes.PILOTES.rev,  # la liste des pilotes notés a changé : la page la recharge
                 "tone": state.radio.cfg.get("tone", "radio"),
+                "obs": {
+                    "on": bool(state.radio.cfg.get("obs_on")),
+                    "port": state.radio.cfg.get("obs_port") or obsclips.PORT,
+                    "has_password": bool(state.radio.cfg.get("obs_password")),
+                    "status": obsclips.CLIPS.status_text() if state.radio.cfg.get("obs_on") else "",
+                },
+                "discord": {
+                    "ready": bool(discordrpc.APP_ID),
+                    "on": bool(state.radio.cfg.get("discord_status")),
+                    "status": discordrpc.PRESENCE.status,
+                },
                 "driver_name": state.radio.cfg.get("driver_name", ""),
                 "ptt_mode": state.radio.cfg.get("ptt_mode", "hold"),
                 "lmu_mode": state.radio.cfg.get("lmu_mode", "ask"),
@@ -844,6 +970,21 @@ def make_demo_setups() -> Path:
     return d.parent
 
 
+USAGE: dict = {}  # {"v": {"heures", "courses"}} : lu sur les trophées toutes les 10 minutes, dans un fil à part
+
+
+def _usage_loop() -> None:
+    import trophees
+
+    while True:
+        try:
+            st = trophees.stats()
+            USAGE["v"] = {"heures": int(st["secondes"] // 3600), "courses": int(st["courses"])}
+        except Exception:
+            pass
+        time.sleep(600)
+
+
 def make_handler(state: State):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -875,6 +1016,14 @@ def make_handler(state: State):
                     state.disc.page(name)
             except Exception:
                 pass
+            if self.path.split("?")[0] == "/api/pilotes":  # ⚙️ Réglages → Pilotes notés
+                body = json.dumps({"pilotes": pilotes.PILOTES.liste(), "rev": pilotes.PILOTES.rev}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if self.path.split("?")[0] == "/api/decouverte":
                 body = json.dumps(state.disc.info(getattr(state.snap, "game", "lmu") or "lmu")).encode()
                 self.send_response(200)
@@ -925,9 +1074,11 @@ def make_handler(state: State):
                         **ws.propose(tr, beh.issues, beh.setup_findings(), beh.live_controls(tr), fuel, beh.brake_peaks, beh.engine_peaks),
                         "folders": ws.folders(),
                         "analysis_laps": beh.laps_seen,
+                        "fixed": _bh_mod.FIXED,
                         "fuel": fuel,
                         "parked": ws.parked(tr),
                         "variant_name": ws.variant_name(tr),
+                        "acevo": acevo_info(state),
                     }
                 body = json.dumps(data, default=lambda o: None).encode()
                 self.send_response(200)
@@ -993,6 +1144,12 @@ def make_handler(state: State):
                 body, ctype = (HERE / "ui" / "fsel.js").read_bytes(), "text/javascript; charset=utf-8"
             elif self.path == "/favicon.ico":
                 body, ctype = (HERE / "apex.ico").read_bytes(), "image/x-icon"
+            elif self.path.startswith("/portraits/") and self.path.endswith(".webp"):  # portraits des ingés (voix)
+                f = voices.portrait(self.path[len("/portraits/") : -len(".webp")])
+                if f is None:
+                    self.send_error(404)
+                    return
+                body, ctype = f.read_bytes(), "image/webp"
             elif self.path.split("?")[0].rstrip("/") == "/compare":  # comparer deux tours (courbes + carte)
                 body, ctype = (HERE / "ui" / "compare.html").read_bytes(), "text/html; charset=utf-8"
             elif self.path.split("?")[0].startswith("/api/laps"):
@@ -1087,7 +1244,13 @@ def make_handler(state: State):
             elif self.path == "/api/setup/race":
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
-                state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"), req.get("mode") or "Course")
+                if "fixed" in req:  # 28/12 : case « Setup fixe » de l'atelier
+                    _bh_mod.FIXED = bool(req["fixed"])
+                    state.radio.cfg["setup_fixe"] = _bh_mod.FIXED
+                    if not state.demo:
+                        save_config(state.radio.cfg)
+                else:
+                    state.fuel.set_race(state.track(), req.get("minutes"), req.get("laps"), req.get("mode") or "Course")
             elif self.path == "/api/pit/mode":
                 n = int(self.headers.get("Content-Length") or 0)
                 mode = json.loads(self.rfile.read(n) or b"{}").get("mode")
@@ -1242,6 +1405,13 @@ def make_handler(state: State):
                 import behavior as _bh
 
                 _bh.set_coach(on)
+            elif self.path == "/api/brake_beep":
+                n = int(self.headers.get("Content-Length") or 0)
+                on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                state.radio.cfg["brake_beep"] = on
+                save_config(state.radio.cfg)
+                if getattr(state, "reflap", None) is not None:
+                    state.reflap.brake_beep = on
             elif self.path == "/api/coach_race":
                 n = int(self.headers.get("Content-Length") or 0)
                 on = bool(json.loads(self.rfile.read(n) or b"{}").get("on", True))
@@ -1261,6 +1431,39 @@ def make_handler(state: State):
                     state.radio.cfg["encourage"] = lv
                     save_config(state.radio.cfg)
                     set_encourage(lv)
+            elif self.path == "/api/obs":
+                n = int(self.headers.get("Content-Length") or 0)
+                o = json.loads(self.rfile.read(n) or b"{}")
+                cfg = state.radio.cfg
+                cfg["obs_on"] = bool(o.get("on"))
+                try:
+                    port = int(o.get("port") or obsclips.PORT)
+                    cfg["obs_port"] = port if 0 < port < 65536 else obsclips.PORT
+                except (TypeError, ValueError):
+                    cfg["obs_port"] = obsclips.PORT
+                if o.get("password"):  # vide : on garde celui déjà enregistré (il n'est jamais renvoyé à la page)
+                    cfg["obs_password"] = str(o["password"])[:200]
+                save_config(cfg)
+                obsclips.CLIPS.configure(cfg["obs_on"], cfg["obs_port"], cfg.get("obs_password") or "")
+                if cfg["obs_on"]:
+                    obsclips.CLIPS.test()
+            elif self.path == "/api/pilotes":  # ajouter, changer ou oublier un pilote noté (note vide : oublié)
+                n = int(self.headers.get("Content-Length") or 0)
+                o = json.loads(self.rfile.read(n) or b"{}")
+                pilotes.PILOTES.set(str(o.get("nom") or ""), str(o.get("note") or "") or None)
+                body = json.dumps({"pilotes": pilotes.PILOTES.liste(), "rev": pilotes.PILOTES.rev}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+            elif self.path == "/api/discord":
+                n = int(self.headers.get("Content-Length") or 0)
+                on = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                state.radio.cfg["discord_status"] = on
+                save_config(state.radio.cfg)
+                discordrpc.PRESENCE.set_on(on)
             elif self.path == "/api/tone":
                 n = int(self.headers.get("Content-Length") or 0)
                 tn = json.loads(self.rfile.read(n) or b"{}").get("tone", "radio")
@@ -1316,17 +1519,18 @@ def make_handler(state: State):
                 elif what == "setup":
                     import share
 
-                    f, _text = share.setup_file(ws, state.track())
+                    f, _text = share.setup_file(ws, state.track(), state.acevo_ws)
+                    evo = state.track().endswith("(AC EVO)")
                     out = (
                         {"ok": False, "why": "no-track"}  # le jeu n'est pas lancé : Apex ne sait pas sur quel circuit tu es
                         if not state.track()
                         else siteapex.share_setup(
                             f,
                             state.track(),
-                            getattr(ws, "model", "") or getattr(ws, "car", ""),
+                            (state.acevo_ws.car if evo and state.acevo_ws else "") or getattr(ws, "model", "") or getattr(ws, "car", ""),
                             str(req.get("titre") or ""),
                             str(req.get("note") or ""),
-                            getattr(ws, "car_class", "") or "",
+                            "" if evo else getattr(ws, "car_class", "") or "",
                         )
                         if f
                         else {"ok": False, "why": "no-file"}
@@ -1362,11 +1566,16 @@ def make_handler(state: State):
                             )
                         )
                         out = {"ok": sent, "set": True, "why": why}
+                elif what == "trophees":  # image de la page Trophées : enregistrée, presse-papiers (Ctrl+V dans Discord), Explorateur
+                    import trophees
+
+                    f = trophees.save_image(req.get("png"))
+                    out = share_file(f) if f else {"ok": False}
                 elif what == "text":  # message de chronos / débrief : vers l'équipe
                     sent, why = share.post(str(req.get("text", ""))[:1900])
                     out = {"ok": sent, "why": why}
                 elif what == "setup":  # fichier setup : presse-papiers, ou équipe
-                    f, text = share.setup_file(state.workshop, state.track())
+                    f, text = share.setup_file(state.workshop, state.track(), state.acevo_ws)
                     if not f:
                         out = {"ok": False, "why": "no-file" if state.track() else "no-track"}
                     elif req.get("team"):
@@ -1374,7 +1583,7 @@ def make_handler(state: State):
                         out = {"ok": sent, "why": why, "file": f.name}
                     else:
                         out = {"ok": share.copy_file(f), "file": f.name, "text": text}
-                        share.open_discord("setups", "lmu")
+                        share.open_discord("setups", "acevo" if state.track().endswith("(AC EVO)") else "lmu")
                     if out.get("ok"):
                         import trophees
 
@@ -1406,6 +1615,10 @@ def make_handler(state: State):
                 self.end_headers()
                 self.wfile.write(body)
                 return
+            elif self.path == "/api/daltonien":  # ⚙️ Réglages → Langue et apparence → Couleurs pour daltonien
+                n = int(self.headers.get("Content-Length") or 0)
+                state.radio.cfg["daltonien"] = bool(json.loads(self.rfile.read(n) or b"{}").get("on"))
+                save_config(state.radio.cfg)
             elif self.path == "/api/accent":
                 n = int(self.headers.get("Content-Length") or 0)
                 a = json.loads(self.rfile.read(n) or b"{}").get("accent", "bleu")
@@ -1415,6 +1628,48 @@ def make_handler(state: State):
             elif self.path == "/api/shortcut/clear":
                 n = int(self.headers.get("Content-Length") or 0)
                 state.radio.clear_shortcut(json.loads(self.rfile.read(n) or b"{}").get("target", ""))
+            elif self.path in {"/api/setup/acevo/select", "/api/setup/acevo/create", "/api/setup/acevo/limite"}:
+                n = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(n) or b"{}")
+                aw = state.acevo_ws
+                if aw is None:
+                    out = {"ok": False, "error": L("L'atelier AC EVO n'est pas prêt.", "The AC EVO workshop isn't ready.")}
+                elif self.path.endswith("limite"):  # « le jeu ne l'a pas pris » : limite du réglage sur cette voiture
+                    try:
+                        out = aw.limit_hit(str(req.get("id") or ""), float(req.get("from")), float(req.get("to")))
+                    except (TypeError, ValueError):
+                        out = {"ok": False}
+                elif self.path.endswith("select"):
+                    prev = aw.current()
+                    try:
+                        aw.select(str(req.get("file") or ""))
+                        out = {"ok": True}
+                        if prev and prev != req.get("file"):
+                            state.beh.reset_analysis()  # autre setup : l'analyse repart de zéro pour juger celui-là
+                    except FileNotFoundError:
+                        out = {"ok": False, "error": L("Ce setup n'existe plus.", "This setup no longer exists.")}
+                else:
+                    out = aw.create(
+                        req.get("ids") or [], state.beh.issues, state.beh.setup_findings(), getattr(state.workshop, "mode", "Course")
+                    )
+                    if out.get("ok"):
+                        import trophees
+
+                        trophees.count("atelier")  # trophée « Atelier setup », comme les versions APEX de LMU
+                        state.beh.reset_analysis()
+                        name = out["file"][: -len(".carsetup")]
+                        state.eng.say(
+                            None,
+                            L(f"C'est enregistré dans {name}. Charge-le au garage.", f"Saved as {name}. Load it in the garage."),
+                            elapsed=state.snap.elapsed,
+                        )
+                body = json.dumps(out).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             elif self.path in ("/api/setup/select", "/api/setup/create", "/api/setup/restore", "/api/setup/mode", "/api/setup/parked"):
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
@@ -1465,17 +1720,28 @@ def make_handler(state: State):
                     )
                     keep = set(req.get("keys") or [])
                     chosen = [c for c in prop["changes"] if f"{c['section']}|{c['key']}" in keep]
-                    out = ws.create(tr, chosen, as_name=req.get("as_name"))
-                    if not out.get("error"):  # les conseils pas cochés : mis de côté pour plus tard
+                    # 27/12 : « version 11 » puis « version 12 » 12 s après, la même chose (double clic sur Créer)
+                    sig = (tr, ws.mode, tuple(sorted(keep)), req.get("as_name"))
+                    last = getattr(state, "_last_create", None)
+                    if last and last[0] == sig and time.monotonic() - last[1] < 60 and last[2]:
+                        out = dict(last[2], again=True)
+                    else:
+                        out = ws.create(tr, chosen, as_name=req.get("as_name"))
+                        state._last_create = (sig, time.monotonic(), out if not out.get("error") else None)
+                    if out.get("again"):
+                        pass  # déjà créé il y a quelques secondes : on ne refait ni fichier ni annonce
+                    elif not out.get("error"):  # les conseils pas cochés : mis de côté pour plus tard
                         ws.park(tr, [c for c in prop["changes"] if f"{c['section']}|{c['key']}" not in keep])
-                    if not out.get("error") and out.get("variant"):
+                    if out.get("again") or out.get("error"):
+                        pass
+                    elif out.get("variant"):
                         state.beh.reset_analysis()
                         state.eng.say(
                             None,
                             L(f"C'est enregistré dans {out['file'][:-4]}.", f"Saved as {out['file'][:-4]}."),
                             elapsed=state.snap.elapsed,
                         )
-                    elif not out.get("error"):
+                    else:
                         state.beh.reset_analysis()
                         state.eng.say(
                             None,
@@ -1622,6 +1888,18 @@ def find_running() -> int | None:
         if is_apex(port):
             return port
     return None
+
+
+def acevo_info(state) -> dict | None:
+    """L'atelier d'AC EVO (setups .carsetup) quand le circuit en cours (ou le dernier) est d'AC EVO, sinon None."""
+    aw = getattr(state, "acevo_ws", None)
+    tr = state.track() or ""
+    if aw is None or not tr.endswith("(AC EVO)"):
+        return None
+    try:
+        return aw.state(state.beh.issues, state.beh.setup_findings(), getattr(state.workshop, "mode", "Course"))
+    except Exception as e:  # un fichier abîmé ne doit pas casser la page de l'atelier
+        return {"ok": False, "game": "acevo", "error": str(e)[:200], "files": [], "values": [], "changes": []}
 
 
 def live_team(state) -> dict | None:
@@ -2264,7 +2542,7 @@ def ov_data(state, need: str | None = None) -> dict:
             plan=d.get("plan") or {},
             ref=getattr(questions.LAPTIMES, "ref", None),  # temps de passage du tour de référence : écarts du relatif
         )
-        out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr")})
+        out.update({"accent": d.get("accent", "bleu"), "lang": d.get("lang", "fr"), "dalto": bool(d.get("daltonien"))})
         if cfg.get("radar"):
             import radar as _radar
 
@@ -2276,6 +2554,9 @@ def ov_data(state, need: str | None = None) -> dict:
     if cfg.get("radar"):
         out["radar"] = rd.view(ci, cfg.get("radar_range", 30)) if rd else {"cars": [], "live": False}
     out["moving"] = bool(ov and ov.moving)
+    mp = getattr(state, "map", None)
+    if mp is not None:  # la carte recharge son tracé quand on change de circuit (ou quand il s'apprend)
+        out["mapv"], out["mapt"] = mp.version, mp.track
     d_ = getattr(state, "disc", None)
     if d_ is not None and d_.on:
         snap_ = getattr(state, "snap", None)
@@ -2358,6 +2639,9 @@ def main() -> None:
         import siteapex
 
         laptimes.RECORD_HOOKS.append(siteapex.kick)
+        import defi
+
+        laptimes.LAP_HOOKS.append(defi.on_lap)  # défi de la semaine (meilleur tour de la semaine sur le circuit tiré)
         import debrief as _deb
 
         def _trophees_plus_tard() -> None:  # au damier : une minute plus tard, le dernier tour est dans le débrief
@@ -2367,6 +2651,7 @@ def main() -> None:
 
         _deb.END_HOOKS.append(_trophees_plus_tard)
         siteapex.start()
+        threading.Thread(target=_usage_loop, daemon=True, name="usage").start()
     url = f"http://localhost:{PORT}"
     print("=" * 56)
     print(

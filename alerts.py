@@ -25,6 +25,7 @@ import urllib.request
 from types import SimpleNamespace
 
 from i18n import L, dec
+from phrases import persona
 
 L_ = L
 
@@ -105,10 +106,12 @@ class Spotter:
     # des voitures (5 m de long en Hypercar), lues 25 fois/s ; à 4,8 m on disait « dégagé » alors que l'arrière
     # de l'autre voiture était encore au niveau de ta roue arrière
     CAR_LEN_KEEP, SIDE_MAX_KEEP = 7.0, 5.0
-    CLEAR_DELAY = 1.2  # s : voie libre depuis 1,2 s avant de dire « dégagé »
+    CLEAR_DELAY = 0.8  # s : voie libre depuis 0,8 s avant de dire « dégagé » (29/12, Laurent : 1,2 s, « libre » trop tard)
     CONFIRM = 0.2  # s : la voiture doit rester à côté un instant (0,35 s : annonces trop tardives)
     SAME_SIDE_GAP = 4.0  # s : on ne répète pas le même côté trop vite
-    CLEAR_SAY = 1.0  # s : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
+    CLEAR_SAY = (
+        0.4  # s (29/12 : 1,0 s, trop tard) : « c'est libre » dit seulement si personne n'arrive juste après (15/12 : un « libre » entre
+    )
     #                    chaque voiture quand plusieurs voitures te doublent à la suite, c'était trop)
     CLEAR_MIN_BUSY = 2.5  # s : après un dépassement rapide, pas de « libre » (15/12 : encore trop de « libre »).
     #                       On le dit après une voiture restée à côté longtemps, ou après « des deux côtés ».
@@ -124,14 +127,20 @@ class Spotter:
         self.last_said = {}
 
     def feed(self, m: dict | None) -> None:
-        if not m or not self.enabled or getattr(self, "session", "") == "qualif":
-            return  # en qualif tu es seul en piste : pas de spotter
+        # 28/12 (joueur) : plus de coupure en qualif : sur LMU (et en ligne), tout le monde roule en même temps
+        if not m or not self.enabled:
+            return
         now = time.monotonic()
         if "lr" in m:  # iRacing dit directement s'il y a une voiture à gauche / à droite
             lr = m["lr"]
             if m.get("speed", 99) < 8:
                 self._set(False, False, now, quiet=True)
                 return
+            if not getattr(self, "_ir_fast", False):
+                # 26/12 (joueur iRacing) : « libre » annoncé trop tard. Ces délais servent à LMU, où Apex calcule
+                # lui-même la position des voitures ; iRacing dit déjà quand c'est libre
+                self._ir_fast = True
+                self.CLEAR_DELAY, self.CLEAR_SAY, self.CONFIRM, self.CLEAR_MIN_BUSY = 0.3, 0.3, 0.1, 1.5
             left, right = lr in (2, 4, 5), lr in (3, 4, 6)
             self.two = "left" if lr == 5 else "right" if lr == 6 else None
             self._sides(left, right, now)
@@ -235,6 +244,9 @@ class Spotter:
 
 
 # ======================================================================= 2. trafic
+SLOWER_EVERY = 120.0  # s entre deux annonces « voiture plus lente devant » (29/12 : 4 min, trop rare)
+
+
 class Traffic:
     GLOBAL_GAP = 30.0  # s : pas plus d'une annonce de trafic toutes les 30 s
 
@@ -247,7 +259,8 @@ class Traffic:
         self.last = -999.0
 
     def update(self, s, plan, say) -> None:
-        if not s.on_track or s.session != "course" or s.in_pits or not s.track_len:
+        # 28/12 (joueur) : aussi en essais et en qualif (multiclasse : les protos arrivent sur les GT pareil)
+        if not s.on_track or s.in_pits or not s.track_len:
             return
         me = next((c for c in s.cars if c.get("me")), None)
         if not me:
@@ -272,10 +285,14 @@ class Traffic:
     # « Drapeau bleu » anticipé (retours pilotes : l'annonce arrivait trop tard). On prévient quand la voiture
     # plus rapide passe sous BLUE_GAP secondes derrière toi ; 10 s quand c'est un prototype qui arrive sur une GT
     # (l'écart fond beaucoup plus vite).
-    BLUE_GAP = 5.0
+    # 27/12 (joueur, LMP2 / LMP3 / GT3) : « les drapeaux bleus pas bien annoncés ; sur un autre ingé, un peu plus tôt
+    # et aussi quand il y a plus d'une voiture : 3 LMP2 arrivent à 10 secondes, puis de nouveau à 2 secondes ».
+    # Une 1re annonce plus tôt qui compte les voitures du groupe, puis une 2e courte quand elles sont dans tes roues.
+    BLUE_GAP = 7.0
     BLUE_GAP_PROTO_ON_GT = 10.0
+    CLOSE_GAP = 2.0  # 2e annonce : « ils sont là »
     BLUE_EVERY = 8.0  # s entre deux annonces « derrière » (indépendant des annonces de trafic devant)
-    CLASS_EVERY = 180.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (pas pour un tour pris)
+    CLASS_EVERY = 45.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (avant : 180 s, trop peu)
 
     def _faster_behind(self, s, me, pace, mine, speed, now, say) -> None:
         Lm = s.track_len
@@ -283,6 +300,9 @@ class Traffic:
         gt_me = my_name in ("GT3", "GTE")
         my_laps = me.get("laps")
         cands = []
+        close = []
+        near = {}  # catégorie -> voitures plus rapides dans les 12 s derrière toi (pour compter le groupe)
+        tight = {}  # catégorie -> nombre de voitures plus rapides dans les 4 s
         for c in s.cars:
             if c.get("me") or c.get("pits") or c.get("dnf"):
                 continue
@@ -291,8 +311,9 @@ class Traffic:
                     continue  # pas une catégorie nettement plus rapide
                 lapping = False
             else:
-                # même catégorie : seulement une voiture qui va te prendre un tour
-                if my_laps is None or c.get("laps") is None or c["laps"] - my_laps < 0.5:
+                # même catégorie : seulement une voiture qui va te prendre un tour (en course : ailleurs, les tours
+                # de chacun ne veulent rien dire)
+                if s.session != "course" or my_laps is None or c.get("laps") is None or c["laps"] - my_laps < 0.5:
                     continue
                 lapping = True
             gap = ((me["f"] - c["f"]) % 1) * Lm / speed  # secondes derrière toi
@@ -301,11 +322,30 @@ class Traffic:
             self.prev_gap[key] = gap
             proto = class_name(c.get("cls", "")) in ("Hypercar", "LMP2", "LMP3")
             limit = self.BLUE_GAP_PROTO_ON_GT if (gt_me and proto) else self.BLUE_GAP
+            if not lapping and gap < limit + 3:
+                near.setdefault(c["c"], []).append(c)
+                if gap < 4.0:
+                    tight[c["c"]] = tight.get(c["c"], 0) + 1
+            if prev is not None and gap <= self.CLOSE_GAP < prev and gap > 0.3 and prev - gap < 3:
+                close.append((gap, c, lapping))
             if prev is None or not (gap <= limit < prev) or gap < 0.8 or prev - gap > 3:
                 continue  # pas en train de franchir la limite (ou saut : tour bouclé)
             if now - self.said.get(key, -999) < 90:
                 continue
             cands.append((gap, c, key, lapping))
+        if close and now - getattr(self, "close_last", -999) > 12 and not cands:
+            gap, c, lapping = min(close, key=lambda x: x[0])
+            self.close_last = self.blue_last = now
+            n = 1 if lapping else max(1, tight.get(c["c"], 1))
+            name = class_name(c.get("cls", ""))
+            if lapping:
+                msg = L_("Il est dans tes roues, laisse-le passer.", "He's right behind you, let him through.")
+            elif n > 1:
+                msg = L_(f"Les {n} {name} sont là, garde ta ligne.", f"The {n} {name} cars are here, hold your line.")
+            else:
+                msg = L_(f"{name} dans tes roues, garde ta ligne.", f"{name} right behind, hold your line.")
+            say(None, msg, urgent=True)
+            return
         if not cands or now - getattr(self, "blue_last", -999) < self.BLUE_EVERY:
             return
         cands.sort(key=lambda x: x[0])
@@ -313,6 +353,13 @@ class Traffic:
         group = [x for x in cands if x[1]["c"] == c["c"]]
         for x in group:
             self.said[x[2]] = now
+        if not lapping:
+            # tout le groupe de cette catégorie dans les secondes qui suivent, pas seulement ceux qui passent la limite
+            ids = {x[1]["id"] for x in group}
+            for o in near.get(c["c"], []):
+                if o["id"] not in ids:
+                    group.append((None, o, (o["id"], "back"), False))
+                    self.said[(o["id"], "back")] = now
         self.blue_last = now
         name = class_name(c.get("cls", ""))
         secs = int(round(gap))
@@ -402,6 +449,44 @@ class Traffic:
             f" {len(slow)} slower cars in the next 20 seconds.",
         )
 
+    # 29/12 (Laurent) : pas assez d'infos sur les voitures lentes. En plus de l'annonce 30 s avant (rare, prédite),
+    # une phrase courte quand tu arrives vraiment dessus : « Attention, GT3 plus lente devant. »
+    CLOSE_CATCH = (2.0, 10.0)  # s avant de la rattraper (mesuré)
+    CLOSE_EVERY = 40.0  # s entre deux « attention, plus lente devant »
+
+    def _slower_close(self, slow, hist, v_me, now, say) -> bool:
+        if now - getattr(self, "last_close", -999.0) < self.CLOSE_EVERY:
+            return False
+        said_close = getattr(self, "said_close", None)
+        if said_close is None:
+            said_close = self.said_close = {}
+        for gap, _prev, c, key in slow:
+            if now - self.said.get(key, -999) < 60 or now - said_close.get(key, -999) < 120:
+                continue  # déjà annoncée il y a peu
+            h = hist.get(key) or []
+            old = next(((t0, d0) for t0, d0 in h if now - t0 <= 20), None)
+            if not old or now - old[0] < 4:
+                continue
+            meas = (old[1] - h[-1][1]) / (now - old[0])  # m/s gagnés sur elle, mesurés
+            if meas < 1.0:
+                continue
+            t = gap * v_me / meas
+            if not (self.CLOSE_CATCH[0] < t < self.CLOSE_CATCH[1]):
+                continue
+            group = [x for x in slow if x[2]["c"] == c["c"] and 0 <= x[0] - gap < 2.0]
+            for x in group:
+                said_close[x[3]] = now
+            self.last_close = now
+            name = class_name(c["cls"])
+            n = len(group)
+            if n > 1:
+                msg = L_(f"Attention, {n} {name} plus lentes devant.", f"Careful, {n} slower {name} cars ahead.")
+            else:
+                msg = L_(f"Attention, {name} plus lente devant.", f"Careful, slower {name} ahead.")
+            say(None, msg)
+            return True
+        return False
+
     def _slower_ahead(self, s, me, pace, mine, speed, now, say) -> None:
         """Catégorie plus lente devant : on prévient où tu vas la rattraper, pour anticiper le dépassement.
         Une seule annonce à la fois (la plus proche), pas plus d'une fois toutes les 2 minutes par voiture."""
@@ -433,9 +518,13 @@ class Traffic:
 
         if not annonces.get("trafic", True):
             return
+        if self._slower_close(slow, hist, v_me, now, say):
+            return
         # en multiclasse, on double sans arrêt : 61 annonces en 1 h à Daytona (28/11). Normal : 1 toutes les 75 s au plus
         # Le style « motivant » ne doit pas multiplier le trafic : 45 annonces en 1 h à Fuji (06/12, motivant à 30 s)
-        gap_min = 240.0  # 08/12 : encore ~35 annonces en 1 h à Fuji avec 120 s. Une toutes les 4 minutes au plus
+        # 08/12 : encore ~35 annonces en 1 h à Fuji avec 120 s, passé à 4 min. 29/12 (Laurent, LMP2 à Indianapolis) :
+        # plusieurs voitures lentes rattrapées sans annonce, on revient à 2 minutes au plus
+        gap_min = SLOWER_EVERY
         if now - self.last < gap_min:
             return
         # ~30 s avant sur les grands circuits ; sur un petit (tour de 50 s), 30 s c'est plus d'un demi-tour et trop
@@ -873,8 +962,16 @@ class Places:
             return
         diff = self.last_said - pos
         self.last_said, self.last_t = pos, s.elapsed
-        if abs(diff) > 3:
-            return  # gros saut : arrêts des autres, pénalité… pas un vrai dépassement
+        if diff > 3:
+            return  # gros gain d'un coup : arrêts des autres… pas un vrai dépassement
+        # 27/12 (Laurent, AC EVO) : P5, contact, P9 sans rien dire, puis « Une place de plus, tu es P8 ». Une grosse
+        # perte (tête-à-queue, contact) est bien réelle : on la dit, sinon le gain d'après sonne faux
+        me_cls = next((c.get("cls") for c in (s.cars or []) if c.get("me")), None)
+        boxing = sum(1 for c in (s.cars or []) if not c.get("me") and c.get("pits") and c.get("cls") == me_cls)
+        if diff > 1 and boxing >= diff:
+            # 27/12 (Laurent, Monza) : « 3 places de plus, tu es P4 » pendant que les autres s'arrêtaient, puis P13
+            # après ton arrêt. Ces places-là ne comptent pas (et un joueur : « il se trompe dans le classement »)
+            return
         if diff < 0:
             evenements.noter("perte_places", decalage=self.STABLE, pos=pos, places=-diff)
         if diff > 0:
@@ -890,6 +987,12 @@ class Places:
             if how in ("pits", "out", "slow"):
                 # pas un dépassement : la voiture devant est rentrée aux stands, a abandonné ou s'est arrêtée
                 who = _driver(getattr(self, "prev_ahead", None))
+                last = getattr(self, "_reprise", None)
+                self._reprise = (pos, who, how, s.elapsed)
+                if last and last[:3] == (pos, who, how) and s.elapsed - last[3] < 120:
+                    # 27/12 (journal d'un joueur, LMU) : « Tu récupères une place, Szydlo, qui était devant toi, est en
+                    # difficulté. Tu es P13. » dit deux fois de suite : la place avait bougé d'un cran puis était revenue
+                    return
                 fr = f"{who}, qui était devant toi," if who else "la voiture devant"
                 en = f"{who}, who was ahead of you," if who else "the car ahead"
                 why = {
@@ -912,16 +1015,31 @@ class Places:
                 )
             )
             if how == "pass":
-                pep = random.choice(
-                    [L("Bien joué !", "Nice one!"), L("Superbe dépassement !", "Great move!"), L("Continue !", "Keep going!")]
+                pep = persona(
+                    "pass",
+                    [("Bien joué !", "Nice one!"), ("Superbe dépassement !", "Great move!"), ("Continue !", "Keep going!")],
+                    chaleureux=[
+                        ("Magnifique dépassement, bravo !", "Beautiful move, well done!"),
+                        ("Superbe, tu l'as bien préparé !", "Superb, you set that up nicely!"),
+                    ],
+                    taquin=[
+                        ("Et hop, un de moins !", "And that's one less!"),
+                        ("Il ne t'a même pas vu arriver.", "He never saw you coming."),
+                    ],
                 )
             else:  # on ne sait pas comment (pas de nom, plusieurs places) : pas de « dépassement »
-                pep = random.choice(
+                pep = persona(
+                    "up",
                     [
-                        L("Bien joué !", "Nice one!"),
-                        L("Continue !", "Keep going!"),
-                        L("C'est bien, garde ce rythme.", "Good, keep this pace."),
-                    ]
+                        ("Bien joué !", "Nice one!"),
+                        ("Continue !", "Keep going!"),
+                        ("C'est bien, garde ce rythme.", "Good, keep this pace."),
+                    ],
+                    chaleureux=[
+                        ("Super, continue comme ça !", "Great, keep it up!"),
+                        ("C'est un plaisir de te voir remonter.", "Love seeing you climb."),
+                    ],
+                    taquin=[("Je prends, merci !", "I'll take it, thanks!"), ("Ça monte, ça monte !", "Up we go!")],
                 )
             if ENCOURAGE == "motivant":
                 pep += " " + more_pep()
@@ -934,12 +1052,21 @@ class Places:
                     f"Tu perds {k if k > 1 else 'une'} place{'s' if k > 1 else ''}, P{pos}. ",
                     f"You lose {k} place{'s' if k > 1 else ''}, P{pos}. ",
                 )
-                + random.choice(
+                + persona(
+                    "down",
                     [
-                        L("Accroche-toi, on va la reprendre.", "Hang on, we'll get it back."),
-                        L("Pas grave, reste concentré.", "No worries, stay focused."),
-                        L("Respire, la course est longue.", "Breathe, it's a long race."),
-                    ]
+                        ("Accroche-toi, on va la reprendre.", "Hang on, we'll get it back."),
+                        ("Pas grave, reste concentré.", "No worries, stay focused."),
+                        ("Respire, la course est longue.", "Breathe, it's a long race."),
+                    ],
+                    chaleureux=[
+                        ("Ce n'est rien, tu vas la reprendre.", "It's nothing, you'll get it back."),
+                        ("On garde le moral, la course est longue.", "Chin up, it's a long race."),
+                    ],
+                    taquin=[
+                        ("Il te l'a empruntée, on va la récupérer.", "He borrowed it, we'll take it back."),
+                        ("Laisse-le croire qu'il est plus rapide.", "Let him think he's quicker."),
+                    ],
                 ),
             )
 
@@ -972,12 +1099,24 @@ class Places:
                 f"Good start, you gained {d} place{'s' if d > 1 else ''}, you're P{pos}.",
             )
             if not disc:
-                msg += " " + random.choice(
+                msg += " " + persona(
+                    "start_up",
                     [
-                        L("Superbe !", "Superb!"),
-                        L("Continue comme ça !", "Keep it up!"),
-                        L("Excellent premier tour !", "Excellent first lap!"),
-                    ]
+                        ("Superbe !", "Superb!"),
+                        ("Continue comme ça !", "Keep it up!"),
+                        ("Excellent premier tour !", "Excellent first lap!"),
+                    ],
+                    chaleureux=[
+                        ("Magnifique départ, bravo !", "Beautiful start, well done!"),
+                        ("Quel départ, continue !", "What a start, keep going!"),
+                    ],
+                    taquin=[
+                        ("Ils dorment encore derrière.", "They're still asleep back there."),
+                        (
+                            "Départ canon, les autres cherchent encore leur première.",
+                            "Rocket start, the others are still looking for first gear.",
+                        ),
+                    ],
                 )
         elif d < 0:
             msg = L(
@@ -985,11 +1124,20 @@ class Places:
                 f"Tough first lap, you lost {-d} place{'s' if d < -1 else ''}, you're P{pos}.",
             )
             if not disc:
-                msg += " " + random.choice(
+                msg += " " + persona(
+                    "start_down",
                     [
-                        L("Pas grave, on va les reprendre.", "No worries, we'll get them back."),
-                        L("La course est longue, reste calme.", "It's a long race, stay calm."),
-                    ]
+                        ("Pas grave, on va les reprendre.", "No worries, we'll get them back."),
+                        ("La course est longue, reste calme.", "It's a long race, stay calm."),
+                    ],
+                    chaleureux=[
+                        ("Ce n'est que le début, on va remonter ensemble.", "It's only the start, we'll climb back together."),
+                        ("Respire, tu as tout le temps de les reprendre.", "Breathe, you've got all the time to get them back."),
+                    ],
+                    taquin=[
+                        ("Tu leur as laissé de l'avance, c'est gentil.", "You gave them a head start, that's kind."),
+                        ("Bon, on va dire que c'était un échauffement.", "Right, let's call that a warm-up."),
+                    ],
                 )
         elif evenements.incidents_depuis(getattr(self, "t0", time.monotonic())):
             # 08/12 : « premier tour propre » juste après un tête-à-queue. Propre = sans sortie, sans contact
@@ -997,7 +1145,12 @@ class Places:
         else:
             msg = L(f"Premier tour propre, tu gardes ta place, P{pos}.", f"Clean first lap, you hold your place, P{pos}.")
             if not disc:
-                msg += " " + L("Maintenant, on attaque !", "Now let's attack!")
+                msg += " " + persona(
+                    "start_clean",
+                    [("Maintenant, on attaque !", "Now let's attack!")],
+                    chaleureux=[("Parfait, maintenant on attaque !", "Perfect, now let's attack!")],
+                    taquin=[("Bon, les présentations sont faites, on attaque.", "Right, introductions done, let's attack.")],
+                )
         say(None, msg)
 
 
@@ -1050,23 +1203,45 @@ class Morale:
             ds = dec(f"{d:.1f}")
             sec = "secondes" if d >= 2 else "seconde"
             lines.append(
-                var(
+                persona(
                     "lap",
                     [
                         (f"Super tour, {ds} {sec} de mieux que le précédent !", f"Great lap, {d:.1f} seconds quicker than the last one!"),
                         (f"Gros tour ! {ds} {sec} de mieux.", f"Big lap! {d:.1f} seconds quicker."),
                         (f"Excellent, tu as gagné {ds} {sec} sur ce tour.", f"Excellent, you found {d:.1f} seconds on that lap."),
                     ],
+                    chaleureux=[
+                        (
+                            f"Superbe tour, {ds} de mieux que le précédent, bravo !",
+                            f"Superb lap, {d:.1f} better than the last one, well done!",
+                        ),
+                        (f"Quel tour ! {ds} de mieux, c'est magnifique.", f"What a lap! {d:.1f} better, beautiful."),
+                    ],
+                    taquin=[
+                        (f"{ds} de mieux, le chrono commence à avoir peur.", f"{d:.1f} quicker, the stopwatch is getting scared."),
+                        (
+                            f"Tiens, {ds} de mieux, tu avais oublié le frein à main ?",
+                            f"Oh, {d:.1f} quicker, had you left the handbrake on?",
+                        ),
+                    ],
                 )
             )
         elif prev and abs(last - prev) < 0.4:
             lines.append(
-                var(
+                persona(
                     "reg",
                     [
                         ("Belle régularité, continue sur ce rythme.", "Nice and consistent, keep this pace."),
                         ("Très régulier, c'est parfait.", "Very consistent, that's perfect."),
                         ("Même chrono que le tour d'avant, super régularité.", "Same time as last lap, great consistency."),
+                    ],
+                    chaleureux=[
+                        ("Quelle régularité, c'est un vrai plaisir.", "Such consistency, a real pleasure."),
+                        ("Régulier comme une horloge, bravo.", "Steady as clockwork, well done."),
+                    ],
+                    taquin=[
+                        ("Même chrono, tu as un métronome dans le baquet ?", "Same time again, got a metronome in the seat?"),
+                        ("Régulier, on pourrait régler les montres sur toi.", "So consistent we could set our watches by you."),
                     ],
                 )
             )
@@ -1077,29 +1252,70 @@ class Morale:
         ):
             self._trouble_said = self.trouble_lap  # une fois par incident (avant : 4 fois de suite, 23/11)
             lines.append(
-                random.choice(
+                persona(
+                    "trouble",
                     [
-                        L(
+                        (
                             "On a eu un coup dur, mais tu remontes. Continue comme ça !",
                             "We had a tough moment, but you're coming back. Keep it up!",
                         ),
-                        L(
+                        (
                             "Oublie l'incident, regarde devant, tu vas plus vite qu'eux.",
                             "Forget the incident, look ahead, you're quicker than them.",
                         ),
-                        L(
+                        (
                             "Belle réaction après le pépin, je sens que tu vas remonter.",
                             "Great reaction after the trouble, I can feel you climbing back.",
                         ),
-                    ]
+                    ],
+                    chaleureux=[
+                        ("Malgré le coup dur, tu remontes, continue !", "Despite the setback, you're climbing, keep going!"),
+                        (
+                            "L'incident est derrière toi, tu fais une belle course.",
+                            "The incident's behind you, you're having a great race.",
+                        ),
+                    ],
+                    taquin=[
+                        ("Le pépin ? Quel pépin ? Tu remontes déjà.", "The trouble? What trouble? You're already climbing."),
+                        ("Tu as décidé de faire le spectacle, j'aime bien.", "You decided to put on a show, I like it."),
+                    ],
                 )
             )
         if pos != getattr(self, "podium_said", None):  # « P3, tu es sur le podium » : une fois par place, pas à chaque fois
             if pos == 1:
-                lines.append(L("Tu es en tête, garde la tête froide !", "You're leading, stay cool!"))
+                lines.append(
+                    persona(
+                        "lead",
+                        [("Tu es en tête, garde la tête froide !", "You're leading, stay cool!")],
+                        chaleureux=[("Tu es en tête, magnifique, garde la tête froide !", "You're leading, wonderful, stay cool!")],
+                        taquin=[
+                            (
+                                "Tu es en tête, tout le monde regarde tes feux arrière.",
+                                "You're leading, everyone's looking at your tail lights.",
+                            )
+                        ],
+                    )
+                )
                 self.podium_said = pos
             elif pos and pos <= 3:
-                lines.append(L(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!"))
+                lines.append(
+                    persona(
+                        "podium",
+                        [(f"P{pos}, tu es sur le podium, garde la tête froide !", f"P{pos}, you're on the podium, stay cool!")],
+                        chaleureux=[
+                            (
+                                f"P{pos}, tu es sur le podium, bravo, on garde ça !",
+                                f"P{pos}, you're on the podium, well done, let's keep it!",
+                            )
+                        ],
+                        taquin=[
+                            (
+                                f"P{pos}, sur le podium, mets le champagne au frais, mais pas trop vite.",
+                                f"P{pos}, on the podium, chill the champagne, but not too fast.",
+                            )
+                        ],
+                    )
+                )
                 self.podium_said = pos
             else:
                 self.podium_said = None
@@ -1197,28 +1413,111 @@ def finish_line(pos: int | None) -> str | None:
                 pass
     head = L(f"Drapeau à damier ! Tu finis P{pos}.", f"Chequered flag! You finish P{pos}.")
     if pos == 1:
-        return L("Drapeau à damier ! Victoire, bravo, superbe course !", "Chequered flag! You win it, superb race!")
-    podium = L(" Sur le podium !", " On the podium!") if pos <= 3 else ""
+        return persona(
+            "win",
+            [("Drapeau à damier ! Victoire, bravo, superbe course !", "Chequered flag! You win it, superb race!")],
+            chaleureux=[
+                (
+                    "Drapeau à damier ! Victoire ! Quelle course, toute l'équipe est fière de toi !",
+                    "Chequered flag! You win! What a race, the whole team is proud of you!",
+                )
+            ],
+            taquin=[
+                (
+                    "Drapeau à damier ! Victoire ! Les autres ont regardé ta course de derrière.",
+                    "Chequered flag! You win! The others watched your race from behind.",
+                )
+            ],
+        )
+    podium = (
+        persona(
+            "podium_end",
+            [(" Sur le podium !", " On the podium!")],
+            chaleureux=[(" Sur le podium, bravo !", " On the podium, well done!")],
+            taquin=[(" Sur le podium, pense à sourire pour la photo !", " On the podium, remember to smile for the photo!")],
+        )
+        if pos <= 3
+        else ""
+    )
     if not start:
         return head + (podium or L(" Bien joué.", " Well done."))
     d = start - pos
     if d >= 3:
-        tail = L(f" {d} places de gagnées, belle remontée !", f" {d} places gained, great comeback!")
+        tail = persona(
+            "end_up3",
+            [(f" {d} places de gagnées, belle remontée !", f" {d} places gained, great comeback!")],
+            chaleureux=[(f" {d} places de gagnées, quelle remontée, bravo !", f" {d} places gained, what a comeback, well done!")],
+            taquin=[(f" {d} places de gagnées, ils ne t'ont pas vu passer.", f" {d} places gained, they never saw you go by.")],
+        )
     elif d == 1:
-        tail = L(" Une place de gagnée, bien joué.", " One place gained, well done.")
+        tail = persona(
+            "end_up1",
+            [(" Une place de gagnée, bien joué.", " One place gained, well done.")],
+            chaleureux=[(" Une place de gagnée, très bien joué !", " One place gained, really well done!")],
+            taquin=[(" Une place de gagnée, c'est toujours ça de pris.", " One place gained, always worth having.")],
+        )
     elif d > 0:
-        tail = L(f" {d} places de gagnées, bien joué.", f" {d} places gained, well done.")
+        tail = persona(
+            "end_up2",
+            [(f" {d} places de gagnées, bien joué.", f" {d} places gained, well done.")],
+            chaleureux=[(f" {d} places de gagnées, superbe !", f" {d} places gained, superb!")],
+            taquin=[(f" {d} places de gagnées, tu as fait tes courses.", f" {d} places gained, you did your shopping.")],
+        )
+    elif d == 0 and rough:
+        tail = persona(
+            "end_held_rough",
+            [(" Place conservée malgré les accrochages.", " Place held despite the incidents.")],
+            chaleureux=[
+                (
+                    " Place conservée malgré les accrochages, bravo pour le sang-froid.",
+                    " Place held despite the incidents, well done keeping cool.",
+                )
+            ],
+            taquin=[(" Place conservée, et la carrosserie a souffert pour toi.", " Place held, and the bodywork took one for the team.")],
+        )
     elif d == 0:
-        tail = L(" Place conservée", " Place held") + (
-            L(" malgré les accrochages.", " despite the incidents.") if rough else L(", course solide.", ", solid race.")
+        tail = persona(
+            "end_held",
+            [(" Place conservée, course solide.", " Place held, solid race.")],
+            chaleureux=[(" Place conservée, belle course solide.", " Place held, a nice solid race.")],
+            taquin=[(" Place conservée, mission accomplie sans faire de vagues.", " Place held, mission done without making waves.")],
         )
     elif rough:
-        tail = L(
-            " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
-            " Tough race, but you brought it home. We'll go over it in the debrief.",
+        tail = persona(
+            "end_down_rough",
+            [
+                (
+                    " Course compliquée, mais tu es allé au bout. On en reparle au débrief.",
+                    " Tough race, but you brought it home. We'll go over it in the debrief.",
+                )
+            ],
+            chaleureux=[
+                (
+                    " Course compliquée, mais tu as tenu jusqu'au bout. On en reparle au débrief.",
+                    " Tough race, but you held on to the end. We'll talk it over in the debrief.",
+                )
+            ],
+            taquin=[
+                (
+                    " Course agitée, on en reparle au débrief, avec un café.",
+                    " Eventful race, we'll go over it in the debrief, with a coffee.",
+                )
+            ],
         )
     else:
-        tail = L(" Pas notre meilleure course, on regardera ça au débrief.", " Not our best race, we'll look at it in the debrief.")
+        tail = persona(
+            "end_down",
+            [(" Pas notre meilleure course, on regardera ça au débrief.", " Not our best race, we'll look at it in the debrief.")],
+            chaleureux=[
+                (
+                    " Pas notre meilleure course, mais on apprend, on regarde ça ensemble au débrief.",
+                    " Not our best race, but we learn, we'll look at it together in the debrief.",
+                )
+            ],
+            taquin=[
+                (" Pas la course du siècle, on regardera ça au débrief.", " Not the race of the century, we'll look at it in the debrief.")
+            ],
+        )
     return head + tail + podium
 
 
@@ -1454,6 +1753,9 @@ class Damage:
             self._session = key
             self.repair, self.choice, self.wear, self.dents, self.all = False, None, None, None, False
             self.flat_said = [False] * 4
+        if getattr(s, "game", "") == "iracing":
+            self._iracing(s, say)
+            return
         me = next((c for c in s.cars if c.get("me")), None)
         moving = me is not None and me.get("spd", 0) > 5 and not s.in_pits
         if self.dents is None or not moving:
@@ -1510,9 +1812,11 @@ class Damage:
                     urgent=True,
                 )
                 self.repair = self.all = True
+                self._big_hit = time.monotonic()
             if s.wheel_off[i] and not self.wheel_off[i]:
                 say(None, L(f"Roue {WHEEL_NAME(i)} perdue ! Rentre au stand.", f"Lost the {WHEEL_NAME(i)} wheel! Box now."), urgent=True)
                 self.repair = self.all = True
+                self._big_hit = time.monotonic()  # 27/12 : « Roue perdue ! » puis « Contact, pas de dégâts. »
         self.flat, self.wheel_off = list(s.flat), list(s.wheel_off)
         if s.part_off and not self.part_off:
             say(None, L("Une pièce s'est détachée de la voiture.", "A part has come off the car."), urgent=True)
@@ -1522,6 +1826,87 @@ class Damage:
         self._poll_api(say)
         self._verdict(say)
         self._apply(s)
+
+    IR_WAIT = 2.0  # s : iRacing met le temps de réparation à jour un peu après le choc
+
+    def _iracing(self, s, say) -> None:
+        """iRacing : un choc = points d'incident qui montent ; les dégâts = temps de réparation au stand qui monte
+        (obligatoire : la voiture est vraiment touchée ; facultatif : surtout la carrosserie). 26/12, joueur iRacing."""
+        inc, rep, opt = getattr(s, "ir_incidents", 0), getattr(s, "ir_repair", 0.0), getattr(s, "ir_repair_opt", 0.0)
+        now = time.monotonic()
+        meat = bool(getattr(s, "meatball", False))
+        if meat and not getattr(self, "_meat", False):
+            # 28/12 (joueur iRacing : « les drapeaux ») : drapeau noir à rond orange, la voiture doit être réparée
+            say(
+                None,
+                L(
+                    "Drapeau noir à rond orange : rentre au stand pour réparer, c'est obligatoire.",
+                    "Meatball flag: box to repair the car, it's mandatory.",
+                ),
+                urgent=True,
+            )
+        self._meat = meat
+        prev = getattr(self, "_ir", None)
+        self._ir = (inc, rep, opt)
+        self.repair = rep > 0.5 or opt > 5  # « comment est la voiture ? » et le plan d'arrêt
+        self.all = rep > 0.5
+        s.repair = self.repair if self.choice is None else self.choice
+        s.no_repair = self.choice is False
+        s.repair_all = s.repair and self.all
+        if prev is None or s.in_pits or inc < prev[0] or (rep < prev[1] - 0.5 and opt < prev[2] - 0.5):
+            self._ir_hit = None  # début de séance, au stand, ou réparé : on repart de là
+            return
+        if inc > prev[0] and getattr(self, "_ir_hit", None) is None:
+            self._ir_hit = (now, inc - prev[0], prev[1], prev[2])  # choc : on attend la mise à jour des dégâts
+        elif getattr(self, "_ir_hit", None) is not None:
+            t0, pts, rep0, opt0 = self._ir_hit
+            self._ir_hit = (t0, pts + max(0, inc - prev[0]), rep0, opt0)
+        hit = getattr(self, "_ir_hit", None)
+        if hit is None or now - hit[0] < self.IR_WAIT:
+            if hit is None and (rep > prev[1] + 0.5 or opt > prev[2] + 3):
+                self._ir_hit = (now, 0, prev[1], prev[2])  # dégâts sans incident compté (frottement)
+            return
+        t0, pts, rep0, opt0 = hit
+        self._ir_hit = None
+        finished = s.game_phase == 8 or getattr(s, "finish_status", 0) == 1
+        if rep > rep0 + 0.5 and not finished:
+            say(
+                None,
+                L(
+                    f"Contact ! Dégâts sérieux : {rep:.0f} secondes de réparation obligatoire au stand.",
+                    f"Contact! Serious damage: {rep:.0f} seconds of mandatory repair in the pits.",
+                ),
+                urgent=True,
+            )
+        elif opt > opt0 + 3 and not finished:
+            say(
+                None,
+                L(
+                    f"Contact, dégâts légers : {opt:.0f} secondes de réparation si tu passes au stand.",
+                    f"Contact, light damage: {opt:.0f} seconds of repair if you pit.",
+                ),
+            )
+        elif pts >= 4:
+            say(None, L("Contact ! Pas de dégâts.", "Contact! No damage."))
+        elif 0 < pts < 4 and not finished:
+            say(None, self._ir_incident_txt(pts, inc, getattr(s, "ir_incident_limit", None)))
+
+    @staticmethod
+    def _ir_incident_txt(pts: int, inc: int, limit) -> str:
+        """28/12 (joueur iRacing) : les sorties de piste (1x) et pertes de contrôle (2x), avec le total d'incidents
+        et, s'il y a une limite, combien il en reste avant la pénalité."""
+        what = (
+            L("Hors piste, 1 incident.", "Off track, 1x.")
+            if pts == 1
+            else L(f"Perte de contrôle, {pts} incidents.", f"Loss of control, {pts}x.")
+        )
+        if limit:
+            left = limit - inc
+            tot = L(f" Tu en es à {inc} sur {limit}.", f" You're at {inc} out of {limit}.")
+            if 0 < left <= 4:
+                tot += L(f" Attention, plus que {left} avant la pénalité.", f" Careful, only {left} left before the penalty.")
+            return what + tot
+        return what + L(f" Tu en es à {inc}.", f" You're at {inc}x.")
 
     def _where_txt(self, s) -> str:
         """« Avant gauche. Voiture à 94 %. » : les zones qui viennent d'être touchées, et l'état général."""
@@ -1558,6 +1943,8 @@ class Damage:
         self._light_said = time.monotonic()
         w = self.wear or {}
         susp = [v for v in (w.get("susp") or []) if isinstance(v, (int, float))]
+        if time.monotonic() - getattr(self, "_big_hit", -99) < 30 or any(getattr(self, "flat", None) or []):
+            return  # roue perdue ou crevaison juste annoncée : « pas de dégâts » serait faux (les dégâts se relisent après)
         if (w.get("aero") or 0) >= 0.01 or any(v >= 0.01 for v in susp):
             # sous 10 % : rien à réparer
             say(None, L("Contact, dégâts légers.", "Contact, light damage.") + getattr(self, "_where", ""))
@@ -1691,8 +2078,19 @@ class Weather:
         if not tt or tt < -20 or tt > 80:
             return
         key = (s.track, s.session_code)
+        if getattr(s, "done", False) or getattr(s, "in_garage", False):
+            # 26/12 (Laurent, AC EVO, Brands Hatch) : « la piste se refroidit, 20 degrés, 10 de moins » après le damier,
+            # en revenant au menu (le jeu redonne une température par défaut) : plus rien après l'arrivée ni au garage
+            self._tt_key = None
+            return
         if getattr(self, "_tt_key", None) != key:
             self._tt_key, self._tt_ref, self._tt_t0 = key, None, time.monotonic()
+            return
+        last, self._tt_last = getattr(self, "_tt_last", None), tt
+        if last is not None and abs(tt - last) >= 3:
+            # 27/12 (Laurent, AC EVO, Brands Hatch Indy) : « la piste se refroidit, 25 degrés, 5 de moins » en quittant
+            # la course avant la fin : la vraie piste change peu à peu, un saut d'un coup vient du menu du jeu
+            self._tt_ref, self._tt_ref_t = tt, time.monotonic()
             return
         if self._tt_ref is None:
             if time.monotonic() - self._tt_t0 > 60:  # la valeur se stabilise au début de la séance
@@ -1928,6 +2326,51 @@ class Caution:
                 f"You'll need {litres} litres to finish, get ready to pit.",
             )
         return ""
+
+
+class LastLap:
+    """« Dernier tour ! » en franchissant la ligne pour le dernier tour (27/12, joueur : « il n'annonce pas le dernier
+    tour »). Course aux tours : il reste 1 tour. Course au temps : le chrono est à zéro et pas encore de damier pour toi."""
+
+    def __init__(self) -> None:
+        self.key = None
+        self.laps = None
+
+    def update(self, s, say) -> None:
+        if s.session != "course" or not s.on_track or s.done or s.in_pits:
+            self.laps = s.laps_done if s.on_track else None
+            return
+        self._debris(s, say)
+        prev, self.laps = self.laps, s.laps_done
+        if (
+            getattr(s, "game", "") == "iracing"
+            and getattr(s, "white_flag", False)
+            and prev is not None
+            and self.key != (s.track, s.session_code)
+        ):
+            self.key = (s.track, s.session_code)
+            say(None, L("Dernier tour !", "Last lap!"), urgent=True)
+            return
+        if prev is None or s.laps_done != prev + 1:
+            return  # on n'annonce qu'au passage de la ligne
+        last = (s.max_laps and s.laps_done == s.max_laps - 1) or (
+            not s.max_laps and s.time_left is not None and s.time_left <= 0 and s.laps_done >= 1
+        )
+        if getattr(s, "game", "") == "iracing":
+            last = bool(getattr(s, "white_flag", False))  # iRacing le dit lui-même : drapeau blanc
+        key = (s.track, s.session_code, s.laps_done)
+        if last and self.key != key[:2] and getattr(s, "game", "") != "iracing":
+            self.key = key[:2]
+            say(None, L("Dernier tour !", "Last lap!"), urgent=True)
+
+    def _debris(self, s, say) -> None:
+        """iRacing : drapeau « débris » (27/12, joueur : « il n'annonce pas les débris sur la route »).
+        LMU ne donne pas cette information."""
+        d = bool(getattr(s, "debris", False))
+        if d and not getattr(self, "_deb", False) and time.monotonic() - getattr(self, "_deb_t", -1e9) > 60:
+            self._deb_t = time.monotonic()
+            say(None, L("Attention, débris sur la piste !", "Careful, debris on track!"), urgent=True)
+        self._deb = d
 
 
 class PaceCar:

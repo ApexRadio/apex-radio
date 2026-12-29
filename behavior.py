@@ -168,6 +168,14 @@ KIND_EN = {
     "surbraquage": "overdriving",
 }
 PHASE_EN = {"entrée": "entry", "milieu": "mid-corner", "sortie": "exit"}
+
+
+def phase_words() -> list[str]:
+    """24/12 (Yoshitaka, appli en italien : « entrée », « sortie » restaient en français) : une valeur glissée dans une
+    phrase n'est traduite que si elle est dans les traductions. Ces L() les y mettent (tools/textes.py)."""
+    return [L("entrée", "entry"), L("milieu", "mid-corner"), L("sortie", "exit")]
+
+
 WHEEL_EN = ["front left", "front right", "rear left", "rear right"]
 
 
@@ -197,6 +205,10 @@ def _tip(k: str, w: str) -> str:
 VEHICLE = ""  # voiture en cours (pour les réglages que le pilote dit déjà au bout)
 LAST_PARAM = None  # dernier réglage conseillé à la radio (« je suis déjà au mini » s'y rapporte)
 CAN_TYRE = None  # branché par app.py : atelier.can_tyre(kind, roue) -> le réglage n'est-il pas déjà au bout ?
+# 28/12 (un joueur) : « avec un setup fixe, l'ingé propose quand même des modifications ». Coché dans l'atelier setup :
+# plus aucun conseil de garage (réglages, carrossage, pressions), seulement le pilotage et les aides en course
+FIXED = False
+AT_LIMIT = None  # branché par app.py : AT_LIMIT(voiture, réglage) -> vrai si le setup chargé est déjà au bout (AC EVO, 26/12)
 
 # conseil garage -> (réglage, bout qui l'empêche)
 _GARAGE_PARAM = [
@@ -221,6 +233,12 @@ def _drop_blocked(text: str) -> str:
         hit = next(((pname, sides) for sub, pname, sides in _GARAGE_PARAM if sub in part), None)
         if hit and dl.blocked(VEHICLE, hit[0]) in hit[1]:
             continue
+        if hit and AT_LIMIT is not None:
+            try:
+                if AT_LIMIT(VEHICLE, hit[0]):
+                    continue  # AC EVO : barre arrière déjà au minimum dans le setup chargé, 26/12
+            except Exception:
+                pass
         if hit:
             LAST_PARAM = hit[0]
         keep.append(part)
@@ -289,6 +307,8 @@ def feel_phase(t: str) -> str | None:
 
 
 def _garage(k: str, w) -> str:
+    if FIXED:
+        return ""
     fr = GARAGE_TIPS.get((k, w)) or GARAGE_TIPS.get((k, None)) or ""
     if not fr:
         return ""
@@ -632,17 +652,16 @@ class Behavior:
                     if AC1_MODE and k in ("tc", "abs"):  # AC1 : valeur en unités du jeu, pas en crans -> on ne la lit pas
                         self.say(None, L(f"{CTRL_NAME[k]} modifié, je réévalue.", f"{CTRL_NAME_EN[k]} changed, re-evaluating."))
                     else:
+                        # 24/12 (Yoshitaka, appli en italien : « Contrôle de traction passé: 6.0, rivaluto ») : la phrase
+                        # « {0} {1} {2}, je réévalue. » était trop vague, et la valeur arrivait déjà traduite au milieu
+                        # du français. Une phrase par cas, toute en français : le nom du réglage est traduit à part.
+                        name, name_en = CTRL_NAME[k], CTRL_NAME_EN[k]
                         if k == "bias":
-                            val = dec(L(f"à {(1 - v) * 100:.1f} % à l'avant", f"{(1 - v) * 100:.1f} % front"))
+                            pct = dec(f"{(1 - v) * 100:.1f}")
+                            msg = L(f"{name} passée à {pct} % à l'avant, je réévalue.", f"{name_en} now {pct} % front, re-evaluating.")
                         else:
-                            val = L(f"sur {v}", f"{v}")
-                        self.say(
-                            None,
-                            L(
-                                f"{CTRL_NAME[k]} {'passée' if k in ('bias', 'map') else 'passé'} {val}, je réévalue.",
-                                f"{CTRL_NAME_EN[k]} now {val}, re-evaluating.",
-                            ),
-                        )
+                            msg = L(f"{name} passé sur {v}, je réévalue.", f"{name_en} now {v}, re-evaluating.")
+                        self.say(None, msg)
 
     def _reset_linked(self, k: str) -> None:
         links = LINKED.get(k, set())
@@ -775,6 +794,8 @@ class Behavior:
                         ),
                     )
                 else:
+                    if FIXED:
+                        continue  # setup fixe : rien à changer au garage
                     if self.repeats[(k, corners[0], w)] > 1:
                         continue  # problème de garage : dit une seule fois en piste
                     if time.monotonic() - self.garage_said < {"discret": 45, "normal": 20, "motivant": 10}[lvl] * 60:
@@ -867,7 +888,7 @@ class Behavior:
         # pneus : seulement si le constat change, ou un rappel tous les 10 tours
         key = tuple(self.tyre_tips[:2])
         said, when = self.tyre_said
-        if self.say and key and said is None and self.laps_seen - self.last_say >= 1:
+        if self.say and key and said is None and self.laps_seen - self.last_say >= 1 and not FIXED:
             self.tyre_said = (key, self.laps_seen)
             global LAST_PARAM
             k0, i0 = findings[0] if findings else (None, 0)
@@ -984,6 +1005,8 @@ class Behavior:
 
     def end_of_session(self) -> str | None:
         """Résumé des changements à faire au garage, dit une fois la session terminée."""
+        if FIXED:
+            return None  # setup fixe : pas de changements de garage à proposer
         with self.lock:
             notes = list(self.garage_notes.values())
             for i in self.issues:

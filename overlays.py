@@ -457,6 +457,14 @@ def map_cars(snap) -> list[dict]:
     ]
 
 
+def driving(snap) -> bool:
+    """Vraiment en piste : dans la voiture et pas arrêté au garage (25/12, Laurent : « c'est chiant de les avoir
+    quand t'es dans le menu »). Au garage de LMU, on est dans les menus de la séance (setup, stratégie, départ)."""
+    if not getattr(snap, "on_track", False):
+        return False
+    return not (getattr(snap, "in_garage", False) and float(getattr(snap, "speed", 0) or 0) < 2)
+
+
 def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, plan: dict | None = None, ref=None) -> dict:
     """Ce qu'affichent les petites pages des overlays (/api/ov)."""
     now = time.time() if now is None else now
@@ -752,7 +760,6 @@ class Overlays:
         while True:
             try:
                 snap, radio = self._state()
-                on_track = bool(getattr(snap, "on_track", False))
                 tuto = bool(self.tuto and self.tuto())
                 if tuto and "tuto" not in self.wins:
                     with self._lock:
@@ -768,7 +775,7 @@ class Overlays:
                         want = tuto and (self.moving or not self.hidden)  # au garage aussi
                     elif self.moving:
                         want = bool(self.cfg.get(name))
-                    elif self.cfg["track_only"] and not on_track:
+                    elif self.cfg["track_only"] and not driving(snap):
                         want = False
                     elif name == "radio" and want:
                         want = last_radio(radio, time.time(), self.cfg["hold"]) is not None

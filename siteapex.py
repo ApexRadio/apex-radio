@@ -10,6 +10,7 @@ Site Apex Radio : classement des chronos et partage de setups (https://apex-radi
 - Setups : le fichier de l'atelier, seulement quand le joueur clique sur le bouton.
 - Trophées : seulement si le joueur coche « Envoyer mes trophées » : le niveau de chaque trophée et 4 chiffres (heures,
   victoires, relais, première séance), pour son compte, le classement et ses rôles Discord liés. Décoché : retirés du site.
+- Défi de la semaine : voir defi.py (même case que les chronos pour envoyer ses tours).
 - Tout passe par des fils à part : jamais d'attente pendant la course, et rien n'est dit à la radio.
 """
 
@@ -109,7 +110,24 @@ def ui() -> dict:
         "error": _state["error"],
         "sent": _state["sent"],
         "url": SITE,
+        "defi": _defi_ui(),
+        "soutiens": _state.get("soutiens") or [],
     }
+
+
+def _max() -> int:
+    import trophees
+
+    return trophees.MAX
+
+
+def _defi_ui():
+    try:
+        import defi
+
+        return defi.ui()
+    except Exception:
+        return None
 
 
 # ------------------------------------------------------------------ réseau
@@ -315,7 +333,7 @@ def send_trophies() -> str:
                 }
             _save(cur)
     if code == 200:
-        print(f"  Site Apex : trophées envoyés ({res.get('total')} / 54, rôles Discord : {res.get('discord')}).")
+        print(f"  Site Apex : trophées envoyés ({res.get('total')} / {_max()}, rôles Discord : {res.get('discord')}).")
         return "ok"
     return "refuse"
 
@@ -470,9 +488,26 @@ def _run(first_delay: float) -> None:
             _check()
             sync()
             send_trophies()
+            _defi()
+            _soutiens()
         except Exception as e:
             _state["error"] = e.__class__.__name__
         _wake.wait(1800)  # sinon toutes les 30 minutes (réseau revenu)
+
+
+def _soutiens() -> None:
+    """Mur des soutiens (25/12) : les noms affichés sur le site, montrés aussi dans ⚙️ Réglages → Soutenir Apex Radio."""
+    code, res = _call("GET", "/api/soutiens")
+    if code == 200 and isinstance(res.get("soutiens"), list):
+        _state["soutiens"] = [str(x.get("nom") or "")[:40] for x in res["soutiens"] if isinstance(x, dict) and x.get("nom")][:200]
+
+
+def _defi() -> None:
+    """Défi de la semaine (defi.py) : relire le défi, envoyer le meilleur tour de la semaine (case des records cochée)."""
+    import defi
+
+    tok = str(_load().get("jeton") or "")
+    defi.tick(tok if JETON_RX.match(tok) else "", bool(CFG.get("site_tours")))
 
 
 def start(first_delay: float = 30) -> None:
@@ -495,10 +530,14 @@ def share_setup(path: Path, track: str, car: str, title: str = "", note: str = "
         return {"ok": False, "why": "no-file"}
     if len(raw) > 64 * 1024:
         return {"ok": False, "why": "too-big"}
-    try:
-        text = raw.decode("utf-8")
-    except UnicodeDecodeError:
-        text = raw.decode("cp1252", errors="replace")
+    binary = p.suffix.lower() == ".carsetup"  # AC EVO : fichier binaire, envoyé en base64
+    if binary:
+        text = ""
+    else:
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
     jeu, circuit = _game(track)
     titre = re.sub(r"\s+", " ", str(title or "")).strip()[:60]
     if len(titre) < 2:
@@ -511,8 +550,13 @@ def share_setup(path: Path, track: str, car: str, title: str = "", note: str = "
         "titre": titre,
         "note": re.sub(r"\s+", " ", str(note or "")).strip()[:300] or None,
         "nom_fichier": p.name,
-        "contenu": text,
     }
+    if binary:
+        import base64
+
+        body["contenu_b64"] = base64.b64encode(raw).decode("ascii")
+    else:
+        body["contenu"] = text
     code, res = _call("POST", "/api/setups", body, tok, timeout=20)
     if code == 200 and res.get("ok"):
         try:

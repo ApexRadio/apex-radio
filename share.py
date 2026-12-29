@@ -118,10 +118,18 @@ def open_discord(kind: str = "", game: str = "lmu") -> bool:
             return False
 
 
-def setup_file(ws, track: str) -> tuple[Path | None, str]:
-    """Le fichier setup à partager (le fichier APEX de ce circuit, sinon le setup choisi) et le message qui va avec."""
+def setup_file(ws, track: str, acevo=None) -> tuple[Path | None, str]:
+    """Le fichier setup à partager (le fichier APEX de ce circuit, sinon le setup choisi) et le message qui va avec.
+    Sur un circuit d'AC EVO, `acevo` (acevo_setup.Workshop) donne le fichier .carsetup."""
     from i18n import L
 
+    if track and track.endswith("(AC EVO)"):
+        f = acevo.share_file() if acevo else None
+        if not f:
+            return None, ""
+        car = getattr(acevo, "car", "") or ""
+        shown = track.replace(" (AC EVO)", "")
+        return f, f"🔧 {L('Setup', 'Setup')} · {shown} (AC EVO)" + (f" · {car}" if car else "") + f"\n📄 {f.name}\n· Apex Radio"
     st = ws.state(track) if ws and track else {}
     folder = st.get("folder")
     name = st.get("apex_file") or st.get("current")

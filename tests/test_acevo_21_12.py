@@ -41,3 +41,21 @@ def test_combien_de_toi_compris_comme_les_tours():
     s.connected, s.on_track, s.session = True, True, "course"
     s.max_laps, s.laps_done = 4, 1
     assert "3 tours" in questions.answer("Combien de toi ?", s, Plan())
+
+
+def test_journal_des_zones_de_pneus_une_ligne_par_tour(capsys):
+    """24/12 : une ligne par tour avec la moyenne des 3 zones de chaque pneu (pour savoir dans quel sens les lire)."""
+    import acevo
+
+    src = acevo.ACEvoSource()
+    imo = [(90.0, 85.0, 80.0)] * 4
+    lcr = [(80.0, 85.0, 90.0)] * 4
+    for _ in range(150):
+        src._tyre_log(3, 40.0, False, imo, lcr)
+    src._tyre_log(3, 5.0, False, [(0.0, 0.0, 0.0)] * 4, [(0.0, 0.0, 0.0)] * 4)  # à l'arrêt : ne compte pas
+    src._tyre_log(3, 40.0, True, [(0.0, 0.0, 0.0)] * 4, [(0.0, 0.0, 0.0)] * 4)  # aux stands : ne compte pas
+    assert capsys.readouterr().out == ""
+    src._tyre_log(4, 40.0, False, imo, lcr)  # nouveau tour : la ligne du tour 3 part dans le journal
+    out = capsys.readouterr().out
+    assert out.count("AC EVO pneus, tour 3") == 1
+    assert "I/M/O AVG 90/85/80 AVD 90/85/80" in out and "G/C/D AVG 80/85/90" in out

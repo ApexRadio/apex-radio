@@ -60,4 +60,5 @@ def test_spotter_avec_l_info_du_jeu():
 
 def test_ordres_de_stand_hors_windows():
     assert iracing.pit_command(iracing.PIT_FUEL, 10) is False
-    assert iracing.set_pit(None, None) == []
+    # 28/12 : sans ordre du pilote, les pneus sont gardés (iRacing les cochait tout seul)
+    assert len(iracing.set_pit(None, None)) == 1

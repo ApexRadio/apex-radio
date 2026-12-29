@@ -2,32 +2,40 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.8
+## 🆕 1.5.9
 🇫🇷
-- **Tuto en 5 minutes** 🎓 : Apex te le propose au lancement. L'ingé te montre tout ce qu'il sait faire, au garage puis en course. Tu peux le refaire quand tu veux : ⚙️ Réglages → Aide.
-- **Nouvelles voix françaises : Estelle et Paul**, plus naturelles, à la place de Jessica et Pierre (retirées : leur licence n'était pas claire). Si tu avais Jessica ou Pierre, Apex passe tout seul à Estelle ou Paul (un téléchargement d'environ 170 Mo, une seule fois). Le spotter parle avec la même voix que l'ingé.
-- **Site Apex Radio** 🌐 : classement des chronos et partage de setups, avec ton compte Discord : https://apex-radio.lolotuner.workers.dev. Dans ⚙️ Réglages → Site Apex Radio, relie ton compte, coche « Envoyer mes records perso au classement » si tu veux y apparaître, et partage un setup depuis l'atelier en un clic. C'est facultatif.
-- **Au garage**, l'ingé répond aussi à « quelle météo » (avec les prévisions de la course sur LMU) et, après la course, à « qu'est-ce que tu changerais au setup ».
-- **Moins de chutes d'images/s quand tu parles**, et un seul mode de reconnaissance vocale, le rapide.
-- **Plantage corrigé** quand on appuyait sur le bouton radio pendant que l'ingé parlait. Et si Apex se ferme tout seul, un bandeau te propose de copier le journal pour Discord (#bugs).
-- **Effet radio coupé par défaut** : les voix sont plus naturelles sans. Tu l'aimes ? Recoche-le dans ⚙️ Réglages.
-- **Overlays** : le delta se compare au meilleur tour de la séance (ou à ton record, au choix), et un raccourci volant cache ou montre tous les overlays.
-- **Corrections** : « tout est chaud » seulement quand c'est vrai, plus de faux virages sur certaines cartes, « reparle » n'est plus compris « répare-le ».
-
-💬 **Un petit mot** : joyeux Noël à tous 🎄 Merci pour vos retours : c'est grâce à vous qu'Apex avance aussi vite.
+- **Spotter et drapeaux sans retard** ⚡ : « à gauche », drapeau jaune, drapeau bleu partent tout de suite, et « C'est libre ! » arrive plus tôt.
+- **Voitures plus lentes devant** 🚗 : annoncées plus souvent, avec un court « Attention, GT3 plus lente devant » quand tu arrives dessus.
+- **Plus léger pour le jeu** 🖥️ : moins de chutes d'images/s quand l'ingé parle ; « température des pneus », « meilleur chrono » et « quelle heure est-il ? » compris en un instant ; plus de question bloquée quand le jeu charge le processeur.
+- **Essais et qualif** 🏎️ : spotter, trafic, voitures plus rapides derrière et voitures arrêtées devant, comme en course.
+- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé, chacune avec sa fiche et son portrait. En italien, une voix d'homme : Nicola.
+- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité.
+- **Stratégie des rivaux** 🧠 : « quand s'arrête la voiture devant ? », « où je ressors si je rentre maintenant ? ».
+- **Essence à la voix, en total** ⛽ : « 60 litres dans le réservoir », « retire 10 litres ».
+- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus.
+- **Mémoire des pilotes** 👥 : « note ce pilote dangereux » (ou « propre »), l'ingé te prévient quand tu le recroises.
+- **Trophées et défi de la semaine** 🏆 : 21 trophées, des rôles Discord automatiques, et chaque lundi un circuit et une catégorie de LMU avec classement sur le site.
+- **Atelier setup** 🔧 : maintenant sur AC EVO, plus complet sur LMU, case « Setup fixe », et « enregistre le setup » à la voix.
+- **iRacing** 🏁 : contacts et dégâts, incidents, drapeaux blanc, débris et meatball, iRating, positions en direct.
+- **Clips OBS** 🎬, **statut Discord** 🎮, **bip au point de freinage** 🔔 et **mode daltonien** 🎨 : à activer dans ⚙️ Réglages. Overlays cachés quand tu es au garage.
+- **Et aussi** : beaucoup de corrections (places, stands, essence, AC EVO, traductions, merci Yoshitaka).
 
 🇬🇧
-- **5-minute tutorial** 🎓: Apex offers it at launch. The engineer shows you everything he can do, in the garage then in a race. Do it again anytime: ⚙️ Settings → Help.
-- **New French voices: Estelle and Paul**, more natural, replacing Jessica and Pierre (removed: unclear licence). If you had Jessica or Pierre, Apex switches to Estelle or Paul by itself (one-time download, about 170 MB). The spotter uses the engineer's voice.
-- **Apex Radio website** 🌐: lap time leaderboard and setup sharing, with your Discord account: https://apex-radio.lolotuner.workers.dev. In ⚙️ Settings → Apex Radio website, link your account, tick « Send my personal bests to the leaderboard » to appear there, and share a setup from the workshop in one click. Optional.
-- **In the garage**, the engineer also answers "what's the weather" (with the race forecast on LMU) and, after the race, "what would you change on the setup".
-- **Fewer FPS drops when you talk**, and a single speech recognition mode, the fast one.
-- **Crash fixed** when pressing the radio button while the engineer was talking. If Apex ever closes by itself, a banner offers to copy the log for Discord (#bugs).
-- **Radio effect off by default**: voices sound more natural without it. Like it? Tick it again in ⚙️ Settings.
-- **Overlays**: the delta compares with the session best (or your record, your choice), and a wheel shortcut hides or shows all overlays.
-- **Fixes**: "everything's warm" only when it's true, no more false corners on some maps.
-
-💬 **A quick word**: Merry Christmas everyone 🎄 Thanks for your feedback: it's thanks to you that Apex moves so fast.
+- **Spotter and flags without delay** ⚡: "left", yellow flag, blue flag go out right away, and "Clear" comes sooner.
+- **Slower cars ahead** 🚗: called more often, with a short "Careful, slower GT3 ahead" when you're about to catch it.
+- **Lighter on the game** 🖥️: fewer FPS drops when the engineer talks; "tyre temperatures", "best lap" and "what time is it?" understood instantly; no more stuck question when the game loads the CPU.
+- **Practice and quali** 🏎️: spotter, traffic, faster cars behind and stopped cars ahead, like in the race.
+- **Voice pack** 🎙️: 15 more French engineer voices, each with its card and portrait. In Italian, a male voice: Nicola.
+- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how he talks, never how much.
+- **Rivals' strategy** 🧠: "when will the car ahead pit?", "where do I rejoin if I pit now?".
+- **Fuel by voice, as a total** ⛽: "60 litres in the tank", "take out 10 litres".
+- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most.
+- **Driver memory** 👥: "mark this driver as dangerous" (or "clean"), the engineer warns you when you meet him again.
+- **Trophies and weekly challenge** 🏆: 21 trophies, automatic Discord roles, and every Monday an LMU track and class with standings on the website.
+- **Setup workshop** 🔧: now on AC EVO, more complete on LMU, "Fixed setup" box, and "save the setup" by voice.
+- **iRacing** 🏁: contacts and damage, incidents, white, debris and meatball flags, iRating, live positions.
+- **OBS clips** 🎬, **Discord status** 🎮, **braking point beep** 🔔 and **colour-blind mode** 🎨: turn them on in ⚙️ Settings. Overlays hidden while you're in the garage.
+- **Also**: lots of fixes (places, pit stops, fuel, AC EVO, translations, thanks Yoshitaka).
 
 ## 1.4.5
 🇫🇷

@@ -4,7 +4,7 @@ import i18n
 from suspension import SuspLog
 
 
-def _m(lap, i, defl, vacc=0.0, curb=0, load=(4000.0,) * 4, ride=(0.03, 0.05)):
+def _m(lap, i, defl, vacc=0.0, curb=0, load=(4000.0,) * 4, ride=(0.015, 0.02)):  # garde au sol comme l'Oreca de Laurent
     return {
         "lap": lap,
         "f": i / 400,

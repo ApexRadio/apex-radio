@@ -32,6 +32,7 @@ COMPARE_EVERY = 5  # annonce de comparaison tous les 5 tours
 MAX_SECTOR_GAP = 2.5  # au-delà, la comparaison n'a pas de sens (arrêt au stand, incident, trafic)
 NOTABLE = 0.25  # écart de secteur (s) jugé important
 RECORD_HOOKS: list = []  # appelés après l'enregistrement d'un nouveau record perso (envoi au site, siteapex.kick)
+LAP_HOOKS: list = []  # appelés avec (snap, tour, secteurs) après chaque tour valide sur le sec (défi de la semaine)
 
 
 def fmt_lap(t: float | None) -> str:
@@ -39,6 +40,25 @@ def fmt_lap(t: float | None) -> str:
         return "–"
     m, r = divmod(t, 60)
     return f"{int(m)}:{r:06.3f}"
+
+
+def _pb_mood() -> str:
+    """Hors course, un mot selon la personnalité de l'ingé après un record perso (rien pour l'ingé pro)."""
+    from phrases import persona
+
+    m = persona(
+        "pb",
+        [],
+        chaleureux=[
+            ("Bravo, c'est magnifique !", "Well done, that's beautiful!"),
+            ("Superbe, tu progresses !", "Superb, you're improving!"),
+        ],
+        taquin=[
+            ("Le chrono n'en revient pas.", "The stopwatch can't believe it."),
+            ("On va devoir racheter un chrono.", "We'll need a new stopwatch."),
+        ],
+    )
+    return " " + m if m else ""
 
 
 def _say_lap(t: float) -> str:
@@ -79,6 +99,13 @@ def _dixiemes(x: float) -> str:
     if d >= 10:
         return dec(tr(f"{abs(x):.1f} seconde{'s' if abs(x) >= 2 else ''}", f"{abs(x):.1f} seconds"))
     return tr(f"{d} dixième{'s' if d > 1 else ''}", f"{d} tenth{'s' if d > 1 else ''}")
+
+
+def close_to_best(lap: float, best: float) -> bool:
+    """29/12 (journal d'un joueur : « 7 minute 1,64, à 338,5 secondes du record ») : en essais et en qualif, on ne
+    compare au record qu'un tour qui en est proche. Un tour avec un passage au garage, une sortie ou un tête-à-queue,
+    un vrai ingé n'en parle pas."""
+    return best <= lap <= best + max(5.0, 0.06 * best)
 
 
 class LapTimes:
@@ -242,8 +269,9 @@ class LapTimes:
         self._tl = tl
         if not s.lap_invalid or self._invalid or s.in_pits or getattr(self, "_told", False):
             return
-        if getattr(s, "session", "") == "course" and 0 < (getattr(s, "game_phase", 0) or 0) < 5:
-            return  # avant le feu vert (grille, tour de formation) : AC EVO marque le tour invalide, 21/12
+        phase = getattr(s, "game_phase", 0) or 0
+        if getattr(s, "session", "") == "course" and (0 < phase < 5 or (phase != 5 and not getattr(s, "laps_done", 0))):
+            return  # avant le feu vert (grille, tour de formation) : AC EVO marque le tour invalide, 21/12 et 26/12
 
         now = time.monotonic()
         if now - getattr(self, "_lap_t0", 0.0) < 2.0:  # début de tour : l'info du tour d'avant traîne parfois
@@ -385,6 +413,12 @@ class LapTimes:
             self.records[self.key(s)] = new
             rec = new
             if old:
+                try:  # journal des événements (montage vidéo, clips OBS)
+                    import evenements
+
+                    evenements.noter("record", temps=round(lap, 3))
+                except Exception:
+                    pass
                 say(
                     None,
                     (
@@ -395,28 +429,34 @@ class LapTimes:
                             f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
                             f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
                         )
+                        + _pb_mood()
                     )
                     + (self._sector_bits(vs_old) if s.session != "course" and talk else ""),
                     elapsed=et,
                 )
             elif self._lap_count > 1 and talk:
-                say(
-                    None,
-                    tr(
-                        f"Premier chrono de référence sur piste mouillée : {_say_lap(lap)}."
-                        if self._wet_lap
-                        else f"Premier chrono de référence avec cette voiture sur ce circuit : {_say_lap(lap)}.",
-                        f"First wet-track reference lap: {_say_lap(lap)}."
-                        if self._wet_lap
-                        else f"First reference lap with this car on this track: {_say_lap(lap)}.",
-                    ),
-                    elapsed=et,
-                )
+                # 24/12 (Yoshitaka, appli en italien) : avec la condition à l'intérieur de tr(), ces deux phrases
+                # n'étaient jamais arrivées dans les traductions (restaient en français) : un tr() chacune.
+                t = _say_lap(lap)
+                if self._wet_lap:
+                    msg = tr(f"Premier chrono de référence sur piste mouillée : {t}.", f"First wet-track reference lap: {t}.")
+                else:
+                    msg = tr(
+                        f"Premier chrono de référence avec cette voiture sur ce circuit : {t}.",
+                        f"First reference lap with this car on this track: {t}.",
+                    )
+                say(None, msg, elapsed=et)
         if valid and sec and rec and not self._mixed:
             best = rec.get("best_sectors") or sec
             rec["best_sectors"] = [min(a, b) for a, b in zip(best, sec)]
         if valid:
             self._save()
+        if valid and not self._mixed and not self._wet_lap:
+            for hook in LAP_HOOKS:
+                try:
+                    hook(s, lap, sec)
+                except Exception:
+                    pass
         if new_record:
             for hook in RECORD_HOOKS:
                 try:
@@ -442,7 +482,7 @@ class LapTimes:
             say(None, tr("Tour invalidé, attention aux limites de piste.", "Lap invalidated, watch the track limits."), elapsed=et)
         elif not talk or self._mixed:
             pass  # pas d'annonce voulue dans cette séance, ou tour mixte sec / mouillé (comparer n'aurait pas de sens)
-        elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and lap >= rec0["lap"] and vs_old:
+        elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and close_to_best(lap, rec0["lap"]) and vs_old:
             # qualif / essais : où tu as gagné et perdu par rapport à ton record
             say(
                 None,

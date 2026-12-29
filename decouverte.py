@@ -83,10 +83,14 @@ INTENTS = {
     27: r"\brepete|\bredis\b|say again|repeat",
     28: r"va.{0,12}pleuvoir|prevision|forecast|going to rain",
     29: r"chang\w* (au|sur le|dans le) (setup|reglage)|conseil.{0,10}(setup|reglage)|setup advice|change (on|in) the setup",
-    30: r"(deux|2|quatre|4) (pneus? )?(avant|arriere)|garde (les )?pneus|pneus? (pluie|mouille)|change.{0,20}pneu",
+    # 27/12 (journal d'un joueur anglophone) : « Change the wet tire » ne cochait pas l'étape
+    30: r"(deux|2|quatre|4) (pneus? )?(avant|arriere)|garde (les )?pneus|pneus? (pluie|mouille)|change.{0,20}pneu"
+    r"|(two|2|four|4) fronts?|keep (the )?(tyres|tires)|wets?\b.{0,8}(tyres?|tires?)|change.{0,20}(tyre|tire)",
     31: r"repar|carrosserie|pas d'?essence|sans (ravitaill|essence)|no fuel|repair",
     33: r"^\W*(bon |non |euh |ok )?(annul\w*|a nul|laisse tomber|on oublie|oublie|cancel|forget it|never ?mind|scrap that)\b",
-    14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)",
+    14: r"prepare.*(arret|stand|plein)|quand.*rentre|a quel tour.*(arret|stand)|when (do|should) i (pit|box)|prepare the (pit|stop)"
+    # 27/12 : « Set the pit menu », « pit stop », « Set a pit stop » ne cochaient pas l'étape
+    r"|\bset (the |a |my )?pit|pit (stop|menu|main)|menu (des )?stands?|regle.{0,12}(arret|stands?)",
 }
 
 

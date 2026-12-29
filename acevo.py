@@ -469,6 +469,16 @@ def _txt(v) -> str:
 PSI_TO_KPA = 6.894757
 
 
+def _tyre_line(acc: dict) -> str:
+    """« AC EVO pneus, tour 3 : I/M/O AVG 0/0/0 … | G/C/D AVG 80/84/88 … » (moyennes du tour, en °C)."""
+    n = max(1, acc["n"])
+
+    def zones(rows):
+        return " ".join(f"{w} " + "/".join(f"{v / n:.0f}" for v in r) for w, r in zip("AVG AVD ARG ARD".split(), rows))
+
+    return f"  AC EVO pneus, tour {acc['lap']} : I/M/O {zones(acc['imo'])} | G/C/D {zones(acc['lcr'])}"
+
+
 class _Page:
     """Une zone de mémoire partagée Windows, ouverte en lecture seule."""
 
@@ -586,12 +596,17 @@ class ACEvoSource:
         self._t0 = time.monotonic()
         self._sess_key = None
         self._raw_seen = None
+        self._run = 0  # courses relancées dans la même séance (« Recommencer ») : chacune est une nouvelle course
+        self._laps_seen = 0
+        self._phase_seen = None
+        self._finished = False  # tu as passé le damier de cette course
         self._roam_said = False
         self._prev = {}  # dernière position de chaque voiture (vitesse)
         self._stops = 0
         self._was_box = False
         self._last_spd = {}
         self._prog = {}  # course : progression cumulée de chaque voiture (tours + fraction), pour le classement
+        self._tyre_acc = None  # moyennes du tour des 3 zones de chaque pneu (journal, voir _tyre_log)
 
     def _open(self) -> bool:
         return sys.platform == "win32" and all(p.open() for p in self.pages.values())
@@ -631,6 +646,23 @@ class ACEvoSource:
                 return i
         return None
 
+    def _roam_trace(self, g) -> None:
+        """Free roam : la position de la voiture dans le journal toutes les 15 s (28/12 : on regarde si un GPS à la voix
+        est faisable, idée d'un joueur). Rien d'autre n'est fait dans ce mode."""
+        now = time.monotonic()
+        if now - getattr(self, "_roam_t", -1e9) < 15:
+            return
+        self._roam_t = now
+        try:
+            pi = self._player_index(g)
+            if pi is None:
+                print("  AC EVO free roam : pas de voiture du joueur trouvée")
+                return
+            x, y, z = g.carCoords[pi]
+            print(f"  AC EVO free roam : position x={x:.1f} y={y:.1f} z={z:.1f}, voitures {int(g.activeCars)}, état {int(g.status)}")
+        except Exception as e:
+            print(f"  AC EVO free roam : position illisible ({e!r})")
+
     def spot_sample(self) -> dict | None:
         if not self._open():
             return None
@@ -650,6 +682,23 @@ class ACEvoSource:
         cars = [{"id": i, "x": o[0], "z": o[1]} for i, o in zip(ids, others)]
         return {"me": (mx, mz), "others": others, "t": time.monotonic() - self._t0, "cars": cars}
 
+    def _tyre_log(self, lap: int, speed: float, pits: bool, imo: list, lcr: list) -> None:
+        """Une ligne par tour dans le journal : la moyenne des 3 zones de chaque pneu, telles que le jeu les donne
+        (physique : intérieur / milieu / extérieur ; graphique : gauche / centre / droite). Sert à savoir dans quel sens
+        les lire avant d'en tirer des conseils de carrossage et de pression (24/12)."""
+        acc = self._tyre_acc
+        if acc is None or acc["lap"] != lap:
+            if acc and acc["n"] >= 100:
+                print(_tyre_line(acc))
+            acc = self._tyre_acc = {"lap": lap, "n": 0, "imo": [[0.0] * 3 for _ in range(4)], "lcr": [[0.0] * 3 for _ in range(4)]}
+        if pits or speed < 15:
+            return
+        acc["n"] += 1
+        for k in range(4):
+            for j in range(3):
+                acc["imo"][k][j] += imo[k][j]
+                acc["lcr"][k][j] += lcr[k][j]
+
     def fast_sample(self) -> dict | None:
         """Dynamique de ta voiture (~50 fois/s) pour l'analyse du pilotage : blocages, patinage, sous/survirage.
         Mêmes clés et mêmes unités que LMU (voir telemetry.dynamics_sample)."""
@@ -660,6 +709,13 @@ class ACEvoSource:
             return None
         p = self.pages["physics"].read(Physics)
         core = [float(x) for x in p.tyreCoreTemperature]
+        self._tyre_log(
+            int(g.totalLapCount),
+            float(p.speedKmh) / 3.6,
+            bool(g.inPitLane),
+            [(float(a), float(b), float(c)) for a, b, c in zip(p.tyreTempI, p.tyreTempM, p.tyreTempO)],
+            [(float(t.tempLeft), float(t.tempCenter), float(t.tempRight)) for t in (g.tyreLF, g.tyreRF, g.tyreLR, g.tyreRR)],
+        )
         bias = float(p.brakeBias)  # part à l'avant (0,62) ; LMU donne la part à l'arrière
         return {
             "lap": int(g.totalLapCount),
@@ -709,6 +765,7 @@ class ACEvoSource:
                 self._roam_said = True
                 print("  AC EVO : free roam (balade), Apex se met en pause")
             s.freeroam = True
+            self._roam_trace(g)
             return s
         self._roam_said = False
         s.on_track = True
@@ -724,17 +781,24 @@ class ACEvoSource:
         s.session, s.session_code = _session(sname, st.session)
         phase_name = _txt(g.session.phaseName)
         s.game_phase = _phase(phase_name)
+        if phase_name != self._phase_seen:
+            self._phase_seen = phase_name  # nom exact de la phase dans le journal (grille, départ, fin…)
+            print(f"  AC EVO : phase « {phase_name} »")
 
         key = (track, sname, st.sessionId, st.eventId)
         if key != self._sess_key:
             self._sess_key = key
+            self._laps_seen = 0
+            self._finished = False
             self._t0 = time.monotonic()
             self._stops = 0
             self._prev.clear()
             self._prog.clear()
             self._opt_said = False
-            if self.line.track != track:
-                self.line.reset(track)
+            # 27/12 (Laurent, Brands Hatch Indy puis GP) : comparé au nom sans la configuration, le tracé appris sur
+            # Indy servait encore sur le GP : les autres voitures étaient mal placées et la carte était fausse
+            if self.line.track != s.track:
+                self.line.reset(s.track)
                 self.pit_cells = set()
         s.elapsed = time.monotonic() - self._t0
 
@@ -751,6 +815,18 @@ class ACEvoSource:
             s.max_laps = int(g.session.totalLap)
 
         s.laps_done = max(0, int(g.totalLapCount))
+        if s.session == "course" and s.laps_done < self._laps_seen:
+            # 26/12 : deux courses de suite à Brands Hatch, la 2e sans briefing ni départ (même séance pour le jeu)
+            self._run += 1
+            self._finished = False
+            self._t0 = time.monotonic()
+            self._stops = 0
+            self._prev.clear()
+            self._prog.clear()
+            s.elapsed = 0.0
+            print(f"  AC EVO : course relancée (n° {self._run + 1} dans cette séance)")
+        self._laps_seen = s.laps_done
+        s.session_code += 100 * self._run  # clé de course nouvelle : départ, briefing, pneus froids refont leur travail
         s.lap_frac = min(1.0, max(0.0, float(g.npos)))
         s.last_lap = g.lastLapMs / 1000 if 0 < g.lastLapMs < 3_600_000 else None
         s.best_lap = g.bestLapMs / 1000 if 0 < g.bestLapMs < 3_600_000 else None
@@ -763,6 +839,11 @@ class ACEvoSource:
         s.lap_invalid = not bool(g.validLap)
         s.driver = (_txt(g.driverName) + " " + _txt(g.driverSurname)).strip()
         s.finish_status = 1 if s.game_phase == 8 or (g.flag == 8 and s.session == "course") else 0
+        if s.session == "course":
+            # 26/12 : après le damier, le drapeau d'AC EVO repasse à 0 (puis 8, puis 0) et Apex croyait la course
+            # repartie (« les pneus ont du mal à monter en température » au tour de décélération) : fini, c'est fini
+            self._finished = self._finished or bool(s.finish_status)
+            s.finish_status = 1 if self._finished else 0
 
         s.fuel = float(g.fuelL)
         s.fuel_capacity = float(g.maxFuel)

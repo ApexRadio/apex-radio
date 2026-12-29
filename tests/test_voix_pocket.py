@@ -137,7 +137,7 @@ def test_spotter_avec_la_voix_de_l_inge(tmp_path, monkeypatch):
     monkeypatch.setattr(voice, "voice_lang", lambda: "fr")
     used = []
     v._render_piper = lambda text, piper=None, speaker=None: used.append("piper") or b"s"
-    v._render_pocket = lambda text: used.append("pocket") or b"p"
+    v._render_pocket = lambda text, rate=1.0: used.append("pocket") or b"p"
     v._pocket = object()
     assert v._wav("À gauche !", True) == b"p"
     assert v._wav("Box, box !", False) == b"p"
@@ -157,7 +157,7 @@ def test_phrases_completes_bien_envoyees_a_pocket(monkeypatch):
     sent = []
 
     class FakePocket:
-        def synth(self, text):
+        def synth(self, text, rate=1.0, pause=0.2):
             import numpy as np
 
             sent.append(text)

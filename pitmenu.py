@@ -527,7 +527,7 @@ class PitCrew:
             f"against {fr(now, 1)} now." + (" I'll set it at the next stop." if auto else ""),
         )
 
-    def prepare(self, s, p, asked: bool = False, mark_done: bool = True) -> None:
+    def prepare(self, s, p, asked: bool = False, mark_done: bool = True, only: str | None = None) -> None:
         if self.busy or s is None or getattr(s, "game", "lmu") not in ("lmu", "iracing"):
             return
         if not orders_open(s):
@@ -569,6 +569,18 @@ class PitCrew:
             elif litres:
                 fuel_total = litres
                 energy_total = min(1.0, litres * s.energy / s.fuel) if s.energy and s.fuel and s.fuel > 0.5 else None
+        repair = (
+            ("all" if getattr(p, "repair_all", False) else "body")
+            if getattr(p, "repair", False)
+            else False
+            if getattr(p, "no_repair", False)
+            else None
+        )
+        if only == "tyres":
+            # 27/12 (joueur) : « quand je lui dis de ne pas remplacer les pneus, il rajoute de l'essence ».
+            # Un ordre sur les pneus ne touche qu'aux pneus ; l'essence sera réglée à l'approche de l'arrêt, comme d'habitude
+            fuel_total = energy_total = None
+            repair = None
         self.busy = True
         if getattr(s, "game", "lmu") == "iracing" and not self.demo:
             add = None if fuel_total is None else max(0.0, fuel_total - (s.fuel or 0.0))
@@ -582,11 +594,7 @@ class PitCrew:
                 s.energy,
                 tyres,
                 s.compound,
-                ("all" if getattr(p, "repair_all", False) else "body")
-                if getattr(p, "repair", False)
-                else False
-                if getattr(p, "no_repair", False)
-                else None,
+                repair,
             ),
             daemon=True,
         ).start()

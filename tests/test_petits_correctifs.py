@@ -50,9 +50,10 @@ def test_track_temp_jump_when_leaving_is_silent():
     said = []
     s = SimpleNamespace(track="Brands Hatch", session_code=1, track_temp=30.0)
     w._tt_key, w._tt_ref, w._tt_ref_t = (s.track, s.session_code), 30.0, time.monotonic() - 1000
-    s.track_temp = 25.0
-    w._track_temp(s, lambda k, t, **kw: said.append(t))
-    assert len(said) == 1  # vrai refroidissement, lent
+    for t in (29.0, 28.0, 27.0, 26.0, 25.0):  # vrai refroidissement, lent
+        s.track_temp = t
+        w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert len(said) == 1
     for t in (19.0, 14.0, 9.0, 3.0):  # chute rapide en quittant la course
         s.track_temp = t
         w._track_temp(s, lambda k, t, **kw: said.append(t))
@@ -92,3 +93,31 @@ def test_plus_de_pneus_neufs_disponibles():
     new, changes = pitmenu.plan_menu(menu, None, (0, 1, 2, 3), "Medium", None)
     assert any("plus de pneus neufs" in c for c in changes)
     assert all(it["currentSetting"] == 0 for it in new)
+
+
+def test_track_temp_silencieuse_apres_le_damier():
+    """26/12 (AC EVO, Brands Hatch) : « la piste se refroidit, 20 degrés » en revenant au menu après l'arrivée."""
+    from types import SimpleNamespace
+
+    w = alerts.Weather()
+    said = []
+    s = SimpleNamespace(track="Brands Hatch", session_code=1, track_temp=20.0, done=True, in_garage=False)
+    w._tt_key, w._tt_ref, w._tt_ref_t = (s.track, s.session_code), 30.0, time.monotonic() - 1000
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert not said
+    s.done = False  # même retour en piste ensuite : nouvelle référence, pas d'annonce
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert not said
+
+
+def test_track_temp_saut_en_quittant_avant_la_fin():
+    """27/12 (AC EVO, Brands Hatch Indy) : « la piste se refroidit, 25 degrés, 5 de moins » en quittant la course."""
+    from types import SimpleNamespace
+
+    w, said = alerts.Weather(), []
+    s = SimpleNamespace(track="Brands Hatch", session_code=1, track_temp=30.0)
+    w._tt_key, w._tt_ref, w._tt_ref_t = (s.track, s.session_code), 30.0, time.monotonic() - 1000
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    s.track_temp = 25.0  # d'un coup : le menu du jeu
+    w._track_temp(s, lambda k, t, **kw: said.append(t))
+    assert said == []

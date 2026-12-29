@@ -35,9 +35,9 @@ def test_libre_quand_plus_personne():
     sp = alerts.Spotter(v)
     sp._set(False, True, 0.0)
     sp._set(False, False, 3.0)
-    sp._set(False, False, 3.5)
+    sp._set(False, False, 3.2)
     assert v.dit == ["À droite !"]
-    sp._set(False, False, 4.1)
+    sp._set(False, False, 3.5)  # 29/12 (Laurent) : « libre » plus tôt, 0,4 s après (avant : 1 s)
     assert v.dit == ["À droite !", "C'est libre !"]
 
 

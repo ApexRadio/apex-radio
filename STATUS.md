@@ -2,6 +2,177 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 25/12/2026 (soir) — 1.5.9-test publiée (branche `nouveautes` poussée)
+- Notes validées par Laurent (« go », 20:35), ligne AC EVO réduite au partage sur Discord (le partage .carsetup sur le site
+  n'est pas sur `main`). Workflow Installateur Windows OK : pré-version v1.5.9-test (installateur 139,6 Mo + plugin Stream Deck),
+  annonce postée toute seule dans #versions-test (nouveau webhook mis par Laurent dans `DISCORD_WEBHOOK_EARLY`).
+- Discord : rôle Testeur (jaune), salon privé #versions-test (Testeur, Pit Wall, Écurie), invitation dans #annonces-news
+  avec la réaction 🧪 (carl-bot, droit « Gérer les rôles » donné avec l'accord de Laurent). Pas de #accès-anticipé sur le serveur.
+- Journal d'un joueur (Monza 90 min) : « pas de réparation » pris pour « ratio », et retour à 2 arrêts non annoncé (95800e2).
+- À faire : retours des testeurs, essai de Laurent en jeu, puis version publique (main) ; annonce du défi à ce moment-là ;
+  supprimer la pré-version v1.5.9-test une fois la publique sortie (proposé à Laurent).
+
+## 25/12/2026 (après-midi) — défi de la semaine, daltonien, overlays (branche `nouveautes`, pas poussée)
+- Overlay carte : recharge le tracé quand le circuit change (6cf24d2). Overlays cachés quand la voiture est arrêtée dans son
+  box (`overlays.driving`, `mInGarageStall` de LMU, f676562) : **pas vu dans le vrai jeu**.
+- Statut Discord : `APP_ID` = 1585550828431999038 (application « Apex Radio » de Laurent, la même que le site). Logo de
+  l'application à mettre par Laurent (fichier « Logo Apex Radio 1024.png » dans ses Téléchargements). **Pas essayé avec Discord.**
+- Clips OBS : le 1er clip était refusé juste après le démarrage du PC (`last_save = -GAP`).
+- Mode daltonien rouge-vert (89147ae) : case ⚙️ Langue et apparence, config `daltonien` ; pages (`html.dalto`) et overlays (`K()`).
+- **Défi de la semaine** (4c69dd5, choix de Laurent : tirage auto, meilleur tour, annonce + trophée + rôle) :
+  - site : tables `defis` / `defi_tours`, tirage chaque lundi 0 h UTC parmi les circuits + catégories LMU qui ont des chronos
+    (pas les 4 derniers circuits), page `/defi`, cron `5 0 * * 1` (podium, annonce, rôle). **Demande un push sur `main`.**
+  - réglages Cloudflare à faire par Laurent : `DISCORD_WEBHOOK_DEFI` (secret, webhook de #annonces-news), `DISCORD_GUILD_ID`,
+    `DISCORD_ROLE_CHAMPION` (rôle « Champion de la semaine », sous le rôle du bot) et le droit « Gérer les rôles » au bot.
+    Sans eux : rien n'est posté, pas de rôle (le reste marche).
+  - Apex : `defi.py` (tours valides sur le sec via `laptimes.LAP_HOOKS`, envoyés avec la case des records), carte à l'accueil,
+    trophée `defi` (21 trophées, 57 niveaux ; **Légende passe de 54 à 57**).
+- Tout est dans le paquet tuto40 (installé chez Laurent le 25/12, md5 ok).
+- Site poussé sur `main` avec l'accord de Laurent : défi (192f07a, seulement la partie site + l'entrée « defi » de trophees.py ;
+  le partage .carsetup d'AC EVO n'est PAS parti) et mur des soutiens (4107959). `DISCORD_WEBHOOK_DEFI` mis par Laurent
+  (Runtime, Production). Premier défi tiré : Daytona Road Course · LMP2_ELMS (pas encore annoncé : on attend la 1.5.9).
+- Soutenir Apex (ed4b04e, c9a8422) : carte à l'accueil après 10 h et 3 courses (Plus tard 30 j, « Je soutiens déjà » 3 mois,
+  pas de vérification : choix de Laurent), mur des soutiens (noms ajoutés à la main sur l'accueil du site, modérateurs).
+  Objectif Ko-fi « Signature officielle d'Apex Radio » 80 € posté par Laurent (certificat Certum Open Source, nom réel visible,
+  version carte = signature à la main à chaque version, version cloud à chiffrer).
+- Patreon : on garde l'accès anticipé actuel (pré-version GitHub annoncée dans #accès-anticipé), présenté comme un soutien.
+- À faire : rôle « Champion de la semaine » (bot : Gérer les rôles, DISCORD_GUILD_ID, DISCORD_ROLE_CHAMPION), textes des
+  notes 1.5.9 à faire valider, puis 1.5.9-test. `nouveautes` et `main` ont chacun les commits du site : vérifier à la fusion.
+
+## 25/12/2026 — voix retirées
+- Laurent : Marius, Javert et Stuart « horribles » : retirées du pack (b75e818, 15 voix). Installé (tuto39) ; leurs
+  fichiers rangés dans `_a_supprimer` (Programs et Local). Une voix retirée encore choisie : retour à la voix par défaut.
+
+## 24/12/2026 (nuit) — mémoire des pilotes et démo (branche `nouveautes`, pas poussée)
+- Livrée Oreca v11 vue sur 2 photos de Laurent (15h15) : APEX//RADIO en grand sur le ponton et nez en dégradé, comme
+  demandé. Pas de réponse à « je la finis pour la partager ? » : laissée telle quelle sur son PC.
+- Laurent a choisi « Mémoire des pilotes, Démo avec les nouveautés ».
+- **Mémoire des pilotes** (a964195) : `pilotes.py`. « note ce pilote dangereux / propre » vise celui qui vient de te
+  toucher (contact < 45 s), sinon la voiture la plus proche (< 3 s), ou « devant / derrière / P5 ». Rappel en course
+  quand on le recroise (2 s dangereux, 1,2 s propre, 2 fois max par course), aussi dans « c'est qui devant ? » et au
+  briefing. `Documents\Apex Radio\pilotes.json`, ⚙️ Réglages → Pilotes notés (`/api/pilotes`), ⚠ / ✓ sur le Pitwall.
+  4 questions dans les 5 langues ; en portugais « esquece » seul veut dire « annule » : `pilote_oublie` est un ordre
+  pour passer avant. AC EVO ne donne pas les noms : Apex le dit.
+- **Démo** (0dae954) : `telemetry.DemoSource` refait avec un vrai plateau (`DEMO_FIELD`, 16 voitures inventées) : les
+  autres s'arrêtent vraiment, classement d'après les tours, ton arrêt coûte du temps, un virage qui coûte. Weber
+  (propre) et Keller (dangereux) déjà notés et temps au stand connu, en mémoire seulement. Vérifié en démo :
+  « Weber juste devant : tu l'as noté propre… », « Attention, Keller juste devant… », « où je ressors » (34 s),
+  « où je perds du temps » (virage 2), le badge sur le Pitwall.
+
+## 24/12/2026 (soir) — nouveautés (branche `nouveautes`, sur `voix-intonation`, pas poussée)
+- Laurent : « il faut que tu code tous ce que tu peut coder dans l'application ». Tour du tableau d'idées et des
+  fiches : la plupart était déjà fait (glisser des relais, suspension / vibreurs, Vmax, carte plein écran, durées
+  essais / qualif, ratio essence, overlays, port du Stream Deck). Reste codé ici, tout testé (tests/) :
+- **Écran d'attente** (commit 5f32978) : les 8 jeux listés (`#wgames`, test sur `app.GAME_NAMES`), « Lance ton jeu » en
+  étape 4 des premiers pas. La photo en fond d'écran a été retirée à sa demande (« laisse tomber »).
+- **Personnalités d'ingé** (46b3bb8) : choix de Laurent « Taquin, Chaleureux » ; `phrases.TONES` = sobre, radio (Pro),
+  chaleureux (ex-« detente », alias gardé), taquin ; `phrases.persona()` pour places, départ, moral, damier, discussion,
+  record perso hors course. Même quantité de messages, seulement le ton.
+- **Image des trophées** (62eaf92) : bouton « Image à partager » sur la page Trophées (canvas 1200×630 -> PNG dans
+  Documents\Apex Radio, copié + Explorateur, `/api/share/trophees`).
+- **Stratégie des rivaux** (86173de, idée de Frank) : question « quand s'arrête la voiture devant / derrière / P5 ? »,
+  « la stratégie des rivaux », « undercut » (`questions.rival_stops`, `tactics.RivalStops` suivi par id de voiture pour
+  les changements de pilote). LMU et rF2 seulement (les autres jeux ne donnent pas le nombre d'arrêts : Apex le dit).
+  Rien de spontané à la radio. Tournures ajoutées dans les 5 langues (`arret_devant`, `arret_derriere`, `strategie_rivaux`).
+- Patreon : « remerciements » retiré de l'offre (décision de Laurent, rien à coder).
+- **Installé chez Laurent le 24/12 au soir** (tuto35 : 17 fichiers, sauvegarde `_sauvegarde_avant_tuto35`, md5 ok).
+  Pas encore essayé en jeu.
+- **Tour des autres applis** (Crew Chief, PITWALL ONE, Simulator Controller, trophi.ai, Track Titan, Delta, GO Fast,
+  RaceLab, TinyPedal, SimHub) : doc https://claude.ai/artifact/W5RCe93b7vztws74a1yWPw (et `claude/etude-autres-applis.md`
+  dans le projet). Nouveau concurrent payant : PITWALL ONE (03/12/2026, LMU + F1 25, anglais seulement, 24,99 $).
+  Laurent a choisi : « où je ressors », « 3 virages qui coûtent », statut Discord, clips OBS. Pas choisis : son du jeu
+  baissé quand l'ingé parle, bip au point de freinage.
+- **Où je ressors** (4e2d42e) : `tactics.PitLoss` (temps perdu au stand appris sur les arrêts vus, `stands.json`),
+  `questions.rejoin` ; au conditionnel (« si je rentre… ») jamais d'ordre au stand. LMU, rF2, AMS2, RaceRoom.
+- **Virages qui coûtent** (04f8e15, ca42aa5) : `reflap` chronomètre chaque virage (tours propres et calmes), débrief
+  « Où tu perds du temps », « où je perds du temps ? », briefing suivant (`virages.json`).
+- **Statut Discord** (eb0dfea) : `discordrpc.py`, coupé par défaut, section des réglages **cachée tant que `APP_ID` est
+  vide** : Laurent doit créer l'application Discord « Apex Radio » (portail développeur, icône = logo) et donner son
+  numéro. Sans numéro avant la sortie : retirer la ligne du CHANGELOG.
+- **Clips OBS** (2cfd915) : `obsclips.py` (WebSocket + OBS v5 sans bibliothèque), moments via `evenements.ECOUTEURS`,
+  commande « garde ce moment ». Testé seulement avec un faux OBS : **à essayer chez Laurent** (mot de passe dans
+  ⚙️ Réglages → Clips OBS).
+- **Installé chez Laurent le 24/12 vers 19h30** (tuto36 : 17 fichiers dont 2 nouveaux, sauvegarde
+  `_sauvegarde_avant_tuto36`, md5 ok). Apex et LMU étaient ouverts (Laurent absent) : **relancer Apex** pour tout avoir.
+- **Bip au point de freinage** (f1b32e0) : choisi ensuite par Laurent. `reflap._brake_cue`, essais seulement, coupé par
+  défaut (⚙️ Réglages). Installé (tuto37, 9 fichiers, md5 ok).
+- **Notes de la 1.5.9 réécrites** (2a8efa6, `installer/release-notes.md`) : **à faire valider par Laurent** avant toute
+  publication. La ligne « Statut Discord » suppose le numéro d'application ; le pack de voix suppose le workflow du pack.
+- Tableau d'idées mis à jour (fait / en test 1.5.9 / nouvelles idées des autres applis).
+- Prix Patreon confirmés par Laurent : **6 € et 12 €** (sa page affichait 5,50 € et 9 € : à corriger sur Patreon).
+
+## 24/12/2026 — pack de voix et intonation (branche `voix-intonation`, sur `reglages-plus`, pas poussée)
+- Laurent : « travaille sur les autres voix ou les intonations ». **Pack de 18 voix** : les autres voix libres du
+  catalogue Pocket TTS (même modèle français, ~3 Mo chacune), rangées à part dans le menu (« Pack de voix (léger accent
+  anglais) »), taille à télécharger juste (`voice._size_mb`). Licences vérifiées sur le README de kyutai/tts-voices :
+  VCTK et alba-mackenna CC BY 4.0, voice-zero et voice-donations CC0 ; Cosette (Expresso) et Jean (EARS) écartées (NC).
+  Crédits dans THIRD_PARTY_LICENSES. Fichiers à joindre à `voix-pocket-1` par le workflow `voix-pocket-pack.yml`
+  (**lancé le 28/12 avec l'accord de Laurent**, depuis la branche `voix-pack` : les 15 voix sont sur `voix-pocket-1`, George vérifié ; branche `voix-pack` à supprimer par Laurent).
+- **Intonation** : 0,2 s de pause entre deux phrases (`pocket.PAUSE`), « ! » gardés pour Pocket (`voice.EXCLAIM`,
+  `spoken(exclaim=True)` ; avant, « Victoire ! » devenait « Victoire . »), spotter et alertes urgentes de 5 mots au plus
+  8 % plus vite pour toutes les voix (`voice.FAST`, `voice.debit`, `pocket.tempo` = WSOLA sans changer la hauteur ;
+  Piper par `length_scale`, Kokoro par `speed`). Les réponses aux questions (urgentes mais longues) gardent leur débit.
+- **Mesures** (whisper medium, 12 phrases types, moteur de l'appli) : nouvelle intonation Estelle 84 -> 87 % de mots
+  compris, Paul 65 -> 76 %. Pack (réglages d'avant) : Stuart 93, Javert / Charles / Michael 87, Éponine 87, Caro 84,
+  Peter 83, Anna 82, Bill 79, Jane 78, Alba / Fantine / George 77, Vera 76, Eve 73, Azelma 68, Marius 67, Mary 62.
+  **Paul est la voix d'homme la moins bien comprise** : proposer Stuart, Javert, Charles ou Michael. Phrases dures pour
+  toutes les voix : « Pneus froids et freins froids » sans « Attention » (dans l'appli, smooth_fr la réécrit déjà),
+  « Victoire ! » en début de phrase, « six tours » compris « si tôt ». Banc d'essai : /home/claude/voix/pack (bench.py).
+- Page d'écoute : https://claude.ai/artifact/ThM4KGQhNj4Kcif37mcgTR (avant / après + 18 voix avec leur score).
+- **Installé chez Laurent le 24/12 vers 15h** (tuto31 : voice.py, pocket.py, ui/index.html, THIRD_PARTY_LICENSES,
+  traductions ; 18 .npz copiés dans models/pocket-fr/voix ; sauvegarde `_sauvegarde_avant_tuto31`). Pas encore entendu en jeu.
+- **Traductions (retour de Yoshitaka, #general-en, appli en italien)** : réglage changé en piste (phrase « {0} {1} {2} »
+  trop vague + valeur déjà traduite au milieu du français -> une phrase par cas), entrée / milieu / sortie de virage
+  (`behavior.phase_words`), premier chrono de référence (condition dans tr() : jamais extrait), « Toi : » dans le débrief
+  (`debrief.radio_line`). Réponse validée par Laurent postée sous son message le 24/12. **Installé chez Laurent (tuto32).**
+- Idée d'un membre relayée par Laurent : fiches d'ingé avec portrait au choix de la voix. Prompts ChatGPT donnés à Laurent
+  (portraits illustrés, style néon Apex, 24 personnages en 4 planches de 6) ; il envoie les planches, on les découpe.
+- **Fiches des ingés faites** (commit 4749934) : 18 portraits découpés des planches ChatGPT de Laurent (planche 3 : version 1,
+  sauf Caro prise dans la version 2), `ui/portraits/<id>.webp` 256 px ; fiches cliquables sous « Voix de l'ingénieur ».
+  Installé chez Laurent (tuto33). **Planche 1 reçue le 24/12** (Estelle, Paul, Siwis, Alba, Anna, Azelma) : les 24 portraits
+  prévus sont là, toutes les voix FR en ont un (test). Installé (tuto34). Sans portrait (initiale) : Northern, les voix
+  DE/ES/IT/PT/NL et les 2 Kokoro, soit 12 voix (2 planches de plus si Laurent veut).
+
+## 24/12/2026 — atelier setup plus complet (branche `reglages-plus`, sur `version-1.5.9`)
+- Laurent : « je veux qu'elle soit au top ». Relevé des réglages : GT3 25 réglables sur 28 utilisés (restent pneus,
+  carte moteur, angle de braquage : pas de l'équilibre) ; LMP2 26 sur 32 (manquaient le 3e élément) ; Hypercar 26 sur
+  42 à 45 (3e élément complet, migration de freinage, cartes hybrides, différentiel avant).
+- La hauteur de caisse n'était jamais proposée (`ride_up` sans source). Maintenant (`suspension.py`) : fond qui
+  touche sur 2 des 3 derniers tours, par essieu, à haute vitesse (`ride_up_fast` : 3e ressort puis 3e butée plus
+  fermes, sinon cet essieu un cran plus haut) ou à basse vitesse (`ride_up` : un cran plus haut, sinon 3e butée) ;
+  fond à plus de 25 mm aux deux essieux sur 3 tours (`ride_down` : à essayer, un cran plus bas partout).
+- Assiette des virages rapides (LMU et AC EVO) : sous-virage = arrière plus haut après l'aileron, survirage = avant
+  plus haut. Jamais depuis un élément « Détaché » (`_step`).
+- Pas encore : migration de freinage et différentiel avant des Hypercars (sens à vérifier dans LMU), cartes hybrides
+  et carte moteur (stratégie, pas setup), conseils pneus sur AC EVO (sens des 3 zones à vérifier sur le journal).
+
+## 24/12/2026 — version 1.5.9 préparée (branche `version-1.5.9`, pas encore publiée)
+- Contenu = branche `trophees` (trophées, case « Envoyer mes trophées », site + rôles Discord liés, setups AC EVO)
+  + numéro, CHANGELOG, notes de version FR/EN (= annonce Discord automatique). Textes à faire valider par Laurent.
+- Avant de publier : essai AC EVO de Laurent (créer le fichier APEX, le charger au garage, vérifier les valeurs),
+  puis son go pour pousser sur `main` (déploie aussi le site : partage des .carsetup). Ensuite : workflow Installateur
+  Windows, paquet Microsoft Store (Laurent), mise à jour OverTake.gg (texte à valider).
+
+## 24/12/2026 — setups AC EVO (branche `trophees`, pas encore dans une version)
+- `acevo_setup.py` : lit les setups d'AC EVO (`Parties sauvegardées\ACE\Car Setups\<voiture>\<circuit>\*.carsetup`,
+  protobuf). 19 réglages relevés avec les captures du garage de Laurent (BMW M4 GT3 Evo, Brands Hatch, setup
+  « test pour apex radio », copié dans `tests/data/`) : pressions, carrossage, pincement, ressorts, butées, amortisseurs
+  lents, barres antiroulis, freinage, précharge, direction, TC1, ABS, hauteurs, aileron, carburant.
+- Atelier setup sur AC EVO : choisir le setup chargé dans le jeu, voir ses réglages, réglages proposés d'après l'analyse
+  (mêmes règles que LMU, petits pas), « CRÉER APEX <circuit> Course/Qualif » : une copie où seuls ces nombres changent
+  (4 octets chacun, le reste du fichier à l'identique). Le setup du joueur n'est jamais modifié ; le fichier APEX est
+  mis à jour seulement s'il a été créé par Apex (`acevo_setups.json`, liste « mine »), ancienne version gardée dans
+  `setup_backups\acevo`. Les bornes des réglages ne sont pas dans le fichier : le joueur vérifie au garage.
+- Partage : Discord (forum setups AC EVO, fichier copié pour Ctrl+V) et site (`.carsetup` envoyé en base64, rendu à
+  l'octet près ; le site refuse ce qui ressemble à un programme ou une archive). La partie site demande un push sur `main`.
+- Reste : essai de Laurent en jeu (créer le fichier APEX, le charger au garage, vérifier les valeurs), puis la version.
+- 24/12, avant la version : trophée Atelier = versions APEX de LMU + fichiers APEX d'AC EVO (compteur `atelier`) ;
+  AC1 : températures intérieur / milieu / extérieur remises de gauche à droite comme LMU (`ac1._lcr` ; les conseils de
+  carrossage étaient inversés sur les roues gauches) ; AC EVO : une ligne par tour dans le journal avec la moyenne des
+  3 zones de chaque pneu (physique I/M/O et graphique G/C/D, `acevo._tyre_log`). D'après une doc de la mémoire partagée
+  d'AC EVO, gauche = bord intérieur et droite = bord extérieur : à vérifier sur le journal de Laurent (carrossage
+  négatif = intérieur plus chaud) avant d'en tirer des conseils de carrossage et de pression dans l'atelier AC EVO.
+
 ## 24/12/2026 — trophées (branche `trophees`, pas encore dans une version)
 - `trophees.py` : 20 trophées bronze / argent / or choisis avec Laurent (54 niveaux), calculés avec ce qu'Apex garde
   déjà sur le PC (débriefs, historique des setups, tours / courses partagés, tuto), passé compris. Page `/trophees`
@@ -15,9 +186,12 @@
   (`/api/apex/trophees`), les montre dans « Mon compte » et à côté du pseudo au classement, et les redit à Discord pour les
   rôles liés (`/roles-discord` = adresse de vérification, clés Discord chiffrées, critères : palier, trophées, heures,
   victoires, relais ; bouton des modérateurs pour les envoyer à Discord). Un débrief n'est relu que s'il a changé.
-- Reste : déployer le site (push sur `main`, avec l'accord de Laurent), puis avec lui dans le Developer Portal : adresse de
-  vérification, bot ajouté au serveur, secret `DISCORD_BOT_TOKEN` dans Cloudflare (il le colle lui-même), bouton
-  « Envoyer les critères à Discord », création des rôles sur le serveur. Puis une version d'Apex avec les trophées.
+- Site déployé le 24/12 (push sur `main` avec l'accord de Laurent). Discord réglé le même jour : adresse de vérification
+  et politique de confidentialité dans l'appli, bot privé (lien d'installation « Aucune ») ajouté au serveur,
+  `DISCORD_BOT_TOKEN` collé par Laurent dans Cloudflare, 5 critères envoyés, 7 rôles liés créés
+  (Rookie / Pilote / Pilote confirmé / Pro / Légende = palier 1 à 5, Vainqueur = victoires ≥ 1, Marathonien = heures ≥ 100).
+  Installé chez Laurent (tuto27) : 31 trophées reçus, rôle Pilote confirmé obtenu par les rôles liés.
+- Reste : une version d'Apex avec les trophées et la case (les autres membres en ont besoin pour leurs rôles).
 ## 23/12/2026 — tuto (branche `decouverte`, installé chez Laurent via `essai-laurent`)
 - Tuto en 5 minutes : fenêtre au lancement, carte « Tuto · étape n / N » + overlay par-dessus le jeu, 32 étapes sur LMU
   (30 ailleurs : pas d'ordres de stand). Chaque consigne est une étape : on ne passe que si c'est fait/dit

@@ -101,6 +101,13 @@ def _dixiemes(x: float) -> str:
     return tr(f"{d} dixième{'s' if d > 1 else ''}", f"{d} tenth{'s' if d > 1 else ''}")
 
 
+def close_to_best(lap: float, best: float) -> bool:
+    """29/12 (journal d'un joueur : « 7 minute 1,64, à 338,5 secondes du record ») : en essais et en qualif, on ne
+    compare au record qu'un tour qui en est proche. Un tour avec un passage au garage, une sortie ou un tête-à-queue,
+    un vrai ingé n'en parle pas."""
+    return best <= lap <= best + max(5.0, 0.06 * best)
+
+
 class LapTimes:
     def __init__(self) -> None:
         try:
@@ -475,7 +482,7 @@ class LapTimes:
             say(None, tr("Tour invalidé, attention aux limites de piste.", "Lap invalidated, watch the track limits."), elapsed=et)
         elif not talk or self._mixed:
             pass  # pas d'annonce voulue dans cette séance, ou tour mixte sec / mouillé (comparer n'aurait pas de sens)
-        elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and lap >= rec0["lap"] and vs_old:
+        elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and close_to_best(lap, rec0["lap"]) and vs_old:
             # qualif / essais : où tu as gagné et perdu par rapport à ton record
             say(
                 None,

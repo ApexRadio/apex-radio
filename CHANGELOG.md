@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Questions comprises plus vite quand le jeu charge le processeur** : si la compréhension traîne, Apex lui redonne la priorité normale après 4 secondes (un joueur attendait jusqu'à 2 minutes).
+- 🇬🇧 **Questions understood faster when the game loads the CPU**: if understanding drags on, Apex gives it normal priority back after 4 seconds (a player waited up to 2 minutes).
+- 🇫🇷 **Essais et qualif** : plus de comparaison au record pour un tour hors norme (« 7 minutes, à 338 secondes du record » après un passage au garage ou une sortie).
+- 🇬🇧 **Practice and qualifying**: no more comparison to your best for an odd lap ("7 minutes, 338 seconds off your best" after a garage visit or an off).
 - 🇫🇷 **Moins de pertes de FPS** : « température des pneus » et « mon meilleur tour / chrono » sont comprises par la reconnaissance rapide (en un instant), plus par la grande, qui prend plusieurs cœurs du processeur.
 - 🇬🇧 **Fewer FPS drops**: "tyre temperatures" and "my best lap" are understood by the quick recogniser (instantly), no longer by the big one, which takes several CPU cores.
 - 🇫🇷 **Spotter et drapeaux sans retard** : les annonces prêtes à l'avance (« à gauche », drapeau jaune, drapeau bleu) partent tout de suite, au lieu d'attendre que la voix finisse de préparer une autre phrase. Le silence au début de ces annonces (environ un quart de seconde) est retiré.

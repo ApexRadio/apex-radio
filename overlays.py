@@ -647,6 +647,9 @@ class Overlays:
             x=x,
             y=y,
             frameless=True,
+            # 29/12 : avec l'ombre (défaut de pywebview), Windows étend son cadre sombre aux coins arrondis dans toute
+            # la fenêtre : c'était le carré sombre autour de la carte (capture de Laurent)
+            shadow=False,
             on_top=True,
             focus=False,
             easy_drag=True,

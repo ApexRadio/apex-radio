@@ -2,6 +2,18 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 29/12/2026 — 1.5.9 publique
+- **1.5.9 sortie à 16h50** (main b5328db + notes) : release v1.5.9 (installateur + plugin Stream Deck), annonce #annonces-news,
+  OverTake mis à jour (fichier de liens ApexRadio-1.5.9-overtake.zip). Paquet Store ApexRadio-Store-1.5.9 (run 52556448778) : à
+  envoyer par Laurent. Site gardé tel quel (site/ = main au moment de la fusion).
+- Testeurs de la version test : même numéro 1.5.9, pas de bandeau ; message pour #versions-test préparé (installer à la main).
+- **Overlays : fond remis comme en 1.5.8** (noir semi-transparent, alpha 0.85). Essais du 28-29/12 abandonnés : couleur clé
+  #010203 puis #000000, vue web transparente, shadow=False, découpe SetWindowRgn de la carte : le carré sombre restait sur les
+  captures de Laurent. À reprendre après (piste : WebView2 composition, ou fenêtre native). Un joueur de la version test :
+  overlays qui ne bougent plus, « tout cacher / tout montrer » sans effet : journal demandé, cause inconnue.
+- `v160` (1.6.0) : réglages à la voix (bug L masquée corrigé), réglages simplifiés, aileron au stand, chrono « plus lent que ton
+  record », récupérer ses records (site : branche `restaurer-records` à fusionner sur main AVANT la 1.6.0, avec l'accord de Laurent).
+
 ## 26/12/2026 — branche `v160` (prochaine version, partie de `nouveautes`)
 - Record du site à la radio (`siterecord.py`, crochet `laptimes.LAP_HOOKS` : une phrase rendue est dite) : meilleur temps du
   classement lu en fond, annonce hors course seulement, pas pour son propre record.

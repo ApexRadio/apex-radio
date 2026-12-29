@@ -210,6 +210,42 @@ function mapAnim() {   // carte : 60 images/s entre deux positions du jeu
   requestAnimationFrame(mapAnim);
 }
 if (new URLSearchParams(location.search).get("b") === "carte") requestAnimationFrame(mapAnim);
+// 29/12 (captures de Laurent) : la couleur transparente de Windows ne marche pas avec la vue web, le carré sombre
+// restait. On découpe la fenêtre de la carte à la forme du circuit : une bande autour du tracé (voitures comprises).
+// En « mode déplacer », la fenêtre entière revient, pour pouvoir la prendre à la souris.
+let shapeKey = "";
+function mapShape(P) {
+  const api = window.pywebview && window.pywebview.api;
+  if (!api || !api.shape || !mapPts) return;
+  const r = $("msvg").getBoundingClientRect();
+  const key = `${moving}|${mapLine.length}|${mapBox && mapBox.k}|${r.width}|${innerWidth}`;
+  if (key === shapeKey) return;
+  shapeKey = key;
+  if (moving) { api.shape(null, innerWidth); return; }
+  const sx = r.width / 300, C = 5, R = 12 * sx, cells = new Map();
+  const pts = mapPts.map(p => P(p[0], p[1]).map(Number));
+  pts.forEach((a, i) => {
+    const b = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3));
+    for (let k = 0; k < n; k++) {
+      const x = r.left + (a[0] + (b[0] - a[0]) * k / n) * sx, y = r.top + (a[1] + (b[1] - a[1]) * k / n) * sx;
+      for (let cy = Math.floor((y - R) / C); cy <= Math.floor((y + R) / C); cy++) {
+        const row = cells.get(cy) || new Set(); cells.set(cy, row);
+        for (let cx = Math.floor((x - R) / C); cx <= Math.floor((x + R) / C); cx++) row.add(cx);
+      }
+    }
+  });
+  const rects = [];
+  for (const [cy, row] of cells) {
+    const xs = [...row].sort((u, v) => u - v);
+    let s0 = xs[0], prev = xs[0];
+    for (const cx of xs.slice(1).concat([null])) {
+      if (cx !== null && cx === prev + 1) { prev = cx; continue; }
+      rects.push([s0 * C, cy * C, (prev - s0 + 1) * C, C]);
+      if (cx !== null) { s0 = cx; prev = cx; }
+    }
+  }
+  api.shape(rects, innerWidth);
+}
 // « mode déplacer » : molette ou boutons − / + pour agrandir / réduire ce bloc
 const zoom = step => { if (moving && window.pywebview && window.pywebview.api) window.pywebview.api.zoom(step).then(tick); };
 addEventListener("wheel", e => { if (moving) { e.preventDefault(); zoom(e.deltaY < 0 ? 1 : -1); } }, { passive: false });
@@ -387,6 +423,7 @@ async function tick() {
         // voitures : le jeu ne donne leur position que 5 fois/s ; on les fait glisser entre deux positions
         mapFrom = mapCur; mapTo = (d.cars || []).filter(c => !c.pits).map(c => ({ me: c.me, col: clsCol(c.cls), xy: P(c.x, c.z).map(Number) }));
         mapAcc = ACC[d.accent] || "#22d3ee"; mapT0 = performance.now();
+        mapShape(P);
       } else {
         $("msvg").innerHTML = `<text x="150" y="150" fill="#8a8a8a" font-size="14" text-anchor="middle">${en ? "Map: drive one lap" : "Carte : fais un tour"}</text>`;
       }

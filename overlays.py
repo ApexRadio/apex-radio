@@ -530,6 +530,12 @@ class _Api:
         except Exception:
             pass
 
+    def shape(self, rects, page_w=None) -> None:
+        try:
+            self._mgr.shape(self._name, rects, page_w)
+        except Exception as e:
+            print(f"  Overlay {self._name} : découpe impossible ({e!r})")
+
 
 class Overlays:
     def __init__(self, base_url: str, cfg: dict, save, get_state) -> None:
@@ -678,6 +684,32 @@ class Overlays:
             # un rectangle noir à l'écran (Laurent, 10/12)
             rec["hwnd"] = (u.GetAncestor(h, 2) or h) if h else None
         return rec["hwnd"]
+
+    def shape(self, name: str, rects, page_w=None) -> None:
+        """29/12 : la fenêtre ne garde que ces rectangles (en pixels de la page) ; rects vide = fenêtre entière.
+        La couleur clé de Windows ne marche pas avec la vue web : on découpe la fenêtre (SetWindowRgn) à la place."""
+        if sys.platform != "win32":
+            return
+        h = self._hwnd(name)
+        if not h:
+            return
+        import ctypes
+        from ctypes import wintypes
+
+        u, g = ctypes.windll.user32, ctypes.windll.gdi32
+        if not rects:
+            u.SetWindowRgn(h, None, True)
+            return
+        wr = wintypes.RECT()
+        u.GetWindowRect(h, ctypes.byref(wr))
+        k = (wr.right - wr.left) / float(page_w) if page_w else 1.0  # pixels de la page -> pixels de l'écran
+        rgn = g.CreateRectRgn(0, 0, 0, 0)
+        for x, y, w, hh in list(rects)[:20000]:
+            r = g.CreateRectRgn(int(x * k), int(y * k), int((x + w) * k + 0.999), int((y + hh) * k + 0.999))
+            g.CombineRgn(rgn, rgn, r, 2)  # RGN_OR
+            g.DeleteObject(r)
+        if not u.SetWindowRgn(h, rgn, True):  # réussi : Windows garde la région, on ne la libère pas
+            g.DeleteObject(rgn)
 
     def _clear_bg(self, name: str) -> None:
         """29/12 (Laurent, capture) : le carré sombre restait autour de la carte. La vue web peignait son fond

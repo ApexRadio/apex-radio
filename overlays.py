@@ -637,6 +637,7 @@ class Overlays:
             easy_drag=True,
             resizable=False,
             background_color="#000000",
+            transparent=True,  # essai 29/12 : vraie transparence de la vue web (pywebview + WebView2)
             hidden=True,
         )
         self.wins[name] = {"win": win, "hwnd": None, "shown": False, "h": h}

@@ -156,6 +156,10 @@ PHRASES = {
         "monte l'aileron d'un cran",
         "baisse l'aileron d'un cran",
         "remets l'aileron d'origine",
+        # 29/12 (Laurent) : l'heure, sans réveiller la grande reconnaissance
+        "quelle heure est il",
+        "il est quelle heure",
+        "quelle heure",
     ],
     "en": [
         "fuel",
@@ -253,6 +257,7 @@ PHRASES = {
         "hide the map",
         "more wing",
         "less wing",
+        "what time is it",
     ],
 }
 

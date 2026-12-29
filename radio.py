@@ -34,9 +34,13 @@ class GameFirst:
     chutes d'images/s dès qu'il parlait). La priorité normale revient juste après. Windows seulement."""
 
     BELOW_NORMAL, NORMAL = 0x00004000, 0x00000020
+    # 29/12 (journal d'un joueur LMU : 50 s, puis 125 s pour comprendre une phrase) : avec le jeu à fond, la
+    # priorité basse affamait la reconnaissance. Au-delà de quelques secondes, la priorité normale revient.
+    PATIENCE = 4.0
 
     def __enter__(self):
         self.h = self.old = None
+        self._done = threading.Event()
         if sys.platform == "win32":
             try:
                 import ctypes
@@ -45,11 +49,23 @@ class GameFirst:
                 self.h = k.GetCurrentProcess()
                 self.old = k.GetPriorityClass(self.h)
                 k.SetPriorityClass(self.h, self.BELOW_NORMAL)
+                threading.Thread(target=self._watch, daemon=True).start()
             except Exception:
                 self.h = None
         return self
 
+    def _watch(self) -> None:
+        if not self._done.wait(self.PATIENCE) and self.h is not None:
+            try:
+                import ctypes
+
+                ctypes.windll.kernel32.SetPriorityClass(self.h, self.old or self.NORMAL)
+                print("  (reconnaissance lente : priorité normale rendue pour finir la phrase)")
+            except Exception:
+                pass
+
     def __exit__(self, *exc) -> bool:
+        self._done.set()
         if self.h is not None:
             try:
                 import ctypes

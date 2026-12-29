@@ -305,6 +305,9 @@ class RefLap:
                 self.lap_calm = False  # drapeau jaune, neutralisation, premier tour : pas compté dans les virages qui coûtent
             if self.brake_beep and self.beep and s.session not in {"course", "qualif"} and not s.yellow:
                 self._brake_cue(m["f"], m["speed"], L_m)
+            elif self.brake_beep and s.session in {"course", "qualif"} and not getattr(self, "_beep_note", False):
+                self._beep_note = True
+                print(f"  Bip de freinage : seulement en essais (séance actuelle : {s.session})")
             import behavior
 
             if self.ref and self.clean and calm and behavior.COACH:
@@ -624,6 +627,8 @@ class RefLap:
                 if c.get("b") is not None and c.get("s") is not None and L_ref:
                     pts.append(((c["s"] + c["b"] / L_ref) % 1, str(cid)))
             self._bp = (self.ref, sorted(pts))
+            if self.brake_beep:  # 29/12 (un joueur : « je n'entends pas le bip ») : dire dans le journal s'il est prêt
+                print(f"  Bip de freinage : {len(pts)} points de freinage pris sur ton meilleur tour")
         return self._bp[1]
 
     def _brake_cue(self, f: float, speed: float, L_m: float) -> None:

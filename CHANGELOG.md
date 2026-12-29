@@ -1,5 +1,13 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.10
+- 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.
+- 🇬🇧 **Voices and updates that wouldn't download** ("certificate has expired" with the PC clock right): Apex retries with its own certificate list.
+- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
+- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
+- 🇫🇷 « Je perds du arrière » compris comme « je perds l'arrière ».
+- 🇬🇧 "Je perds du arrière" (French) understood as "losing the rear".
+
 ## 1.5.9
 - 🇫🇷 **Spotter** : « C'est libre ! » dit plus tôt.
 - 🇬🇧 **Spotter**: "Clear" called sooner.

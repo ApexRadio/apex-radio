@@ -23,6 +23,8 @@ import threading
 import time
 import urllib.error
 import urllib.request
+
+import net
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -153,7 +155,7 @@ def _call(method: str, path: str, body: dict | None = None, token: str | None = 
         headers["Authorization"] = "Bearer " + token
     req = urllib.request.Request(SITE + path, data=data, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with net.urlopen(req, timeout=timeout) as r:
             return r.status, _json(r.read())
     except urllib.error.HTTPError as e:
         try:

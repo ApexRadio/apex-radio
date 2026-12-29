@@ -2,40 +2,14 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.9
+## 🆕 1.5.10
 🇫🇷
-- **Spotter et drapeaux sans retard** ⚡ : « à gauche », drapeau jaune, drapeau bleu partent tout de suite, et « C'est libre ! » arrive plus tôt.
-- **Voitures plus lentes devant** 🚗 : annoncées plus souvent, avec un court « Attention, GT3 plus lente devant » quand tu arrives dessus.
-- **Plus léger pour le jeu** 🖥️ : moins de chutes d'images/s quand l'ingé parle ; « température des pneus », « meilleur chrono » et « quelle heure est-il ? » compris en un instant ; plus de question bloquée quand le jeu charge le processeur.
-- **Essais et qualif** 🏎️ : spotter, trafic, voitures plus rapides derrière et voitures arrêtées devant, comme en course.
-- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé, chacune avec sa fiche et son portrait. En italien, une voix d'homme : Nicola.
-- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité.
-- **Stratégie des rivaux** 🧠 : « quand s'arrête la voiture devant ? », « où je ressors si je rentre maintenant ? ».
-- **Essence à la voix, en total** ⛽ : « 60 litres dans le réservoir », « retire 10 litres ».
-- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus.
-- **Mémoire des pilotes** 👥 : « note ce pilote dangereux » (ou « propre »), l'ingé te prévient quand tu le recroises.
-- **Trophées et défi de la semaine** 🏆 : 21 trophées, des rôles Discord automatiques, et chaque lundi un circuit et une catégorie de LMU avec classement sur le site.
-- **Atelier setup** 🔧 : maintenant sur AC EVO, plus complet sur LMU, case « Setup fixe », et « enregistre le setup » à la voix.
-- **iRacing** 🏁 : contacts et dégâts, incidents, drapeaux blanc, débris et meatball, iRating, positions en direct.
-- **Clips OBS** 🎬, **statut Discord** 🎮, **bip au point de freinage** 🔔 et **mode daltonien** 🎨 : à activer dans ⚙️ Réglages. Overlays cachés quand tu es au garage.
-- **Et aussi** : beaucoup de corrections (places, stands, essence, AC EVO, traductions, merci Yoshitaka).
+- **Voix qui ne se téléchargeaient pas** 🎙️ : si Windows refuse le certificat (« certificat expiré »), Apex réessaie avec sa propre liste. Vaut aussi pour la vérification des mises à jour.
+- **Moins de chutes d'images/s** 🖥️ : « température des pneus » est mieux compris par la reconnaissance rapide, même avec un micro faible.
 
 🇬🇧
-- **Spotter and flags without delay** ⚡: "left", yellow flag, blue flag go out right away, and "Clear" comes sooner.
-- **Slower cars ahead** 🚗: called more often, with a short "Careful, slower GT3 ahead" when you're about to catch it.
-- **Lighter on the game** 🖥️: fewer FPS drops when the engineer talks; "tyre temperatures", "best lap" and "what time is it?" understood instantly; no more stuck question when the game loads the CPU.
-- **Practice and quali** 🏎️: spotter, traffic, faster cars behind and stopped cars ahead, like in the race.
-- **Voice pack** 🎙️: 15 more French engineer voices, each with its card and portrait. In Italian, a male voice: Nicola.
-- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how he talks, never how much.
-- **Rivals' strategy** 🧠: "when will the car ahead pit?", "where do I rejoin if I pit now?".
-- **Fuel by voice, as a total** ⛽: "60 litres in the tank", "take out 10 litres".
-- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most.
-- **Driver memory** 👥: "mark this driver as dangerous" (or "clean"), the engineer warns you when you meet him again.
-- **Trophies and weekly challenge** 🏆: 21 trophies, automatic Discord roles, and every Monday an LMU track and class with standings on the website.
-- **Setup workshop** 🔧: now on AC EVO, more complete on LMU, "Fixed setup" box, and "save the setup" by voice.
-- **iRacing** 🏁: contacts and damage, incidents, white, debris and meatball flags, iRating, live positions.
-- **OBS clips** 🎬, **Discord status** 🎮, **braking point beep** 🔔 and **colour-blind mode** 🎨: turn them on in ⚙️ Settings. Overlays hidden while you're in the garage.
-- **Also**: lots of fixes (places, pit stops, fuel, AC EVO, translations, thanks Yoshitaka).
+- **Voices that wouldn't download** 🎙️: if Windows rejects the certificate ("certificate has expired"), Apex retries with its own list. Same for the update check.
+- **Fewer FPS drops** 🖥️: "tyre temperatures" is better understood by the quick recognition, even with a quiet mic.
 
 ## 1.4.5
 🇫🇷

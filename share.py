@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 import urllib.request
+
+import net
 import uuid
 from pathlib import Path
 
@@ -74,7 +76,7 @@ def post(content: str, path: Path | None = None) -> tuple[bool, str]:
             req = urllib.request.Request(
                 url, data=payload, method="POST", headers={"Content-Type": "application/json", "User-Agent": "ApexRadio"}
             )
-        with urllib.request.urlopen(req, timeout=15) as r:
+        with net.urlopen(req, timeout=15) as r:
             return 200 <= r.status < 300, str(r.status)
     except Exception as e:
         return False, e.__class__.__name__

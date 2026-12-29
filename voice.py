@@ -19,7 +19,6 @@ import re
 import subprocess
 import sys
 import threading
-import urllib.request
 import wave
 from pathlib import Path
 
@@ -278,7 +277,9 @@ def spoken(text: str, exclaim: bool = False) -> str:
 def _download(url: str, dest: Path, progress=None) -> None:
     tmp = dest.with_suffix(dest.suffix + ".part")
     print(f"  Téléchargement de la voix : {dest.name} …")
-    with urllib.request.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
+    import net
+
+    with net.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
         total = int(r.headers.get("Content-Length") or 0)
         done = 0
         while chunk := r.read(1 << 16):

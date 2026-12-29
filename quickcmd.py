@@ -128,6 +128,14 @@ PHRASES = {
         "températures des pneus",
         "la température des pneus",
         "quelle température pour les pneus",
+        # 29/12 (même joueur : encore 70 images/s sur « température des pneus », pas sur « pneus ») : plus de tournures
+        "température pneus",
+        "températures pneus",
+        "température de mes pneus",
+        "les températures des pneus",
+        "quelle est la température des pneus",
+        "c'est quoi la température des pneus",
+        "température des gommes",
         "meilleur tour",
         "mon meilleur chrono",
         "meilleur chrono",
@@ -247,6 +255,20 @@ TUTO = {
 }
 
 MIN_CONF = 0.92  # confiance mini de chaque mot
+# 29/12 : sur une phrase de 3 mots ou plus, un seul mot un peu moins sûr (« des ») renvoyait tout à la grande
+# reconnaissance (perte d'images/s). La grammaire ne connaît que nos phrases : on accepte si la phrase entière est sûre
+# en moyenne, sans mot vraiment douteux.
+MIN_CONF_LONG = (0.88, 0.6)  # (moyenne, mini d'un mot) pour 3 mots et plus
+
+
+def sure_enough(confs: list) -> bool:
+    """La phrase reconnue est-elle assez sûre pour répondre tout de suite ?"""
+    if not confs:
+        return False
+    if len(confs) >= 3:
+        return sum(confs) / len(confs) >= MIN_CONF_LONG[0] and min(confs) >= MIN_CONF_LONG[1]
+    return min(confs) >= MIN_CONF
+
 
 # 26/12 (journal d'un joueur, 1.5.8 Store) : « Windows fatal exception: access violation » dans vosk AcceptWaveform,
 # Apex fermé net en pleine séance. Un plantage du moteur natif ne se rattrape pas en Python : on pose un témoin avant
@@ -309,7 +331,9 @@ class Quick:
 
                 tmp = root / (name + ".zip.part")
                 req = urllib.request.Request(url, headers={"User-Agent": "ApexRadio"})
-                with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
+                import net
+
+                with net.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
                     while True:
                         b = r.read(1 << 16)
                         if not b:
@@ -359,7 +383,7 @@ class Quick:
             words = res.get("result") or []
             if not text or "[unk]" in text or text not in self.phrases or not words:
                 return None
-            if min(w.get("conf", 0) for w in words) < MIN_CONF:
+            if not sure_enough([w.get("conf", 0) for w in words]):
                 return None
             return text
         except Exception:

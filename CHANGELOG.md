@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.5.9
+- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » et « mon meilleur tour / chrono » sont comprises par la reconnaissance rapide (en un instant), plus par la grande, qui prend plusieurs cœurs du processeur.
+- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" and "my best lap" are understood by the quick recogniser (instantly), no longer by the big one, which takes several CPU cores.
 - 🇫🇷 **Spotter et drapeaux sans retard** : les annonces prêtes à l'avance (« à gauche », drapeau jaune, drapeau bleu) partent tout de suite, au lieu d'attendre que la voix finisse de préparer une autre phrase. Le silence au début de ces annonces (environ un quart de seconde) est retiré.
 - 🇬🇧 **Spotter and flags without delay**: calls prepared in advance ("car left", yellow flag, blue flag) go out at once, instead of waiting for the voice to finish preparing another sentence. The silence at the start of these calls (about a quarter of a second) is removed.
 - 🇫🇷 **Essais et qualif** : Apex annonce maintenant aussi les voitures plus rapides qui arrivent derrière, le trafic devant, le spotter et les voitures arrêtées devant (avant : en course seulement, alors qu'en multiclasse tout le monde roule ensemble).

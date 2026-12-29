@@ -123,6 +123,15 @@ PHRASES = {
         "enregistre mon setup",
         "sauvegarde le setup",
         "crée le setup",
+        # 29/12 (joueur : -100 images/s sur ces deux questions, faites par la grande reconnaissance)
+        "température des pneus",
+        "températures des pneus",
+        "la température des pneus",
+        "quelle température pour les pneus",
+        "meilleur tour",
+        "mon meilleur chrono",
+        "meilleur chrono",
+        "mon record",
     ],
     "en": [
         "fuel",
@@ -200,6 +209,10 @@ PHRASES = {
         "what would you change on the setup",
         "save the setup",
         "save my setup",
+        "tyre temperatures",
+        "tire temperatures",
+        "my best lap",
+        "what's my best lap",
     ],
 }
 

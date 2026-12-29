@@ -21,6 +21,8 @@ def test_phrases_du_tuto_en_commandes_rapides():
         "est-ce qu'il va pleuvoir",
         "état de la voiture",
         "prépare-moi l'arrêt",
+        "température des pneus",  # 29/12 (joueur : -100 images/s sur ces deux-là)
+        "mon meilleur chrono",
     ):
         assert p in PHRASES["fr"], p
     assert len(set(PHRASES["fr"])) == len(PHRASES["fr"]) and len(set(PHRASES["en"])) == len(PHRASES["en"])

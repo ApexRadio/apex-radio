@@ -673,6 +673,32 @@ class Overlays:
             rec["hwnd"] = (u.GetAncestor(h, 2) or h) if h else None
         return rec["hwnd"]
 
+    def _clear_bg(self, name: str) -> None:
+        """29/12 (Laurent, capture) : le carré sombre restait autour de la carte. La vue web peignait son fond
+        (#010203) elle-même, et Windows ne le reconnaissait pas comme couleur clé. Vue web transparente : c'est le
+        fond de la fenêtre (couleur clé exacte) qui se voit, et Windows l'efface."""
+        rec = self.wins.get(name)
+        if not rec or rec.get("bg_clear"):
+            return
+        try:
+            from System import Action  # pythonnet, fourni par pywebview sous Windows
+            from System.Drawing import ColorTranslator, Color
+
+            form = rec["win"].native
+
+            def go():
+                try:
+                    form.BackColor = ColorTranslator.FromHtml(KEY)
+                    form.webview.DefaultBackgroundColor = Color.Transparent
+                except Exception as e:
+                    print(f"  Overlay {name} : fond transparent impossible ({e!r})")
+
+            form.BeginInvoke(Action(go))  # sur le fil de la fenêtre, sans l'attendre (pas de blocage possible)
+            rec["bg_clear"] = True
+        except Exception as e:
+            rec["bg_clear"] = True  # une seule tentative : le reste des overlays marche comme avant
+            print(f"  Overlay {name} : fond transparent impossible ({e!r})")
+
     def _style(self, name: str) -> None:
         """Semi-transparent, sans focus, hors barre des tâches ; traversable par la souris sauf en « mode déplacer »."""
         h = self._hwnd(name)
@@ -687,6 +713,7 @@ class Overlays:
         ex = (old | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE) & ~WS_EX_APPWINDOW
         ex = ex & ~WS_EX_TRANSPARENT if self.moving else ex | WS_EX_TRANSPARENT
         u.SetWindowLongW(h, GWL_EXSTYLE, ex)
+        self._clear_bg(name)
         u.SetLayeredWindowAttributes(h, key_colorref(), int(255 * self.cfg["alpha"]), LWA_ALPHA | LWA_COLORKEY)
         u.SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_FRAMECHANGED)
         if (old ^ ex) & (WS_EX_TOOLWINDOW | WS_EX_APPWINDOW) and u.IsWindowVisible(h):

@@ -24,3 +24,10 @@ def test_nouvelles_tournures_comprises():
         assert p in PHRASES["fr"]
         r = questions.answer(p, s, Plan())
         assert "pas compris" not in r.lower(), (p, r)
+
+
+def test_je_perds_du_arriere():
+    i18n.set_lang("fr")
+    s = Snapshot()
+    s.connected = s.on_track = True
+    assert "pas compris" not in questions.answer("Je perds du arrière.", s, Plan()).lower()

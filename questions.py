@@ -2517,6 +2517,7 @@ def rival(t: str, s: Snapshot) -> str | None:
 # ce que Whisper entend -> ce que le pilote a dit. Appliqué au texte normalisé (minuscules, sans accents).
 FIXES = [
     (r"\b(leileron|l eileron|leyleron|l ailleron|lailleron|laileron)\b", "l aileron"),  # 29/12 (Papy : « Leileron à 12 »)
+    (r"\bje perds du (arriere|avant)\b", r"je perds l \1"),  # 29/12 (joueur : « Je perds du arrière. » pas compris)
     (r"\bcommencons mes pneus\b|\bcomment son mes pneus\b|\bcomment sont les pneus\b", "comment sont mes pneus"),
     (r"\b(et )?t as des pneus\b|\betat de pneus?\b|\bles etats des pneus\b", "etat des pneus"),
     (r"\bon (ne )?repart pas\b", "on ne repare pas"),

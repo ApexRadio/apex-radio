@@ -3,6 +3,8 @@
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
 ## 🆕 1.5.11
+**Petite mise à jour pour corriger de petits bugs / Small update to fix small bugs** 🛠️
+
 🇫🇷
 - **iRacing** 🔧 : « répare tout » marche enfin (réparation rapide s'il t'en reste, sinon l'ingé te dit de rester arrêté).
 - **AC EVO** 🅿️ : plus de voitures aux stands annoncées par le spotter ou comme « voiture arrêtée ».

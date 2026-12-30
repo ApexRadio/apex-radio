@@ -459,6 +459,20 @@ def map_cars(snap) -> list[dict]:
     ]
 
 
+def on_a_screen(x: int, y: int, w: int, h: int) -> bool:
+    """Le milieu du bloc est-il sur un écran branché ? (Windows ; ailleurs : oui)"""
+    if sys.platform != "win32":
+        return True
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        pt = wintypes.POINT(int(x + w / 2), int(y + min(h, 40) / 2))  # le haut du bloc, là où on l'attrape
+        return bool(ctypes.windll.user32.MonitorFromPoint(pt, 0))  # MONITOR_DEFAULTTONULL
+    except Exception:
+        return True
+
+
 def driving(snap) -> bool:
     """Vraiment en piste : dans la voiture et pas arrêté au garage (25/12, Laurent : « c'est chiant de les avoir
     quand t'es dans le menu »). Au garage de LMU, on est dans les menus de la séance (setup, stratégie, départ)."""
@@ -555,6 +569,21 @@ class Overlays:
             self._style(name)
         return self.ui()
 
+    def reset_positions(self) -> dict:
+        """30/12 : tous les blocs reviennent à leur place de départ (écran débranché, bloc perdu hors de l'écran)."""
+        self.cfg["pos"] = {}
+        self._save(self.cfg)
+        if sys.platform == "win32":
+            import ctypes
+
+            for name in list(self.wins):
+                h = self._hwnd(name)
+                if h:
+                    x, y = self._default_pos(name)
+                    ctypes.windll.user32.SetWindowPos(h, 0, int(x), int(y), 0, 0, 0x0001 | 0x0004 | 0x0010)  # NOSIZE NOZORDER NOACTIVATE
+        print("  Overlays : tous les blocs remis à leur place de départ")
+        return self.ui()
+
     def toggle_hidden(self) -> dict:
         self.hidden = not self.hidden
         return self.ui()
@@ -629,6 +658,11 @@ class Overlays:
     def _create(self, name: str) -> None:
         w, h = self._size(name)
         x, y = self.cfg["pos"].get(name) or self._default_pos(name)
+        if not on_a_screen(x, y, w, h):
+            # 30/12 (Paul) : bloc enregistré sur un écran débranché ou hors de l'écran : invisible, impossible à déplacer
+            print(f"  Overlay {name} : hors de l'écran ({x}, {y}), remis à sa place par défaut")
+            self.cfg["pos"].pop(name, None)
+            x, y = self._default_pos(name)
         if name in NATIVE_BLOCKS and NATIVE_MAP:
             try:
                 import natmap

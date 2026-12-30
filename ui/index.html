@@ -670,7 +670,7 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="To show the overlays in your stream or recordings, without them being on your screen: in OBS, + → « Browser » source, paste the address of a block, enter its size, leave « Custom CSS » as it is. The background is transparent. Apex must be running.">Pour mettre les overlays dans ton stream ou tes vidéos, sans qu'ils soient sur ton écran : dans OBS, + → source « Navigateur », colle l'adresse d'un bloc et indique sa taille. Le fond est transparent. Apex doit être lancé.</div>
       <div id="obslist" style="display:flex;flex-direction:column;gap:6px"></div>
       </div></details>
-      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
+      <div class="row" style="gap:8px;justify-content:flex-start;flex-wrap:wrap"><button id="ig_move" class="pill" data-en="Place the overlays">Placer les overlays</button><button id="ig_hide" class="pill" data-en="Hide all">Tout cacher</button><button id="ig_reset" class="pill" data-en="Put them back in place">Remettre à leur place</button><span id="ig_msg" class="sub" style="font-family:inherit;letter-spacing:0;margin:0"></span></div>
     </section>
     <section class="setsec" id="sitesec"><h2>🌐 <span data-en="Apex Radio website">Site Apex Radio</span></h2>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Lap time leaderboard and setup sharing, with your Discord account.">Classement des chronos et partage de setups, avec ton compte Discord.</div>
@@ -2202,6 +2202,8 @@ const igSend = () => igLoad({ body: { radio: $("ig_radio").checked, delta: $("ig
 ["ig_radio", "ig_delta", "ig_relatif", "ig_essence", "ig_compteur", "ig_pneus", "ig_classement", "ig_carte", "ig_radar", "ig_inputs", "ig_rrng", "ig_rlab", "ig_rcol", "ig_dref", "ig_rhide", "ig_alpha"].forEach(id => $(id).addEventListener("change", igSend));
 $("ig_move").onclick = () => igLoad({ path: "/move" });
 $("ig_hide").onclick = () => igLoad({ path: "/hide" });
+// 30/12 (Paul : des blocs invisibles, impossibles à attraper) : chaque bloc revient à sa place de départ
+$("ig_reset").onclick = () => { if (confirm(T("Remettre tous les blocs à leur place de départ ?", "Put every block back where it started?"))) igLoad({ path: "/reset" }); };
 igLoad();
 $("crashsend").onclick = async () => {
   window.crashSent = true; $("crashtxt").textContent = "…"; $("crashsend").hidden = true;

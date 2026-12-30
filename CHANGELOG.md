@@ -1,7 +1,7 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
-- 🇫🇷 **« Note ce pilote dangereux »** vise mieux : Apex regarde qui était près de toi pendant les 15 dernières secondes (pas seulement maintenant, il a pu partir le temps de le dire). Il dit toujours le nom, et si ce n'est pas le bon : « pas lui » ou « l'autre ».
+- 🇫🇷 **« Note ce pilote dangereux »** vise mieux : Apex regarde qui était près de toi pendant les 15 dernières secondes (pas seulement maintenant, il a pu partir le temps de le dire). On peut aussi dire son nom (« note Dupont dangereux »). Il dit toujours le nom, et si ce n'est pas le bon : « pas lui » ou « l'autre ».
 - 🇬🇧 **"Mark this driver as dangerous"** aims better: Apex looks at who was near you over the last 15 seconds. It always says the name, and if it's the wrong one: "not him" or "the other one".
 - 🇫🇷 **Écarts en essais et qualif** : l'ingé compare les meilleurs tours (« Chapman est 1,2 seconde plus rapide ») au lieu d'écarts sans sens (« 1108 secondes devant »).
 - 🇬🇧 **Gaps in practice and quali**: the engineer compares best laps ("Chapman is 1.2 seconds quicker") instead of meaningless gaps ("1108 seconds ahead").

@@ -70,6 +70,12 @@ QUESTION_RX = (
     r"|did i mark|have i marked|did i note|have i noted)\b"
 )
 AUTRE_RX = r"^\s*(non\s+)?(pas lui|pas celui la|pas celui ci|pas le bon|l autre|c est l autre|l autre pilote|not him|wrong (driver|guy)|the other (one|driver|guy))\b"
+# mots des phrases de notes, jamais pris pour un nom de pilote
+_PAS_UN_NOM = set(
+    "note notes noter notez retiens marque marquer memorise enregistre pilote pilotes dangereux dangereuse propre "
+    "agressif kamikaze bourrin voiture devant derriere celui gars type driver dangerous clean reckless aggressive mark "
+    "remember this that ahead behind comme est oublie efface retire supprime enleve forget remove delete".split()
+)
 NEGATION_RX = rf"\b(pas|plus|jamais|not|never)\s+(\w+\s+)?({_DANGER})\b"
 OUBLIE_RX = (
     r"\b(oublie|oublier|efface|effacer|retire|retirer|supprime|supprimer|enleve|enlever|annule)\b.{0,30}"
@@ -366,9 +372,28 @@ class Memoire:
             return None
         return next((c for c in cars if c.get("name") == name), car)
 
+    def _par_nom_dit(self, t: str, others: list):
+        """30/12 : « note Dupont dangereux » : un nom de pilote de la séance dans la phrase (même un peu mal entendu)."""
+        import difflib
+
+        mots = [m for m in re.findall(r"[a-z]+", t) if len(m) >= 4 and m not in _PAS_UN_NOM]
+        best = None
+        for c in others:
+            for part in cle(c.get("name")).replace("-", " ").split():
+                if len(part) < 3:
+                    continue
+                for m in mots:
+                    r = difflib.SequenceMatcher(None, m, part).ratio()
+                    if r >= 0.8 and (best is None or r > best[0]):
+                        best = (r, c)
+        return best[1] if best else None
+
     def _cible(self, t: str, s, place: int | None):
         """La voiture visée par « note ce pilote… » (None : personne à côté de toi)."""
         others = [c for c in s.cars if not c.get("me") and c.get("name")]
+        nomme = self._par_nom_dit(t, others)
+        if nomme:
+            return nomme
         if place is not None:
             r = next((r for r in getattr(s, "rivals", None) or [] if r.get("cpos") == place and r.get("name")), None)
             r = r or next((r for r in getattr(s, "rivals", None) or [] if r.get("place") == place and r.get("name")), None)

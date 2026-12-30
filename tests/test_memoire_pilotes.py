@@ -225,3 +225,11 @@ def test_pas_lui_l_autre(mem):
     out = mem.reponse("non pas lui", s)
     assert "Rossi" in out and mem.note_of("Marc Rossi") == "dangereux"
     assert mem.note_of("Jean Dupont") is None
+
+
+def test_par_son_nom(mem):
+    """30/12 : « note Rossi dangereux », même un peu mal entendu (« Rosi »), même loin de toi."""
+    s = _snap(_car("Jean Dupont", 0.5), _car("Marc Rossi", 40.0))
+    assert "Rossi" in mem.reponse("note rossi dangereux", s)
+    assert mem.note_of("Marc Rossi") == "dangereux" and mem.note_of("Jean Dupont") is None
+    assert "Rossi" in mem.reponse("note rosi propre", s)

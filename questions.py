@@ -515,6 +515,54 @@ def _nm(car) -> str:
     return (f"P{place} {who}" if place else who) if who else ""
 
 
+def _best_gaps(s: Snapshot, front: bool, back: bool) -> str:
+    """Essais et qualif : l'écart au meilleur tour de la voiture devant / derrière au classement."""
+    mine = s.best_lap
+
+    def best_of(car):
+        if not car:
+            return None
+        r = next((x for x in s.rivals if x.get("cpos") == car.get("cpos")), None)
+        return (r or car).get("best")
+
+    parts = []
+    for side, car in (("ahead", s.ahead), ("behind", s.behind)):
+        if (side == "ahead" and back and not front) or (side == "behind" and front and not back):
+            continue
+        his = best_of(car)
+        if not car or not his:
+            continue
+        n = _nm(car) or (L("la voiture devant", "the car ahead") if side == "ahead" else L("la voiture derrière", "the car behind"))
+        if not mine:
+            parts.append(L(f"{n} a fait {_laptime(his)}", f"{n} did {_laptime(his)}"))
+            continue
+        d = his - mine
+        if abs(d) < 0.05:
+            parts.append(L(f"{n} a le même temps que toi", f"{n} has the same time as you"))
+        elif d < 0:
+            parts.append(L(f"{n} est {_sec(-d)} plus rapide", f"{n} is {_sec(-d)} quicker"))
+        else:
+            parts.append(L(f"{n} est {_sec(d)} plus lent", f"{n} is {_sec(d)} slower"))
+    if not parts:
+        return L(
+            "Hors course, chacun roule de son côté : je compare les meilleurs tours dès que j'en ai.",
+            "Outside the race everyone runs on their own: I'll compare best laps as soon as I have them.",
+        )
+    return L("Au meilleur tour : ", "On best lap: ") + ", ".join(parts) + "."
+
+
+_REPEAT_FILL = set(
+    "repete repeter repetes repetez redis redire redit re peux tu pourrais me le la les l ca ce que qu tu as dit encore "
+    "s il te plait stp svp vous oui ok please repeat say that again can you could the it what you said".split()
+)
+
+
+def _repeat_topic(t: str) -> bool:
+    """« répète la température des pneus » : il reste un vrai sujet une fois les mots de « répète » retirés."""
+    rest = [w for w in re.findall(r"[a-z]+", t or "") if w not in _REPEAT_FILL]
+    return len(rest) >= 1 and len(" ".join(rest)) >= 4
+
+
 def gaps(s: Snapshot, p: Plan) -> str:
     # écart dans ta catégorie d'abord (celui de LMU est souvent vide), sinon l'écart général
     ga = s.gap_class_ahead if s.gap_class_ahead is not None else s.gap_ahead
@@ -523,6 +571,10 @@ def gaps(s: Snapshot, p: Plan) -> str:
     front = bool(re.search(r"devant|ahead|in front|attaque|premier|leader|tete|rattrap", t))
     back = bool(re.search(r"derriere|behind|revient|catching|suit", t))
     leader = s.ahead is None and (s.class_position or s.position) == 1
+    if s.session in ("essais", "qualif", "warmup"):
+        # 30/12 (Kinou, essais en ligne) : « Chapman est à 1108,3 secondes devant » : hors course, chacun roule de son
+        # côté, l'écart sur la piste ne veut rien dire. On compare les meilleurs tours.
+        return _best_gaps(s, front, back)
     # « il revient / il remonte / je reprends du temps ? » : on répond avec l'évolution de l'écart
     if re.search(
         r"rattrap|remont|revien|rapproch|mont(e|ent|ant)? fort|fond(s)? sur|reprend|recoll|s eloign|echapp|lache|creuse|catching|closing|pulling",
@@ -1698,6 +1750,8 @@ def command(text: str) -> str | None:
             return L("C'est noté, je te redonne toutes les infos.", "Copy, back to full info.")
         if cmd == "repeat" and re.search(r"\b(quel|quelle|quand|combien|a quel|dans combien|pourquoi)\b", t) and len(t.split()) > 4:
             continue  # « tu peux me répéter à quel tour je m'arrête ? » : c'est la question qui compte
+        if cmd == "repeat" and _repeat_topic(t):
+            continue  # 30/12 (Kinou) : « répète la température des pneus » : il redemande les pneus, pas la dernière phrase
         if cmd == "repeat" and ENG is not None:
             last = next((m["text"] for m in ENG.radio if not m.get("me")), None)
             return L(f"Je répète : {last}", f"I repeat: {last}") if last else L("Je n'ai encore rien dit.", "I haven't said anything yet.")
@@ -2552,7 +2606,8 @@ FIXES = [
         "\\1 le plein",
     ],  # 15/12 (ACC) : « essence » entendu « Défense » (seul : en course, « défense » n'est pas une question)
     [r"^(la |ma )?(defense|des sens|de sens)$", "essence"],
-    (r"\bje perds du (arriere|avant)\b", r"je perds l \1"),  # 29/12 (joueur : « Je perds du arrière. » pas compris)
+    # 30/12 (Kinou) : « Températurepeneur », « Température pénale », « température peneuse »
+    [r"\btemperature ?(des |de mes )?(pe ?neu\w*|penale\w*|pneur\w*|peneur\w*)", "temperature des pneus"],
 ]
 
 

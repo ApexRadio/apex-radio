@@ -50,7 +50,9 @@
   #msgs div.old { color: var(--muted); }
   #pen { display: none; background: var(--alert); color: #06070B; font-weight: 700; text-align: center; border-radius: 12px; padding: 8px; letter-spacing: .06em; animation: fl 1s steps(2) infinite; }
   @keyframes fl { 50% { opacity: .55; } }
-  #map { width: 100%; height: auto; display: block; }
+  #map { width: 100%; height: auto; max-height: 70vh; display: block; }  /* 30/12 : circuit en hauteur, il dépassait de l'écran */
+  #mapfull { float: right; font: inherit; font-size: 13px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .card.big { position: fixed; inset: 10px; z-index: 50; overflow: auto; } .card.big #map { max-height: calc(100vh - 90px); }
   .fc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; } .fc span { font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; }
   .fc span.rain { border-color: #4FA8FF; color: #9CCBFF; }
   /* classement */
@@ -105,7 +107,7 @@
     <div class="card c5"><div class="lab" data-en="Car">Voiture</div><div class="kv" id="car"></div></div>
   </div>
   <div class="col">
-    <div class="card"><div class="lab"><span data-en="Track">Circuit</span> <span id="trackname" style="color:var(--text)"></span></div><svg id="map" viewBox="0 0 1000 700"></svg>
+    <div class="card" id="mapcard"><div class="lab"><span data-en="Track">Circuit</span> <span id="trackname" style="color:var(--text)"></span><button id="mapfull" title="Circuit en grand (Échap pour revenir)" data-en-title="Big track (Esc to go back)">⛶</button></div><svg id="map" viewBox="0 0 1000 700"></svg>
       <div class="legend" id="maplegend"></div><div class="fc" id="forecast"></div></div>
     <div class="card c4"><div class="lab" data-en="Radio">Radio</div><div id="msgs">–</div></div>
   </div>
@@ -300,6 +302,8 @@ function render(d) {
   drawMap(d);
 }
 
+$("mapfull").onclick = () => $("mapcard").classList.toggle("big");
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("mapcard").classList.remove("big"); });
 function mapProject(x, z) { const b = mapBox; return [(x - b.x0) * b.k + b.ox, (b.z1 - z) * b.k + b.oy]; }
 function drawMap(d) {
   const m = d.map || {}, s = d.snap || {};

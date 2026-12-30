@@ -548,12 +548,6 @@ def loop(state: State, demo: bool) -> None:
                 out = L(
                     "C'est noté, conseils de pilotage en essais et en qualif seulement.", "Copy, driving tips in practice and quali only."
                 )
-            elif val == "essais":
-                cfg["coach_race"] = False
-                _bh.set_coach_race(False)
-                out = L(
-                    "C'est noté, conseils de pilotage en essais et en qualif seulement.", "Copy, driving tips in practice and quali only."
-                )
             else:
                 out = (
                     L("C'est noté, je te redonne les conseils de pilotage.", "Copy, driving tips back on.")
@@ -577,6 +571,30 @@ def loop(state: State, demo: bool) -> None:
             sp.enabled = bool(val)
             cfg["spotter"] = sp.enabled
             out = L("Spotter activé.", "Spotter on.") if val else L("Spotter coupé.", "Spotter off.")
+        elif key == "voix":
+            # 30/12 : « prends la voix de Paul » : une voix de la langue actuelle, par son prénom
+            lang = voices.voice_lang()
+            want = voices._norm_name(val)
+            vid = next((k for k, d in voices.VOICES.items() if d[0] == lang and voices._norm_name(d[4]) == want), None)
+            if vid is None:
+                return L(
+                    "Je ne connais pas cette voix. Elles sont toutes dans les Réglages.",
+                    "I don't know that voice. They're all in the settings.",
+                )
+            vo = state.voice
+            if voices.CHOICE.get(lang) == vid:
+                return L("C'est déjà ma voix.", "That's already my voice.")
+            if not vo.choose(vid):
+                return None
+            cfg["voices"] = dict(voices.CHOICE)
+            name = voices.engineer_name()
+            if all(f.exists() for f in vo._files(vid)):
+                out = voices.L_ready(name)
+            else:
+                out = L(
+                    f"Je télécharge la voix {'d' + chr(39) if name[:1].lower() in 'aeiouyéèh' else 'de '}{name}, {'elle' if voices.engineer_female() else 'il'} prend la radio dans une minute.",
+                    f"Downloading {name}'s voice, it'll take over the radio in a minute.",
+                )
         elif key == "spotter_son":
             ann["spotter_son"] = val
             out = L("Spotter en bips.", "Spotter on beeps.") if val == "bips" else L("Spotter à la voix.", "Spotter by voice.")

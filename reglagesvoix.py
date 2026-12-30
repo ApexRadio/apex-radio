@@ -13,6 +13,7 @@ Réglages compris :
 - chrono : True / False (écarts : seulement sur demande ; trafic devant : toujours annoncé)
 - bip_freinage : True / False ; stands : "auto" / "demande" / "off"
 - overlay : (nom, True / False) ; overlays : True / False (tous)
+- voix : prénom dit par le pilote (« prends la voix de Paul ») ; app.py cherche la voix de ce nom
 """
 
 from __future__ import annotations
@@ -92,6 +93,19 @@ def parse(t: str):
         v = _act(t, r"spott?er")
         if v is not None:
             return "spotter", v
+
+    # --- voix de l'ingé (30/12 : « prends la voix de Paul »)
+    m = re.search(
+        r"\b(prends?|prendre|mets?|mettre|passe|passer|change|changer|choisis|choisir|utilise|utiliser|je veux|donne moi|"
+        r"use|switch to|give me|change to)\b.{0,20}\bvoi(?:x|e|s) (de |d )?([a-z]+)\b"
+        r"|\b(use|switch to|give me|change to)\b.{0,12}\b(the )?voice of ([a-z]+)\b"
+        r"|\b(use|switch to|give me)\b.{0,12}\b([a-z]+) s voice\b",
+        t,
+    )
+    if m:
+        name = m.group(3) or m.group(6) or m.group(8)
+        if name not in {"la", "le", "ta", "ton", "sa", "une", "un", "the", "your", "my"}:
+            return _r("voix", name)
 
     # --- volume
     if re.search(

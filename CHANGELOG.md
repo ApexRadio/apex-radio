@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Trafic plus calme** : plus d'annonces de voitures derrière après le damier, et « Les 2 Hypercar sont là » une seule fois par voiture (au moins 30 s entre deux).
+- 🇬🇧 **Calmer traffic calls**: no more cars-behind calls after the flag, and "The 2 Hypercars are here" once per car (at least 30 s apart).
+- 🇫🇷 **Setup à la radio en fin de course** : le réglage et pourquoi, sans les valeurs illisibles à l'oreille (« de cran 7 à D22 H-H ») ; elles restent dans l'atelier.
+- 🇬🇧 **End-of-race setup on the radio**: the setting and why, without values that make no sense out loud; they stay in the workshop.
 - 🇫🇷 **Radar coupé en qualif**, comme le spotter : les voitures fantômes (on passe à travers) ne l'encombrent plus.
 - 🇬🇧 **Radar off in qualifying**, like the spotter: ghost cars (you drive through them) no longer clutter it.
 - 🇫🇷 **Essence de départ (Atelier)** : quand la course demande plus que le réservoir, Apex donne le total, le nombre d'arrêts et ce qu'il faudra remettre (« 220 L au total : pars plein, 2 arrêts, environ 145 L à remettre en tout »).

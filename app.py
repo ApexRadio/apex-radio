@@ -264,6 +264,12 @@ def make_source(demo: bool):
     return AutoSource()  # Le Mans Ultimate ou Assetto Corsa EVO, selon le jeu lancé
 
 
+def _spoken_label(label: str) -> str:
+    """« Barre antiroulis avant » → « barre antiroulis avant » (mais « ABS », « TC Cut » restent) : au milieu d'une phrase."""
+    label = str(label or "").strip()
+    return label[0].lower() + label[1:] if len(label) > 1 and label[1].islower() else label
+
+
 def loop(state: State, demo: bool) -> None:
     source = make_source(demo)
     eng = Engineer()
@@ -386,20 +392,13 @@ def loop(state: State, demo: bool) -> None:
             return None
         bal = [c for c in prop["changes"] if not c.get("fuel") and not c.get("live")]
         if bal:
-            items = [
-                i18n.L(
-                    f"{c['label']} de {c['from_disp']} à {c['to_disp']}, pour {c['why']}",
-                    f"{c['label']} from {c['from_disp']} to {c['to_disp']}, for {c['why']}",
-                )
-                for c in bal[:3]
-            ]
+            # 30/12 (Laurent, Le Mans) : à la radio, « Barre antiroulis avant de cran 7 à D22 H-H », « de 4 à ≈ 3.0 » ne
+            # veulent rien dire à l'oreille. On dit le réglage et pourquoi ; les valeurs exactes sont dans l'atelier.
+            items = [i18n.L(f"{_spoken_label(c['label'])} pour {c['why']}", f"{_spoken_label(c['label'])} for {c['why']}") for c in bal[:3]]
             return (
                 i18n.L("Pour le setup, je te propose : ", "For the setup, I suggest: ")
                 + " ; ".join(items)
-                + i18n.L(
-                    ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.",
-                    ". It's ticked in the setup workshop: click Create, then reload the setup in the garage.",
-                )
+                + i18n.L(". Les valeurs sont dans l'atelier setup.", ". The values are in the setup workshop.")
             )
         if state.beh.issues:
             return i18n.L(

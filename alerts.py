@@ -272,7 +272,8 @@ class Traffic:
 
     def update(self, s, plan, say) -> None:
         # 28/12 (joueur) : aussi en essais et en qualif (multiclasse : les protos arrivent sur les GT pareil)
-        if not s.on_track or s.in_pits or not s.track_len:
+        # 30/12 (Laurent, Le Mans) : plus rien après le damier (« Hypercar dans tes roues » pendant le tour de retour)
+        if not s.on_track or s.in_pits or not s.track_len or getattr(s, "done", False):
             return
         me = next((c for c in s.cars if c.get("me")), None)
         if not me:
@@ -303,6 +304,8 @@ class Traffic:
     BLUE_GAP = 7.0
     BLUE_GAP_PROTO_ON_GT = 10.0
     CLOSE_GAP = 2.0  # 2e annonce : « ils sont là »
+    CLOSE_EVERY = 30.0  # s entre deux « ils sont là »
+    CLOSE_AGAIN = 120.0  # s avant de redire « ils sont là » pour la même voiture
     BLUE_EVERY = 8.0  # s entre deux annonces « derrière » (indépendant des annonces de trafic devant)
     CLASS_EVERY = 45.0  # s entre deux « <catégorie plus rapide> qui arrive derrière » (avant : 180 s, trop peu)
 
@@ -345,8 +348,14 @@ class Traffic:
             if now - self.said.get(key, -999) < 90:
                 continue
             cands.append((gap, c, key, lapping))
-        if close and now - getattr(self, "close_last", -999) > 12 and not cands:
+        # 30/12 (Laurent, Le Mans) : « Les 2 Hypercar sont là » 3 fois de suite pour les mêmes voitures. Une seule fois
+        # par voiture (2 min), et au moins 30 s entre deux « ils sont là ».
+        said_close = self.__dict__.setdefault("said_close", {})
+        close = [x for x in close if now - said_close.get(x[1]["id"], -999) > self.CLOSE_AGAIN]
+        if close and now - getattr(self, "close_last", -999) > self.CLOSE_EVERY and not cands:
             gap, c, lapping = min(close, key=lambda x: x[0])
+            for o in [x[1] for x in close if x[1]["c"] == c["c"]] + [c]:
+                said_close[o["id"]] = now
             self.close_last = self.blue_last = now
             n = 1 if lapping else max(1, tight.get(c["c"], 1))
             name = class_name(c.get("cls", ""))

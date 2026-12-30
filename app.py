@@ -40,7 +40,7 @@ from laptimes import LapTimes
 from trackmap import TrackMap
 import behavior as _bh_mod
 from behavior import Behavior
-from setups import Workshop
+from setups import Workshop, changes_said
 import acevo_setup
 from incidents import Incidents
 from lmu_probe import Probe
@@ -477,7 +477,7 @@ def loop(state: State, demo: bool) -> None:
         return i18n.L(
             f"C'est fait : setup mis à jour, version {out['version'][1:]}. Recharge-le au garage, je refais l'analyse.",
             f"Done: setup updated, version {out['version'][1:]}. Reload it in the garage, I'll redo the analysis.",
-        )
+        ) + (" " + changes_said(changes) if changes_said(changes) else "")
 
     questions.SETUP_CREATE = setup_create_voice
 
@@ -1944,7 +1944,8 @@ def make_handler(state: State):
                                 f"Setup {ws.mode.lower()} mis à jour, version {out['version'][1:]}. Recharge-le au garage, je refais l'analyse.",
                                 f"{'Qualifying' if ws.mode == 'Qualif' else 'Race'} setup updated, version {out['version'][1:]}. "
                                 "Reload it in the garage, I'll redo the analysis.",
-                            ),
+                            )
+                            + (" " + changes_said(chosen) if changes_said(chosen) else ""),
                             elapsed=state.snap.elapsed,
                         )
                 body = json.dumps(out).encode()

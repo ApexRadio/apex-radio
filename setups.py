@@ -149,6 +149,33 @@ def label(section: str, key: str) -> str:
 
 
 # ===================================================================== fichiers
+def changes_said(changes: list) -> str:
+    """30/12 : ce que l'ingé dit avoir changé, en une phrase courte (les deux premiers réglages, puis le compte)."""
+    names = []
+    for c in changes or []:
+        n = str(c.get("label") or "").strip()
+        if len(n) > 1 and n[1].islower():  # « Barre antiroulis » → « barre antiroulis », mais « ABS », « TC Cut » restent
+            n = n[0].lower() + n[1:]
+        if n and n.lower() not in (x.lower() for x in names):
+            names.append(n)
+    if not names:
+        return ""
+    if len(names) == 1:
+        return L(f"Changé : {names[0]}.", f"Changed: {names[0]}.")
+    if len(names) == 2:
+        return L(f"Changé : {names[0]} et {names[1]}.", f"Changed: {names[0]} and {names[1]}.")
+    if len(names) == 3:
+        return L(
+            f"Changé : {names[0]}, {names[1]} et un autre réglage.",
+            f"Changed: {names[0]}, {names[1]} and one more setting.",
+        )
+    rest = len(names) - 2
+    return L(
+        f"Changé : {names[0]}, {names[1]} et {rest} autres réglages.",
+        f"Changed: {names[0]}, {names[1]} and {rest} more settings.",
+    )
+
+
 def _safe_note(note: str) -> str:
     """LMU ne montre plus du tout un setup dont les notes contiennent certains caractères (ex. « ≈ ») :
     on ne garde que des caractères latins simples (les accents français passent, vérifié sur Interlagos)."""

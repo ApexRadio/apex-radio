@@ -78,6 +78,7 @@ def test_celui_qui_vient_de_te_toucher(mem):
     assert "Dupont" in mem.reponse("note ce pilote dangereux", s)
     assert mem.note_of("Marc Rossi") is None
     mem.contact = (time.monotonic() - 60, "Jean Dupont")  # contact trop ancien : le plus proche
+    mem.hist = [(t - 60, cars) for t, cars in mem.hist]  # (et les voisins d'il y a une minute ne comptent plus)
     assert "Rossi" in mem.reponse("note ce pilote propre", s)
 
 
@@ -205,3 +206,30 @@ def test_dans_les_autres_langues(mem):
     # « esquece » seul veut dire « annule » : ici, c'est le pilote qu'on oublie, pas les ordres pour l'arrêt
     assert questions.answer("esquece esse piloto", s, Plan()) == "Esquecido: não há mais nota para Dupont."
     assert mem.note_of("Jean Dupont") is None
+
+
+def test_celui_qui_etait_a_cote_il_y_a_quelques_secondes(mem):
+    """30/12 : le temps de dire « note ce pilote dangereux », il est déjà parti."""
+    s = _snap(_car("Jean Dupont", 0.5), _car("Marc Rossi", 5.0))
+    mem.update(s, lambda *a: None)  # Dupont collé à toi
+    s.cars[1] = _car("Jean Dupont", 4.0)  # 4 s plus tard il est parti
+    s.cars[2] = _car("Marc Rossi", 2.0)  # Rossi est maintenant le plus proche
+    assert "Dupont" in mem.reponse("note ce pilote dangereux", s)
+    assert mem.note_of("Marc Rossi") is None
+
+
+def test_pas_lui_l_autre(mem):
+    s = _snap(_car("Jean Dupont", 0.5), _car("Marc Rossi", 1.5))
+    mem.update(s, lambda *a: None)
+    assert "Dupont" in mem.reponse("note ce pilote dangereux", s)
+    out = mem.reponse("non pas lui", s)
+    assert "Rossi" in out and mem.note_of("Marc Rossi") == "dangereux"
+    assert mem.note_of("Jean Dupont") is None
+
+
+def test_par_son_nom(mem):
+    """30/12 : « note Rossi dangereux », même un peu mal entendu (« Rosi »), même loin de toi."""
+    s = _snap(_car("Jean Dupont", 0.5), _car("Marc Rossi", 40.0))
+    assert "Rossi" in mem.reponse("note rossi dangereux", s)
+    assert mem.note_of("Marc Rossi") == "dangereux" and mem.note_of("Jean Dupont") is None
+    assert "Rossi" in mem.reponse("note rosi propre", s)

@@ -2,16 +2,20 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.10
+## 🆕 1.5.11
 🇫🇷
-- **Voix qui ne se téléchargeaient pas** 🎙️ : si Windows refuse le certificat (« certificat expiré »), Apex réessaie avec sa propre liste. Vaut aussi pour la vérification des mises à jour.
-- **Moins de chutes d'images/s** 🖥️ : « température des pneus » est mieux compris par la reconnaissance rapide, même avec un micro faible.
-- **Spotter** 🚗 : il ne parle plus pour les voitures fantômes (qualif, essais en ligne).
+- **iRacing** 🔧 : « répare tout » marche enfin (réparation rapide s'il t'en reste, sinon l'ingé te dit de rester arrêté).
+- **AC EVO** 🅿️ : plus de voitures aux stands annoncées par le spotter ou comme « voiture arrêtée ».
+- **Trafic plus calme** 🚗 : rien après le damier, « ils sont là » une seule fois par voiture.
+- **Essais et qualif** ⏱️ : les écarts comparent les meilleurs tours (plus de « 1108 secondes devant »).
+- **« Répète la température des pneus »** redonne les pneus, et « noter un pilote » vise le bon (par son nom aussi, « pas lui » pour corriger).
 
 🇬🇧
-- **Voices that wouldn't download** 🎙️: if Windows rejects the certificate ("certificate has expired"), Apex retries with its own list. Same for the update check.
-- **Fewer FPS drops** 🖥️: "tyre temperatures" is better understood by the quick recognition, even with a quiet mic.
-- **Spotter** 🚗: no more calls for ghost cars (qualifying, online practice).
+- **iRacing** 🔧: "repair everything" finally works (fast repair if you have one left, otherwise the engineer tells you to stay stopped).
+- **AC EVO** 🅿️: cars in the pits are no longer called by the spotter or as "stopped cars".
+- **Calmer traffic** 🚗: nothing after the flag, "they're here" once per car.
+- **Practice and quali** ⏱️: gaps compare best laps (no more "1108 seconds ahead").
+- **"Repeat the tyre temperatures"** gives the tyres again, and "mark a driver" aims at the right one (by name too, "not him" to correct).
 
 ## 1.4.5
 🇫🇷

@@ -113,3 +113,21 @@ def test_pneus_par_roue_iracing(monkeypatch):
     vu.clear()
     out = iracing.set_pit(None, (0, 1))  # « change juste les avant » : avant, aucune roue
     assert (iracing.PIT_LF, 0) in vu and (iracing.PIT_RF, 0) in vu and out == ["2 pneus neufs"]
+
+
+def test_repare_tout_en_iracing(monkeypatch):
+    """30/12 (joueur iRacing) : « répare tout » : réparation rapide s'il en reste, sinon rester arrêté."""
+    import iracing
+
+    i18n.set_lang("fr")
+    vu = []
+    monkeypatch.setattr(iracing, "pit_command", lambda *a: vu.append(a) or True)
+    monkeypatch.setattr(iracing.time, "sleep", lambda x: None)
+    out = iracing.set_pit(None, (), "all", 2, 0.0)
+    assert (iracing.PIT_FAST_REPAIR,) in vu and "réparation rapide demandée (il t'en reste 2)" in out
+    vu.clear()
+    out = iracing.set_pit(None, (), "all", 0, 41.6)
+    assert (iracing.PIT_FAST_REPAIR,) not in vu and "environ 42 secondes" in out[0]
+    vu.clear()
+    iracing.set_pit(None, (), None, 3, 0.0)  # pas demandé : on ne gaspille pas une réparation rapide
+    assert (iracing.PIT_FAST_REPAIR,) not in vu

@@ -1,5 +1,21 @@
 # Apex Radio — historique des versions / changelog
 
+## 1.5.11
+- 🇫🇷 **iRacing, « répare tout »** : Apex demande la réparation rapide s'il t'en reste ; sinon il te dit de rester arrêté jusqu'au bout des réparations (avec le temps). Avant, il disait « on répare tout » sans rien faire.
+- 🇬🇧 **iRacing, "repair everything"**: Apex requests a fast repair if you have one left; otherwise it tells you to stay stopped until repairs are done. Before, it said "full repairs" and did nothing.
+- 🇫🇷 **AC EVO, voitures aux stands** : le spotter n'annonce plus les voitures garées ou à l'arrêt (ni rien quand tu es aux stands), et les voitures dans la voie des stands ou les garages ne sont plus annoncées comme « voiture arrêtée ».
+- 🇬🇧 **AC EVO, cars in the pits**: the spotter no longer calls parked or stopped cars (nor anything while you're in the pits), and cars in the pit lane or garages are no longer called "stopped cars".
+- 🇫🇷 **Trafic plus calme** : plus d'annonces de voitures derrière après le damier, et « Les 2 Hypercar sont là » une seule fois par voiture.
+- 🇬🇧 **Calmer traffic calls**: no more cars-behind calls after the flag, and "The 2 Hypercars are here" once per car.
+- 🇫🇷 **Écarts en essais et qualif** : l'ingé compare les meilleurs tours (« Chapman est 1,2 seconde plus rapide ») au lieu d'écarts sans sens (« 1108 secondes devant »).
+- 🇬🇧 **Gaps in practice and quali**: the engineer compares best laps instead of meaningless gaps.
+- 🇫🇷 **« Répète la température des pneus »** redonne les températures, « répète » ne répète plus « Pas compris », et « température pénale / peneuse » est compris.
+- 🇬🇧 **"Repeat the tyre temperatures"** gives them again, and "repeat" no longer repeats "Didn't get that".
+- 🇫🇷 **Noter un pilote** : Apex vise le pilote qui était près de toi pendant les 15 dernières secondes, on peut dire son nom (« note Dupont dangereux »), et « pas lui » corrige.
+- 🇬🇧 **Marking a driver**: Apex aims at who was near you over the last 15 seconds, you can say his name, and "not him" corrects it.
+- 🇫🇷 **Setup à la radio en fin de course** : le réglage et pourquoi, sans les valeurs illisibles à l'oreille ; elles restent dans l'atelier.
+- 🇬🇧 **End-of-race setup on the radio**: the setting and why, without values that make no sense out loud.
+
 ## 1.5.10
 - 🇫🇷 **Spotter** : de nouveau coupé en qualif (voitures fantômes sur LMU), et en pause 3 minutes si une voiture passe à travers la tienne (fantômes en essais en ligne).
 - 🇬🇧 **Spotter**: off again in qualifying (ghost cars in LMU), and paused for 3 minutes when a car drives through yours (ghosts in online practice).

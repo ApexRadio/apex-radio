@@ -584,7 +584,10 @@ class PitCrew:
         self.busy = True
         if getattr(s, "game", "lmu") == "iracing" and not self.demo:
             add = None if fuel_total is None else max(0.0, fuel_total - (s.fuel or 0.0))
-            threading.Thread(target=self._run_iracing, args=(add, tyres), daemon=True).start()
+            secs = (getattr(s, "ir_repair", 0.0) or 0.0) + (getattr(s, "ir_repair_opt", 0.0) or 0.0)
+            threading.Thread(
+                target=self._run_iracing, args=(add, tyres, repair, getattr(s, "ir_fast_repairs", 0) or 0, secs), daemon=True
+            ).start()
             return
         threading.Thread(
             target=self._run,
@@ -599,13 +602,13 @@ class PitCrew:
             daemon=True,
         ).start()
 
-    def _run_iracing(self, fuel_add, tyres) -> None:
-        """iRacing : ordres de stand du SDK (comme #fuel / #lf dans le chat). Pas de réparation rapide
-        automatique : elles sont comptées, le pilote décide lui-même."""
+    def _run_iracing(self, fuel_add, tyres, repair=None, fast_left=0, repair_secs=0.0) -> None:
+        """iRacing : ordres de stand du SDK (comme #fuel / #lf dans le chat). La réparation rapide (comptée) n'est
+        demandée que si le pilote a dit « répare tout »."""
         try:
             import iracing
 
-            done = iracing.set_pit(fuel_add, tyres)
+            done = iracing.set_pit(fuel_add, tyres, repair, fast_left, repair_secs)
             if done:
                 self.status = L("✓ Réglé : ", "✓ Set: ") + ", ".join(done)
                 self._say(L("Stand réglé : ", "Pit stop set: ") + ", ".join(done) + ".")

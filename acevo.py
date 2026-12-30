@@ -510,6 +510,11 @@ class _Page:
 
 
 PIT_CELL = 6.0  # m : taille des cases de la zone des stands apprise sur tes passages
+# 30/12 (Discord AC EVO : « le spotter détecte les voitures au stand, annoncées comme voitures arrêtées ») :
+# une voiture à plus de 13 m de ta trajectoire n'est pas sur la piste (voie des stands le long de la ligne droite,
+# garages, ou hors piste) : elle n'est pas « arrêtée sur la piste »
+OFF_LINE = 13.0
+SPOT_MIN_SPEED = 8.0  # m/s : une voiture plus lente (au garage, arrêtée) n'est pas annoncée par le spotter
 
 
 def _xz(c) -> tuple[float, float]:
@@ -540,6 +545,10 @@ class TrackLine:
         return sum(1 for p in self.pts if p) > self.N * 0.6
 
     def where(self, x: float, z: float) -> float | None:
+        return self.where_d(x, z)[0]
+
+    def where_d(self, x: float, z: float) -> tuple[float | None, float]:
+        """(progression dans le tour, distance en m à ta trajectoire)."""
         best, bf = None, None
         for i, p in enumerate(self.pts):
             if p:
@@ -547,8 +556,8 @@ class TrackLine:
                 if best is None or d < best:
                     best, bf = d, (i + 0.5) / self.N
         if best is None or best > 60**2:  # trop loin du tracé (voie des stands, garage…)
-            return None
-        return bf
+            return None, 999.0
+        return bf, math.sqrt(best)
 
 
 def freeroam(session_name: str, track: str = "", config: str = "") -> bool:
@@ -676,8 +685,22 @@ class ACEvoSource:
         mx, mz = _xz(g.carCoords[pi])
         if not (g.inPitLane or g.carLocation in (1, 2, 3)):
             self.line.learn(mx, mz, float(g.npos))  # apprend le tracé ~25 fois/s
-        ids = [i for i in range(min(n, 60)) if i != pi]
-        others = [_xz(g.carCoords[i]) for i in ids]
+        now = time.monotonic()
+        if g.inPitLane or g.carLocation in (1, 2, 3):
+            return None  # toi aux stands : personne à annoncer (les voitures dans leur garage à côté de toi)
+        prev = self.__dict__.setdefault("_sprev", {})
+        ids, others = [], []
+        for i in range(min(n, 60)):
+            if i == pi:
+                continue
+            o = _xz(g.carCoords[i])
+            p = prev.get(i)
+            prev[i] = (o[0], o[1], now)
+            if p and now - p[2] > 0.01:
+                if math.hypot(o[0] - p[0], o[1] - p[1]) / (now - p[2]) < SPOT_MIN_SPEED:
+                    continue  # à l'arrêt ou presque : au garage, dans la voie des stands, ou arrêtée (dite ailleurs)
+            ids.append(i)
+            others.append(o)
         # radar : un identifiant par voiture, pour voir celles qui arrivent vite derrière (pas de cap des autres ici)
         cars = [{"id": i, "x": o[0], "z": o[1]} for i, o in zip(ids, others)]
         return {"me": (mx, mz), "others": others, "t": time.monotonic() - self._t0, "cars": cars}
@@ -950,7 +973,8 @@ class ACEvoSource:
                 continue
             x, z = _xz(g.carCoords[i])
             mine = i == pi
-            f = s.lap_frac if mine else (self.line.where(x, z) if self.line.ready() else None)
+            fd = (s.lap_frac, 0.0) if mine else (self.line.where_d(x, z) if self.line.ready() else (None, 999.0))
+            f, dline = fd
             prev = self._prev.get(i)
             spd = math.hypot(x - prev[0], z - prev[1]) / max(1e-3, now - prev[2]) if prev else 0.0
             self._prev[i] = (x, z, now)
@@ -969,7 +993,7 @@ class ACEvoSource:
                     "cls": s.car_class,
                     "p": s.position if mine else 0,
                     "me": mine,
-                    "pits": not mine and (f is None or self._in_pit_zone(x, z)),
+                    "pits": not mine and (f is None or dline > OFF_LINE or self._in_pit_zone(x, z)),
                     "rel": "",
                     "best": s.best_lap if mine else None,
                     "name": "",

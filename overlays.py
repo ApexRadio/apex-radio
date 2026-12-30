@@ -488,6 +488,27 @@ def on_a_screen(x: int, y: int, w: int, h: int) -> bool:
         return True
 
 
+def screens() -> str:
+    """Les écrans vus par Windows (pour le journal) : « 0,0 2560x1440 ; 2560,0 2560x1440 »."""
+    if sys.platform != "win32":
+        return "?"
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        out = []
+        proto = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(wintypes.RECT), ctypes.c_void_p)
+
+        def cb(_h, _dc, r, _d):
+            out.append(f"{r.contents.left},{r.contents.top} {r.contents.right - r.contents.left}x{r.contents.bottom - r.contents.top}")
+            return 1
+
+        ctypes.windll.user32.EnumDisplayMonitors(None, None, proto(cb), None)
+        return " ; ".join(out) or "?"
+    except Exception as e:
+        return repr(e)
+
+
 def driving(snap) -> bool:
     """Vraiment en piste : dans la voiture et pas arrêté au garage (25/12, Laurent : « c'est chiant de les avoir
     quand t'es dans le menu »). Au garage de LMU, on est dans les menus de la séance (setup, stratégie, départ)."""
@@ -672,10 +693,9 @@ class Overlays:
         w, h = self._size(name)
         x, y = self.cfg["pos"].get(name) or self._default_pos(name)
         if not on_a_screen(x, y, w, h):
-            # 30/12 (Paul) : bloc enregistré sur un écran débranché ou hors de l'écran : invisible, impossible à déplacer
-            # la position enregistrée est gardée (écran rebranché plus tard) : on affiche juste à la place par défaut
-            print(f"  Overlay {name} : hors de l'écran ({x}, {y}), affiché à sa place par défaut")
-            x, y = self._default_pos(name)
+            # 30/12 : seulement noté dans le journal. Chez Laurent (3 écrans), Windows répondait « hors de l'écran »
+            # pour des blocs bien visibles : on ne déplace plus rien tout seul, le bouton « Remettre à leur place » le fait.
+            print(f"  Overlay {name} : peut-être hors de l'écran ({x}, {y}) ; écrans vus : {screens()}")
         win = webview.create_window(
             f"Apex Radio overlay {name}",
             f"{self.base}/ov?b={name}",

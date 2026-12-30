@@ -21,3 +21,7 @@ def test_position_gardee_si_ecran_absent():
 
     src = inspect.getsource(overlays.Overlays._create)
     assert 'self.cfg["pos"].pop' not in src
+
+
+def test_ecrans_hors_windows():
+    assert overlays.screens() == "?"

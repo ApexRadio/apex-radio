@@ -1634,7 +1634,7 @@ function renderEvo(E, checks) {
   $("wsevoerr").textContent = E.error || "";
   const ch = E.changes || [];
   $("wsevostatus").textContent = !E.current ? T("Choisis d'abord le setup chargé dans le jeu (étape 1).", "First choose the setup loaded in the game (step 1).")
-    : (WS.analysis_laps || 0) < 3 ? T(`Fais quelques tours propres : l'analyse en a ${WS.analysis_laps || 0}, il en faut au moins 3.`, `Do a few clean laps: the analysis has ${WS.analysis_laps || 0}, it needs at least 3.`)
+    : (WS.analysis_laps || 0) < 3 ? T(`Fais 3 tours propres avec ce setup, sans sortie de piste ni passage au stand (${WS.analysis_laps || 0} sur 3 pour l'instant). Les propositions s'afficheront ensuite, avec une case à cocher pour chacune.`, `Do 3 clean laps with this setup, without going off or pitting (${WS.analysis_laps || 0} of 3 so far). The suggestions will then appear, each with a checkbox.`)
     : ch.length ? T("Coche les réglages à appliquer :", "Tick the changes to apply:") : T("Rien à changer pour l'instant : la voiture est équilibrée.", "Nothing to change for now: the car is balanced.");
   const show = (WS.analysis_laps || 0) >= 3 ? ch : [];
   $("wsevotable").innerHTML = show.length ? `<tr><th></th><th>${T("Réglage", "Setting")}</th><th>${T("Actuel", "Current")}</th><th>${T("Proposé", "Suggested")}</th></tr>` + show.map(c => {
@@ -1725,7 +1725,7 @@ async function wsLoad(keepChecks) {
   else if (!WS.current) $("wsstatus").textContent = T("Choisis d'abord le setup chargé dans le jeu (étape 1).", "First choose the setup loaded in the game (step 1).");
   renderRace();
   if (WS.factory || !WS.current) {}
-  else if ((WS.analysis_laps || 0) < 3 && !ch.some(c => c.live || c.fuel)) $("wsstatus").textContent = T(`Fais quelques tours propres : l'analyse en a ${WS.analysis_laps || 0}, il en faut au moins 3.`, `Do a few clean laps: the analysis has ${WS.analysis_laps || 0}, it needs at least 3.`);
+  else if ((WS.analysis_laps || 0) < 3 && !ch.some(c => c.live || c.fuel)) $("wsstatus").textContent = T(`Fais 3 tours propres avec ce setup, sans sortie de piste ni passage au stand (${WS.analysis_laps || 0} sur 3 pour l'instant). Les propositions s'afficheront ensuite, avec une case à cocher pour chacune.`, `Do 3 clean laps with this setup, without going off or pitting (${WS.analysis_laps || 0} of 3 so far). The suggestions will then appear, each with a checkbox.`);
   else if (WS.fixed && !ch.length) $("wsstatus").textContent = T("Setup fixe : pas de changement de réglages proposé.", "Fixed setup: no setup changes suggested.");
   else $("wsstatus").textContent = ch.length ? T("Coche les réglages à appliquer :", "Tick the changes to apply:") : T("Rien à changer pour l'instant : la voiture est équilibrée.", "Nothing to change for now: the car is balanced.");
   $("wstable").innerHTML = ch.length ? `<tr><th></th><th>${T("Réglage", "Setting")}</th><th>${T("Actuel", "Current")}</th><th>${T("Proposé", "Suggested")}</th></tr>` + ch.map(c => {

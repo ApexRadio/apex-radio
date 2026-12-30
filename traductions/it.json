@@ -2364,25 +2364,25 @@
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1971",
+   "ou": "app.py:1972",
    "texte": "Prova radio, mi senti qui?"
   },
   {
    "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
    "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1991",
+   "ou": "app.py:1992",
    "texte": "Scarico la voce di {1}, {2} prende la radio tra un minuto."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1998",
+   "ou": "app.py:1999",
    "texte": "Prova radio. Mi ricevi? Siamo pronti per la gara."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2386",
+   "ou": "app.py:2387",
    "texte": "Questa cartella non contiene setup LMU."
   },
   {
@@ -9364,28 +9364,28 @@
    "texte": "Box in questo giro, fine dello stint{0}."
   },
   {
+   "fr": "Choisis d'abord le setup que tu utilises.",
+   "en": "First choose the setup you're using.",
+   "ou": "setups.py:1018",
+   "texte": "Prima scegli il setup che usi."
+  },
+  {
+   "fr": "Fichier introuvable.",
+   "en": "File not found.",
+   "ou": "setups.py:1021",
+   "texte": "File non trovato."
+  },
+  {
    "fr": "Ce setup est pour une {0}, mais tu roules en {1}. Charge au garage un setup de ta voiture (Apex le détecte tout seul) ou choisis-le dans la liste.",
    "en": "This setup is for a {0}, but you're driving a {1}. Load a setup for your car in the garage (Apex detects it) or pick it in the list.",
-   "ou": "setups.py:1003",
+   "ou": "setups.py:1030",
    "texte": "Questo setup è per una {0}, ma guidi una {1}. Carica ai box un setup della tua macchina (Apex lo rileva da solo) o sceglilo nella lista."
   },
   {
    "fr": "GENERAL",
    "en": "FuelSetting",
-   "ou": "setups.py:1024",
+   "ou": "setups.py:1051",
    "texte": "GENERAL"
-  },
-  {
-   "fr": "FRONTLEFT",
-   "en": "FRONTRIGHT",
-   "ou": "setups.py:1054",
-   "texte": "FRONTLEFT"
-  },
-  {
-   "fr": "REARLEFT",
-   "en": "REARRIGHT",
-   "ou": "setups.py:1054",
-   "texte": "REARLEFT"
   },
   {
    "fr": "Aileron avant",
@@ -9538,292 +9538,316 @@
    "texte": "Tampone del terzo elemento posteriore"
   },
   {
+   "fr": "FRONTLEFT",
+   "en": "FRONTRIGHT",
+   "ou": "setups.py:1081",
+   "texte": "FRONTLEFT"
+  },
+  {
+   "fr": "REARLEFT",
+   "en": "REARRIGHT",
+   "ou": "setups.py:1081",
+   "texte": "REARLEFT"
+  },
+  {
    "fr": "{0} (et {1} autre{2})",
    "en": "{0} (and {1} more)",
-   "ou": "setups.py:1093",
+   "ou": "setups.py:1120",
    "texte": "{0} (e {1} {2?altri:altro})"
   },
   {
    "fr": "F*",
    "en": "R*",
-   "ou": "setups.py:1190",
+   "ou": "setups.py:1217",
    "texte": "F*"
   },
   {
    "fr": "freins {0} trop chauds ({1} °C)",
    "en": "{0} brakes too hot ({1} °C)",
-   "ou": "setups.py:1209",
+   "ou": "setups.py:1236",
    "texte": "freni {0} troppo caldi ({1} °C)"
   },
   {
    "fr": "freins {0} trop froids ({1} °C)",
    "en": "{0} brakes too cold ({1} °C)",
-   "ou": "setups.py:1211",
+   "ou": "setups.py:1238",
    "texte": "freni {0} troppo freddi ({1} °C)"
   },
   {
    "fr": "eau",
    "en": "water",
-   "ou": "setups.py:1216",
+   "ou": "setups.py:1243",
    "texte": "acqua"
   },
   {
    "fr": "huile",
    "en": "oil",
-   "ou": "setups.py:1217",
+   "ou": "setups.py:1244",
    "texte": "olio"
   },
   {
    "fr": "moteur trop chaud ({0} {1} °C)",
    "en": "engine too hot ({0} {1} °C)",
-   "ou": "setups.py:1220",
+   "ou": "setups.py:1247",
    "texte": "motore troppo caldo ({0} {1} °C)"
   },
   {
    "fr": "moteur trop froid ({0} {1} °C)",
    "en": "engine too cold ({0} {1} °C)",
-   "ou": "setups.py:1222",
+   "ou": "setups.py:1249",
    "texte": "motore troppo freddo ({0} {1} °C)"
   },
   {
    "fr": "vibreurs mal encaissés, la voiture saute",
    "en": "kerbs badly absorbed, the car is jumping",
-   "ou": "setups.py:1228",
+   "ou": "setups.py:1255",
    "texte": "cordoli assorbiti male, l'auto salta"
   },
   {
    "fr": "la roue décolle après les bosses et les vibreurs",
    "en": "the wheel lifts off after bumps and kerbs",
-   "ou": "setups.py:1232",
+   "ou": "setups.py:1259",
    "texte": "la ruota si stacca dopo le buche e i cordoli"
   },
   {
    "fr": "la suspension talonne sur sa butée",
    "en": "the suspension is hitting its bump stop",
-   "ou": "setups.py:1236",
+   "ou": "setups.py:1263",
    "texte": "la sospensione batte sul tampone"
   },
   {
    "fr": "le fond touche à l'{0} à haute vitesse (appui)",
    "en": "the floor hits the ground at the {0} at high speed (downforce)",
-   "ou": "setups.py:1262",
+   "ou": "setups.py:1289",
    "texte": "il fondo tocca a terra {0} ad alta velocità (carico)"
   },
   {
    "fr": "le fond touche à l'{0} (bosses, vibreurs)",
    "en": "the floor hits the ground at the {0} (bumps, kerbs)",
-   "ou": "setups.py:1271",
+   "ou": "setups.py:1298",
    "texte": "il fondo tocca a terra {0} (avvallamenti, cordoli)"
   },
   {
    "fr": "à essayer : le fond reste à plus de 25 mm du sol, un cran plus bas donne plus d'appui",
    "en": "worth a try: the floor stays over 25 mm off the ground, one click lower gives more downforce",
-   "ou": "setups.py:1281",
+   "ou": "setups.py:1308",
    "texte": "da provare: il fondo resta a più di 25 mm da terra, uno scatto più in basso dà più carico"
   },
   {
    "fr": "températures du pneu {0}",
    "en": "{0} tyre temperatures",
-   "ou": "setups.py:1296",
+   "ou": "setups.py:1323",
    "texte": "Temperature gomme {0}"
   },
   {
    "fr": "Coche d'abord un conseil.",
    "en": "Tick a suggestion first.",
-   "ou": "setups.py:1385",
+   "ou": "setups.py:1412",
    "texte": "Seleziona prima un consiglio."
   },
   {
    "fr": "Rien à créer.",
    "en": "Nothing to create.",
-   "ou": "setups.py:1395",
+   "ou": "setups.py:1422",
    "texte": "Niente da creare."
   },
   {
    "fr": "Un fichier « {0} » existe déjà et n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "A file \"{0}\" already exists and wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1404",
+   "ou": "setups.py:1431",
    "texte": "Esiste già un file «{0}» non creato da Apex Radio: non lo tocco."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups. Lance Apex Radio en administrateur, ou déplace LMU hors de Program Files.",
    "en": "Windows won't allow writing to the setups folder. Run Apex Radio as administrator, or move LMU out of Program Files.",
-   "ou": "setups.py:1448",
+   "ou": "setups.py:1475",
    "texte": "Windows non permette di scrivere nella cartella dei setup. Avvia Apex Radio come amministratore o sposta LMU fuori da Programmi."
   },
   {
    "fr": "Donne un nom au fichier.",
    "en": "Give the file a name.",
-   "ou": "setups.py:1482",
+   "ou": "setups.py:1509",
    "texte": "Dai un nome al file."
   },
   {
    "fr": "Windows refuse l'écriture dans le dossier des setups.",
    "en": "Windows won't allow writing to the setups folder.",
-   "ou": "setups.py:1500",
+   "ou": "setups.py:1527",
    "texte": "Windows non permette di scrivere nella cartella dei setup."
   },
   {
    "fr": "autre fichier",
    "en": "separate file",
-   "ou": "setups.py:1510",
+   "ou": "setups.py:1537",
    "texte": "altro file"
   },
   {
    "fr": "Version introuvable.",
    "en": "Version not found.",
-   "ou": "setups.py:1531",
+   "ou": "setups.py:1558",
    "texte": "Versione non trovata."
   },
   {
    "fr": "« {0} » n'a pas été créé par Apex Radio : je n'y touche pas.",
    "en": "\"{0}\" wasn't created by Apex Radio: I won't touch it.",
-   "ou": "setups.py:1536",
+   "ou": "setups.py:1563",
    "texte": "«{0}» non è stato creato da Apex Radio: non lo tocco."
+  },
+  {
+   "fr": "Changé : {0}.",
+   "en": "Changed: {0}.",
+   "ou": "setups.py:164",
+   "texte": "Modificato: {0}."
+  },
+  {
+   "fr": "Changé : {0} et {1}.",
+   "en": "Changed: {0} and {1}.",
+   "ou": "setups.py:166",
+   "texte": "Modificato: {0} e {1}."
+  },
+  {
+   "fr": "Changé : {0}, {1} et un autre réglage.",
+   "en": "Changed: {0}, {1} and one more setting.",
+   "ou": "setups.py:168",
+   "texte": "Modificato: {0}, {1} e un'altra regolazione."
+  },
+  {
+   "fr": "Changé : {0}, {1} et {2} autres réglages.",
+   "en": "Changed: {0}, {1} and {2} more settings.",
+   "ou": "setups.py:173",
+   "texte": "Modificato: {0}, {1} e altre {2} regolazioni."
   },
   {
    "fr": "Tu roules avec le setup d'usine : il n'existe pas en fichier, donc Apex ne peut pas le modifier. Dans le garage de LMU, clique sur Enregistrer et donne-lui un nom (par exemple « Base »). Apex le détectera tout seul et pourra créer le setup modifié.",
    "en": "You're driving the default setup: it isn't saved as a file, so Apex can't change it. In the LMU garage, click Save and give it a name (for example \"Base\"). Apex will pick it up automatically and can then create the modified setup.",
-   "ou": "setups.py:216",
+   "ou": "setups.py:243",
    "texte": "Stai usando il setup predefinito: non esiste come file, quindi Apex non può modificarlo. Nel box di LMU, clicca su Salva e dagli un nome (per esempio «Base»). Apex lo rileverà automaticamente e potrà creare il setup modificato."
   },
   {
    "fr": "Qualif",
    "en": "Course",
-   "ou": "setups.py:421",
+   "ou": "setups.py:448",
    "texte": "Qualif"
   },
   {
    "fr": "Bilan du setup {0} : {1} plus rapide que {2}",
    "en": "Setup {0} review: {1} faster than {2}",
-   "ou": "setups.py:636",
+   "ou": "setups.py:663",
    "texte": "Bilancio dell'assetto {0}: {1} più veloce di {2}"
   },
   {
    "fr": "Bilan du setup {0} : même chrono que {1}",
    "en": "Setup {0} review: same lap time as {1}",
-   "ou": "setups.py:638",
+   "ou": "setups.py:665",
    "texte": "Bilancio dell'assetto {0}: stesso tempo di {1}"
   },
   {
    "fr": ", et ce problème a disparu : {0}",
    "en": ", and this problem is gone: {0}",
-   "ou": "setups.py:641",
+   "ou": "setups.py:668",
    "texte": ", e questo problema è sparito: {0}"
   },
   {
    "fr": ". On le garde.",
    "en": ". We keep it.",
-   "ou": "setups.py:642",
+   "ou": "setups.py:669",
    "texte": ". Lo teniamo."
   },
   {
    "fr": "Bilan du setup {0} : {1} plus lent que {2}",
    "en": "Setup {0} review: {1} slower than {2}",
-   "ou": "setups.py:645",
+   "ou": "setups.py:672",
    "texte": "Bilancio dell'assetto {0}: {1} più lento di {2}"
   },
   {
    "fr": ", et un nouveau problème : {0}",
    "en": ", and a new problem: {0}",
-   "ou": "setups.py:650",
+   "ou": "setups.py:677",
    "texte": ", e un problema nuovo: {0}"
   },
   {
    "fr": ". Je te conseille de revenir à {0}, c'est un bouton dans l'atelier.",
    "en": ". I'd go back to {0}, there's a button in the workshop.",
-   "ou": "setups.py:651",
+   "ou": "setups.py:678",
    "texte": ". Ti consiglio di tornare a {0}, c'è un pulsante nell'officina."
   },
   {
    "fr": "Bilan du setup {0} : pas de vraie différence avec {1}. Garde celui où tu te sens le mieux.",
    "en": "Setup {0} review: no real difference from {1}. Keep the one you feel best in.",
-   "ou": "setups.py:656",
+   "ou": "setups.py:683",
    "texte": "Bilancio dell'assetto {0}: nessuna vera differenza con {1}. Tieni quello in cui ti trovi meglio."
   },
   {
    "fr": "camber_less",
    "en": "camber_more",
-   "ou": "setups.py:718",
+   "ou": "setups.py:745",
    "texte": "camber_less"
   },
   {
    "fr": "pressure_down",
    "en": "pressure_up",
-   "ou": "setups.py:721",
+   "ou": "setups.py:748",
    "texte": "pressure_down"
   },
   {
    "fr": "plus fermé",
    "en": "more closed",
-   "ou": "setups.py:797",
+   "ou": "setups.py:824",
    "texte": "più chiuso"
   },
   {
    "fr": "plus ouvert",
    "en": "more open",
-   "ou": "setups.py:797",
+   "ou": "setups.py:824",
    "texte": "più aperto"
   },
   {
    "fr": "{0}{1} cran{2}",
    "en": "{0}{1} click{2}",
-   "ou": "setups.py:801",
+   "ou": "setups.py:828",
    "texte": "{0}{1} {2?click:click}"
   },
   {
    "fr": "réglage fait en piste",
    "en": "set on track",
-   "ou": "setups.py:877",
+   "ou": "setups.py:904",
    "texte": "regolato in pista"
   },
   {
    "fr": "{0} ({1} % à l'avant)",
    "en": "{0} ({1} % front)",
-   "ou": "setups.py:906",
+   "ou": "setups.py:933",
    "texte": "{0} ({1} % davanti)"
   },
   {
    "fr": "abs",
    "en": "AntilockBrakeSystemMapSetting",
-   "ou": "setups.py:911",
+   "ou": "setups.py:938",
    "texte": "abs"
   },
   {
    "fr": "{0} (sur {1})",
    "en": "{0} ({1})",
-   "ou": "setups.py:931",
+   "ou": "setups.py:958",
    "texte": "{0} (a {1})"
   },
   {
    "fr": "Essence au départ",
    "en": "Starting fuel",
-   "ou": "setups.py:962",
+   "ou": "setups.py:989",
    "texte": "Carburante alla partenza"
   },
   {
    "fr": "essence pour la qualif : ",
    "en": "fuel for qualifying: ",
-   "ou": "setups.py:969",
+   "ou": "setups.py:996",
    "texte": "carburante per le qualifiche: "
   },
   {
    "fr": "essence pour la course : ",
    "en": "fuel for the race: ",
-   "ou": "setups.py:971",
+   "ou": "setups.py:998",
    "texte": "carburante per la gara: "
-  },
-  {
-   "fr": "Choisis d'abord le setup que tu utilises.",
-   "en": "First choose the setup you're using.",
-   "ou": "setups.py:991",
-   "texte": "Prima scegli il setup che usi."
-  },
-  {
-   "fr": "Fichier introuvable.",
-   "en": "File not found.",
-   "ou": "setups.py:994",
-   "texte": "File non trovato."
   },
   {
    "fr": "Setup",
@@ -12214,10 +12238,10 @@
    "texte": "Prima scegli il setup caricato nel gioco (passo 1)."
   },
   {
-   "fr": "Fais quelques tours propres : l'analyse en a {0}, il en faut au moins 3.",
-   "en": "Do a few clean laps: the analysis has {0}, it needs at least 3.",
+   "fr": "Fais 3 tours propres avec ce setup, sans sortie de piste ni passage au stand ({0} sur 3 pour l'instant). Les propositions s'afficheront ensuite, avec une case à cocher pour chacune.",
+   "en": "Do 3 clean laps with this setup, without going off or pitting ({0} of 3 so far). The suggestions will then appear, each with a checkbox.",
    "ou": "ui/index.html:1637",
-   "texte": "Fai qualche giro pulito: l'analisi ne ha {0}, ne servono almeno 3."
+   "texte": "Fai 3 giri puliti con questo setup, senza uscite di pista né soste ai box ({0} su 3 finora). Poi compariranno le proposte, ognuna con una casella da spuntare."
   },
   {
    "fr": "Coche les réglages à appliquer :",
@@ -15797,5 +15821,8 @@
     "salva questo momento|salva questo|clip questo"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  "Fais quelques tours propres : l'analyse en a {0}, il en faut au moins 3.": "Fai qualche giro pulito: l'analisi ne ha {0}, ne servono almeno 3."
+ }
 }

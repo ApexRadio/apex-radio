@@ -557,6 +557,11 @@ _REPEAT_FILL = set(
 )
 
 
+def _asks_repeat(text: str) -> bool:
+    """Une phrase de l'ingé qui demande de répéter (« Pas compris, répète ? ») : rien à répéter dedans."""
+    return bool(re.search(r"pas compris|pas sur d avoir compris|didn t get that|not sure i got that", _norm(text)))
+
+
 def _repeat_topic(t: str) -> bool:
     """« répète la température des pneus » : il reste un vrai sujet une fois les mots de « répète » retirés."""
     rest = [w for w in re.findall(r"[a-z]+", t or "") if w not in _REPEAT_FILL]
@@ -1753,7 +1758,8 @@ def command(text: str) -> str | None:
         if cmd == "repeat" and _repeat_topic(t):
             continue  # 30/12 (Kinou) : « répète la température des pneus » : il redemande les pneus, pas la dernière phrase
         if cmd == "repeat" and ENG is not None:
-            last = next((m["text"] for m in ENG.radio if not m.get("me")), None)
+            # 30/12 (Kinou) : « répète » juste après « Pas compris, répète ? » répétait… « Pas compris » : on le saute
+            last = next((m["text"] for m in ENG.radio if not m.get("me") and not _asks_repeat(m.get("text", ""))), None)
             return L(f"Je répète : {last}", f"I repeat: {last}") if last else L("Je n'ai encore rien dit.", "I haven't said anything yet.")
     return None
 
@@ -2608,6 +2614,7 @@ FIXES = [
     [r"^(la |ma )?(defense|des sens|de sens)$", "essence"],
     # 30/12 (Kinou) : « Températurepeneur », « Température pénale », « température peneuse »
     [r"\btemperature ?(des |de mes )?(pe ?neu\w*|penale\w*|pneur\w*|peneur\w*)", "temperature des pneus"],
+    [r"\btamperature\b", "temperature"],
 ]
 
 

@@ -25,3 +25,10 @@ def test_ecart_en_essais_au_meilleur_tour():
     questions.LAST_TEXT = "infos devant"
     out = questions.gaps(s, None)
     assert "1108" not in out and "1,2 seconde" in out and "plus rapide" in out
+
+
+def test_repete_saute_pas_compris():
+    assert questions._asks_repeat("Pas compris, répète ?")
+    assert questions._asks_repeat("Bien reçu. Pas sûr d'avoir compris. Les pneus ? Répète-moi.")
+    assert not questions._asks_repeat("Sec. Air 17 degrés, piste 31.")
+    assert "temperature" in questions.fix_mishearing(questions._norm("Tampérature des pneus"))

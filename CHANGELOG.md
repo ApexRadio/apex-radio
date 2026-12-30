@@ -3,7 +3,7 @@
 ## 1.6.0
 - 🇫🇷 **Écarts en essais et qualif** : l'ingé compare les meilleurs tours (« Chapman est 1,2 seconde plus rapide ») au lieu d'écarts sans sens (« 1108 secondes devant »).
 - 🇬🇧 **Gaps in practice and quali**: the engineer compares best laps ("Chapman is 1.2 seconds quicker") instead of meaningless gaps ("1108 seconds ahead").
-- 🇫🇷 **« Répète la température des pneus »** redonne les températures (au lieu de répéter la dernière alerte), et « température pénale / peneuse » est compris.
+- 🇫🇷 **« Répète la température des pneus »** redonne les températures (au lieu de répéter la dernière alerte), « répète » ne répète plus « Pas compris », et « température pénale / peneuse » est compris.
 - 🇬🇧 **"Repeat the tyre temperatures"** gives the temperatures again (instead of repeating the last call).
 - 🇫🇷 **Changer de voix à la voix** : « prends la voix de Paul », « mets la voix d'Estelle » (elle se télécharge si besoin).
 - 🇬🇧 **Change voice by voice**: "switch to the voice of John", "use Kristin's voice" (downloaded if needed).

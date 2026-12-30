@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- 🇫🇷 **Overlays perdus** : un bloc enregistré hors de l'écran (écran débranché…) revient tout seul à sa place, et un bouton « Remettre à leur place » replace tous les blocs.
+- 🇬🇧 **Lost overlays**: a block saved off-screen (unplugged monitor…) comes back on its own, and a "Put them back in place" button resets every block.
 - 🇫🇷 **Spotter** : de nouveau coupé en qualif (voitures fantômes sur LMU), et en pause 3 minutes si une voiture passe à travers la tienne.
 - 🇬🇧 **Spotter**: off again in qualifying (ghost cars in LMU), and paused for 3 minutes when a car drives through yours.
 - 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.

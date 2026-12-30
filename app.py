@@ -1379,7 +1379,13 @@ def make_handler(state: State):
                 req = json.loads(self.rfile.read(n) or b"{}") if n else {}
                 ov = state.ov
                 res = (
-                    ov.toggle_move() if self.path.endswith("/move") else ov.toggle_hidden() if self.path.endswith("/hide") else ov.set(req)
+                    ov.toggle_move()
+                    if self.path.endswith("/move")
+                    else ov.toggle_hidden()
+                    if self.path.endswith("/hide")
+                    else ov.reset_positions()
+                    if self.path.endswith("/reset")
+                    else ov.set(req)
                 )
                 body = json.dumps(res).encode()
                 self.send_response(200)

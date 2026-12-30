@@ -1017,26 +1017,33 @@ class FuelBook:
             )
             return out
         litres = math.ceil((laps + 1) * fpl)  # + 1 tour : tour de formation et marge
+        total = litres
         cap = d.get("cap")
         stop = bool(cap and litres > cap)
+        extra = ""
         if stop:
             litres = int(cap)
+            # 30/12 (joueur) : « plus que le réservoir », c'est bien, mais combien en tout ? Le total, les arrêts, et ce
+            # qu'il faudra remettre au stand.
+            add = total - litres
+            stops = math.ceil(add / cap)
+            if stops == 1:
+                extra = L(
+                    f" — {total} L au total, plus que le réservoir : pars plein, 1 arrêt, environ {add} L à remettre",
+                    f" — {total} L in total, more than the tank: start full, 1 stop, about {add} L to add",
+                )
+            else:
+                extra = L(
+                    f" — {total} L au total, plus que le réservoir : pars plein, {stops} arrêts, environ {add} L à remettre en tout",
+                    f" — {total} L in total, more than the tank: start full, {stops} stops, about {add} L to add overall",
+                )
         out.update(
             {
                 "laps": laps,
                 "litres": litres,
+                "total": total,
                 "stop": stop,
-                "why": dec(
-                    L(f"{laps} tours × {fpl:.2f} L + 1 tour de marge", f"{laps} laps × {fpl:.2f} L + 1 lap margin")
-                    + (
-                        L(
-                            " — plus que le réservoir : plein, et un arrêt sera nécessaire",
-                            " — more than the tank: full tank, and a stop will be needed",
-                        )
-                        if stop
-                        else ""
-                    )
-                ),
+                "why": dec(L(f"{laps} tours × {fpl:.2f} L + 1 tour de marge", f"{laps} laps × {fpl:.2f} L + 1 lap margin") + extra),
             }
         )
         return out

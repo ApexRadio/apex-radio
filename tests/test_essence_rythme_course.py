@@ -32,3 +32,14 @@ def test_qualif_garde_les_essais(tmp_path, monkeypatch):
     )
     r = b.suggest("T", "Qualif")
     assert r["litres"] == 11  # (3 + 2 + 0,5) x 2 L
+
+
+def test_plus_que_le_reservoir_dit_le_total(tmp_path, monkeypatch):
+    """30/12 (joueur) : 110 min, 33 tours à 6,47 L : le total, les arrêts et ce qu'il faut remettre."""
+    b = _book(tmp_path, monkeypatch, {"T": {"fpl": 6.47, "avg": 200.0, "cap": 75, "race_laps": 33}})
+    r = b.suggest("T")
+    assert r["litres"] == 75 and r["total"] == 220 and r["stop"]
+    assert "220 L au total" in r["why"] and "2 arrêts" in r["why"] and "145 L" in r["why"]
+    b.data["T"]["race_laps"] = 15  # 16 x 6,47 = 104 L : 1 arrêt, 29 L
+    r = b.suggest("T")
+    assert "1 arrêt" in r["why"] and "29 L" in r["why"]

@@ -10402,16 +10402,22 @@
    "texte": "Gib die Renndauer ein, um den Startsprit zu berechnen."
   },
   {
-   "fr": "{0} tours × {1} L + 1 tour de marge",
-   "en": "{0} laps × {1} L + 1 lap margin",
-   "ou": "tactics.py:1030",
-   "texte": "{0} Runden × {1} L + 1 Runde Reserve"
+   "fr": " — {0} L au total, plus que le réservoir : pars plein, 1 arrêt, environ {1} L à remettre",
+   "en": " — {0} L in total, more than the tank: start full, 1 stop, about {1} L to add",
+   "ou": "tactics.py:1031",
+   "texte": " — {0} L insgesamt, mehr als der Tank: starte voll, 1 Stopp, etwa {1} L nachtanken"
   },
   {
-   "fr": " — plus que le réservoir : plein, et un arrêt sera nécessaire",
-   "en": " — more than the tank: full tank, and a stop will be needed",
-   "ou": "tactics.py:1032",
-   "texte": " — mehr als der Tank: volltanken, ein Stopp wird nötig sein"
+   "fr": " — {0} L au total, plus que le réservoir : pars plein, {1} arrêts, environ {2} L à remettre en tout",
+   "en": " — {0} L in total, more than the tank: start full, {1} stops, about {2} L to add overall",
+   "ou": "tactics.py:1036",
+   "texte": " — {0} L insgesamt, mehr als der Tank: starte voll, {1} Stopps, insgesamt etwa {2} L nachtanken"
+  },
+  {
+   "fr": "{0} tours × {1} L + 1 tour de marge",
+   "en": "{0} laps × {1} L + 1 lap margin",
+   "ou": "tactics.py:1046",
+   "texte": "{0} Runden × {1} L + 1 Runde Reserve"
   },
   {
    "fr": "Drapeau noir à rond orange : la voiture est trop abîmée, rentre au stand pour réparer.",
@@ -15905,5 +15911,8 @@
     "speicher das|behalte den moment|clip das|halte das fest"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  " — plus que le réservoir : plein, et un arrêt sera nécessaire": " — mehr als der Tank: volltanken, ein Stopp wird nötig sein"
+ }
 }

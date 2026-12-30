@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Essence de départ (Atelier)** : quand la course demande plus que le réservoir, Apex donne le total, le nombre d'arrêts et ce qu'il faudra remettre (« 220 L au total : pars plein, 2 arrêts, environ 145 L à remettre en tout »).
+- 🇬🇧 **Starting fuel (Workshop)**: when the race needs more than the tank, Apex gives the total, the number of stops and what to add ("220 L in total: start full, 2 stops, about 145 L to add overall").
 - 🇫🇷 **« Note ce pilote dangereux »** vise mieux : Apex regarde qui était près de toi pendant les 15 dernières secondes (pas seulement maintenant, il a pu partir le temps de le dire). On peut aussi dire son nom (« note Dupont dangereux »). Il dit toujours le nom, et si ce n'est pas le bon : « pas lui » ou « l'autre ».
 - 🇬🇧 **"Mark this driver as dangerous"** aims better: Apex looks at who was near you over the last 15 seconds. It always says the name, and if it's the wrong one: "not him" or "the other one".
 - 🇫🇷 **Écarts en essais et qualif** : l'ingé compare les meilleurs tours (« Chapman est 1,2 seconde plus rapide ») au lieu d'écarts sans sens (« 1108 secondes devant »).

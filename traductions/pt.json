@@ -10402,16 +10402,22 @@
    "texte": "Informe a duração da corrida para calcular o combustível de largada."
   },
   {
-   "fr": "{0} tours × {1} L + 1 tour de marge",
-   "en": "{0} laps × {1} L + 1 lap margin",
-   "ou": "tactics.py:1030",
-   "texte": "{0} voltas × {1} L + 1 volta de margem"
+   "fr": " — {0} L au total, plus que le réservoir : pars plein, 1 arrêt, environ {1} L à remettre",
+   "en": " — {0} L in total, more than the tank: start full, 1 stop, about {1} L to add",
+   "ou": "tactics.py:1031",
+   "texte": " — {0} L no total, mais do que o depósito: parte cheio, 1 paragem, cerca de {1} L a pôr"
   },
   {
-   "fr": " — plus que le réservoir : plein, et un arrêt sera nécessaire",
-   "en": " — more than the tank: full tank, and a stop will be needed",
-   "ou": "tactics.py:1032",
-   "texte": " — mais que o tanque: tanque cheio, e vai precisar de uma parada"
+   "fr": " — {0} L au total, plus que le réservoir : pars plein, {1} arrêts, environ {2} L à remettre en tout",
+   "en": " — {0} L in total, more than the tank: start full, {1} stops, about {2} L to add overall",
+   "ou": "tactics.py:1036",
+   "texte": " — {0} L no total, mais do que o depósito: parte cheio, {1} paragens, cerca de {2} L a pôr no total"
+  },
+  {
+   "fr": "{0} tours × {1} L + 1 tour de marge",
+   "en": "{0} laps × {1} L + 1 lap margin",
+   "ou": "tactics.py:1046",
+   "texte": "{0} voltas × {1} L + 1 volta de margem"
   },
   {
    "fr": "Drapeau noir à rond orange : la voiture est trop abîmée, rentre au stand pour réparer.",
@@ -15905,5 +15911,8 @@
     "guarda esse momento|salva esse momento|salva isso|clip isso"
    ]
   }
- ]
+ ],
+ "_anciennes": {
+  " — plus que le réservoir : plein, et un arrêt sera nécessaire": " — mais que o tanque: tanque cheio, e vai precisar de uma parada"
+ }
 }

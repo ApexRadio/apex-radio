@@ -57,6 +57,16 @@ export const SCHEMA = [
     version TEXT,
     PRIMARY KEY (joueur, jeu, circuit, groupe, voiture)
   )`,
+  // 28/12 : la clé du record dans Apex (records.json), pour le rendre tel quel après une réinstallation
+  `CREATE TABLE IF NOT EXISTS cles_records (
+    joueur TEXT NOT NULL,
+    jeu TEXT NOT NULL,
+    circuit TEXT NOT NULL,
+    groupe TEXT NOT NULL,
+    voiture TEXT NOT NULL,
+    cle TEXT NOT NULL,
+    PRIMARY KEY (joueur, jeu, circuit, groupe, voiture)
+  )`,
   `CREATE INDEX IF NOT EXISTS tours_voitures_classement ON tours_voitures(jeu, circuit, groupe, voiture, temps_ms)`,
   // les records d'avant le 28/12 : chacun avec sa voiture (rien à faire s'ils y sont déjà)
   `INSERT OR IGNORE INTO tours_voitures (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version)

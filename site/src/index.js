@@ -523,7 +523,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "tours_voitures", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
+    ["tours", "tours_voitures", "cles_records", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -630,12 +630,36 @@ export function lireTrophees(d) {
   return { niveaux, chiffres, total, palier: palier(total) };
 }
 
+/** 28/12 : un PC réinitialisé renvoie des trophées presque à zéro : on garde le meilleur niveau jamais atteint. */
+export function garderMeilleurs(t, ancien) {
+  if (!ancien) return t;
+  let av, ac;
+  try {
+    av = JSON.parse(ancien.niveaux || "{}");
+    ac = JSON.parse(ancien.chiffres || "{}");
+  } catch {
+    return t;
+  }
+  const niveaux = {};
+  let total = 0;
+  for (const id of Object.keys(t.niveaux)) {
+    const a = Number.isInteger(av[id]) ? av[id] : 0;
+    niveaux[id] = Math.max(t.niveaux[id], a);
+    total += niveaux[id];
+  }
+  const chiffres = { ...t.chiffres };
+  for (const k of ["heures", "victoires", "relais"]) if (Number.isInteger(ac[k])) chiffres[k] = Math.max(chiffres[k], ac[k]);
+  if (typeof ac.depuis === "string" && ac.depuis && (!chiffres.depuis || ac.depuis < chiffres.depuis)) chiffres.depuis = ac.depuis;
+  return { niveaux, chiffres, total, palier: palier(total) };
+}
+
 async function recevoirTrophees(req, env) {
   const j = await joueurJeton(req, env);
   if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
   const d = await lireJson(req, 4096);
-  const t = lireTrophees(d);
-  if (!t) return erreur(400, "donnees", "Trophées illisibles");
+  const lu = lireTrophees(d);
+  if (!lu) return erreur(400, "donnees", "Trophées illisibles");
+  const t = garderMeilleurs(lu, await env.DB.prepare("SELECT niveaux, chiffres FROM trophees WHERE joueur = ?").bind(j.id).first());
   const version = d.version == null ? null : texte(d.version, 20);
   await env.DB.prepare(
     `INSERT INTO trophees (joueur, total, palier, niveaux, chiffres, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -687,6 +711,15 @@ async function envoyerTour(req, env) {
   const quand = Number.isInteger(d.quand) && d.quand > Date.UTC(2020, 0, 1) && d.quand < maintenant + JOUR ? d.quand : maintenant;
   const version = d.version == null ? null : texte(d.version, 20);
   const groupe = classe || voiture;
+  // 28/12 : clé du record dans Apex (gardée même si le tour n'est pas meilleur : sert à « Récupérer mes records »)
+  const cleApex = typeof d.cle === "string" && d.cle.length <= 200 && !/[\u0000-\u001f]/.test(d.cle) ? d.cle : null;
+  if (cleApex)
+    await env.DB.prepare(
+      `INSERT INTO cles_records (joueur, jeu, circuit, groupe, voiture, cle) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe, voiture) DO UPDATE SET cle = excluded.cle`,
+    )
+      .bind(j.id, jeu, circuit, groupe, voiture, cleApex)
+      .run();
   // record avec cette voiture (28/12 : classement filtrable par voiture), puis meilleur de la catégorie
   const existe = await env.DB.prepare("SELECT temps_ms FROM tours_voitures WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND voiture = ?")
     .bind(j.id, jeu, circuit, groupe, voiture)
@@ -727,6 +760,20 @@ async function chiffres(env) {
   const r = json({ ok: true, pilotes, records, circuits, setups, trophees, telechargements, jeux: Object.keys(JEUX).length });
   r.headers.set("cache-control", "public, max-age=300"); // json() met no-store : ces chiffres peuvent attendre 5 min
   return r;
+}
+
+/** 28/12 : « Récupérer mes records » dans Apex, après une réinstallation : tous les records de ce joueur. */
+async function mesTours(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const r = await env.DB.prepare(
+    `SELECT t.jeu, t.circuit, t.groupe, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, c.cle FROM tours_voitures t
+     LEFT JOIN cles_records c ON c.joueur = t.joueur AND c.jeu = t.jeu AND c.circuit = t.circuit AND c.groupe = t.groupe AND c.voiture = t.voiture
+     WHERE t.joueur = ? ORDER BY t.quand DESC LIMIT ?`,
+  )
+    .bind(j.id, MAX_TOURS_JOUEUR)
+    .all();
+  return json({ ok: true, tours: r.results.map((x) => ({ ...x, secteurs: x.secteurs ? JSON.parse(x.secteurs) : null })) });
 }
 
 async function jeux(env) {
@@ -1227,6 +1274,7 @@ async function aiguiller(req, env, url) {
   if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
   if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);
   if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);
+  if (p === "/api/apex/mes-tours" && m === "GET") return mesTours(req, env);
   if (p === "/api/admin/defi/tourner" && m === "POST") return tournerDefisAdmin(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
   if (p === "/api/chiffres" && m === "GET") return chiffres(env);

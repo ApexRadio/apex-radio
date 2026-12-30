@@ -451,8 +451,11 @@ class NativeMap:
         wc.lpfnWndProc = self._proc
         wc.hInstance = hinst
         wc.hCursor = u.LoadCursorW(None, vp(32646))  # IDC_SIZEALL (seulement en mode déplacer : sinon la souris passe à travers)
-        wc.lpszClassName = "ApexRadioOverlay"
-        u.RegisterClassW(ctypes.byref(wc))  # déjà enregistrée (2e carte) : sans importance
+        # 30/12 : une classe PAR fenêtre. Avec une seule classe, la 2e fenêtre (le radar) recevait sa minuterie dans le
+        # code de la 1re (la carte) : il n'était jamais dessiné, donc invisible (Laurent : « tout s'affiche sauf le radar »)
+        cls = f"ApexRadioOverlay_{self.kind}_{id(self)}"
+        wc.lpszClassName = cls
+        u.RegisterClassW(ctypes.byref(wc))
         try:
             self.dpi = (u.GetDpiForSystem() or 96) / 96.0  # Windows 10 et plus
         except Exception:
@@ -460,7 +463,7 @@ class NativeMap:
         ex = 0x00080000 | 0x00000080 | 0x08000000 | 0x00000008 | 0x00000020  # LAYERED TOOLWINDOW NOACTIVATE TOPMOST TRANSPARENT
         self.hwnd = u.CreateWindowExW(
             ex,
-            "ApexRadioOverlay",
+            cls,
             f"Apex Radio overlay {self.kind}",
             0x80000000,
             self._x,

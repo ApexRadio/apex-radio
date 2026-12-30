@@ -52,3 +52,13 @@ def test_radar_disque_seulement():
     assert img.size == (260, 260) and img.getpixel((3, 3))[3] == 0  # coin hors du disque : vide
     assert img.getpixel((100, 70))[3] > 150  # dans le disque : le fond du radar
     assert natmap.render_radar(d, 260, True).getpixel((3, 3))[3] > 0  # mode déplacer : attrapable partout
+
+
+def test_une_classe_windows_par_fenetre():
+    """30/12 : carte et radar partageaient la même classe : le radar n'était jamais dessiné."""
+    import inspect
+
+    import natmap
+
+    src = inspect.getsource(natmap.NativeMap._run)
+    assert 'lpszClassName = "ApexRadioOverlay"' not in src and "self.kind" in src

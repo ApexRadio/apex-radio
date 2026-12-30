@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **AC EVO, voitures aux stands** : le spotter n'annonce plus les voitures garées ou à l'arrêt (ni rien quand tu es toi-même aux stands), et une voiture à plus de 13 m de ta trajectoire (voie des stands, garages) n'est plus annoncée comme « voiture arrêtée ».
+- 🇬🇧 **AC EVO, cars in the pits**: the spotter no longer calls parked or stopped cars (nor anything while you're in the pits), and a car more than 13 m from your line (pit lane, garages) is no longer called a "stopped car".
 - 🇫🇷 **iRacing, « répare tout »** : Apex demande la réparation rapide s'il t'en reste ; sinon il te dit de rester arrêté jusqu'au bout des réparations (avec le temps). Avant, il disait « on répare tout » sans rien faire.
 - 🇬🇧 **iRacing, "repair everything"**: Apex requests a fast repair if you have one left; otherwise it tells you to stay stopped until repairs are done (with the time). Before, it said "full repairs" and did nothing.
 - 🇫🇷 **Trafic plus calme** : plus d'annonces de voitures derrière après le damier, et « Les 2 Hypercar sont là » une seule fois par voiture (au moins 30 s entre deux).

@@ -2,6 +2,11 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 30/12/2026
+- Version test v1.6.0-test publiée (branche v160, annoncée dans #versions-test). Contient overlays-natif (carte et radar transparents, une classe Windows par fenêtre), changement de voix à la voix, atelier qui dit ses changements, carte du Pit Wall, overlays plus jamais déplacés tout seuls (journal : « écrans vus »).
+- Site : « Récupérer mes records » en ligne (restaurer-records fusionnée dans main).
+- À tester chez les testeurs : aileron au stand dans le vrai LMU, overlays avec zoom Windows 125/150 %, réglages à la voix avec d'autres micros.
+
 ## 29/12/2026 — 1.5.9 publique
 - **1.5.9 sortie à 16h50** (main b5328db + notes) : release v1.5.9 (installateur + plugin Stream Deck), annonce #annonces-news,
   OverTake mis à jour (fichier de liens ApexRadio-1.5.9-overtake.zip). Paquet Store ApexRadio-Store-1.5.9 (run 52556448778) : à

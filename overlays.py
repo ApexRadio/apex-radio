@@ -513,6 +513,12 @@ def screens() -> str:
         return repr(e)
 
 
+def radar_off_in(snap) -> bool:
+    """Qualif : les autres voitures sont souvent des fantômes (on passe à travers), le radar ne montre que du bruit.
+    Comme le spotter (alerts.py), il se coupe. Sauf en mode « Placer les overlays », pour le régler."""
+    return getattr(snap, "session", "") == "qualif"
+
+
 def driving(snap) -> bool:
     """Vraiment en piste : dans la voiture et pas arrêté au garage (25/12, Laurent : « c'est chiant de les avoir
     quand t'es dans le menu »). Au garage de LMU, on est dans les menus de la séance (setup, stratégie, départ)."""
@@ -881,6 +887,8 @@ class Overlays:
                         want = False
                     elif name == "radio" and want:
                         want = last_radio(radio, time.time(), self.cfg["hold"]) is not None
+                    elif name == "radar" and want and radar_off_in(snap):
+                        want = False  # 30/12 (Laurent) : en qualif, les voitures fantômes rendaient le radar « horrible »
                     elif name == "radar" and want and self.cfg["radar_hide"]:
                         want = self.radar is not None and self.radar.near()
                     self._show(name, want)

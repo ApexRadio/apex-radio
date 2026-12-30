@@ -25,3 +25,11 @@ def test_position_gardee_si_ecran_absent():
 
 def test_ecrans_hors_windows():
     assert overlays.screens() == "?"
+
+
+def test_radar_coupe_en_qualif():
+    from types import SimpleNamespace as N
+
+    assert overlays.radar_off_in(N(session="qualif"))
+    assert not overlays.radar_off_in(N(session="course"))
+    assert not overlays.radar_off_in(N(session="essais"))

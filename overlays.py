@@ -463,8 +463,27 @@ def on_a_screen(x: int, y: int, w: int, h: int) -> bool:
         import ctypes
         from ctypes import wintypes
 
+        u = ctypes.windll.user32
         pt = wintypes.POINT(int(x + w / 2), int(y + min(h, 40) / 2))  # le haut du bloc, là où on l'attrape
-        return bool(ctypes.windll.user32.MonitorFromPoint(pt, 0))  # MONITOR_DEFAULTTONULL
+        # 30/12 (Laurent, triple écran) : les positions sont en vrais pixels ; sans ça, Windows répond avec ses
+        # pixels « mis à l'échelle » et croyait hors de l'écran des blocs posés sur les écrans de droite.
+        old = None
+        try:
+            u.SetThreadDpiAwarenessContext.restype = ctypes.c_void_p
+            old = u.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4))  # PER_MONITOR_AWARE_V2
+        except Exception:
+            pass
+        try:
+            u.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
+            u.MonitorFromPoint.restype = ctypes.c_void_p
+            if u.MonitorFromPoint(pt, 0):  # MONITOR_DEFAULTTONULL
+                return True
+            # filet : dans le grand rectangle de tous les écrans, on laisse (un écran mal décrit ne perd rien)
+            vx, vy, vw, vh = (u.GetSystemMetrics(i) for i in (76, 77, 78, 79))
+            return vw <= 0 or (vx <= pt.x < vx + vw and vy <= pt.y < vy + vh)
+        finally:
+            if old:
+                u.SetThreadDpiAwarenessContext(ctypes.c_void_p(old))
     except Exception:
         return True
 
@@ -654,8 +673,8 @@ class Overlays:
         x, y = self.cfg["pos"].get(name) or self._default_pos(name)
         if not on_a_screen(x, y, w, h):
             # 30/12 (Paul) : bloc enregistré sur un écran débranché ou hors de l'écran : invisible, impossible à déplacer
-            print(f"  Overlay {name} : hors de l'écran ({x}, {y}), remis à sa place par défaut")
-            self.cfg["pos"].pop(name, None)
+            # la position enregistrée est gardée (écran rebranché plus tard) : on affiche juste à la place par défaut
+            print(f"  Overlay {name} : hors de l'écran ({x}, {y}), affiché à sa place par défaut")
             x, y = self._default_pos(name)
         win = webview.create_window(
             f"Apex Radio overlay {name}",

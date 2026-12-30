@@ -131,6 +131,14 @@ def current_id(lang: str | None = None) -> str:
     return vid if vid in VOICES and VOICES[vid][0] == lang else DEFAULT[lang]
 
 
+def _norm_name(n: str) -> str:
+    """« Nicola (Kokoro) » → « nicola », « Éloïse » → « eloise » : le prénom tel que la reconnaissance l'écrit."""
+    import unicodedata
+
+    n = unicodedata.normalize("NFD", str(n or "").split("(")[0]).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", n.split()[0] if n.split() else "")
+
+
 def L_ready(name: str) -> str:
     return i18n.L(f"Ici {name}, je prends la radio.", f"{name} here, I've got the radio.")
 

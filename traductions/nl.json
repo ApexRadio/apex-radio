@@ -2232,25 +2232,25 @@
   {
    "fr": "/tel",
    "en": "/phone",
-   "ou": "app.py:1343",
+   "ou": "app.py:1361",
    "texte": "/tel"
   },
   {
    "fr": "/api/ptt/down",
    "en": "/api/ptt/up",
-   "ou": "app.py:1362",
+   "ou": "app.py:1380",
    "texte": "/api/ptt/down"
   },
   {
    "fr": "Rien à répéter pour l'instant.",
    "en": "Nothing to repeat yet.",
-   "ou": "app.py:1366",
+   "ou": "app.py:1384",
    "texte": "Nog niets om te herhalen."
   },
   {
    "fr": "Radio en français.",
    "en": "Radio in English.",
-   "ou": "app.py:1374",
+   "ou": "app.py:1392",
    "texte": "Radio in het Nederlands."
   },
   {
@@ -2262,19 +2262,19 @@
   {
    "fr": "Radio check, voilà le son.",
    "en": "Radio check, this is the sound.",
-   "ou": "app.py:1484",
+   "ou": "app.py:1502",
    "texte": "Radiocheck, zo klinkt het."
   },
   {
    "fr": "Radio check, niveau du son.",
    "en": "Radio check, volume level.",
-   "ou": "app.py:1491",
+   "ou": "app.py:1509",
    "texte": "Radiocheck, volumeniveau."
   },
   {
    "fr": "/api/lmu/key",
    "en": "/api/lmu/chat",
-   "ou": "app.py:1496",
+   "ou": "app.py:1514",
    "texte": "/api/lmu/key"
   },
   {
@@ -2298,13 +2298,13 @@
   {
    "fr": "/api/setup/dir",
    "en": "/api/setup/pickdir",
-   "ou": "app.py:1664",
+   "ou": "app.py:1682",
    "texte": "/api/setup/dir"
   },
   {
    "fr": "Bien reçu, {0}.",
    "en": "Copy that, {0}.",
-   "ou": "app.py:1684",
+   "ou": "app.py:1702",
    "texte": "Begrepen, {0}."
   },
   {
@@ -2322,67 +2322,61 @@
   {
    "fr": "✅ Apex Radio est relié à ce salon : les chronos, setups et débriefs partagés par l'équipe arriveront ici.",
    "en": "✅ Apex Radio is linked to this channel: the team's shared lap times, setups and debriefs will arrive here.",
-   "ou": "app.py:1756",
+   "ou": "app.py:1774",
    "texte": "✅ Apex Radio is gekoppeld aan dit kanaal: de rondetijden, setups en debriefs die het team deelt komen hier binnen."
   },
   {
    "fr": "L'atelier AC EVO n'est pas prêt.",
    "en": "The AC EVO workshop isn't ready.",
-   "ou": "app.py:1831",
+   "ou": "app.py:1849",
    "texte": "De AC EVO-werkplaats is niet klaar."
   },
   {
    "fr": "Ce setup n'existe plus.",
    "en": "This setup no longer exists.",
-   "ou": "app.py:1845",
+   "ou": "app.py:1863",
    "texte": "Deze setup bestaat niet meer."
   },
   {
    "fr": "C'est enregistré dans {0}. Charge-le au garage.",
    "en": "Saved as {0}. Load it in the garage.",
-   "ou": "app.py:1858",
+   "ou": "app.py:1876",
    "texte": "Opgeslagen in {0}. Laad het in de garage."
   },
   {
    "fr": "Setup remis en version {0}. Recharge-le au garage.",
    "en": "Setup restored to version {0}. Reload it in the garage.",
-   "ou": "app.py:1890",
+   "ou": "app.py:1908",
    "texte": "Setup teruggezet naar versie {0}. Laad het opnieuw in de garage."
   },
   {
    "fr": "C'est enregistré dans {0}.",
    "en": "Saved as {0}.",
-   "ou": "app.py:1936",
+   "ou": "app.py:1954",
    "texte": "Opgeslagen in {0}."
   },
   {
    "fr": "Setup {0} mis à jour, version {1}. Recharge-le au garage, je refais l'analyse.",
    "en": "{0} setup updated, version {1}. Reload it in the garage, I'll redo the analysis.",
-   "ou": "app.py:1943",
+   "ou": "app.py:1961",
    "texte": "Setup {0} bijgewerkt, versie {1}. Laad het opnieuw in de garage, ik analyseer opnieuw."
   },
   {
    "fr": "Radio check, tu m'entends ici ?",
    "en": "Radio check, can you hear me here?",
-   "ou": "app.py:1972",
+   "ou": "app.py:1990",
    "texte": "Radiocheck, hoor je me hier?"
-  },
-  {
-   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
-   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
-   "ou": "app.py:1992",
-   "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
   },
   {
    "fr": "Radio check. Tu m'entends bien ? On est prêts pour la course.",
    "en": "Radio check. Do you copy? We're ready to race.",
-   "ou": "app.py:1999",
+   "ou": "app.py:2017",
    "texte": "Radiocheck. Hoor je me? We zijn klaar om te racen."
   },
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2387",
+   "ou": "app.py:2405",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -2472,223 +2466,241 @@
   {
    "fr": "C'est noté, je te redonne les conseils de pilotage.",
    "en": "Copy, driving tips back on.",
-   "ou": "app.py:559",
+   "ou": "app.py:553",
    "texte": "Begrepen, rijtips staan weer aan."
   },
   {
    "fr": "C'est noté, plus de conseils de pilotage.",
    "en": "Copy, no more driving tips.",
-   "ou": "app.py:561",
+   "ou": "app.py:555",
    "texte": "Begrepen, geen rijtips meer."
   },
   {
    "fr": "C'est noté, je te redonne les conseils de course.",
    "en": "Copy, race advice back on.",
-   "ou": "app.py:566",
+   "ou": "app.py:560",
    "texte": "Begrepen, racetips staan weer aan."
   },
   {
    "fr": "C'est noté, plus de conseils de course. Je réponds toujours à tes questions.",
    "en": "Copy, no more race advice. I still answer your questions.",
-   "ou": "app.py:568",
+   "ou": "app.py:562",
    "texte": "Begrepen, geen racetips meer. Ik beantwoord je vragen nog steeds."
+  },
+  {
+   "fr": "Je ne connais pas cette voix. Elles sont toutes dans les Réglages.",
+   "en": "I don't know that voice. They're all in the settings.",
+   "ou": "app.py:580",
+   "texte": "Die stem ken ik niet. Ze staan allemaal in de instellingen."
+  },
+  {
+   "fr": "C'est déjà ma voix.",
+   "en": "That's already my voice.",
+   "ou": "app.py:586",
+   "texte": "Dat is al mijn stem."
+  },
+  {
+   "fr": "Je télécharge la voix {0}{1}, {2} prend la radio dans une minute.",
+   "en": "Downloading {1}'s voice, it'll take over the radio in a minute.",
+   "ou": "app.py:594",
+   "texte": "Ik download de stem van {1}, {2} neemt de radio over binnen een minuut."
   },
   {
    "fr": "Spotter en bips.",
    "en": "Spotter on beeps.",
-   "ou": "app.py:582",
+   "ou": "app.py:600",
    "texte": "Spotter met piepjes."
   },
   {
    "fr": "Spotter à la voix.",
    "en": "Spotter by voice.",
-   "ou": "app.py:582",
+   "ou": "app.py:600",
    "texte": "Spotter met stem."
   },
   {
    "fr": "Comme ça ?",
    "en": "Like this?",
-   "ou": "app.py:588",
+   "ou": "app.py:606",
    "texte": "Zo?"
   },
   {
    "fr": "Effet radio remis.",
    "en": "Radio effect back on.",
-   "ou": "app.py:594",
+   "ou": "app.py:612",
    "texte": "Radio-effect weer aan."
   },
   {
    "fr": "Effet radio coupé, voix claire.",
    "en": "Radio effect off, clear voice.",
-   "ou": "app.py:596",
+   "ou": "app.py:614",
    "texte": "Radio-effect uit, heldere stem."
   },
   {
    "fr": "Bip du bouton radio remis.",
    "en": "Radio button beep on.",
-   "ou": "app.py:601",
+   "ou": "app.py:619",
    "texte": "Piepje van de radioknop weer aan."
   },
   {
    "fr": "Plus de bip sur le bouton radio.",
    "en": "No more radio button beep.",
-   "ou": "app.py:603",
+   "ou": "app.py:621",
    "texte": "Geen piepje meer op de radioknop."
   },
   {
    "fr": "Bip au point de freinage activé, en essais.",
    "en": "Braking point beep on, in practice.",
-   "ou": "app.py:610",
+   "ou": "app.py:628",
    "texte": "Piepje bij het rempunt aan, in de training."
   },
   {
    "fr": "Bip au point de freinage coupé.",
    "en": "Braking point beep off.",
-   "ou": "app.py:612",
+   "ou": "app.py:630",
    "texte": "Piepje bij het rempunt uit."
   },
   {
    "fr": "C'est noté, le strict nécessaire.",
    "en": "Copy, essentials only.",
-   "ou": "app.py:624",
+   "ou": "app.py:642",
    "texte": "Begrepen, alleen het hoognodige."
   },
   {
    "fr": "C'est noté, je reprends le rythme normal.",
    "en": "Copy, back to normal.",
-   "ou": "app.py:625",
+   "ou": "app.py:643",
    "texte": "Begrepen, terug naar het normale ritme."
   },
   {
    "fr": "C'est noté, je te dis tout.",
    "en": "Copy, I'll tell you everything.",
-   "ou": "app.py:626",
+   "ou": "app.py:644",
    "texte": "Begrepen, ik vertel je alles."
   },
   {
    "fr": "Bien reçu. Sobre.",
    "en": "Copy. Sober.",
-   "ou": "app.py:632",
+   "ou": "app.py:650",
    "texte": "Begrepen. Sober."
   },
   {
    "fr": "C'est noté, ton pro.",
    "en": "Copy, pro tone.",
-   "ou": "app.py:633",
+   "ou": "app.py:651",
    "texte": "Begrepen, professionele toon."
   },
   {
    "fr": "Avec plaisir, on reste détendus !",
    "en": "With pleasure, let's keep it friendly!",
-   "ou": "app.py:634",
+   "ou": "app.py:652",
    "texte": "Graag, we houden het gezellig!"
   },
   {
    "fr": "Tu l'auras voulu.",
    "en": "You asked for it.",
-   "ou": "app.py:635",
+   "ou": "app.py:653",
    "texte": "Je hebt erom gevraagd."
   },
   {
    "fr": "C'est noté, moins d'encouragements.",
    "en": "Copy, less encouragement.",
-   "ou": "app.py:641",
+   "ou": "app.py:659",
    "texte": "Begrepen, minder aanmoediging."
   },
   {
    "fr": "C'est noté, encouragements remis.",
    "en": "Copy, encouragement back on.",
-   "ou": "app.py:642",
+   "ou": "app.py:660",
    "texte": "Begrepen, aanmoediging weer aan."
   },
   {
    "fr": "Allez, on y va !",
    "en": "Come on, let's go!",
-   "ou": "app.py:643",
+   "ou": "app.py:661",
    "texte": "Kom op, we gaan!"
   },
   {
    "fr": "Chrono et secteurs à chaque tour.",
    "en": "Lap time and sectors every lap.",
-   "ou": "app.py:648",
+   "ou": "app.py:666",
    "texte": "Rondetijd en sectoren elke ronde."
   },
   {
    "fr": "Plus d'annonce du chrono. Demande-le quand tu veux.",
    "en": "No more lap time calls. Ask whenever you want.",
-   "ou": "app.py:650",
+   "ou": "app.py:668",
    "texte": "Geen rondetijden meer uit mezelf. Vraag het wanneer je wilt."
   },
   {
    "fr": "Menu des stands en automatique.",
    "en": "Pit menu on auto.",
-   "ou": "app.py:656",
+   "ou": "app.py:674",
    "texte": "Pitmenu op automatisch."
   },
   {
    "fr": "Menu des stands seulement quand tu me le demandes.",
    "en": "Pit menu only when you ask.",
-   "ou": "app.py:657",
+   "ou": "app.py:675",
    "texte": "Pitmenu alleen als je het vraagt."
   },
   {
    "fr": "Je ne touche plus au menu des stands.",
    "en": "I won't touch the pit menu.",
-   "ou": "app.py:658",
+   "ou": "app.py:676",
    "texte": "Ik kom niet meer aan het pitmenu."
   },
   {
    "fr": "Les overlays ne sont pas disponibles ici.",
    "en": "Overlays aren't available here.",
-   "ou": "app.py:663",
+   "ou": "app.py:681",
    "texte": "Overlays zijn hier niet beschikbaar."
   },
   {
    "fr": "Overlays affichés.",
    "en": "Overlays on.",
-   "ou": "app.py:668",
+   "ou": "app.py:686",
    "texte": "Overlays aan."
   },
   {
    "fr": "Overlays cachés.",
    "en": "Overlays off.",
-   "ou": "app.py:668",
+   "ou": "app.py:686",
    "texte": "Overlays uit."
   },
   {
    "fr": "C'est affiché.",
    "en": "It's on screen.",
-   "ou": "app.py:672",
+   "ou": "app.py:690",
    "texte": "Het staat in beeld."
   },
   {
    "fr": "C'est caché.",
    "en": "It's hidden.",
-   "ou": "app.py:672",
+   "ou": "app.py:690",
    "texte": "Het is verborgen."
   },
   {
    "fr": "tout",
    "en": "pneus",
-   "ou": "app.py:702",
+   "ou": "app.py:720",
    "texte": "tout"
   },
   {
    "fr": "Ton setup {0} est fait pour la {1}, et tu es en {2}. Pas de souci : c'est la même voiture, je convertirai la copie APEX pour ta version.",
    "en": "Your setup {0} is made for the {1}, and you're in the {2}. No problem: it's the same car, I'll convert the APEX copy for your version.",
-   "ou": "app.py:759",
+   "ou": "app.py:777",
    "texte": "Je setup {0} is gemaakt voor de {1}, en je rijdt in de {2}. Geen probleem: het is dezelfde auto, ik zet de APEX-kopie om voor jouw versie."
   },
   {
    "fr": "Attention, ton setup {0} a été fait pour la {1}, mais tu es en {2}. Charge plutôt un setup fait pour cette voiture.",
    "en": "Careful, your setup {0} was made for the {1}, but you're in the {2}. Better load a setup made for this car.",
-   "ou": "app.py:770",
+   "ou": "app.py:788",
    "texte": "Let op, je setup {0} is gemaakt voor de {1}, maar je rijdt in de {2}. Laad liever een setup voor deze auto."
   },
   {
    "fr": "Attention, c'est ton setup qualif qui est chargé pour la course. Si tu veux le setup course, change-le au garage avant le départ.",
    "en": "Careful, your qualifying setup is loaded for the race. If you want the race setup, swap it in the garage before the start.",
-   "ou": "app.py:967",
+   "ou": "app.py:985",
    "texte": "Let op, je kwalificatie-setup is geladen voor de race. Wil je de race-setup, wissel hem dan in de garage voor de start."
   },
   {
@@ -4818,49 +4830,49 @@
   {
    "fr": "lmu",
    "en": "rf2",
-   "ou": "overlays.py:316",
+   "ou": "overlays.py:312",
    "texte": "lmu"
   },
   {
    "fr": "avant gauche",
    "en": "front left",
-   "ou": "overlays.py:330",
+   "ou": "overlays.py:326",
    "texte": "linksvoor"
   },
   {
    "fr": "avant droit",
    "en": "front right",
-   "ou": "overlays.py:332",
+   "ou": "overlays.py:328",
    "texte": "rechtsvoor"
   },
   {
    "fr": "flanc gauche",
    "en": "left side",
-   "ou": "overlays.py:333",
+   "ou": "overlays.py:329",
    "texte": "linkerkant"
   },
   {
    "fr": "flanc droit",
    "en": "right side",
-   "ou": "overlays.py:334",
+   "ou": "overlays.py:330",
    "texte": "rechterkant"
   },
   {
    "fr": "arrière gauche",
    "en": "rear left",
-   "ou": "overlays.py:335",
+   "ou": "overlays.py:331",
    "texte": "linksachter"
   },
   {
    "fr": "arrière droit",
    "en": "rear right",
-   "ou": "overlays.py:337",
+   "ou": "overlays.py:333",
    "texte": "rechtsachter"
   },
   {
    "fr": " (aileron arraché)",
    "en": " (wing off)",
-   "ou": "overlays.py:349",
+   "ou": "overlays.py:345",
    "texte": " (vleugel eraf)"
   },
   {
@@ -8364,7 +8376,7 @@
   {
    "fr": "Je ne peux pas changer ce réglage pour l'instant.",
    "en": "I can't change that setting right now.",
-   "ou": "reglagesvoix.py:181",
+   "ou": "reglagesvoix.py:195",
    "texte": "Ik kan deze instelling nu niet wijzigen."
   },
   {
@@ -11070,25 +11082,25 @@
   {
    "fr": "Ici {0}, je prends la radio.",
    "en": "{0} here, I've got the radio.",
-   "ou": "voice.py:135",
+   "ou": "voice.py:143",
    "texte": "Hier {0}, ik neem de radio over."
   },
   {
    "fr": "estelle",
    "en": "Jessica",
-   "ou": "voice.py:185",
+   "ou": "voice.py:193",
    "texte": "estelle"
   },
   {
    "fr": "paul",
    "en": "Pierre",
-   "ou": "voice.py:185",
+   "ou": "voice.py:193",
    "texte": "paul"
   },
   {
    "fr": "Je n'ai pas pu télécharger la voix {0}. Je garde la voix actuelle.",
    "en": "I couldn't download the {0} voice. I'm keeping the current one.",
-   "ou": "voice.py:759",
+   "ou": "voice.py:767",
    "texte": "Ik kon de stem {0} niet downloaden. Ik houd de huidige stem."
   },
   {

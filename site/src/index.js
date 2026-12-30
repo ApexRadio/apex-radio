@@ -23,9 +23,7 @@ const LIAISON_MIN = 10;
 const MAX_SETUP = 64 * 1024; // un setup LMU fait environ 6 Ko
 const MAX_SETUPS_JOUEUR = 300;
 const MAX_TOURS_JOUEUR = 2000;
-const MAX_TRACE = 96 * 1024; // un tracé fait environ 20 Ko (6 courbes de ~500 points)
-const EXT_SETUP = [".svm", ".json", ".ini", ".carsetup"]; // .carsetup : AC EVO (binaire, envoyé en base64)
-const BINAIRE = "b64:"; // contenu binaire gardé en base64 dans la colonne texte
+const EXT_SETUP = [".svm", ".json", ".ini"];
 const DISCORD_API = "https://discord.com/api/v10";
 const MAX_CHIFFRE = 1000000;
 
@@ -105,27 +103,9 @@ export function nomFichier(v) {
   return n.length > ext.length && EXT_SETUP.includes(ext) ? n : null;
 }
 
-/** Setup binaire d'AC EVO (.carsetup, protobuf) envoyé en base64 : gardé tel quel s'il en a l'air, sinon null. */
-export function contenuBinaire(v) {
-  if (typeof v !== "string" || !v.length || v.length > Math.ceil(MAX_SETUP / 3) * 4 + 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(v)) return null;
-  let b;
-  try {
-    b = Uint8Array.from(atob(v), (c) => c.charCodeAt(0));
-  } catch {
-    return null;
-  }
-  if (b.length < 16 || b.length > MAX_SETUP) return null;
-  // pas un programme ni une archive déguisés en setup (MZ, PK, ELF, %PDF, #!)
-  const debut = String.fromCharCode(...b.slice(0, 4));
-  if (/^(MZ|PK|\x7fELF|%PDF|#!)/.test(debut)) return null;
-  if (b[0] !== 0x0a) return null; // un setup d'AC EVO commence par son 1er champ (protobuf, champ 1)
-  return { texte: BINAIRE + v, taille: b.length };
-}
-
 /** Contenu d'un setup : du texte (pas de fichier binaire), sans le nom du compte Windows dans les chemins. */
 export function contenuSetup(v) {
   if (typeof v !== "string" || !v.length || v.includes("\u0000")) return null;
-  if (v.startsWith(BINAIRE)) return null; // réservé aux .carsetup : un texte ne doit pas pouvoir se faire passer pour du binaire
   if (enc.encode(v).length > MAX_SETUP) return null;
   return v.replace(/([A-Za-z]:[\\/]+Users[\\/]+)[^\\/\r\n]+/gi, "$1…");
 }
@@ -494,14 +474,13 @@ async function moi(req, env) {
 async function mesDonnees(req, env) {
   const j = await joueurSession(req, env);
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
-  const [tours, setups, apex, tro, roles, defis, traces] = await env.DB.batch([
+  const [tours, setups, apex, tro, roles, defis] = await env.DB.batch([
     env.DB.prepare("SELECT jeu, circuit, groupe, voiture, temps_ms, quand FROM tours WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT id, jeu, circuit, voiture, titre, nom_fichier, taille, quand, telechargements FROM setups WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
     env.DB.prepare("SELECT COUNT(*) AS n FROM jetons WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT total, palier, niveaux, chiffres, quand FROM trophees WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT cree_le FROM roles_discord WHERE joueur = ?").bind(j.id),
     env.DB.prepare("SELECT t.semaine, d.circuit, d.groupe, t.voiture, t.temps_ms, t.quand FROM defi_tours t JOIN defis d ON d.semaine = t.semaine WHERE t.joueur = ? ORDER BY t.semaine DESC").bind(j.id),
-    env.DB.prepare("SELECT jeu, circuit, groupe, temps_ms, quand FROM traces WHERE joueur = ? ORDER BY quand DESC").bind(j.id),
   ]);
   const t = tro.results[0];
   return json({
@@ -514,7 +493,6 @@ async function mesDonnees(req, env) {
     trophees: t ? { total: t.total, max: MAX, palier: t.palier, niveaux: JSON.parse(t.niveaux), chiffres: JSON.parse(t.chiffres), quand: t.quand } : null,
     roles: { relie: !!roles.results[0], depuis: roles.results[0]?.cree_le || null },
     defis: defis.results,
-    traces: traces.results,
     admin: estAdmin(env, j),
   });
 }
@@ -545,7 +523,7 @@ async function effacerTout(req, env) {
   if (!j) return erreur(401, "session", "Connecte-toi d'abord");
   await oublierRoles(env, j.id);
   await env.DB.batch(
-    ["tours", "traces", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
+    ["tours", "tours_voitures", "cles_records", "setups", "jetons", "liaisons", "sessions", "trophees", "defi_tours"]
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE joueur = ?`).bind(j.id))
       .concat([env.DB.prepare("DELETE FROM joueurs WHERE id = ?").bind(j.id)]),
   );
@@ -652,12 +630,36 @@ export function lireTrophees(d) {
   return { niveaux, chiffres, total, palier: palier(total) };
 }
 
+/** 28/12 : un PC réinitialisé renvoie des trophées presque à zéro : on garde le meilleur niveau jamais atteint. */
+export function garderMeilleurs(t, ancien) {
+  if (!ancien) return t;
+  let av, ac;
+  try {
+    av = JSON.parse(ancien.niveaux || "{}");
+    ac = JSON.parse(ancien.chiffres || "{}");
+  } catch {
+    return t;
+  }
+  const niveaux = {};
+  let total = 0;
+  for (const id of Object.keys(t.niveaux)) {
+    const a = Number.isInteger(av[id]) ? av[id] : 0;
+    niveaux[id] = Math.max(t.niveaux[id], a);
+    total += niveaux[id];
+  }
+  const chiffres = { ...t.chiffres };
+  for (const k of ["heures", "victoires", "relais"]) if (Number.isInteger(ac[k])) chiffres[k] = Math.max(chiffres[k], ac[k]);
+  if (typeof ac.depuis === "string" && ac.depuis && (!chiffres.depuis || ac.depuis < chiffres.depuis)) chiffres.depuis = ac.depuis;
+  return { niveaux, chiffres, total, palier: palier(total) };
+}
+
 async function recevoirTrophees(req, env) {
   const j = await joueurJeton(req, env);
   if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
   const d = await lireJson(req, 4096);
-  const t = lireTrophees(d);
-  if (!t) return erreur(400, "donnees", "Trophées illisibles");
+  const lu = lireTrophees(d);
+  if (!lu) return erreur(400, "donnees", "Trophées illisibles");
+  const t = garderMeilleurs(lu, await env.DB.prepare("SELECT niveaux, chiffres FROM trophees WHERE joueur = ?").bind(j.id).first());
   const version = d.version == null ? null : texte(d.version, 20);
   await env.DB.prepare(
     `INSERT INTO trophees (joueur, total, palier, niveaux, chiffres, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -709,23 +711,69 @@ async function envoyerTour(req, env) {
   const quand = Number.isInteger(d.quand) && d.quand > Date.UTC(2020, 0, 1) && d.quand < maintenant + JOUR ? d.quand : maintenant;
   const version = d.version == null ? null : texte(d.version, 20);
   const groupe = classe || voiture;
-  const existe = await env.DB.prepare("SELECT temps_ms FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?").bind(j.id, jeu, circuit, groupe).first();
+  // 28/12 : clé du record dans Apex (gardée même si le tour n'est pas meilleur : sert à « Récupérer mes records »)
+  const cleApex = typeof d.cle === "string" && d.cle.length <= 200 && !/[\u0000-\u001f]/.test(d.cle) ? d.cle : null;
+  if (cleApex)
+    await env.DB.prepare(
+      `INSERT INTO cles_records (joueur, jeu, circuit, groupe, voiture, cle) VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe, voiture) DO UPDATE SET cle = excluded.cle`,
+    )
+      .bind(j.id, jeu, circuit, groupe, voiture, cleApex)
+      .run();
+  // record avec cette voiture (28/12 : classement filtrable par voiture), puis meilleur de la catégorie
+  const existe = await env.DB.prepare("SELECT temps_ms FROM tours_voitures WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND voiture = ?")
+    .bind(j.id, jeu, circuit, groupe, voiture)
+    .first();
   if (!existe) {
-    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM tours WHERE joueur = ?").bind(j.id).first("n");
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM tours_voitures WHERE joueur = ?").bind(j.id).first("n");
     if (n >= MAX_TOURS_JOUEUR) return erreur(429, "limite", "Trop de chronos pour un seul joueur");
   } else if (existe.temps_ms <= t) {
     return json({ ok: true, ameliore: false, record: existe.temps_ms });
   }
-  await env.DB.prepare(
-    `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET voiture = excluded.voiture, classe = excluded.classe, temps_ms = excluded.temps_ms,
-     secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours.temps_ms`,
-  )
-    .bind(j.id, jeu, circuit, groupe, voiture, classe || null, t, secteurs, quand, version)
-    .run();
-  // l'ancien tracé n'est plus celui du tour au classement : Apex enverra le nouveau
-  await env.DB.prepare("DELETE FROM traces WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ? AND temps_ms <> ?").bind(j.id, jeu, circuit, groupe, t).run();
+  const valeurs = [j.id, jeu, circuit, groupe, voiture, classe || null, t, secteurs, quand, version];
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO tours_voitures (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe, voiture) DO UPDATE SET classe = excluded.classe, temps_ms = excluded.temps_ms,
+       secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours_voitures.temps_ms`,
+    ).bind(...valeurs),
+    env.DB.prepare(
+      `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET voiture = excluded.voiture, classe = excluded.classe, temps_ms = excluded.temps_ms,
+       secteurs = excluded.secteurs, quand = excluded.quand, version = excluded.version WHERE excluded.temps_ms < tours.temps_ms`,
+    ).bind(...valeurs),
+  ]);
   return json({ ok: true, ameliore: true, record: t });
+}
+
+// 29/12 : la bande de chiffres de la page d'accueil (en direct, gardée 5 minutes en cache)
+async function chiffres(env) {
+  const un = (sql) => env.DB.prepare(sql).first("n");
+  const [pilotes, records, circuits, setups, trophees, telechargements] = await Promise.all([
+    un("SELECT COUNT(*) AS n FROM joueurs"),
+    un("SELECT COUNT(*) AS n FROM tours_voitures"),
+    un("SELECT COUNT(*) AS n FROM (SELECT DISTINCT jeu, circuit FROM tours)"),
+    un("SELECT COUNT(*) AS n FROM setups"),
+    un("SELECT COALESCE(SUM(total), 0) AS n FROM trophees"),
+    un("SELECT COALESCE(SUM(telechargements), 0) AS n FROM setups"),
+  ]);
+  const r = json({ ok: true, pilotes, records, circuits, setups, trophees, telechargements, jeux: Object.keys(JEUX).length });
+  r.headers.set("cache-control", "public, max-age=300"); // json() met no-store : ces chiffres peuvent attendre 5 min
+  return r;
+}
+
+/** 28/12 : « Récupérer mes records » dans Apex, après une réinstallation : tous les records de ce joueur. */
+async function mesTours(req, env) {
+  const j = await joueurJeton(req, env);
+  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
+  const r = await env.DB.prepare(
+    `SELECT t.jeu, t.circuit, t.groupe, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, c.cle FROM tours_voitures t
+     LEFT JOIN cles_records c ON c.joueur = t.joueur AND c.jeu = t.jeu AND c.circuit = t.circuit AND c.groupe = t.groupe AND c.voiture = t.voiture
+     WHERE t.joueur = ? ORDER BY t.quand DESC LIMIT ?`,
+  )
+    .bind(j.id, MAX_TOURS_JOUEUR)
+    .all();
+  return json({ ok: true, tours: r.results.map((x) => ({ ...x, secteurs: x.secteurs ? JSON.parse(x.secteurs) : null })) });
 }
 
 async function jeux(env) {
@@ -754,14 +802,26 @@ async function classement(req, env, url) {
   const j = await joueurSession(req, env);
   const admin = estAdmin(env, j);
   let lignes = [];
+  let voitures = [];
+  let voiture = null;
   if (groupe) {
+    // 28/12 : les voitures de la catégorie (nombre de pilotes), pour filtrer ; sans filtre, le meilleur de chacun toutes voitures
+    voitures = (
+      await env.DB.prepare(
+        "SELECT voiture, COUNT(*) AS n FROM tours_voitures WHERE jeu = ? AND circuit = ? AND groupe = ? GROUP BY voiture ORDER BY n DESC, voiture",
+      )
+        .bind(jeu, circuit, groupe)
+        .all()
+    ).results;
+    const vv = url.searchParams.get("voiture");
+    voiture = voitures.some((v) => v.voiture === vv) ? vv : null;
+    const table = voiture ? "tours_voitures" : "tours";
     const r = await env.DB.prepare(
-      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees, tc.id AS trace FROM tours t
+      `SELECT t.joueur, t.voiture, t.classe, t.temps_ms, t.secteurs, t.quand, j.pseudo, tr.total AS trophees FROM ${table} t
        JOIN joueurs j ON j.id = t.joueur LEFT JOIN trophees tr ON tr.joueur = t.joueur
-       LEFT JOIN traces tc ON tc.joueur = t.joueur AND tc.jeu = t.jeu AND tc.circuit = t.circuit AND tc.groupe = t.groupe AND tc.temps_ms = t.temps_ms
-       WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? ORDER BY t.temps_ms, t.quand LIMIT 100`,
+       WHERE t.jeu = ? AND t.circuit = ? AND t.groupe = ? AND (? IS NULL OR t.voiture = ?) ORDER BY t.temps_ms, t.quand LIMIT 100`,
     )
-      .bind(jeu, circuit, groupe)
+      .bind(jeu, circuit, groupe, voiture, voiture)
       .all();
     lignes = r.results.map((x) => ({
       pseudo: x.pseudo,
@@ -770,12 +830,11 @@ async function classement(req, env, url) {
       secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
       quand: x.quand,
       trophees: x.trophees ?? null,
-      trace: x.trace || null,
       moi: !!j && x.joueur === j.id,
       ...(admin ? { joueur: x.joueur } : {}),
     }));
   }
-  return json({ ok: true, jeu, circuit, groupe: groupe || null, groupes, lignes });
+  return json({ ok: true, jeu, circuit, groupe: groupe || null, groupes, voitures, voiture, lignes });
 }
 
 /** Effacer un chrono : le sien, ou n'importe lequel pour un modérateur. */
@@ -786,88 +845,27 @@ async function effacerTour(req, env) {
   const d = await lireJson(req, 1024);
   if (!d) return erreur(400, "donnees", "Demande illisible");
   const qui = estAdmin(env, j) && typeof d.joueur === "string" ? d.joueur : j.id;
-  const r = await env.DB.prepare("DELETE FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?")
-    .bind(qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || ""))
-    .run();
-  await env.DB.prepare("DELETE FROM traces WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?")
-    .bind(qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || ""))
-    .run();
-  return json({ ok: true, efface: r.meta.changes });
-}
-
-// ------------------------------------------------------------------ tracés des meilleurs tours (26/12)
-// Apex envoie le tracé du tour qui est au classement ; les autres le chargent dans leur page COMPARER.
-const COURBES = { v: [0, 600], b: [0, 1], t: [0, 1], s: [-1.5, 1.5], x: [-1e5, 1e5], z: [-1e5, 1e5] };
-
-/** Courbes d'un tracé envoyé par Apex : v, b, t obligatoires (400 à 600 points), s, x, z facultatifs. null si mauvais. */
-export function lireCourbes(c) {
-  if (!c || typeof c !== "object") return null;
-  const out = {};
-  for (const [k, [lo, hi]] of Object.entries(COURBES)) {
-    const a = c[k];
-    if (a == null && !["v", "b", "t"].includes(k)) continue;
-    if (!Array.isArray(a) || a.length < 400 || a.length > 600) return null;
-    if (!a.every((v) => (v === null && "sxz".includes(k)) || (typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi))) return null;
-    out[k] = a.map((v) => (v === null ? null : Math.round(v * 1000) / 1000));
+  const cle = [qui, String(d.jeu || ""), String(d.circuit || ""), String(d.groupe || "")];
+  const ou = "joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?";
+  if (typeof d.voiture !== "string" || !d.voiture) {
+    // toute la catégorie, toutes voitures
+    const r = await env.DB.batch([
+      env.DB.prepare(`DELETE FROM tours_voitures WHERE ${ou}`).bind(...cle),
+      env.DB.prepare(`DELETE FROM tours WHERE ${ou}`).bind(...cle),
+    ]);
+    return json({ ok: true, efface: r[1].meta.changes || r[0].meta.changes });
   }
-  if (out.v.length !== out.b.length || out.v.length !== out.t.length) return null;
-  const L = Number(c.L);
-  if (Number.isFinite(L) && L > 500 && L < 100000) out.L = Math.round(L);
-  return out;
-}
-
-async function envoyerTrace(req, env) {
-  const j = await joueurJeton(req, env);
-  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
-  const d = await lireJson(req, MAX_TRACE);
-  if (!d) return erreur(400, "donnees", "Tracé illisible");
-  const jeu = Object.hasOwn(JEUX, d.jeu) ? d.jeu : null;
-  const circuit = texte(d.circuit, 80);
-  const groupe = texte(d.groupe, 80);
-  const courbes = lireCourbes(d.courbes);
-  if (!jeu || !circuit || !groupe || !Number.isInteger(d.temps_ms) || !courbes) return erreur(400, "donnees", "Tracé incomplet");
-  // seulement le tour qui est au classement : même joueur, même endroit, même temps
-  const tour = await env.DB.prepare("SELECT temps_ms FROM tours WHERE joueur = ? AND jeu = ? AND circuit = ? AND groupe = ?").bind(j.id, jeu, circuit, groupe).first();
-  if (!tour || tour.temps_ms !== d.temps_ms) return erreur(409, "tour", "Ce n'est pas le tour du classement");
-  await env.DB.prepare(
-    `INSERT INTO traces (id, joueur, jeu, circuit, groupe, temps_ms, donnees, quand) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(joueur, jeu, circuit, groupe) DO UPDATE SET id = excluded.id, temps_ms = excluded.temps_ms, donnees = excluded.donnees, quand = excluded.quand`,
-  )
-    .bind(aleatoire(12), j.id, jeu, circuit, groupe, d.temps_ms, JSON.stringify(courbes), Date.now())
-    .run();
-  return json({ ok: true });
-}
-
-/** Case « Partager aussi le tracé » décochée dans Apex : ses tracés sont retirés (ses chronos restent). */
-async function effacerTraces(req, env) {
-  const j = await joueurJeton(req, env);
-  if (!j) return erreur(401, "jeton", "Apex n'est pas relié à un compte");
-  const r = await env.DB.prepare("DELETE FROM traces WHERE joueur = ?").bind(j.id).run();
-  return json({ ok: true, efface: r.meta.changes });
-}
-
-/** Un tracé, au format .apexlap d'Apex (le nom du pilote est son pseudo du site). */
-async function voirTrace(env, id) {
-  const r = await env.DB.prepare(
-    `SELECT c.jeu, c.circuit, c.groupe, c.temps_ms, c.donnees, c.quand, t.voiture, j.pseudo FROM traces c
-     JOIN tours t ON t.joueur = c.joueur AND t.jeu = c.jeu AND t.circuit = c.circuit AND t.groupe = c.groupe AND t.temps_ms = c.temps_ms
-     JOIN joueurs j ON j.id = c.joueur WHERE c.id = ?`,
-  )
-    .bind(id)
-    .first();
-  if (!r) return erreur(404, "introuvable", "Tracé introuvable");
-  return json({
-    ok: true,
-    apexlap: 1,
-    jeu: r.jeu,
-    circuit: r.circuit,
-    groupe: r.groupe,
-    car: r.voiture,
-    driver: r.pseudo,
-    lap: r.temps_ms / 1000,
-    date: new Date(r.quand).toISOString().slice(0, 16).replace("T", " "),
-    ...JSON.parse(r.donnees),
-  });
+  // une seule voiture (28/12) : le meilleur de la catégorie est recalculé avec les autres voitures du joueur
+  const r = await env.DB.batch([
+    env.DB.prepare(`DELETE FROM tours_voitures WHERE ${ou} AND voiture = ?`).bind(...cle, d.voiture),
+    env.DB.prepare(`DELETE FROM tours WHERE ${ou}`).bind(...cle),
+    env.DB.prepare(
+      `INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version)
+       SELECT joueur, jeu, circuit, groupe, voiture, classe, temps_ms, secteurs, quand, version FROM tours_voitures
+       WHERE ${ou} ORDER BY temps_ms, quand LIMIT 1`,
+    ).bind(...cle),
+  ]);
+  return json({ ok: true, efface: r[0].meta.changes });
 }
 
 // ------------------------------------------------------------------ setups
@@ -906,12 +904,10 @@ async function deposerSetup(req, env) {
   const titre = texte(d.titre, 60, 2);
   const note = d.note == null || d.note === "" ? null : texte(d.note, 300);
   const fichier = nomFichier(d.nom_fichier);
-  const binaire = !!fichier && fichier.toLowerCase().endsWith(".carsetup");
-  const bin = binaire ? contenuBinaire(d.contenu_b64) : null;
-  const contenu = binaire ? bin && bin.texte : contenuSetup(d.contenu);
+  const contenu = contenuSetup(d.contenu);
   const t = Number.isInteger(d.temps_ms) && d.temps_ms >= 20000 && d.temps_ms <= 3600000 ? d.temps_ms : null;
-  if (!jeu || !circuit || !voiture || !titre || !fichier) return erreur(400, "donnees", "Il manque le jeu, le circuit, la voiture, un titre ou un fichier .svm, .json, .ini ou .carsetup");
-  if (!contenu) return erreur(400, "fichier", binaire ? "Ce fichier n'a pas l'air d'un setup d'AC EVO (64 Ko au plus)" : "Le fichier doit être un setup en texte de 64 Ko au plus");
+  if (!jeu || !circuit || !voiture || !titre || !fichier) return erreur(400, "donnees", "Il manque le jeu, le circuit, la voiture, un titre ou un fichier .svm, .json ou .ini");
+  if (!contenu) return erreur(400, "fichier", "Le fichier doit être un setup en texte de 64 Ko au plus");
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM setups WHERE joueur = ?").bind(j.id).first("n");
   if (n >= MAX_SETUPS_JOUEUR) return erreur(429, "limite", "Trop de setups pour un seul joueur : efface les anciens");
   const id = aleatoire(9);
@@ -919,7 +915,7 @@ async function deposerSetup(req, env) {
     `INSERT INTO setups (id, joueur, jeu, circuit, voiture, classe, titre, note, nom_fichier, contenu, taille, temps_ms, quand)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, j.id, jeu, circuit, voiture, classe, titre, note, fichier, contenu, bin ? bin.taille : enc.encode(contenu).length, t, Date.now())
+    .bind(id, j.id, jeu, circuit, voiture, classe, titre, note, fichier, contenu, enc.encode(contenu).length, t, Date.now())
     .run();
   return json({ ok: true, id });
 }
@@ -929,9 +925,7 @@ async function telecharger(env, id) {
   if (!s) return pageMessage("Ce setup n'existe plus.", "This setup no longer exists.", 404);
   await env.DB.prepare("UPDATE setups SET telechargements = telechargements + 1 WHERE id = ?").bind(id).run();
   const ascii = s.nom_fichier.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
-  const binaire = s.contenu.startsWith(BINAIRE) && /\.carsetup$/i.test(s.nom_fichier); // seulement les setups d'AC EVO
-  const corps = binaire ? Uint8Array.from(atob(s.contenu.slice(BINAIRE.length)), (c) => c.charCodeAt(0)) : s.contenu;
-  return new Response(corps, {
+  return new Response(s.contenu, {
     headers: {
       "content-type": "application/octet-stream",
       "content-disposition": `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(s.nom_fichier)}`,
@@ -1018,6 +1012,7 @@ async function voirDefi(req, env) {
         voiture: x.voiture,
         temps_ms: x.temps_ms,
         secteurs: x.secteurs ? JSON.parse(x.secteurs) : null,
+        quand: x.quand, // 28/12 : « fait il y a 12 min » sur la page du défi
         moi: !!j && x.joueur === j.id,
       }))
     : [];
@@ -1122,6 +1117,14 @@ async function roleChampion(env, ancien, nouveau) {
   return "ok";
 }
 
+/** Lien du webhook du défi, ou null. 28/12 : tolère les espaces copiés avec, et les liens de Discord PTB / Canary. */
+export function webhookDefi(env) {
+  const h = String(env.DISCORD_WEBHOOK_DEFI || "")
+    .trim()
+    .replace(/^["']|["']$/g, "");
+  return /^https:\/\/(?:(?:ptb|canary)\.)?(?:discord\.com|discordapp\.com)\/api\/webhooks\/\d+\/[\w-]+$/.test(h) ? h : null;
+}
+
 /** Clôture les défis finis (podium, annonce, rôle) et prépare celui de la semaine. Appelé chaque lundi (cron) et à la demande d'un modérateur. */
 export async function tournerDefis(env, maintenant = Date.now()) {
   const finis = (await env.DB.prepare("SELECT * FROM defis WHERE resultat IS NULL AND fin <= ? ORDER BY debut").bind(maintenant).all()).results;
@@ -1134,17 +1137,32 @@ export async function tournerDefis(env, maintenant = Date.now()) {
     fait.push({ f, podium });
   }
   const dernier = fait[fait.length - 1];
+  // 28/12 : résultats clos mais jamais postés (lien du webhook refusé) : on les annonce la fois suivante
+  let rattrape = null;
+  if (!dernier) {
+    const v = await env.DB.prepare("SELECT * FROM defis WHERE resultat IS NOT NULL ORDER BY debut DESC LIMIT 1").first();
+    const res = v ? JSON.parse(v.resultat) : null;
+    if (res && !res.poste) rattrape = { f: v, podium: res.podium || [], res };
+  }
+  const aDire = dernier || rattrape;
   let annonce = "rien";
-  if (dernier || (suivant && !suivant.annonce)) {
-    if (env.DISCORD_WEBHOOK_DEFI && /^https:\/\/(?:discord\.com|discordapp\.com)\/api\/webhooks\//.test(env.DISCORD_WEBHOOK_DEFI)) {
-      const r = await fetch(env.DISCORD_WEBHOOK_DEFI, {
+  if (aDire || (suivant && !suivant.annonce)) {
+    const hook = webhookDefi(env);
+    if (hook) {
+      const r = await fetch(hook, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ content: texteAnnonce(dernier?.f, dernier?.podium || [], suivant && !suivant.annonce ? suivant : null), allowed_mentions: { parse: [] } }),
+        body: JSON.stringify({ content: texteAnnonce(aDire?.f, aDire?.podium || [], suivant && !suivant.annonce ? suivant : null), allowed_mentions: { parse: [] } }),
       });
       annonce = r.ok ? "ok" : "refuse " + r.status;
     } else annonce = "sans-reglage";
-    if (suivant && annonce === "ok") await env.DB.prepare("UPDATE defis SET annonce = 1 WHERE semaine = ?").bind(suivant.semaine).run();
+    if (annonce === "ok") {
+      if (suivant) await env.DB.prepare("UPDATE defis SET annonce = 1 WHERE semaine = ?").bind(suivant.semaine).run();
+      for (const x of rattrape ? [rattrape] : fait) {
+        const res = rattrape ? rattrape.res : JSON.parse((await env.DB.prepare("SELECT resultat FROM defis WHERE semaine = ?").bind(x.f.semaine).first("resultat")) || "{}");
+        await env.DB.prepare("UPDATE defis SET resultat = ? WHERE semaine = ?").bind(JSON.stringify({ ...res, poste: true }), x.f.semaine).run();
+      }
+    }
   }
   let role = "rien";
   if (dernier) {
@@ -1256,15 +1274,14 @@ async function aiguiller(req, env, url) {
   if (p === "/api/defi" && m === "GET") return voirDefi(req, env);
   if (p === "/api/apex/defi" && m === "POST") return envoyerDefi(req, env);
   if (p === "/api/apex/defi/moi" && m === "GET") return monDefi(req, env);
+  if (p === "/api/apex/mes-tours" && m === "GET") return mesTours(req, env);
   if (p === "/api/admin/defi/tourner" && m === "POST") return tournerDefisAdmin(req, env);
   if (p === "/api/jeux" && m === "GET") return jeux(env);
+  if (p === "/api/chiffres" && m === "GET") return chiffres(env);
   if (p === "/api/circuits" && m === "GET") return circuits(env, url);
   if (p === "/api/classement" && m === "GET") return classement(req, env, url);
   if (p === "/api/tours" && m === "POST") return envoyerTour(req, env);
   if (p === "/api/tours/effacer" && m === "POST") return effacerTour(req, env);
-  if (p === "/api/apex/trace" && m === "POST") return envoyerTrace(req, env);
-  if (p === "/api/apex/traces/effacer" && m === "POST") return effacerTraces(req, env);
-  if ((x = p.match(/^\/api\/traces\/([A-Za-z0-9_-]{8,24})$/)) && m === "GET") return voirTrace(env, x[1]);
   if (p === "/api/setups" && m === "GET") return listeSetups(req, env, url);
   if (p === "/api/setups" && m === "POST") return deposerSetup(req, env);
   if ((x = p.match(/^\/api\/setups\/([A-Za-z0-9_-]{6,20})\/effacer$/)) && m === "POST") return effacerSetup(req, env, x[1]);

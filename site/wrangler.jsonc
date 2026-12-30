@@ -14,6 +14,6 @@
   "vars": { "DISCORD_CLIENT_ID": "1585550828431999038" },
   "keep_vars": true,
   // défi de la semaine : chaque lundi à 0 h 05 UTC (1 h 05 à Paris l'hiver), podium, nouveau défi, annonce Discord
-  "triggers": { "crons": ["5 0 * * 1"] },
+  "triggers": { "crons": ["5 0 * * MON"] },
   "observability": { "enabled": true }
 }

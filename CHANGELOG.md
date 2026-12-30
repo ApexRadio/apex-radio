@@ -1,17 +1,14 @@
 # Apex Radio — historique des versions / changelog
 
-### Prochaine version (1.6.0, en préparation)
-- Changer de voix à la voix : « prends la voix de Paul », « mets la voix d'Estelle » (elle se télécharge si besoin).
-- Pit Wall : la carte du circuit tient dans l'écran (elle dépassait sur les circuits en hauteur), et un bouton ⛶ l'affiche en grand (Échap pour revenir).
-- Atelier setup : après « Setup mis à jour », l'ingé dit ce qu'il a changé (« Changé : barre antiroulis avant et ABS ») ; message plus clair en attendant les 3 tours propres.
+## 1.6.0
+- 🇫🇷 **Changer de voix à la voix** : « prends la voix de Paul », « mets la voix d'Estelle » (elle se télécharge si besoin).
+- 🇬🇧 **Change voice by voice**: "switch to the voice of John", "use Kristin's voice" (downloaded if needed).
+- 🇫🇷 **Pit Wall** : la carte du circuit tient dans l'écran (elle dépassait sur les circuits en hauteur), et un bouton ⛶ l'affiche en grand (Échap pour revenir).
+- 🇬🇧 **Pit Wall**: the track map fits on screen (it overflowed on tall tracks), and a ⛶ button shows it big (Esc to go back).
+- 🇫🇷 **Atelier setup** : après « Setup mis à jour », l'ingé dit ce qu'il a changé (« Changé : barre antiroulis avant et ABS ») ; message plus clair en attendant les 3 tours propres.
+- 🇬🇧 **Setup workshop**: after "Setup updated", the engineer says what he changed ("Changed: front anti-roll bar and ABS"); clearer message while waiting for the 3 clean laps.
 - 🇫🇷 **Overlays perdus** : un bouton « Remettre à leur place » replace tous les blocs (utile après avoir débranché un écran).
-- 🇬🇧 **Lost overlays**: a block saved off-screen (unplugged monitor…) comes back on its own, and a "Put them back in place" button resets every block.
-- 🇫🇷 **Spotter** : de nouveau coupé en qualif (voitures fantômes sur LMU), et en pause 3 minutes si une voiture passe à travers la tienne.
-- 🇬🇧 **Spotter**: off again in qualifying (ghost cars in LMU), and paused for 3 minutes when a car drives through yours.
-- 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.
-- 🇬🇧 **Voices and updates that wouldn't download** ("certificate has expired" with the PC clock right): Apex retries with its own certificate list.
-- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
-- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
+- 🇬🇧 **Lost overlays**: a "Put them back in place" button resets every block (handy after unplugging a monitor).
 - 🇫🇷 **« J'analyse encore »** dit maintenant où il en est : « j'ai un tour, il m'en faut trois ».
 - 🇬🇧 **"Still analysing"** now says how far along it is: "I have one lap, I need three".
 - 🇫🇷 **Carte et radar sans carré sombre** : ils sont dessinés dans une vraie fenêtre transparente. Autour du tracé et du disque du radar, on voit le jeu. La carte n'a plus qu'un trait fin et clair.
@@ -42,6 +39,16 @@
 - 🇬🇧 **Website record on the radio** 🌐: when your lap beats the Apex website's best time on this track and in your class, the engineer says so in one line. Linked account and shared records only, never in a race.
 - 🇫🇷 **Compare-toi aux pilotes du site** 📈 : dans COMPARER, le bouton « 🌐 Tours du site » montre le classement du circuit ; « Comparer » charge le tour d'un autre pilote en B, virage par virage (vitesse, gaz, frein, volant, trajectoire). Nouvelle case ⚙️ Réglages → Site Apex : « Partager aussi le tracé de mes records » (décochée par défaut ; Apex te le propose une fois à l'accueil).
 - 🇬🇧 **Compare with website drivers** 📈: in COMPARE, « 🌐 Website laps » shows the track leaderboard; « Compare » loads another driver's lap as B. New box ⚙️ Settings → Apex website: « Also share the trace of my personal bests » (unticked by default; Apex asks you once on its home screen).
+
+## 1.5.10
+- 🇫🇷 **Spotter** : de nouveau coupé en qualif (voitures fantômes sur LMU), et en pause 3 minutes si une voiture passe à travers la tienne (fantômes en essais en ligne).
+- 🇬🇧 **Spotter**: off again in qualifying (ghost cars in LMU), and paused for 3 minutes when a car drives through yours (ghosts in online practice).
+- 🇫🇷 **Voix et mises à jour qui ne se téléchargeaient pas** (« certificat expiré » alors que l'heure du PC est juste) : Apex réessaie avec sa propre liste de certificats.
+- 🇬🇧 **Voices and updates that wouldn't download** ("certificate has expired" with the PC clock right): Apex retries with its own certificate list.
+- 🇫🇷 **Moins de pertes de FPS** : « température des pneus » (et « température de mes pneus », « températures pneus »…) passe par la reconnaissance rapide même quand un petit mot est moins bien entendu.
+- 🇬🇧 **Fewer FPS drops**: "tyre temperatures" goes through the quick recognition even when a small word is heard less clearly.
+- 🇫🇷 « Je perds du arrière » compris comme « je perds l'arrière ».
+- 🇬🇧 "Je perds du arrière" (French) understood as "losing the rear".
 
 ## 1.5.9
 - 🇫🇷 **Spotter** : « C'est libre ! » dit plus tôt.

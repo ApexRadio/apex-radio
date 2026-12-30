@@ -86,6 +86,95 @@ test("chronos : on garde le meilleur tour de chacun", async () => {
   assert.equal(cm.lignes[1].joueur, AUTRE);
 });
 
+test("chronos par voiture (28/12) : filtre, record de catégorie, effacer une voiture", async () => {
+  const MONZA = { jeu: "lmu", circuit: "Monza essai voitures", classe: "GT3" };
+  const envoi = (voiture, temps_ms, j = JETON) => appel("/api/tours", { methode: "POST", corps: { ...MONZA, voiture, temps_ms }, entetes: jeton(j) });
+  assert.equal((await json(await envoi("McLaren 720S", 112000))).ameliore, true);
+  // plus lent avec une autre voiture : gardé pour cette voiture, pas pour la catégorie
+  assert.equal((await json(await envoi("Ford Mustang", 115000))).ameliore, true);
+  await envoi("Ford Mustang", 113000, JETON_AUTRE);
+  const url = (q = "") => "/api/classement?jeu=lmu&circuit=" + encodeURIComponent(MONZA.circuit) + q;
+  const tout = await json(await appel(url()));
+  assert.deepEqual(
+    tout.lignes.map((l) => [l.pseudo, l.voiture, l.temps_ms]),
+    [
+      ["lolotuner", "McLaren 720S", 112000],
+      ["Autre", "Ford Mustang", 113000],
+    ],
+  );
+  assert.equal(tout.voiture, null);
+  assert.deepEqual(
+    tout.voitures.map((v) => [v.voiture, v.n]),
+    [
+      ["Ford Mustang", 2],
+      ["McLaren 720S", 1],
+    ],
+  );
+  const mustang = await json(await appel(url("&voiture=" + encodeURIComponent("Ford Mustang"))));
+  assert.equal(mustang.voiture, "Ford Mustang");
+  assert.deepEqual(
+    mustang.lignes.map((l) => [l.pseudo, l.temps_ms]),
+    [
+      ["Autre", 113000],
+      ["lolotuner", 115000],
+    ],
+  );
+  // voiture inconnue : on montre toute la catégorie
+  assert.equal((await json(await appel(url("&voiture=xxx")))).voiture, null);
+  // plus rapide avec la Mustang qu'avec la McLaren : nouveau record de catégorie
+  await envoi("Ford Mustang", 111000);
+  assert.deepEqual(
+    (await json(await appel(url()))).lignes.map((l) => [l.pseudo, l.voiture, l.temps_ms])[0],
+    ["lolotuner", "Ford Mustang", 111000],
+  );
+  // effacer la Mustang : la McLaren redevient son meilleur tour de la catégorie
+  const ef = await appel("/api/tours/effacer", {
+    methode: "POST",
+    corps: { jeu: "lmu", circuit: MONZA.circuit, groupe: "GT3", voiture: "Ford Mustang" },
+    entetes: { ...session(), ...ORIGINE },
+  });
+  assert.equal((await json(ef)).efface, 1);
+  const apres = await json(await appel(url()));
+  assert.deepEqual(
+    apres.lignes.map((l) => [l.pseudo, l.voiture, l.temps_ms]),
+    [
+      ["lolotuner", "McLaren 720S", 112000],
+      ["Autre", "Ford Mustang", 113000],
+    ],
+  );
+});
+
+test("records d'avant le 28/12 : retrouvés avec leur voiture", async () => {
+  const t = Date.now();
+  await env.DB.prepare("INSERT INTO tours (joueur, jeu, circuit, groupe, voiture, classe, temps_ms, quand) VALUES (?, 'lmu', 'Ancien circuit', 'GT3', 'BMW M4', 'GT3', 99000, ?)")
+    .bind(AUTRE, t)
+    .run();
+  const { SCHEMA } = await import("../src/schema.js");
+  await env.DB.batch(SCHEMA.map((q) => env.DB.prepare(q))); // comme au premier passage après la mise à jour
+  const c = await json(await appel("/api/classement?jeu=lmu&circuit=Ancien%20circuit&voiture=" + encodeURIComponent("BMW M4")));
+  assert.deepEqual(
+    c.lignes.map((l) => [l.pseudo, l.temps_ms]),
+    [["Autre", 99000]],
+  );
+});
+
+test("récupérer mes records (28/12) : mes tours seulement, avec la clé d'Apex", async () => {
+  const SEB = { jeu: "acevo", circuit: "Sebring essai", classe: "", voiture: "BMW M4 GT3", temps_ms: 125000, secteurs: [40000, 45000, 40000] };
+  const cle = "Sebring essai (AC EVO) | AC EVO | BMW M4 GT3";
+  await appel("/api/tours", { methode: "POST", corps: { ...SEB, cle }, entetes: jeton() });
+  await appel("/api/tours", { methode: "POST", corps: { ...SEB, temps_ms: 124000 }, entetes: jeton(JETON_AUTRE) });
+  const r = await json(await appel("/api/apex/mes-tours", { entetes: jeton() }));
+  const t = r.tours.find((x) => x.circuit === SEB.circuit);
+  assert.deepEqual([t.temps_ms, t.cle, t.voiture, t.secteurs], [125000, cle, "BMW M4 GT3", [40000, 45000, 40000]]);
+  assert.ok(r.tours.every((x) => x.temps_ms !== 124000)); // pas les tours des autres
+  assert.equal((await appel("/api/apex/mes-tours")).status, 401);
+  // une clé trop longue ou avec des caractères de contrôle est ignorée, le tour reste accepté
+  const r2 = await json(await appel("/api/tours", { methode: "POST", corps: { ...SEB, circuit: "Autre essai", cle: "x\u0001y" }, entetes: jeton() }));
+  assert.equal(r2.ok, true);
+  const t2 = (await json(await appel("/api/apex/mes-tours", { entetes: jeton() }))).tours.find((x) => x.circuit === "Autre essai");
+  assert.equal(t2.cle, null);
+});
+
 test("chronos refusés : sans jeton, jeu inconnu, temps impossible, pas du JSON", async () => {
   assert.equal((await appel("/api/tours", { methode: "POST", corps: TOUR })).status, 401);
   assert.equal((await appel("/api/tours", { methode: "POST", corps: { ...TOUR, jeu: "xxx" }, entetes: jeton() })).status, 400);
@@ -147,7 +236,7 @@ test("mon compte : pseudo, puis tout effacer", async () => {
   assert.equal((await json(await appel("/api/moi/pseudo", { methode: "POST", corps: { pseudo: "  Lolo   Tuner " }, entetes: { ...session(), ...ORIGINE } }))).pseudo, "Lolo Tuner");
   assert.equal((await appel("/api/moi/pseudo", { methode: "POST", corps: { pseudo: "x" }, entetes: { ...session(), ...ORIGINE } })).status, 400);
   const d = await json(await appel("/api/moi/donnees", { entetes: session() }));
-  assert.equal(d.tours.length, 1);
+  assert.equal(d.tours.length, 4); // Watkins Glen + Monza (test des voitures) + Sebring et Autre (récupérer mes records)
   assert.equal((await appel("/api/moi/effacer", { methode: "POST", entetes: session() })).status, 403);
   assert.equal((await appel("/api/moi/effacer", { methode: "POST", entetes: { ...session(), ...ORIGINE } })).status, 200);
   assert.equal((await json(await appel("/api/moi", { entetes: session() }))).connecte, false);
@@ -165,4 +254,14 @@ test("en-têtes de sécurité et page introuvable", async () => {
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
   assert.match(r.headers.get("content-security-policy"), /frame-ancestors 'none'/);
   assert.equal((await appel("/une-page-inconnue")).status, 404);
+});
+
+test("chiffres de l'accueil : en direct, gardés 5 minutes", async () => {
+  const r = await appel("/api/chiffres");
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get("cache-control"), /max-age=300/);
+  const d = await json(r);
+  assert.equal(d.ok, true);
+  for (const k of ["pilotes", "records", "circuits", "setups", "trophees", "telechargements"]) assert.equal(typeof d[k], "number", k);
+  assert.equal(d.jeux, 8);
 });

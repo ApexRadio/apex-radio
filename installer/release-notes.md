@@ -2,36 +2,26 @@
 
 🪟 **Aussi sur le Microsoft Store / Also on the Microsoft Store : https://apps.microsoft.com/detail/9NPPNPFX1LRB** (sans message bleu de Windows, mises à jour automatiques / no blue Windows message, automatic updates)
 
-## 🆕 1.5.9
+## 🆕 1.6.0
 🇫🇷
-- **Pack de voix** 🎙️ : 15 voix françaises de plus pour l'ingé (léger accent anglais), chacune avec sa fiche et son portrait. ⚙️ Réglages → Voix de l'ingénieur.
-- **Personnalités d'ingé** 🎭 : Sobre, Pro, Chaleureux ou Taquin. Elles changent la façon de parler, jamais la quantité : en course, la radio reste à l'essentiel.
-- **Stratégie des rivaux** 🧠 : demande « quand s'arrête la voiture devant ? » ou « où je ressors si je rentre maintenant ? ». Apex suit les arrêts des autres, estime le prochain, te dit ta place à la sortie, le trafic, et si tu peux tenter l'undercut.
-- **Les virages qui coûtent** 📉 : le débrief montre les 3 virages où tu perds le plus, et l'ingé te les rappelle au briefing de la course suivante.
-- **Mémoire des pilotes** 👥 : dis « note ce pilote dangereux » (ou « propre ») ; quand tu le recroises, l'ingé te prévient. La liste est dans ⚙️ Réglages → Pilotes notés.
-- **Bip au point de freinage** 🔔 (essais) : à activer dans ⚙️ Réglages, pour caler tes freinages sur ton meilleur tour.
-- **Trophées** 🏆 : 21 trophées bronze, argent et or à gagner en roulant avec Apex, une image à partager sur Discord, et des rôles Discord automatiques (⚙️ Réglages → Site Apex Radio → « Envoyer mes trophées », puis sur Discord : nom du serveur → **Rôles liés**). Tes courses passées comptent déjà.
-- **Clips OBS** 🎬 : à activer dans ⚙️ Réglages. Aux moments forts (dépassement, accrochage, départ, arrivée, record, ou « garde ce moment »), OBS garde les dernières secondes, prêtes pour tes vidéos.
-- **Statut Discord** 🎮 : à activer dans ⚙️ Réglages, pour montrer ta course sur ton profil Discord.
-- **Défi de la semaine** 🏁 : chaque lundi, un circuit et une catégorie de LMU tirés au sort. Ton meilleur tour compte tout seul (compte relié au site, « Envoyer mes records perso » cochée). Classement sur le site, podium annoncé sur Discord, et un nouveau trophée.
-- **Mode daltonien** 🎨 (rouge-vert) : ⚙️ Réglages → Langue et apparence. Le vert devient bleu et le rouge orange, overlays compris.
-- **Atelier setup** 🔧 : maintenant sur AC EVO (ton setup n'est jamais modifié, vérifie les valeurs au garage), et plus complet sur LMU : hauteur de caisse, 3e élément, assiette. Partage des setups AC EVO sur Discord.
-- **Et aussi** : overlays cachés quand tu es au garage, la carte suit le changement de circuit, l'ingé annonce quand on repasse à un arrêt de plus, « pas de réparation » corrigé, intonation plus naturelle, traductions corrigées (merci Yoshitaka), et deux corrections dans l'atelier et sur Assetto Corsa (2014).
+- **Réglages à la voix** 🎙️ : « coupe le spotter », « plus fort », « parle moins », « affiche le radar », « prends la voix de Paul »… L'ingé confirme en une phrase, et c'est gardé. La liste est dans ❓ AIDE.
+- **Réglages plus simples** ⚙️ : moins de cases, trois catégories de conseils (setup, pilotage, course). Tes choix d'avant sont gardés.
+- **Carte et radar transparents** 🗺️ : plus de carré sombre, on voit le jeu autour.
+- **Aileron au stand à la voix** (LMU) : « mets l'aileron à 9 », « monte l'aileron d'un cran ».
+- **Atelier setup** 🔧 : l'ingé dit à la radio ce qu'il a changé (« Changé : barre antiroulis avant et ABS »).
+- **Essais et qualif plus courts** ⏱️ : l'ingé donne l'écart à ton record au lieu de redire le chrono.
+- **Récupérer mes records** 🌐 : après une réinstallation, tes records reviennent depuis le site Apex.
+- **Et aussi** : bouton « Remettre à leur place » pour les overlays perdus, carte du Pit Wall en entier (bouton ⛶), « J'analyse encore » dit où il en est.
 
 🇬🇧
-- **Voice pack** 🎙️: 15 more French engineer voices (slight English accent), each with its card and portrait. ⚙️ Settings → Engineer's voice.
-- **Engineer personalities** 🎭: Plain, Pro, Warm or Cheeky. They change how the engineer talks, never how much: in the race, the radio sticks to what matters.
-- **Rivals' strategy** 🧠: ask "when will the car ahead pit?" or "where do I rejoin if I pit now?". Apex follows the others' stops, estimates the next one, tells you your place when you rejoin, the traffic, and whether you can try the undercut.
-- **Costly corners** 📉: the debrief shows the 3 corners where you lose the most, and the engineer reminds you at the briefing of your next race.
-- **Driver memory** 👥: say "mark this driver as dangerous" (or "clean"); when you meet him again, the engineer warns you. The list is in ⚙️ Settings → Marked drivers.
-- **Braking point beep** 🔔 (practice): turn it on in ⚙️ Settings to lock in your braking points from your best lap.
-- **Trophies** 🏆: 21 bronze, silver and gold trophies to earn by driving with Apex, an image to share on Discord, and automatic Discord roles (⚙️ Settings → Apex Radio website → "Send my trophies", then on Discord: server name → **Linked Roles**). Your past races already count.
-- **OBS clips** 🎬: turn them on in ⚙️ Settings. At the big moments (overtake, contact, start, finish, personal best, or "clip that"), OBS keeps the last seconds, ready for your videos.
-- **Discord status** 🎮: turn it on in ⚙️ Settings to show your race on your Discord profile.
-- **Weekly challenge** 🏁: every Monday, a track and a class of LMU are drawn. Your best lap counts by itself (account linked to the website, "Send my personal bests" ticked). Standings on the website, podium announced on Discord, and a new trophy.
-- **Colour-blind mode** 🎨 (red-green): ⚙️ Settings → Language & look. Green becomes blue and red becomes orange, overlays included.
-- **Setup workshop** 🔧: now on AC EVO (your setup is never changed, check the values in the garage), and more complete on LMU: ride height, third element, rake. Share AC EVO setups on Discord.
-- **Also**: overlays hidden while you're in the garage, the map follows a track change, the engineer tells you when the plan goes back to one more stop, "no repair" fixed, more natural intonation, fixed translations (thanks Yoshitaka), and two fixes in the workshop and on Assetto Corsa (2014).
+- **Settings by voice** 🎙️: "turn off the spotter", "louder", "talk less", "show the radar", "switch to the voice of John"… The engineer confirms in one line, and it's kept. The list is in ❓ HELP.
+- **Simpler settings** ⚙️: fewer boxes, three advice categories (setup, driving, race). Your previous choices are kept.
+- **Transparent map and radar** 🗺️: no more dark square, you see the game around them.
+- **Pit wing by voice** (LMU): "set the wing to 9", "more wing".
+- **Setup workshop** 🔧: the engineer says on the radio what he changed ("Changed: front anti-roll bar and ABS").
+- **Shorter practice and quali** ⏱️: the engineer gives the gap to your best instead of repeating the lap time.
+- **Get my records back** 🌐: after a reinstall, your personal bests come back from the Apex website.
+- **Also**: "Put them back in place" button for lost overlays, full Pit Wall map (⛶ button), "Still analysing" says how far along it is.
 
 ## 1.4.5
 🇫🇷

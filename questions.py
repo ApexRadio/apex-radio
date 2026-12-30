@@ -2552,6 +2552,7 @@ FIXES = [
         "\\1 le plein",
     ],  # 15/12 (ACC) : « essence » entendu « Défense » (seul : en course, « défense » n'est pas une question)
     [r"^(la |ma )?(defense|des sens|de sens)$", "essence"],
+    (r"\bje perds du (arriere|avant)\b", r"je perds l \1"),  # 29/12 (joueur : « Je perds du arrière. » pas compris)
 ]
 
 

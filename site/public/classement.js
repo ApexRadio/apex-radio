@@ -2,13 +2,14 @@ import { JEUX, MOI, T, api, chrono, date, ecart, el, garderParametres, parametre
 
 const $ = (id) => document.getElementById(id);
 const voulu = parametres();
-let etat = { jeu: voulu.get("jeu"), circuit: voulu.get("circuit"), groupe: voulu.get("groupe") };
+let etat = { jeu: voulu.get("jeu"), circuit: voulu.get("circuit"), groupe: voulu.get("groupe"), voiture: voulu.get("voiture") };
 
 function vide(texte) {
   $("vide").textContent = texte;
   $("vide").hidden = false;
   $("bloc").hidden = true;
   $("groupes").replaceChildren();
+  $("voiture").replaceChildren();
 }
 
 async function chargerJeux() {
@@ -41,6 +42,7 @@ async function chargerCircuits() {
 async function chargerClassement() {
   const q = new URLSearchParams({ jeu: etat.jeu, circuit: etat.circuit });
   if (etat.groupe) q.set("groupe", etat.groupe);
+  if (etat.voiture) q.set("voiture", etat.voiture);
   let d;
   try {
     d = await api("/api/classement?" + q);
@@ -48,7 +50,15 @@ async function chargerClassement() {
     return vide(e.message);
   }
   etat.groupe = d.groupe;
+  etat.voiture = d.voiture || null;
   garderParametres(etat);
+  // 28/12 : filtre par voiture (« Toutes les voitures » = le meilleur de chaque pilote dans la catégorie)
+  $("voiture").replaceChildren(
+    el("option", { value: "", text: T("Toutes les voitures", "All cars") }),
+    ...(d.voitures || []).map((v) => el("option", { value: v.voiture, text: `${v.voiture} (${v.n})` })),
+  );
+  $("voiture").value = etat.voiture || "";
+  $("voiture").disabled = (d.voitures || []).length < 2 && !etat.voiture;
   $("groupes").replaceChildren(
     ...d.groupes.map((g) =>
       el("button", {
@@ -57,6 +67,7 @@ async function chargerClassement() {
         text: `${g.groupe} · ${g.n}`,
         onclick: () => {
           etat.groupe = g.groupe;
+          etat.voiture = null;
           chargerClassement();
         },
       }),
@@ -95,7 +106,7 @@ async function chargerClassement() {
                 text: T("Effacer", "Delete"),
                 onclick: async () => {
                   if (!confirm(T(`Effacer le tour de ${l.pseudo} ?`, `Delete ${l.pseudo}'s lap?`))) return;
-                  await api("/api/tours/effacer", { method: "POST", body: { joueur: l.joueur, jeu: d.jeu, circuit: d.circuit, groupe: d.groupe } });
+                  await api("/api/tours/effacer", { method: "POST", body: { joueur: l.joueur, jeu: d.jeu, circuit: d.circuit, groupe: d.groupe, voiture: l.voiture } });
                   chargerClassement();
                 },
               }),
@@ -109,12 +120,17 @@ async function chargerClassement() {
 }
 
 $("jeu").addEventListener("change", () => {
-  etat = { jeu: $("jeu").value, circuit: null, groupe: null };
+  etat = { jeu: $("jeu").value, circuit: null, groupe: null, voiture: null };
   chargerCircuits().catch((e) => vide(e.message));
 });
 $("circuit").addEventListener("change", () => {
   etat.circuit = $("circuit").value;
   etat.groupe = null;
+  etat.voiture = null;
+  chargerClassement();
+});
+$("voiture").addEventListener("change", () => {
+  etat.voiture = $("voiture").value || null;
   chargerClassement();
 });
 

@@ -352,33 +352,39 @@
    "texte": "Pit menu on auto"
   },
   {
+   "fr": "Prends la voix de Paul",
+   "en": "Switch to the voice of John",
+   "ou": "aide.py:152",
+   "texte": "Usa a voz do Paul"
+  },
+  {
    "fr": "QUE PUIS-JE DEMANDER ?",
    "en": "WHAT CAN I ASK?",
-   "ou": "aide.py:165",
+   "ou": "aide.py:166",
    "texte": "O QUE POSSO PERGUNTAR?"
   },
   {
    "fr": "Appuie sur ton bouton radio et parle normalement : pas besoin de phrases exactes. Quelques exemples :",
    "en": "Press your radio button and talk normally, no exact wording needed. A few examples:",
-   "ou": "aide.py:166",
+   "ou": "aide.py:167",
    "texte": "Aperte o botão do rádio e fale normalmente, não precisa de frases exatas. Alguns exemplos:"
   },
   {
    "fr": "Une phrase pas comprise ? Dis-le sur le Discord, elle sera ajoutée.",
    "en": "A phrase not understood? Tell us on Discord and it will be added.",
-   "ou": "aide.py:170",
+   "ou": "aide.py:171",
    "texte": "Alguma frase não foi entendida? Avise no Discord e ela será adicionada."
   },
   {
    "fr": "Que puis-je demander ?",
    "en": "What can I ask?",
-   "ou": "aide.py:172",
+   "ou": "aide.py:173",
    "texte": "O que posso perguntar?"
   },
   {
    "fr": "Pose-moi tes questions normalement. Par exemple : combien d'essence, comment sont mes pneus, combien de temps pour réparer, où est P5, il va pleuvoir. Je peux aussi régler le menu des stands : dis on garde les pneus, ou mets 40 litres. Toute la liste est dans le bouton Aide du tableau de bord.",
    "en": "Just ask me normally. For example: how much fuel, how are my tyres, how long to repair, where is P5, is it going to rain. I can also set the pit menu: say keep the tyres, or put 40 litres. The full list is under the Help button on the dashboard.",
-   "ou": "aide.py:177",
+   "ou": "aide.py:178",
    "texte": "Faça suas perguntas normalmente. Por exemplo: quanto combustível, como estão meus pneus, quanto tempo para reparar, onde está o P5, vai chover. Também posso ajustar o menu dos boxes: diga mantém os pneus, ou coloca 40 litros. A lista completa está no botão Ajuda do painel."
   },
   {
@@ -4830,49 +4836,49 @@
   {
    "fr": "lmu",
    "en": "rf2",
-   "ou": "overlays.py:312",
+   "ou": "overlays.py:316",
    "texte": "lmu"
   },
   {
    "fr": "avant gauche",
    "en": "front left",
-   "ou": "overlays.py:326",
+   "ou": "overlays.py:330",
    "texte": "dianteiro esquerdo"
   },
   {
    "fr": "avant droit",
    "en": "front right",
-   "ou": "overlays.py:328",
+   "ou": "overlays.py:332",
    "texte": "dianteiro direito"
   },
   {
    "fr": "flanc gauche",
    "en": "left side",
-   "ou": "overlays.py:329",
+   "ou": "overlays.py:333",
    "texte": "lateral esquerda"
   },
   {
    "fr": "flanc droit",
    "en": "right side",
-   "ou": "overlays.py:330",
+   "ou": "overlays.py:334",
    "texte": "lateral direita"
   },
   {
    "fr": "arrière gauche",
    "en": "rear left",
-   "ou": "overlays.py:331",
+   "ou": "overlays.py:335",
    "texte": "traseiro esquerdo"
   },
   {
    "fr": "arrière droit",
    "en": "rear right",
-   "ou": "overlays.py:333",
+   "ou": "overlays.py:337",
    "texte": "traseiro direito"
   },
   {
    "fr": " (aileron arraché)",
    "en": " (wing off)",
-   "ou": "overlays.py:345",
+   "ou": "overlays.py:349",
    "texte": " (asa arrancada)"
   },
   {
@@ -6990,139 +6996,139 @@
   {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:2567",
+   "ou": "questions.py:2568",
    "texte": "comment sont mes pneus"
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:2568",
+   "ou": "questions.py:2569",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:2569",
+   "ou": "questions.py:2570",
    "texte": "usure des pneus"
   },
   {
    "fr": "temperature des pneus",
    "en": "tyres",
-   "ou": "questions.py:2570",
+   "ou": "questions.py:2571",
    "texte": "temperature des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2571",
+   "ou": "questions.py:2572",
    "texte": "combien d essence"
   },
   {
    "fr": "il me reste combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2572",
+   "ou": "questions.py:2573",
    "texte": "il me reste combien d essence"
   },
   {
    "fr": "assez d essence pour finir",
    "en": "to_finish",
-   "ou": "questions.py:2573",
+   "ou": "questions.py:2574",
    "texte": "assez d essence pour finir"
   },
   {
    "fr": "quand est ce que je rentre au stand",
    "en": "pit",
-   "ou": "questions.py:2574",
+   "ou": "questions.py:2575",
    "texte": "quand est ce que je rentre au stand"
   },
   {
    "fr": "a quel tour je m arrete",
    "en": "pit",
-   "ou": "questions.py:2575",
+   "ou": "questions.py:2576",
    "texte": "a quel tour je m arrete"
   },
   {
    "fr": "prepare l arret au stand",
    "en": "pit",
-   "ou": "questions.py:2576",
+   "ou": "questions.py:2577",
    "texte": "prepare l arret au stand"
   },
   {
    "fr": "les ecarts",
    "en": "gaps",
-   "ou": "questions.py:2577",
+   "ou": "questions.py:2578",
    "texte": "les ecarts"
   },
   {
    "fr": "ecart devant",
    "en": "gaps",
-   "ou": "questions.py:2578",
+   "ou": "questions.py:2579",
    "texte": "ecart devant"
   },
   {
    "fr": "ecart derriere",
    "en": "gaps",
-   "ou": "questions.py:2579",
+   "ou": "questions.py:2580",
    "texte": "ecart derriere"
   },
   {
    "fr": "ma position",
    "en": "position",
-   "ou": "questions.py:2580",
+   "ou": "questions.py:2581",
    "texte": "ma position"
   },
   {
    "fr": "je suis combien",
    "en": "position",
-   "ou": "questions.py:2581",
+   "ou": "questions.py:2582",
    "texte": "je suis combien"
   },
   {
    "fr": "est ce que j ai des degats",
    "en": "repairs",
-   "ou": "questions.py:2582",
+   "ou": "questions.py:2583",
    "texte": "est ce que j ai des degats"
   },
   {
    "fr": "les degats",
    "en": "repairs",
-   "ou": "questions.py:2583",
+   "ou": "questions.py:2584",
    "texte": "les degats"
   },
   {
    "fr": "la meteo",
    "en": "weather",
-   "ou": "questions.py:2584",
+   "ou": "questions.py:2585",
    "texte": "la meteo"
   },
   {
    "fr": "il va pleuvoir",
    "en": "weather",
-   "ou": "questions.py:2585",
+   "ou": "questions.py:2586",
    "texte": "il va pleuvoir"
   },
   {
    "fr": "mes temps au tour",
    "en": "laptimes",
-   "ou": "questions.py:2586",
+   "ou": "questions.py:2587",
    "texte": "mes temps au tour"
   },
   {
    "fr": "mon meilleur tour",
    "en": "record",
-   "ou": "questions.py:2587",
+   "ou": "questions.py:2588",
    "texte": "mon meilleur tour"
   },
   {
    "fr": "dans quel secteur je perds du temps",
    "en": "sectors",
-   "ou": "questions.py:2588",
+   "ou": "questions.py:2589",
    "texte": "dans quel secteur je perds du temps"
   },
   {
    "fr": "mes freins",
    "en": "brakes",
-   "ou": "questions.py:2589",
+   "ou": "questions.py:2590",
    "texte": "mes freins"
   },
   {
@@ -7146,13 +7152,13 @@
   {
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
-   "ou": "questions.py:2673",
+   "ou": "questions.py:2674",
    "texte": "Entendido, proporção de combustível em {0} na próxima parada."
   },
   {
    "fr": "Je n'ai rien entendu, répète.",
    "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:2687",
+   "ou": "questions.py:2688",
    "texte": "Não ouvi nada, repete."
   },
   {
@@ -7164,25 +7170,25 @@
   {
    "fr": "au bout",
    "en": "at its limit",
-   "ou": "questions.py:2708",
+   "ou": "questions.py:2709",
    "texte": "no limite"
   },
   {
    "fr": "au minimum",
    "en": "at minimum",
-   "ou": "questions.py:2708",
+   "ou": "questions.py:2709",
    "texte": "no mínimo"
   },
   {
    "fr": "au maximum",
    "en": "at maximum",
-   "ou": "questions.py:2708",
+   "ou": "questions.py:2709",
    "texte": "no máximo"
   },
   {
    "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
    "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:2709",
+   "ou": "questions.py:2710",
    "texte": "Anotado, {0} já está {1}. Não vou mais sugerir isso neste carro."
   },
   {
@@ -7200,19 +7206,19 @@
   {
    "fr": "C'est noté, ",
    "en": "Copy, ",
-   "ou": "questions.py:2764",
+   "ou": "questions.py:2765",
    "texte": "Entendido, "
   },
   {
    "fr": "Et ",
    "en": "And ",
-   "ou": "questions.py:2764",
+   "ou": "questions.py:2765",
    "texte": "E "
   },
   {
    "fr": " au prochain arrêt",
    "en": " at the next stop",
-   "ou": "questions.py:2766",
+   "ou": "questions.py:2767",
    "texte": " na próxima parada"
   },
   {
@@ -7224,13 +7230,13 @@
   {
    "fr": "Je n'ai pas encore de données, monte dans la voiture.",
    "en": "No data yet, get in the car.",
-   "ou": "questions.py:2795",
+   "ou": "questions.py:2796",
    "texte": "Ainda sem dados, entre no carro."
   },
   {
    "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
    "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:2798",
+   "ou": "questions.py:2799",
    "texte": "Estou te ouvindo, mas não entendi. Quando estiver na pista, pergunte sobre combustível, pneus, pit stop, diferenças, posição ou clima."
   },
   {
@@ -7242,85 +7248,85 @@
   {
    "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
    "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:2855",
+   "ou": "questions.py:2856",
    "texte": "Não entendi sua pergunta. Faça em uma frase curta."
   },
   {
    "fr": "Les pneus ?",
    "en": "Tyres?",
-   "ou": "questions.py:2862",
+   "ou": "questions.py:2863",
    "texte": "Os pneus?"
   },
   {
    "fr": "L'essence ?",
    "en": "Fuel?",
-   "ou": "questions.py:2863",
+   "ou": "questions.py:2864",
    "texte": "O combustível?"
   },
   {
    "fr": "L'essence pour finir ?",
    "en": "Fuel to the end?",
-   "ou": "questions.py:2864",
+   "ou": "questions.py:2865",
    "texte": "Combustível até o fim?"
   },
   {
    "fr": "L'arrêt au stand ?",
    "en": "The pit stop?",
-   "ou": "questions.py:2865",
+   "ou": "questions.py:2866",
    "texte": "O pit stop?"
   },
   {
    "fr": "Les écarts ?",
    "en": "The gaps?",
-   "ou": "questions.py:2866",
+   "ou": "questions.py:2867",
    "texte": "As diferenças?"
   },
   {
    "fr": "Ta position ?",
    "en": "Your position?",
-   "ou": "questions.py:2867",
+   "ou": "questions.py:2868",
    "texte": "Sua posição?"
   },
   {
    "fr": "Les dégâts ?",
    "en": "Damage?",
-   "ou": "questions.py:2868",
+   "ou": "questions.py:2869",
    "texte": "Os danos?"
   },
   {
    "fr": "Tes temps ?",
    "en": "Your lap times?",
-   "ou": "questions.py:2870",
+   "ou": "questions.py:2871",
    "texte": "Seus tempos?"
   },
   {
    "fr": "Ton record ?",
    "en": "Your best lap?",
-   "ou": "questions.py:2871",
+   "ou": "questions.py:2872",
    "texte": "Seu recorde?"
   },
   {
    "fr": "Les secteurs ?",
    "en": "Sectors?",
-   "ou": "questions.py:2872",
+   "ou": "questions.py:2873",
    "texte": "Os setores?"
   },
   {
    "fr": "Les freins ?",
    "en": "Brakes?",
-   "ou": "questions.py:2873",
+   "ou": "questions.py:2874",
    "texte": "Os freios?"
   },
   {
    "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
    "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:2876",
+   "ou": "questions.py:2877",
    "texte": "Não tenho certeza se entendi. {0} Repete pra mim."
   },
   {
    "fr": "Pas compris, répète ?",
    "en": "Didn't get that, say again?",
-   "ou": "questions.py:2878",
+   "ou": "questions.py:2879",
    "texte": "Não percebi, repetes?"
   },
   {

@@ -156,6 +156,17 @@ test("trophées : reçus d'Apex, montrés dans le compte et au classement", asyn
   assert.equal(c.lignes[0].trophees, 31);
 });
 
+test("PC réinitialisé (28/12) : les trophées renvoyés à zéro ne font rien perdre", async () => {
+  await appel("/api/apex/trophees", { methode: "POST", corps: tropheesLaurent(), entetes: jeton() });
+  const zero = { niveaux: { contact: 1 }, chiffres: { heures: 0, victoires: 0, relais: 0, depuis: "2026-12-28" }, version: "1.6.0" };
+  const r = await json(await appel("/api/apex/trophees", { methode: "POST", corps: zero, entetes: jeton() }));
+  assert.equal(r.total, 31);
+  const d = await json(await appel("/api/moi/donnees", { entetes: session() }));
+  assert.equal(d.trophees.niveaux.remontada, 3);
+  assert.equal(d.trophees.chiffres.heures, 46);
+  assert.equal(d.trophees.chiffres.depuis, "2026-11-01"); // la première séance reste la plus ancienne
+});
+
 test("rôles Discord : adresse de vérification, puis Discord reçoit les chiffres", async () => {
   const r = await appel("/roles-discord");
   const lieu = new URL(r.headers.get("location"));

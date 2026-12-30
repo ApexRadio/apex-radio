@@ -149,6 +149,7 @@ def sections() -> list:
                 L("Sois taquin / Sois sérieux", "Be cheeky / Be serious"),
                 L("Affiche le radar / Cache la carte", "Show the radar / Hide the map"),
                 L("Menu des stands en automatique", "Pit menu on auto"),
+                L("Prends la voix de Paul", "Switch to the voice of John"),
             ],
         ),
     ]

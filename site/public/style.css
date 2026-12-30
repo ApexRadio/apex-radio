@@ -61,12 +61,39 @@ h2 { font-size: 13px; letter-spacing: 0.14em; color: var(--muted); text-transfor
 .carte { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
 
 /* accueil */
-.heros { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; padding: 48px 0 24px; }
-.heros h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; margin-bottom: 14px; }
-.heros h1 i { color: var(--accent); font-style: normal; }
-.heros p { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
-.heros .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.heros img { width: min(320px, 70vw); justify-self: center; filter: drop-shadow(0 0 40px rgba(var(--accent-rgb), 0.25)); }
+/* 29/12 : grande bannière d'accueil (photo coupée en biais, chiffres du site en direct) */
+.une { position: relative; min-height: 560px; margin: 24px 0 14px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  background: #05070b; display: flex; flex-direction: column; }
+.une-photo { position: absolute; inset: 0 0 96px 54%; background: url(/une-simulateur.webp) center right / cover;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+.une-photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #05070b 0%, rgba(5, 7, 11, 0.55) 22%, transparent 55%), linear-gradient(0deg, #05070b 0%, transparent 30%); }
+.une-trait { position: absolute; inset: 0 0 96px 54%; pointer-events: none; background: var(--accent);
+  clip-path: polygon(18% 0, calc(18% + 3px) 0, 3px 100%, 0 100%); filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.9)); }
+.une-texte { position: relative; z-index: 2; padding: 48px 48px 40px; max-width: 620px; flex: 1; }
+.une-logo { display: flex; align-items: center; gap: 14px; margin-bottom: 46px; }
+.une-logo img { width: 54px; }
+.une-logo span { font-family: var(--titre); font-weight: 900; letter-spacing: 0.12em; font-size: 30px; }
+.une-logo i { color: var(--accent); font-style: normal; }
+.une h1 { font-family: var(--titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(32px, 4.6vw, 56px);
+  line-height: 1.02; margin: 0; letter-spacing: 0.02em; }
+.une h1 span { display: block; }
+.une h1 em { display: block; font-style: italic; color: var(--accent); font-size: 0.52em; margin-top: 12px; letter-spacing: 0.06em; }
+.une p { font-size: 18px; color: #c7d0dc; margin: 22px 0 28px; max-width: 470px; line-height: 1.45; }
+.une .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.une-b { border-radius: 6px; text-transform: uppercase; font-style: italic; letter-spacing: 0.05em; font-size: 13px; font-weight: 800; padding: 13px 18px; }
+.une-b:not(.creux) { box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35); }
+.une-b.creux { border-color: var(--text); color: var(--text); }
+.chiffres { position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 12px; padding: 18px 48px 22px; flex-wrap: wrap;
+  border-top: 1px solid var(--line); background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.05), transparent 60%); }
+.chiffres div { min-width: 110px; position: relative; padding-left: 22px; }
+.chiffres div + div::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: #3a4558; transform: skewX(-18deg); }
+.chiffres b { display: block; font-family: var(--titre); font-weight: 900; font-style: italic; font-size: 34px; letter-spacing: 0.02em; }
+.chiffres b i { color: var(--accent); font-style: italic; }
+.chiffres div:last-child b { color: #facc15; }
+.chiffres span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+.chiffres[hidden] { display: none; } /* sinon display: flex gagne sur hidden */
+.une-jeux { margin: 0 0 8px; }
 .jeux { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .jeux li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
 .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
@@ -145,9 +172,42 @@ pre.message { white-space: pre-wrap; font: 12px/1.5 var(--mono); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 18px 24px; text-align: center; }
 footer a { color: var(--muted); }
 
+/* 29/12 : bandeau en haut des pages (même style que la bannière d'accueil, en plus petit) */
+.bandeau { position: relative; min-height: 230px; margin: 8px 0 22px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  background: #05070b; display: flex; align-items: center; }
+.bandeau-photo { position: absolute; inset: 0 0 0 46%; background-position: center right; background-size: cover;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
+.bandeau-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #05070b 0%, rgba(5, 7, 11, 0.5) 25%, transparent 60%); }
+.b-classement .bandeau-photo { background-image: url(/bandeau-classement.webp); }
+.b-defi .bandeau-photo { background-image: url(/bandeau-defi.webp); }
+.b-setups .bandeau-photo { background-image: url(/bandeau-setups.webp); }
+.bandeau-trait { position: absolute; inset: 0 0 0 46%; pointer-events: none; background: var(--accent);
+  clip-path: polygon(12% 0, calc(12% + 3px) 0, 3px 100%, 0 100%); filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.9)); }
+.bandeau-texte { position: relative; z-index: 2; padding: 30px 40px; max-width: 54%; }
+.bandeau h1 { font-family: var(--titre); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.04; margin: 0; letter-spacing: 0.02em; }
+.bandeau h1 span { display: block; }
+.bandeau h1 em { display: block; font-style: italic; color: var(--accent); font-size: 0.42em; margin-top: 10px; letter-spacing: 0.05em; }
+.bandeau-quoi { margin: 16px 0 0; font-size: 20px; font-weight: 800; font-style: italic; color: var(--text); }
+.bandeau-quoi[hidden] { display: none; }
+.bandeau-chiffres { display: flex; gap: 10px 0; flex-wrap: wrap; margin-top: 22px; }
+.bandeau-chiffres[hidden] { display: none; }
+.bandeau-chiffres div { position: relative; padding: 0 22px; }
+.bandeau-chiffres div:first-child { padding-left: 0; }
+.bandeau-chiffres div + div::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #3a4558; transform: skewX(-18deg); }
+.bandeau-chiffres b { display: block; font-family: var(--titre); font-weight: 900; font-style: italic; font-size: 24px; letter-spacing: 0.02em; white-space: nowrap; }
+.bandeau-chiffres b i { color: var(--accent); font-style: italic; }
+.bandeau-chiffres span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+
 @media (max-width: 760px) {
-  .heros { grid-template-columns: 1fr; padding-top: 24px; }
-  .heros img { order: -1; width: 160px; justify-self: start; }
+  .une-photo { inset: 0; clip-path: none; opacity: 0.45; }
+  .bandeau-photo { inset: 0; clip-path: none; opacity: 0.4; }
+  .bandeau-trait { display: none; }
+  .bandeau-texte { max-width: none; padding: 24px 20px; }
+  .une-trait { display: none; }
+  .une-texte { padding: 32px 22px; }
+  .une-logo { margin-bottom: 28px; }
+  .chiffres { padding: 14px 22px 18px; }
   main.page { padding: 22px 16px 40px; }
   .haut { padding: 12px 16px; }
   td, th { padding: 9px 10px; }
@@ -156,3 +216,7 @@ footer a { color: var(--muted); }
 /* mur des soutiens (accueil) */
 .pastille { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); font-size: 14px; }
 .pastille button { padding: 0 6px; font-size: 12px; }
+
+/* 28/12 : défi de la semaine, le meilleur du moment */
+.tete { font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0 0.2rem; }
+.petit-texte { font-size: 0.8rem; opacity: 0.7; }

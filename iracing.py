@@ -478,6 +478,7 @@ class IRacingSource:
         s.ir_incident_limit = int(lim) if lim.isdigit() and int(lim) > 0 else None  # « unlimited » : pas de limite
         s.ir_repair = max(0.0, float(d.get("PitRepairLeft") or 0))
         s.ir_repair_opt = max(0.0, float(d.get("PitOptRepairLeft") or 0))
+        s.ir_fast_repairs = int(d.get("FastRepairAvailable") or 0)  # réparations rapides qui te restent
         s.fuel_capacity = _num(di.get("DriverCarFuelMaxLtr")) * (_num(di.get("DriverCarMaxFuelPct"), 1.0) or 1.0)
         s.energy = None
         s.speed = max(0.0, float(d.get("Speed") or 0))
@@ -706,12 +707,38 @@ def pit_command(cmd: int, value: int = 0) -> bool:
     return bool(user32.SendNotifyMessageW(0xFFFF, msg, wparam, int(value)))
 
 
-def set_pit(fuel_add: float | None, tyres) -> list[str]:
+def set_pit(fuel_add: float | None, tyres, repair=None, fast_left: int = 0, repair_secs: float = 0.0) -> list[str]:
     """Règle l'arrêt : essence à AJOUTER (None = on ne touche pas, 0 = pas d'essence) et pneus
-    ("keep", "same"/"dry" = 4 neufs, tuple de roues). Retourne ce qui a été demandé, en clair."""
+    ("keep", "same"/"dry" = 4 neufs, tuple de roues). Retourne ce qui a été demandé, en clair.
+    repair : "all" / "body" = « répare tout » (30/12, joueur iRacing : « il me dit on répare tout, mais rien ne se
+    passe »). Dans iRacing, les réparations se font toutes seules à l'arrêt, tant que tu restes arrêté ; la seule
+    chose qu'on peut demander, c'est la réparation rapide (#fr), comptée : on l'utilise s'il en reste."""
     from i18n import L
 
     done = []
+    if repair == "all" or repair == "body":
+        if fast_left > 0:
+            pit_command(PIT_FAST_REPAIR)
+            time.sleep(0.05)
+            done.append(
+                L("réparation rapide demandée (c'était la dernière)", "fast repair requested (that was the last one)")
+                if fast_left == 1
+                else L(f"réparation rapide demandée (il t'en reste {fast_left})", f"fast repair requested ({fast_left} left)")
+            )
+        elif repair_secs >= 1:
+            done.append(
+                L(
+                    f"plus de réparation rapide : reste arrêté jusqu'au bout des réparations, environ {int(round(repair_secs))} secondes",
+                    f"no fast repair left: stay stopped until repairs are done, about {int(round(repair_secs))} seconds",
+                )
+            )
+        else:
+            done.append(
+                L(
+                    "plus de réparation rapide : les réparations se font à l'arrêt, reste arrêté jusqu'au bout",
+                    "no fast repair left: repairs happen during the stop, stay stopped until they're done",
+                )
+            )
     if tyres is None:
         # 28/12 (joueur iRacing) : iRacing ne donne l'usure des pneus qu'au stand, donc Apex ne sait pas s'il faut les
         # changer ; et iRacing coche les 4 pneus tout seul à chaque arrêt. Sans ordre du pilote, on les garde.

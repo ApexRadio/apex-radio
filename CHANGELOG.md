@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **iRacing, « répare tout »** : Apex demande la réparation rapide s'il t'en reste ; sinon il te dit de rester arrêté jusqu'au bout des réparations (avec le temps). Avant, il disait « on répare tout » sans rien faire.
+- 🇬🇧 **iRacing, "repair everything"**: Apex requests a fast repair if you have one left; otherwise it tells you to stay stopped until repairs are done (with the time). Before, it said "full repairs" and did nothing.
 - 🇫🇷 **Trafic plus calme** : plus d'annonces de voitures derrière après le damier, et « Les 2 Hypercar sont là » une seule fois par voiture (au moins 30 s entre deux).
 - 🇬🇧 **Calmer traffic calls**: no more cars-behind calls after the flag, and "The 2 Hypercars are here" once per car (at least 30 s apart).
 - 🇫🇷 **Setup à la radio en fin de course** : le réglage et pourquoi, sans les valeurs illisibles à l'oreille (« de cran 7 à D22 H-H ») ; elles restent dans l'atelier.

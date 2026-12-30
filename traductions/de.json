@@ -4504,45 +4504,69 @@
    "texte": ", vor {0}"
   },
   {
+   "fr": "réparation rapide demandée (c'était la dernière)",
+   "en": "fast repair requested (that was the last one)",
+   "ou": "iracing.py:724",
+   "texte": "Schnellreparatur angefordert (das war die letzte)"
+  },
+  {
+   "fr": "réparation rapide demandée (il t'en reste {0})",
+   "en": "fast repair requested ({0} left)",
+   "ou": "iracing.py:726",
+   "texte": "Schnellreparatur angefordert (noch {0} übrig)"
+  },
+  {
+   "fr": "plus de réparation rapide : reste arrêté jusqu'au bout des réparations, environ {0} secondes",
+   "en": "no fast repair left: stay stopped until repairs are done, about {0} seconds",
+   "ou": "iracing.py:730",
+   "texte": "keine Schnellreparatur mehr: bleib stehen, bis die Reparaturen fertig sind, etwa {0} Sekunden"
+  },
+  {
+   "fr": "plus de réparation rapide : les réparations se font à l'arrêt, reste arrêté jusqu'au bout",
+   "en": "no fast repair left: repairs happen during the stop, stay stopped until they're done",
+   "ou": "iracing.py:737",
+   "texte": "keine Schnellreparatur mehr: repariert wird beim Stopp, bleib stehen, bis alles fertig ist"
+  },
+  {
    "fr": "pas d'essence",
    "en": "no fuel",
-   "ou": "iracing.py:722",
+   "ou": "iracing.py:749",
    "texte": "kein Sprit"
   },
   {
    "fr": "1 litre d'essence",
    "en": "1 litre of fuel",
-   "ou": "iracing.py:726",
+   "ou": "iracing.py:753",
    "texte": "1 Liter Benzin"
   },
   {
    "fr": "{0} litres d'essence",
    "en": "{0} litres of fuel",
-   "ou": "iracing.py:726",
+   "ou": "iracing.py:753",
    "texte": "{0} Liter Sprit"
   },
   {
    "fr": "on garde les pneus",
    "en": "keep the tyres",
-   "ou": "iracing.py:737",
+   "ou": "iracing.py:764",
    "texte": "Reifen bleiben drauf"
   },
   {
    "fr": "on garde les pneus, dis « change les pneus » si tu en veux",
    "en": "keep the tyres, say \"change the tyres\" if you want new ones",
-   "ou": "iracing.py:741",
+   "ou": "iracing.py:768",
    "texte": "wir behalten die Reifen, sag „wechsle die Reifen“, wenn du neue willst"
   },
   {
    "fr": "4 pneus neufs",
    "en": "4 new tyres",
-   "ou": "iracing.py:751",
+   "ou": "iracing.py:778",
    "texte": "4 neue Reifen"
   },
   {
    "fr": "{0} pneus neufs",
    "en": "{0} new tyres",
-   "ou": "iracing.py:751",
+   "ou": "iracing.py:778",
    "texte": "{0} neue Reifen"
   },
   {
@@ -5406,145 +5430,145 @@
   {
    "fr": "✓ Réglé : ",
    "en": "✓ Set: ",
-   "ou": "pitmenu.py:645",
+   "ou": "pitmenu.py:648",
    "texte": "✓ Eingestellt: "
   },
   {
    "fr": "Stand réglé : ",
    "en": "Pit stop set: ",
-   "ou": "pitmenu.py:646",
+   "ou": "pitmenu.py:649",
    "texte": "Boxenmenü eingestellt: "
   },
   {
    "fr": "⚠ Impossible de régler l'arrêt ({0})",
    "en": "⚠ Couldn't set the stop ({0})",
-   "ou": "pitmenu.py:649",
+   "ou": "pitmenu.py:652",
    "texte": "⚠ Stopp konnte nicht eingestellt werden ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler l'arrêt dans iRacing, fais-le à la main cette fois.",
    "en": "I can't set the stop in iRacing, do it manually this time.",
-   "ou": "pitmenu.py:652",
+   "ou": "pitmenu.py:655",
    "texte": "Ich kann den Stopp in iRacing nicht einstellen, mach es diesmal von Hand."
   },
   {
    "fr": "pneus neufs",
    "en": "new tyres",
-   "ou": "pitmenu.py:674",
+   "ou": "pitmenu.py:677",
    "texte": "neue Reifen"
   },
   {
    "fr": "pneus pluie",
    "en": "wet tyres",
-   "ou": "pitmenu.py:675",
+   "ou": "pitmenu.py:678",
    "texte": "Regenreifen"
   },
   {
    "fr": "pneus slicks",
    "en": "slick tyres",
-   "ou": "pitmenu.py:676",
+   "ou": "pitmenu.py:679",
    "texte": "Slicks"
   },
   {
    "fr": "✓ Réglé (démo) : {0}",
    "en": "✓ Set (demo): {0}",
-   "ou": "pitmenu.py:686",
+   "ou": "pitmenu.py:689",
    "texte": "✓ Eingestellt (Demo): {0}"
   },
   {
    "fr": "Stand réglé : {0}.",
    "en": "Pit menu set: {0}.",
-   "ou": "pitmenu.py:687",
+   "ou": "pitmenu.py:690",
    "texte": "Boxenmenü eingestellt: {0}."
   },
   {
    "fr": "⚠ Pneus neufs refusés sur : ",
    "en": "⚠ New tyres refused on: ",
-   "ou": "pitmenu.py:726",
+   "ou": "pitmenu.py:729",
    "texte": "⚠ Neue Reifen abgelehnt für: "
   },
   {
    "fr": "Attention, le jeu refuse les pneus neufs sur {0}. Vérifie le menu des stands.",
    "en": "Careful, the game refuses new tyres on {0}. Check the pit menu.",
-   "ou": "pitmenu.py:728",
+   "ou": "pitmenu.py:731",
    "texte": "Achtung, das Spiel lehnt neue Reifen ab für {0}. Prüf das Boxenmenü."
   },
   {
    "fr": "⚠ Menu non pris en compte : ",
    "en": "⚠ Menu not applied: ",
-   "ou": "pitmenu.py:735",
+   "ou": "pitmenu.py:738",
    "texte": "⚠ Menü nicht übernommen: "
   },
   {
    "fr": "Attention, je n'ai pas réussi à régler tout le menu des stands, vérifie-le.",
    "en": "Careful, I couldn't set the whole pit menu, check it.",
-   "ou": "pitmenu.py:737",
+   "ou": "pitmenu.py:740",
    "texte": "Vorsicht, ich konnte nicht das ganze Boxenmenü einstellen, prüf es."
   },
   {
    "fr": "rien à changer",
    "en": "nothing to change",
-   "ou": "pitmenu.py:744",
+   "ou": "pitmenu.py:747",
    "texte": "nichts zu ändern"
   },
   {
    "fr": "Le menu des stands est déjà bon, rien à changer.",
    "en": "The pit menu is already right, nothing to change.",
-   "ou": "pitmenu.py:748",
+   "ou": "pitmenu.py:751",
    "texte": "Das Boxenmenü passt schon, nichts zu ändern."
   },
   {
    "fr": "⚠ Impossible de régler le menu ({0})",
    "en": "⚠ Couldn't set the menu ({0})",
-   "ou": "pitmenu.py:751",
+   "ou": "pitmenu.py:754",
    "texte": "⚠ Menü konnte nicht eingestellt werden ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler le menu des stands, fais-le à la main cette fois.",
    "en": "I can't set the pit menu, do it manually this time.",
-   "ou": "pitmenu.py:754",
+   "ou": "pitmenu.py:757",
    "texte": "Ich kann das Boxenmenü nicht einstellen, mach es diesmal von Hand."
   },
   {
    "fr": "Aileron réglé au prochain arrêt (démo).",
    "en": "Wing set for the next stop (demo).",
-   "ou": "pitmenu.py:767",
+   "ou": "pitmenu.py:770",
    "texte": "Heckflügel für den nächsten Stopp eingestellt (Demo)."
   },
   {
    "fr": "Pas de réglage d'aileron au stand sur cette voiture.",
    "en": "No pit wing adjustment on this car.",
-   "ou": "pitmenu.py:772",
+   "ou": "pitmenu.py:775",
    "texte": "Bei diesem Auto lässt sich der Heckflügel an der Box nicht verstellen."
   },
   {
    "fr": "Je ne trouve pas le réglage d'origine de l'aileron.",
    "en": "I can't find the wing's original setting.",
-   "ou": "pitmenu.py:776",
+   "ou": "pitmenu.py:779",
    "texte": "Ich finde die Ausgangseinstellung des Heckflügels nicht."
   },
   {
    "fr": "L'aileron est déjà à {0} degrés.",
    "en": "The wing is already at {0} degrees.",
-   "ou": "pitmenu.py:780",
+   "ou": "pitmenu.py:783",
    "texte": "Der Flügel steht schon auf {0} Grad."
   },
   {
    "fr": "Le jeu a refusé le changement d'aileron, vérifie le menu des stands.",
    "en": "The game refused the wing change, check the pit menu.",
-   "ou": "pitmenu.py:786",
+   "ou": "pitmenu.py:789",
    "texte": "Das Spiel hat die Flügeländerung abgelehnt, prüf das Boxenmenü."
   },
   {
    "fr": "Aileron à {0} degrés au prochain arrêt.",
    "en": "Wing at {0} degrees at the next stop.",
-   "ou": "pitmenu.py:791",
+   "ou": "pitmenu.py:794",
    "texte": "Flügel auf {0} Grad beim nächsten Stopp."
   },
   {
    "fr": "Je n'arrive pas à régler l'aileron, fais-le à la main cette fois.",
    "en": "I can't set the wing, do it manually this time.",
-   "ou": "pitmenu.py:794",
+   "ou": "pitmenu.py:797",
    "texte": "Ich kann den Flügel nicht einstellen, mach es diesmal von Hand."
   },
   {
@@ -15911,9 +15935,5 @@
     "speicher das|behalte den moment|clip das|halte das fest"
    ]
   }
- ],
- "_anciennes": {
-  "{0} de {1} à {2}, pour {3}": "{0} von {1} auf {2}, für {3}",
-  ". C'est coché dans l'atelier setup : clique sur Créer, puis recharge le setup au garage.": ". Es ist in der Setup-Werkstatt angehakt: klicke auf Erstellen und lade das Setup dann in der Box neu."
- }
+ ]
 }

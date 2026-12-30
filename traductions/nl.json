@@ -5118,163 +5118,187 @@
   {
    "fr": "Attention, {0} juste devant : tu l'as noté dangereux.",
    "en": "Careful, {0} just ahead: you marked him as dangerous.",
-   "ou": "pilotes.py:293",
+   "ou": "pilotes.py:304",
    "texte": "Let op, {0} vlak voor je: je hebt hem als gevaarlijk gemarkeerd."
   },
   {
    "fr": "Attention, {0} juste derrière : tu l'as noté dangereux.",
    "en": "Careful, {0} right behind: you marked him as dangerous.",
-   "ou": "pilotes.py:297",
+   "ou": "pilotes.py:308",
    "texte": "Let op, {0} vlak achter je: je hebt hem als gevaarlijk gemarkeerd."
   },
   {
    "fr": "Attention, la voiture juste devant : tu as noté son pilote dangereux.",
    "en": "Careful, the car just ahead: you marked its driver as dangerous.",
-   "ou": "pilotes.py:302",
+   "ou": "pilotes.py:313",
    "texte": "Let op, de auto vlak voor je: je hebt de rijder als gevaarlijk gemarkeerd."
   },
   {
    "fr": "Attention, la voiture juste derrière : tu as noté son pilote dangereux.",
    "en": "Careful, the car right behind: you marked its driver as dangerous.",
-   "ou": "pilotes.py:306",
+   "ou": "pilotes.py:317",
    "texte": "Let op, de auto vlak achter je: je hebt de rijder als gevaarlijk gemarkeerd."
   },
   {
    "fr": "{0} juste devant : tu l'as noté propre, tu peux te battre.",
    "en": "{0} just ahead: you marked him as clean, you can race him.",
-   "ou": "pilotes.py:313",
+   "ou": "pilotes.py:324",
    "texte": "{0} vlak voor je: je hebt hem als netjes gemarkeerd, je kunt met hem vechten."
   },
   {
    "fr": "{0} juste derrière : tu l'as noté propre, tu peux te battre.",
    "en": "{0} right behind: you marked him as clean, you can race him.",
-   "ou": "pilotes.py:317",
+   "ou": "pilotes.py:328",
    "texte": "{0} vlak achter je: je hebt hem als netjes gemarkeerd, je kunt met hem vechten."
   },
   {
    "fr": " Tu l'as noté dangereux.",
    "en": " You marked him as dangerous.",
-   "ou": "pilotes.py:327",
+   "ou": "pilotes.py:338",
    "texte": " Je hebt hem als gevaarlijk gemarkeerd."
   },
   {
    "fr": " Tu l'as noté propre.",
    "en": " You marked him as clean.",
-   "ou": "pilotes.py:329",
+   "ou": "pilotes.py:340",
    "texte": " Je hebt hem als netjes gemarkeerd."
   },
   {
    "fr": "Dans le plateau, tu as noté {0} dangereux.",
    "en": "In the field, you marked {0} as dangerous.",
-   "ou": "pilotes.py:345",
+   "ou": "pilotes.py:356",
    "texte": "In het veld zit {0}, die je als gevaarlijk hebt gemarkeerd."
   },
   {
    "fr": "Dans le plateau, {0} pilotes que tu as notés dangereux : {1}.",
    "en": "In the field, {0} drivers you marked as dangerous: {1}.",
-   "ou": "pilotes.py:347",
+   "ou": "pilotes.py:358",
    "texte": "In het veld zitten {0} rijders die je als gevaarlijk hebt gemarkeerd: {1}."
+  },
+  {
+   "fr": "C'est retiré. Je ne vois pas d'autre pilote près de toi : dis devant ou derrière.",
+   "en": "Removed. I can't see another driver near you: say ahead or behind.",
+   "ou": "pilotes.py:432",
+   "texte": "Verwijderd. Ik zie geen andere rijder bij je: zeg voor of achter."
+  },
+  {
+   "fr": "ce pilote",
+   "en": "that driver",
+   "ou": "pilotes.py:439",
+   "texte": "die rijder"
+  },
+  {
+   "fr": "Corrigé : {0}, pilote dangereux.",
+   "en": "Fixed: {0}, dangerous driver.",
+   "ou": "pilotes.py:441",
+   "texte": "Verbeterd: {0}, gevaarlijke rijder."
+  },
+  {
+   "fr": "Corrigé : {0}, pilote propre.",
+   "en": "Fixed: {0}, clean driver.",
+   "ou": "pilotes.py:442",
+   "texte": "Verbeterd: {0}, nette rijder."
   },
   {
    "fr": "Je note les pilotes en piste. Après la course, ajoute-les dans les réglages, Pilotes notés.",
    "en": "I mark drivers on track. After the race, add them in the settings, Marked drivers.",
-   "ou": "pilotes.py:398",
+   "ou": "pilotes.py:446",
    "texte": "Ik markeer rijders op de baan. Voeg ze na de race toe in de instellingen, onder Gemarkeerde rijders."
   },
   {
    "fr": "Dans ce jeu, je ne vois pas le nom des autres pilotes.",
    "en": "In this game I can't see the other drivers' names.",
-   "ou": "pilotes.py:403",
+   "ou": "pilotes.py:451",
    "texte": "In deze game zie ik de namen van de andere rijders niet."
   },
   {
    "fr": "Je ne vois personne près de toi. Précise devant ou derrière.",
    "en": "I can't see anyone near you. Say ahead or behind.",
-   "ou": "pilotes.py:412",
+   "ou": "pilotes.py:461",
    "texte": "Ik zie niemand bij je in de buurt. Zeg voor of achter."
   },
   {
    "fr": "C'est noté : {0}, pilote dangereux. Je te préviendrai quand tu le recroiseras.",
    "en": "Noted: {0}, dangerous driver. I'll warn you when you meet him again.",
-   "ou": "pilotes.py:418",
+   "ou": "pilotes.py:468",
    "texte": "Genoteerd: {0}, gevaarlijke rijder. Ik waarschuw je als je hem weer tegenkomt."
   },
   {
    "fr": "C'est noté, pilote dangereux. Je te préviendrai quand tu le recroiseras.",
    "en": "Noted, dangerous driver. I'll warn you when you meet him again.",
-   "ou": "pilotes.py:423",
+   "ou": "pilotes.py:473",
    "texte": "Genoteerd, gevaarlijke rijder. Ik waarschuw je als je hem weer tegenkomt."
   },
   {
    "fr": "C'est noté : {0}, pilote propre.",
    "en": "Noted: {0}, clean driver.",
-   "ou": "pilotes.py:428",
+   "ou": "pilotes.py:478",
    "texte": "Genoteerd: {0}, nette rijder."
   },
   {
    "fr": "C'est noté, pilote propre.",
    "en": "Noted, clean driver.",
-   "ou": "pilotes.py:429",
+   "ou": "pilotes.py:479",
    "texte": "Genoteerd, nette rijder."
   },
   {
    "fr": "C'est oublié : plus de note pour {0}.",
    "en": "Forgotten: no more note for {0}.",
-   "ou": "pilotes.py:440",
+   "ou": "pilotes.py:490",
    "texte": "Vergeten: geen markering meer voor {0}."
   },
   {
    "fr": "Je n'avais rien noté sur {0}.",
    "en": "I had nothing noted on {0}.",
-   "ou": "pilotes.py:441",
+   "ou": "pilotes.py:491",
    "texte": "Ik had niets over {0} genoteerd."
   },
   {
    "fr": "{0} : tu l'as noté dangereux.",
    "en": "{0}: you marked him as dangerous.",
-   "ou": "pilotes.py:453",
+   "ou": "pilotes.py:503",
    "texte": "{0}: je hebt hem als gevaarlijk gemarkeerd."
   },
   {
    "fr": "{0} : tu l'as noté propre.",
    "en": "{0}: you marked him as clean.",
-   "ou": "pilotes.py:455",
+   "ou": "pilotes.py:505",
    "texte": "{0}: je hebt hem als netjes gemarkeerd."
   },
   {
    "fr": "Rien de noté sur {0}.",
    "en": "Nothing noted on {0}.",
-   "ou": "pilotes.py:456",
+   "ou": "pilotes.py:506",
    "texte": "Niets genoteerd over {0}."
   },
   {
    "fr": "Tu n'as noté aucun pilote.",
    "en": "You haven't marked any driver.",
-   "ou": "pilotes.py:461",
+   "ou": "pilotes.py:511",
    "texte": "Je hebt nog geen rijder gemarkeerd."
   },
   {
    "fr": "Tu as noté un pilote.",
    "en": "You've marked one driver.",
-   "ou": "pilotes.py:463",
+   "ou": "pilotes.py:513",
    "texte": "Je hebt één rijder gemarkeerd."
   },
   {
    "fr": "Tu as noté {0} pilotes.",
    "en": "You've marked {0} drivers.",
-   "ou": "pilotes.py:465",
+   "ou": "pilotes.py:515",
    "texte": "Je hebt {0} rijders gemarkeerd."
   },
   {
    "fr": "Dans cette séance, notés dangereux : {0}.",
    "en": "In this session, marked as dangerous: {0}.",
-   "ou": "pilotes.py:475",
+   "ou": "pilotes.py:525",
    "texte": "In deze sessie als gevaarlijk gemarkeerd: {0}."
   },
   {
    "fr": "Dans cette séance, notés propres : {0}.",
    "en": "In this session, marked as clean: {0}.",
-   "ou": "pilotes.py:478",
+   "ou": "pilotes.py:528",
    "texte": "In deze sessie als netjes gemarkeerd: {0}."
   },
   {

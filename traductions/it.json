@@ -5118,163 +5118,187 @@
   {
    "fr": "Attention, {0} juste devant : tu l'as noté dangereux.",
    "en": "Careful, {0} just ahead: you marked him as dangerous.",
-   "ou": "pilotes.py:293",
+   "ou": "pilotes.py:304",
    "texte": "Attenzione, {0} subito davanti: l'hai segnato come pericoloso."
   },
   {
    "fr": "Attention, {0} juste derrière : tu l'as noté dangereux.",
    "en": "Careful, {0} right behind: you marked him as dangerous.",
-   "ou": "pilotes.py:297",
+   "ou": "pilotes.py:308",
    "texte": "Attenzione, {0} subito dietro: l'hai segnato come pericoloso."
   },
   {
    "fr": "Attention, la voiture juste devant : tu as noté son pilote dangereux.",
    "en": "Careful, the car just ahead: you marked its driver as dangerous.",
-   "ou": "pilotes.py:302",
+   "ou": "pilotes.py:313",
    "texte": "Attenzione, la macchina subito davanti: hai segnato il pilota come pericoloso."
   },
   {
    "fr": "Attention, la voiture juste derrière : tu as noté son pilote dangereux.",
    "en": "Careful, the car right behind: you marked its driver as dangerous.",
-   "ou": "pilotes.py:306",
+   "ou": "pilotes.py:317",
    "texte": "Attenzione, la macchina subito dietro: hai segnato il pilota come pericoloso."
   },
   {
    "fr": "{0} juste devant : tu l'as noté propre, tu peux te battre.",
    "en": "{0} just ahead: you marked him as clean, you can race him.",
-   "ou": "pilotes.py:313",
+   "ou": "pilotes.py:324",
    "texte": "{0} subito davanti: l'hai segnato come corretto, puoi lottare con lui."
   },
   {
    "fr": "{0} juste derrière : tu l'as noté propre, tu peux te battre.",
    "en": "{0} right behind: you marked him as clean, you can race him.",
-   "ou": "pilotes.py:317",
+   "ou": "pilotes.py:328",
    "texte": "{0} subito dietro: l'hai segnato come corretto, puoi lottare con lui."
   },
   {
    "fr": " Tu l'as noté dangereux.",
    "en": " You marked him as dangerous.",
-   "ou": "pilotes.py:327",
+   "ou": "pilotes.py:338",
    "texte": " L'hai segnato come pericoloso."
   },
   {
    "fr": " Tu l'as noté propre.",
    "en": " You marked him as clean.",
-   "ou": "pilotes.py:329",
+   "ou": "pilotes.py:340",
    "texte": " L'hai segnato come corretto."
   },
   {
    "fr": "Dans le plateau, tu as noté {0} dangereux.",
    "en": "In the field, you marked {0} as dangerous.",
-   "ou": "pilotes.py:345",
+   "ou": "pilotes.py:356",
    "texte": "In griglia c'è {0}, che hai segnato come pericoloso."
   },
   {
    "fr": "Dans le plateau, {0} pilotes que tu as notés dangereux : {1}.",
    "en": "In the field, {0} drivers you marked as dangerous: {1}.",
-   "ou": "pilotes.py:347",
+   "ou": "pilotes.py:358",
    "texte": "In griglia ci sono {0} piloti che hai segnato come pericolosi: {1}."
+  },
+  {
+   "fr": "C'est retiré. Je ne vois pas d'autre pilote près de toi : dis devant ou derrière.",
+   "en": "Removed. I can't see another driver near you: say ahead or behind.",
+   "ou": "pilotes.py:432",
+   "texte": "Tolto. Non vedo un altro pilota vicino a te: di' davanti o dietro."
+  },
+  {
+   "fr": "ce pilote",
+   "en": "that driver",
+   "ou": "pilotes.py:439",
+   "texte": "quel pilota"
+  },
+  {
+   "fr": "Corrigé : {0}, pilote dangereux.",
+   "en": "Fixed: {0}, dangerous driver.",
+   "ou": "pilotes.py:441",
+   "texte": "Corretto: {0}, pilota pericoloso."
+  },
+  {
+   "fr": "Corrigé : {0}, pilote propre.",
+   "en": "Fixed: {0}, clean driver.",
+   "ou": "pilotes.py:442",
+   "texte": "Corretto: {0}, pilota corretto."
   },
   {
    "fr": "Je note les pilotes en piste. Après la course, ajoute-les dans les réglages, Pilotes notés.",
    "en": "I mark drivers on track. After the race, add them in the settings, Marked drivers.",
-   "ou": "pilotes.py:398",
+   "ou": "pilotes.py:446",
    "texte": "Segno i piloti in pista. Dopo la gara, aggiungili nelle impostazioni, Piloti segnati."
   },
   {
    "fr": "Dans ce jeu, je ne vois pas le nom des autres pilotes.",
    "en": "In this game I can't see the other drivers' names.",
-   "ou": "pilotes.py:403",
+   "ou": "pilotes.py:451",
    "texte": "In questo gioco non vedo i nomi degli altri piloti."
   },
   {
    "fr": "Je ne vois personne près de toi. Précise devant ou derrière.",
    "en": "I can't see anyone near you. Say ahead or behind.",
-   "ou": "pilotes.py:412",
+   "ou": "pilotes.py:461",
    "texte": "Non vedo nessuno vicino a te. Dimmi davanti o dietro."
   },
   {
    "fr": "C'est noté : {0}, pilote dangereux. Je te préviendrai quand tu le recroiseras.",
    "en": "Noted: {0}, dangerous driver. I'll warn you when you meet him again.",
-   "ou": "pilotes.py:418",
+   "ou": "pilotes.py:468",
    "texte": "Segnato: {0}, pilota pericoloso. Ti avviserò quando lo ritroverai."
   },
   {
    "fr": "C'est noté, pilote dangereux. Je te préviendrai quand tu le recroiseras.",
    "en": "Noted, dangerous driver. I'll warn you when you meet him again.",
-   "ou": "pilotes.py:423",
+   "ou": "pilotes.py:473",
    "texte": "Segnato, pilota pericoloso. Ti avviserò quando lo ritroverai."
   },
   {
    "fr": "C'est noté : {0}, pilote propre.",
    "en": "Noted: {0}, clean driver.",
-   "ou": "pilotes.py:428",
+   "ou": "pilotes.py:478",
    "texte": "Segnato: {0}, pilota corretto."
   },
   {
    "fr": "C'est noté, pilote propre.",
    "en": "Noted, clean driver.",
-   "ou": "pilotes.py:429",
+   "ou": "pilotes.py:479",
    "texte": "Segnato, pilota corretto."
   },
   {
    "fr": "C'est oublié : plus de note pour {0}.",
    "en": "Forgotten: no more note for {0}.",
-   "ou": "pilotes.py:440",
+   "ou": "pilotes.py:490",
    "texte": "Dimenticato: nessuna nota per {0}."
   },
   {
    "fr": "Je n'avais rien noté sur {0}.",
    "en": "I had nothing noted on {0}.",
-   "ou": "pilotes.py:441",
+   "ou": "pilotes.py:491",
    "texte": "Non avevo segnato niente su {0}."
   },
   {
    "fr": "{0} : tu l'as noté dangereux.",
    "en": "{0}: you marked him as dangerous.",
-   "ou": "pilotes.py:453",
+   "ou": "pilotes.py:503",
    "texte": "{0}: l'hai segnato come pericoloso."
   },
   {
    "fr": "{0} : tu l'as noté propre.",
    "en": "{0}: you marked him as clean.",
-   "ou": "pilotes.py:455",
+   "ou": "pilotes.py:505",
    "texte": "{0}: l'hai segnato come corretto."
   },
   {
    "fr": "Rien de noté sur {0}.",
    "en": "Nothing noted on {0}.",
-   "ou": "pilotes.py:456",
+   "ou": "pilotes.py:506",
    "texte": "Niente di segnato su {0}."
   },
   {
    "fr": "Tu n'as noté aucun pilote.",
    "en": "You haven't marked any driver.",
-   "ou": "pilotes.py:461",
+   "ou": "pilotes.py:511",
    "texte": "Non hai segnato nessun pilota."
   },
   {
    "fr": "Tu as noté un pilote.",
    "en": "You've marked one driver.",
-   "ou": "pilotes.py:463",
+   "ou": "pilotes.py:513",
    "texte": "Hai segnato un pilota."
   },
   {
    "fr": "Tu as noté {0} pilotes.",
    "en": "You've marked {0} drivers.",
-   "ou": "pilotes.py:465",
+   "ou": "pilotes.py:515",
    "texte": "Hai segnato {0} piloti."
   },
   {
    "fr": "Dans cette séance, notés dangereux : {0}.",
    "en": "In this session, marked as dangerous: {0}.",
-   "ou": "pilotes.py:475",
+   "ou": "pilotes.py:525",
    "texte": "In questa sessione, segnati come pericolosi: {0}."
   },
   {
    "fr": "Dans cette séance, notés propres : {0}.",
    "en": "In this session, marked as clean: {0}.",
-   "ou": "pilotes.py:478",
+   "ou": "pilotes.py:528",
    "texte": "In questa sessione, segnati come corretti: {0}."
   },
   {

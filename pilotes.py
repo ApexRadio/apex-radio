@@ -69,6 +69,7 @@ QUESTION_RX = (
     r"\b(est ce que|est ce qu|est il|est elle|tu crois|tu penses|j ai note|tu as note|is he|is she|is this|is that|do you think"
     r"|did i mark|have i marked|did i note|have i noted)\b"
 )
+AUTRE_RX = r"^\s*(non\s+)?(pas lui|pas celui la|pas celui ci|pas le bon|l autre|c est l autre|l autre pilote|not him|wrong (driver|guy)|the other (one|driver|guy))\b"
 NEGATION_RX = rf"\b(pas|plus|jamais|not|never)\s+(\w+\s+)?({_DANGER})\b"
 OUBLIE_RX = (
     r"\b(oublie|oublier|efface|effacer|retire|retirer|supprime|supprimer|enleve|enlever|annule)\b.{0,30}"
@@ -95,6 +96,8 @@ class Memoire:
     PER_SESSION = 2  # pas plus de deux rappels pour le même pilote dans une course
     CONTACT_KEEP = 45.0  # s : « note ce pilote » juste après un contact = celui qui t'a touché
     TOUCH = 12.0  # m : une voiture aussi près au moment d'un contact, c'est elle
+    HIST_KEEP = 20.0  # s de voisins gardés
+    HIST_LOOK = 15.0  # s regardées en arrière pour « note ce pilote » (la phrase est comprise 3-4 s après)
 
     def __init__(self, file: Path | None = DATA / "pilotes.json") -> None:
         self.file = file
@@ -105,6 +108,10 @@ class Memoire:
         self.seen: dict[str, dict] = {}  # clé -> {"n": rappels dits, "far": parti loin depuis, "vu": compté}
         self.near = None  # nom de la voiture collée à toi (pour savoir qui t'a touché)
         self.contact = None  # (time.monotonic(), nom)
+        # 30/12 (streamer entendu par Laurent : « l'appli ne sélectionne pas le bon pilote ») : le temps de parler et
+        # d'être compris (3-4 s), la voiture fautive est souvent déjà partie. On garde les voisins des 20 dernières s.
+        self.hist: list[tuple[float, list[tuple[float, str]]]] = []
+        self.last = None  # (time.monotonic(), nom noté, note, autres candidats) : pour « pas lui, l'autre »
 
     # --------------------------------------------------------------- fichier
     def _load(self) -> dict:
@@ -253,6 +260,10 @@ class Memoire:
             return
         autour = self._autour(s)
         self.near = self._collee(s, autour)
+        now = time.monotonic()
+        self.hist.append((now, [(g, c["name"]) for g, c in autour if c.get("name") and abs(g) <= 6]))
+        while self.hist and now - self.hist[0][0] > self.HIST_KEEP:
+            self.hist.pop(0)
         if not self.data:
             return
         counted = False
@@ -366,20 +377,39 @@ class Memoire:
             c = next((c for c in others if c.get("p") == place), None)
             if c:
                 return c
-        autour = [(g, c) for g, c in self._autour(s) if c.get("name")]
+        return (self._candidats(t, s) or [None])[0]
+
+    def _candidats(self, t: str, s) -> list:
+        """Les voitures visées, la plus probable d'abord : celui qui t'a touché, puis la plus proche de toi pendant
+        les 15 dernières secondes (pas seulement maintenant : il a pu partir le temps de le dire)."""
+        others = [c for c in s.cars if not c.get("me") and c.get("name")]
+        by_name = {c["name"]: c for c in others}
         devant = re.search(r"\b(devant|ahead|in front)\b", t)
         derriere = re.search(r"\b(derriere|behind)\b", t)
-        if devant and not derriere:
-            return next((c for g, c in autour if 0 < g <= 6), None) or self._par_nom(others, getattr(s, "ahead", None))
-        if derriere and not devant:
-            return next((c for g, c in autour if -6 <= g < 0), None) or self._par_nom(others, getattr(s, "behind", None))
-        if self.contact and time.monotonic() - self.contact[0] < self.CONTACT_KEEP:
+        side = 1 if devant and not derriere else -1 if derriere and not devant else 0
+        lim = 6 if side else 3
+        best: dict[str, float] = {}
+        now = time.monotonic()
+        snaps = [x for x in self.hist if now - x[0] <= self.HIST_LOOK]
+        snaps.append((now, [(g, c["name"]) for g, c in self._autour(s) if c.get("name")]))
+        for _t, cars in snaps:
+            for g, name in cars:
+                if (side > 0 and not 0 < g <= lim) or (side < 0 and not -lim <= g < 0) or (not side and abs(g) > lim):
+                    continue
+                best[name] = min(best.get(name, 99.0), abs(g))
+        out = [by_name.get(n, {"name": n}) for n in sorted(best, key=best.get)]
+        if not side and self.contact and now - self.contact[0] < self.CONTACT_KEEP:
             name = self.contact[1]
-            return next((c for c in others if c.get("name") == name), {"name": name})
-        return next((c for g, c in autour if abs(g) <= 3), None)
+            out = [by_name.get(name, {"name": name})] + [c for c in out if c.get("name") != name]
+        if not out and side:
+            car = self._par_nom(others, getattr(s, "ahead" if side > 0 else "behind", None))
+            out = [car] if car else []
+        return out
 
     def reponse(self, t: str, s, place: int | None = None) -> str | None:
         """Une phrase sur la mémoire des pilotes (texte normalisé) -> la réponse ; sinon None (pas pour nous)."""
+        if self.last and time.monotonic() - self.last[0] < 40 and re.search(AUTRE_RX, t):
+            return self._autre(s)
         if re.search(LISTE_RX, t):
             return self._liste(s)
         if re.search(OUBLIE_RX, t):
@@ -392,6 +422,24 @@ class Memoire:
         if re.search(INFO_RX, t) or (question and noter):
             return self._info(t, s, place)
         return None
+
+    def _autre(self, s) -> str:
+        """« Pas lui, l'autre » : la note passe au pilote suivant de la liste."""
+        _t, nom, note, autres = self.last
+        self.forget(nom)
+        if not autres:
+            self.last = None
+            return L(
+                "C'est retiré. Je ne vois pas d'autre pilote près de toi : dis devant ou derrière.",
+                "Removed. I can't see another driver near you: say ahead or behind.",
+            )
+        suivant = autres.pop(0)
+        self.last = (time.monotonic(), suivant, note, autres)
+        self.set(suivant, note, s)
+        dit = _dit(suivant) or L("ce pilote", "that driver")
+        if note == "dangereux":
+            return L(f"Corrigé : {dit}, pilote dangereux.", f"Fixed: {dit}, dangerous driver.")
+        return L(f"Corrigé : {dit}, pilote propre.", f"Fixed: {dit}, clean driver.")
 
     def _pas_en_piste(self, s) -> str | None:
         if not getattr(s, "on_track", False) or not getattr(s, "cars", None):
@@ -407,9 +455,11 @@ class Memoire:
         why = self._pas_en_piste(s)
         if why:
             return why
+        cands = self._candidats(t, s) if place is None else []
         c = self._cible(t, s, place)
         if not c or not c.get("name"):
             return L("Je ne vois personne près de toi. Précise devant ou derrière.", "I can't see anyone near you. Say ahead or behind.")
+        self.last = (time.monotonic(), c["name"], note, [x["name"] for x in cands if x.get("name") and x["name"] != c["name"]])
         self.set(c["name"], note, s)
         self._sync(s)
         self.seen[cle(c["name"])] = {"n": 1, "far": False, "vu": True}  # il est à côté : pas de rappel tout de suite

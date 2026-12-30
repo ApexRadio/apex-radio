@@ -30,6 +30,11 @@ def plausible(points: list) -> bool:
     pts = [p for p in points if p]
     if len(pts) < 10:
         return False
+    # 30/12 (joueur iRacing : « le tracé n'apparaît pas, juste un point au milieu ») : carte enregistrée avant qu'iRacing
+    # connaisse ton tracé, tous les points à 0. Un circuit fait plus de 100 m de large.
+    xs, zs = [p[0] for p in pts], [p[1] for p in pts]
+    if max(max(xs) - min(xs), max(zs) - min(zs)) < 100:
+        return False
     steps = sorted(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:] + pts[:1]))
     med = steps[len(steps) // 2] or 0.1
     big = sum(1 for d in steps if d > max(60.0, 6 * med))
@@ -88,8 +93,8 @@ class TrackMap:
             return
         changed = False
         for c in s.cars:
-            if c["pits"] or not (0 <= c["f"] < 1):
-                continue
+            if c["pits"] or not (0 <= c["f"] < 1) or c.get("nomap"):
+                continue  # nomap : iRacing, position pas encore connue (tracé pas encore appris)
             i = min(BINS - 1, int(c["f"] * BINS))
             if self.count[i] >= SAMPLES:
                 continue

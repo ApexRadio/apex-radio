@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **iRacing, carte du Pit Wall et de l'accueil** : elle était enregistrée avant qu'Apex connaisse ton tracé (un point au milieu). Elle attend maintenant le tracé, et une carte réduite à un point est refaite toute seule.
+- 🇬🇧 **iRacing, Pit Wall and home map**: it was saved before Apex knew your line (a single dot). It now waits for the line, and a one-dot map is redone automatically.
 - 🇫🇷 **AC EVO, voitures aux stands** : le spotter n'annonce plus les voitures garées ou à l'arrêt (ni rien quand tu es toi-même aux stands), et une voiture à plus de 13 m de ta trajectoire (voie des stands, garages) n'est plus annoncée comme « voiture arrêtée ».
 - 🇬🇧 **AC EVO, cars in the pits**: the spotter no longer calls parked or stopped cars (nor anything while you're in the pits), and a car more than 13 m from your line (pit lane, garages) is no longer called a "stopped car".
 - 🇫🇷 **iRacing, « répare tout »** : Apex demande la réparation rapide s'il t'en reste ; sinon il te dit de rester arrêté jusqu'au bout des réparations (avec le temps). Avant, il disait « on répare tout » sans rien faire.

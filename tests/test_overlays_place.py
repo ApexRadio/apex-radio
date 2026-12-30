@@ -13,3 +13,11 @@ def test_remettre_a_leur_place():
 
 def test_hors_windows_toujours_sur_un_ecran():
     assert overlays.on_a_screen(99999, 99999, 100, 100)
+
+
+def test_position_gardee_si_ecran_absent():
+    """30/12 (Laurent, triple écran) : un bloc cru hors de l'écran garde sa position enregistrée."""
+    import inspect
+
+    src = inspect.getsource(overlays.Overlays._create)
+    assert 'self.cfg["pos"].pop' not in src

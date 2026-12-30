@@ -1,6 +1,7 @@
 # Apex Radio — historique des versions / changelog
 
 ### Prochaine version (1.6.0, en préparation)
+- Pit Wall : la carte du circuit tient dans l'écran (elle dépassait sur les circuits en hauteur), et un bouton ⛶ l'affiche en grand (Échap pour revenir).
 - Atelier setup : après « Setup mis à jour », l'ingé dit ce qu'il a changé (« Changé : barre antiroulis avant et ABS ») ; message plus clair en attendant les 3 tours propres.
 - 🇫🇷 **Overlays perdus** : un bloc enregistré hors de l'écran (écran débranché…) s'affiche à sa place par défaut (sa position est gardée pour quand l'écran revient ; triple écran et zoom Windows bien reconnus), et un bouton « Remettre à leur place » replace tous les blocs.
 - 🇬🇧 **Lost overlays**: a block saved off-screen (unplugged monitor…) comes back on its own, and a "Put them back in place" button resets every block.

@@ -1149,12 +1149,80 @@ def penalty(s: Snapshot, p: Plan) -> str:
     )
 
 
+def ride_height(s: Snapshot, p: Plan) -> str:
+    """31/12 (journal Fred, Le Mans) : « la voiture frotte de l'avant ou de l'arrière ? », « ma voiture est trop basse »
+    restaient sans réponse (ou partaient sur l'écart avec la voiture devant). Réponse tirée du relevé suspension."""
+    susp = getattr(BEHAVIOR, "susp", None) if BEHAVIOR else None
+    hist = list(getattr(susp, "history", None) or [])[-3:]
+    if not hist:
+        return L(
+            "Je n'ai pas encore de relevé de la garde au sol. Il me faut un tour propre, et seulement sur Le Mans Ultimate.",
+            "No ride height reading yet. I need a clean lap, and only in Le Mans Ultimate.",
+        )
+    import suspension as _sp
+
+    mins = []
+    for ax in (0, 1):
+        vals = [(x.get("rmin") or [None, None])[ax] for x in hist]
+        vals = [v for v in vals if v is not None]
+        mins.append(min(vals) if vals else None)
+    touch = [ax for ax in (0, 1) if mins[ax] is not None and mins[ax] <= _sp.FLOOR]
+    finds = set(getattr(susp, "findings", None) or [])
+    stops = [ax for ax, n in enumerate("FR") if ("packer_less", n) in finds]
+    if touch == [0, 1]:
+        msg = L(
+            "Oui, le fond touche le sol à l'avant et à l'arrière. Remonte un peu la caisse.",
+            "Yes, the floor hits the ground front and rear. Raise the car a little.",
+        )
+    elif touch == [0]:
+        msg = L(
+            "Oui, le fond touche le sol à l'avant. Remonte un peu l'avant.",
+            "Yes, the floor hits the ground at the front. Raise the front a little.",
+        )
+    elif touch == [1]:
+        msg = L(
+            "Oui, le fond touche le sol à l'arrière. Remonte un peu l'arrière.",
+            "Yes, the floor hits the ground at the rear. Raise the rear a little.",
+        )
+    elif None in mins:
+        msg = L("Le fond ne touche pas le sol.", "The floor doesn't touch the ground.")
+    else:
+        av, ar = f"{mins[0] * 1000:.0f}", f"{mins[1] * 1000:.0f}"
+        msg = L(
+            f"Non, le fond ne touche pas. Au plus bas, {av} millimètres à l'avant et {ar} à l'arrière.",
+            f"No, the floor doesn't touch. Lowest point {av} millimetres front and {ar} rear.",
+        )
+    if stops == [0, 1]:
+        msg += " " + L(
+            "Par contre, la suspension tape sur ses butées à l'avant et à l'arrière : c'est sûrement ça que tu sens. Enlève un cran de butée.",
+            "But the suspension is hitting its bump stops front and rear: that's probably what you feel. Take off one packer.",
+        )
+    elif stops == [0]:
+        msg += " " + L(
+            "Par contre, la suspension avant tape sur ses butées : c'est sûrement ça que tu sens. Enlève un cran de butée à l'avant.",
+            "But the front suspension is hitting its bump stops: that's probably what you feel. Take off one front packer.",
+        )
+    elif stops == [1]:
+        msg += " " + L(
+            "Par contre, la suspension arrière tape sur ses butées : c'est sûrement ça que tu sens. Enlève un cran de butée à l'arrière.",
+            "But the rear suspension is hitting its bump stops: that's probably what you feel. Take off one rear packer.",
+        )
+    return msg
+
+
 def car_fine(s: Snapshot, p: Plan) -> str:
     """« La voiture est stable » (22/12, réponse à « un souci avec la voiture ? ») : on garde le réglage."""
     return L("Parfait, alors on garde ce réglage. Dis-moi si ça change.", "Great, then we keep this setup. Tell me if it changes.")
 
 
 TOPICS[:0] = [
+    (
+        r"\b(voiture|caisse|bagnole|fond|chassis|elle)\b.{0,15}\b(frott|touche|racle|tape|talonn)\w*( pas)?( le| au| par| du| de| a)? ?(sol|terre|fond|l avant|l arriere|devant|derriere|piste)|"
+        r"\bfrott\w* (le sol|par terre|au sol)|\b(voiture|caisse|bagnole|elle)\b.{0,20}\btrop bas|trop bass?e? (de |a |à )?(l )?(devant|avant|arriere|derriere)|"
+        r"garde au sol|hauteur de caisse|hauteur (de la voiture|au sol)|talonn|\bbutees?\b|"
+        r"bottom(s|ing)? out|scrap(e|es|ing)\b|ride height|too low|hit(s|ting)? the ground",
+        ride_height,
+    ),
     (
         r"^(la |ma |notre )?(voiture|caisse|bagnole|elle) (est|reste|va) (bien |tres |super |plutot |assez )?(stable|bien|equilibree|saine|parfaite?|nickel)\b|^(pas de|aucun) (souci|probleme)|^tout va bien|^(the )?car (is|feels) (stable|good|fine|great|balanced)|^no (problem|issue)s?\b",
         car_fine,

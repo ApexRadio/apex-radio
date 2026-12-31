@@ -1,6 +1,12 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **LMU, garde au sol à la voix** : « la voiture frotte ? », « elle est trop basse de l'avant ou de l'arrière ? » : l'ingé répond avec ton relevé (le fond touche ou pas, la hauteur mini avant et arrière) et te dit si la suspension tape sur ses butées. Avant : « pas compris », ou l'écart avec la voiture devant.
+- 🇬🇧 **LMU, ride height by voice**: "is the car scraping?", "is it too low at the front or rear?": the engineer answers from your data (floor touching or not, lowest height front and rear) and tells you if the suspension hits its bump stops.
+- 🇫🇷 **TC et TC Slip** : quand un seul bouton change les deux en même temps, l'ingé ne l'annonce plus qu'une fois.
+- 🇬🇧 **TC and TC Slip**: when one button changes both at once, the engineer only announces it once.
+- 🇫🇷 **Drapeau bleu** : plus de « Bleu ! une voiture plus rapide arrive » juste après « Hypercar dans tes roues » : c'était dit deux fois.
+- 🇬🇧 **Blue flag**: no more "Blue flag! faster car coming" right after "Hypercar right behind": it was said twice.
 - 🇫🇷 **iRacing** : « combien d'incidents ? » donne tes incidents (et ce qu'il te reste avant la limite) au lieu de l'essence ; plus de « il t'en reste 255 » quand les réparations rapides sont illimitées.
 - 🇬🇧 **iRacing**: "how many incidents?" gives your incidents (and how many left before the limit) instead of fuel; no more "255 left" when fast repairs are unlimited.
 - 🇫🇷 **LMU, bouton « demande d'arrêt » du jeu** : l'ingé règle le menu des stands dès que tu demandes l'arrêt, même si ce n'était pas le tour prévu (avant, il ne réagissait qu'au tour qu'il avait prévu), puis le réajuste à l'entrée des stands.

@@ -21,6 +21,11 @@ CHAT_GAP = 75.0  # s entre deux messages « bavardage »
 QUIET_AFTER = 20.0  # s de silence après n'importe quel message avant un bavardage
 REPEAT = 300.0  # s avant de redire la même chose (chiffres ignorés)
 COACH_REPEAT = 900.0  # s avant de redonner le même conseil de pilotage (≈ un relais)
+# 31/12 (journal Fred, Le Mans) : « Hypercar dans tes roues » puis « Bleu ! Une voiture plus rapide arrive » juste après.
+# alerts.py note ici l'heure (time.monotonic) de sa dernière annonce « voiture plus rapide derrière » ; le drapeau bleu
+# ne redit pas la même chose dans les BLUE_AFTER_TRAFFIC secondes.
+TRAFFIC_BEHIND = [-999.0]
+BLUE_AFTER_TRAFFIC = 45.0
 
 _CHAT = re.compile(
     r"plus lentes? devant|slower .* ahead|arrivent? derrière|qui arrive derrière|coming up behind|"

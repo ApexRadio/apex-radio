@@ -17,6 +17,7 @@ import json
 import math
 import random
 import re
+import sobriete
 import sys
 import threading
 import time
@@ -357,6 +358,7 @@ class Traffic:
             for o in [x[1] for x in close if x[1]["c"] == c["c"]] + [c]:
                 said_close[o["id"]] = now
             self.close_last = self.blue_last = now
+            sobriete.TRAFFIC_BEHIND[0] = now
             n = 1 if lapping else max(1, tight.get(c["c"], 1))
             name = class_name(c.get("cls", ""))
             if lapping:
@@ -382,6 +384,7 @@ class Traffic:
                     group.append((None, o, (o["id"], "back"), False))
                     self.said[(o["id"], "back")] = now
         self.blue_last = now
+        sobriete.TRAFFIC_BEHIND[0] = now
         name = class_name(c.get("cls", ""))
         secs = int(round(gap))
         if lapping and now - getattr(self, "lap_call", -999) < 150:

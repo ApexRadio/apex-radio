@@ -659,8 +659,17 @@ class Behavior:
                 speak = bool(self.say) and k != "map" and now - last > (0 if AC1_MODE else 120)  # AC1 : chaque réglage est annoncé
                 if AC1_MODE:
                     print(f"  AC1 réglage {k} : {old} -> {v} ({'annoncé' if speak else 'non annoncé'})")
+                # 31/12 (journal Fred, Oreca) : un seul bouton change TC et TC Slip ensemble -> « Contrôle de traction
+                # passé sur 5 » puis « TC Slip passé sur 5 ». Même valeur dans les 10 s : on ne le dit qu'une fois.
+                twin = {"tc": "tcslip", "tcslip": "tc"}.get(k)
+                said_v = self.__dict__.setdefault("ctrl_said_v", {})
+                if speak and twin and now - self.ctrl_said.get(twin, -999) < 10 and said_v.get(twin) == v:
+                    speak = False
+                    self.ctrl_said[k] = now
+                    print(f"  Réglage {k} passé sur {v} en même temps que {twin} : pas redit")
                 if speak:
                     self.ctrl_said[k] = now
+                    said_v[k] = v
                     if AC1_MODE and k in ("tc", "abs"):  # AC1 : valeur en unités du jeu, pas en crans -> on ne la lit pas
                         self.say(None, L(f"{CTRL_NAME[k]} modifié, je réévalue.", f"{CTRL_NAME_EN[k]} changed, re-evaluating."))
                     else:

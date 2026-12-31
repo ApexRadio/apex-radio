@@ -1,0 +1,93 @@
+"""31/12 (journal de Fred, Oreca au Mans) : garde au sol à la voix, TC + TC Slip annoncés deux fois,
+drapeau bleu juste après « Hypercar dans tes roues »."""
+
+import re
+from types import SimpleNamespace as NS
+
+import behavior
+import i18n
+import questions as q
+import sobriete
+import strategy
+from behavior import Behavior
+from strategy import Engineer
+
+
+def _topic(t):
+    n = q._norm(t)
+    return next((f.__name__ for r, f in q.TOPICS if re.search(r, n)), None)
+
+
+def test_questions_garde_au_sol_reconnues():
+    for t in (
+        "Est-ce que la voiture frotte de l'avant ou de l'arrière ?",
+        "La voiture est trop basse de devant ou à l'arrière ?",
+        "Ma voiture est trop basse.",
+        "La voiture frotte le sol.",
+        "Is the car bottoming out?",
+    ):
+        assert _topic(t) == "ride_height", t
+    assert _topic("quelle est ma pression trop basse") != "ride_height"
+    assert _topic("écart avec la voiture devant") == "gaps"
+
+
+def _beh(rmin, findings=()):
+    return NS(susp=NS(history=[{"rmin": rmin}] * 3, findings=list(findings)))
+
+
+def test_reponse_garde_au_sol(monkeypatch):
+    i18n.set_lang("fr")
+    monkeypatch.setattr(q, "BEHAVIOR", _beh([0.011, 0.014], [("packer_less", "F"), ("packer_less", "R")]))
+    r = q.ride_height(None, None)
+    assert "ne touche pas" in r and "11 millimètres" in r and "butées" in r
+    monkeypatch.setattr(q, "BEHAVIOR", _beh([0.0, 0.02]))
+    assert "touche le sol à l'avant" in q.ride_height(None, None)
+    monkeypatch.setattr(q, "BEHAVIOR", NS(susp=NS(history=[], findings=[])))
+    assert "pas encore" in q.ride_height(None, None)
+
+
+def _ctrl_run(monkeypatch, seq):
+    clock = [100.0]
+    monkeypatch.setattr(behavior.time, "monotonic", lambda: clock[0])
+    b = Behavior.__new__(Behavior)
+    b.map = NS(track="Le Mans")
+    b.ctrl, b.ctrl_pending, b.ctrl_track = {"tc": 4, "tcslip": 4, "tccut": 6}, {}, "Le Mans"
+    b.laps_seen, b.history, b.repeats, b.group_said, b.issues = 0, [], {}, {}, []
+    said = []
+    b.say = lambda _k, m: said.append(m)
+    for m in seq:
+        for _ in range(4):
+            clock[0] += 1.0
+            b._controls({"speed": 60, **m})
+    return said
+
+
+def test_tc_et_tc_slip_ensemble_une_seule_annonce(monkeypatch):
+    i18n.set_lang("fr")
+    said = _ctrl_run(monkeypatch, [{"tc": 5, "tcslip": 5, "tccut": 6}])
+    assert len(said) == 1 and "5" in said[0]
+
+
+def test_tc_seul_toujours_annonce(monkeypatch):
+    i18n.set_lang("fr")
+    said = _ctrl_run(monkeypatch, [{"tc": 5, "tcslip": 4, "tccut": 6}])
+    assert len(said) == 1
+
+
+def _blue(monkeypatch, traffic_ago):
+    clock = [5000.0]
+    monkeypatch.setattr(strategy.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(sobriete, "TRAFFIC_BEHIND", [clock[0] - traffic_ago])
+    e = Engineer.__new__(Engineer)
+    e._was_yellow, e._was_blue = False, False
+    said = []
+    e.say = lambda _k, m, **kw: said.append(m)
+    s = NS(yellow=False, blue=True, on_track=True, in_pits=False, done=False, elapsed=600.0, session="essais")
+    e._flags(s)
+    return said
+
+
+def test_bleu_pas_redit_juste_apres_le_trafic(monkeypatch):
+    i18n.set_lang("fr")
+    assert not any("leu" in m for m in _blue(monkeypatch, 10))
+    assert any("leu" in m for m in _blue(monkeypatch, 120))

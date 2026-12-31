@@ -849,8 +849,13 @@ class Engineer:
             )
         self._was_yellow = s.yellow
         blue = bool(getattr(s, "blue", False)) and s.on_track and not s.in_pits and not s.done
-        if blue and not getattr(self, "_was_blue", False) and s.elapsed - getattr(self, "_blue_t", -999) > 30:
+        new_blue = blue and not getattr(self, "_was_blue", False) and s.elapsed - getattr(self, "_blue_t", -999) > 30
+        if new_blue:
             self._blue_t = s.elapsed
+        # le trafic vient d'annoncer la voiture plus rapide derrière : le drapeau bleu redirait la même chose
+        if new_blue and time.monotonic() - sobriete.TRAFFIC_BEHIND[0] < sobriete.BLUE_AFTER_TRAFFIC:
+            print("  Drapeau bleu : pas dit (le trafic vient d'annoncer la voiture derrière)")
+        elif new_blue:
             self.say(
                 None,
                 pick(

@@ -587,6 +587,7 @@ class Engineer:
             p.tyre_compound = "pluie" if co[1] == "Wet" else "slicks"
 
         self._pit_calls(s, p)
+        self._acc_mfd(s, p, et)
         self.plan = p
         return p
 
@@ -618,6 +619,28 @@ class Engineer:
                 elapsed=et,
             )
         return k
+
+    def _acc_mfd(self, s, p: Plan, et: float) -> None:
+        """31/12 : ACC ne laisse pas Apex régler le menu des stands, mais il dit ce que le pilote y a mis. À l'approche
+        de l'arrêt, si l'essence réglée sur l'écran des stands est loin de ce qu'il faut, l'ingé le dit, une fois."""
+        if getattr(s, "game", "") != "acc" or s.mfd_fuel is None or p.fuel_to_add is None or not p.stops_needed:
+            return
+        if p.laps_until_box is None or p.laps_until_box > 1 or s.in_pits:
+            return
+        need = round(p.fuel_to_add)
+        have = round(s.mfd_fuel)
+        if abs(have - need) < 3 or getattr(self, "_mfd_said", None) == s.pit_stops:
+            return
+        self._mfd_said = s.pit_stops
+        self.say(
+            None,
+            L(
+                f"Sur ton écran des stands, l'essence est à {have} litres : il en faut {need}. Corrige-la avant de rentrer.",
+                f"Your pit screen has {have} litres of fuel: you need {need}. Fix it before you pit.",
+            ),
+            urgent=True,
+            elapsed=et,
+        )
 
     # --------------------------------------------------------------- annonces
     def _pit_service(self, p: Plan) -> str:

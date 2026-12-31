@@ -158,6 +158,7 @@ class Snapshot:
     cut_gain_ms: int = 0  # temps gagné en coupant, à rendre (AC EVO)
     limiter: bool | None = None  # limiteur de vitesse des stands (None : pas de limiteur sur cette voiture)
     offline: bool | None = None  # séance hors ligne contre l'IA (None : le jeu ne le dit pas)
+    mfd_fuel: float | None = None  # ACC : essence à remettre réglée sur l'écran des stands du jeu (litres)
     speed: float = 0.0  # ta vitesse (m/s)
     gear: int = 0  # rapport engagé : -1 marche arrière, 0 point mort, 1, 2… (Stream Deck)
 

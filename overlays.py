@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 import threading
 import time
@@ -39,6 +40,9 @@ BLOCKS = {
     "radar": (260, 260),
     "tuto": (640, 120),  # étape du tuto en cours (23/12, Laurent : « un pop-up par-dessus l'écran ») ; pas de case
     "inputs": (320, 116),  # courbes gaz / frein / volant des dernières secondes (17/12, demande de Laurent)
+    "tchat": (360, 250),  # 31/12 (suggestion d'un joueur) : le tchat Twitch de ta chaîne, en lecture seule
+    "drapeaux": (320, 46),  # 31/12 : drapeau en cours (jaune, bleu, pénalité, limites de piste), caché quand tout va bien
+    "ecarts": (340, 80),  # 31/12 : écart avec la voiture devant et derrière dans ta catégorie, et s'il fond ou grandit
 }
 RADAR_RANGES = (20, 30, 50)
 DEFAULT = {
@@ -52,6 +56,10 @@ DEFAULT = {
     "carte": False,
     "radar": False,
     "inputs": False,
+    "tchat": False,
+    "drapeaux": False,
+    "ecarts": False,
+    "twitch": "",  # nom de la chaîne Twitch dont on affiche le tchat (lecture seule, sans compte ni mot de passe)
     "radar_range": 30,  # m : distance de vue
     "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
     "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
@@ -82,6 +90,14 @@ HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
 
 
+def twitch_channel(v) -> str:
+    """« https://www.twitch.tv/MaChaine », « #machaine », « MaChaine » -> « machaine » ; rien si ce n'est pas un nom de
+    chaîne Twitch (4 à 25 lettres, chiffres ou _)."""
+    t = str(v or "").strip().lower()
+    t = re.sub(r"^(https?://)?(www\.|m\.)?twitch\.tv/", "", t).split("/")[0].split("?")[0].lstrip("#@")
+    return t if re.fullmatch(r"[a-z0-9_]{3,25}", t) else ""
+
+
 def clean(cfg: dict | None) -> dict:
     """Réglages valides, complétés par les valeurs par défaut."""
     c = dict(DEFAULT)
@@ -98,6 +114,7 @@ def clean(cfg: dict | None) -> dict:
             pass
         # 29/12 (Laurent) : plus de réglage pour ce qui est écrit sur les voitures du radar, ses couleurs et s'il se
         # cache quand personne n'est proche : les valeurs par défaut pour tout le monde (position, catégorie, caché)
+        c["twitch"] = twitch_channel(cfg.get("twitch", ""))
         if cfg.get("delta_ref") in {"session", "record"}:
             c["delta_ref"] = cfg["delta_ref"]
         try:
@@ -550,7 +567,71 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "scale": cfg.get("scale", 1.0),
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
         "rcfg": {"label": cfg.get("radar_label", "pos"), "colors": cfg.get("radar_colors", "cls")},
+        "twitch": cfg.get("twitch", ""),
+        "flag": flags(snap) if cfg.get("drapeaux") else None,
+        "gaps": gaps(snap) if cfg.get("ecarts") else None,
     }
+
+
+def flags(snap) -> dict | None:
+    """Overlay « drapeaux » : ce qui compte maintenant, le plus important d'abord. None quand tout va bien (bloc caché)."""
+    if not getattr(snap, "on_track", False):
+        return None
+    if getattr(snap, "penalties", 0):
+        n = snap.penalties
+        return {"k": "pen", "fr": f"PÉNALITÉ À PURGER{f' ×{n}' if n > 1 else ''}", "en": f"PENALTY TO SERVE{f' ×{n}' if n > 1 else ''}"}
+    if getattr(snap, "meatball", False):
+        return {"k": "pen", "fr": "VOITURE TROP ABÎMÉE : AU STAND", "en": "CAR TOO DAMAGED: PIT"}
+    if getattr(snap, "yellow", False):
+        return {"k": "fcy", "fr": "DRAPEAU JAUNE · NEUTRALISATION", "en": "FULL COURSE YELLOW"}
+    ys = sorted(set(getattr(snap, "yellow_sectors", None) or []))
+    if ys:
+        sec = ", ".join(str(x) for x in ys)
+        many = len(ys) > 1
+        return {
+            "k": "yel",
+            "fr": f"JAUNE {'SECTEURS' if many else 'SECTEUR'} {sec}",
+            "en": f"YELLOW {'SECTORS' if many else 'SECTOR'} {sec}",
+        }
+    if getattr(snap, "blue", False):
+        return {"k": "blue", "fr": "DRAPEAU BLEU · LAISSE PASSER", "en": "BLUE FLAG · LET THEM BY"}
+    if getattr(snap, "pen_warning", False):
+        return {"k": "warn", "fr": "AVERTISSEMENT DE LA DIRECTION DE COURSE", "en": "RACE CONTROL WARNING"}
+    if getattr(snap, "lap_invalid", False):
+        return {"k": "warn", "fr": "TOUR INVALIDÉ", "en": "LAP INVALIDATED"}
+    return None
+
+
+_GAP_HIST = {}  # côté (« ahead » / « behind ») -> [(tour, nom, écart)], pour la tendance de l'overlay « écarts »
+
+
+def gaps(snap) -> dict:
+    """Overlay « écarts » : la voiture devant et derrière dans ta catégorie, l'écart, et ce qu'il fait par tour
+    (moyenne des 3 derniers tours, seulement si c'est la même voiture)."""
+    out = {}
+    lap = getattr(snap, "laps_done", 0) or 0
+    for side, car, gap in (
+        ("ahead", getattr(snap, "ahead", None), getattr(snap, "gap_class_ahead", None)),
+        ("behind", getattr(snap, "behind", None), getattr(snap, "gap_class_behind", None)),
+    ):
+        name = ((car or {}).get("name") or "").strip()
+        if gap is None or not name:
+            out[side] = None
+            continue
+        h = _GAP_HIST.setdefault(side, [])
+        if not h or h[-1][0] != lap or h[-1][1] != name:
+            h.append((lap, name, gap))
+        else:
+            h[-1] = (lap, name, gap)
+        del h[:-6]
+        same = [x for x in h if x[1] == name]
+        trend = None
+        if len(same) >= 2 and same[-1][0] > same[0][0]:
+            old = same[max(0, len(same) - 4)]
+            if same[-1][0] > old[0]:
+                trend = round((gap - old[2]) / (same[-1][0] - old[0]), 2)  # s par tour : + = l'écart grandit
+        out[side] = {"name": name, "gap": round(gap, 1), "trend": trend, "cp": (car or {}).get("cpos") or (car or {}).get("place")}
+    return out
 
 
 def block_scale(cfg: dict, name: str) -> float:
@@ -667,6 +748,13 @@ class Overlays:
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             cw = int(BLOCKS["compteur"][0] * s)
             return [sw // 2 - cw - int(30 * s) - w, sh - int(200 * s)]
+        if name == "drapeaux":  # en haut au centre, sous le delta
+            return [sw // 2 - w // 2, int(330 * s)]
+        if name == "ecarts":  # à droite de l'essence
+            return [sw // 2 + int(BLOCKS["delta"][0] * s) // 2 + int(340 * s), 30]
+        if name == "tchat":  # à gauche, au milieu de l'écran
+            sh = ctypes.windll.user32.GetSystemMetrics(1)
+            return [sw // 2 - int(900 * s), sh // 2 + int(60 * s)]
         if name == "tuto":  # en haut au centre, sous le delta
             return [sw // 2 - w // 2, int(200 * s)]
         if name == "radar":  # au centre, sous ta voiture

@@ -196,3 +196,80 @@ def test_annonces_de_tour_courtes():
     one = lt._one([0.3, -0.2, 0.0], "la voiture devant")
     assert one == "Sur la voiture devant, tu perds 1 dixième au tour, surtout au secteur 1."
     assert lt._one([-0.02, 0.01, 0.0], "la voiture devant") == "Même rythme que la voiture devant."
+
+
+def test_tchat_twitch_nom_de_chaine():
+    """31/12 (suggestion d'un joueur) : tchat Twitch en overlay ; le nom de la chaîne est nettoyé."""
+    import overlays
+
+    assert overlays.twitch_channel("https://www.twitch.tv/LoloTuner") == "lolotuner"
+    assert overlays.twitch_channel("#lolotuner") == "lolotuner"
+    assert overlays.twitch_channel("twitch.tv/lolo_tuner/videos") == "lolo_tuner"
+    assert overlays.twitch_channel("pas un nom !") == ""
+    c = overlays.clean({"tchat": True, "twitch": "LoloTuner"})
+    assert c["tchat"] is True and c["twitch"] == "lolotuner"
+    assert "tchat" in overlays.BLOCKS
+
+
+def test_overlay_drapeaux_et_ecarts():
+    """31/12 : deux nouveaux overlays : le drapeau en cours, et les écarts devant / derrière avec la tendance."""
+    import overlays
+
+    s = NS(on_track=True, penalties=0, meatball=False, yellow=False, yellow_sectors=[2], blue=True, pen_warning=False, lap_invalid=False)
+    assert overlays.flags(s)["fr"] == "JAUNE SECTEUR 2"  # le jaune passe avant le bleu
+    s.yellow_sectors = []
+    assert overlays.flags(s)["k"] == "blue"
+    s.blue = False
+    assert overlays.flags(s) is None  # tout va bien : bloc caché
+    s.penalties = 1
+    assert overlays.flags(s)["fr"] == "PÉNALITÉ À PURGER"
+    overlays._GAP_HIST.clear()
+    car = NS(ahead={"name": "Fred", "cpos": 4}, behind=None, gap_class_ahead=3.0, gap_class_behind=None, laps_done=5)
+    assert overlays.gaps(car)["ahead"]["trend"] is None
+    for lap, g in ((6, 2.7), (7, 2.4)):
+        car.laps_done, car.gap_class_ahead = lap, g
+        r = overlays.gaps(car)
+    assert r["ahead"]["gap"] == 2.4 and r["ahead"]["trend"] == -0.3 and r["behind"] is None
+
+
+def test_rf2_sonde_du_menu_des_stands_en_lecture(monkeypatch):
+    """31/12 : la sonde rF2 ne fait que lire (GET), et dit dans le journal ce qu'elle a trouvé."""
+    import io
+    import json
+    import urllib.request
+
+    import rf2
+
+    seen, lines = [], []
+
+    class Op:
+        def open(self, req, timeout=3):
+            seen.append((req.get_method(), req.full_url))
+            if ":5397/" in req.full_url:
+                raise OSError("refusé")
+            return io.BytesIO(json.dumps([{"name": "FUEL:"}, {"name": "TIRES:"}]).encode())
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *a: Op())
+    assert rf2.probe_rest(lines.append) == 6397
+    assert all(m == "GET" for m, _ in seen)
+    assert "illisible" in lines[0] and "['FUEL:', 'TIRES:']" in lines[1]
+
+
+def test_acc_essence_de_l_ecran_des_stands():
+    """31/12 : ACC ne se règle pas par Apex, mais l'ingé prévient si l'essence de l'écran des stands est fausse."""
+    from strategy import Plan
+
+    i18n.set_lang("fr")
+    e = Engineer.__new__(Engineer)
+    said = []
+    e.say = lambda k, t, **kw: said.append(t)
+    s = NS(game="acc", mfd_fuel=20.0, pit_stops=0, in_pits=False)
+    p = Plan()
+    p.fuel_to_add, p.stops_needed, p.laps_until_box = 34.4, 1, 1
+    e._acc_mfd(s, p, 100.0)
+    e._acc_mfd(s, p, 101.0)  # une seule fois par arrêt
+    assert said == ["Sur ton écran des stands, l'essence est à 20 litres : il en faut 34. Corrige-la avant de rentrer."]
+    said.clear()
+    s.pit_stops, s.mfd_fuel = 1, 33.0  # à 2 litres près : rien à dire
+    e._acc_mfd(s, p, 200.0)
+    assert said == []

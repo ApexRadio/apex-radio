@@ -2,6 +2,15 @@
 
 À tenir à jour (daté). Les règles durables vont dans CLAUDE.md, l'historique des versions dans CHANGELOG.md.
 
+## 31/12/2026
+- 1.5.11 publique sortie (main). Sur `v160` depuis : garde au sol à la voix (« la voiture frotte ? »), TC + TC Slip dits une
+  fois, drapeau bleu pas redit après l'alerte trafic, « dans tes roues » à moins de 60 m (avant : 2 s à ta vitesse moyenne,
+  trop tôt en ligne droite), voix légères marquées ⚡ (Piper ; test de Kinou, Ryzen 7 5700X : Estelle coûte des images/s,
+  Siwis presque pas), journal : progression des téléchargements tous les 10 %, lignes entières même avec plusieurs fils.
+- **Pas encore dans une version de test** : à regrouper quand Laurent le dit.
+- Fork Sciroccogti/apex-radio (branche `lang-zh-cn`) : traduction en chinois simplifié + voix Chaowen. Issue #1 ouverte sur
+  son fork par Laurent (proposition de l'envoyer au projet, sans HuaYan, voix en option). Réponse attendue.
+
 ## 30/12/2026
 - Version test v1.6.0-test publiée (branche v160, annoncée dans #versions-test). Contient overlays-natif (carte et radar transparents, une classe Windows par fenêtre), changement de voix à la voix, atelier qui dit ses changements, carte du Pit Wall, overlays plus jamais déplacés tout seuls (journal : « écrans vus »).
 - Site : « Récupérer mes records » en ligne (restaurer-records fusionnée dans main).

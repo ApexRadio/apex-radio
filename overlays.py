@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 import threading
 import time
@@ -39,6 +40,7 @@ BLOCKS = {
     "radar": (260, 260),
     "tuto": (640, 120),  # étape du tuto en cours (23/12, Laurent : « un pop-up par-dessus l'écran ») ; pas de case
     "inputs": (320, 116),  # courbes gaz / frein / volant des dernières secondes (17/12, demande de Laurent)
+    "tchat": (360, 250),  # 31/12 (suggestion d'un joueur) : le tchat Twitch de ta chaîne, en lecture seule
 }
 RADAR_RANGES = (20, 30, 50)
 DEFAULT = {
@@ -52,6 +54,8 @@ DEFAULT = {
     "carte": False,
     "radar": False,
     "inputs": False,
+    "tchat": False,
+    "twitch": "",  # nom de la chaîne Twitch dont on affiche le tchat (lecture seule, sans compte ni mot de passe)
     "radar_range": 30,  # m : distance de vue
     "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
     "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
@@ -82,6 +86,14 @@ HWND_TOPMOST = -1
 SWP_NOMOVE, SWP_NOSIZE, SWP_NOACTIVATE, SWP_FRAMECHANGED = 0x2, 0x1, 0x10, 0x20
 
 
+def twitch_channel(v) -> str:
+    """« https://www.twitch.tv/MaChaine », « #machaine », « MaChaine » -> « machaine » ; rien si ce n'est pas un nom de
+    chaîne Twitch (4 à 25 lettres, chiffres ou _)."""
+    t = str(v or "").strip().lower()
+    t = re.sub(r"^(https?://)?(www\.|m\.)?twitch\.tv/", "", t).split("/")[0].split("?")[0].lstrip("#@")
+    return t if re.fullmatch(r"[a-z0-9_]{3,25}", t) else ""
+
+
 def clean(cfg: dict | None) -> dict:
     """Réglages valides, complétés par les valeurs par défaut."""
     c = dict(DEFAULT)
@@ -98,6 +110,7 @@ def clean(cfg: dict | None) -> dict:
             pass
         # 29/12 (Laurent) : plus de réglage pour ce qui est écrit sur les voitures du radar, ses couleurs et s'il se
         # cache quand personne n'est proche : les valeurs par défaut pour tout le monde (position, catégorie, caché)
+        c["twitch"] = twitch_channel(cfg.get("twitch", ""))
         if cfg.get("delta_ref") in {"session", "record"}:
             c["delta_ref"] = cfg["delta_ref"]
         try:
@@ -550,6 +563,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "scale": cfg.get("scale", 1.0),
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
         "rcfg": {"label": cfg.get("radar_label", "pos"), "colors": cfg.get("radar_colors", "cls")},
+        "twitch": cfg.get("twitch", ""),
     }
 
 
@@ -667,6 +681,9 @@ class Overlays:
             sh = ctypes.windll.user32.GetSystemMetrics(1)
             cw = int(BLOCKS["compteur"][0] * s)
             return [sw // 2 - cw - int(30 * s) - w, sh - int(200 * s)]
+        if name == "tchat":  # à gauche, au milieu de l'écran
+            sh = ctypes.windll.user32.GetSystemMetrics(1)
+            return [sw // 2 - int(900 * s), sh // 2 + int(60 * s)]
         if name == "tuto":  # en haut au centre, sous le delta
             return [sw // 2 - w // 2, int(200 * s)]
         if name == "radar":  # au centre, sous ta voiture

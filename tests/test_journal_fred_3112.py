@@ -196,3 +196,16 @@ def test_annonces_de_tour_courtes():
     one = lt._one([0.3, -0.2, 0.0], "la voiture devant")
     assert one == "Sur la voiture devant, tu perds 1 dixième au tour, surtout au secteur 1."
     assert lt._one([-0.02, 0.01, 0.0], "la voiture devant") == "Même rythme que la voiture devant."
+
+
+def test_tchat_twitch_nom_de_chaine():
+    """31/12 (suggestion d'un joueur) : tchat Twitch en overlay ; le nom de la chaîne est nettoyé."""
+    import overlays
+
+    assert overlays.twitch_channel("https://www.twitch.tv/LoloTuner") == "lolotuner"
+    assert overlays.twitch_channel("#lolotuner") == "lolotuner"
+    assert overlays.twitch_channel("twitch.tv/lolo_tuner/videos") == "lolo_tuner"
+    assert overlays.twitch_channel("pas un nom !") == ""
+    c = overlays.clean({"tchat": True, "twitch": "LoloTuner"})
+    assert c["tchat"] is True and c["twitch"] == "lolotuner"
+    assert "tchat" in overlays.BLOCKS

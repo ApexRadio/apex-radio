@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Overlay « Tchat Twitch »** : les derniers messages du tchat de ta chaîne par-dessus le jeu (et en VR avec OpenKneeboard). Dans les réglages des overlays : coche « Tchat Twitch » et écris le nom de ta chaîne. Lecture seule : pas de compte ni de mot de passe, rien n'est envoyé dans le tchat.
+- 🇬🇧 **"Twitch chat" overlay**: the latest messages of your channel's chat on top of the game (and in VR with OpenKneeboard). In the overlay settings, tick "Twitch chat" and type your channel name. Read only: no account or password, nothing is sent to the chat.
 - 🇫🇷 **Annonces de fin de tour plus courtes** : en essais et en qualif, l'ingé ne détaille plus les 3 secteurs. Il dit l'écart et seulement le secteur qui compte (« 9 dixièmes plus lent que ton record, surtout au secteur 2 »). En course, la comparaison avec la voiture devant ou derrière tient en une phrase (« Sur la voiture devant, tu perds 3 dixièmes au tour, surtout au secteur 2 »). Le détail reste à l'écran.
 - 🇬🇧 **Shorter end-of-lap calls**: in practice and qualifying, the engineer no longer goes through all 3 sectors, just the gap and the sector that matters ("9 tenths slower than your best, mostly in sector 2"). In the race, the comparison with the car ahead or behind is one sentence. The details stay on screen.
 - 🇫🇷 **Estelle, Paul et le pack de voix, moins gourmands** : une phrase déjà dite est gardée sur le disque et n'est plus recalculée (« Hypercar dans tes roues », drapeaux, sorties des stands…). Dans les journaux des joueurs, 1 phrase sur 4 à 1 sur 3 revient à l'identique : autant de calcul en moins pendant que tu roules. Les plus fréquentes sont même préparées au lancement d'Apex, avant que tu roules.

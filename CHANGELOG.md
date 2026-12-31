@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **ACC, essence de l'écran des stands** : ACC ne laisse pas Apex régler l'arrêt, mais il dit ce que tu as réglé. À l'approche de l'arrêt, si l'essence de ton écran des stands est loin de ce qu'il faut, l'ingé te le dit (« l'essence est à 20 litres : il en faut 34 »).
+- 🇬🇧 **ACC, pit screen fuel**: ACC doesn't let Apex set the stop, but it tells what you set. Before the stop, if the fuel on your pit screen is far from what you need, the engineer tells you ("20 litres set: you need 34").
+- 🇫🇷 **rFactor 2** : Apex regarde (sans rien changer) si le jeu donne son menu des stands comme LMU, et l'écrit dans le journal. Si c'est le cas, on pourra le régler à la voix comme sur LMU.
+- 🇬🇧 **rFactor 2**: Apex checks (without changing anything) whether the game exposes its pit menu like LMU, and writes it in the log. If so, it could be set by voice like in LMU.
 - 🇫🇷 **2 nouveaux overlays** : « Drapeaux » (jaune, secteur jaune, bleu, pénalité, tour invalidé ; il clignote pour une pénalité ou une neutralisation et disparaît quand tout va bien) et « Écarts » (la voiture devant et derrière dans ta catégorie, l'écart, et ce qu'il fait par tour : en vert quand c'est bon pour toi, en rouge sinon).
 - 🇬🇧 **2 new overlays**: "Flags" (yellow, sector yellow, blue, penalty, invalid lap; it pulses for a penalty or full course yellow and disappears when all is clear) and "Gaps" (the car ahead and behind in your class, the gap and what it does per lap: green when it's good for you, red otherwise).
 - 🇫🇷 **Overlay « Tchat Twitch »** : les derniers messages du tchat de ta chaîne par-dessus le jeu (et en VR avec OpenKneeboard). Dans les réglages des overlays : coche « Tchat Twitch » et écris le nom de ta chaîne. Lecture seule : pas de compte ni de mot de passe, rien n'est envoyé dans le tchat.

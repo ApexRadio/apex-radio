@@ -230,3 +230,46 @@ def test_overlay_drapeaux_et_ecarts():
         car.laps_done, car.gap_class_ahead = lap, g
         r = overlays.gaps(car)
     assert r["ahead"]["gap"] == 2.4 and r["ahead"]["trend"] == -0.3 and r["behind"] is None
+
+
+def test_rf2_sonde_du_menu_des_stands_en_lecture(monkeypatch):
+    """31/12 : la sonde rF2 ne fait que lire (GET), et dit dans le journal ce qu'elle a trouvé."""
+    import io
+    import json
+    import urllib.request
+
+    import rf2
+
+    seen, lines = [], []
+
+    class Op:
+        def open(self, req, timeout=3):
+            seen.append((req.get_method(), req.full_url))
+            if ":5397/" in req.full_url:
+                raise OSError("refusé")
+            return io.BytesIO(json.dumps([{"name": "FUEL:"}, {"name": "TIRES:"}]).encode())
+
+    monkeypatch.setattr(urllib.request, "build_opener", lambda *a: Op())
+    assert rf2.probe_rest(lines.append) == 6397
+    assert all(m == "GET" for m, _ in seen)
+    assert "illisible" in lines[0] and "['FUEL:', 'TIRES:']" in lines[1]
+
+
+def test_acc_essence_de_l_ecran_des_stands():
+    """31/12 : ACC ne se règle pas par Apex, mais l'ingé prévient si l'essence de l'écran des stands est fausse."""
+    from strategy import Plan
+
+    i18n.set_lang("fr")
+    e = Engineer.__new__(Engineer)
+    said = []
+    e.say = lambda k, t, **kw: said.append(t)
+    s = NS(game="acc", mfd_fuel=20.0, pit_stops=0, in_pits=False)
+    p = Plan()
+    p.fuel_to_add, p.stops_needed, p.laps_until_box = 34.4, 1, 1
+    e._acc_mfd(s, p, 100.0)
+    e._acc_mfd(s, p, 101.0)  # une seule fois par arrêt
+    assert said == ["Sur ton écran des stands, l'essence est à 20 litres : il en faut 34. Corrige-la avant de rentrer."]
+    said.clear()
+    s.pit_stops, s.mfd_fuel = 1, 33.0  # à 2 litres près : rien à dire
+    e._acc_mfd(s, p, 200.0)
+    assert said == []

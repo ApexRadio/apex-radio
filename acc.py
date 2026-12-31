@@ -539,6 +539,7 @@ class ACCSource(ACEvoSource):
 
         s.in_pits = bool(g.isInPitLane or g.isInPit)
         s.pit_state = 3 if g.isInPit else 2 if g.isInPitLane else 0
+        s.mfd_fuel = max(0.0, float(g.mfdFuelToAdd))  # 31/12 : ce que le pilote a réglé sur l'écran des stands
         if g.isInPit and not self._was_box:
             self._stops += 1
         self._was_box = bool(g.isInPit)

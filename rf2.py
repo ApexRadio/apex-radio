@@ -191,11 +191,41 @@ class RF2Source(_base()):
             return Snapshot()
         s = super().read()
         s.game = "rf2"
+        if s.on_track and not getattr(self, "_probed", False):
+            self._probed = True
+            import threading
+
+            threading.Thread(target=probe_rest, daemon=True).start()
         if s.track and not s.track.endswith("(rF2)"):
             s.track += " (rF2)"
         if not s.tyre_opt:
             s.tyre_opt = 85.0
         return s
+
+
+REST_PORTS = (5397, 6397)
+
+
+def probe_rest(out=print) -> int | None:
+    """31/12 : rFactor 2 a le même moteur que LMU ; son interface web (port 5397) a peut-être le même menu des stands
+    que LMU (/rest/garage/PitMenu/receivePitMenu). On le LIT une fois et on l'écrit dans le journal, sans rien changer
+    dans le jeu : si un joueur rF2 le voit, Apex pourra régler le menu des stands de rF2 comme celui de LMU."""
+    import json
+    import urllib.request
+
+    op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    for port in REST_PORTS:
+        url = f"http://localhost:{port}/rest/garage/PitMenu/receivePitMenu"
+        try:
+            with op.open(urllib.request.Request(url, headers={"Accept": "application/json"}), timeout=3) as r:
+                raw = r.read().decode("utf-8", "replace")
+            j = json.loads(raw) if raw.strip().startswith(("[", "{")) else None
+            names = [str(it.get("name")) for it in j[:12]] if isinstance(j, list) else []
+            out(f"  rF2 interface web : port {port}, menu des stands lisible ({len(j) if isinstance(j, list) else 0} lignes) : {names}")
+            return port
+        except Exception as e:
+            out(f"  rF2 interface web : port {port}, menu des stands illisible ({e.__class__.__name__})")
+    return None
 
 
 DLL = "rFactor2SharedMemoryMapPlugin64.dll"

@@ -507,7 +507,7 @@ async function tick() {
       row("eb", "▼", G.behind);  // derrière
       $("ecarts").style.borderLeftColor = ACC[d.accent] || "#22d3ee";
     } else if (B === "tchat") {
-      twitch(d.twitch || "", d.moving, en);
+      twitch(d.twitch || "", d.moving, en, d.ssn || "");
     } else if (B === "tuto") {
       const u = d.tuto || (d.moving ? { step: 1, total: 32, text: en ? "Tutorial: move me with the mouse." : "Tuto : déplace-moi à la souris.", hint: "" } : null);
       const acc = ACC[d.accent] || "#22d3ee";
@@ -536,14 +536,45 @@ function twEsc(t) { return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<
 function twDraw(note) {
   const now = Date.now();
   TW.msgs = TW.msgs.filter(m => now - m.t < TW_AGE).slice(-TW_KEEP);
-  const rows = TW.msgs.map(m => `<div><b style="color:${m.col}">${twEsc(m.who)}</b> ${twEsc(m.txt)}</div>`);
+  const SRC = { youtube: "▶", youtubeshorts: "▶", tiktok: "♪", twitch: "◆", kick: "K", facebook: "f" };
+  const rows = TW.msgs.map(m => `<div>${m.src && SRC[m.src] ? `<span style="color:${SSN_COL[m.src]}">${SRC[m.src]}</span> ` : ""}<b style="color:${m.col}">${twEsc(m.who)}</b> ${twEsc(m.txt)}</div>`);
   if (!rows.length && note) rows.push(`<div class="sys">${twEsc(note)}</div>`);
   $("tcl").innerHTML = rows.join("");
+}
+// 31/12 : Social Stream Ninja (gratuit, regroupe YouTube, TikTok, Twitch, Kick…) : on écoute seulement le canal 4 de sa
+// session, celui où il envoie les messages du tchat (réglage « Send chat messages to API server » dans SSN)
+const SSN_COL = { youtube: "#ff4e45", youtubeshorts: "#ff4e45", tiktok: "#25f4ee", twitch: "#bf94ff", kick: "#53fc18", facebook: "#4f8ef7" };
+function twText(html) {
+  const el = document.createElement("div");
+  el.innerHTML = String(html || "");   // jamais affiché tel quel : on n'en garde que le texte
+  return (el.textContent || "").trim();
+}
+function ssnConnect(id) {
+  const ws = new WebSocket(`wss://io.socialstream.ninja/join/${encodeURIComponent(id)}/4`);
+  TW.ws = ws;
+  ws.onopen = () => { TW.retry = 0; };
+  ws.onmessage = ev => {
+    let m;
+    try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (!m || !m.chatname) return;
+    const txt = m.textonly ? String(m.chatmessage || "") : twText(m.chatmessage);
+    if (!txt && !m.hasDonation) return;
+    const kind = String(m.type || "").toLowerCase();
+    const col = /^#[0-9a-f]{3,8}$/i.test(m.nameColor || "") ? m.nameColor : SSN_COL[kind] || "#a9bdcc";
+    TW.msgs.push({ who: String(m.chatname), col, txt: (m.hasDonation ? `💰 ${twText(m.hasDonation)} ` : "") + txt, t: Date.now(), src: kind });
+    twDraw();
+  };
+  ws.onclose = () => {
+    if (TW.ws !== ws || TW.ch !== "ssn:" + id) return;
+    TW.retry = Math.min(TW.retry + 1, 6);
+    setTimeout(() => { if (TW.ch === "ssn:" + id && TW.ws === ws) twConnect("ssn:" + id); }, 2000 * TW.retry);
+  };
 }
 function twConnect(ch) {
   try { if (TW.ws) TW.ws.close(); } catch (e) {}
   TW.ws = null; TW.msgs = [];
   if (!ch) return;
+  if (ch.startsWith("ssn:")) { ssnConnect(ch.slice(4)); return; }
   const ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
   TW.ws = ws;
   ws.onopen = () => {
@@ -573,9 +604,12 @@ function twConnect(ch) {
     setTimeout(() => { if (TW.ch === ch && TW.ws === ws) twConnect(ch); }, 2000 * TW.retry);
   };
 }
-function twitch(ch, moving, en) {
-  $("tch").textContent = ch ? `TWITCH · ${ch}` : "TWITCH";
-  if (ch !== TW.ch) { TW.ch = ch; twConnect(ch); }
+function twitch(ch, moving, en, ssn) {
+  const key = ssn ? "ssn:" + ssn : ch;
+  $("tch").textContent = ssn ? (en ? "LIVE CHAT" : "TCHAT DU LIVE") : ch ? `TWITCH · ${ch}` : "TWITCH";
+  $("tchat").style.borderLeftColor = ssn ? "#22d3ee" : "#9146ff";
+  if (key !== TW.ch) { TW.ch = key; twConnect(key); }
+  ch = key;
   twDraw(!ch ? (en ? "Twitch chat: type your channel name in Apex's overlay settings." : "Tchat Twitch : écris le nom de ta chaîne dans les réglages des overlays d'Apex.")
     : moving ? (en ? "Twitch chat: move me with the mouse." : "Tchat Twitch : déplace-moi à la souris.")
     : (en ? "Waiting for chat messages…" : "En attente des messages du tchat…"));

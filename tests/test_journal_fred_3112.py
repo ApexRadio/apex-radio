@@ -273,3 +273,13 @@ def test_acc_essence_de_l_ecran_des_stands():
     s.pit_stops, s.mfd_fuel = 1, 33.0  # à 2 litres près : rien à dire
     e._acc_mfd(s, p, 200.0)
     assert said == []
+
+
+def test_tchat_social_stream_ninja():
+    """31/12 : YouTube, TikTok… par Social Stream Ninja : l'identifiant de session (ou un de ses liens) est nettoyé."""
+    import overlays
+
+    assert overlays.ssn_session("https://socialstream.ninja/dock.html?session=AbC123xyz&password=no") == "AbC123xyz"
+    assert overlays.ssn_session("AbC123xyz") == "AbC123xyz"
+    assert overlays.ssn_session("<script>") == ""
+    assert overlays.clean({"ssn": "AbC123xyz"})["ssn"] == "AbC123xyz"

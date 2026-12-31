@@ -695,6 +695,15 @@ class Workshop:
             "text": txt,
         }
 
+    def loaded_name(self, track: str) -> str:
+        """Nom du setup vraiment chargé dans LMU (lu par l'API), sinon celui de l'historique.
+        01/01 (Laurent, Qatar) : « c'est ton setup qualif qui est chargé » alors que le setup course l'était :
+        l'historique est rangé par mode (qualif / course) et celui de la course n'était pas encore à jour."""
+        act = self._last_active or ""
+        if "\\" in act:
+            return act.split("\\", 1)[1]
+        return self.state(track).get("current") or ""
+
     def sync_active(self, track: str) -> str | None:
         """Lit dans LMU le setup chargé ("Paulricard\\Nom") et le sélectionne tout seul. Renvoie son nom s'il a changé."""
         import urllib.request as _u

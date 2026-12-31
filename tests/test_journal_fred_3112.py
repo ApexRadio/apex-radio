@@ -283,3 +283,13 @@ def test_tchat_social_stream_ninja():
     assert overlays.ssn_session("AbC123xyz") == "AbC123xyz"
     assert overlays.ssn_session("<script>") == ""
     assert overlays.clean({"ssn": "AbC123xyz"})["ssn"] == "AbC123xyz"
+
+
+def test_setup_qualif_lu_dans_lmu(tmp_path):
+    """01/01 : l'avertissement « setup qualif chargé » se fie au setup chargé dans LMU, pas à l'historique du mode."""
+    import setups
+
+    w = setups.Workshop.__new__(setups.Workshop)
+    w._last_active = "Qatar\\APEX Oreca 07 Qatar ELMS Course"
+    assert w.loaded_name("Qatar") == "APEX Oreca 07 Qatar ELMS Course"
+    assert "qualif" not in w.loaded_name("Qatar").lower()

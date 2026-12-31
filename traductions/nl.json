@@ -2382,7 +2382,7 @@
   {
    "fr": "Ce dossier ne contient pas les setups de LMU.",
    "en": "This folder doesn't contain LMU setups.",
-   "ou": "app.py:2404",
+   "ou": "app.py:2416",
    "texte": "Deze map bevat geen LMU-setups."
   },
   {
@@ -4578,74 +4578,74 @@
   {
    "fr": "Pile sur ton record, à moins d'un dixième.",
    "en": "Right on your best, within a tenth.",
-   "ou": "laptimes.py:108",
+   "ou": "laptimes.py:109",
    "texte": "Precies op je record, binnen een tiende."
+  },
+  {
+   "fr": "{0} plus lent que ton record, surtout au secteur {1}.",
+   "en": "{0} slower than your best, mostly in sector {1}.",
+   "ou": "laptimes.py:111",
+   "texte": "{0} langzamer dan je record, vooral in sector {1}."
   },
   {
    "fr": "{0} plus lent que ton record.",
    "en": "{0} slower than your best.",
-   "ou": "laptimes.py:109",
+   "ou": "laptimes.py:115",
    "texte": "{0} langzamer dan je record."
   },
   {
    "fr": "Tour invalidé{0}. Attention aux limites de piste.",
    "en": "Lap invalidated{0}. Watch the track limits.",
-   "ou": "laptimes.py:299",
+   "ou": "laptimes.py:313",
    "texte": "Ronde ongeldig{0}. Let op de baanlimieten."
   },
   {
    "fr": "Piste mouillée : je compare tes chronos avec tes tours sous la pluie, pas avec le sec.",
    "en": "Wet track: I'm comparing your laps with your wet laps, not the dry ones.",
-   "ou": "laptimes.py:326",
+   "ou": "laptimes.py:340",
    "texte": "Natte baan: ik vergelijk je tijden met je regenrondes, niet met droog."
   },
   {
    "fr": "La piste sèche : on repart sur tes références du sec.",
    "en": "Track's drying: back to your dry references.",
-   "ou": "laptimes.py:331",
+   "ou": "laptimes.py:345",
    "texte": "De baan droogt op: terug naar je droge referenties."
   },
   {
    "fr": "Record perso, {0}.",
    "en": "Personal best, {0}.",
-   "ou": "laptimes.py:434",
+   "ou": "laptimes.py:448",
    "texte": "Persoonlijk record, {0}."
-  },
-  {
-   "fr": "Nouveau record perso ici ! {0}, tu gagnes {1}.",
-   "en": "New personal best here! {0}, {1} quicker.",
-   "ou": "laptimes.py:436",
-   "texte": "Nieuw persoonlijk record hier! {0}, {1} sneller."
   },
   {
    "fr": "Premier chrono de référence sur piste mouillée : {0}.",
    "en": "First wet-track reference lap: {0}.",
-   "ou": "laptimes.py:450",
+   "ou": "laptimes.py:459",
    "texte": "Eerste referentietijd op natte baan: {0}."
   },
   {
    "fr": "Premier chrono de référence avec cette voiture sur ce circuit : {0}.",
    "en": "First reference lap with this car on this track: {0}.",
-   "ou": "laptimes.py:452",
+   "ou": "laptimes.py:461",
    "texte": "Eerste referentietijd met deze auto op dit circuit: {0}."
   },
   {
    "fr": "Tour invalidé, attention aux limites de piste.",
    "en": "Lap invalidated, watch the track limits.",
-   "ou": "laptimes.py:492",
+   "ou": "laptimes.py:501",
    "texte": "Ronde ongeldig, let op de track limits."
   },
   {
-   "fr": "{0} gagné{1} au secteur {2}",
-   "en": "{0} gained in sector {2}",
-   "ou": "laptimes.py:516",
-   "texte": "{0} gewonnen in sector {2}"
+   "fr": "Nouveau record perso ici ! {0}, tu gagnes {1}, surtout au secteur {2}.",
+   "en": "New personal best here! {0}, {1} quicker, mostly in sector {2}.",
+   "ou": "laptimes.py:520",
+   "texte": "Nieuw persoonlijk record hier! {0}, je wint {1}, vooral in sector {2}."
   },
   {
-   "fr": "{0} perdu{1} au secteur {2}",
-   "en": "{0} lost in sector {2}",
-   "ou": "laptimes.py:518",
-   "texte": "{0} verloren in sector {2}"
+   "fr": "Nouveau record perso ici ! {0}, tu gagnes {1}.",
+   "en": "New personal best here! {0}, {1} quicker.",
+   "ou": "laptimes.py:524",
+   "texte": "Nieuw persoonlijk record hier! {0}, {1} sneller."
   },
   {
    "fr": "Bravo, c'est magnifique !",
@@ -4654,16 +4654,16 @@
    "texte": "Bravo, prachtig!"
   },
   {
-   "fr": "tu perds {0} dans le secteur {1}",
-   "en": "you lose {0} in sector {1}",
-   "ou": "laptimes.py:531",
-   "texte": "je verliest {0} in sector {1}"
+   "fr": "Même rythme que {0}.",
+   "en": "Same pace as {0}.",
+   "ou": "laptimes.py:533",
+   "texte": "Zelfde tempo als {0}."
   },
   {
-   "fr": "tu reprends {0} dans le {1}",
-   "en": "you gain {0} in sector {1}",
+   "fr": "Sur {0}, tu reprends {1} au tour, surtout au secteur {2}.",
+   "en": "Against {0}, you gain {1} a lap, mostly in sector {2}.",
    "ou": "laptimes.py:538",
-   "texte": "je wint {0} in sector {1}"
+   "texte": "Op {0} haal je {1} per ronde in, vooral in sector {2}."
   },
   {
    "fr": "Superbe, tu progresses !",
@@ -4672,57 +4672,51 @@
    "texte": "Geweldig, je gaat vooruit!"
   },
   {
-   "fr": "Même rythme que {0}.",
-   "en": "Same pace as {0}.",
-   "ou": "laptimes.py:541",
-   "texte": "Zelfde tempo als {0}."
+   "fr": "Sur {0}, tu reprends {1} au tour.",
+   "en": "Against {0}, you gain {1} a lap.",
+   "ou": "laptimes.py:542",
+   "texte": "Op {0} haal je {1} per ronde in."
   },
   {
-   "fr": "Au total tu gagnes {0} au tour.",
-   "en": "Overall you gain {0} a lap.",
-   "ou": "laptimes.py:543",
-   "texte": "In totaal win je {0} per ronde."
-  },
-  {
-   "fr": "Au total tu perds {0} au tour.",
-   "en": "Overall you lose {0} a lap.",
+   "fr": "Sur {0}, tu perds {1} au tour, surtout au secteur {2}.",
+   "en": "Against {0}, you lose {1} a lap, mostly in sector {2}.",
    "ou": "laptimes.py:545",
-   "texte": "In totaal verlies je {0} per ronde."
+   "texte": "Op {0} verlies je {1} per ronde, vooral in sector {2}."
   },
   {
-   "fr": "Sur {0}, ",
-   "en": "Against {0}, ",
-   "ou": "laptimes.py:547",
-   "texte": "Tegenover {0}:"
+   "fr": "Sur {0}, tu perds {1} au tour.",
+   "en": "Against {0}, you lose {1} a lap.",
+   "ou": "laptimes.py:548",
+   "texte": "Op {0} verlies je {1} per ronde."
   },
   {
    "fr": "both",
    "en": "ahead",
-   "ou": "laptimes.py:554",
+   "ou": "laptimes.py:555",
    "texte": "both"
   },
   {
    "fr": "la voiture devant",
    "en": "the car ahead",
-   "ou": "laptimes.py:555",
+   "ou": "laptimes.py:556",
    "texte": "de auto voor je"
   },
   {
    "fr": "la voiture derrière",
    "en": "the car behind",
-   "ou": "laptimes.py:559",
+   "ou": "laptimes.py:560",
    "texte": "de auto achter je"
   },
   {
    "fr": "Pas encore de record sur ce circuit dans cette catégorie.",
    "en": "No record on this track in this class yet.",
-   "ou": "laptimes.py:567",
+   "ou": "laptimes.py:568",
    "texte": "Nog geen record op dit circuit in deze klasse."
   },
   {
    "fr": "Ton record ici, c'est {0}, le {1}.",
    "en": "Your record here is {0}, set on {1}.",
-   "ou": "laptimes.py:568",
+   "ou": "laptimes.py:569",
    "texte": "Je record hier is {0}, gereden op {1}."
   },
   {
@@ -4734,13 +4728,13 @@
   {
    "fr": " Tu es dessus aujourd'hui.",
    "en": " You matched it today.",
-   "ou": "laptimes.py:575",
+   "ou": "laptimes.py:576",
    "texte": " Vandaag heb je het geëvenaard."
   },
   {
    "fr": " Aujourd'hui tu es à {0}.",
    "en": " Today you're {0} off.",
-   "ou": "laptimes.py:577",
+   "ou": "laptimes.py:578",
    "texte": " Vandaag kom je {0} tekort."
   },
   {
@@ -4752,7 +4746,7 @@
   {
    "fr": " Avec tes meilleurs secteurs, le tour idéal serait {0}.",
    "en": " With your best sectors, the ideal lap would be {0}.",
-   "ou": "laptimes.py:581",
+   "ou": "laptimes.py:582",
    "texte": " Met je beste sectoren zou de ideale ronde {0} zijn."
   },
   {
@@ -11274,7 +11268,7 @@
   {
    "fr": "Je n'ai pas pu télécharger la voix {0}. Je garde la voix actuelle.",
    "en": "I couldn't download the {0} voice. I'm keeping the current one.",
-   "ou": "voice.py:769",
+   "ou": "voice.py:836",
    "texte": "Ik kon de stem {0} niet downloaden. Ik houd de huidige stem."
   },
   {

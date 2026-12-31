@@ -101,12 +101,26 @@ def _dixiemes(x: float) -> str:
     return tr(f"{d} dixième{'s' if d > 1 else ''}", f"{d} tenth{'s' if d > 1 else ''}")
 
 
-def slower_than_best(diff: float) -> str:
+def slower_than_best(diff: float, where: int | None = None) -> str:
     """29/12 (Laurent : « au lieu de redire à chaque fois le chrono, dire plutôt plus ou moins rapide ») :
-    en essais et en qualif, l'écart à ton record seulement (le chrono, tu l'as sous les yeux)."""
+    en essais et en qualif, l'écart à ton record seulement (le chrono, tu l'as sous les yeux).
+    31/12 : `where` = le secteur où tu as le plus perdu (un seul, comme un vrai ingé ; le détail est à l'écran)."""
     if round(diff * 10) == 0:
         return tr("Pile sur ton record, à moins d'un dixième.", "Right on your best, within a tenth.")
+    if where:
+        return tr(
+            f"{_dixiemes(diff)} plus lent que ton record, surtout au secteur {where}.",
+            f"{_dixiemes(diff)} slower than your best, mostly in sector {where}.",
+        )
     return tr(f"{_dixiemes(diff)} plus lent que ton record.", f"{_dixiemes(diff)} slower than your best.")
+
+
+def key_sector(d: list | None, gained: bool) -> int | None:
+    """Le secteur qui compte (1, 2 ou 3) : celui où tu as le plus gagné (gained) ou perdu, s'il fait au moins 1 dixième."""
+    if not d:
+        return None
+    i = min(range(len(d)), key=lambda k: d[k]) if gained else max(range(len(d)), key=lambda k: d[k])
+    return i + 1 if (d[i] <= -0.1 if gained else d[i] >= 0.1) else None
 
 
 def close_to_best(lap: float, best: float) -> bool:
@@ -433,13 +447,8 @@ class LapTimes:
                         # en course, court comme à la radio pro : « Record perso, 1 minute 29,67. »
                         tr(f"Record perso, {_say_lap(lap)}.", f"Personal best, {_say_lap(lap)}.")
                         if s.session == "course"
-                        else tr(
-                            f"Nouveau record perso ici ! {_say_lap(lap)}, tu gagnes {_dixiemes(old - lap)}.",
-                            f"New personal best here! {_say_lap(lap)}, {_dixiemes(old - lap)} quicker.",
-                        )
-                        + _pb_mood()
-                    )
-                    + (self._sector_bits(vs_old) if s.session != "course" and talk else ""),
+                        else self._pb_text(lap, old, vs_old if talk else None) + _pb_mood()
+                    ),
                     elapsed=et,
                 )
             elif self._lap_count > 1 and talk:
@@ -495,7 +504,7 @@ class LapTimes:
         elif valid and s.session in ("qualif", "essais", "warmup") and rec0 and close_to_best(lap, rec0["lap"]) and vs_old:
             # qualif / essais : où tu as gagné et perdu par rapport à ton record. 29/12 (Laurent) : plus le chrono à
             # chaque tour, seulement l'écart (« 3 dixièmes plus lent que ton record »), comme un vrai ingé
-            say(None, slower_than_best(lap - rec0["lap"]) + self._sector_bits(vs_old), elapsed=et)
+            say(None, slower_than_best(lap - rec0["lap"], key_sector(vs_old, gained=False)), elapsed=et)
         elif s.session == "course" and self._lap_count % COMPARE_EVERY == 0:
             text = self.summary("ahead") or self.summary("behind")
             if text:
@@ -503,48 +512,40 @@ class LapTimes:
 
     # ------------------------------------------------------------- phrases
     @staticmethod
-    def _sector_bits(d: list | None) -> str:
-        if not d:
-            return ""
-        parts = []
-        for i, x in enumerate(d):
-            if abs(x) < 0.1:
-                continue
-            q = _dixiemes(x)
-            pl = ("e" if "seconde" in q else "") + ("s" if q.endswith("s") else "")  # « 1,3 seconde perdue », « 3 dixièmes perdus »
-            parts.append(
-                tr(f"{q} gagné{pl} au secteur {i + 1}", f"{q} gained in sector {i + 1}")
-                if x < 0
-                else tr(f"{q} perdu{pl} au secteur {i + 1}", f"{q} lost in sector {i + 1}")
+    def _pb_text(lap: float, old: float, vs_old: list | None) -> str:
+        """31/12 (journal de Kinou : « … tu gagnes 4 dixièmes. 6 dixièmes gagnés au secteur 1, 4 dixièmes perdus au
+        secteur 2, 2 dixièmes gagnés au secteur 3. ») : le chrono, ce qu'il rapporte, et seulement le secteur qui compte."""
+        t, g, k = _say_lap(lap), _dixiemes(old - lap), key_sector(vs_old, gained=True)
+        if k:
+            return tr(
+                f"Nouveau record perso ici ! {t}, tu gagnes {g}, surtout au secteur {k}.",
+                f"New personal best here! {t}, {g} quicker, mostly in sector {k}.",
             )
-        return (" " + ", ".join(parts).capitalize() + ".") if parts else ""
+        return tr(f"Nouveau record perso ici ! {t}, tu gagnes {g}.", f"New personal best here! {t}, {g} quicker.")
 
     def _one(self, deltas: list | None, who: str) -> str | None:
+        """31/12 : en course, une phrase : l'écart au tour sur la voiture, et le secteur où ça se joue (avant : le
+        secteur perdu, le secteur gagné, puis le total, trois chiffres d'affilée)."""
         if not deltas:
             return None
-        lose = max(range(3), key=lambda i: deltas[i])
-        gain = min(range(3), key=lambda i: deltas[i])
         total = sum(deltas)
-        parts = []
-        if deltas[lose] > 0.05:
-            parts.append(
-                tr(
-                    f"tu perds {_dixiemes(deltas[lose])} dans le secteur {lose + 1}",
-                    f"you lose {_dixiemes(deltas[lose])} in sector {lose + 1}",
-                )
-            )
-        if deltas[gain] < -0.05:
-            parts.append(
-                tr(f"tu reprends {_dixiemes(deltas[gain])} dans le {gain + 1}", f"you gain {_dixiemes(deltas[gain])} in sector {gain + 1}")
-            )
-        if not parts:
+        if abs(total) < 0.05:
             return tr(f"Même rythme que {who}.", f"Same pace as {who}.")
-        tot = (
-            tr(f"Au total tu gagnes {_dixiemes(total)} au tour.", f"Overall you gain {_dixiemes(total)} a lap.")
-            if total < 0
-            else tr(f"Au total tu perds {_dixiemes(total)} au tour.", f"Overall you lose {_dixiemes(total)} a lap.")
-        )
-        return tr(f"Sur {who}, ", f"Against {who}, ") + tr(" et ", " and ").join(parts) + ". " + tot
+        q = _dixiemes(total)
+        if total < 0:
+            k = key_sector(deltas, gained=True)
+            if k:
+                return tr(
+                    f"Sur {who}, tu reprends {q} au tour, surtout au secteur {k}.",
+                    f"Against {who}, you gain {q} a lap, mostly in sector {k}.",
+                )
+            return tr(f"Sur {who}, tu reprends {q} au tour.", f"Against {who}, you gain {q} a lap.")
+        k = key_sector(deltas, gained=False)
+        if k:
+            return tr(
+                f"Sur {who}, tu perds {q} au tour, surtout au secteur {k}.", f"Against {who}, you lose {q} a lap, mostly in sector {k}."
+            )
+        return tr(f"Sur {who}, tu perds {q} au tour.", f"Against {who}, you lose {q} a lap.")
 
     def summary(self, which: str = "both") -> str:
         L = self.last

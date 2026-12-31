@@ -179,3 +179,20 @@ def test_phrases_preparees_existent_vraiment():
             assert "Attention en sortie, {name} qui arrive, reste sur ta ligne." in src
         else:
             assert t in src, t
+
+
+def test_annonces_de_tour_courtes():
+    """31/12 (Laurent) : en passant la ligne, l'essentiel seulement : un seul secteur, pas les trois."""
+    import laptimes
+
+    i18n.set_lang("fr")
+    lt = laptimes.LapTimes.__new__(laptimes.LapTimes)
+    t = lt._pb_text(141.15, 141.55, [-0.6, 0.4, -0.2])
+    assert t == "Nouveau record perso ici ! 2 minute 21,15, tu gagnes 4 dixièmes, surtout au secteur 1."
+    assert laptimes.slower_than_best(0.9, laptimes.key_sector([0.0, 0.7, 0.3], gained=False)) == (
+        "9 dixièmes plus lent que ton record, surtout au secteur 2."
+    )
+    assert laptimes.key_sector([0.05, 0.02, 0.0], gained=False) is None
+    one = lt._one([0.3, -0.2, 0.0], "la voiture devant")
+    assert one == "Sur la voiture devant, tu perds 1 dixième au tour, surtout au secteur 1."
+    assert lt._one([-0.02, 0.01, 0.0], "la voiture devant") == "Même rythme que la voiture devant."

@@ -305,6 +305,10 @@ class Traffic:
     BLUE_GAP = 7.0
     BLUE_GAP_PROTO_ON_GT = 10.0
     CLOSE_GAP = 2.0  # 2e annonce : « ils sont là »
+    # 31/12 (Laurent) : « dans tes roues » alors que la voiture était encore 10 s derrière. Les 2 s étaient calculées avec
+    # ta vitesse moyenne au tour : en ligne droite (Le Mans), 2 s = 140 m, et une Hypercar à peine plus rapide que toi met
+    # 10 à 20 s pour les combler. On attend maintenant qu'elle soit vraiment là : à moins de CLOSE_M mètres.
+    CLOSE_M = 60.0
     CLOSE_EVERY = 30.0  # s entre deux « ils sont là »
     CLOSE_AGAIN = 120.0  # s avant de redire « ils sont là » pour la même voiture
     BLUE_EVERY = 8.0  # s entre deux annonces « derrière » (indépendant des annonces de trafic devant)
@@ -342,7 +346,10 @@ class Traffic:
                 near.setdefault(c["c"], []).append(c)
                 if gap < 4.0:
                     tight[c["c"]] = tight.get(c["c"], 0) + 1
-            if prev is not None and gap <= self.CLOSE_GAP < prev and gap > 0.3 and prev - gap < 3:
+            dist = ((me["f"] - c["f"]) % 1) * Lm  # mètres derrière toi
+            pd = self.prev_gap.get((c["id"], "dist"))
+            self.prev_gap[(c["id"], "dist")] = dist
+            if pd is not None and dist <= self.CLOSE_M and dist < pd and gap <= self.CLOSE_GAP and dist > 3 and pd - dist < 400:
                 close.append((gap, c, lapping))
             if prev is None or not (gap <= limit < prev) or gap < 0.8 or prev - gap > 3:
                 continue  # pas en train de franchir la limite (ou saut : tour bouclé)

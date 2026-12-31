@@ -7,6 +7,8 @@
 - 🇬🇧 **TC and TC Slip**: when one button changes both at once, the engineer only announces it once.
 - 🇫🇷 **Drapeau bleu** : plus de « Bleu ! une voiture plus rapide arrive » juste après « Hypercar dans tes roues » : c'était dit deux fois.
 - 🇬🇧 **Blue flag**: no more "Blue flag! faster car coming" right after "Hypercar right behind": it was said twice.
+- 🇫🇷 **Voiture plus rapide derrière** : « dans tes roues » n'est plus dit trop tôt (en ligne droite, la voiture était encore loin). L'ingé attend qu'elle soit vraiment derrière toi, à moins de 60 mètres.
+- 🇬🇧 **Faster car behind**: "right behind you" is no longer said too early (on straights the car was still far back). The engineer waits until it's really behind you, under 60 metres.
 - 🇫🇷 **iRacing** : « combien d'incidents ? » donne tes incidents (et ce qu'il te reste avant la limite) au lieu de l'essence ; plus de « il t'en reste 255 » quand les réparations rapides sont illimitées.
 - 🇬🇧 **iRacing**: "how many incidents?" gives your incidents (and how many left before the limit) instead of fuel; no more "255 left" when fast repairs are unlimited.
 - 🇫🇷 **LMU, bouton « demande d'arrêt » du jeu** : l'ingé règle le menu des stands dès que tu demandes l'arrêt, même si ce n'était pas le tour prévu (avant, il ne réagissait qu'au tour qu'il avait prévu), puis le réajuste à l'entrée des stands.

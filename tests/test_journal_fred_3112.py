@@ -91,3 +91,24 @@ def test_bleu_pas_redit_juste_apres_le_trafic(monkeypatch):
     i18n.set_lang("fr")
     assert not any("leu" in m for m in _blue(monkeypatch, 10))
     assert any("leu" in m for m in _blue(monkeypatch, 120))
+
+
+def test_dans_tes_roues_seulement_quand_elle_est_la():
+    """31/12 (Laurent) : « Hypercar dans tes roues » alors qu'elle était encore loin (ligne droite du Mans)."""
+    from alerts import Traffic
+
+    i18n.set_lang("fr")
+    t = Traffic()
+    said = []
+    me = {"me": True, "c": "LMP2", "cls": "LMP2", "f": 0.5, "laps": 10}
+    pace = {"HY": 212.0, "LMP2": 230.0}
+    now = 1000.0
+    # Le Mans (13,6 km), ta vitesse moyenne 59 m/s : 130 m puis 100 m derrière = « moins de 2 s » à l'ancienne
+    for dm in (300, 130, 100, 80):
+        hy = {"id": 7, "c": "HY", "cls": "Hypercar", "f": 0.5 - dm / 13600}
+        t._faster_behind(NS(track_len=13600.0, cars=[me, hy]), me, pace, 230.0, 59.0, now, lambda _k, m, **kw: said.append(m))
+        now += 3
+    assert not any("roues" in m for m in said), said
+    hy = {"id": 7, "c": "HY", "cls": "Hypercar", "f": 0.5 - 40 / 13600}
+    t._faster_behind(NS(track_len=13600.0, cars=[me, hy]), me, pace, 230.0, 59.0, now + 40, lambda _k, m, **kw: said.append(m))
+    assert any("roues" in m for m in said), said

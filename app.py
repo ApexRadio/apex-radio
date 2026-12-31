@@ -517,6 +517,10 @@ def loop(state: State, demo: bool) -> None:
     questions.AMOUNT_SET = set_amount
     questions.AMOUNT_GET = lambda: crew.amount_for
     questions.WING_SET = crew.set_wing  # 29/12 : « mets l'aileron à 9 »
+    import mesarrets
+
+    # 31/12 : arrêts programmés par le pilote (« arrêt au tour 15 avec pneus ») : la stratégie suit son plan
+    eng.my_stops = questions.MY_STOPS = mesarrets.MyStops(state.radio.cfg, save_config)
 
     def voice_setting(key: str, val):
         """29/12 : réglages à la voix (reglagesvoix.parse). Même effet que dans ⚙️ Réglages, gardé pour la suite."""
@@ -1067,7 +1071,12 @@ def loop(state: State, demo: bool) -> None:
                 "incidents": inc.active,
                 "forecast": weather.ui(snap),
                 "spotter": {"on": spotter.enabled, "state": spotter.state},
-                "pit": {"mode": crew.mode, "status": crew.status},
+                "pit": {
+                    "mode": crew.mode,
+                    "status": crew.status,
+                    # 31/12 : arrêts programmés par le pilote (mesarrets.py), affichés sous le menu des stands
+                    "mine": list(getattr(eng, "my_stops", None).for_track(snap.track)) if getattr(eng, "my_stops", None) else [],
+                },
                 "relay": relay.ui(plan),
                 "setup_prompt": session_end["prompt"],
                 "ts": time.time(),

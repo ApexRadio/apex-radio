@@ -471,6 +471,7 @@
             <div style="font-family:var(--title);font-weight:700;font-size:32px;margin-top:4px" id="box">–</div>
             <div class="sub" id="boxinfo">–</div>
             <div class="sub" id="pitstatus" style="margin-top:4px"></div>
+            <div class="sub" id="mystops" style="margin-top:4px" hidden></div>
             <div class="sub" id="relayline" style="margin-top:4px" hidden></div>
             <div class="pitrow" style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;align-items:center">
               <span class="sub" style="margin:0" data-en="Pit:">Stand :</span>
@@ -1164,6 +1165,10 @@ function render(d) {
     document.querySelectorAll(".pitm").forEach(b => b.classList.toggle("on", b.dataset.m === d.pit.mode));
     $("pitstatus").textContent = d.pit.status || (d.pit.mode === "auto" ? T("Je règle le menu des stands au moment du box.", "I'll set the pit menu when you box.") : "");
     $("pitstatus").style.color = (d.pit.status || "").startsWith("⚠") ? "var(--alert)" : (d.pit.status || "").startsWith("✓") ? "var(--good)" : "";
+    // 31/12 : « arrêt au tour 15 avec pneus » (à la voix) : le plan du pilote, que la stratégie suit en course
+    const mine = d.pit.mine || [];
+    $("mystops").hidden = !mine.length;
+    $("mystops").textContent = mine.length ? T("Mes arrêts : ", "My stops: ") + mine.map(x => T("tour ", "lap ") + x.lap + (x.tyres === true ? T(" (pneus)", " (tyres)") : x.tyres === false ? T(" (sans pneus)", " (no tyres)") : "")).join(" · ") : "";
   }
   $("box").textContent = box; $("box").className = boxCls; $("boxinfo").textContent = info;
 

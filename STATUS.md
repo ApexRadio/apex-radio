@@ -8,6 +8,11 @@
   trop tôt en ligne droite), voix légères marquées ⚡ (Piper ; test de Kinou, Ryzen 7 5700X : Estelle coûte des images/s,
   Siwis presque pas), journal : progression des téléchargements tous les 10 %, lignes entières même avec plusieurs fils.
 - **Pas encore dans une version de test** : à regrouper quand Laurent le dit.
+- Branche `mes-arrets` (partie de `v160`, **pas dans la 1.6.0**, à fusionner après sa sortie, décision du 30/12) : arrêts
+  programmés à la voix (`mesarrets.py` : « arrêt au tour 15 avec pneus », « sans pneus », « efface mes arrêts », « quels sont
+  mes arrêts »), la stratégie suit le plan (box au tour voulu, pneus du plan, essence jusqu'à l'arrêt suivant, alerte si la
+  conso ne permet pas d'y arriver), plan oublié au changement de circuit, affiché sous le menu des stands. Pas testé en jeu.
+  À faire : ligne CHANGELOG à la fusion, et peut-être une liste à cliquer dans l'atelier.
 - Fork Sciroccogti/apex-radio (branche `lang-zh-cn`) : traduction en chinois simplifié + voix Chaowen. Issue #1 ouverte sur
   son fork par Laurent (proposition de l'envoyer au projet, sans HuaYan, voix en option). Réponse attendue.
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 import time
 import i18n
+import mesarrets
 import unicodedata
 
 from strategy import Plan
@@ -1208,6 +1209,36 @@ def ride_height(s: Snapshot, p: Plan) -> str:
             "But the rear suspension is hitting its bump stops: that's probably what you feel. Take off one rear packer.",
         )
     return msg
+
+
+MY_STOPS = None  # mesarrets.MyStops, branché par app.py
+
+
+def my_stops(s: Snapshot, p: Plan) -> str:
+    """31/12 : « arrêt au tour 15 avec pneus », « efface mes arrêts », « quels sont mes arrêts ? » (mesarrets.py)."""
+    cmd = mesarrets.parse(QUESTION_TEXT or "")
+    if cmd is None or MY_STOPS is None:
+        return L(
+            "Je n'ai pas compris l'arrêt. Dis par exemple : arrêt au tour 15 avec pneus.",
+            "I didn't get the stop. Say for example: stop on lap 15 with tyres.",
+        )
+    if cmd[0] == "clear":
+        MY_STOPS.clear()
+        return L("C'est effacé : je refais mon propre plan d'arrêts.", "Cleared: I'm back to my own pit plan.")
+    if cmd[0] == "list":
+        return MY_STOPS.text()
+    _, lap, tyres = cmd
+    done = getattr(s, "laps_done", 0) or 0
+    if getattr(s, "session", "") == "course" and lap <= done:
+        return L(f"Le tour {lap} est déjà passé.", f"Lap {lap} is already behind us.")
+    MY_STOPS.add(lap, tyres, getattr(s, "track", None))
+    out = MY_STOPS.added_text(lap, tyres)
+    if getattr(s, "game", "lmu") != "lmu":
+        out += " " + L(
+            "Dans ce jeu, je te préviens seulement : le menu des stands, c'est toi qui le règles.",
+            "In this game I only remind you: you set the pit menu yourself.",
+        )
+    return out
 
 
 def car_fine(s: Snapshot, p: Plan) -> str:
@@ -2826,7 +2857,7 @@ def ratio_command(t: str, s=None, p=None) -> str | None:
 
 
 def answer(text: str, s: Snapshot, p: Plan) -> str:
-    global LAST_TEXT
+    global LAST_TEXT, QUESTION_TEXT
     text = i18n.understand(text)  # autres langues : leurs tournures deviennent la question française
     c = command(text)
     if c:
@@ -2870,6 +2901,10 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     if re.fullmatch(r"\s*(les? )?gaps?\s*", t):
         t = "ecart"
     LAST_TEXT = t
+    # 31/12 : « arrêt au tour 15 avec pneus » est un plan, pas un ordre de pneus pour le prochain arrêt : avant les ordres
+    if mesarrets.parse(t):
+        QUESTION_TEXT = t
+        return my_stops(s, p)
     if re.search(r"\bpourquoi\b|why", t) and re.search(r"plein|essence|energi|carbu|ravitaill|strategi|arret|stand|pneu|50", t):
         return why_strategy(s, p)
     if re.search(CLIP_RX, t):
@@ -2952,7 +2987,6 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     rv = rival(t, s)
     if rv:
         return rv
-    global QUESTION_TEXT
     QUESTION_TEXT = t
     said = chat(t, s, alone=not any(re.search(pattern, t) for pattern, _ in TOPICS))
     replies = []

@@ -256,6 +256,16 @@ class Engineer:
                 p.fuel_to_add = max(0.0, p.fuel_total - s.fuel)
         if getattr(self, "relay_tyres", False):
             p.change_tyres = True
+        # 31/12 : arrêt programmé par le pilote à ce tour-ci (« arrêt au tour 15 avec pneus ») : ses pneus, même quand
+        # le menu est réajusté à l'entrée des stands
+        ms = getattr(self, "my_stops", None)
+        if ms is not None and getattr(s, "game", "lmu") == "lmu":
+            try:
+                here = [x for x in ms.for_track(s.track) if x["lap"] in (s.laps_done, s.laps_done + 1)]
+            except Exception:
+                here = []
+            if here and here[0].get("tyres") is not None:
+                p.change_tyres = bool(here[0]["tyres"])
         p.pit_now = True
 
     def update(self, s: Snapshot) -> Plan:
@@ -335,188 +345,197 @@ class Engineer:
         if s.pit_stops and self._stop_lap is not None and s.laps_done - self._stop_lap < 2:
             self.plan = p  # juste après l'arrêt : on attend un tour propre avant de parler essence
             return p
-        # il manque moins d'un demi-tour d'essence (sans la marge) : un arrêt coûterait bien plus cher
-        # que de lever un peu le pied. On ne rentre pas, on économise.
-        real_short = p.laps_to_finish - p.range_laps
-        if p.stops_needed == 1 and real_short < 0.5 and p.laps_to_finish >= 1.5 and (p.limited_by == "essence" or epl):
-            p.stops_needed = 0
-            if p.limited_by == "essence":
-                p.save_per_lap = max(0.1, (max(real_short, 0.0) + 0.2) * fpl / max(p.laps_to_finish, 1))
-                q = save_txt(p.save_per_lap) + L(" litre", " litres")
-            else:
-                # énergie virtuelle : même conseil, dans la bonne unité (avant : « 0,8 % d'énergie » puis « 0,1 litre » d'affilée, 21/11)
-                q = dec(f"{max(0.1, (max(real_short, 0.0) + 0.2) * epl * 100 / max(p.laps_to_finish, 1)):.1f}") + L(
-                    " % d'énergie", " % energy"
-                )
-            # même clé que « économise pour éviter l'arrêt » : un seul conseil d'économie par relais
-            self.say(
-                "stint:save",
-                pick(
-                    "tight",
-                    [
-                        (
-                            f"C'est juste, mais on ne s'arrête pas. Économise environ {q} par tour.",
-                            f"It's tight, but we're not stopping. Save about {q} a lap.",
-                        ),
-                        (
-                            f"On va au bout sans s'arrêter, mais il faut gratter {q} par tour. " + lift_hint(getattr(self, "map", None)),
-                            f"We go to the end without stopping, but find {q} a lap. " + lift_hint(getattr(self, "map", None)),
-                        ),
-                        (
-                            f"Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {q} par tour.",
-                            f"No stop: pitting would cost too much. Just save {q} a lap.",
-                        ),
-                    ],
-                ),
-                elapsed=et,
-            )
-            self.plan = p
-            return p
-        if p.stops_needed == 0:
-            self.say(
-                "once:enough",
-                pick(
-                    "enough",
-                    [
-                        (
-                            "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
-                            "You've got enough to make the finish, no need to pit.",
-                        ),
-                        ("Essence bonne jusqu'à l'arrivée, pas d'arrêt.", "Fuel's good to the end, no stop."),
-                        ("C'est bon pour l'essence, on va au bout sans rentrer.", "Fuel is good, we go to the end without pitting."),
-                        (
-                            "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
-                            "No more stops, you've got enough to finish. Just drive.",
-                        ),
-                    ],
-                ),
-                elapsed=et,
-            )
-            self.plan = p
-            return p
-
-        # économie possible pour faire un arrêt de moins ?
-        # avec un arrêt de moins, il manque `short_laps` tours : on les étale sur ce qu'il reste à rouler
-        k = p.stops_needed - 1
-        short_laps = p.laps_to_finish + MARGIN_LAPS - (p.range_laps + k * max(full_stint - MARGIN_LAPS, 1.0))
-        if short_laps > 0 and p.laps_to_finish >= 3:
-            if p.limited_by == "essence":
-                p.save_per_lap = short_laps * fpl / p.laps_to_finish
-                ok = 0.1 <= p.save_per_lap <= 0.12 * fpl
-            else:
-                save_e = short_laps * epl / p.laps_to_finish  # fraction d'énergie par tour
-                ok = 0.001 <= save_e <= 0.12 * epl
+        # 31/12 : arrêts programmés par le pilote (mesarrets.py) : son plan passe avant le calcul, pas de conseil
+        # d'économie pour sauter un arrêt qu'il a lui-même prévu
+        mine, after = self._my_next_stop(s)
+        if mine:
+            p.stops_needed = max(p.stops_needed or 0, 1)
         else:
-            ok = False
-        if not (ok and p.limited_by == "essence"):
-            p.save_per_lap = None
-        # 13/12 (Watkins, 2 h 24) : 3 arrêts à 55 L prévus, alors qu'en économisant ~0,1 L par tour, 2 arrêts suffisaient
-        # (un coéquipier l'a fait). Un arrêt coûte ~30 s ; économiser quelques % d'essence coûte bien moins. Quand
-        # l'économie demandée est petite (<= GO_SAVE de la conso), on VISE l'arrêt de moins : le plein à chaque arrêt
-        # et l'objectif d'économie à la radio. Le plan est recalculé à chaque tour : si l'économie n'est pas tenue,
-        # l'arrêt revient tout seul.
-        go = False
-        mode = getattr(self, "save_mode", None)  # à la voix : True « on économise », False « on pousse », None auto
-        if getattr(self, "no_save_strategy", False) and mode is None:
-            mode = False
-        if ok and mode is not False and (k >= 1 or mode is True):
-            frac = (p.save_per_lap / fpl) if p.limited_by == "essence" else (save_e / epl)
-            go = mode is True or frac <= GO_SAVE
-        p.fewer_stops = go
-        # 25/12 (journal d'un joueur, Monza 90 min) : « on vise 1 arrêt, je remplis » au tour 2, puis l'économie n'est pas
-        # tenue et le plan repasse à 2 arrêts sans rien dire : « 74 litres, 100 % » à 3 tours de l'arrêt, puis
-        # « 32 litres, 58 % » au box. On le dit, une fois, pour que le pilote comprenne pourquoi on ne fait pas le plein.
-        was = getattr(self, "_fewer_was", None)
-        if was and not go and p.stops_needed > was:
-            n = p.stops_needed
-            self.say(
-                f"stint:fewer_off:{n}",
-                L(
-                    f"Changement de plan : l'économie n'a pas suffi, on repasse à {n} arrêts. "
-                    "Je mets juste ce qu'il faut à chaque arrêt, pas le plein.",
-                    f"Change of plan: the saving wasn't enough, back to {n} stops. "
-                    "I'll put in just what each stint needs, not a full tank.",
-                ),
-                elapsed=et,
-            )
-        self._fewer_was = k if go else None
-        if go:
-            p.stops_needed = k
-            if p.limited_by == "essence":
+            # il manque moins d'un demi-tour d'essence (sans la marge) : un arrêt coûterait bien plus cher
+            # que de lever un peu le pied. On ne rentre pas, on économise.
+            real_short = p.laps_to_finish - p.range_laps
+            if p.stops_needed == 1 and real_short < 0.5 and p.laps_to_finish >= 1.5 and (p.limited_by == "essence" or epl):
+                p.stops_needed = 0
+                if p.limited_by == "essence":
+                    p.save_per_lap = max(0.1, (max(real_short, 0.0) + 0.2) * fpl / max(p.laps_to_finish, 1))
+                    q = save_txt(p.save_per_lap) + L(" litre", " litres")
+                else:
+                    # énergie virtuelle : même conseil, dans la bonne unité (avant : « 0,8 % d'énergie » puis « 0,1 litre » d'affilée, 21/11)
+                    q = dec(f"{max(0.1, (max(real_short, 0.0) + 0.2) * epl * 100 / max(p.laps_to_finish, 1)):.1f}") + L(
+                        " % d'énergie", " % energy"
+                    )
+                # même clé que « économise pour éviter l'arrêt » : un seul conseil d'économie par relais
+                self.say(
+                    "stint:save",
+                    pick(
+                        "tight",
+                        [
+                            (
+                                f"C'est juste, mais on ne s'arrête pas. Économise environ {q} par tour.",
+                                f"It's tight, but we're not stopping. Save about {q} a lap.",
+                            ),
+                            (
+                                f"On va au bout sans s'arrêter, mais il faut gratter {q} par tour. "
+                                + lift_hint(getattr(self, "map", None)),
+                                f"We go to the end without stopping, but find {q} a lap. " + lift_hint(getattr(self, "map", None)),
+                            ),
+                            (
+                                f"Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {q} par tour.",
+                                f"No stop: pitting would cost too much. Just save {q} a lap.",
+                            ),
+                        ],
+                    ),
+                    elapsed=et,
+                )
+                self.plan = p
+                return p
+            if p.stops_needed == 0:
+                self.say(
+                    "once:enough",
+                    pick(
+                        "enough",
+                        [
+                            (
+                                "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
+                                "You've got enough to make the finish, no need to pit.",
+                            ),
+                            ("Essence bonne jusqu'à l'arrivée, pas d'arrêt.", "Fuel's good to the end, no stop."),
+                            ("C'est bon pour l'essence, on va au bout sans rentrer.", "Fuel is good, we go to the end without pitting."),
+                            (
+                                "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
+                                "No more stops, you've got enough to finish. Just drive.",
+                            ),
+                        ],
+                    ),
+                    elapsed=et,
+                )
+                self.plan = p
+                return p
+
+            # économie possible pour faire un arrêt de moins ?
+            # avec un arrêt de moins, il manque `short_laps` tours : on les étale sur ce qu'il reste à rouler
+            k = p.stops_needed - 1
+            short_laps = p.laps_to_finish + MARGIN_LAPS - (p.range_laps + k * max(full_stint - MARGIN_LAPS, 1.0))
+            if short_laps > 0 and p.laps_to_finish >= 3:
+                if p.limited_by == "essence":
+                    p.save_per_lap = short_laps * fpl / p.laps_to_finish
+                    ok = 0.1 <= p.save_per_lap <= 0.12 * fpl
+                else:
+                    save_e = short_laps * epl / p.laps_to_finish  # fraction d'énergie par tour
+                    ok = 0.001 <= save_e <= 0.12 * epl
+            else:
+                ok = False
+            if not (ok and p.limited_by == "essence"):
+                p.save_per_lap = None
+            # 13/12 (Watkins, 2 h 24) : 3 arrêts à 55 L prévus, alors qu'en économisant ~0,1 L par tour, 2 arrêts suffisaient
+            # (un coéquipier l'a fait). Un arrêt coûte ~30 s ; économiser quelques % d'essence coûte bien moins. Quand
+            # l'économie demandée est petite (<= GO_SAVE de la conso), on VISE l'arrêt de moins : le plein à chaque arrêt
+            # et l'objectif d'économie à la radio. Le plan est recalculé à chaque tour : si l'économie n'est pas tenue,
+            # l'arrêt revient tout seul.
+            go = False
+            mode = getattr(self, "save_mode", None)  # à la voix : True « on économise », False « on pousse », None auto
+            if getattr(self, "no_save_strategy", False) and mode is None:
+                mode = False
+            if ok and mode is not False and (k >= 1 or mode is True):
+                frac = (p.save_per_lap / fpl) if p.limited_by == "essence" else (save_e / epl)
+                go = mode is True or frac <= GO_SAVE
+            p.fewer_stops = go
+            # 25/12 (journal d'un joueur, Monza 90 min) : « on vise 1 arrêt, je remplis » au tour 2, puis l'économie n'est pas
+            # tenue et le plan repasse à 2 arrêts sans rien dire : « 74 litres, 100 % » à 3 tours de l'arrêt, puis
+            # « 32 litres, 58 % » au box. On le dit, une fois, pour que le pilote comprenne pourquoi on ne fait pas le plein.
+            was = getattr(self, "_fewer_was", None)
+            if was and not go and p.stops_needed > was:
+                n = p.stops_needed
+                self.say(
+                    f"stint:fewer_off:{n}",
+                    L(
+                        f"Changement de plan : l'économie n'a pas suffi, on repasse à {n} arrêts. "
+                        "Je mets juste ce qu'il faut à chaque arrêt, pas le plein.",
+                        f"Change of plan: the saving wasn't enough, back to {n} stops. "
+                        "I'll put in just what each stint needs, not a full tank.",
+                    ),
+                    elapsed=et,
+                )
+            self._fewer_was = k if go else None
+            if go:
+                p.stops_needed = k
+                if p.limited_by == "essence":
+                    q = save_txt(p.save_per_lap)
+                    txt = L(
+                        f"On vise {k} arrêt{'s' if k > 1 else ''} au lieu de {k + 1} : économise {q} litre par tour et je fais "
+                        "le plein à chaque arrêt. " + lift_hint(getattr(self, "map", None)),
+                        f"We're going for {k} stop{'s' if k > 1 else ''} instead of {k + 1}: save {q} litres a lap and I'll "
+                        "fill the tank at each stop. Lift a bit earlier before braking.",
+                    )
+                else:
+                    q = dec(f"{save_e * 100:.1f}")
+                    txt = L(
+                        f"On vise {k} arrêt{'s' if k > 1 else ''} au lieu de {k + 1} : économise {q} % d'énergie par tour et "
+                        "je remplis à chaque arrêt. " + lift_hint(getattr(self, "map", None)),
+                        f"We're going for {k} stop{'s' if k > 1 else ''} instead of {k + 1}: save {q} % energy a lap and "
+                        "I'll fill up at each stop. Lift a bit earlier before braking.",
+                    )
+                self.say("stint:save", txt, elapsed=et)
+            elif ok and p.limited_by == "essence" and k == 0:
                 q = save_txt(p.save_per_lap)
-                txt = L(
-                    f"On vise {k} arrêt{'s' if k > 1 else ''} au lieu de {k + 1} : économise {q} litre par tour et je fais "
-                    "le plein à chaque arrêt. " + lift_hint(getattr(self, "map", None)),
-                    f"We're going for {k} stop{'s' if k > 1 else ''} instead of {k + 1}: save {q} litres a lap and I'll "
-                    "fill the tank at each stop. Lift a bit earlier before braking.",
+                self.say(
+                    "stint:save",
+                    pick(
+                        "save",
+                        [
+                            (
+                                f"Il manque un peu d'essence pour finir. Si tu économises {q} litre par tour, on évite l'arrêt.",
+                                f"We're a little short on fuel. Save {q} litres a lap and we can skip the stop.",
+                            ),
+                            (
+                                f"On est juste en essence. Gagne {q} litre par tour et on va au bout sans s'arrêter.",
+                                f"Fuel is tight. Find {q} litres a lap and we go to the end without stopping.",
+                            ),
+                            (
+                                f"Mode économie : {q} litre par tour à gagner, et l'arrêt saute. " + lift_hint(getattr(self, "map", None)),
+                                f"Fuel save mode: {q} litres a lap, lift a bit earlier before braking, and we skip the stop.",
+                            ),
+                            (
+                                f"Si tu veux éviter l'arrêt, il faut {q} litre de moins par tour. Lift and coast, c'est jouable.",
+                                f"To skip the stop we need {q} litres less a lap. Lift and coast, it's doable.",
+                            ),
+                        ],
+                    ),
+                    elapsed=et,
                 )
-            else:
+            elif ok and p.limited_by == "essence":
+                q = save_txt(p.save_per_lap)
+                n_now, n_new = p.stops_needed, k
+                self.say(
+                    "stint:save",
+                    L(
+                        f"Si tu économises {q} litre par tour, on fait {n_new} arrêt{'s' if n_new > 1 else ''} "
+                        f"au lieu de {n_now}. " + lift_hint(getattr(self, "map", None)),
+                        f"Save {q} litres a lap and we make {n_new} stop{'s' if n_new > 1 else ''} instead of {n_now}. "
+                        "Lift a bit earlier before braking.",
+                    ),
+                    elapsed=et,
+                )
+            elif ok:
                 q = dec(f"{save_e * 100:.1f}")
-                txt = L(
-                    f"On vise {k} arrêt{'s' if k > 1 else ''} au lieu de {k + 1} : économise {q} % d'énergie par tour et "
-                    "je remplis à chaque arrêt. " + lift_hint(getattr(self, "map", None)),
-                    f"We're going for {k} stop{'s' if k > 1 else ''} instead of {k + 1}: save {q} % energy a lap and "
-                    "I'll fill up at each stop. Lift a bit earlier before braking.",
-                )
-            self.say("stint:save", txt, elapsed=et)
-        elif ok and p.limited_by == "essence" and k == 0:
-            q = save_txt(p.save_per_lap)
-            self.say(
-                "stint:save",
-                pick(
-                    "save",
-                    [
-                        (
-                            f"Il manque un peu d'essence pour finir. Si tu économises {q} litre par tour, on évite l'arrêt.",
-                            f"We're a little short on fuel. Save {q} litres a lap and we can skip the stop.",
-                        ),
-                        (
-                            f"On est juste en essence. Gagne {q} litre par tour et on va au bout sans s'arrêter.",
-                            f"Fuel is tight. Find {q} litres a lap and we go to the end without stopping.",
-                        ),
-                        (
-                            f"Mode économie : {q} litre par tour à gagner, et l'arrêt saute. " + lift_hint(getattr(self, "map", None)),
-                            f"Fuel save mode: {q} litres a lap, lift a bit earlier before braking, and we skip the stop.",
-                        ),
-                        (
-                            f"Si tu veux éviter l'arrêt, il faut {q} litre de moins par tour. Lift and coast, c'est jouable.",
-                            f"To skip the stop we need {q} litres less a lap. Lift and coast, it's doable.",
-                        ),
-                    ],
-                ),
-                elapsed=et,
-            )
-        elif ok and p.limited_by == "essence":
-            q = save_txt(p.save_per_lap)
-            n_now, n_new = p.stops_needed, k
-            self.say(
-                "stint:save",
-                L(
-                    f"Si tu économises {q} litre par tour, on fait {n_new} arrêt{'s' if n_new > 1 else ''} "
-                    f"au lieu de {n_now}. " + lift_hint(getattr(self, "map", None)),
-                    f"Save {q} litres a lap and we make {n_new} stop{'s' if n_new > 1 else ''} instead of {n_now}. "
-                    "Lift a bit earlier before braking.",
-                ),
-                elapsed=et,
-            )
-        elif ok:
-            q = dec(f"{save_e * 100:.1f}")
-            if k == 0:
-                txt = L(
-                    f"Si tu économises {q} % d'énergie par tour, on évite l'arrêt. " + lift_hint(getattr(self, "map", None)),
-                    f"Save {q} % energy a lap and we can skip the stop. " + lift_hint(getattr(self, "map", None)),
-                )
-            else:
-                txt = L(
-                    f"Si tu économises {q} % d'énergie par tour, on fait {k} arrêt{'s' if k > 1 else ''} au lieu de "
-                    f"{p.stops_needed}. " + lift_hint(getattr(self, "map", None)),
-                    f"Save {q} % energy a lap and we make {k} stop{'s' if k > 1 else ''} instead of {p.stops_needed}. "
-                    "Lift a bit earlier before braking.",
-                )
-            self.say("stint:save", txt, elapsed=et)
+                if k == 0:
+                    txt = L(
+                        f"Si tu économises {q} % d'énergie par tour, on évite l'arrêt. " + lift_hint(getattr(self, "map", None)),
+                        f"Save {q} % energy a lap and we can skip the stop. " + lift_hint(getattr(self, "map", None)),
+                    )
+                else:
+                    txt = L(
+                        f"Si tu économises {q} % d'énergie par tour, on fait {k} arrêt{'s' if k > 1 else ''} au lieu de "
+                        f"{p.stops_needed}. " + lift_hint(getattr(self, "map", None)),
+                        f"Save {q} % energy a lap and we make {k} stop{'s' if k > 1 else ''} instead of {p.stops_needed}. "
+                        "Lift a bit earlier before braking.",
+                    )
+                self.say("stint:save", txt, elapsed=et)
 
         # tour d'arrêt
         k = math.floor(s.lap_frac + p.range_laps - BOX_RESERVE)
+        if mine:
+            k = self._my_box(s, mine, k, et)
         p.laps_until_box = max(0, k)
         p.box_lap = s.laps_done + max(1, k)
         self._fcy(s, p, full_stint)
@@ -529,6 +548,8 @@ class Engineer:
         # plusieurs arrêts restants : on répartit ce qu'il reste à rouler sur les relais à venir au lieu de faire
         # le plein complet à chaque fois (voiture plus légère, arrêts plus courts, même nombre d'arrêts)
         stint_laps = laps_after / max(1, p.stops_needed)
+        if mine and after:
+            stint_laps = min(laps_after, max(1.0, after["lap"] - mine["lap"]))  # jusqu'à l'arrêt suivant du plan
         need = (stint_laps + MARGIN_LAPS) * fpl_safe - fuel_at_pit
         room = (s.fuel_capacity - fuel_at_pit) if s.fuel_capacity else need
         p.fuel_to_add = max(0.0, min(need, room))
@@ -548,6 +569,8 @@ class Engineer:
             p.change_tyres = None
         if getattr(self, "relay_tyres", False) and not p.tyre_compound and p.tyre_wheels is None:
             p.change_tyres = True  # planning des relais : pneus neufs au changement de pilote
+        if mine and mine.get("tyres") is not None and not p.tyre_compound:
+            p.change_tyres = bool(mine["tyres"])  # « arrêt au tour 15 avec pneus » / « sans pneus »
         # ordres du pilote pour le prochain arrêt (« énergie à 100 % », « mets les pneus pluie ») : ils passent avant le calcul
         ao = getattr(self, "amount_order", None)
         if ao and ao[0] == s.pit_stops:
@@ -566,6 +589,35 @@ class Engineer:
         self._pit_calls(s, p)
         self.plan = p
         return p
+
+    # --------------------------------------------------------------- arrêts programmés
+    def _my_next_stop(self, s):
+        ms = getattr(self, "my_stops", None)
+        if ms is None or getattr(s, "game", "lmu") != "lmu" or s.session != "course":
+            return None, None
+        try:
+            return ms.next_stop(s.laps_done, s.track)
+        except Exception:
+            return None, None
+
+    def _my_box(self, s, mine: dict, k: int, et: float) -> int:
+        """Le tour prévu par le pilote, si l'essence / l'énergie permet d'y arriver ; sinon on rentre plus tôt, et on
+        le dit une fois pour cet arrêt."""
+        want = mine["lap"] - s.laps_done
+        if want <= max(1, k):
+            return want
+        lap, early = mine["lap"], s.laps_done + max(1, k)
+        if getattr(self, "_my_short_for", None) != lap:
+            self._my_short_for = lap
+            self.say(
+                None,
+                L(
+                    f"Avec ta consommation, tu n'arriveras pas au tour {lap}. Il faudra rentrer au tour {early}.",
+                    f"At this consumption, you won't make lap {lap}. You'll have to pit on lap {early}.",
+                ),
+                elapsed=et,
+            )
+        return k
 
     # --------------------------------------------------------------- annonces
     def _pit_service(self, p: Plan) -> str:

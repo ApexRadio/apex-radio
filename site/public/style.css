@@ -220,3 +220,11 @@ footer a { color: var(--muted); }
 /* 28/12 : défi de la semaine, le meilleur du moment */
 .tete { font-size: 1.25rem; font-weight: 700; margin: 0.6rem 0 0.2rem; }
 .petit-texte { font-size: 0.8rem; opacity: 0.7; }
+
+/* 31/12 : questions fréquentes (page d'accueil) */
+.faqs { display: grid; gap: 10px; }
+.faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--accent, #22d3ee); font-weight: 900; }
+.faq[open] summary::before { content: "−"; }
+.faq p { margin: 10px 0 0; color: var(--muted, #a9bdcc); }

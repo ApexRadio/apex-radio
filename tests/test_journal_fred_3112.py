@@ -139,3 +139,24 @@ def test_journal_lignes_entieres():
     tee.write(" 10 mm")
     tee.write("\n")
     assert f.getvalue().splitlines() == ["  [radio] Côté pneus", "  Suspension tour 1 : sol mini 10 mm"]
+
+
+def test_voix_pocket_gardee_sur_le_disque(tmp_path, monkeypatch):
+    """31/12 (Kinou) : une phrase déjà dite par Estelle n'est pas recalculée (pas de processeur pris au jeu)."""
+    import voice
+
+    monkeypatch.setattr(voice, "VOICE_CACHE", tmp_path)
+    calls = []
+
+    def make():
+        calls.append(1)
+        return b"\x01\x02" * 100
+
+    a = voice.pocket_cached(("fr", "estelle"), 1.0, "Hypercar dans tes roues.", make)
+    b = voice.pocket_cached(("fr", "estelle"), 1.0, "Hypercar dans tes roues.", make)
+    assert a == b and len(calls) == 1
+    voice.pocket_cached(("fr", "paul"), 1.0, "Hypercar dans tes roues.", make)  # autre voix : autre son
+    assert len(calls) == 2
+    monkeypatch.setattr(voice, "VOICE_CACHE_MAX", 1)
+    voice._prune_cache()
+    assert len(list(tmp_path.glob("*.pcm"))) == 1

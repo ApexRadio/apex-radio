@@ -440,6 +440,55 @@ def lower_this_thread() -> bool:
         return False
 
 
+# 31/12 (Kinou, Ryzen 7 5700X : images/s perdues quand Estelle parle) : une voix Pocket se calcule pendant qu'elle parle,
+# et c'est ce calcul qui prend du processeur au jeu. Beaucoup de phrases reviennent à l'identique (« Hypercar dans tes
+# roues, garde ta ligne. », « Sortie des stands dégagée. », drapeaux…) : la voix calculée est gardée sur le disque, et la
+# 2e fois elle ne coûte plus rien. Le son brut est gardé (avant volume et effet radio) : changer le volume ne le perd pas.
+VOICE_CACHE = LOCAL / "voix_cache"
+VOICE_CACHE_MAX = 400  # phrases gardées (~3 s chacune, ~60 Mo) ; les moins récentes partent
+_cache_writes = [0]
+
+
+def pocket_cached(loaded, rate: float, text: str, make) -> bytes:
+    import hashlib
+
+    key = hashlib.sha1(f"pocket1|{loaded}|{rate:.3f}|{text}".encode()).hexdigest()
+    f = VOICE_CACHE / f"{key}.pcm"
+    try:
+        pcm = f.read_bytes()
+        if pcm:
+            try:
+                import os
+
+                os.utime(f)  # encore utile : elle reste dans les plus récentes
+            except OSError:
+                pass
+            return pcm
+    except OSError:
+        pass
+    pcm = make()
+    try:
+        VOICE_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(pcm)
+        tmp.replace(f)
+        _cache_writes[0] += 1
+        if _cache_writes[0] % 25 == 1:
+            _prune_cache()
+    except OSError:
+        pass
+    return pcm
+
+
+def _prune_cache() -> None:
+    try:
+        files = sorted(VOICE_CACHE.glob("*.pcm"), key=lambda p: p.stat().st_mtime)
+        for old in files[: max(0, len(files) - VOICE_CACHE_MAX)]:
+            old.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def light_session(model):
     import onnxruntime as ort
 
@@ -918,7 +967,7 @@ class Voice:
             import pocket
 
             text = pocket.words_fr(speakable_fr(text))
-        pcm = self._pocket.synth(text, rate=rate).tobytes()
+        pcm = pocket_cached(self.loaded, rate, text, lambda: self._pocket.synth(text, rate=rate).tobytes())
         data = _radio(pcm, POCKET_RATE, self.volume) if RADIO_EFFECT else _louder(pcm, self.volume)
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:

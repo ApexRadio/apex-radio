@@ -2262,14 +2262,26 @@ class _Tee:
 
     def __init__(self, stream, f):
         self.stream, self.f = stream, f
+        # 31/12 (journal de Kinou) : print() écrit le texte puis le retour à la ligne en deux fois ; deux fils qui écrivent
+        # en même temps collaient « [radio] … » au bout de la ligne « Suspension tour … ». Chaque fil garde sa ligne
+        # jusqu'au retour à la ligne, puis l'écrit d'un bloc.
+        self._lock = threading.Lock()
+        self._loc = threading.local()
 
     def write(self, data):
         try:
             self.stream.write(data)
         except Exception:
             pass
-        self.f.write(data)
-        self.f.flush()
+        buf = getattr(self._loc, "buf", "") + data
+        if "\n" not in buf:
+            self._loc.buf = buf
+            return
+        cut = buf.rindex("\n") + 1
+        self._loc.buf = buf[cut:]
+        with self._lock:
+            self.f.write(buf[:cut])
+            self.f.flush()
 
     def flush(self):
         try:

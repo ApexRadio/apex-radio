@@ -121,3 +121,21 @@ def test_voix_legeres_marquees():
     cat = {v["id"]: v for v in voice.catalog("fr")}
     assert cat["siwis"]["light"] is True
     assert cat["estelle"]["light"] is False and cat["paul"]["light"] is False
+
+
+def test_journal_lignes_entieres():
+    """31/12 : deux fils qui écrivent en même temps ne mélangent plus leurs lignes dans journal.txt."""
+    import io
+    import threading
+
+    import app
+
+    f = io.StringIO()
+    tee = app._Tee(io.StringIO(), f)
+    tee.write("  Suspension tour 1 : sol mini")
+    t = threading.Thread(target=lambda: (tee.write("  [radio] Côté pneus"), tee.write("\n")))
+    t.start()
+    t.join()
+    tee.write(" 10 mm")
+    tee.write("\n")
+    assert f.getvalue().splitlines() == ["  [radio] Côté pneus", "  Suspension tour 1 : sol mini 10 mm"]

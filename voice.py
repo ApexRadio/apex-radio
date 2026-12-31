@@ -258,6 +258,21 @@ WARM_URGENT = (
 )
 
 
+_CLASSES = ("Hypercar", "LMP2", "LMP3", "GT3", "GTE")
+# les phrases les plus fréquentes des journaux des joueurs (31/12), mot pour mot comme alerts.py les dit
+WARM_POCKET = tuple(
+    [f"{c} dans tes roues, garde ta ligne." for c in _CLASSES]
+    + [f"{c} qui arrive derrière, {n} secondes." for c in _CLASSES for n in (7, 10)]
+    + [f"Attention en sortie, {c} qui arrive, reste sur ta ligne." for c in _CLASSES]
+    + [
+        "Sortie des stands dégagée.",
+        "Attention, pneus froids et freins froids. Doucement au premier freinage.",
+        "Attention, freins froids. Freine plus tôt les premiers virages.",
+        "Tout est chaud, pneus et freins. À toi de jouer !",
+    ]
+)
+
+
 def debit(text: str, spot: bool = False, urgent: bool = False) -> float:
     """Débit d'une phrase : le spotter et les alertes courtes (« Box, box ! », « Limiteur ! ») un peu plus vite ;
     les infos et les réponses à tes questions (urgentes elles aussi, mais plus longues) au débit normal."""
@@ -1028,6 +1043,22 @@ class Voice:
                 self._wav(t, False, urgent=True)
             except Exception:
                 pass
+        self._warm_disk()
+
+    def _warm_disk(self) -> None:
+        """31/12 : avec Estelle / Paul, les phrases qui reviennent le plus souvent sont calculées une fois pour toutes,
+        au lancement (au garage, pas en roulant) : en piste, elles ne coûtent plus rien au jeu. Une seule fois : ensuite
+        elles sont sur le disque. On s'arrête dès qu'une vraie phrase attend."""
+        kind = VOICES.get(self.loaded[1], ("",) * 3)[2] if self.loaded else ""
+        if kind != POCKET or not getattr(self, "_pocket", None) or voice_lang() != "fr":
+            return
+        for t in WARM_POCKET:
+            if not self._q.empty():
+                return
+            try:
+                self._wav(t, False)
+            except Exception:
+                return
 
     def _play(self, wav: bytes) -> bool:
         """Renvoie False si la phrase a été coupée par une annonce du spotter."""

@@ -160,3 +160,22 @@ def test_voix_pocket_gardee_sur_le_disque(tmp_path, monkeypatch):
     monkeypatch.setattr(voice, "VOICE_CACHE_MAX", 1)
     voice._prune_cache()
     assert len(list(tmp_path.glob("*.pcm"))) == 1
+
+
+def test_phrases_preparees_existent_vraiment():
+    """Les phrases calculées d'avance pour Estelle / Paul sont bien celles que dit alerts.py (sinon : calcul pour rien)."""
+    import inspect
+
+    import alerts
+    import voice
+
+    src = inspect.getsource(alerts)
+    for t in voice.WARM_POCKET:
+        if "dans tes roues" in t:
+            assert '{name} dans tes roues, garde ta ligne.' in src
+        elif "qui arrive derrière" in t:
+            assert '{name} qui arrive derrière, {secs} secondes.' in src
+        elif t.startswith("Attention en sortie"):
+            assert "Attention en sortie, {name} qui arrive, reste sur ta ligne." in src
+        else:
+            assert t in src, t

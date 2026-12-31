@@ -209,3 +209,24 @@ def test_tchat_twitch_nom_de_chaine():
     c = overlays.clean({"tchat": True, "twitch": "LoloTuner"})
     assert c["tchat"] is True and c["twitch"] == "lolotuner"
     assert "tchat" in overlays.BLOCKS
+
+
+def test_overlay_drapeaux_et_ecarts():
+    """31/12 : deux nouveaux overlays : le drapeau en cours, et les écarts devant / derrière avec la tendance."""
+    import overlays
+
+    s = NS(on_track=True, penalties=0, meatball=False, yellow=False, yellow_sectors=[2], blue=True, pen_warning=False, lap_invalid=False)
+    assert overlays.flags(s)["fr"] == "JAUNE SECTEUR 2"  # le jaune passe avant le bleu
+    s.yellow_sectors = []
+    assert overlays.flags(s)["k"] == "blue"
+    s.blue = False
+    assert overlays.flags(s) is None  # tout va bien : bloc caché
+    s.penalties = 1
+    assert overlays.flags(s)["fr"] == "PÉNALITÉ À PURGER"
+    overlays._GAP_HIST.clear()
+    car = NS(ahead={"name": "Fred", "cpos": 4}, behind=None, gap_class_ahead=3.0, gap_class_behind=None, laps_done=5)
+    assert overlays.gaps(car)["ahead"]["trend"] is None
+    for lap, g in ((6, 2.7), (7, 2.4)):
+        car.laps_done, car.gap_class_ahead = lap, g
+        r = overlays.gaps(car)
+    assert r["ahead"]["gap"] == 2.4 and r["ahead"]["trend"] == -0.3 and r["behind"] is None

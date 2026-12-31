@@ -26,6 +26,18 @@
   #rt { flex: 1; padding: 6px 10px; line-height: 1.3; }
   #ra { width: 40px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8a8a8a; }
   .moving { outline: 2px dashed #22d3ee; outline-offset: -2px; cursor: move; }
+  /* 31/12 : drapeau en cours (caché quand tout va bien) */
+  #drapeaux { display: flex; align-items: center; justify-content: center; height: 46px; padding: 0 14px; border-radius: 4px;
+              font: 800 18px/1 system-ui, "Segoe UI", sans-serif; letter-spacing: .05em; text-align: center; transition: opacity .3s; }
+  #drapeaux.pulse { animation: dpulse 1s ease-in-out infinite; }
+  @keyframes dpulse { 50% { filter: brightness(1.35); } }
+  /* 31/12 : écarts devant / derrière dans ta catégorie, et la tendance par tour */
+  #ecarts { background: rgba(8, 18, 30, .58); border-left: 2px solid #22d3ee; padding: 4px 0; }
+  #ecarts .e { display: grid; grid-template-columns: 28px 1fr 62px 100px; height: 34px; align-items: center; font-size: 16px; }
+  #ecarts .e > span { padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #ecarts .sd { color: #a9bdcc; font-size: 14px; text-align: center; padding: 0 !important; }
+  #ecarts .g { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+  #ecarts .t { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
   /* 31/12 : tchat Twitch (lecture seule) : les derniers messages, les plus récents en bas */
   #tchat { width: 360px; background: rgba(8, 18, 30, .58); border-left: 2px solid #9146ff; }
   #tchat .hd { border-left: 0; background: transparent; color: #c4b5fd; }
@@ -179,6 +191,8 @@
     <div id="ibars"><div class="ib"><i id="ibt"></i></div><div class="ib"><i id="ibb"></i></div></div>
     <div id="isteer"><i id="isi"></i></div>
   </div>
+  <div id="drapeaux" hidden></div>
+  <div id="ecarts" hidden><div class="e" id="ea"></div><div class="e" id="eb"></div></div>
   <div id="tchat" hidden><div class="hd" id="tch">TWITCH</div><div id="tcl"></div></div>
   <div id="tuto" hidden>
     <div class="hd" id="tuh">TUTO</div><div id="tut"></div><div id="tuo"></div>
@@ -466,6 +480,32 @@ async function tick() {
       h += car(0, 0, 0, acc);
       if (!R.live) h += `<text y="${(L / 2 + 22).toFixed(0)}" fill="#8a8a8a" font-size="12" text-anchor="middle">${en ? "Radar: on track" : "Radar : en piste"}</text>`;
       $("rsvg").innerHTML = h;
+    } else if (B === "drapeaux") {
+      const f = d.flag || (d.moving ? { k: "yel", fr: "DRAPEAUX : DÉPLACE-MOI À LA SOURIS", en: "FLAGS: MOVE ME WITH THE MOUSE" } : null);
+      const COL = { pen: { bg: "#111", fg: "#fff", bd: "#ef4444" }, fcy: { bg: K("#facc15"), fg: "#111" }, yel: { bg: K("#facc15"), fg: "#111" },
+                    blue: { bg: "#2563eb", fg: "#fff" }, warn: { bg: "#1f2937", fg: "#fff", bd: "#f8fafc" } };
+      const c = f ? (COL[f.k] || COL.warn) : COL.warn;
+      const el = $("drapeaux");
+      el.textContent = f ? (en ? f.en : f.fr) : "";
+      el.style.background = c.bg; el.style.color = c.fg;
+      el.style.border = c.bd ? `2px solid ${c.bd}` : "0";
+      el.classList.toggle("pulse", !!f && (f.k === "pen" || f.k === "fcy"));
+      el.style.opacity = f ? "1" : "0";
+    } else if (B === "ecarts") {
+      const G = d.gaps || (d.moving ? { ahead: { name: en ? "Car ahead" : "Voiture devant", gap: 1.8, trend: -0.3, cp: 4 }, behind: { name: en ? "Car behind" : "Voiture derrière", gap: 2.4, trend: 0.2, cp: 6 } } : {});
+      const row = (id, side, x) => {
+        if (!x) { $(id).innerHTML = `<span class="sd">${side}</span><span style="color:#8a8a8a">—</span><span></span><span></span>`; return; }
+        // devant : l'écart qui fond (-) est bon pour toi ; derrière : l'écart qui grandit (+) est bon pour toi
+        const good = x.trend == null ? null : (id === "ea" ? x.trend < -0.05 : x.trend > 0.05);
+        const bad = x.trend == null ? null : (id === "ea" ? x.trend > 0.05 : x.trend < -0.05);
+        const col = good ? K("#4ade80") : bad ? K("#ef4444") : "#a9bdcc";
+        const tr = x.trend == null ? "" : `${x.trend > 0 ? "+" : x.trend < 0 ? "−" : "±"}${Math.abs(x.trend).toFixed(1)}${en ? "s/lap" : "s/tour"}`;
+        $(id).innerHTML = `<span class="sd">${side}</span><span>${x.cp ? "P" + x.cp + " " : ""}${(x.name || "").replace(/[<>&]/g, "")}</span>`
+          + `<span class="g">${x.gap.toFixed(1)}s</span><span class="t" style="color:${col}">${tr}</span>`;
+      };
+      row("ea", "▲", G.ahead);   // devant
+      row("eb", "▼", G.behind);  // derrière
+      $("ecarts").style.borderLeftColor = ACC[d.accent] || "#22d3ee";
     } else if (B === "tchat") {
       twitch(d.twitch || "", d.moving, en);
     } else if (B === "tuto") {
@@ -541,7 +581,7 @@ function twitch(ch, moving, en) {
     : (en ? "Waiting for chat messages…" : "En attente des messages du tchat…"));
 }
 // fréquence de mise à jour : juste ce qu'il faut pour chaque bloc (moins de travail pour le PC pendant la course)
-const EVERY = { tchat: 1000, inputs: 33, radar: 50, compteur: 50, delta: 100, carte: 200, relatif: 250, radio: 400, tuto: 500, essence: 1000, pneus: 1000, classement: 1000 };
+const EVERY = { tchat: 1000, drapeaux: 250, ecarts: 500, inputs: 33, radar: 50, compteur: 50, delta: 100, carte: 200, relatif: 250, radio: 400, tuto: 500, essence: 1000, pneus: 1000, classement: 1000 };
 setInterval(tick, EVERY[B] || 500);
 tick();
 </script>

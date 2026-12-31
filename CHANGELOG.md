@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **2 nouveaux overlays** : « Drapeaux » (jaune, secteur jaune, bleu, pénalité, tour invalidé ; il clignote pour une pénalité ou une neutralisation et disparaît quand tout va bien) et « Écarts » (la voiture devant et derrière dans ta catégorie, l'écart, et ce qu'il fait par tour : en vert quand c'est bon pour toi, en rouge sinon).
+- 🇬🇧 **2 new overlays**: "Flags" (yellow, sector yellow, blue, penalty, invalid lap; it pulses for a penalty or full course yellow and disappears when all is clear) and "Gaps" (the car ahead and behind in your class, the gap and what it does per lap: green when it's good for you, red otherwise).
 - 🇫🇷 **Overlay « Tchat Twitch »** : les derniers messages du tchat de ta chaîne par-dessus le jeu (et en VR avec OpenKneeboard). Dans les réglages des overlays : coche « Tchat Twitch » et écris le nom de ta chaîne. Lecture seule : pas de compte ni de mot de passe, rien n'est envoyé dans le tchat.
 - 🇬🇧 **"Twitch chat" overlay**: the latest messages of your channel's chat on top of the game (and in VR with OpenKneeboard). In the overlay settings, tick "Twitch chat" and type your channel name. Read only: no account or password, nothing is sent to the chat.
 - 🇫🇷 **Annonces de fin de tour plus courtes** : en essais et en qualif, l'ingé ne détaille plus les 3 secteurs. Il dit l'écart et seulement le secteur qui compte (« 9 dixièmes plus lent que ton record, surtout au secteur 2 »). En course, la comparaison avec la voiture devant ou derrière tient en une phrase (« Sur la voiture devant, tu perds 3 dixièmes au tour, surtout au secteur 2 »). Le détail reste à l'écran.

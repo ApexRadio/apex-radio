@@ -49,3 +49,20 @@ def test_question_si_je_rentre_maintenant():
     r = questions.answer("Si je vais au stand maintenant, est-ce que je peux finir la course avec l'essence ?", s, p)
     assert r.count("Si tu rentres maintenant") == 1, r
     assert "on met 14 litres" in r and "sans autre arrêt" in r
+
+
+def test_demande_d_arret_du_jeu(monkeypatch):
+    """31/12 (joueur LMU) : bouton « Pit Request » du jeu hors du tour prévu : l'ingé règle le menu tout de suite,
+    puis le réajuste à l'entrée des stands."""
+    crew = pitmenu.PitCrew({"pit_auto": "demande"})
+    crew.dumped = True
+    calls = []
+    monkeypatch.setattr(crew, "prepare", lambda s, p, asked=False, mark_done=True: calls.append((asked, crew.quiet_same)))
+    s = NS(game="lmu", on_track=True, in_pits=False, session="course", pit_stops=0, game_phase=5, pit_state=1)
+    p = strategy.Plan()  # pas d'arrêt prévu maintenant
+    crew.update(s, p)
+    crew.update(s, p)  # une fois par arrêt
+    assert calls == [(True, False)]
+    s.in_pits, s.pit_state = True, 2  # entrée des stands : réajusté pour un arrêt maintenant, en silence si rien ne change
+    crew.update(s, p)
+    assert calls == [(True, False), (True, True)]

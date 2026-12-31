@@ -423,6 +423,7 @@ class PitCrew:
         self.say = None
         self.dumped = False  # liste des lignes du menu déjà écrite dans le journal
         self.pitlane_for = None  # n° d'arrêt pour lequel le menu a été réajusté à l'entrée de la voie des stands
+        self.asked_for = None  # n° d'arrêt demandé par le pilote (bouton « Pit Request » du jeu)
         self.quiet_same = False  # réajustement automatique : ne rien dire si le menu est déjà bon
 
     def _dump(self) -> None:
@@ -448,11 +449,28 @@ class PitCrew:
             threading.Thread(target=self._dump, daemon=True).start()
         # entrée dans la voie des stands en course : on réajuste le menu pour un arrêt MAINTENANT (essence, énergie),
         # même si on rentre avant le tour prévu (12/12). Une fois par arrêt, en silence si rien ne change.
+        # 31/12 (joueur LMU : « j'appuie sur appel au stand, elle ne fait rien, deux minutes après ça marche ») : la
+        # demande d'arrêt du jeu (bouton « Pit Request ») ne servait à rien si l'arrêt n'était pas prévu à ce tour-là.
+        # Maintenant, dès que tu demandes l'arrêt, l'ingé règle le menu pour un arrêt MAINTENANT, prévu ou pas.
+        # Puis à l'entrée de la voie des stands, on réajuste comme d'habitude (essence pour un arrêt maintenant).
+        if (
+            s.game == "lmu"
+            and getattr(s, "pit_state", 0) == 1
+            and not s.in_pits
+            and self.mode != "off"
+            and s.session == "course"
+            and self.asked_for != s.pit_stops
+            and not self.busy
+        ):
+            self.asked_for = s.pit_stops
+            self.quiet_same = False  # demandé par le pilote : on confirme à la radio
+            self.prepare(s, p, asked=True)
+            return
         if (
             s.in_pits
             and self.mode != "off"
             and s.session == "course"
-            and getattr(p, "pit_now", False)
+            and (getattr(p, "pit_now", False) or self.asked_for == s.pit_stops)
             and self.pitlane_for != s.pit_stops
             and not self.busy
         ):

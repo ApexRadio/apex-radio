@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **LMU, bouton « demande d'arrêt » du jeu** : l'ingé règle le menu des stands dès que tu demandes l'arrêt, même si ce n'était pas le tour prévu (avant, il ne réagissait qu'au tour qu'il avait prévu), puis le réajuste à l'entrée des stands.
+- 🇬🇧 **LMU, the game's "pit request" button**: the engineer sets the pit menu as soon as you request the stop, even if it wasn't the planned lap, then adjusts it at pit entry.
 - 🇫🇷 **iRacing, carte du Pit Wall et de l'accueil** : elle était enregistrée avant qu'Apex connaisse ton tracé (un point au milieu). Elle attend maintenant le tracé, et une carte réduite à un point est refaite toute seule.
 - 🇬🇧 **iRacing, Pit Wall and home map**: it was saved before Apex knew your line (a single dot). It now waits for the line, and a one-dot map is redone automatically.
 - 🇫🇷 **AC EVO, voitures aux stands** : le spotter n'annonce plus les voitures garées ou à l'arrêt (ni rien quand tu es toi-même aux stands), et une voiture à plus de 13 m de ta trajectoire (voie des stands, garages) n'est plus annoncée comme « voiture arrêtée ».

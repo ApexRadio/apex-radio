@@ -131,3 +131,20 @@ def test_repare_tout_en_iracing(monkeypatch):
     vu.clear()
     iracing.set_pit(None, (), None, 3, 0.0)  # pas demandé : on ne gaspille pas une réparation rapide
     assert (iracing.PIT_FAST_REPAIR,) not in vu
+
+
+def test_reparations_illimitees_et_incidents(monkeypatch):
+    """31/12 (joueur iRacing) : « il t'en reste 255 » (illimité) ; « combien d'incidents ? » donnait l'essence."""
+    import iracing
+    import questions
+    import strategy
+    from telemetry import Snapshot
+
+    monkeypatch.setattr(iracing, "pit_command", lambda *a: True)
+    monkeypatch.setattr(iracing.time, "sleep", lambda x: None)
+    assert iracing.set_pit(None, (), "all", 255, 0.0)[0] == "réparation rapide demandée"
+    s = Snapshot()
+    s.game, s.on_track, s.ir_incidents, s.ir_incident_limit = "iracing", True, 11, 17
+    for q in ("Combien d'incidents ?", "J'ai combien d'incidents ?", "Incident."):
+        r = questions.answer(q, s, strategy.Plan())
+        assert "11 incidents sur 17" in r, (q, r)

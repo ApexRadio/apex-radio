@@ -720,11 +720,13 @@ def set_pit(fuel_add: float | None, tyres, repair=None, fast_left: int = 0, repa
         if fast_left > 0:
             pit_command(PIT_FAST_REPAIR)
             time.sleep(0.05)
-            done.append(
-                L("réparation rapide demandée (c'était la dernière)", "fast repair requested (that was the last one)")
-                if fast_left == 1
-                else L(f"réparation rapide demandée (il t'en reste {fast_left})", f"fast repair requested ({fast_left} left)")
-            )
+            # 31/12 (joueur) : « il t'en reste 255 » : 255 veut dire illimité dans iRacing (et la voix bégayait)
+            if fast_left == 1:
+                done.append(L("réparation rapide demandée (c'était la dernière)", "fast repair requested (that was the last one)"))
+            elif fast_left <= 10:
+                done.append(L(f"réparation rapide demandée (il t'en reste {fast_left})", f"fast repair requested ({fast_left} left)"))
+            else:
+                done.append(L("réparation rapide demandée", "fast repair requested"))
         elif repair_secs >= 1:
             done.append(
                 L(

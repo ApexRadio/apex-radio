@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **iRacing** : « combien d'incidents ? » donne tes incidents (et ce qu'il te reste avant la limite) au lieu de l'essence ; plus de « il t'en reste 255 » quand les réparations rapides sont illimitées.
+- 🇬🇧 **iRacing**: "how many incidents?" gives your incidents (and how many left before the limit) instead of fuel; no more "255 left" when fast repairs are unlimited.
 - 🇫🇷 **LMU, bouton « demande d'arrêt » du jeu** : l'ingé règle le menu des stands dès que tu demandes l'arrêt, même si ce n'était pas le tour prévu (avant, il ne réagissait qu'au tour qu'il avait prévu), puis le réajuste à l'entrée des stands.
 - 🇬🇧 **LMU, the game's "pit request" button**: the engineer sets the pit menu as soon as you request the stop, even if it wasn't the planned lap, then adjusts it at pit entry.
 - 🇫🇷 **iRacing, carte du Pit Wall et de l'accueil** : elle était enregistrée avant qu'Apex connaisse ton tracé (un point au milieu). Elle attend maintenant le tracé, et une carte réduite à un point est refaite toute seule.

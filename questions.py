@@ -933,8 +933,26 @@ def stop_cost(s: Snapshot, p: Plan) -> str:
     )
 
 
+def incidents(s: Snapshot, p: Plan) -> str:
+    """31/12 (joueur iRacing) : « combien d'incidents ? » donnait l'essence (à cause de « combien »)."""
+    if getattr(s, "game", "") != "iracing":
+        return L(
+            "Je ne compte les incidents que sur iRacing. Pour LMU, demande tes limites de piste.",
+            "I only count incidents on iRacing. On LMU, ask for your track limits.",
+        )
+    inc = int(getattr(s, "ir_incidents", 0) or 0)
+    lim = getattr(s, "ir_incident_limit", None)
+    if lim:
+        return L(
+            f"Tu en es à {inc} incidents sur {lim}, il t'en reste {max(0, lim - inc)}.",
+            f"You're at {inc} incidents out of {lim}, {max(0, lim - inc)} left.",
+        )
+    return L(f"Tu en es à {inc} incidents.", f"You're at {inc} incidents.")
+
+
 TOPICS = [
     # (mots-clés, fonction)
+    (r"\bincidents?\b|\binc\b", incidents),
     (r"essence|des sens|d sens|carbu|fuel|conso|litre|reservoir|jus|gasoil|\bgas\b|petrol|consumption|\btank", fuel),
     (r"energie|batterie|virtuel|energy|battery|virtual", energy),
     (r"stand|\bbox|arret|rentr|\bpit|ravitaill|strateg|\bstop\b|come in", pit),

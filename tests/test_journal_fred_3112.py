@@ -112,3 +112,12 @@ def test_dans_tes_roues_seulement_quand_elle_est_la():
     hy = {"id": 7, "c": "HY", "cls": "Hypercar", "f": 0.5 - 40 / 13600}
     t._faster_behind(NS(track_len=13600.0, cars=[me, hy]), me, pace, 230.0, 59.0, now + 40, lambda _k, m, **kw: said.append(m))
     assert any("roues" in m for m in said), said
+
+
+def test_voix_legeres_marquees():
+    """31/12 (Kinou) : Estelle (Pocket) fait perdre des images/s, Siwis (Piper) presque pas."""
+    import voice
+
+    cat = {v["id"]: v for v in voice.catalog("fr")}
+    assert cat["siwis"]["light"] is True
+    assert cat["estelle"]["light"] is False and cat["paul"]["light"] is False

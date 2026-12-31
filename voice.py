@@ -184,6 +184,8 @@ def catalog(lang: str | None = None) -> list[dict]:
             "ready": all(f.exists() for f in Voice._files(k)),
             "pack": k in PACK,
             "portrait": portrait(k) is not None,
+            # 31/12 (Kinou, Ryzen 7 5700X) : les voix Pocket et Kokoro coûtent des images/s quand l'ingé parle, pas Piper
+            "light": v[2] not in (POCKET, KOKORO),
         }
         for k, v in VOICES.items()
         if v[0] == lang
@@ -289,14 +291,17 @@ def _download(url: str, dest: Path, progress=None) -> None:
 
     with net.urlopen(url, timeout=60) as r, open(tmp, "wb") as f:
         total = int(r.headers.get("Content-Length") or 0)
-        done = 0
+        done, shown = 0, -10
         while chunk := r.read(1 << 16):
             if progress and total:
                 progress(done * 100 // total)
             f.write(chunk)
             done += len(chunk)
-            if total:
-                print(f"\r  {done * 100 // total:3d} %", end="", flush=True)
+            # 31/12 (journaux de Kinou : 2 500 lignes « 37 % ») : le journal ne garde qu'une ligne tous les 10 %
+            pct = done * 100 // total if total else 0
+            if total and pct >= shown + 10:
+                shown = pct - pct % 10
+                print(f"\r  {shown:3d} %", end="", flush=True)
     print()
     tmp.replace(dest)
 

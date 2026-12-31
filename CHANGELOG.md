@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Voix légères ⚡** : dans la liste des voix, Siwis et les autres voix Piper sont marquées « ⚡ légère ». Elles font perdre beaucoup moins d'images par seconde au jeu quand l'ingé parle qu'Estelle ou Paul : à choisir si tu perds des FPS.
+- 🇬🇧 **Light voices ⚡**: in the voice list, Siwis and the other Piper voices are marked "⚡ light". They cost the game far fewer frames per second than Estelle or Paul when the engineer talks: pick one if you lose FPS.
 - 🇫🇷 **LMU, garde au sol à la voix** : « la voiture frotte ? », « elle est trop basse de l'avant ou de l'arrière ? » : l'ingé répond avec ton relevé (le fond touche ou pas, la hauteur mini avant et arrière) et te dit si la suspension tape sur ses butées. Avant : « pas compris », ou l'écart avec la voiture devant.
 - 🇬🇧 **LMU, ride height by voice**: "is the car scraping?", "is it too low at the front or rear?": the engineer answers from your data (floor touching or not, lowest height front and rear) and tells you if the suspension hits its bump stops.
 - 🇫🇷 **TC et TC Slip** : quand un seul bouton change les deux en même temps, l'ingé ne l'annonce plus qu'une fois.

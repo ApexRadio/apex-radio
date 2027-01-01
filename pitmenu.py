@@ -108,6 +108,7 @@ def plan_menu(
     energy_total: float | None = None,
     energy_now: float | None = None,
     ratio: tuple[float, float] | None = None,
+    energy_per_lap: float | None = None,
 ) -> tuple[list, list]:
     """repair : None = on ne touche pas, False = « Ne pas réparer », "body" = carrosserie, "all" = tout réparer."""
     """Retourne (menu modifié, liste de ce qui change en clair). tyres : None/"keep"/"same"/"Wet"/"dry".
@@ -133,7 +134,13 @@ def plan_menu(
                 want = energy_total * 100
                 ok = [o for o in opts if o[1] >= want]
                 idx, v = min(ok, key=lambda o: o[1]) if ok else max(opts, key=lambda o: o[1])
-                changes.append(L(f"énergie à {v:.0f} %", f"energy to {v:.0f} %"))
+                from strategy import energy_laps
+
+                n = energy_laps(v / 100, energy_per_lap)  # 01/01 (joueur LMU) : les tours parlent plus que les %
+                if n:
+                    changes.append(L(f"énergie à {v:.0f} % ({n} tours)", f"energy to {v:.0f} % ({n} laps)"))
+                else:
+                    changes.append(L(f"énergie à {v:.0f} %", f"energy to {v:.0f} %"))
             ve["currentSetting"] = idx
     ri = ratio_item(menu) if ratio and ve and fuel_total != 0 else None
     ropts = [(i, _num(x.get("text"))) for i, x in enumerate((ri or {}).get("settings", []))]
@@ -589,6 +596,7 @@ class PitCrew:
             return
         if mark_done:
             self.done_for = s.pit_stops
+        self.energy_per_lap = getattr(p, "energy_per_lap", None)
         # arrêt imprévu (crevaison, dégâts, changement de pilote…) : le calcul met déjà 0 si l'essence / l'énergie
         # suffit jusqu'au bout, et complète sinon. Avant, on ne remettait RIEN dès que l'arrêt n'était pas prévu :
         # si l'estimation était un peu juste, la voiture repartait sans assez d'énergie (retour joueur).
@@ -711,7 +719,9 @@ class PitCrew:
             if not menu:
                 raise RuntimeError("menu des stands vide")
             before = {it.get("PMC Value"): it.get("currentSetting") for it in menu}
-            new, changes = plan_menu(menu, fuel_total, tyres, compound, repair, energy_total, energy_now, ratio)
+            new, changes = plan_menu(
+                menu, fuel_total, tyres, compound, repair, energy_total, energy_now, ratio, getattr(self, "energy_per_lap", None)
+            )
             if self.quiet_same and all(before.get(it.get("PMC Value")) == it.get("currentSetting") for it in new):
                 print(f"  Menu stand : déjà bon à l'entrée des stands ({', '.join(changes)})")
                 return  # réajustement à l'entrée des stands : rien ne change, on ne dit rien

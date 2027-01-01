@@ -5388,247 +5388,253 @@
   {
    "fr": "pas d'énergie",
    "en": "no energy",
-   "ou": "pitmenu.py:131",
+   "ou": "pitmenu.py:132",
    "texte": "geen energie"
+  },
+  {
+   "fr": "énergie à {0} % ({1} tours)",
+   "en": "energy to {0} % ({1} laps)",
+   "ou": "pitmenu.py:141",
+   "texte": "energie op {0} % ({1} ronden)"
   },
   {
    "fr": "énergie à {0} %",
    "en": "energy to {0} %",
-   "ou": "pitmenu.py:136",
+   "ou": "pitmenu.py:143",
    "texte": "energie naar {0} %"
   },
   {
    "fr": "ratio d'essence à {0}",
    "en": "fuel ratio to {0}",
-   "ou": "pitmenu.py:150",
+   "ou": "pitmenu.py:157",
    "texte": "brandstofratio op {0}"
   },
   {
    "fr": "réservoir à {0} litres",
    "en": "tank to {0} litres",
-   "ou": "pitmenu.py:166",
+   "ou": "pitmenu.py:173",
    "texte": "tank op {0} liter"
   },
   {
    "fr": "same",
    "en": "dry",
-   "ou": "pitmenu.py:173",
+   "ou": "pitmenu.py:180",
    "texte": "same"
   },
   {
    "fr": "pneus pluie neufs",
    "en": "new wet tyres",
-   "ou": "pitmenu.py:206",
+   "ou": "pitmenu.py:213",
    "texte": "nieuwe regenbanden"
   },
   {
    "fr": "pneus neufs {0}",
    "en": "new {0} tyres",
-   "ou": "pitmenu.py:208",
+   "ou": "pitmenu.py:215",
    "texte": "nieuwe banden {0}"
   },
   {
    "fr": "on répare tout",
    "en": "full repairs",
-   "ou": "pitmenu.py:233",
+   "ou": "pitmenu.py:240",
    "texte": "alles repareren"
   },
   {
    "fr": "réparation de la carrosserie",
    "en": "bodywork repairs",
-   "ou": "pitmenu.py:233",
+   "ou": "pitmenu.py:240",
    "texte": "carrosserie repareren"
   },
   {
    "fr": "pas de réparation",
    "en": "no repairs",
-   "ou": "pitmenu.py:244",
+   "ou": "pitmenu.py:251",
    "texte": "geen reparatie"
   },
   {
    "fr": "plus de pneus neufs disponibles, on garde les pneus",
    "en": "no new tyres left, keeping the tyres",
-   "ou": "pitmenu.py:335",
+   "ou": "pitmenu.py:342",
    "texte": "geen nieuwe banden meer, we houden de banden"
   },
   {
    "fr": "pas de choix pneu par pneu sur cette voiture, je change les quatre",
    "en": "no tyre-by-tyre choice on this car, changing all four",
-   "ou": "pitmenu.py:339",
+   "ou": "pitmenu.py:346",
    "texte": "bij deze auto geen keuze per band, ik wissel alle vier"
   },
   {
    "fr": "pneus neufs : {0}",
    "en": "new tyres: {0}",
-   "ou": "pitmenu.py:362",
+   "ou": "pitmenu.py:369",
    "texte": "nieuwe banden: {0}"
   },
   {
    "fr": "Ta voiture n'a pas d'énergie virtuelle : pas de ratio d'essence à régler.",
    "en": "Your car has no virtual energy: no fuel ratio to set.",
-   "ou": "pitmenu.py:546",
+   "ou": "pitmenu.py:553",
    "texte": "Je auto heeft geen virtuele energie: geen brandstofratio om in te stellen."
   },
   {
    "fr": "Je n'ai pas encore de quoi le calculer : il me faut le départ d'un relais avec le plein, puis deux ou trois tours.",
    "en": "I can't work it out yet: I need a stint started with a full load, then two or three laps.",
-   "ou": "pitmenu.py:552",
+   "ou": "pitmenu.py:559",
    "texte": "Ik kan het nog niet berekenen: ik heb een stintstart met volle tank nodig en dan twee of drie ronden."
   },
   {
    "fr": "Il me faut encore deux ou trois tours propres pour mesurer ta conso.",
    "en": "I need two or three more clean laps to measure your usage.",
-   "ou": "pitmenu.py:559",
+   "ou": "pitmenu.py:566",
    "texte": "Ik heb nog twee of drie schone ronden nodig om je verbruik te meten."
   },
   {
    "fr": "Ton ratio de {0} est bon : sur un plein, l'essence dure {1} tour de plus que l'énergie.",
    "en": "Your {0} ratio is right: on a full load, fuel lasts {1} lap longer than energy.",
-   "ou": "pitmenu.py:570",
+   "ou": "pitmenu.py:577",
    "texte": "Je ratio van {0} is goed: met een volle tank gaat de brandstof {1} ronde langer mee dan de energie."
   },
   {
    "fr": "✓ Réglé : ",
    "en": "✓ Set: ",
-   "ou": "pitmenu.py:666",
+   "ou": "pitmenu.py:674",
    "texte": "✓ Ingesteld:"
   },
   {
    "fr": "Stand réglé : ",
    "en": "Pit stop set: ",
-   "ou": "pitmenu.py:667",
+   "ou": "pitmenu.py:675",
    "texte": "Pitmenu ingesteld:"
   },
   {
    "fr": "⚠ Impossible de régler l'arrêt ({0})",
    "en": "⚠ Couldn't set the stop ({0})",
-   "ou": "pitmenu.py:670",
+   "ou": "pitmenu.py:678",
    "texte": "⚠ Kon de stop niet instellen ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler l'arrêt dans iRacing, fais-le à la main cette fois.",
    "en": "I can't set the stop in iRacing, do it manually this time.",
-   "ou": "pitmenu.py:673",
+   "ou": "pitmenu.py:681",
    "texte": "Ik kan de stop in iRacing niet instellen, doe het deze keer zelf."
   },
   {
    "fr": "pneus neufs",
    "en": "new tyres",
-   "ou": "pitmenu.py:695",
+   "ou": "pitmenu.py:703",
    "texte": "nieuwe banden"
   },
   {
    "fr": "pneus pluie",
    "en": "wet tyres",
-   "ou": "pitmenu.py:696",
+   "ou": "pitmenu.py:704",
    "texte": "regenbanden"
   },
   {
    "fr": "pneus slicks",
    "en": "slick tyres",
-   "ou": "pitmenu.py:697",
+   "ou": "pitmenu.py:705",
    "texte": "slicks"
   },
   {
    "fr": "✓ Réglé (démo) : {0}",
    "en": "✓ Set (demo): {0}",
-   "ou": "pitmenu.py:707",
+   "ou": "pitmenu.py:715",
    "texte": "✓ Ingesteld (demo): {0}"
   },
   {
    "fr": "Stand réglé : {0}.",
    "en": "Pit menu set: {0}.",
-   "ou": "pitmenu.py:708",
+   "ou": "pitmenu.py:716",
    "texte": "Pitmenu ingesteld: {0}."
   },
   {
    "fr": "⚠ Pneus neufs refusés sur : ",
    "en": "⚠ New tyres refused on: ",
-   "ou": "pitmenu.py:747",
+   "ou": "pitmenu.py:757",
    "texte": "⚠ Nieuwe banden geweigerd op: "
   },
   {
    "fr": "Attention, le jeu refuse les pneus neufs sur {0}. Vérifie le menu des stands.",
    "en": "Careful, the game refuses new tyres on {0}. Check the pit menu.",
-   "ou": "pitmenu.py:749",
+   "ou": "pitmenu.py:759",
    "texte": "Let op, het spel weigert nieuwe banden op {0}. Controleer het pitmenu."
   },
   {
    "fr": "⚠ Menu non pris en compte : ",
    "en": "⚠ Menu not applied: ",
-   "ou": "pitmenu.py:756",
+   "ou": "pitmenu.py:766",
    "texte": "⚠ Menu niet toegepast:"
   },
   {
    "fr": "Attention, je n'ai pas réussi à régler tout le menu des stands, vérifie-le.",
    "en": "Careful, I couldn't set the whole pit menu, check it.",
-   "ou": "pitmenu.py:758",
+   "ou": "pitmenu.py:768",
    "texte": "Let op, ik kon niet het hele pitmenu instellen, controleer het."
   },
   {
    "fr": "rien à changer",
    "en": "nothing to change",
-   "ou": "pitmenu.py:765",
+   "ou": "pitmenu.py:775",
    "texte": "niets te veranderen"
   },
   {
    "fr": "Le menu des stands est déjà bon, rien à changer.",
    "en": "The pit menu is already right, nothing to change.",
-   "ou": "pitmenu.py:769",
+   "ou": "pitmenu.py:779",
    "texte": "Het pitmenu staat al goed, niets te veranderen."
   },
   {
    "fr": "⚠ Impossible de régler le menu ({0})",
    "en": "⚠ Couldn't set the menu ({0})",
-   "ou": "pitmenu.py:772",
+   "ou": "pitmenu.py:782",
    "texte": "⚠ Kon het menu niet instellen ({0})"
   },
   {
    "fr": "Je n'arrive pas à régler le menu des stands, fais-le à la main cette fois.",
    "en": "I can't set the pit menu, do it manually this time.",
-   "ou": "pitmenu.py:775",
+   "ou": "pitmenu.py:785",
    "texte": "Ik kan het pitmenu niet instellen, doe het deze keer zelf."
   },
   {
    "fr": "Aileron réglé au prochain arrêt (démo).",
    "en": "Wing set for the next stop (demo).",
-   "ou": "pitmenu.py:788",
+   "ou": "pitmenu.py:798",
    "texte": "Achtervleugel ingesteld voor de volgende stop (demo)."
   },
   {
    "fr": "Pas de réglage d'aileron au stand sur cette voiture.",
    "en": "No pit wing adjustment on this car.",
-   "ou": "pitmenu.py:793",
+   "ou": "pitmenu.py:803",
    "texte": "Bij deze auto kun je de achtervleugel niet in de pits verstellen."
   },
   {
    "fr": "Je ne trouve pas le réglage d'origine de l'aileron.",
    "en": "I can't find the wing's original setting.",
-   "ou": "pitmenu.py:797",
+   "ou": "pitmenu.py:807",
    "texte": "Ik vind de oorspronkelijke stand van de achtervleugel niet."
   },
   {
    "fr": "L'aileron est déjà à {0} degrés.",
    "en": "The wing is already at {0} degrees.",
-   "ou": "pitmenu.py:801",
+   "ou": "pitmenu.py:811",
    "texte": "De vleugel staat al op {0} graden."
   },
   {
    "fr": "Le jeu a refusé le changement d'aileron, vérifie le menu des stands.",
    "en": "The game refused the wing change, check the pit menu.",
-   "ou": "pitmenu.py:807",
+   "ou": "pitmenu.py:817",
    "texte": "Het spel weigerde de vleugelwijziging, controleer het pitmenu."
   },
   {
    "fr": "Aileron à {0} degrés au prochain arrêt.",
    "en": "Wing at {0} degrees at the next stop.",
-   "ou": "pitmenu.py:812",
+   "ou": "pitmenu.py:822",
    "texte": "Vleugel op {0} graden bij de volgende stop."
   },
   {
    "fr": "Je n'arrive pas à régler l'aileron, fais-le à la main cette fois.",
    "en": "I can't set the wing, do it manually this time.",
-   "ou": "pitmenu.py:815",
+   "ou": "pitmenu.py:825",
    "texte": "Het lukt me niet de vleugel in te stellen, doe het deze keer zelf."
   },
   {
@@ -5640,19 +5646,19 @@
   {
    "fr": "Je ne peux pas régler le menu des stands dans ce jeu, fais-le dans le jeu. ",
    "en": "I can't set the pit menu in this game, do it in the game. ",
-   "ou": "questions.py:1005",
+   "ou": "questions.py:1011",
    "texte": "Ik kan het pitmenu in deze game niet instellen, doe het in de game. "
   },
   {
    "fr": "Je ne peux pas régler le stand pour l'instant.",
    "en": "I can't set the pit menu right now.",
-   "ou": "questions.py:1011",
+   "ou": "questions.py:1017",
    "texte": "Ik kan het pitmenu nu niet instellen."
   },
   {
    "fr": "Je règle le menu des stands.",
    "en": "Setting up the pit menu.",
-   "ou": "questions.py:1013",
+   "ou": "questions.py:1019",
    "texte": "Ik stel het pitmenu in."
   },
   {
@@ -5664,26 +5670,20 @@
   {
    "fr": "L'atelier setup ne marche que sur Le Mans Ultimate pour l'instant.",
    "en": "The setup workshop only works on Le Mans Ultimate for now.",
-   "ou": "questions.py:1044",
+   "ou": "questions.py:1050",
    "texte": "De setup-werkplaats werkt voorlopig alleen met Le Mans Ultimate."
   },
   {
    "fr": "Je le fais au garage : redemande-le-moi une fois rentré, je n'écris pas de setup pendant que tu roules.",
    "en": "I'll do it in the garage: ask me again once you're in, I don't write a setup while you're driving.",
-   "ou": "questions.py:1049",
+   "ou": "questions.py:1055",
    "texte": "Dat doe ik in de garage: vraag het me opnieuw als je binnen bent, tijdens het rijden schrijf ik geen setup."
   },
   {
    "fr": "Je n'ai rien à changer au setup pour l'instant.",
    "en": "Nothing to change in the setup for now.",
-   "ou": "questions.py:1054",
+   "ou": "questions.py:1060",
    "texte": "Ik heb voorlopig niets te veranderen aan de setup."
-  },
-  {
-   "fr": "Je n'ai pas encore assez de tours pour te conseiller un réglage : fais-en au moins trois, puis redemande-moi.",
-   "en": "I don't have enough laps yet to suggest a setup change: do at least three, then ask me again.",
-   "ou": "questions.py:1068",
-   "texte": "Ik heb nog niet genoeg ronden om je een setupwijziging aan te raden: rijd er minstens drie en vraag het me dan opnieuw."
   },
   {
    "fr": "C'est l'énergie virtuelle qui limite, pas l'essence. ",
@@ -5692,21 +5692,27 @@
    "texte": "Het is de virtuele energie die beperkt, niet de brandstof. "
   },
   {
+   "fr": "Je n'ai pas encore assez de tours pour te conseiller un réglage : fais-en au moins trois, puis redemande-moi.",
+   "en": "I don't have enough laps yet to suggest a setup change: do at least three, then ask me again.",
+   "ou": "questions.py:1074",
+   "texte": "Ik heb nog niet genoeg ronden om je een setupwijziging aan te raden: rijd er minstens drie en vraag het me dan opnieuw."
+  },
+  {
    "fr": "Analyse du comportement indisponible.",
    "en": "Handling analysis unavailable.",
-   "ou": "questions.py:1077",
+   "ou": "questions.py:1083",
    "texte": "Analyse van het rijgedrag niet beschikbaar."
   },
   {
    "fr": "Pas de chronos enregistrés.",
    "en": "No lap times recorded.",
-   "ou": "questions.py:1091",
+   "ou": "questions.py:1097",
    "texte": "Geen rondetijden opgenomen."
   },
   {
    "fr": "Fais quelques tours propres, je te dirai ensuite où tu peux gagner du temps.",
    "en": "Do a few clean laps, then I'll tell you where you can gain time.",
-   "ou": "questions.py:1103",
+   "ou": "questions.py:1109",
    "texte": "Rij een paar schone rondes, dan zeg ik je waar je tijd kunt winnen."
   },
   {
@@ -5718,68 +5724,62 @@
   {
    "fr": "Pas de tour de référence.",
    "en": "No reference lap.",
-   "ou": "questions.py:1110",
+   "ou": "questions.py:1116",
    "texte": "Geen referentieronde."
   },
   {
    "fr": "Il me faut un tour complet et valide pour comparer les secteurs.",
    "en": "I need a full valid lap to compare sectors.",
-   "ou": "questions.py:1117",
+   "ou": "questions.py:1123",
    "texte": "Ik heb een volledige geldige ronde nodig om sectoren te vergelijken."
   },
   {
    "fr": "Pas de voiture à comparer autour de toi pour l'instant.",
    "en": "No car to compare with around you yet.",
-   "ou": "questions.py:1119",
+   "ou": "questions.py:1125",
    "texte": "Nog geen auto in de buurt om mee te vergelijken."
   },
   {
    "fr": "Pas de comparaison possible avec la voiture devant pour l'instant.",
    "en": "Can't compare with the car ahead yet.",
-   "ou": "questions.py:1124",
+   "ou": "questions.py:1130",
    "texte": "Nog geen vergelijking met de auto voor je mogelijk."
   },
   {
    "fr": "Pas de comparaison possible avec la voiture derrière pour l'instant.",
    "en": "Can't compare with the car behind yet.",
-   "ou": "questions.py:1129",
+   "ou": "questions.py:1135",
    "texte": "Nog geen vergelijking met de auto achter je mogelijk."
   },
   {
    "fr": "Aucune pénalité en cours.",
    "en": "No penalty pending.",
-   "ou": "questions.py:1134",
+   "ou": "questions.py:1140",
    "texte": "Geen openstaande straf."
   },
   {
    "fr": "Tu as {0} pénalité{1} à purger. {2}",
    "en": "You have {0} penalt{1} to serve. {2}",
-   "ou": "questions.py:1142",
+   "ou": "questions.py:1148",
    "texte": "Je hebt {0} {1?straffen:straf} uit te zitten. {2}"
   },
   {
    "fr": "Tu as {0} pénalité{1} à purger aux stands. Regarde l'écran pour le type.",
    "en": "You have {0} penalt{1} to serve in the pits. Check the screen for the type.",
-   "ou": "questions.py:1146",
+   "ou": "questions.py:1152",
    "texte": "Je hebt {0} {1?straffen:straf} uit te zitten in de pits. Kijk op het scherm voor het soort."
   },
   {
    "fr": "Je n'ai pas encore de relevé de la garde au sol. Il me faut un tour propre, et seulement sur Le Mans Ultimate.",
    "en": "No ride height reading yet. I need a clean lap, and only in Le Mans Ultimate.",
-   "ou": "questions.py:1158",
+   "ou": "questions.py:1164",
    "texte": "Ik heb nog geen meting van de bodemvrijheid. Ik heb een schone ronde nodig, en alleen in Le Mans Ultimate."
   },
   {
    "fr": "Oui, le fond touche le sol à l'avant et à l'arrière. Remonte un peu la caisse.",
    "en": "Yes, the floor hits the ground front and rear. Raise the car a little.",
-   "ou": "questions.py:1173",
+   "ou": "questions.py:1179",
    "texte": "Ja, de bodem raakt de grond voor en achter. Zet de auto iets hoger."
-  },
-  {
-   "fr": "Oui, le fond touche le sol à l'avant. Remonte un peu l'avant.",
-   "en": "Yes, the floor hits the ground at the front. Raise the front a little.",
-   "ou": "questions.py:1178",
-   "texte": "Ja, de bodem raakt de grond vooraan. Zet de voorkant iets hoger."
   },
   {
    "fr": "Rien, tu as assez d'essence pour finir, avec {0} tour de marge.",
@@ -5788,52 +5788,58 @@
    "texte": "Niets, je hebt genoeg brandstof om te finishen, met {0} ronde marge."
   },
   {
+   "fr": "Oui, le fond touche le sol à l'avant. Remonte un peu l'avant.",
+   "en": "Yes, the floor hits the ground at the front. Raise the front a little.",
+   "ou": "questions.py:1184",
+   "texte": "Ja, de bodem raakt de grond vooraan. Zet de voorkant iets hoger."
+  },
+  {
    "fr": "Oui, le fond touche le sol à l'arrière. Remonte un peu l'arrière.",
    "en": "Yes, the floor hits the ground at the rear. Raise the rear a little.",
-   "ou": "questions.py:1183",
+   "ou": "questions.py:1189",
    "texte": "Ja, de bodem raakt de grond achteraan. Zet de achterkant iets hoger."
   },
   {
    "fr": "Le fond ne touche pas le sol.",
    "en": "The floor doesn't touch the ground.",
-   "ou": "questions.py:1188",
+   "ou": "questions.py:1194",
    "texte": "De bodem raakt de grond niet."
   },
   {
    "fr": "Non, le fond ne touche pas. Au plus bas, {0} millimètres à l'avant et {1} à l'arrière.",
    "en": "No, the floor doesn't touch. Lowest point {0} millimetres front and {1} rear.",
-   "ou": "questions.py:1191",
+   "ou": "questions.py:1197",
    "texte": "Nee, de bodem raakt niet. Op het laagste punt {0} millimeter voor en {1} achter."
   },
   {
    "fr": "Par contre, la suspension tape sur ses butées à l'avant et à l'arrière : c'est sûrement ça que tu sens. Enlève un cran de butée.",
    "en": "But the suspension is hitting its bump stops front and rear: that's probably what you feel. Take off one packer.",
-   "ou": "questions.py:1196",
+   "ou": "questions.py:1202",
    "texte": "Maar de vering slaat voor en achter op de aanslagen: dat voel je waarschijnlijk. Haal één packer weg."
   },
   {
    "fr": "Par contre, la suspension avant tape sur ses butées : c'est sûrement ça que tu sens. Enlève un cran de butée à l'avant.",
    "en": "But the front suspension is hitting its bump stops: that's probably what you feel. Take off one front packer.",
-   "ou": "questions.py:1201",
+   "ou": "questions.py:1207",
    "texte": "Maar de voorvering slaat op de aanslagen: dat voel je waarschijnlijk. Haal vooraan één packer weg."
   },
   {
    "fr": "Par contre, la suspension arrière tape sur ses butées : c'est sûrement ça que tu sens. Enlève un cran de butée à l'arrière.",
    "en": "But the rear suspension is hitting its bump stops: that's probably what you feel. Take off one rear packer.",
-   "ou": "questions.py:1206",
+   "ou": "questions.py:1212",
    "texte": "Maar de achtervering slaat op de aanslagen: dat voel je waarschijnlijk. Haal achteraan één packer weg."
-  },
-  {
-   "fr": "Parfait, alors on garde ce réglage. Dis-moi si ça change.",
-   "en": "Great, then we keep this setup. Tell me if it changes.",
-   "ou": "questions.py:1215",
-   "texte": "Perfect, dan houden we deze instelling aan. Laat het me weten als er iets verandert."
   },
   {
    "fr": "Il te manque environ {0} litres pour aller au bout.",
    "en": "You're about {0} litres short of the finish.",
    "ou": "questions.py:122",
    "texte": "Je komt ongeveer {0} liter tekort tot de finish."
+  },
+  {
+   "fr": "Parfait, alors on garde ce réglage. Dis-moi si ça change.",
+   "en": "Great, then we keep this setup. Tell me if it changes.",
+   "ou": "questions.py:1221",
+   "texte": "Perfect, dan houden we deze instelling aan. Laat het me weten als er iets verandert."
   },
   {
    "fr": "Je n'ai pas encore ta consommation, fais un ou deux tours propres.",
@@ -5844,110 +5850,98 @@
   {
    "fr": "Je n'ai pas la température des freins.",
    "en": "No brake temperature data.",
-   "ou": "questions.py:1264",
+   "ou": "questions.py:1270",
    "texte": "Ik heb geen remtemperatuur."
   },
   {
    "fr": "Freins à {0} degrés devant et {1} derrière.",
    "en": "Brakes at {0} degrees front and {1} rear.",
-   "ou": "questions.py:1268",
+   "ou": "questions.py:1274",
    "texte": "Remmen op {0} graden voor en {1} achter."
   },
   {
    "fr": "L'{0} chauffe beaucoup, ménage les gros freinages ou ouvre les écopes.",
    "en": "The {0} is very hot, ease the big stops or open the ducts.",
-   "ou": "questions.py:1272",
+   "ou": "questions.py:1278",
    "texte": "{0} wordt erg heet, spaar de zware rempunten of zet de koeling open."
   },
   {
    "fr": "Ils sont froids, appuie fort sur les premiers freinages.",
    "en": "They're cold, brake hard to warm them.",
-   "ou": "questions.py:1277",
+   "ou": "questions.py:1283",
    "texte": "Ze zijn koud, rem stevig om ze op te warmen."
   },
   {
    "fr": "C'est dans la bonne fenêtre.",
    "en": "That's in the window.",
-   "ou": "questions.py:1279",
+   "ou": "questions.py:1285",
    "texte": "Dat zit in het juiste venster."
   },
   {
    "fr": "Répartition à {0} % sur l'avant.",
    "en": "Brake bias at {0}% front.",
-   "ou": "questions.py:1286",
+   "ou": "questions.py:1292",
    "texte": "Rembalans op {0} % voor."
   },
   {
    "fr": "Il me faut encore deux ou trois tours propres pour juger.",
    "en": "I need two or three more clean laps to judge.",
-   "ou": "questions.py:1290",
+   "ou": "questions.py:1296",
    "texte": "Ik heb nog twee of drie schone rondes nodig om te oordelen."
   },
   {
    "fr": "Tu bloques l'avant au freinage : recule-la d'un demi-point.",
    "en": "You're locking the fronts: move it back half a point.",
-   "ou": "questions.py:1297",
+   "ou": "questions.py:1303",
    "texte": "Je blokkeert voor bij het remmen: zet hem een halve punt naar achteren."
   },
   {
    "fr": "Tu bloques l'arrière au freinage : avance-la d'un demi-point.",
    "en": "You're locking the rears: move it forward half a point.",
-   "ou": "questions.py:1299",
+   "ou": "questions.py:1305",
    "texte": "Je blokkeert achter bij het remmen: zet hem een halve punt naar voren."
   },
   {
    "fr": "L'arrière bouge à l'entrée des virages : un demi-point vers l'avant le calmera.",
    "en": "The rear moves on corner entry: half a point forward will settle it.",
-   "ou": "questions.py:1301",
+   "ou": "questions.py:1307",
    "texte": "De achterkant beweegt bij het insturen: een halve punt naar voren maakt hem rustiger."
   },
   {
    "fr": "Ça sous-vire à l'entrée : un demi-point vers l'arrière aidera la voiture à tourner.",
    "en": "Understeer on entry: half a point back will help it turn in.",
-   "ou": "questions.py:1306",
+   "ou": "questions.py:1312",
    "texte": "Onderstuur bij het insturen: een halve punt naar achteren helpt de auto te draaien."
   },
   {
    "fr": "Elle me paraît bonne : pas de blocage qui se répète.",
    "en": "Looks good to me: no repeated lock-ups.",
-   "ou": "questions.py:1311",
+   "ou": "questions.py:1317",
    "texte": "Lijkt me goed: geen herhaald blokkeren."
   },
   {
    "fr": "Limites de piste : {0} point{1} sur {2}.",
    "en": "Track limits: {3} of {4} points.",
-   "ou": "questions.py:1325",
+   "ou": "questions.py:1331",
    "texte": "Baanlimieten: {0} {1?punten:punt} van {2}."
   },
   {
    "fr": "Encore une sortie et c'est la pénalité, reste bien dans les lignes.",
    "en": "One more and it's a penalty, stay inside the lines.",
-   "ou": "questions.py:1327",
+   "ou": "questions.py:1333",
    "texte": "Nog één keer eraf en het is een straf, blijf binnen de lijnen."
   },
   {
    "fr": "Ce tour est invalidé, il ne comptera pas.",
    "en": "This lap is invalidated, it won't count.",
-   "ou": "questions.py:1335",
+   "ou": "questions.py:1341",
    "texte": "Deze ronde is ongeldig, hij telt niet."
   },
   {
    "fr": "Pour l'instant ton tour est valide.",
    "en": "Your lap is valid so far.",
-   "ou": "questions.py:1336",
+   "ou": "questions.py:1342",
    "texte": "Je ronde is tot nu toe geldig."
-  },
-  {
-   "fr": " {0} est à {1}.",
-   "en": " {0} is {1} back.",
-   "ou": "questions.py:1344",
-   "texte": " {0} zit {1} achter je."
-  },
-  {
-   "fr": "C'est toi qui mènes ta catégorie !",
-   "en": "You're leading your class!",
-   "ou": "questions.py:1348",
-   "texte": "Je leidt je klasse!"
   },
   {
    "fr": " Si tu veux quand même le plein, dis-moi « fais le plein ».",
@@ -5956,33 +5950,45 @@
    "texte": " Wil je toch volgetankt worden, zeg dan 'tank vol'."
   },
   {
+   "fr": " {0} est à {1}.",
+   "en": " {0} is {1} back.",
+   "ou": "questions.py:1350",
+   "texte": " {0} zit {1} achter je."
+  },
+  {
+   "fr": "C'est toi qui mènes ta catégorie !",
+   "en": "You're leading your class!",
+   "ou": "questions.py:1354",
+   "texte": "Je leidt je klasse!"
+  },
+  {
    "fr": "Je ne vois pas encore le leader de ta catégorie.",
    "en": "I can't see your class leader yet.",
-   "ou": "questions.py:1351",
+   "ou": "questions.py:1357",
    "texte": "Ik zie de leider van je klasse nog niet."
   },
   {
    "fr": "le leader",
    "en": "the leader",
-   "ou": "questions.py:1352",
+   "ou": "questions.py:1358",
    "texte": "de leider"
   },
   {
    "fr": "Le leader, {0}, est aux stands. Tu es P{1}.",
    "en": "The leader, {0}, is in the pits. You're P{1}.",
-   "ou": "questions.py:1355",
+   "ou": "questions.py:1361",
    "texte": "De leider, {0}, staat in de pits. Je ligt P{1}."
   },
   {
    "fr": "Le leader de ta catégorie, c'est {0}, il a au moins un tour d'avance. Tu es P{1}.",
    "en": "Your class leader is {0}, at least a lap ahead. You're P{1}.",
-   "ou": "questions.py:1357",
+   "ou": "questions.py:1363",
    "texte": "De leider van je klasse is {0}, minstens een ronde voor. Je ligt P{1}."
   },
   {
    "fr": "Le leader de ta catégorie, c'est {0}, {1} devant toi. Tu es P{2}.",
    "en": "Your class leader is {0}, {1} ahead. You're P{2}.",
-   "ou": "questions.py:1361",
+   "ou": "questions.py:1367",
    "texte": "De leider van je klasse is {0}, {1} voor je. Je ligt P{2}."
   },
   {
@@ -5994,104 +6000,92 @@
   {
    "fr": "Personne devant toi dans ta catégorie, tu es en tête !",
    "en": "Nobody ahead in your class, you're leading!",
-   "ou": "questions.py:1370",
+   "ou": "questions.py:1376",
    "texte": "Niemand voor je in je klasse, je ligt aan de leiding!"
   },
   {
    "fr": "Personne derrière toi dans ta catégorie.",
    "en": "Nobody behind you in your class.",
-   "ou": "questions.py:1372",
+   "ou": "questions.py:1378",
    "texte": "Niemand achter je in je klasse."
   },
   {
    "fr": "un pilote",
    "en": "a driver",
-   "ou": "questions.py:1374",
+   "ou": "questions.py:1380",
    "texte": "een rijder"
   },
   {
    "fr": "devant",
    "en": "ahead",
-   "ou": "questions.py:1375",
+   "ou": "questions.py:1381",
    "texte": "voor je"
   },
   {
    "fr": "derrière",
    "en": "behind",
-   "ou": "questions.py:1375",
+   "ou": "questions.py:1381",
    "texte": "achter je"
   },
   {
    "fr": "{0}, c'est {1}",
    "en": "{0} is {1}",
-   "ou": "questions.py:1376",
+   "ou": "questions.py:1382",
    "texte": "{0} rijdt {1}"
   },
   {
    "fr": ", en {0}",
    "en": ", in the {0}",
-   "ou": "questions.py:1378",
+   "ou": "questions.py:1384",
    "texte": ", in de {0}"
   },
   {
    "fr": ", il est aux stands.",
    "en": ", he's in the pits.",
-   "ou": "questions.py:1380",
+   "ou": "questions.py:1386",
    "texte": ", hij staat in de pits."
   },
   {
    "fr": ", à {0}",
    "en": ", {0} away",
-   "ou": "questions.py:1382",
+   "ou": "questions.py:1388",
    "texte": ", op {0}"
   },
   {
    "fr": " Il a {0} d'iRating.",
    "en": " iRating {0}.",
-   "ou": "questions.py:1389",
+   "ou": "questions.py:1395",
    "texte": " Hij heeft {0} iRating."
   },
   {
    "fr": "L'iRating n'existe que sur iRacing.",
    "en": "iRating only exists on iRacing.",
-   "ou": "questions.py:1407",
+   "ou": "questions.py:1413",
    "texte": "iRating bestaat alleen in iRacing."
   },
   {
    "fr": "Tu as {0} d'iRating.",
    "en": "Your iRating is {0}.",
-   "ou": "questions.py:1411",
+   "ou": "questions.py:1417",
    "texte": "Je hebt {0} iRating."
   },
   {
    "fr": "Devant, {0} : {1}.",
    "en": "Ahead, {0}: {1}.",
-   "ou": "questions.py:1417",
+   "ou": "questions.py:1423",
    "texte": "Voor je, {0}: {1}."
   },
   {
    "fr": "Derrière, {0} : {1}.",
    "en": "Behind, {0}: {1}.",
-   "ou": "questions.py:1417",
+   "ou": "questions.py:1423",
    "texte": "Achter je, {0}: {1}."
   },
   {
    "fr": "Je n'ai pas l'iRating des pilotes pour l'instant.",
    "en": "I don't have the drivers' iRating yet.",
-   "ou": "questions.py:1419",
-   "texte": "Ik heb de iRating van de rijders nu nog niet."
-  },
-  {
-   "fr": "Tu n'as pas encore fait d'arrêt.",
-   "en": "You haven't pitted yet.",
    "ou": "questions.py:1425",
-   "texte": "Je bent nog niet in de pits geweest."
-  },
-  {
-   "fr": "Tu as fait {0} arrêt{1}.",
-   "en": "You've made {0} stop{1}.",
-   "ou": "questions.py:1426",
-   "texte": "Je hebt {0} {1?stops:stop} gemaakt."
+   "texte": "Ik heb de iRating van de rijders nu nog niet."
   },
   {
    "fr": "Parce qu'avec {0} arrêts, chaque ravitaillement est court et la voiture reste légère. Le plein complet, c'est un arrêt plus long et une voiture plus lourde, pour rien : il faudra s'arrêter quand même.",
@@ -6100,124 +6094,130 @@
    "texte": "Omdat bij {0} stops elke tankbeurt kort is en de auto licht blijft. Voltanken betekent een langere stop en een zwaardere auto, voor niets: je moet toch nog stoppen."
   },
   {
+   "fr": "Tu n'as pas encore fait d'arrêt.",
+   "en": "You haven't pitted yet.",
+   "ou": "questions.py:1431",
+   "texte": "Je bent nog niet in de pits geweest."
+  },
+  {
+   "fr": "Tu as fait {0} arrêt{1}.",
+   "en": "You've made {0} stop{1}.",
+   "ou": "questions.py:1432",
+   "texte": "Je hebt {0} {1?stops:stop} gemaakt."
+  },
+  {
    "fr": "Devant, {0} ne s'est pas encore arrêté.",
    "en": "Ahead, {0} hasn't pitted yet.",
-   "ou": "questions.py:1433",
+   "ou": "questions.py:1439",
    "texte": "Voor je: {0} is nog niet binnen geweest."
   },
   {
    "fr": "Devant, {0} s'est arrêté autant de fois que toi.",
    "en": "Ahead, {0} has pitted as many times as you.",
-   "ou": "questions.py:1435",
+   "ou": "questions.py:1441",
    "texte": "Voor je: {0} is even vaak binnen geweest als jij."
   },
   {
    "fr": "Devant, {0} s'est arrêté une fois de plus que toi.",
    "en": "Ahead, {0} has pitted once more than you.",
-   "ou": "questions.py:1437",
+   "ou": "questions.py:1443",
    "texte": "Voor je: {0} is één keer vaker binnen geweest dan jij."
   },
   {
    "fr": "Devant, {0} s'est arrêté {1} fois de plus que toi.",
    "en": "Ahead, {0} has pitted {1} more times than you.",
-   "ou": "questions.py:1439",
+   "ou": "questions.py:1445",
    "texte": "Voor je: {0} is {1} keer vaker binnen geweest dan jij."
   },
   {
    "fr": "Devant, {0} s'est arrêté une fois de moins que toi.",
    "en": "Ahead, {0} has pitted once less than you.",
-   "ou": "questions.py:1441",
+   "ou": "questions.py:1447",
    "texte": "Voor je: {0} is één keer minder binnen geweest dan jij."
   },
   {
    "fr": "Devant, {0} s'est arrêté {1} fois de moins que toi.",
    "en": "Ahead, {0} has pitted {1} fewer times than you.",
-   "ou": "questions.py:1443",
+   "ou": "questions.py:1449",
    "texte": "Voor je: {0} is {1} keer minder binnen geweest dan jij."
   },
   {
    "fr": "Derrière, {0} ne s'est pas encore arrêté.",
    "en": "Behind, {0} hasn't pitted yet.",
-   "ou": "questions.py:1445",
+   "ou": "questions.py:1451",
    "texte": "Achter je: {0} is nog niet binnen geweest."
   },
   {
    "fr": "Derrière, {0} s'est arrêté autant de fois que toi.",
    "en": "Behind, {0} has pitted as many times as you.",
-   "ou": "questions.py:1447",
+   "ou": "questions.py:1453",
    "texte": "Achter je: {0} is even vaak binnen geweest als jij."
   },
   {
    "fr": "Derrière, {0} s'est arrêté une fois de plus que toi.",
    "en": "Behind, {0} has pitted once more than you.",
-   "ou": "questions.py:1449",
+   "ou": "questions.py:1455",
    "texte": "Achter je: {0} is één keer vaker binnen geweest dan jij."
   },
   {
    "fr": "Derrière, {0} s'est arrêté {1} fois de plus que toi.",
    "en": "Behind, {0} has pitted {1} more times than you.",
-   "ou": "questions.py:1451",
+   "ou": "questions.py:1457",
    "texte": "Achter je: {0} is {1} keer vaker binnen geweest dan jij."
   },
   {
    "fr": "Derrière, {0} s'est arrêté une fois de moins que toi.",
    "en": "Behind, {0} has pitted once less than you.",
-   "ou": "questions.py:1453",
+   "ou": "questions.py:1459",
    "texte": "Achter je: {0} is één keer minder binnen geweest dan jij."
   },
   {
    "fr": "Derrière, {0} s'est arrêté {1} fois de moins que toi.",
    "en": "Behind, {0} has pitted {1} fewer times than you.",
-   "ou": "questions.py:1455",
+   "ou": "questions.py:1461",
    "texte": "Achter je: {0} is {1} keer minder binnen geweest dan jij."
   },
   {
    "fr": "Je suis la stratégie des rivaux seulement en course.",
    "en": "I only follow the rivals' strategy in the race.",
-   "ou": "questions.py:1465",
+   "ou": "questions.py:1471",
    "texte": "De strategie van de tegenstanders volg ik alleen in de race."
   },
   {
    "fr": "Dans ce jeu, je ne vois pas les arrêts des autres voitures.",
    "en": "In this game I can't see the other cars' pit stops.",
-   "ou": "questions.py:1467",
+   "ou": "questions.py:1473",
    "texte": "In deze game zie ik de pitstops van de andere auto's niet."
   },
   {
    "fr": "Il est aux stands en ce moment.",
    "en": "He's in the pits right now.",
-   "ou": "questions.py:1507",
+   "ou": "questions.py:1513",
    "texte": "Hij staat nu in de pits."
   },
   {
    "fr": "Il ne devrait plus s'arrêter.",
    "en": "He shouldn't stop again.",
-   "ou": "questions.py:1514",
+   "ou": "questions.py:1520",
    "texte": "Hij hoeft waarschijnlijk niet meer binnen te komen."
   },
   {
    "fr": "Il devrait rentrer d'un moment à l'autre.",
    "en": "He should pit any moment now.",
-   "ou": "questions.py:1517",
+   "ou": "questions.py:1523",
    "texte": "Hij kan elk moment binnenkomen."
   },
   {
    "fr": "Il devrait rentrer au prochain tour.",
    "en": "He should pit next lap.",
-   "ou": "questions.py:1519",
+   "ou": "questions.py:1525",
    "texte": "Hij komt waarschijnlijk volgende ronde binnen."
   },
   {
    "fr": "Il devrait rentrer dans {0} tours.",
    "en": "He should pit in {0} laps.",
-   "ou": "questions.py:1521",
+   "ou": "questions.py:1527",
    "texte": "Hij komt waarschijnlijk over {0} ronden binnen."
-  },
-  {
-   "fr": "Rentre comme prévu : avec des pneus neufs, tu peux le passer à l'undercut.",
-   "en": "Pit as planned: on new tyres you can undercut him.",
-   "ou": "questions.py:1525",
-   "texte": "Kom binnen zoals gepland: met nieuwe banden kun je hem undercutten."
   },
   {
    "fr": "Parce qu'on met juste ce qu'il faut pour finir, avec une marge. Plus, ce serait du temps perdu au stand et des kilos en trop dans la voiture.",
@@ -6226,64 +6226,58 @@
    "texte": "Omdat we alleen tanken wat nodig is om te finishen, met marge. Meer is tijdverlies in de pits en extra kilo's in de auto."
   },
   {
+   "fr": "Rentre comme prévu : avec des pneus neufs, tu peux le passer à l'undercut.",
+   "en": "Pit as planned: on new tyres you can undercut him.",
+   "ou": "questions.py:1531",
+   "texte": "Kom binnen zoals gepland: met nieuwe banden kun je hem undercutten."
+  },
+  {
    "fr": "Il rentre avant toi : reste dehors et pousse pendant qu'il ressort avec des pneus froids.",
    "en": "He pits before you: stay out and push while he's on cold tyres.",
-   "ou": "questions.py:1530",
+   "ou": "questions.py:1536",
    "texte": "Hij komt voor jou binnen: blijf buiten en push terwijl hij op koude banden zit."
   },
   {
    "fr": "Attention à l'undercut : avance ton arrêt d'un tour pour le couvrir.",
    "en": "Watch the undercut: bring your stop forward a lap to cover it.",
-   "ou": "questions.py:1535",
+   "ou": "questions.py:1541",
    "texte": "Let op de undercut: haal je stop een ronde naar voren om hem te dekken."
   },
   {
    "fr": "Je n'ai pas encore assez d'infos sur les arrêts des autres.",
    "en": "I don't have enough on the others' stops yet.",
-   "ou": "questions.py:1540",
+   "ou": "questions.py:1546",
    "texte": "Ik heb nog niet genoeg info over de stops van de anderen."
   },
   {
    "fr": "Toi, tu vas au bout sans t'arrêter.",
    "en": "You go to the end without stopping.",
-   "ou": "questions.py:1542",
+   "ou": "questions.py:1548",
    "texte": "Jij rijdt door tot het einde zonder te stoppen."
   },
   {
    "fr": "Ton arrêt prévu tient.",
    "en": "Your planned stop holds.",
-   "ou": "questions.py:1544",
+   "ou": "questions.py:1550",
    "texte": "Je geplande stop blijft staan."
   },
   {
    "fr": "C'est gardé.",
    "en": "Saved.",
-   "ou": "questions.py:1582",
+   "ou": "questions.py:1588",
    "texte": "Bewaard."
   },
   {
    "fr": "C'est noté dans le journal. Pour garder la vidéo, active les clips OBS dans les réglages.",
    "en": "Noted in the log. To keep the video, turn on OBS clips in the settings.",
-   "ou": "questions.py:1583",
+   "ou": "questions.py:1589",
    "texte": "Genoteerd in het logboek. Om de video te bewaren, zet je de OBS-clips aan in de instellingen."
   },
   {
    "fr": "Je calcule où tu ressors seulement en course.",
    "en": "I only work out where you'd rejoin in the race.",
-   "ou": "questions.py:1602",
+   "ou": "questions.py:1608",
    "texte": "Waar je na de stop uitkomt, reken ik alleen in de race uit."
-  },
-  {
-   "fr": "Tu es déjà aux stands.",
-   "en": "You're already in the pits.",
-   "ou": "questions.py:1604",
-   "texte": "Je staat al in de pits."
-  },
-  {
-   "fr": "Dans ce jeu, je ne vois pas assez bien les autres voitures pour savoir où tu ressors.",
-   "en": "In this game I can't see the other cars well enough to tell where you'd rejoin.",
-   "ou": "questions.py:1607",
-   "texte": "In deze game zie ik de andere auto's niet goed genoeg om te zeggen waar je uitkomt."
   },
   {
    "fr": "Parce que tu as déjà de quoi finir : pas besoin de rentrer.",
@@ -6292,1282 +6286,1312 @@
    "texte": "Omdat je al genoeg hebt om te finishen: je hoeft niet binnen te komen."
   },
   {
+   "fr": "Tu es déjà aux stands.",
+   "en": "You're already in the pits.",
+   "ou": "questions.py:1610",
+   "texte": "Je staat al in de pits."
+  },
+  {
+   "fr": "Dans ce jeu, je ne vois pas assez bien les autres voitures pour savoir où tu ressors.",
+   "en": "In this game I can't see the other cars well enough to tell where you'd rejoin.",
+   "ou": "questions.py:1613",
+   "texte": "In deze game zie ik de andere auto's niet goed genoeg om te zeggen waar je uitkomt."
+  },
+  {
    "fr": "Je ne sais pas encore combien de temps on perd au stand ici. Je le saurai au premier arrêt, le tien ou celui d'un autre.",
    "en": "I don't know yet how much time a stop costs here. I'll know after the first stop, yours or someone else's.",
-   "ou": "questions.py:1618",
+   "ou": "questions.py:1624",
    "texte": "Ik weet nog niet hoeveel tijd een stop hier kost. Dat weet ik na de eerste stop, die van jou of van een ander."
   },
   {
    "fr": "Donne-moi un tour complet, je n'ai pas encore ton rythme.",
    "en": "Give me a full lap, I don't have your pace yet.",
-   "ou": "questions.py:1624",
+   "ou": "questions.py:1630",
    "texte": "Geef me een volle ronde, ik ken je tempo nog niet."
   },
   {
    "fr": "Si tu rentres maintenant, l'arrêt te coûte environ {0} secondes.",
    "en": "If you pit now, the stop costs you about {0} seconds.",
-   "ou": "questions.py:1631",
+   "ou": "questions.py:1637",
    "texte": "Als je nu binnenkomt, kost de stop je ongeveer {0} seconden."
   },
   {
    "fr": "Tu ressors P{0}.",
    "en": "You rejoin P{0}.",
-   "ou": "questions.py:1637",
+   "ou": "questions.py:1643",
    "texte": "Je komt eruit als P{0}."
   },
   {
    "fr": "Devant toi à la sortie : {0}, à {1}.",
    "en": "Ahead when you rejoin: {0}, {1} up the road.",
-   "ou": "questions.py:1643",
+   "ou": "questions.py:1649",
    "texte": "Voor je bij het uitkomen: {0}, op {1}."
   },
   {
    "fr": "Derrière toi : {0}, à {1}.",
    "en": "Behind you: {0}, {1} back.",
-   "ou": "questions.py:1651",
+   "ou": "questions.py:1657",
    "texte": "Achter je: {0}, op {1}."
   },
   {
    "fr": "Tu ressors en air libre.",
    "en": "You rejoin in clean air.",
-   "ou": "questions.py:1655",
+   "ou": "questions.py:1661",
    "texte": "Je komt uit in vrije lucht."
   },
   {
    "fr": "Tu ressors dans le trafic, avec une voiture à moins de 2 secondes.",
    "en": "You rejoin in traffic, with one car within 2 seconds.",
-   "ou": "questions.py:1658",
+   "ou": "questions.py:1664",
    "texte": "Je komt uit in het verkeer, met één auto binnen 2 seconden."
-  },
-  {
-   "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
-   "en": "No virtual energy on this car, fuel is what counts.",
-   "ou": "questions.py:166",
-   "texte": "Geen virtuele energie op deze auto, brandstof is wat telt."
   },
   {
    "fr": "Tu ressors dans le trafic, avec {0} voitures à moins de 2 secondes.",
    "en": "You rejoin in traffic, with {0} cars within 2 seconds.",
-   "ou": "questions.py:1662",
+   "ou": "questions.py:1668",
    "texte": "Je komt uit in het verkeer, met {0} auto's binnen 2 seconden."
   },
   {
    "fr": "Neutralisation en cours, safety car ou full course yellow. Pas de dépassement, respecte la vitesse.",
    "en": "Neutralisation, safety car or full course yellow. No overtaking, watch your speed.",
-   "ou": "questions.py:1675",
+   "ou": "questions.py:1681",
    "texte": "Neutralisatie, safety car of full course yellow. Niet inhalen, let op je snelheid."
   },
   {
    "fr": "La course est arrêtée, drapeau rouge.",
    "en": "The race is stopped, red flag.",
-   "ou": "questions.py:1680",
+   "ou": "questions.py:1686",
    "texte": "De race is stilgelegd, rode vlag."
   },
   {
    "fr": "Drapeau à damier, c'est le dernier tour pour toi.",
    "en": "Chequered flag is out, last lap for you.",
-   "ou": "questions.py:1682",
+   "ou": "questions.py:1688",
    "texte": "De geblokte vlag is uit, laatste ronde voor jou."
   },
   {
    "fr": "Drapeau jaune sur la piste, prudence et pas de dépassement dans la zone.",
    "en": "Yellow flag on track, careful and no overtaking in the zone.",
-   "ou": "questions.py:1684",
+   "ou": "questions.py:1690",
    "texte": "Gele vlag op de baan, voorzichtig en niet inhalen in die zone."
   },
   {
    "fr": "Piste libre, drapeau vert.",
    "en": "Track is clear, green flag.",
-   "ou": "questions.py:1688",
+   "ou": "questions.py:1694",
    "texte": "Baan vrij, groene vlag."
   },
   {
-   "fr": "Énergie à {0} %.",
-   "en": "Energy at {0} %.",
-   "ou": "questions.py:169",
-   "texte": "Energie op {0} %."
+   "fr": "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.",
+   "en": "No virtual energy on this car, fuel is what counts.",
+   "ou": "questions.py:170",
+   "texte": "Geen virtuele energie op deze auto, brandstof is wat telt."
   },
   {
    "fr": "{0} voitures dans ta catégorie, {1} en tout.",
    "en": "{0} cars in your class, {1} overall.",
-   "ou": "questions.py:1694",
+   "ou": "questions.py:1700",
    "texte": "{0} auto's in je klasse, {1} in totaal."
   },
   {
    "fr": "{0} voitures en piste.",
    "en": "{0} cars on track.",
-   "ou": "questions.py:1696",
+   "ou": "questions.py:1702",
    "texte": "{0} auto's op de baan."
   },
   {
    "fr": "Je ne vois pas encore les autres voitures.",
    "en": "I can't see the other cars yet.",
-   "ou": "questions.py:1697",
+   "ou": "questions.py:1703",
    "texte": "Ik zie de andere auto's nog niet."
   },
   {
    "fr": "Il me faut un tour chrono de toi et des autres pour comparer.",
    "en": "I need lap times from you and the others to compare.",
-   "ou": "questions.py:1704",
+   "ou": "questions.py:1710",
    "texte": "Ik heb rondetijden van jou en de anderen nodig om te vergelijken."
   },
   {
    "fr": "Tu as le meilleur tour de ta catégorie, {0}. Le plus proche est à {1} seconde.",
    "en": "You have the fastest lap in your class, {0}. Next best is {1} s slower.",
-   "ou": "questions.py:1709",
+   "ou": "questions.py:1715",
    "texte": "Je hebt de snelste ronde van je klasse, {0}. De volgende is {1} s langzamer."
-  },
-  {
-   "fr": " {0} % par tour, soit {1} tours.",
-   "en": " {0} % a lap, so {1} laps.",
-   "ou": "questions.py:171",
-   "texte": " {0} % per ronde, dus {1} ronden."
   },
   {
    "fr": "Ton meilleur tour est le {0}e sur {1} de ta catégorie. Le plus rapide, c'est {2} en {3}, {4} seconde devant toi.",
    "en": "Your best lap ranks {0} of {1} in class. Fastest is {2} with {3}, {4} s quicker.",
-   "ou": "questions.py:1713",
+   "ou": "questions.py:1719",
    "texte": "Je beste ronde staat {0} van {1} in je klasse. De snelste is {2} met {3}, {4} s sneller."
+  },
+  {
+   "fr": "Énergie à {0} %.",
+   "en": "Energy at {0} %.",
+   "ou": "questions.py:173",
+   "texte": "Energie op {0} %."
   },
   {
    "fr": "Le planning de relais n'est pas disponible.",
    "en": "The stint planner isn't available.",
-   "ou": "questions.py:1727",
+   "ou": "questions.py:1733",
    "texte": "De stintplanning is niet beschikbaar."
   },
   {
    "fr": "Pas encore de Vmax, finis un tour d'abord.",
    "en": "No top speed yet, finish a lap first.",
-   "ou": "questions.py:1736",
+   "ou": "questions.py:1742",
    "texte": "Nog geen topsnelheid, rijd eerst een ronde af."
   },
   {
    "fr": "Vmax {0} sur ce tour. Pas encore de référence, donne-moi deux ou trois tours propres.",
    "en": "Top speed {0} this lap. No reference yet, give me two or three clean laps.",
-   "ou": "questions.py:1739",
+   "ou": "questions.py:1745",
    "texte": "Topsnelheid {0} deze ronde. Nog geen referentie, geef me twee of drie schone rondes."
+  },
+  {
+   "fr": " {0} % par tour, soit {1} tours.",
+   "en": " {0} % a lap, so {1} laps.",
+   "ou": "questions.py:175",
+   "texte": " {0} % per ronde, dus {1} ronden."
   },
   {
    "fr": "Vmax {0}, {1} de mieux qu'au départ, tu as pris l'aspiration.",
    "en": "Top speed {0}, {1} up on the start, you had a tow.",
-   "ou": "questions.py:1745",
+   "ou": "questions.py:1751",
    "texte": "Topsnelheid {0}, {1} meer dan aan het begin, je zat in de slipstream."
   },
   {
    "fr": "Vmax {0} sur ce tour, comme au départ.",
    "en": "Top speed {0} this lap, same as at the start.",
-   "ou": "questions.py:1747",
+   "ou": "questions.py:1753",
    "texte": "Topsnelheid {0} deze ronde, zoals aan het begin."
   },
   {
    "fr": "Vmax {0}, {1} de moins qu'au départ. Tu as peut-être de l'aéro abîmée.",
    "en": "Top speed {0}, {1} down on the start. You may have aero damage.",
-   "ou": "questions.py:1749",
+   "ou": "questions.py:1755",
    "texte": "Topsnelheid {0}, {1} minder dan aan het begin. Misschien is de aero beschadigd."
   },
   {
    "fr": "Vmax {0}, {1} de moins qu'au départ. Demande-moi le temps de réparation si tu hésites à rentrer.",
    "en": "Top speed {0}, {1} down on the start. Ask me the repair time if you're thinking of pitting.",
-   "ou": "questions.py:1753",
+   "ou": "questions.py:1759",
    "texte": "Topsnelheid {0}, {1} minder dan aan het begin. Vraag me de reparatietijd als je twijfelt om binnen te komen."
   },
   {
    "fr": "\\bsilence\\b|tais toi|taise|te taire|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
    "en": "quiet",
-   "ou": "questions.py:1811",
+   "ou": "questions.py:1817",
    "texte": "\\bsilence\\b|tais toi|taise|chut\\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent"
   },
   {
    "fr": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio",
    "en": "talk",
-   "ou": "questions.py:1815",
+   "ou": "questions.py:1821",
    "texte": "reparle|repale|reparler|^\\s*repare?s? les?\\s*$|parle a nouveau|tu peux parler|fin du silence|toutes les infos|remets? (la radio|les annonces)|talk again|you can talk|all info|unmute|resume radio"
   },
   {
    "fr": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say",
    "en": "repeat",
-   "ou": "questions.py:1820",
+   "ou": "questions.py:1826",
    "texte": "repete|repeter|redis|redire|j ai pas (compris|entendu)|pardon\\b|t as dit quoi|qu est ce que tu as dit|repeat|say again|come again|what did you say"
   },
   {
    "fr": "Bien reçu, je ne te dis plus que l'urgent. Dis « reparle » pour tout réentendre.",
    "en": "Copy, urgent calls only from now on. Say \"talk again\" to hear everything.",
-   "ou": "questions.py:1835",
+   "ou": "questions.py:1841",
    "texte": "Begrepen, vanaf nu alleen dringende meldingen. Zeg „praat weer\" om alles te horen."
   },
   {
    "fr": "C'est noté, je te redonne toutes les infos.",
    "en": "Copy, back to full info.",
-   "ou": "questions.py:1841",
+   "ou": "questions.py:1847",
    "texte": "Begrepen, weer alle info."
   },
   {
    "fr": "Je répète : {0}",
    "en": "I repeat: {0}",
-   "ou": "questions.py:1849",
+   "ou": "questions.py:1855",
    "texte": "Ik herhaal: {0}"
   },
   {
    "fr": "Je n'ai encore rien dit.",
    "en": "I haven't said anything yet.",
-   "ou": "questions.py:1849",
+   "ou": "questions.py:1855",
    "texte": "Ik heb nog niets gezegd."
   },
   {
    "fr": "Oui, je t'entends, cinq sur cinq.",
    "en": "Yes, I hear you loud and clear.",
-   "ou": "questions.py:1859",
+   "ou": "questions.py:1865",
    "texte": "Ja, ik hoor je luid en duidelijk."
-  },
-  {
-   "fr": "Il reste {0} tours.",
-   "en": "{0} laps to go.",
-   "ou": "questions.py:186",
-   "texte": "Nog {0} ronden te gaan."
   },
   {
    "fr": "Cinq sur cinq, je te reçois parfaitement.",
    "en": "Five by five, reading you perfectly.",
-   "ou": "questions.py:1860",
+   "ou": "questions.py:1866",
    "texte": "Vijf uit vijf, ik ontvang je perfect."
   },
   {
    "fr": "Reçu fort et clair.",
    "en": "Loud and clear.",
-   "ou": "questions.py:1861",
+   "ou": "questions.py:1867",
    "texte": "Luid en duidelijk."
-  },
-  {
-   "fr": "Encore {0} tours.",
-   "en": "{0} more laps.",
-   "ou": "questions.py:187",
-   "texte": "Nog {0} ronden."
   },
   {
    "fr": "Je suis là, je t'écoute.",
    "en": "I'm here, go ahead.",
-   "ou": "questions.py:1870",
+   "ou": "questions.py:1876",
    "texte": "Ik ben er, zeg het maar."
   },
   {
    "fr": "Toujours là, vas-y.",
    "en": "Still here, go ahead.",
-   "ou": "questions.py:1871",
+   "ou": "questions.py:1877",
    "texte": "Nog steeds hier, zeg het maar."
   },
   {
    "fr": "Présent, je t'écoute.",
    "en": "Here, listening.",
-   "ou": "questions.py:1872",
+   "ou": "questions.py:1878",
    "texte": "Hier, ik luister."
-  },
-  {
-   "fr": "Plus que {0} tours avant l'arrivée.",
-   "en": "Just {0} laps to the finish.",
-   "ou": "questions.py:188",
-   "texte": "Nog maar {0} ronden tot de finish."
   },
   {
    "fr": "Salut ! Ça fait plaisir de t'entendre, on roule quand tu veux.",
    "en": "Hi! Great to hear you, we roll whenever you're ready.",
-   "ou": "questions.py:1884",
+   "ou": "questions.py:1890",
    "texte": "Hoi! Fijn je te horen, we rijden wanneer je wilt."
   },
   {
    "fr": "Salut ! Tu m'as manqué. Enfin, presque.",
    "en": "Hi! I missed you. Well, almost.",
-   "ou": "questions.py:1886",
+   "ou": "questions.py:1892",
    "texte": "Hoi! Ik heb je gemist. Nou ja, bijna."
   },
   {
    "fr": "Salut ! Je suis là, {0} quand tu veux.",
    "en": "Hi! I'm here, ready when you are.",
-   "ou": "questions.py:1887",
+   "ou": "questions.py:1893",
    "texte": "Hoi! Ik ben er, klaar wanneer jij dat bent."
+  },
+  {
+   "fr": "Il reste {0} tours.",
+   "en": "{0} laps to go.",
+   "ou": "questions.py:190",
+   "texte": "Nog {0} ronden te gaan."
   },
   {
    "fr": "Avec plaisir.",
    "en": "You're welcome.",
-   "ou": "questions.py:1894",
+   "ou": "questions.py:1900",
    "texte": "Graag gedaan."
   },
   {
    "fr": "De rien, c'est mon boulot.",
    "en": "No problem, that's my job.",
-   "ou": "questions.py:1895",
+   "ou": "questions.py:1901",
    "texte": "Geen probleem, dat is mijn werk."
   },
   {
    "fr": "Pas de quoi, on fait équipe.",
    "en": "Anytime, we're a team.",
-   "ou": "questions.py:1896",
+   "ou": "questions.py:1902",
    "texte": "Altijd, we zijn een team."
   },
   {
    "fr": "Avec grand plaisir !",
    "en": "My pleasure!",
-   "ou": "questions.py:1899",
+   "ou": "questions.py:1905",
    "texte": "Met veel plezier!"
   },
   {
    "fr": "Merci à toi, c'est toi qui pilotes.",
    "en": "Thank you, you're the one driving.",
-   "ou": "questions.py:1900",
+   "ou": "questions.py:1906",
    "texte": "Jij bedankt, jij zit aan het stuur."
   },
   {
    "fr": "De rien, je mets ça sur ta note.",
    "en": "No problem, I'll put it on your tab.",
-   "ou": "questions.py:1903",
+   "ou": "questions.py:1909",
    "texte": "Graag gedaan, ik zet het op je rekening."
+  },
+  {
+   "fr": "Encore {0} tours.",
+   "en": "{0} more laps.",
+   "ou": "questions.py:191",
+   "texte": "Nog {0} ronden."
   },
   {
    "fr": "Pas de quoi, on me paie en chronos.",
    "en": "Don't mention it, I'm paid in lap times.",
-   "ou": "questions.py:1904",
+   "ou": "questions.py:1910",
    "texte": "Geen dank, ik word betaald in rondetijden."
   },
   {
    "fr": "C'est noté.",
    "en": "Noted.",
-   "ou": "questions.py:1912",
+   "ou": "questions.py:1918",
    "texte": "Genoteerd."
   },
   {
    "fr": "Bien reçu, merci !",
    "en": "Copy that, thanks!",
-   "ou": "questions.py:1913",
+   "ou": "questions.py:1919",
    "texte": "Begrepen, bedankt!"
   },
   {
    "fr": "C'est noté, merci.",
    "en": "Noted, thanks.",
-   "ou": "questions.py:1913",
+   "ou": "questions.py:1919",
    "texte": "Genoteerd, bedankt."
+  },
+  {
+   "fr": "Plus que {0} tours avant l'arrivée.",
+   "en": "Just {0} laps to the finish.",
+   "ou": "questions.py:192",
+   "texte": "Nog maar {0} ronden tot de finish."
   },
   {
    "fr": "C'est noté, en gros et en rouge.",
    "en": "Noted, in big red letters.",
-   "ou": "questions.py:1914",
+   "ou": "questions.py:1920",
    "texte": "Genoteerd, groot en in het rood."
   },
   {
    "fr": "Je suis {0}, ton {1} de course.",
    "en": "I'm {0}, your race engineer.",
-   "ou": "questions.py:1922",
+   "ou": "questions.py:1928",
    "texte": "Ik ben {0}, je race-engineer."
   },
   {
    "fr": "Ça va très bien, merci ! Et de ton côté, on est bons pour la course ?",
    "en": "All good, thanks! And you, all set for the race?",
-   "ou": "questions.py:1950",
+   "ou": "questions.py:1956",
    "texte": "Heel goed, bedankt! En jij, alles klaar voor de race?"
   },
   {
    "fr": "Ça va, à part que tu ne me laisses jamais le volant.",
    "en": "Fine, except you never let me drive.",
-   "ou": "questions.py:1952",
+   "ou": "questions.py:1958",
    "texte": "Goed, alleen laat je mij nooit sturen."
   },
   {
    "fr": "Ça va très bien, merci ! {0} pour la course.",
    "en": "All good, thanks! Ready for the race.",
-   "ou": "questions.py:1953",
+   "ou": "questions.py:1959",
    "texte": "Alles goed, bedankt! Klaar voor de race."
-  },
-  {
-   "fr": "C'est le dernier tour, donne tout !",
-   "en": "This is the last lap, give it everything!",
-   "ou": "questions.py:196",
-   "texte": "Dit is de laatste ronde, geef alles!"
   },
   {
    "fr": "Une journée d'IA bien remplie : j'ai compté des tours et surveillé ta conso. Le meilleur moment, c'est maintenant.",
    "en": "A busy AI day: counting laps and watching your fuel. Best part is right now.",
-   "ou": "questions.py:1969",
+   "ou": "questions.py:1975",
    "texte": "Een drukke AI-dag: rondes geteld en je verbruik in de gaten gehouden. Het beste moment is nu."
   },
   {
    "fr": "Très bonne, merci ! Je n'ai pas de week-end, mais j'ai des courses. Et toi, prêt à attaquer ?",
    "en": "Great, thanks! No weekends for me, but plenty of races. You ready to push?",
-   "ou": "questions.py:1973",
+   "ou": "questions.py:1979",
    "texte": "Heel goed, dank je! Ik heb geen weekend, maar wel races. En jij, klaar om te pushen?"
   },
   {
    "fr": "Tranquille, j'ai fait le plein de données. On se concentre sur la tienne de journée !",
    "en": "Easy, I've filled up on data. Let's focus on your day!",
-   "ou": "questions.py:1977",
+   "ou": "questions.py:1983",
    "texte": "Rustig, ik heb vol getankt met data. Laten we ons op jouw dag richten!"
   },
   {
    "fr": "Les blagues, c'est après le drapeau à damier. Reste concentré !",
    "en": "Jokes are for after the chequered flag. Stay focused!",
-   "ou": "questions.py:1986",
+   "ou": "questions.py:1992",
    "texte": "Grapjes zijn voor na de geblokte vlag. Blijf gefocust!"
+  },
+  {
+   "fr": "C'est le dernier tour, donne tout !",
+   "en": "This is the last lap, give it everything!",
+   "ou": "questions.py:200",
+   "texte": "Dit is de laatste ronde, geef alles!"
   },
   {
    "fr": "Moins d'une minute, encore environ {0} tours.",
    "en": "Under a minute, about {0} laps to go.",
-   "ou": "questions.py:199",
+   "ou": "questions.py:203",
    "texte": "Minder dan een minuut, nog ongeveer {0} ronden."
   },
   {
    "fr": "Moins d'une minute.",
    "en": "Under a minute to go.",
-   "ou": "questions.py:201",
-   "texte": "Minder dan een minuut te gaan."
-  },
-  {
-   "fr": "Il reste {0} minute{1}",
-   "en": "{0} minute{1} to go",
    "ou": "questions.py:205",
-   "texte": "Nog {0} {1?minuten:minuut}"
-  },
-  {
-   "fr": ", environ {0} tours.",
-   "en": ", about {0} laps.",
-   "ou": "questions.py:206",
-   "texte": ", ongeveer {0} ronden."
+   "texte": "Minder dan een minuut te gaan."
   },
   {
    "fr": "Je ne peux pas changer les réparations pour l'instant.",
    "en": "I can't change the repairs right now.",
-   "ou": "questions.py:2066",
+   "ou": "questions.py:2072",
    "texte": "Ik kan de reparaties nu niet aanpassen."
   },
   {
    "fr": "C'est noté, on ne répare pas au prochain arrêt.",
    "en": "Copy, no repairs at the next stop.",
-   "ou": "questions.py:2070",
+   "ou": "questions.py:2076",
    "texte": "Begrepen, geen reparatie bij de volgende stop."
   },
   {
    "fr": "C'est noté, on répare seulement la carrosserie au prochain arrêt.",
    "en": "Copy, bodywork only at the next stop.",
-   "ou": "questions.py:2072",
+   "ou": "questions.py:2078",
    "texte": "Begrepen, alleen de carrosserie bij de volgende stop."
   },
   {
    "fr": "C'est noté, on répare tout au prochain arrêt.",
    "en": "Copy, full repairs at the next stop.",
-   "ou": "questions.py:2074",
+   "ou": "questions.py:2080",
    "texte": "Begrepen, alles repareren bij de volgende stop."
   },
   {
    "fr": " Je corrige le menu des stands.",
    "en": " Updating the pit menu.",
-   "ou": "questions.py:2076",
+   "ou": "questions.py:2082",
    "texte": " Ik pas het pitmenu aan."
   },
   {
-   "fr": "Tu as bouclé {0} tours.",
-   "en": "You've done {0} laps.",
+   "fr": "Il reste {0} minute{1}",
+   "en": "{0} minute{1} to go",
    "ou": "questions.py:209",
-   "texte": "Je hebt {0} ronden gereden."
+   "texte": "Nog {0} {1?minuten:minuut}"
+  },
+  {
+   "fr": ", environ {0} tours.",
+   "en": ", about {0} laps.",
+   "ou": "questions.py:210",
+   "texte": ", ongeveer {0} ronden."
   },
   {
    "fr": "Je ne peux pas changer le menu des stands pour l'instant.",
    "en": "I can't change the pit menu right now.",
-   "ou": "questions.py:2112",
+   "ou": "questions.py:2118",
    "texte": "Ik kan het pitmenu nu niet aanpassen."
   },
   {
    "fr": "C'est annulé pour les pneus, je reviens à mon plan.",
    "en": "Tyre change cancelled, back to my plan.",
-   "ou": "questions.py:2114",
+   "ou": "questions.py:2120",
    "texte": "Bandenwissel geannuleerd, terug naar mijn plan."
   },
   {
    "fr": "C'est annulé pour l'essence, je reviens à mon plan.",
    "en": "Fuel order cancelled, back to my plan.",
-   "ou": "questions.py:2116",
+   "ou": "questions.py:2122",
    "texte": "Brandstoforder geannuleerd, terug naar mijn plan."
   },
   {
    "fr": "C'est annulé, je reviens à mon plan pour le prochain arrêt.",
    "en": "Cancelled, back to my plan for the next stop.",
-   "ou": "questions.py:2120",
+   "ou": "questions.py:2126",
    "texte": "Geannuleerd, terug naar mijn plan voor de volgende stop."
+  },
+  {
+   "fr": "Tu as bouclé {0} tours.",
+   "en": "You've done {0} laps.",
+   "ou": "questions.py:213",
+   "texte": "Je hebt {0} ronden gereden."
   },
   {
    "fr": "Je ne peux pas changer l'essence pour l'instant.",
    "en": "I can't change the fuel right now.",
-   "ou": "questions.py:2140",
+   "ou": "questions.py:2146",
    "texte": "Ik kan de brandstof nu niet aanpassen."
   },
   {
    "fr": "C'est noté, pas d'essence au prochain arrêt.",
    "en": "Copy, no fuel at the next stop.",
-   "ou": "questions.py:2142",
+   "ou": "questions.py:2148",
    "texte": "Begrepen, geen brandstof bij de volgende stop."
   },
   {
    "fr": "Le réglage d'aileron au stand, c'est seulement sur Le Mans Ultimate.",
    "en": "Pit wing adjustment is only on Le Mans Ultimate.",
-   "ou": "questions.py:2194",
+   "ou": "questions.py:2200",
    "texte": "De vleugel in de pits verstellen kan alleen in Le Mans Ultimate."
   },
   {
    "fr": "Je ne peux pas régler l'aileron pour l'instant.",
    "en": "I can't set the wing right now.",
-   "ou": "questions.py:2196",
+   "ou": "questions.py:2202",
    "texte": "Ik kan de vleugel nu niet instellen."
   },
   {
    "fr": "C'est noté, je choisis la stratégie moi-même.",
    "en": "Copy, I'll choose the strategy myself.",
-   "ou": "questions.py:2209",
+   "ou": "questions.py:2215",
    "texte": "Begrepen, ik kies de strategie zelf."
   },
   {
    "fr": "Je n'ai pas encore assez de tours pour la stratégie.",
    "en": "Not enough laps yet for the strategy.",
-   "ou": "questions.py:2215",
+   "ou": "questions.py:2221",
    "texte": "Ik heb nog niet genoeg ronden voor de strategie."
   },
   {
    "fr": "C'est déjà le plan : {0} arrêt{1}.",
    "en": "That's already the plan: {0} stop{1}.",
-   "ou": "questions.py:2217",
+   "ou": "questions.py:2223",
    "texte": "Dat is al het plan: {0} {1?stops:stop}."
   },
   {
    "fr": "{0} arrêt{1}, ce n'est pas possible : le plan est à {2}.",
    "en": "{0} stop{1} isn't possible: the plan is {2}.",
-   "ou": "questions.py:2220",
+   "ou": "questions.py:2226",
    "texte": "{0} {1?stops:stop} kan niet: het plan is {2}."
   },
   {
    "fr": "C'est noté, j'en tiens compte dès que j'ai la conso.",
    "en": "Copy, I'll use it as soon as I have the fuel usage.",
-   "ou": "questions.py:2232",
+   "ou": "questions.py:2238",
    "texte": "Begrepen, ik houd er rekening mee zodra ik het verbruik heb."
   },
   {
    "fr": "On vise déjà {0} arrêt{1} : économise {2} litre par tour.",
    "en": "We're already going for {0} stop{1}: save {2} litres a lap.",
-   "ou": "questions.py:2238",
+   "ou": "questions.py:2244",
    "texte": "We gaan al voor {0} {1?stops:stop}: bespaar {2} liter per ronde."
   },
   {
    "fr": "C'est noté, on vise {0} arrêt{1} : économise {2} litre par tour, je fais le plein à chaque arrêt.",
    "en": "Copy, we go for {0} stop{1}: save {2} litres a lap, I'll fill the tank at each stop.",
-   "ou": "questions.py:2245",
+   "ou": "questions.py:2251",
    "texte": "Begrepen, we gaan voor {0} {1?stops:stop}: bespaar {2} liter per ronde, ik tank bij elke stop vol."
   },
   {
    "fr": "Pas possible d'enlever un arrêt, il faudrait économiser beaucoup trop. On reste sur {0} arrêt{1}.",
    "en": "Can't drop a stop, it would take far too much saving. We stay on {0} stop{1}.",
-   "ou": "questions.py:2251",
+   "ou": "questions.py:2257",
    "texte": "Een stop minder kan niet, dan moet je veel te veel besparen. We blijven op {0} {1?stops:stop}."
   },
   {
    "fr": "C'est noté, pas d'économie, tu pousses : {0} arrêt{1}.",
    "en": "Copy, no fuel saving, push: {0} stop{1}.",
-   "ou": "questions.py:2257",
+   "ou": "questions.py:2263",
    "texte": "Begrepen, niet besparen, push maar: {0} {1?stops:stop}."
   },
   {
    "fr": "Je n'ai pas encore de plan d'essence pour le prochain arrêt. Dis-moi plutôt le total voulu, par exemple « 60 litres dans le réservoir ».",
    "en": "I don't have a fuel plan for the next stop yet. Tell me the total you want instead, like \"60 litres in the tank\".",
-   "ou": "questions.py:2299",
+   "ou": "questions.py:2305",
    "texte": "Ik heb nog geen brandstofplan voor de volgende stop. Zeg liever hoeveel je in totaal wilt, bijvoorbeeld „60 liter in de tank”."
+  },
+  {
+   "fr": "Pour {0} tours, il faut l'énergie à {1} %.",
+   "en": "For {0} laps, you need energy at {1} %.",
+   "ou": "questions.py:2345",
+   "texte": "Voor {0} ronden heb je de energie op {1} % nodig."
+  },
+  {
+   "fr": "Pour {0} tours, il faut {1} litres.",
+   "en": "For {0} laps, you need {1} litres.",
+   "ou": "questions.py:2348",
+   "texte": "Voor {0} ronden heb je {1} liter nodig."
   },
   {
    "fr": "Tu as déjà assez d'essence pour finir, pas besoin de t'arrêter.",
    "en": "You already have enough fuel to finish, no need to stop.",
-   "ou": "questions.py:231",
+   "ou": "questions.py:235",
    "texte": "Je hebt al genoeg brandstof om te finishen, stoppen is niet nodig."
   },
   {
-   "fr": "C'est noté, {0} litres dans le réservoir à la sortie du prochain arrêt.",
-   "en": "Copy, {0} litres in the tank leaving the next stop.",
-   "ou": "questions.py:2321",
-   "texte": "Begrepen, {0} liter in de tank na de volgende stop."
+   "fr": "Je n'ai pas encore ta consommation au tour : donne-moi un ou deux tours propres, ou dis-le en pourcentage ou en litres.",
+   "en": "I don't have your consumption per lap yet: give me one or two clean laps, or say it in percent or litres.",
+   "ou": "questions.py:2351",
+   "texte": "Ik ken je verbruik per ronde nog niet: rij een of twee schone ronden, of zeg het in procent of liters."
   },
   {
-   "fr": "Tu as déjà {0} % d'énergie, le stand n'en remet donc pas pour arriver à {1} %. Pour en ajouter, dis « rajoute {1} % d'énergie ».",
-   "en": "You already have {0} % energy, so the pit won't add any to reach {1} %. To add some, say \"add {1} % energy\".",
-   "ou": "questions.py:2346",
-   "texte": "Je hebt al {0} % energie, dus de pits voegen niets toe om {1} % te halen. Om bij te vullen, zeg „voeg {1} % energie toe”."
+   "fr": "Tu as déjà de quoi faire {0} tours en énergie, le stand n'en remet pas pour {1} tours.",
+   "en": "You already have energy for {0} laps, the pit won't add any for {1} laps.",
+   "ou": "questions.py:2362",
+   "texte": "Je hebt al energie voor {0} ronden, de pits voegen niets toe voor {1} ronden."
+  },
+  {
+   "fr": "C'est noté, {0}, au prochain arrêt.",
+   "en": "Copy, {0}, at the next stop.",
+   "ou": "questions.py:2368",
+   "texte": "Begrepen, {0}, bij de volgende stop."
+  },
+  {
+   "fr": "C'est noté, {0} litres dans le réservoir au prochain arrêt, de quoi faire {1} tours.",
+   "en": "Copy, {0} litres in the tank at the next stop, enough for {1} laps.",
+   "ou": "questions.py:2376",
+   "texte": "Begrepen, {0} liter in de tank bij de volgende stop, genoeg voor {1} ronden."
   },
   {
    "fr": " et tu finis sans autre arrêt.",
    "en": " and you finish with no other stop.",
-   "ou": "questions.py:235",
+   "ou": "questions.py:239",
    "texte": " en je finisht zonder andere stop."
+  },
+  {
+   "fr": "C'est noté, {0} litres dans le réservoir à la sortie du prochain arrêt.",
+   "en": "Copy, {0} litres in the tank leaving the next stop.",
+   "ou": "questions.py:2398",
+   "texte": "Begrepen, {0} liter in de tank na de volgende stop."
   },
   {
    "fr": " et il faudra encore {0} arrêt{1}.",
    "en": " and you'll need {0} more stop{1}.",
-   "ou": "questions.py:237",
+   "ou": "questions.py:241",
    "texte": " en je hebt nog {0} {1?stops:stop} nodig."
+  },
+  {
+   "fr": "Tu as déjà {0} % d'énergie, le stand n'en remet donc pas pour arriver à {1} %. Pour en ajouter, dis « rajoute {1} % d'énergie ».",
+   "en": "You already have {0} % energy, so the pit won't add any to reach {1} %. To add some, say \"add {1} % energy\".",
+   "ou": "questions.py:2426",
+   "texte": "Je hebt al {0} % energie, dus de pits voegen niets toe om {1} % te halen. Om bij te vullen, zeg „voeg {1} % energie toe”."
   },
   {
    "fr": "Le réservoir est déjà plein, je n'ajoute rien.",
    "en": "The tank is already full, I'm not adding any.",
-   "ou": "questions.py:2383",
+   "ou": "questions.py:2463",
    "texte": "De tank is al vol, ik voeg niets toe."
   },
   {
    "fr": "Il ne reste de la place que pour {0} litres : on fait le plein au prochain arrêt.",
    "en": "There's only room for {0} litres: full tank at the next stop.",
-   "ou": "questions.py:2384",
+   "ou": "questions.py:2464",
    "texte": "Er is maar plaats voor {0} liter: volle tank bij de volgende stop."
+  },
+  {
+   "fr": "Si tu rentres maintenant, on met {0} litres",
+   "en": "If you pit now, we put in {0} litres",
+   "ou": "questions.py:247",
+   "texte": "Als je nu binnenkomt, tanken we {0} liter"
   },
   {
    "fr": "C'est noté, on fait le plein au prochain arrêt.",
    "en": "Copy, full tank at the next stop.",
-   "ou": "questions.py:2392",
+   "ou": "questions.py:2472",
    "texte": "Genoteerd, voltanken bij de volgende stop."
-  },
-  {
-   "fr": "C'est noté, énergie à {0} % au prochain arrêt.",
-   "en": "Copy, energy to {0} % at the next stop.",
-   "ou": "questions.py:2394",
-   "texte": "Genoteerd, energie naar {0} % bij de volgende stop."
   },
   {
    "fr": "C'est noté, on remplit jusqu'à {0} litres au prochain arrêt.",
    "en": "Copy, we fill up to {0} litres at the next stop.",
-   "ou": "questions.py:2396",
+   "ou": "questions.py:2479",
    "texte": "Genoteerd, we tanken tot {0} liter bij de volgende stop."
+  },
+  {
+   "fr": " Je règle le menu à l'entrée des stands.",
+   "en": " I'll set the menu at the pit entry.",
+   "ou": "questions.py:249",
+   "texte": " Ik stel het menu in bij de pitingang."
   },
   {
    "fr": "Je ne peux pas changer les pneus pour l'instant.",
    "en": "I can't change the tyres right now.",
-   "ou": "questions.py:2419",
+   "ou": "questions.py:2502",
    "texte": "Ik kan de banden nu niet aanpassen."
   },
   {
    "fr": "C'est noté, pneus pluie au prochain arrêt.",
    "en": "Copy, wet tyres at the next stop.",
-   "ou": "questions.py:2422",
+   "ou": "questions.py:2505",
    "texte": "Genoteerd, regenbanden bij de volgende stop."
   },
   {
    "fr": "C'est noté, slicks au prochain arrêt.",
    "en": "Copy, slicks at the next stop.",
-   "ou": "questions.py:2424",
+   "ou": "questions.py:2507",
    "texte": "Genoteerd, slicks bij de volgende stop."
-  },
-  {
-   "fr": "Si tu rentres maintenant, on met {0} litres",
-   "en": "If you pit now, we put in {0} litres",
-   "ou": "questions.py:243",
-   "texte": "Als je nu binnenkomt, tanken we {0} liter"
   },
   {
    "fr": "les quatre pneus",
    "en": "all four tyres",
-   "ou": "questions.py:2439",
+   "ou": "questions.py:2522",
    "texte": "alle vier banden"
   },
   {
    "fr": "les deux pneus avant",
    "en": "the two fronts",
-   "ou": "questions.py:2440",
+   "ou": "questions.py:2523",
    "texte": "de twee voorbanden"
   },
   {
    "fr": "les deux pneus arrière",
    "en": "the two rears",
-   "ou": "questions.py:2441",
+   "ou": "questions.py:2524",
    "texte": "de twee achterbanden"
   },
   {
    "fr": "les deux pneus gauches",
    "en": "the two left tyres",
-   "ou": "questions.py:2442",
+   "ou": "questions.py:2525",
    "texte": "de twee linkerbanden"
   },
   {
    "fr": "les deux pneus droits",
    "en": "the two right tyres",
-   "ou": "questions.py:2443",
+   "ou": "questions.py:2526",
    "texte": "de twee rechterbanden"
   },
   {
    "fr": "le pneu {0}",
    "en": "the {0} tyre",
-   "ou": "questions.py:2448",
+   "ou": "questions.py:2531",
    "texte": "de band {0}"
-  },
-  {
-   "fr": " Je règle le menu à l'entrée des stands.",
-   "en": " I'll set the menu at the pit entry.",
-   "ou": "questions.py:245",
-   "texte": " Ik stel het menu in bij de pitingang."
   },
   {
    "fr": "les pneus ",
    "en": "the ",
-   "ou": "questions.py:2450",
+   "ou": "questions.py:2533",
    "texte": "de banden"
+  },
+  {
+   "fr": "On n'est pas en course, pas de stratégie d'arrêt pour l'instant.",
+   "en": "We're not racing, no pit strategy for now.",
+   "ou": "questions.py:258",
+   "texte": "We zijn niet aan het racen, nog geen pitstrategie."
   },
   {
    "fr": "C'est noté, on garde les pneus au prochain arrêt.",
    "en": "Copy, we keep the tyres at the next stop.",
-   "ou": "questions.py:2516",
+   "ou": "questions.py:2599",
    "texte": "Begrepen, de banden blijven erop bij de volgende stop."
   },
   {
    "fr": "C'est noté, on change {0} au prochain arrêt.",
    "en": "Copy, we change {0} at the next stop.",
-   "ou": "questions.py:2519",
+   "ou": "questions.py:2602",
    "texte": "Begrepen, we wisselen {0} bij de volgende stop."
-  },
-  {
-   "fr": "On n'est pas en course, pas de stratégie d'arrêt pour l'instant.",
-   "en": "We're not racing, no pit strategy for now.",
-   "ou": "questions.py:254",
-   "texte": "We zijn niet aan het racen, nog geen pitstrategie."
   },
   {
    "fr": "un",
    "en": "premier",
-   "ou": "questions.py:2551",
+   "ou": "questions.py:2634",
    "texte": "un"
+  },
+  {
+   "fr": "Pas besoin de rentrer, tu as de quoi finir.",
+   "en": "No need to pit, you can make the finish.",
+   "ou": "questions.py:265",
+   "texte": "Geen stop nodig, je haalt de finish."
+  },
+  {
+   "fr": "Aucun arrêt prévu, on va au bout comme ça.",
+   "en": "No stop planned, we go to the end like this.",
+   "ou": "questions.py:266",
+   "texte": "Geen stop gepland, we gaan zo door tot het einde."
   },
   {
    "fr": "P{0} est {1} devant toi.",
    "en": "P{0} is {1} ahead of you.",
-   "ou": "questions.py:2578",
+   "ou": "questions.py:2661",
    "texte": "P{0} ligt {1} voor je."
   },
   {
    "fr": "P{0} est {1} derrière toi.",
    "en": "P{0} is {1} behind you.",
-   "ou": "questions.py:2580",
+   "ou": "questions.py:2663",
    "texte": "P{0} ligt {1} achter je."
   },
   {
    "fr": "Dans ce jeu, je ne vois que la voiture juste devant et juste derrière toi, pas P{0}.",
    "en": "In this game I can only see the car just ahead and just behind you, not P{0}.",
-   "ou": "questions.py:2581",
+   "ou": "questions.py:2664",
    "texte": "In deze game zie ik alleen de auto direct voor en achter je, niet P{0}."
   },
   {
    "fr": "P{0}, c'est toi !",
    "en": "P{0}, that's you!",
-   "ou": "questions.py:2586",
+   "ou": "questions.py:2669",
    "texte": "P{0}, dat ben jij!"
+  },
+  {
+   "fr": "On ne s'arrête plus, tu as tout ce qu'il faut.",
+   "en": "No more stops, you've got everything you need.",
+   "ou": "questions.py:267",
+   "texte": "Geen stops meer, je hebt alles wat je nodig hebt."
   },
   {
    "fr": "Je ne vois pas de P{0} dans ta catégorie.",
    "en": "I can't see a P{0} in your class.",
-   "ou": "questions.py:2590",
+   "ou": "questions.py:2673",
    "texte": "Ik zie geen P{0} in je klasse."
   },
   {
    "fr": "{0} est aux stands.",
    "en": "{0} is in the pits.",
-   "ou": "questions.py:2596",
+   "ou": "questions.py:2679",
    "texte": "{0} staat in de pits."
   },
   {
    "fr": "{0} est {1} {2} toi.",
    "en": "{0} is {1} {2} you.",
-   "ou": "questions.py:2608",
+   "ou": "questions.py:2691",
    "texte": "{0} zit {1} {2}."
-  },
-  {
-   "fr": "Pas besoin de rentrer, tu as de quoi finir.",
-   "en": "No need to pit, you can make the finish.",
-   "ou": "questions.py:261",
-   "texte": "Geen stop nodig, je haalt de finish."
   },
   {
    "fr": "Je n'ai pas encore l'écart avec {0}, il me faut un tour complet.",
    "en": "I don't have the gap to {0} yet, I need a full lap.",
-   "ou": "questions.py:2615",
+   "ou": "questions.py:2698",
    "texte": "Ik heb het gat met {0} nog niet, ik heb een volle ronde nodig."
-  },
-  {
-   "fr": "Aucun arrêt prévu, on va au bout comme ça.",
-   "en": "No stop planned, we go to the end like this.",
-   "ou": "questions.py:262",
-   "texte": "Geen stop gepland, we gaan zo door tot het einde."
   },
   {
    "fr": "{0} n'est pas dans le même tour que toi.",
    "en": "{0} isn't on the same lap as you.",
-   "ou": "questions.py:2621",
+   "ou": "questions.py:2704",
    "texte": "{0} zit niet in dezelfde ronde als jij."
   },
   {
    "fr": "Vous tournez dans le même rythme.",
    "en": "You're lapping at the same pace.",
-   "ou": "questions.py:2628",
+   "ou": "questions.py:2711",
    "texte": "Jullie rijden hetzelfde tempo."
-  },
-  {
-   "fr": "On ne s'arrête plus, tu as tout ce qu'il faut.",
-   "en": "No more stops, you've got everything you need.",
-   "ou": "questions.py:263",
-   "texte": "Geen stops meer, je hebt alles wat je nodig hebt."
   },
   {
    "fr": "Il tourne {0} {1} plus vite que toi au dernier tour.",
    "en": "He was {0} s quicker than you last lap.",
-   "ou": "questions.py:2633",
+   "ou": "questions.py:2716",
    "texte": "Hij was vorige ronde {0} s sneller dan jij."
   },
   {
    "fr": "Il tourne {0} {1} moins vite que toi au dernier tour.",
    "en": "He was {0} s slower than you last lap.",
-   "ou": "questions.py:2640",
+   "ou": "questions.py:2723",
    "texte": "Hij was vorige ronde {0} s langzamer dan jij."
+  },
+  {
+   "fr": "Box ce tour.",
+   "en": "Box this lap.",
+   "ou": "questions.py:273",
+   "texte": "Box deze ronde."
   },
   {
    "fr": "Il te prend le plus de temps dans le secteur {0}, {1} seconde.",
    "en": "He's quickest against you in sector {0}, {1} s.",
-   "ou": "questions.py:2652",
+   "ou": "questions.py:2735",
    "texte": "Hij pakt de meeste tijd op je in sector {0}, {1} s."
   },
   {
    "fr": "Tu es plus rapide que lui dans les trois secteurs.",
    "en": "You're quicker than him in all three sectors.",
-   "ou": "questions.py:2658",
+   "ou": "questions.py:2741",
    "texte": "Je bent sneller dan hij in alle drie de sectoren."
   },
   {
    "fr": "\\b(leileron|l eileron|leyleron|l ailleron|lailleron|laileron)\\b",
    "en": "l aileron",
-   "ou": "questions.py:2665",
+   "ou": "questions.py:2748",
    "texte": "\\b(leileron|l eileron|leyleron|l ailleron|lailleron|laileron)\\b"
   },
   {
    "fr": "\\bje perds du (arriere|avant)\\b",
    "en": "je perds l \\1",
-   "ou": "questions.py:2666",
+   "ou": "questions.py:2749",
    "texte": "\\bje perds du (arriere|avant)\\b"
   },
   {
    "fr": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b",
    "en": "comment sont mes pneus",
-   "ou": "questions.py:2667",
+   "ou": "questions.py:2750",
    "texte": "\\bcommencons mes pneus\\b|\\bcomment son mes pneus\\b|\\bcomment sont les pneus\\b"
   },
   {
    "fr": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b",
    "en": "etat des pneus",
-   "ou": "questions.py:2668",
+   "ou": "questions.py:2751",
    "texte": "\\b(et )?t as des pneus\\b|\\betat de pneus?\\b|\\bles etats des pneus\\b"
   },
   {
    "fr": "\\bon (ne )?repart pas\\b",
    "en": "on ne repare pas",
-   "ou": "questions.py:2669",
+   "ou": "questions.py:2752",
    "texte": "\\bon (ne )?repart pas\\b"
   },
   {
    "fr": "\\b(reostande?|reostante|reaustande?|rheostat)\\b",
    "en": "arret au stand",
-   "ou": "questions.py:2670",
+   "ou": "questions.py:2753",
    "texte": "\\b(reostande?|reostante|reaustande?|rheostat)\\b"
   },
   {
    "fr": "\\bassez descendre\\b|\\bassez de sang\\b",
    "en": "assez d essence",
-   "ou": "questions.py:2671",
+   "ou": "questions.py:2754",
    "texte": "\\bassez descendre\\b|\\bassez de sang\\b"
   },
   {
    "fr": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b",
    "en": "\\1 p1",
-   "ou": "questions.py:2672",
+   "ou": "questions.py:2755",
    "texte": "\\b(combien est|ou est|ou en est) (pa|p a|pe un|p un|pin)\\b"
   },
   {
    "fr": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b",
    "en": "prepare\\2 \\3\\4",
-   "ou": "questions.py:2674",
+   "ou": "questions.py:2757",
    "texte": "\\brepare(s|z)?( moi)? (le |la |l |les |du |de l )?(carburant|essence|plein|plan|ravitaillement|litres?|\\d+ litres?)\\b"
   },
   {
    "fr": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b",
    "en": "prepare l arret au stand",
-   "ou": "questions.py:2678",
+   "ou": "questions.py:2761",
    "texte": "\\bprepare( moi)? le (plan|plein)( au stand)?\\b"
   },
   {
    "fr": "^mes temps$",
    "en": "mes temps au tour",
-   "ou": "questions.py:2679",
+   "ou": "questions.py:2762",
    "texte": "^mes temps$"
   },
   {
    "fr": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$",
    "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:2680",
+   "ou": "questions.py:2763",
    "texte": "^(est ce que )?(j ai |on a )?assez d essence( tu crois)?$"
   },
   {
    "fr": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$",
    "en": "est ce que j ai assez d essence pour finir",
-   "ou": "questions.py:2682",
+   "ou": "questions.py:2765",
    "texte": "^(est ce que )?(j ai |on a |j en ai )?assez pour (finir|aller au bout|tenir jusqu a la fin)( la course)?$"
   },
   {
    "fr": "\\bpenalite d ete\\b",
    "en": "penalite",
-   "ou": "questions.py:2686",
+   "ou": "questions.py:2769",
    "texte": "\\bpenalite d ete\\b"
   },
   {
-   "fr": "Box ce tour.",
-   "en": "Box this lap.",
-   "ou": "questions.py:269",
-   "texte": "Box deze ronde."
+   "fr": "Tu rentres à la fin du tour {0}, dans {1} tours.",
+   "en": "You pit at the end of lap {0}, in {1} laps.",
+   "ou": "questions.py:279",
+   "texte": "Je komt binnen aan het einde van ronde {0}, over {1} ronden."
   },
   {
    "fr": "comment sont mes pneus",
    "en": "tyres",
-   "ou": "questions.py:2716",
+   "ou": "questions.py:2799",
    "texte": "comment sont mes pneus"
+  },
+  {
+   "fr": "Box dans {0} tours, à la fin du tour {1}.",
+   "en": "Box in {0} laps, end of lap {1}.",
+   "ou": "questions.py:280",
+   "texte": "Box over {0} ronden, aan het einde van ronde {1}."
   },
   {
    "fr": "etat des pneus",
    "en": "tyres",
-   "ou": "questions.py:2717",
+   "ou": "questions.py:2800",
    "texte": "etat des pneus"
   },
   {
    "fr": "usure des pneus",
    "en": "tyres",
-   "ou": "questions.py:2718",
+   "ou": "questions.py:2801",
    "texte": "usure des pneus"
   },
   {
    "fr": "temperature des pneus",
    "en": "tyres",
-   "ou": "questions.py:2719",
+   "ou": "questions.py:2802",
    "texte": "temperature des pneus"
   },
   {
    "fr": "combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2720",
+   "ou": "questions.py:2803",
    "texte": "combien d essence"
   },
   {
    "fr": "il me reste combien d essence",
    "en": "fuel",
-   "ou": "questions.py:2721",
+   "ou": "questions.py:2804",
    "texte": "il me reste combien d essence"
   },
   {
    "fr": "assez d essence pour finir",
    "en": "to_finish",
-   "ou": "questions.py:2722",
+   "ou": "questions.py:2805",
    "texte": "assez d essence pour finir"
   },
   {
    "fr": "quand est ce que je rentre au stand",
    "en": "pit",
-   "ou": "questions.py:2723",
+   "ou": "questions.py:2806",
    "texte": "quand est ce que je rentre au stand"
   },
   {
    "fr": "a quel tour je m arrete",
    "en": "pit",
-   "ou": "questions.py:2724",
+   "ou": "questions.py:2807",
    "texte": "a quel tour je m arrete"
   },
   {
    "fr": "prepare l arret au stand",
    "en": "pit",
-   "ou": "questions.py:2725",
+   "ou": "questions.py:2808",
    "texte": "prepare l arret au stand"
   },
   {
    "fr": "les ecarts",
    "en": "gaps",
-   "ou": "questions.py:2726",
+   "ou": "questions.py:2809",
    "texte": "les ecarts"
+  },
+  {
+   "fr": "On t'attend au stand dans {0} tours, tour {1}.",
+   "en": "We'll see you in the pits in {0} laps, lap {1}.",
+   "ou": "questions.py:281",
+   "texte": "We verwachten je in de pits over {0} ronden, ronde {1}."
   },
   {
    "fr": "ecart devant",
    "en": "gaps",
-   "ou": "questions.py:2727",
+   "ou": "questions.py:2810",
    "texte": "ecart devant"
   },
   {
    "fr": "ecart derriere",
    "en": "gaps",
-   "ou": "questions.py:2728",
+   "ou": "questions.py:2811",
    "texte": "ecart derriere"
   },
   {
    "fr": "ma position",
    "en": "position",
-   "ou": "questions.py:2729",
+   "ou": "questions.py:2812",
    "texte": "ma position"
   },
   {
    "fr": "je suis combien",
    "en": "position",
-   "ou": "questions.py:2730",
+   "ou": "questions.py:2813",
    "texte": "je suis combien"
   },
   {
    "fr": "est ce que j ai des degats",
    "en": "repairs",
-   "ou": "questions.py:2731",
+   "ou": "questions.py:2814",
    "texte": "est ce que j ai des degats"
   },
   {
    "fr": "les degats",
    "en": "repairs",
-   "ou": "questions.py:2732",
+   "ou": "questions.py:2815",
    "texte": "les degats"
   },
   {
    "fr": "la meteo",
    "en": "weather",
-   "ou": "questions.py:2733",
+   "ou": "questions.py:2816",
    "texte": "la meteo"
   },
   {
    "fr": "il va pleuvoir",
    "en": "weather",
-   "ou": "questions.py:2734",
+   "ou": "questions.py:2817",
    "texte": "il va pleuvoir"
   },
   {
    "fr": "mes temps au tour",
    "en": "laptimes",
-   "ou": "questions.py:2735",
+   "ou": "questions.py:2818",
    "texte": "mes temps au tour"
   },
   {
    "fr": "mon meilleur tour",
    "en": "record",
-   "ou": "questions.py:2736",
+   "ou": "questions.py:2819",
    "texte": "mon meilleur tour"
   },
   {
    "fr": "dans quel secteur je perds du temps",
    "en": "sectors",
-   "ou": "questions.py:2737",
+   "ou": "questions.py:2820",
    "texte": "dans quel secteur je perds du temps"
   },
   {
    "fr": "mes freins",
    "en": "brakes",
-   "ou": "questions.py:2738",
+   "ou": "questions.py:2821",
    "texte": "mes freins"
-  },
-  {
-   "fr": "Tu rentres à la fin du tour {0}, dans {1} tours.",
-   "en": "You pit at the end of lap {0}, in {1} laps.",
-   "ou": "questions.py:275",
-   "texte": "Je komt binnen aan het einde van ronde {0}, over {1} ronden."
-  },
-  {
-   "fr": "Box dans {0} tours, à la fin du tour {1}.",
-   "en": "Box in {0} laps, end of lap {1}.",
-   "ou": "questions.py:276",
-   "texte": "Box over {0} ronden, aan het einde van ronde {1}."
-  },
-  {
-   "fr": "On t'attend au stand dans {0} tours, tour {1}.",
-   "en": "We'll see you in the pits in {0} laps, lap {1}.",
-   "ou": "questions.py:277",
-   "texte": "We verwachten je in de pits over {0} ronden, ronde {1}."
   },
   {
    "fr": "{0} litres",
    "en": "{0} litres of fuel",
-   "ou": "questions.py:282",
+   "ou": "questions.py:286",
    "texte": "{0} liter brandstof"
   },
   {
    "fr": "C'est noté, ratio d'essence à {0} au prochain arrêt.",
    "en": "Copy, fuel ratio {0} at the next stop.",
-   "ou": "questions.py:2822",
+   "ou": "questions.py:2905",
    "texte": "Begrepen, brandstofratio op {0} bij de volgende stop."
   },
   {
    "fr": "Je n'ai rien entendu, répète.",
    "en": "I didn't hear anything, say again.",
-   "ou": "questions.py:2836",
+   "ou": "questions.py:2919",
    "texte": "Ik heb niets gehoord, herhaal."
+  },
+  {
+   "fr": "retour en slicks",
+   "en": "back to slicks",
+   "ou": "questions.py:294",
+   "texte": "terug naar slicks"
   },
   {
    "fr": "au bout",
    "en": "at its limit",
-   "ou": "questions.py:2857",
+   "ou": "questions.py:2940",
    "texte": "op de limiet"
   },
   {
    "fr": "au minimum",
    "en": "at minimum",
-   "ou": "questions.py:2857",
+   "ou": "questions.py:2940",
    "texte": "op het minimum"
   },
   {
    "fr": "au maximum",
    "en": "at maximum",
-   "ou": "questions.py:2857",
+   "ou": "questions.py:2940",
    "texte": "op het maximum"
   },
   {
    "fr": "Bien noté, {0} est déjà {1}. Je ne te le propose plus sur cette voiture.",
    "en": "Copy, {0} is already {1}. I won't suggest it again on this car.",
-   "ou": "questions.py:2858",
+   "ou": "questions.py:2941",
    "texte": "Genoteerd, {0} staat al {1}. Ik stel het niet meer voor op deze auto."
   },
   {
-   "fr": "retour en slicks",
-   "en": "back to slicks",
-   "ou": "questions.py:288",
-   "texte": "terug naar slicks"
+   "fr": " Il faudra {0} arrêts au total.",
+   "en": " {0} stops in total.",
+   "ou": "questions.py:300",
+   "texte": " In totaal {0} stops."
   },
   {
    "fr": "C'est noté, ",
    "en": "Copy, ",
-   "ou": "questions.py:2918",
+   "ou": "questions.py:3001",
    "texte": "Begrepen,"
   },
   {
    "fr": "Et ",
    "en": "And ",
-   "ou": "questions.py:2918",
+   "ou": "questions.py:3001",
    "texte": "En"
   },
   {
    "fr": " au prochain arrêt",
    "en": " at the next stop",
-   "ou": "questions.py:2920",
+   "ou": "questions.py:3003",
    "texte": " bij de volgende stop"
-  },
-  {
-   "fr": " Il faudra {0} arrêts au total.",
-   "en": " {0} stops in total.",
-   "ou": "questions.py:294",
-   "texte": " In totaal {0} stops."
   },
   {
    "fr": "Je n'ai pas encore de données, monte dans la voiture.",
    "en": "No data yet, get in the car.",
-   "ou": "questions.py:2949",
+   "ou": "questions.py:3032",
    "texte": "Nog geen gegevens, stap in de auto."
   },
   {
    "fr": "Je t'entends, mais je n'ai pas compris. Une fois en piste, demande-moi l'essence, les pneus, le stand, les écarts, la position ou la météo.",
    "en": "I hear you, but I didn't get that. Once you're on track, ask me about fuel, tyres, pit stop, gaps, position or weather.",
-   "ou": "questions.py:2952",
+   "ou": "questions.py:3035",
    "texte": "Ik hoor je, maar dat begreep ik niet. Zodra je op de baan bent, vraag me naar brandstof, banden, pitstop, gaten, positie of weer."
   },
   {
    "fr": "{0} On met {1}.",
    "en": "{0} {1}.",
-   "ou": "questions.py:298",
+   "ou": "questions.py:304",
    "texte": "{0} We gaan voor {1}."
   },
   {
    "fr": "Je n'ai pas compris ta question. Pose-la-moi en une phrase courte.",
    "en": "I didn't get your question. Ask me in one short sentence.",
-   "ou": "questions.py:3009",
+   "ou": "questions.py:3092",
    "texte": "Ik begreep je vraag niet. Stel hem in een korte zin."
   },
   {
    "fr": "Les pneus ?",
    "en": "Tyres?",
-   "ou": "questions.py:3016",
+   "ou": "questions.py:3099",
    "texte": "De banden?"
   },
   {
    "fr": "L'essence ?",
    "en": "Fuel?",
-   "ou": "questions.py:3017",
+   "ou": "questions.py:3100",
    "texte": "De brandstof?"
   },
   {
    "fr": "L'essence pour finir ?",
    "en": "Fuel to the end?",
-   "ou": "questions.py:3018",
+   "ou": "questions.py:3101",
    "texte": "Brandstof tot het einde?"
   },
   {
    "fr": "L'arrêt au stand ?",
    "en": "The pit stop?",
-   "ou": "questions.py:3019",
+   "ou": "questions.py:3102",
    "texte": "De pitstop?"
   },
   {
    "fr": "Les écarts ?",
    "en": "The gaps?",
-   "ou": "questions.py:3020",
+   "ou": "questions.py:3103",
    "texte": "De gaten?"
   },
   {
    "fr": "Ta position ?",
    "en": "Your position?",
-   "ou": "questions.py:3021",
+   "ou": "questions.py:3104",
    "texte": "Je positie?"
   },
   {
    "fr": "Les dégâts ?",
    "en": "Damage?",
-   "ou": "questions.py:3022",
+   "ou": "questions.py:3105",
    "texte": "De schade?"
   },
   {
    "fr": "Tes temps ?",
    "en": "Your lap times?",
-   "ou": "questions.py:3024",
+   "ou": "questions.py:3107",
    "texte": "Je tijden?"
   },
   {
    "fr": "Ton record ?",
    "en": "Your best lap?",
-   "ou": "questions.py:3025",
+   "ou": "questions.py:3108",
    "texte": "Je record?"
   },
   {
    "fr": "Les secteurs ?",
    "en": "Sectors?",
-   "ou": "questions.py:3026",
+   "ou": "questions.py:3109",
    "texte": "De sectoren?"
   },
   {
    "fr": "Les freins ?",
    "en": "Brakes?",
-   "ou": "questions.py:3027",
+   "ou": "questions.py:3110",
    "texte": "De remmen?"
   },
   {
    "fr": "Pas sûr d'avoir compris. {0} Répète-moi.",
    "en": "Not sure I got that. {0} Say again.",
-   "ou": "questions.py:3030",
+   "ou": "questions.py:3113",
    "texte": "Niet zeker of ik je begrepen heb. {0} Herhaal maar."
   },
   {
    "fr": "Pas compris, répète ?",
    "en": "Didn't get that, say again?",
-   "ou": "questions.py:3032",
+   "ou": "questions.py:3115",
    "texte": "Niet begrepen, herhaal je?"
   },
   {
    "fr": "{0} et {1} {2}",
    "en": "{0} and {1} {2}",
-   "ou": "questions.py:312",
+   "ou": "questions.py:318",
    "texte": "{0} en {1} {2}"
-  },
-  {
-   "fr": " Encore froids.",
-   "en": " Still cold.",
-   "ou": "questions.py:324",
-   "texte": " Nog koud."
-  },
-  {
-   "fr": " Trop chaud, l'idéal est vers {0}.",
-   "en": " Too hot, ideal is around {0}.",
-   "ou": "questions.py:326",
-   "texte": " Te heet, ideaal is rond {0}."
   },
   {
    "fr": "pas encore de temps",
@@ -7576,21 +7600,33 @@
    "texte": "nog geen tijd"
   },
   {
+   "fr": " Encore froids.",
+   "en": " Still cold.",
+   "ou": "questions.py:330",
+   "texte": " Nog koud."
+  },
+  {
+   "fr": " Trop chaud, l'idéal est vers {0}.",
+   "en": " Too hot, ideal is around {0}.",
+   "ou": "questions.py:332",
+   "texte": " Te heet, ideaal is rond {0}."
+  },
+  {
    "fr": "Ce jeu ne me donne pas l'usure des pneus.",
    "en": "This game doesn't give me tyre wear.",
-   "ou": "questions.py:332",
+   "ou": "questions.py:338",
    "texte": "Deze game geeft me de bandenslijtage niet."
   },
   {
    "fr": "Il reste ",
    "en": "Rubber left: ",
-   "ou": "questions.py:337",
+   "ou": "questions.py:343",
    "texte": "Rubber over: "
   },
   {
    "fr": " Encore environ {0} tours.",
    "en": " About {0} more laps.",
-   "ou": "questions.py:339",
+   "ou": "questions.py:345",
    "texte": " Nog ongeveer {0} ronden."
   },
   {
@@ -7602,157 +7638,157 @@
   {
    "fr": "Crevaison {0} ! ",
    "en": "Puncture {0}! ",
-   "ou": "questions.py:352",
+   "ou": "questions.py:358",
    "texte": "Lekke band {0}! "
   },
   {
    "fr": "Crevaison {0} ! Rentre au stand doucement.",
    "en": "Puncture {0}! Bring it in slowly.",
-   "ou": "questions.py:357",
+   "ou": "questions.py:363",
    "texte": "Lekke band {0}! Kom rustig binnen."
   },
   {
    "fr": "iRacing ne donne l'état des pneus qu'au stand.",
    "en": "iRacing only gives tyre condition in the pits.",
-   "ou": "questions.py:360",
+   "ou": "questions.py:366",
    "texte": "iRacing geeft de bandenstatus alleen in de pits."
   },
   {
    "fr": "Ils sont comme neufs",
    "en": "They're like new",
-   "ou": "questions.py:368",
+   "ou": "questions.py:374",
    "texte": "Ze zijn zo goed als nieuw"
   },
   {
    "fr": "Ils sont en bon état",
    "en": "They're in good shape",
-   "ou": "questions.py:370",
+   "ou": "questions.py:376",
    "texte": "Ze zijn in goede staat"
   },
   {
    "fr": "Ils commencent à s'user",
    "en": "They're starting to wear",
-   "ou": "questions.py:372",
+   "ou": "questions.py:378",
    "texte": "Ze beginnen te slijten"
   },
   {
    "fr": "Ils sont bien usés",
    "en": "They're well worn",
-   "ou": "questions.py:374",
+   "ou": "questions.py:380",
    "texte": "Ze zijn behoorlijk versleten"
   },
   {
    "fr": "Ils sont très usés, pense à les changer",
    "en": "They're very worn, think about changing them",
-   "ou": "questions.py:376",
+   "ou": "questions.py:382",
    "texte": "Ze zijn erg versleten, denk aan wisselen"
   },
   {
    "fr": "{0} : il reste {1} % de gomme en moyenne, le plus usé c'est l'{2} à {3} %.",
    "en": "{0}: {1} % of rubber left on average, the most worn is the {2} at {3} %.",
-   "ou": "questions.py:379",
+   "ou": "questions.py:385",
    "texte": "{0}: gemiddeld nog {1} % rubber, het meest versleten is {2} met {3} %."
   },
   {
    "fr": "Encore environ {0} tours avant qu'ils soient vraiment usés.",
    "en": "About {0} more laps before they're really worn.",
-   "ou": "questions.py:386",
+   "ou": "questions.py:392",
    "texte": "Nog ongeveer {0} ronden voor ze echt versleten zijn."
   },
   {
    "fr": "Ils sont encore froids : {0} degrés.",
    "en": "They're still cold: {0} degrees.",
-   "ou": "questions.py:399",
+   "ou": "questions.py:405",
    "texte": "Ze zijn nog koud: {0} graden."
   },
   {
    "fr": "Ils sont trop chauds : {0} degrés, l'idéal est vers {1}. Ménage-les un peu.",
    "en": "They're too hot: {0} degrees, ideal is around {1}. Look after them a bit.",
-   "ou": "questions.py:402",
+   "ou": "questions.py:408",
    "texte": "Ze zijn te warm: {0} graden, ideaal is rond de {1}. Spaar ze een beetje."
   },
   {
    "fr": "Bonne température, {0} degrés.",
    "en": "Good temperature, {0} degrees.",
-   "ou": "questions.py:408",
+   "ou": "questions.py:414",
    "texte": "Goede temperatuur, {0} graden."
   },
   {
    "fr": "Températures autour de {0} degrés.",
    "en": "Temperatures around {0} degrees.",
-   "ou": "questions.py:410",
+   "ou": "questions.py:416",
    "texte": "Temperaturen rond de {0} graden."
   },
   {
    "fr": "l'avant",
    "en": "the fronts",
-   "ou": "questions.py:413",
+   "ou": "questions.py:419",
    "texte": "de voorbanden"
   },
   {
    "fr": "l'arrière",
    "en": "the rears",
-   "ou": "questions.py:413",
+   "ou": "questions.py:419",
    "texte": "de achterbanden"
   },
   {
    "fr": "{0} chauffe plus, de {1} degrés.",
    "en": "{0} {2} running {1} degrees hotter.",
-   "ou": "questions.py:415",
+   "ou": "questions.py:421",
    "texte": "{0} worden warmer, {1} graden."
   },
   {
    "fr": "Je n'arrive pas à lire tes pneus pour l'instant.",
    "en": "I can't read your tyres right now.",
-   "ou": "questions.py:421",
+   "ou": "questions.py:427",
    "texte": "Ik kan je banden nu niet uitlezen."
   },
   {
    "fr": "P{0} dans sa catégorie",
    "en": "P{0} in class",
-   "ou": "questions.py:438",
+   "ou": "questions.py:444",
    "texte": "P{0} in zijn klasse"
   },
   {
    "fr": "{0} a fait {1} tour{2} depuis son dernier arrêt.",
    "en": "{0} has done {1} lap{2} since the last stop.",
-   "ou": "questions.py:443",
+   "ou": "questions.py:449",
    "texte": "{0} heeft {1} ronde{2?s:} gereden sinds de laatste stop."
   },
   {
    "fr": "Dernier tour de {0} : secteurs {1}, {2} et {3}.",
    "en": "{0}'s last lap: sectors {1}, {2} and {3}.",
-   "ou": "questions.py:449",
+   "ou": "questions.py:455",
    "texte": "Laatste ronde van {0}: sectoren {1}, {2} en {3}."
   },
   {
    "fr": "{0} roule en pneus {1}. L'usure, le jeu ne me la donne pas pour ta voiture d'équipe.",
    "en": "{0} is on {1} tyres. The game doesn't give me the wear for your team car.",
-   "ou": "questions.py:451",
+   "ou": "questions.py:457",
    "texte": "{0} rijdt op {1}-banden. De slijtage geeft het spel me niet voor je teamauto."
   },
   {
    "fr": "{0} est {1}",
    "en": "{0} is {1}",
-   "ou": "questions.py:471",
+   "ou": "questions.py:477",
    "texte": "{0} is {1}"
   },
   {
    "fr": "{0} : dernier tour {1}, meilleur {2}, {3} tours.",
    "en": "{0}: last lap {1}, best {2}, {3} laps.",
-   "ou": "questions.py:480",
+   "ou": "questions.py:486",
    "texte": "{0}: laatste ronde {1}, beste {2}, {3} rondes."
   },
   {
    "fr": "C'est {0} qui roule, {1}, {2} tours, dernier tour {3}.",
    "en": "{0} is driving, {1}, {2} laps, last lap {3}.",
-   "ou": "questions.py:490",
+   "ou": "questions.py:496",
    "texte": "{0} rijdt, {1}, {2} rondes, laatste ronde {3}."
   },
   {
    "fr": "Quand c'est ton équipier qui roule, le jeu ne me donne ni l'essence ni l'usure des pneus de la voiture. Je peux te dire la position, les écarts, ses temps, ses arrêts, son relais et ses pneus.",
    "en": "When your teammate drives, the game doesn't give me the car's fuel or tyre wear. I can tell you the position, gaps, lap times, stops, stint and tyres.",
-   "ou": "questions.py:495",
+   "ou": "questions.py:501",
    "texte": "Als je teamgenoot rijdt, geeft het spel me geen brandstof en geen bandenslijtage. Ik kan je de positie, gaten, rondetijden, stops, stint en banden geven."
   },
   {
@@ -7768,70 +7804,58 @@
    "texte": "{0} liter in de tank."
   },
   {
-   "fr": "{0} a fait {1}",
-   "en": "{0} did {1}",
-   "ou": "questions.py:537",
-   "texte": "{0} reed {1}"
-  },
-  {
    "fr": "Côté essence, tu as {0} litres.",
    "en": "Fuel-wise, you've got {0} litres.",
    "ou": "questions.py:54",
    "texte": "Qua brandstof heb je {0} liter."
   },
   {
+   "fr": "{0} a fait {1}",
+   "en": "{0} did {1}",
+   "ou": "questions.py:543",
+   "texte": "{0} reed {1}"
+  },
+  {
    "fr": "{0} a le même temps que toi",
    "en": "{0} has the same time as you",
-   "ou": "questions.py:541",
+   "ou": "questions.py:547",
    "texte": "{0} heeft dezelfde tijd als jij"
   },
   {
    "fr": "{0} est {1} plus rapide",
    "en": "{0} is {1} quicker",
-   "ou": "questions.py:543",
+   "ou": "questions.py:549",
    "texte": "{0} is {1} sneller"
   },
   {
    "fr": "{0} est {1} plus lent",
    "en": "{0} is {1} slower",
-   "ou": "questions.py:545",
+   "ou": "questions.py:551",
    "texte": "{0} is {1} langzamer"
   },
   {
    "fr": "Hors course, chacun roule de son côté : je compare les meilleurs tours dès que j'en ai.",
    "en": "Outside the race everyone runs on their own: I'll compare best laps as soon as I have them.",
-   "ou": "questions.py:547",
+   "ou": "questions.py:553",
    "texte": "Buiten de race rijdt iedereen voor zich: ik vergelijk de beste ronden zodra ik ze heb."
   },
   {
    "fr": "Au meilleur tour : ",
    "en": "On best lap: ",
-   "ou": "questions.py:551",
+   "ou": "questions.py:557",
    "texte": "Op beste ronde: "
   },
   {
    "fr": "Oui, {0} revient de {1} par tour. Il est à {2}, sur toi dans {3} tour{4} à ce rythme.",
    "en": "Yes, {0} is closing by {1} a lap. He's {2} back, on you in {3} lap{4} at this pace.",
-   "ou": "questions.py:602",
+   "ou": "questions.py:608",
    "texte": "Ja, {0} komt {1} per ronde dichterbij. Hij zit op {2}, bij dit tempo over {3} {4?ronden:ronde} op je."
   },
   {
    "fr": "Non, tu creuses : tu prends {0} par tour à {1}, il est à {2}.",
    "en": "No, you're pulling away: {0} a lap on {1}, he's {2} back.",
-   "ou": "questions.py:607",
+   "ou": "questions.py:613",
    "texte": "Nee, je loopt weg: {0} per ronde op {1}, hij zit op {2}."
-  },
-  {
-   "fr": "Oui, tu reprends {0} par tour à {1}. Il est à {2}, dans ses roues dans {3} tour{4}.",
-   "en": "Yes, you're gaining {0} a lap on {1}. He's {2} ahead, on his gearbox in {3} lap{4}.",
-   "ou": "questions.py:614",
-   "texte": "Ja, je wint {0} per ronde op {1}. Hij zit {2} voor je, over {3} {4?ronden:ronde} zit je op zijn versnellingsbak."
-  },
-  {
-   "fr": "Non, {0} s'éloigne de {1} par tour, il est à {2}.",
-   "en": "No, {0} is pulling away by {1} a lap, {2} ahead.",
-   "ou": "questions.py:619",
-   "texte": "Nee, {0} loopt {1} per ronde weg, {2} voor je."
   },
   {
    "fr": "Tu consommes {0} par tour, ça fait {1} tours d'essence.",
@@ -7840,22 +7864,22 @@
    "texte": "Je verbruikt {0} per ronde, dat is genoeg voor {1} ronden."
   },
   {
+   "fr": "Oui, tu reprends {0} par tour à {1}. Il est à {2}, dans ses roues dans {3} tour{4}.",
+   "en": "Yes, you're gaining {0} a lap on {1}. He's {2} ahead, on his gearbox in {3} lap{4}.",
+   "ou": "questions.py:620",
+   "texte": "Ja, je wint {0} per ronde op {1}. Hij zit {2} voor je, over {3} {4?ronden:ronde} zit je op zijn versnellingsbak."
+  },
+  {
+   "fr": "Non, {0} s'éloigne de {1} par tour, il est à {2}.",
+   "en": "No, {0} is pulling away by {1} a lap, {2} ahead.",
+   "ou": "questions.py:625",
+   "texte": "Nee, {0} loopt {1} per ronde weg, {2} voor je."
+  },
+  {
    "fr": "L'écart est stable avec {0}, à {1}.",
    "en": "The gap to {0} is stable, {1}.",
-   "ou": "questions.py:623",
-   "texte": "Het gat met {0} is stabiel, {1}."
-  },
-  {
-   "fr": "{0} est à {1} devant.",
-   "en": "{0} is {1} up the road.",
-   "ou": "questions.py:627",
-   "texte": "{0} ligt {1} voor."
-  },
-  {
-   "fr": "Tu es en tête, il n'y a personne devant toi.",
-   "en": "You're leading, there's nobody ahead.",
    "ou": "questions.py:629",
-   "texte": "Je ligt aan de leiding, er zit niemand voor je."
+   "texte": "Het gat met {0} is stabiel, {1}."
   },
   {
    "fr": "À {0} litres par tour, tu tiens {1} tours.",
@@ -7864,22 +7888,22 @@
    "texte": "Bij {0} liter per ronde kun je {1} ronden rijden."
   },
   {
+   "fr": "{0} est à {1} devant.",
+   "en": "{0} is {1} up the road.",
+   "ou": "questions.py:633",
+   "texte": "{0} ligt {1} voor."
+  },
+  {
+   "fr": "Tu es en tête, il n'y a personne devant toi.",
+   "en": "You're leading, there's nobody ahead.",
+   "ou": "questions.py:635",
+   "texte": "Je ligt aan de leiding, er zit niemand voor je."
+  },
+  {
    "fr": "Je n'arrive pas à lire l'écart avec la voiture devant pour l'instant.",
    "en": "I can't read the gap to the car ahead right now.",
-   "ou": "questions.py:630",
-   "texte": "Ik kan het gat met de auto voor je nu niet uitlezen."
-  },
-  {
-   "fr": "{0} est à {1} derrière.",
-   "en": "{0} is {1} back.",
    "ou": "questions.py:636",
-   "texte": "{0} ligt {1} achter."
-  },
-  {
-   "fr": "Personne derrière toi pour l'instant.",
-   "en": "Nobody behind you right now.",
-   "ou": "questions.py:637",
-   "texte": "Er zit nu niemand achter je."
+   "texte": "Ik kan het gat met de auto voor je nu niet uitlezen."
   },
   {
    "fr": "Ça te laisse {0} tours, avec une conso de {1} par tour.",
@@ -7888,27 +7912,39 @@
    "texte": "Dat is genoeg voor {0} ronden, bij {1} per ronde."
   },
   {
+   "fr": "{0} est à {1} derrière.",
+   "en": "{0} is {1} back.",
+   "ou": "questions.py:642",
+   "texte": "{0} ligt {1} achter."
+  },
+  {
+   "fr": "Personne derrière toi pour l'instant.",
+   "en": "Nobody behind you right now.",
+   "ou": "questions.py:643",
+   "texte": "Er zit nu niemand achter je."
+  },
+  {
    "fr": "tu es en tête",
    "en": "you're leading",
-   "ou": "questions.py:643",
+   "ou": "questions.py:649",
    "texte": "je ligt aan de leiding"
   },
   {
    "fr": "Personne de proche autour de toi.",
    "en": "Nobody close around you.",
-   "ou": "questions.py:648",
+   "ou": "questions.py:654",
    "texte": "Niemand in de buurt."
   },
   {
    "fr": "Écart : ",
    "en": "Gaps: ",
-   "ou": "questions.py:649",
+   "ou": "questions.py:655",
    "texte": "Gaten:"
   },
   {
    "fr": "carrosserie touchée : {0}, voiture à {1} %",
    "en": "bodywork hit: {0}, car at {1} %",
-   "ou": "questions.py:662",
+   "ou": "questions.py:668",
    "texte": "carrosserie geraakt: {0}, auto op {1} %"
   },
   {
@@ -7920,103 +7956,103 @@
   {
    "fr": "aéro abîmé à {0} %",
    "en": "aero damaged {0} %",
-   "ou": "questions.py:680",
+   "ou": "questions.py:686",
    "texte": "aero beschadigd {0} %"
   },
   {
    "fr": "suspension {0} à {1} %",
    "en": "{0} suspension {1} %",
-   "ou": "questions.py:685",
+   "ou": "questions.py:691",
    "texte": "ophanging {0} {1} %"
   },
   {
    "fr": "Dégâts : {0}. Pas assez pour réparer, mais ça peut te coûter un peu de temps au tour. Dis « on répare » si tu veux réparer au prochain arrêt.",
    "en": "Damage: {0}. Not enough to repair, but it may cost you a bit of lap time. Say \"repair it\" if you want a fix at the next stop.",
-   "ou": "questions.py:692",
+   "ou": "questions.py:698",
    "texte": "Schade: {0}. Niet genoeg om te repareren, maar het kan je wat rondetijd kosten. Zeg „repareer” als je bij de volgende stop wilt repareren."
   },
   {
    "fr": "Dégâts : {0}. Je prévois les réparations au prochain arrêt. Dis « pas de réparation » si tu n'en veux pas.",
    "en": "Damage: {0}. I'm planning repairs at the next stop. Say \"no repairs\" if you don't want them.",
-   "ou": "questions.py:698",
+   "ou": "questions.py:704",
    "texte": "Schade: {0}. Ik plan de reparatie bij de volgende stop. Zeg „geen reparatie” als je dat niet wilt."
   },
   {
    "fr": "Tu m'as demandé de ne pas réparer : au prochain arrêt, on ne touche pas à la voiture.",
    "en": "You asked for no repairs: we won't touch the car at the next stop.",
-   "ou": "questions.py:703",
+   "ou": "questions.py:709",
    "texte": "Je wilde geen reparatie: bij de volgende stop blijven we van de auto af."
   },
   {
    "fr": "Oui, la voiture est abîmée : je prévois les réparations au prochain arrêt. Dis « pas de réparation » si tu n'en veux pas.",
    "en": "Yes, the car is damaged: I'm planning repairs at the next stop. Say \"no repairs\" if you don't want them.",
-   "ou": "questions.py:708",
+   "ou": "questions.py:714",
    "texte": "Ja, de auto is beschadigd: ik plan reparaties bij de volgende stop. Zeg „geen reparatie\" als je dat niet wilt."
   },
   {
    "fr": "Pas de dégâts importants, pas besoin de réparer.",
    "en": "No significant damage, no need for repairs.",
-   "ou": "questions.py:715",
+   "ou": "questions.py:721",
    "texte": "Geen noemenswaardige schade, geen reparatie nodig."
   },
   {
    "fr": "La voiture va bien, rien à réparer.",
    "en": "The car looks fine, nothing to fix.",
-   "ou": "questions.py:716",
+   "ou": "questions.py:722",
    "texte": "De auto ziet er goed uit, niets te repareren."
   },
   {
    "fr": "Je ne vois pas de dégâts sérieux, on ne répare pas.",
    "en": "No serious damage on my side, no repairs needed.",
-   "ou": "questions.py:717",
+   "ou": "questions.py:723",
    "texte": "Ik zie geen ernstige schade, we repareren niet."
   },
   {
    "fr": "Tu es P{0}",
    "en": "You're P{0}",
-   "ou": "questions.py:726",
+   "ou": "questions.py:732",
    "texte": "Je ligt P{0}"
   },
   {
    "fr": "Tu roules P{0}",
    "en": "You're running P{0}",
-   "ou": "questions.py:727",
+   "ou": "questions.py:733",
    "texte": "Je rijdt op P{0}"
   },
   {
    "fr": "Position : P{0}",
    "en": "Position: P{0}",
-   "ou": "questions.py:728",
+   "ou": "questions.py:734",
    "texte": "Positie: P{0}"
   },
   {
    "fr": ", P{0} dans ta catégorie",
    "en": ", P{0} in class",
-   "ou": "questions.py:732",
+   "ou": "questions.py:738",
    "texte": ", P{0} in je klasse"
   },
   {
    "fr": "{0} : pas de pluie prévue.",
    "en": "{0}: no rain expected.",
-   "ou": "questions.py:743",
+   "ou": "questions.py:749",
    "texte": "{0}: geen regen verwacht."
   },
   {
    "fr": "dégagé|quelques nuages|nuageux|couvert|très couvert|bruine|pluie légère|pluie|forte pluie|orage|déluge",
    "en": "clear|few clouds|cloudy|overcast|heavy overcast|drizzle|light rain|rain|heavy rain|storm|downpour",
-   "ou": "questions.py:745",
+   "ou": "questions.py:751",
    "texte": "helder|een paar wolken|bewolkt|zwaar bewolkt|zeer zwaar bewolkt|motregen|lichte regen|regen|zware regen|onweer|wolkbreuk"
   },
   {
    "fr": " maintenant",
    "en": " now",
-   "ou": "questions.py:753",
+   "ou": "questions.py:759",
    "texte": " nu"
   },
   {
    "fr": " dans environ {0} minutes",
    "en": " in about {0} minutes",
-   "ou": "questions.py:753",
+   "ou": "questions.py:759",
    "texte": " over ongeveer {0} minuten"
   },
   {
@@ -8028,7 +8064,7 @@
   {
    "fr": "{0} : risque de pluie {1} %{2}{3}.",
    "en": "{0}: {1} % chance of rain{2}{3}.",
-   "ou": "questions.py:761",
+   "ou": "questions.py:767",
    "texte": "{0}: {1} % kans op regen{2}{3}."
   },
   {
@@ -8046,43 +8082,43 @@
   {
    "fr": "Pour cette séance",
    "en": "This session",
-   "ou": "questions.py:781",
+   "ou": "questions.py:787",
    "texte": "Voor deze sessie"
   },
   {
    "fr": "Pour les qualifs",
    "en": "Qualifying",
-   "ou": "questions.py:783",
+   "ou": "questions.py:789",
    "texte": "Voor de kwalificatie"
   },
   {
    "fr": "Pour la course",
    "en": "The race",
-   "ou": "questions.py:785",
+   "ou": "questions.py:791",
    "texte": "Voor de race"
   },
   {
    "fr": "{0}. Air {1} degrés, piste {2}.",
    "en": "{0}. Air {1} degrees, track {2}.",
-   "ou": "questions.py:790",
+   "ou": "questions.py:796",
    "texte": "{0}. Lucht {1} graden, baan {2}."
   },
   {
    "fr": " Dans ce jeu, je n'ai pas les prévisions de pluie, mais je te préviens si la piste change de température.",
    "en": " In this game I don't get the rain forecast, but I'll tell you if the track temperature changes.",
-   "ou": "questions.py:796",
+   "ou": "questions.py:802",
    "texte": " In deze game heb ik geen regenvoorspelling, maar ik waarschuw je als de baantemperatuur verandert."
   },
   {
    "fr": " Je te conseille les pneus pluie au prochain arrêt.",
    "en": " I'd go to wets at the next stop.",
-   "ou": "questions.py:808",
+   "ou": "questions.py:814",
    "texte": " Ik zou bij de volgende stop regenbanden nemen."
   },
   {
    "fr": " On peut repasser en slicks.",
    "en": " We can go back to slicks.",
-   "ou": "questions.py:810",
+   "ou": "questions.py:816",
    "texte": " We kunnen terug naar slicks."
   },
   {
@@ -8094,38 +8130,32 @@
   {
    "fr": "Dernier tour en {0}.",
    "en": "Last lap {0}.",
-   "ou": "questions.py:834",
+   "ou": "questions.py:840",
    "texte": "Laatste ronde {0}."
   },
   {
    "fr": "Pas encore de tour chronométré.",
    "en": "No timed lap yet.",
-   "ou": "questions.py:835",
+   "ou": "questions.py:841",
    "texte": "Nog geen getimede ronde."
   },
   {
    "fr": "Dernier tour en {0}, meilleur en {1}.",
    "en": "Last lap {0}, best {1}.",
-   "ou": "questions.py:836",
+   "ou": "questions.py:842",
    "texte": "Laatste ronde {0}, beste {1}."
   },
   {
    "fr": "Le jeu ne me donne pas les temps de réparation ici, seulement dans Le Mans Ultimate.",
    "en": "The game doesn't give me repair times here, only in Le Mans Ultimate.",
-   "ou": "questions.py:850",
+   "ou": "questions.py:856",
    "texte": "De game geeft me hier geen reparatietijden, alleen in Le Mans Ultimate."
   },
   {
    "fr": "Pas de dégâts à réparer pour l'instant.",
    "en": "No damage to repair right now.",
-   "ou": "questions.py:856",
+   "ou": "questions.py:862",
    "texte": "Op dit moment geen schade te repareren."
-  },
-  {
-   "fr": "Je n'arrive pas à lire les temps du stand dans le jeu pour l'instant.",
-   "en": "I can't read the pit times from the game right now.",
-   "ou": "questions.py:865",
-   "texte": "Ik kan de pittijden in de game nu niet lezen."
   },
   {
    "fr": " Si tu économises {0} litre par tour, on évite l'arrêt.",
@@ -8134,81 +8164,87 @@
    "texte": " Spaar {0} liter per ronde en we slaan de stop over."
   },
   {
+   "fr": "Je n'arrive pas à lire les temps du stand dans le jeu pour l'instant.",
+   "en": "I can't read the pit times from the game right now.",
+   "ou": "questions.py:871",
+   "texte": "Ik kan de pittijden in de game nu niet lezen."
+  },
+  {
    "fr": "Le jeu ne m'indique pas de temps de réparation pour cette voiture.",
    "en": "The game gives no repair time for this car.",
-   "ou": "questions.py:871",
+   "ou": "questions.py:877",
    "texte": "De game geeft geen reparatietijd voor deze auto."
   },
   {
    "fr": "tout réparer",
    "en": "a full repair",
-   "ou": "questions.py:872",
+   "ou": "questions.py:878",
    "texte": "alles repareren"
   },
   {
    "fr": "réparer la carrosserie",
    "en": "a bodywork repair",
-   "ou": "questions.py:872",
+   "ou": "questions.py:878",
    "texte": "de carrosserie repareren"
   },
   {
    "fr": "Pour {0}, compte jusqu'à {1} secondes au stand.",
    "en": "{0} takes up to {1} seconds in the pits.",
-   "ou": "questions.py:880",
+   "ou": "questions.py:886",
    "texte": "Voor {0} reken op tot {1} seconden in de pits."
   },
   {
    "fr": "Avec le menu actuel, le jeu estime l'arrêt complet à {0} secondes.",
    "en": "With the current menu, the game estimates the full stop at {0} seconds.",
-   "ou": "questions.py:885",
+   "ou": "questions.py:891",
    "texte": "Met het huidige menu schat de game de volledige stop op {0} seconden."
   },
   {
    "fr": "Sans réparation, le jeu estime l'arrêt à {0} secondes.",
    "en": "Without repairs, the game estimates the stop at {0} seconds.",
-   "ou": "questions.py:890",
+   "ou": "questions.py:896",
    "texte": "Zonder reparatie schat de game de stop op {0} seconden."
   },
   {
    "fr": "Un arrêt te coûte environ {0} secondes en tout, dont {1} à l'arrêt avec le menu actuel.",
    "en": "A stop costs you about {0} seconds in total, {1} of them stationary with the current menu.",
-   "ou": "questions.py:919",
+   "ou": "questions.py:925",
    "texte": "Een stop kost je in totaal ongeveer {0} seconden, waarvan {1} stilstaand met het huidige menu."
   },
   {
    "fr": "Un arrêt te coûte environ {0} secondes en tout.",
    "en": "A stop costs you about {0} seconds in total.",
-   "ou": "questions.py:924",
+   "ou": "questions.py:930",
    "texte": "Een stop kost je in totaal ongeveer {0} seconden."
   },
   {
    "fr": "Le jeu estime l'arrêt à {0} secondes avec le menu actuel, plus le passage dans la voie des stands.",
    "en": "The game estimates the stop at {0} seconds with the current menu, plus the pit lane.",
-   "ou": "questions.py:926",
+   "ou": "questions.py:932",
    "texte": "Het spel schat de stop op {0} seconden met het huidige menu, plus de pitstraat."
   },
   {
    "fr": "Je ne connais pas encore le temps perdu au stand ici : je l'apprends sur les premiers arrêts.",
    "en": "I don't know the pit loss here yet: I learn it from the first stops.",
-   "ou": "questions.py:930",
+   "ou": "questions.py:936",
    "texte": "Ik weet hier nog niet hoeveel tijd een pitstop kost: dat leer ik bij de eerste stops."
   },
   {
    "fr": "Je ne compte les incidents que sur iRacing. Pour LMU, demande tes limites de piste.",
    "en": "I only count incidents on iRacing. On LMU, ask for your track limits.",
-   "ou": "questions.py:939",
+   "ou": "questions.py:945",
    "texte": "Ik tel incidenten alleen in iRacing. In LMU, vraag naar je track limits."
   },
   {
    "fr": "Tu en es à {0} incidents sur {1}, il t'en reste {2}.",
    "en": "You're at {0} incidents out of {1}, {2} left.",
-   "ou": "questions.py:946",
+   "ou": "questions.py:952",
    "texte": "Je zit op {0} van {1} incidenten, nog {2} over."
   },
   {
    "fr": "Tu en es à {0} incidents.",
    "en": "You're at {0} incidents.",
-   "ou": "questions.py:950",
+   "ou": "questions.py:956",
    "texte": "Je zit op {0} incidenten."
   },
   {
@@ -10116,439 +10152,451 @@
   {
    "fr": " litre",
    "en": " litres",
-   "ou": "strategy.py:360",
+   "ou": "strategy.py:380",
    "texte": " liter"
   },
   {
    "fr": " % d'énergie",
    "en": " % energy",
-   "ou": "strategy.py:363",
+   "ou": "strategy.py:383",
    "texte": " % energie"
   },
   {
    "fr": "C'est juste, mais on ne s'arrête pas. Économise environ {0} par tour.",
    "en": "It's tight, but we're not stopping. Save about {0} a lap.",
-   "ou": "strategy.py:372",
+   "ou": "strategy.py:392",
    "texte": "Het is krap, maar we stoppen niet. Bespaar ongeveer {0} per ronde."
   },
   {
    "fr": "Pas d'arrêt : un passage au stand coûterait trop cher. Gagne juste {0} par tour.",
    "en": "No stop: pitting would cost too much. Just save {0} a lap.",
-   "ou": "strategy.py:380",
+   "ou": "strategy.py:400",
    "texte": "Geen stop: een pitstop zou te veel kosten. Bespaar gewoon {0} per ronde."
   },
   {
    "fr": "Tu as ce qu'il faut pour aller au bout, pas besoin de rentrer.",
    "en": "You've got enough to make the finish, no need to pit.",
-   "ou": "strategy.py:396",
+   "ou": "strategy.py:416",
    "texte": "Je hebt genoeg tot de finish, geen stop nodig."
   },
   {
    "fr": "Essence bonne jusqu'à l'arrivée, pas d'arrêt.",
    "en": "Fuel's good to the end, no stop.",
-   "ou": "strategy.py:400",
+   "ou": "strategy.py:420",
    "texte": "Brandstof genoeg tot de finish, geen stop."
   },
   {
    "fr": "C'est bon pour l'essence, on va au bout sans rentrer.",
    "en": "Fuel is good, we go to the end without pitting.",
-   "ou": "strategy.py:401",
+   "ou": "strategy.py:421",
    "texte": "De brandstof is goed, we gaan zonder stop tot het einde."
   },
   {
    "fr": "Plus d'arrêt prévu, tu as assez pour finir. Concentre-toi sur le pilotage.",
    "en": "No more stops, you've got enough to finish. Just drive.",
-   "ou": "strategy.py:402",
+   "ou": "strategy.py:422",
    "texte": "Geen stops meer, je hebt genoeg om te finishen. Gewoon rijden."
   },
   {
-   "fr": "Lève un peu plus tôt avant les freinages.",
-   "en": "Lift a bit earlier before braking.",
-   "ou": "strategy.py:43",
-   "texte": "Ga iets eerder van het gas voor het remmen."
+   "fr": "énergie à {0} %, de quoi faire 1 tour",
+   "en": "energy to {0} %, enough for 1 lap",
+   "ou": "strategy.py:46",
+   "texte": "energie op {0} %, genoeg voor 1 ronde"
   },
   {
    "fr": "Changement de plan : l'économie n'a pas suffi, on repasse à {0} arrêts. Je mets juste ce qu'il faut à chaque arrêt, pas le plein.",
    "en": "Change of plan: the saving wasn't enough, back to {0} stops. I'll put in just what each stint needs, not a full tank.",
-   "ou": "strategy.py:449",
+   "ou": "strategy.py:469",
    "texte": "Planwijziging: het besparen was niet genoeg, terug naar {0} stops. Ik tank bij elke stop alleen wat nodig is, niet vol."
+  },
+  {
+   "fr": "énergie à {0} %, de quoi faire {1} tours",
+   "en": "energy to {0} %, enough for {1} laps",
+   "ou": "strategy.py:47",
+   "texte": "energie op {0} %, genoeg voor {1} ronden"
   },
   {
    "fr": "Il manque un peu d'essence pour finir. Si tu économises {0} litre par tour, on évite l'arrêt.",
    "en": "We're a little short on fuel. Save {0} litres a lap and we can skip the stop.",
-   "ou": "strategy.py:484",
+   "ou": "strategy.py:504",
    "texte": "We komen een beetje brandstof tekort. Spaar {0} liter per ronde en we slaan de stop over."
   },
   {
    "fr": "On est juste en essence. Gagne {0} litre par tour et on va au bout sans s'arrêter.",
    "en": "Fuel is tight. Find {0} litres a lap and we go to the end without stopping.",
-   "ou": "strategy.py:488",
+   "ou": "strategy.py:508",
    "texte": "De brandstof is krap. Spaar {0} liter per ronde en we rijden zonder stop door."
   },
   {
    "fr": "Si tu veux éviter l'arrêt, il faut {0} litre de moins par tour. Lift and coast, c'est jouable.",
    "en": "To skip the stop we need {0} litres less a lap. Lift and coast, it's doable.",
-   "ou": "strategy.py:496",
+   "ou": "strategy.py:516",
    "texte": "Om de stop over te slaan hebben we {0} liter minder per ronde nodig. Lift and coast, dat is te doen."
   },
   {
    "fr": "Sur ton écran des stands, l'essence est à {0} litres : il en faut {1}. Corrige-la avant de rentrer.",
    "en": "Your pit screen has {0} litres of fuel: you need {1}. Fix it before you pit.",
-   "ou": "strategy.py:602",
+   "ou": "strategy.py:622",
    "texte": "Op je pitscherm staat de brandstof op {0} liter: je hebt er {1} nodig. Pas het aan voor je binnenkomt."
+  },
+  {
+   "fr": "Lève un peu plus tôt avant les freinages.",
+   "en": "Lift a bit earlier before braking.",
+   "ou": "strategy.py:63",
+   "texte": "Ga iets eerder van het gas voor het remmen."
   },
   {
    "fr": "{0} litre{1}",
    "en": "{0} litre{1} of fuel",
-   "ou": "strategy.py:615",
+   "ou": "strategy.py:635",
    "texte": "{0} liter brandstof"
   },
   {
    "fr": "et on répare tout",
    "en": "and full repairs",
-   "ou": "strategy.py:638",
+   "ou": "strategy.py:658",
    "texte": "en alles repareren"
   },
   {
    "fr": "et on répare la carrosserie",
    "en": "and we fix the bodywork",
-   "ou": "strategy.py:638",
+   "ou": "strategy.py:658",
    "texte": "en de carrosserie repareren"
-  },
-  {
-   "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
-   "en": "Lift a bit earlier {0}, at the end of the long straight.",
-   "ou": "strategy.py:64",
-   "texte": "Ga iets eerder van het gas {0}, aan het einde van het lange rechte stuk."
   },
   {
    "fr": "et on ne répare pas",
    "en": "and no repairs",
-   "ou": "strategy.py:641",
+   "ou": "strategy.py:661",
    "texte": "en geen reparatie"
   },
   {
    "fr": "Box, box ce tour ! Vérifie ton menu des stands : {0}.",
    "en": "Box, box this lap! Check your pit menu: {0}.",
-   "ou": "strategy.py:655",
+   "ou": "strategy.py:675",
    "texte": "Box, box deze ronde! Controleer je pitmenu: {0}."
   },
   {
    "fr": "Box, box ce tour ! On met {0}.",
    "en": "Box, box this lap! {0}.",
-   "ou": "strategy.py:665",
+   "ou": "strategy.py:685",
    "texte": "Box, box deze ronde! We gaan voor {0}."
   },
   {
    "fr": "Tu rentres à la fin de ce tour, box box ! On met {0}.",
    "en": "Pit at the end of this lap, box box! {0}.",
-   "ou": "strategy.py:666",
+   "ou": "strategy.py:686",
    "texte": "Aan het einde van deze ronde naar binnen, box box! We gaan voor {0}."
   },
   {
    "fr": "Box box box ! L'équipe est prête : {0}.",
    "en": "Box box box! The crew is ready: {0}.",
-   "ou": "strategy.py:667",
+   "ou": "strategy.py:687",
    "texte": "Box box box! De crew staat klaar: {0}."
   },
   {
    "fr": "Ce tour, c'est le bon : box, box ! Au programme, {0}.",
    "en": "This is the lap: box, box! On the list, {0}.",
-   "ou": "strategy.py:668",
+   "ou": "strategy.py:688",
    "texte": "Dit is de ronde: box, box! Op het programma: {0}."
   },
   {
    "fr": "Box cette fois ! Attention à la limite de vitesse dans la voie des stands. On met {0}.",
    "en": "Box this time! Watch the pit speed limit. {0}.",
-   "ou": "strategy.py:669",
+   "ou": "strategy.py:689",
    "texte": "Deze keer box! Let op de snelheidslimiet in de pitstraat. We gaan voor {0}."
-  },
-  {
-   "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
-   "en": "Lift a bit earlier {0} and {1}, at the end of the straights.",
-   "ou": "strategy.py:68",
-   "texte": "Ga iets eerder van het gas {0} en {1}, aan het einde van de rechte stukken."
   },
   {
    "fr": "Box, box !",
    "en": "Box, box!",
-   "ou": "strategy.py:686",
+   "ou": "strategy.py:706",
    "texte": "Box, box!"
   },
   {
    "fr": "Arrêt dans {0} tours. Règle le menu des stands dans le volant : {1}.",
    "en": "Pit stop in {0} laps. Set the pit menu on your wheel: {1}.",
-   "ou": "strategy.py:692",
+   "ou": "strategy.py:712",
    "texte": "Stop over {0} rondes. Stel het pitmenu op je stuur in: {1}."
   },
   {
    "fr": "Arrêt dans {0} tours. Prévu : {1}.",
    "en": "Pit stop in {0} laps. Plan: {1}.",
-   "ou": "strategy.py:704",
+   "ou": "strategy.py:724",
    "texte": "Pitstop over {0} ronden. Plan: {1}."
   },
   {
    "fr": "On s'arrête dans {0} tours. L'équipe prépare {1}.",
    "en": "We stop in {0} laps. The crew is getting {1} ready.",
-   "ou": "strategy.py:705",
+   "ou": "strategy.py:725",
    "texte": "We stoppen over {0} ronden. De crew maakt {1} klaar."
   },
   {
    "fr": "Encore {0} tours et on rentre. Au menu : {1}.",
    "en": "{0} more laps and we pit. On the menu: {1}.",
-   "ou": "strategy.py:709",
+   "ou": "strategy.py:729",
    "texte": "Nog {0} ronden en we komen binnen. Op het menu: {1}."
   },
   {
    "fr": "Prépare-toi, box dans {0} tours. On met {1}.",
    "en": "Get ready, box in {0} laps. {1}.",
-   "ou": "strategy.py:710",
+   "ou": "strategy.py:730",
    "texte": "Maak je klaar, box over {0} ronden. We gaan voor {1}."
   },
   {
    "fr": "l'énergie",
    "en": "energy",
-   "ou": "strategy.py:716",
+   "ou": "strategy.py:736",
    "texte": "de energie"
   },
   {
    "fr": "l'essence",
    "en": "fuel",
-   "ou": "strategy.py:716",
+   "ou": "strategy.py:736",
    "texte": "de brandstof"
   },
   {
    "fr": "{0} arrêt{1}",
    "en": "{0} stop{1}",
-   "ou": "strategy.py:718",
+   "ou": "strategy.py:738",
    "texte": "{0} {1?stops:stop}"
   },
   {
    "fr": "Conso {0} litres par tour. Autonomie {1} tours, c'est {2} qui limite. Il faudra {3}.",
    "en": "Using {0} litres a lap. Range {1} laps, {2} is the limit. We need {3}.",
-   "ou": "strategy.py:724",
+   "ou": "strategy.py:744",
    "texte": "Verbruik {0} liter per ronde. Bereik {1} ronden, {2} is de beperkende factor. We hebben {3} nodig."
   },
   {
    "fr": "Point stratégie : tu consommes {0} litres au tour, ça fait {1} tours d'autonomie. On part sur {2}, c'est {3} qui décide.",
    "en": "Strategy update: {0} litres a lap, that's {1} laps of range. We're on {2}, {3} decides.",
-   "ou": "strategy.py:728",
+   "ou": "strategy.py:748",
    "texte": "Strategie-update: {0} liter per ronde, dat is {1} ronden bereik. We gaan voor {2}, {3} beslist."
   },
   {
    "fr": "Le plan : {0}. Tu tiens {1} tours avec ce que tu as, à {2} litres par tour. C'est {3} qui limite.",
    "en": "The plan: {0}. You can do {1} laps on what you've got, at {2} litres a lap. {3} is the limit.",
-   "ou": "strategy.py:732",
+   "ou": "strategy.py:752",
    "texte": "Het plan: {0}. Met wat je hebt kun je {1} ronden rijden, bij {2} liter per ronde. {3} is de beperkende factor."
   },
   {
    "fr": "Il commence à pleuvoir, attention à l'adhérence.",
    "en": "It's starting to rain, watch the grip.",
-   "ou": "strategy.py:751",
+   "ou": "strategy.py:771",
    "texte": "Het begint te regenen, let op de grip."
   },
   {
    "fr": "Quelques gouttes sur le circuit, sois doux sur les gaz.",
    "en": "Some drops on track, be gentle on the throttle.",
-   "ou": "strategy.py:752",
+   "ou": "strategy.py:772",
    "texte": "Een paar druppels op de baan, rustig met het gas."
   },
   {
    "fr": "La pluie arrive. Freine un peu plus tôt et méfie-toi des vibreurs.",
    "en": "Rain's coming. Brake a bit earlier and watch the kerbs.",
-   "ou": "strategy.py:753",
+   "ou": "strategy.py:773",
    "texte": "De regen komt eraan. Rem iets eerder en let op de kerbs."
   },
   {
    "fr": "Ça commence à mouiller, garde de la marge.",
    "en": "It's getting wet out there, keep some margin.",
-   "ou": "strategy.py:757",
+   "ou": "strategy.py:777",
    "texte": "Het wordt nat daarbuiten, hou wat marge."
   },
   {
    "fr": "Pluie {0} %",
    "en": "Rain {0} %",
-   "ou": "strategy.py:767",
+   "ou": "strategy.py:787",
    "texte": "Regen {0} %"
   },
   {
    "fr": "Sec",
    "en": "Dry",
-   "ou": "strategy.py:767",
+   "ou": "strategy.py:787",
    "texte": "Droog"
   },
   {
    "fr": "Piste mouillée — pneus pluie conseillés",
    "en": "Wet track — wets recommended",
-   "ou": "strategy.py:771",
+   "ou": "strategy.py:791",
    "texte": "Natte baan — regenbanden aanbevolen"
   },
   {
    "fr": "La piste est bien mouillée, on passe en pneus pluie au prochain arrêt.",
    "en": "Track's properly wet, we go to wets at the next stop.",
-   "ou": "strategy.py:777",
+   "ou": "strategy.py:797",
    "texte": "De baan is echt nat, we gaan bij de volgende stop naar regenbanden."
   },
   {
    "fr": "Ça devient trop mouillé pour les slicks. Pneus pluie au prochain arrêt.",
    "en": "Too wet for slicks now. Wets at the next stop.",
-   "ou": "strategy.py:781",
+   "ou": "strategy.py:801",
    "texte": "Te nat voor slicks. Regenbanden bij de volgende stop."
   },
   {
    "fr": "On change de plan : pneus pluie au prochain passage au stand.",
    "en": "Change of plan: wets at the next stop.",
-   "ou": "strategy.py:785",
+   "ou": "strategy.py:805",
    "texte": "Plan gewijzigd: regenbanden bij de volgende stop."
   },
   {
    "fr": "Piste sèche — repasser en slicks",
    "en": "Drying track — back to slicks",
-   "ou": "strategy.py:792",
+   "ou": "strategy.py:812",
    "texte": "De baan droogt op — terug naar slicks"
   },
   {
    "fr": "La piste sèche, on repasse en slicks au prochain arrêt.",
    "en": "Track is drying, back to slicks at the next stop.",
-   "ou": "strategy.py:798",
+   "ou": "strategy.py:818",
    "texte": "De baan droogt op, bij de volgende stop terug naar slicks."
   },
   {
    "fr": "Une trajectoire sèche apparaît. Slicks au prochain arrêt.",
    "en": "A dry line is coming. Slicks at the next stop.",
-   "ou": "strategy.py:799",
+   "ou": "strategy.py:819",
    "texte": "Er komt een droge lijn. Slicks bij de volgende stop."
   },
   {
    "fr": "Ça sèche bien. On remet les slicks au prochain passage.",
    "en": "It's drying nicely. Slicks back on at the next stop.",
-   "ou": "strategy.py:800",
+   "ou": "strategy.py:820",
    "texte": "Het droogt mooi op. Bij de volgende stop weer slicks erop."
   },
   {
    "fr": "Pluie {0} %, piste humide à {1} %",
    "en": "Rain {0} %, track {1} % wet",
-   "ou": "strategy.py:806",
+   "ou": "strategy.py:826",
    "texte": "Regen {0} %, baan {1} % nat"
+  },
+  {
+   "fr": "Lève le pied un peu plus tôt {0}, au bout de la grande ligne droite.",
+   "en": "Lift a bit earlier {0}, at the end of the long straight.",
+   "ou": "strategy.py:84",
+   "texte": "Ga iets eerder van het gas {0}, aan het einde van het lange rechte stuk."
   },
   {
    "fr": "Neutralisation : tu devais t'arrêter dans {0} tour{1}. Les stands sont fermés, je te dis dès qu'ils ouvrent.",
    "en": "Neutralisation: you were due to pit in {0} lap{1}. Pits are closed, I'll tell you as soon as they open.",
-   "ou": "strategy.py:835",
+   "ou": "strategy.py:855",
    "texte": "Neutralisatie: je moest over {0} {1?rondes:ronde} stoppen. De pits zijn dicht, ik zeg het zodra ze opengaan."
   },
   {
    "fr": "Neutralisation ! Tu devais t'arrêter dans {0} tour{1} : rentre maintenant, l'arrêt te coûte beaucoup moins de temps pendant que les autres roulent au ralenti. Dis « je rentre » et je prépare le menu.",
    "en": "Neutralisation! You were due to pit in {0} lap{1}: box now, the stop costs far less time while everyone is slow. Say \"I'm pitting\" and I'll set the menu.",
-   "ou": "strategy.py:849",
+   "ou": "strategy.py:869",
    "texte": "Neutralisatie! Je moest over {0} {1?rondes:ronde} stoppen: kom nu binnen, de stop kost je veel minder tijd terwijl de rest langzaam rijdt. Zeg 'ik kom binnen' en ik zet het menu klaar."
+  },
+  {
+   "fr": "Lève le pied un peu plus tôt {0} et {1}, au bout des lignes droites.",
+   "en": "Lift a bit earlier {0} and {1}, at the end of the straights.",
+   "ou": "strategy.py:88",
+   "texte": "Ga iets eerder van het gas {0} en {1}, aan het einde van de rechte stukken."
   },
   {
    "fr": "Drapeau jaune ! Ralentis.",
    "en": "Full course yellow! Slow down.",
-   "ou": "strategy.py:866",
+   "ou": "strategy.py:886",
    "texte": "Full course yellow! Rustig aan."
   },
   {
    "fr": "Drapeau jaune sur tout le circuit, on ralentit !",
    "en": "Full course yellow, slow it down!",
-   "ou": "strategy.py:867",
+   "ou": "strategy.py:887",
    "texte": "Full course yellow, gas eraf!"
   },
   {
    "fr": "Drapeau jaune ! Pas de dépassement, on lève le pied.",
    "en": "Full course yellow! No overtaking, ease off.",
-   "ou": "strategy.py:868",
+   "ou": "strategy.py:888",
    "texte": "Full course yellow! Niet inhalen, gas terug."
   },
   {
    "fr": "Fin du drapeau jaune, la course reprend.",
    "en": "Yellow's over, we're racing again.",
-   "ou": "strategy.py:880",
+   "ou": "strategy.py:900",
    "texte": "Geel is voorbij, we racen weer."
   },
   {
    "fr": "Vert, vert, vert ! On repart à l'attaque.",
    "en": "Green, green, green! Back to racing.",
-   "ou": "strategy.py:881",
+   "ou": "strategy.py:901",
    "texte": "Groen, groen, groen! We racen weer."
   },
   {
    "fr": "C'est reparti, la piste est libre. Remets les pneus en température.",
    "en": "We're back on, track is clear. Get the heat back in the tyres.",
-   "ou": "strategy.py:882",
+   "ou": "strategy.py:902",
    "texte": "We gaan weer, baan vrij. Breng de banden weer op temperatuur."
   },
   {
    "fr": "Drapeau bleu, voiture plus rapide derrière. Laisse-la passer.",
    "en": "Blue flag, faster car behind. Let it through.",
-   "ou": "strategy.py:904",
+   "ou": "strategy.py:924",
    "texte": "Blauwe vlag, snellere auto achter je. Laat hem erdoor."
   },
   {
    "fr": "Bleu ! Une voiture plus rapide arrive, garde ta ligne et laisse passer.",
    "en": "Blue flag! Faster car coming, hold your line and let it by.",
-   "ou": "strategy.py:905",
+   "ou": "strategy.py:925",
    "texte": "Blauw! Er komt een snellere auto, houd je lijn en laat hem erdoor."
   },
   {
    "fr": "Drapeau à damier, séance terminée.",
    "en": "Chequered flag, session over.",
-   "ou": "strategy.py:921",
+   "ou": "strategy.py:941",
    "texte": "Geblokte vlag, sessie voorbij."
   },
   {
    "fr": "Damier ! Fin de la séance, rentre tranquillement.",
    "en": "Chequered flag! Session done, bring it in easy.",
-   "ou": "strategy.py:922",
+   "ou": "strategy.py:942",
    "texte": "Geblokte vlag! Einde van de sessie, kom rustig binnen."
   },
   {
    "fr": "Drapeau à damier ! Bien joué.",
    "en": "Chequered flag! Well done.",
-   "ou": "strategy.py:935",
+   "ou": "strategy.py:955",
    "texte": "Geblokte vlag! Goed gedaan."
   },
   {
    "fr": "Et c'est le drapeau à damier ! Superbe course, merci pour le boulot.",
    "en": "And that's the chequered flag! Great race, thanks for the work.",
-   "ou": "strategy.py:936",
+   "ou": "strategy.py:956",
    "texte": "En daar is de geblokte vlag! Sterke race, bedankt voor het werk."
   },
   {
    "fr": "Damier ! Course terminée, bravo. Tour de décélération tranquille.",
    "en": "Chequered flag! Race done, well driven. Easy on the cool-down lap.",
-   "ou": "strategy.py:940",
+   "ou": "strategy.py:960",
    "texte": "Geblokte vlag! Race voorbij, goed gereden. Rustig aan in de uitloopronde."
   },
   {
    "fr": "C'est fini ! Beau travail, toute l'équipe est contente.",
    "en": "That's it! Great job, the whole team is happy.",
-   "ou": "strategy.py:944",
+   "ou": "strategy.py:964",
    "texte": "Dat was het! Sterk werk, het hele team is blij."
   },
   {
    "fr": "Drapeau à damier ! Merci pour cette course, c'était un plaisir.",
    "en": "Chequered flag! Thanks for that race, it was a pleasure.",
-   "ou": "strategy.py:947",
+   "ou": "strategy.py:967",
    "texte": "Geblokte vlag! Bedankt voor deze race, het was een genoegen."
   },
   {
    "fr": "Damier ! Superbe boulot, toute l'équipe est fière de toi.",
    "en": "Chequered flag! Superb work, the whole team is proud of you.",
-   "ou": "strategy.py:951",
+   "ou": "strategy.py:971",
    "texte": "Geblokte vlag! Geweldig werk, het hele team is trots op je."
   },
   {
    "fr": "Drapeau à damier ! Tu peux lâcher le volant, c'est fini.",
    "en": "Chequered flag! You can let go of the wheel now, it's over.",
-   "ou": "strategy.py:957",
+   "ou": "strategy.py:977",
    "texte": "Geblokte vlag! Je mag het stuur loslaten, het is voorbij."
   },
   {
    "fr": "Damier ! Tour de décélération, et pas de burn-out devant les stands.",
    "en": "Chequered flag! Cool-down lap, and no burnouts in front of the pits.",
-   "ou": "strategy.py:961",
+   "ou": "strategy.py:981",
    "texte": "Geblokte vlag! Uitloopronde, en geen burnouts voor de pits."
   },
   {

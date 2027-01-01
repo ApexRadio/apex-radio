@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **L'énergie en tours** : l'ingé dit « énergie à 63 %, de quoi faire 6 tours » (box box, plan, menu des stands). Tu peux aussi commander en tours : « mets de quoi faire 8 tours », « 8 tours d'énergie », et demander « combien d'énergie pour 8 tours ? ».
+- 🇬🇧 **Energy in laps**: the engineer says "energy to 63 %, enough for 6 laps" (box box, plan, pit menu). You can also order in laps: "put enough for 8 laps", "8 laps of energy", and ask "how much energy for 8 laps?".
 - 🇫🇷 **Coéquipier et rivaux** : note un pilote « coéquipier » ou « rival » (« note le pilote devant comme rival », ou ⚙️ Réglages → Pilotes notés). En course, l'ingé te dit quand il rentre au stand et quand il gagne ou perd une place ; demande « où est mon coéquipier ? » / « où sont mes rivaux ? » pour sa place et l'écart (pilotes de ta catégorie).
 - 🇬🇧 **Teammate and rivals**: mark a driver as "teammate" or "rival" ("mark the driver ahead as rival", or ⚙️ Settings → Marked drivers). In the race, the engineer tells you when he pits and when he gains or loses a place; ask "where is my teammate?" / "where are my rivals?" for his place and gap (drivers in your class).
 - 🇫🇷 **Meilleur tour en course** : « Meilleur tour pour Dupont, 1 minute 46,2 », dans ta catégorie, au plus une fois toutes les 2 minutes. Coupé par défaut : ⚙️ Réglages → Conseils, « Meilleur tour en course ».

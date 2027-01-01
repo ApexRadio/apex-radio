@@ -336,6 +336,7 @@
           <div class="fsel-opt gm" data-game="rf2">rFactor 2</div>
           <div class="fsel-opt gm" data-game="ac1">Assetto Corsa</div>
           <div class="fsel-opt gm" data-game="iracing">iRacing</div>
+          <div class="fsel-opt gm" data-game="krp">Kart Racing Pro</div>
         </div>
       </span>
       <div class="racebtns" role="group" aria-label="En course">
@@ -424,7 +425,7 @@
         <div id="dischint" class="sub" style="font-family:inherit;color:var(--accent)"></div>
         <details style="font-size:13px;margin-top:8px"><summary id="disclisth" data-en="All the steps">Toutes les étapes</summary><ol id="disclist" style="padding-left:20px;margin:8px 0;display:flex;flex-direction:column;gap:5px"></ol></details>
       </section>
-      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start your game and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance ton jeu et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p><p id="wgames"><span>Le Mans Ultimate</span> · <span>Assetto Corsa EVO</span> · <span>Assetto Corsa</span> · <span>Assetto Corsa Competizione</span> · <span>Automobilista 2</span> · <span>RaceRoom</span> · <span>rFactor 2</span> · <span>iRacing <span data-en="(beta)">(bêta)</span></span></p>
+      <div id="wait" class="card"><div class="logo" style="font-size:34px">APEX//RADIO</div><p id="waitmsg" data-en="Start your game and get in your car: the dashboard will show up by itself.<br><small>Automobilista 2: in the game, Options → System → Shared Memory → &laquo; Project CARS 2 &raquo;.</small>">Lance ton jeu et monte dans ta voiture : le tableau de bord s'affichera tout seul.<br><small>Automobilista 2 : dans le jeu, Options → Système → Mémoire partagée → « Project CARS 2 ».</small></p><p id="wgames"><span>Le Mans Ultimate</span> · <span>Assetto Corsa EVO</span> · <span>Assetto Corsa</span> · <span>Assetto Corsa Competizione</span> · <span>Automobilista 2</span> · <span>RaceRoom</span> · <span>rFactor 2</span> · <span>iRacing <span data-en="(beta)">(bêta)</span></span> · <span>Kart Racing Pro <span data-en="(beta)">(bêta)</span></span></p>
         <div id="teamw" hidden>
           <div class="sub" style="letter-spacing:.2em;color:#FF2E88" data-en="TEAMMATE MODE">MODE ÉQUIPIER</div>
           <div id="tm_who" style="font-size:26px;font-weight:700;margin:6px 0"></div>
@@ -628,7 +629,7 @@
             <div id="sclist" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
           </details>
       <div class="setrow"><span data-en="Stream Deck plugin (keys, flags on the whole deck)">Plugin Stream Deck (touches, drapeaux sur tout le Stream Deck)</span><div class="setctl"><button id="sdinst" data-en="Install">Installer</button></div></div>
-      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option><option value="rf2">rFactor 2</option><option value="ac1">Assetto Corsa</option><option value="iracing">iRacing</option></select></div></div>
+      <div class="setrow"><span data-en="Game to launch">Jeu à lancer</span><div class="setctl"><select id="gamesel" aria-label="Jeu" style="max-width:none;border:0;padding:2px 4px"><option value="lmu">Le Mans Ultimate</option><option value="acevo">Assetto Corsa EVO</option><option value="ams2">Automobilista 2</option><option value="r3e">RaceRoom</option><option value="acc">Assetto Corsa Competizione</option><option value="rf2">rFactor 2</option><option value="ac1">Assetto Corsa</option><option value="iracing">iRacing</option><option value="krp">Kart Racing Pro</option></select></div></div>
       <div class="setrow"><label for="autolmu" data-en="Launch my game when Apex opens">Lancer mon jeu à l'ouverture d'Apex</label><div class="setctl"><input type="checkbox" id="autolmu"></div></div>
       <div class="setrow" id="lmumoderow"><span data-en="Launch mode">Mode de lancement</span><div class="setctl"><select id="lmumode" aria-label="Mode de lancement" style="max-width:none;border:0;padding:2px 4px"></select></div></div>
     </section>
@@ -1951,7 +1952,7 @@ const obVoice = () => { OB.voiceTested = true; try { localStorage.setItem("apex_
 ["vtest", "vchoice", "vol", "outdev"].forEach(id => $(id) && $(id).addEventListener(id === "vtest" ? "click" : "change", obVoice));
 // ---- lancer Le Mans Ultimate (par Steam)
 let lmuClicked = 0, GAME = "lmu";
-const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC", rf2: "rF2", ac1: "AC1", iracing: "iRacing" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione", rf2: "rFactor 2", ac1: "Assetto Corsa", iracing: "iRacing" };
+const GAME_SHORT = { lmu: "LMU", acevo: "AC EVO", ams2: "AMS2", r3e: "R3E", acc: "ACC", rf2: "rF2", ac1: "AC1", iracing: "iRacing", krp: "KRP" }, GAME_LONG = { lmu: "Le Mans Ultimate", acevo: "Assetto Corsa EVO", ams2: "Automobilista 2", r3e: "RaceRoom", acc: "Assetto Corsa Competizione", rf2: "rFactor 2", ac1: "Assetto Corsa", iracing: "iRacing", krp: "Kart Racing Pro" };
 $("sdinst").addEventListener("click", () => fetch("/api/streamdeck", { method: "POST" }));
 function setGame(g) {
   GAME = g; $("gamesel").value = g; paintGames();

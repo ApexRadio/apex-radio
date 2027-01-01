@@ -2354,6 +2354,7 @@ R3E_STEAM_ID = 211500  # RaceRoom Racing Experience
 ACC_STEAM_ID = 805550  # Assetto Corsa Competizione
 RF2_STEAM_ID = 365960  # rFactor 2
 AC1_STEAM_ID = 244210  # Assetto Corsa
+KRP_STEAM_ID = 415600  # Kart Racing Pro
 GAME_NAMES = {
     "lmu": "Le Mans Ultimate",
     "acevo": "Assetto Corsa EVO",
@@ -2363,6 +2364,7 @@ GAME_NAMES = {
     "rf2": "rFactor 2",
     "ac1": "Assetto Corsa",
     "iracing": "iRacing",
+    "krp": "Kart Racing Pro",
 }
 
 
@@ -2523,6 +2525,8 @@ def launch_lmu(mode: str = "ask", game: str = "lmu") -> bool:
         return launch_steam_game(AC1_STEAM_ID, "Assetto Corsa")
     if game == "iracing":
         return launch_iracing()
+    if game == "krp":
+        return launch_steam_game(KRP_STEAM_ID, "Kart Racing Pro")
     url = f"steam://rungameid/{LMU_STEAM_ID}"
     try:
         if sys.platform == "win32":

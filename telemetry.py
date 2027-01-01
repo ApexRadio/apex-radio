@@ -793,6 +793,7 @@ GAME_LABELS = {
     "rf2": "rFactor 2",
     "ac1": "Assetto Corsa",
     "iracing": "iRacing",
+    "krp": "Kart Racing Pro",
 }
 
 
@@ -806,6 +807,7 @@ class AutoSource:
         from acevo import ACEvoSource
         from ams2 import AMS2Source
         from iracing import IRacingSource
+        from krp import KRPSource
         from raceroom import R3ESource
 
         self.lmu = LMUSource()
@@ -816,6 +818,7 @@ class AutoSource:
         self.rf2 = RF2Source()
         self.ac1 = AC1Source()
         self.iracing = IRacingSource()
+        self.krp = KRPSource()
         self.cur = self.lmu
         self._check = 0.0
 
@@ -824,7 +827,7 @@ class AutoSource:
         if now - self._check > 2:
             self._check = now
             new = self.lmu
-            for src in (self.ac1, self.acevo, self.ams2, self.r3e, self.acc, self.rf2, self.iracing):
+            for src in (self.ac1, self.acevo, self.ams2, self.r3e, self.acc, self.rf2, self.iracing, self.krp):
                 try:
                     if src.alive():
                         new = src
@@ -875,7 +878,7 @@ class AutoSource:
         return None if getattr(self, "stale", False) else self.cur.spot_sample()
 
     def close(self) -> None:
-        for src in (self.lmu, self.acevo, self.ams2, self.r3e, self.acc, self.rf2, self.ac1, self.iracing):
+        for src in (self.lmu, self.acevo, self.ams2, self.r3e, self.acc, self.rf2, self.ac1, self.iracing, self.krp):
             try:
                 src.close()
             except Exception:

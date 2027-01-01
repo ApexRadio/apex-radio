@@ -1,6 +1,8 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Kart Racing Pro (bêta)** : nouveau jeu, demandé par un joueur. Apex installe tout seul son petit plugin dans le dossier « plugins » du jeu (relance le jeu la première fois) : chronos, écarts, places, spotter, essence, annonces de course. Pas de pneus ni de dégâts (le jeu ne les donne pas). Premiers essais à faire.
+- 🇬🇧 **Kart Racing Pro (beta)**: new game, requested by a player. Apex installs its small plugin in the game's "plugins" folder by itself (restart the game the first time): lap times, gaps, places, spotter, fuel, race calls. No tyres or damage (the game doesn't provide them). First tests to do.
 - 🇫🇷 **L'énergie en tours** : l'ingé dit « énergie à 63 %, de quoi faire 6 tours » (box box, plan, menu des stands). Tu peux aussi commander en tours : « mets de quoi faire 8 tours », « 8 tours d'énergie », et demander « combien d'énergie pour 8 tours ? ».
 - 🇬🇧 **Energy in laps**: the engineer says "energy to 63 %, enough for 6 laps" (box box, plan, pit menu). You can also order in laps: "put enough for 8 laps", "8 laps of energy", and ask "how much energy for 8 laps?".
 - 🇫🇷 **Coéquipier et rivaux** : note un pilote « coéquipier » ou « rival » (« note le pilote devant comme rival », ou ⚙️ Réglages → Pilotes notés). En course, l'ingé te dit quand il rentre au stand et quand il gagne ou perd une place ; demande « où est mon coéquipier ? » / « où sont mes rivaux ? » pour sa place et l'écart (pilotes de ta catégorie).

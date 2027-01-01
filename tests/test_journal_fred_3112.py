@@ -273,3 +273,78 @@ def test_acc_essence_de_l_ecran_des_stands():
     s.pit_stops, s.mfd_fuel = 1, 33.0  # à 2 litres près : rien à dire
     e._acc_mfd(s, p, 200.0)
     assert said == []
+
+
+def test_tchat_social_stream_ninja():
+    """31/12 : YouTube, TikTok… par Social Stream Ninja : l'identifiant de session (ou un de ses liens) est nettoyé."""
+    import overlays
+
+    assert overlays.ssn_session("https://socialstream.ninja/dock.html?session=AbC123xyz&password=no") == "AbC123xyz"
+    assert overlays.ssn_session("AbC123xyz") == "AbC123xyz"
+    assert overlays.ssn_session("<script>") == ""
+    assert overlays.clean({"ssn": "AbC123xyz"})["ssn"] == "AbC123xyz"
+
+
+def test_setup_qualif_lu_dans_lmu(tmp_path):
+    """01/01 : l'avertissement « setup qualif chargé » se fie au setup chargé dans LMU, pas à l'historique du mode."""
+    import setups
+
+    w = setups.Workshop.__new__(setups.Workshop)
+    w._last_active = "Qatar\\APEX Oreca 07 Qatar ELMS Course"
+    assert w.loaded_name("Qatar") == "APEX Oreca 07 Qatar ELMS Course"
+    assert "qualif" not in w.loaded_name("Qatar").lower()
+
+
+def test_arret_garde_l_energie_annoncee():
+    """01/01 (joueur, Le Mans) : « box, énergie à 63 % » puis 55 % à l'entrée des stands. Le minimum annoncé reste."""
+    import strategy
+
+    eng = strategy.Engineer.__new__(strategy.Engineer)
+    eng._per_lap = lambda attr, safe=False: 7.7 if attr == "fuel" else 0.097
+    eng.relay_tyres = False
+    s = NS(fuel=20.0, fuel_capacity=110.0, energy=0.18, pit_stops=1)
+    box = strategy.Plan()
+    box.ready, box.laps_until_box, box.stops_needed, box.fuel_total, box.energy_target = True, 0, 1, 66.0, 0.63
+    eng._note_announced(s, box)
+    eng.plan = strategy.Plan()
+    eng.plan.ready, eng.plan.pit_now = True, True  # déjà un plan « arrêt maintenant » : l'ancien code oubliait le 63 %
+    p = strategy.Plan()
+    p.laps_to_finish = 4.5
+    strategy.Engineer._pit_now(eng, s, p, 7.7, 0.097)
+    assert p.energy_target >= 0.63 and p.fuel_total >= 66.0
+    s.pit_stops = 2  # arrêt suivant : l'ancien minimum ne compte plus
+    p = strategy.Plan()
+    p.laps_to_finish = 4.5
+    strategy.Engineer._pit_now(eng, s, p, 7.7, 0.097)
+    assert p.energy_target < 0.63
+
+
+def test_dans_tes_roues_une_fois_par_voiture_qui_te_prend_un_tour():
+    """01/01 : « Il est dans tes roues, laisse-le passer » 29 fois pour des voitures qui avaient déjà pris un tour."""
+    from alerts import Traffic
+
+    i18n.set_lang("fr")
+    t = Traffic()
+    said = []
+    me = {"me": True, "c": "HY", "cls": "Hypercar", "f": 0.5, "laps": 10}
+    pace = {"HY": 200.0}
+    now = 1000.0
+    for _ in range(6):  # la même voiture, un tour devant, repasse sous les 60 m toutes les 3 minutes
+        for dm in (200, 100, 50, 30):
+            c = {"id": 3, "c": "HY", "cls": "Hypercar", "f": 0.5 - dm / 13600, "laps": 11}
+            t._faster_behind(
+                NS(track_len=13600.0, cars=[me, c], session="course"), me, pace, 200.0, 68.0, now, lambda _k, m, **kw: said.append(m)
+            )
+            now += 3
+        now += 180
+    assert sum("roues" in m for m in said) == 1, said
+
+
+def test_te_taire_comme_silence():
+    """01/01 : « Je t'invite à te taire » donnait « Pas compris »."""
+    import questions
+    from telemetry import Snapshot
+
+    i18n.set_lang("fr")
+    r = questions.answer("Je t'invite à te taire.", Snapshot(), __import__("strategy").Plan())
+    assert "urgent" in r, r

@@ -60,6 +60,9 @@ DEFAULT = {
     "drapeaux": False,
     "ecarts": False,
     "twitch": "",  # nom de la chaîne Twitch dont on affiche le tchat (lecture seule, sans compte ni mot de passe)
+    # 31/12 : identifiant de session Social Stream Ninja (logiciel gratuit qui regroupe les tchats YouTube, TikTok, Twitch,
+    # Kick…) : s'il est rempli, le bloc tchat affiche ces messages-là au lieu du seul tchat Twitch
+    "ssn": "",
     "radar_range": 30,  # m : distance de vue
     "radar_hide": True,  # caché quand aucune voiture n'est dans le radar
     "radar_label": "pos",  # « pos » : position dans la catégorie sur chaque voiture ; « none » : rien
@@ -98,6 +101,15 @@ def twitch_channel(v) -> str:
     return t if re.fullmatch(r"[a-z0-9_]{3,25}", t) else ""
 
 
+def ssn_session(v) -> str:
+    """Identifiant de session Social Stream Ninja, ou le lien d'une de ses pages (…?session=XXXX) -> « XXXX »."""
+    t = str(v or "").strip()
+    m = re.search(r"[?&]session=([^&#\s]+)", t)
+    if m:
+        t = m.group(1)
+    return t if re.fullmatch(r"[A-Za-z0-9_-]{4,64}", t) else ""
+
+
 def clean(cfg: dict | None) -> dict:
     """Réglages valides, complétés par les valeurs par défaut."""
     c = dict(DEFAULT)
@@ -115,6 +127,7 @@ def clean(cfg: dict | None) -> dict:
         # 29/12 (Laurent) : plus de réglage pour ce qui est écrit sur les voitures du radar, ses couleurs et s'il se
         # cache quand personne n'est proche : les valeurs par défaut pour tout le monde (position, catégorie, caché)
         c["twitch"] = twitch_channel(cfg.get("twitch", ""))
+        c["ssn"] = ssn_session(cfg.get("ssn", ""))
         if cfg.get("delta_ref") in {"session", "record"}:
             c["delta_ref"] = cfg["delta_ref"]
         try:
@@ -568,6 +581,7 @@ def data(snap, times: dict, radio: list, cfg: dict, now: float | None = None, pl
         "scales": {b: block_scale(cfg, b) for b in BLOCKS},
         "rcfg": {"label": cfg.get("radar_label", "pos"), "colors": cfg.get("radar_colors", "cls")},
         "twitch": cfg.get("twitch", ""),
+        "ssn": cfg.get("ssn", ""),
         "flag": flags(snap) if cfg.get("drapeaux") else None,
         "gaps": gaps(snap) if cfg.get("ecarts") else None,
     }

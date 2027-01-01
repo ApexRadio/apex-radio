@@ -247,12 +247,21 @@ class Engineer:
             p.energy_target = min(1.0, max(s.energy, (stint + max(MARGIN_LAPS, ENERGY_MARGIN_LAPS)) * max(epl, epl_safe)))
         # 27/12 : « Box box ! énergie à 100 % » puis menu réglé à 97 % au stand (recalcul à l'entrée des stands).
         # Ce qui a été annoncé pour cet arrêt reste le minimum : le pilote a entendu 100 %, on met 100 %
+        # 01/01 (journal d'un joueur, Le Mans 90 min) : « Box box, énergie à 63 % », menu réglé à 63 %, puis 55 % à
+        # l'entrée des stands. On ne regardait que le plan d'avant : après quelques instants dans la voie des stands,
+        # c'était déjà un plan « arrêt maintenant » et le minimum annoncé était perdu. Il est gardé pour cet arrêt.
+        mins = []
         prev = getattr(self, "plan", None)
         if prev is not None and getattr(prev, "ready", False) and not getattr(prev, "pit_now", False):
-            if p.energy_target is not None and getattr(prev, "energy_target", None):
-                p.energy_target = min(1.0, max(p.energy_target, prev.energy_target))
-            if getattr(prev, "fuel_total", None) and prev.fuel_total > p.fuel_total:
-                p.fuel_total = min(s.fuel_capacity or 999, prev.fuel_total)
+            mins.append((getattr(prev, "fuel_total", None), getattr(prev, "energy_target", None)))
+        ann = getattr(self, "_announced", None)
+        if ann and ann[0] == getattr(s, "pit_stops", 0):
+            mins.append(ann[1:])
+        for fuel_total, energy_target in mins:
+            if p.energy_target is not None and energy_target:
+                p.energy_target = min(1.0, max(p.energy_target, energy_target))
+            if fuel_total and fuel_total > p.fuel_total:
+                p.fuel_total = min(s.fuel_capacity or 999, fuel_total)
                 p.fuel_to_add = max(0.0, p.fuel_total - s.fuel)
         if getattr(self, "relay_tyres", False):
             p.change_tyres = True
@@ -267,6 +276,12 @@ class Engineer:
             if here and here[0].get("tyres") is not None:
                 p.change_tyres = bool(here[0]["tyres"])
         p.pit_now = True
+
+    def _note_announced(self, s, p) -> None:
+        """Quantités du plan au moment où le box est annoncé (dernier tour avant l'arrêt) : le minimum pour cet arrêt."""
+        if getattr(p, "laps_until_box", None) is None or p.laps_until_box > 1 or not getattr(p, "stops_needed", 0):
+            return
+        self._announced = (getattr(s, "pit_stops", 0), getattr(p, "fuel_total", None), getattr(p, "energy_target", None))
 
     def update(self, s: Snapshot) -> Plan:
         if not s.on_track:
@@ -588,6 +603,8 @@ class Engineer:
 
         self._pit_calls(s, p)
         self._acc_mfd(s, p, et)
+        if not p.pit_now:
+            self._note_announced(s, p)
         self.plan = p
         return p
 

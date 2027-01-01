@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Arrêt au stand** : la quantité annoncée au « box box » reste le minimum à l'entrée des stands (l'énergie pouvait baisser de 63 % à 55 %).
+- 🇬🇧 **Pit stop**: the amount called at "box box" stays the minimum at pit entry (energy could drop from 63% to 55%).
+- 🇫🇷 **« Il est dans tes roues »** : une seule fois par voiture qui te prend un tour (il pouvait le redire sans arrêt quand tu es loin derrière).
+- 🇬🇧 **"He's right behind you"**: once per car lapping you (it could repeat endlessly when you're far behind).
 - 🇫🇷 **ACC, essence de l'écran des stands** : ACC ne laisse pas Apex régler l'arrêt, mais il dit ce que tu as réglé. À l'approche de l'arrêt, si l'essence de ton écran des stands est loin de ce qu'il faut, l'ingé te le dit (« l'essence est à 20 litres : il en faut 34 »).
 - 🇬🇧 **ACC, pit screen fuel**: ACC doesn't let Apex set the stop, but it tells what you set. Before the stop, if the fuel on your pit screen is far from what you need, the engineer tells you ("20 litres set: you need 34").
 - 🇫🇷 **rFactor 2** : Apex regarde (sans rien changer) si le jeu donne son menu des stands comme LMU, et l'écrit dans le journal. Si c'est le cas, on pourra le régler à la voix comme sur LMU.
@@ -9,6 +13,8 @@
 - 🇬🇧 **2 new overlays**: "Flags" (yellow, sector yellow, blue, penalty, invalid lap; it pulses for a penalty or full course yellow and disappears when all is clear) and "Gaps" (the car ahead and behind in your class, the gap and what it does per lap: green when it's good for you, red otherwise).
 - 🇫🇷 **Overlay « Tchat Twitch »** : les derniers messages du tchat de ta chaîne par-dessus le jeu (et en VR avec OpenKneeboard). Dans les réglages des overlays : coche « Tchat Twitch » et écris le nom de ta chaîne. Lecture seule : pas de compte ni de mot de passe, rien n'est envoyé dans le tchat.
 - 🇬🇧 **"Twitch chat" overlay**: the latest messages of your channel's chat on top of the game (and in VR with OpenKneeboard). In the overlay settings, tick "Twitch chat" and type your channel name. Read only: no account or password, nothing is sent to the chat.
+- 🇫🇷 **Tchat YouTube, TikTok, Kick… dans le même overlay** : avec Social Stream Ninja (logiciel gratuit qui regroupe tous tes tchats), colle son identifiant de session dans les réglages des overlays : le bloc tchat affiche alors les messages de toutes tes plateformes, avec leur icône.
+- 🇬🇧 **YouTube, TikTok, Kick… chat in the same overlay**: with Social Stream Ninja (free software that gathers all your chats), paste its session ID in the overlay settings: the chat block then shows messages from all your platforms, with their icon.
 - 🇫🇷 **Annonces de fin de tour plus courtes** : en essais et en qualif, l'ingé ne détaille plus les 3 secteurs. Il dit l'écart et seulement le secteur qui compte (« 9 dixièmes plus lent que ton record, surtout au secteur 2 »). En course, la comparaison avec la voiture devant ou derrière tient en une phrase (« Sur la voiture devant, tu perds 3 dixièmes au tour, surtout au secteur 2 »). Le détail reste à l'écran.
 - 🇬🇧 **Shorter end-of-lap calls**: in practice and qualifying, the engineer no longer goes through all 3 sectors, just the gap and the sector that matters ("9 tenths slower than your best, mostly in sector 2"). In the race, the comparison with the car ahead or behind is one sentence. The details stay on screen.
 - 🇫🇷 **Estelle, Paul et le pack de voix, moins gourmands** : une phrase déjà dite est gardée sur le disque et n'est plus recalculée (« Hypercar dans tes roues », drapeaux, sorties des stands…). Dans les journaux des joueurs, 1 phrase sur 4 à 1 sur 3 revient à l'identique : autant de calcul en moins pendant que tu roules. Les plus fréquentes sont même préparées au lancement d'Apex, avant que tu roules.

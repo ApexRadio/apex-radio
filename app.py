@@ -979,7 +979,7 @@ def loop(state: State, demo: bool) -> None:
                 state.workshop.set_mode("Course")
                 # parti en course avec le setup de qualif (course du 02/12 à Road Atlanta) : on prévient une fois
                 try:
-                    cur = state.workshop.state(snap.track).get("current") or ""
+                    cur = state.workshop.loaded_name(snap.track)
                     key = (snap.track, cur)
                     if "qualif" in cur.lower() and getattr(state, "qualif_warned", None) != key:
                         state.qualif_warned = key

@@ -360,6 +360,18 @@ class Traffic:
         # par voiture (2 min), et au moins 30 s entre deux « ils sont là ».
         said_close = self.__dict__.setdefault("said_close", {})
         close = [x for x in close if now - said_close.get(x[1]["id"], -999) > self.CLOSE_AGAIN]
+        # 01/01 (journal d'un joueur, Le Mans 90 min, loin derrière après une roue perdue) : « Il est dans tes roues,
+        # laisse-le passer » 29 fois : les voitures qui lui avaient déjà pris un tour restaient derrière lui et
+        # repassaient sous les 60 m. Une seule fois par voiture et par tour de retard, et pas plus d'une fois par minute.
+        said_lap = self.__dict__.setdefault("said_lap", set())
+        keep = []
+        for x in close:
+            if x[2]:
+                k = (x[1]["id"], round((x[1].get("laps") or 0) - (my_laps or 0)))
+                if k in said_lap or now - getattr(self, "lap_close_last", -999) < 60:
+                    continue
+            keep.append(x)
+        close = keep
         if close and now - getattr(self, "close_last", -999) > self.CLOSE_EVERY and not cands:
             gap, c, lapping = min(close, key=lambda x: x[0])
             for o in [x[1] for x in close if x[1]["c"] == c["c"]] + [c]:
@@ -369,6 +381,8 @@ class Traffic:
             n = 1 if lapping else max(1, tight.get(c["c"], 1))
             name = class_name(c.get("cls", ""))
             if lapping:
+                said_lap.add((c["id"], round((c.get("laps") or 0) - (my_laps or 0))))
+                self.lap_close_last = now
                 msg = L_("Il est dans tes roues, laisse-le passer.", "He's right behind you, let him through.")
             elif n > 1:
                 msg = L_(f"Les {n} {name} sont là, garde ta ligne.", f"The {n} {name} cars are here, hold your line.")

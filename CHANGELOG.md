@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Arrêt au stand** : la quantité annoncée au « box box » reste le minimum à l'entrée des stands (l'énergie pouvait baisser de 63 % à 55 %).
+- 🇬🇧 **Pit stop**: the amount called at "box box" stays the minimum at pit entry (energy could drop from 63% to 55%).
+- 🇫🇷 **« Il est dans tes roues »** : une seule fois par voiture qui te prend un tour (il pouvait le redire sans arrêt quand tu es loin derrière).
+- 🇬🇧 **"He's right behind you"**: once per car lapping you (it could repeat endlessly when you're far behind).
 - 🇫🇷 **ACC, essence de l'écran des stands** : ACC ne laisse pas Apex régler l'arrêt, mais il dit ce que tu as réglé. À l'approche de l'arrêt, si l'essence de ton écran des stands est loin de ce qu'il faut, l'ingé te le dit (« l'essence est à 20 litres : il en faut 34 »).
 - 🇬🇧 **ACC, pit screen fuel**: ACC doesn't let Apex set the stop, but it tells what you set. Before the stop, if the fuel on your pit screen is far from what you need, the engineer tells you ("20 litres set: you need 34").
 - 🇫🇷 **rFactor 2** : Apex regarde (sans rien changer) si le jeu donne son menu des stands comme LMU, et l'écrit dans le journal. Si c'est le cas, on pourra le régler à la voix comme sur LMU.

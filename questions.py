@@ -1809,7 +1809,7 @@ ENG = None  # pour répéter le dernier message
 
 COMMANDS = [
     (
-        r"\bsilence\b|tais toi|taise|chut\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
+        r"\bsilence\b|tais toi|taise|te taire|chut\b|moins de message|arrete de parler|mode calme|plus que l urgent|be quiet|shut up|quiet mode|less talk|only urgent",
         "quiet",
     ),
     (

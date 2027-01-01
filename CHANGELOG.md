@@ -1,6 +1,10 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Coéquipier et rivaux** : note un pilote « coéquipier » ou « rival » (« note le pilote devant comme rival », ou ⚙️ Réglages → Pilotes notés). En course, l'ingé te dit quand il rentre au stand et quand il gagne ou perd une place ; demande « où est mon coéquipier ? » / « où sont mes rivaux ? » pour sa place et l'écart (pilotes de ta catégorie).
+- 🇬🇧 **Teammate and rivals**: mark a driver as "teammate" or "rival" ("mark the driver ahead as rival", or ⚙️ Settings → Marked drivers). In the race, the engineer tells you when he pits and when he gains or loses a place; ask "where is my teammate?" / "where are my rivals?" for his place and gap (drivers in your class).
+- 🇫🇷 **Meilleur tour en course** : « Meilleur tour pour Dupont, 1 minute 46,2 », dans ta catégorie, au plus une fois toutes les 2 minutes. Coupé par défaut : ⚙️ Réglages → Conseils, « Meilleur tour en course ».
+- 🇬🇧 **Fastest lap in the race**: "Fastest lap for Dupont, 1:46.2", in your class, at most once every 2 minutes. Off by default: ⚙️ Settings → Advice, "Fastest lap in the race".
 - 🇫🇷 **Arrêt au stand** : la quantité annoncée au « box box » reste le minimum à l'entrée des stands (l'énergie pouvait baisser de 63 % à 55 %).
 - 🇬🇧 **Pit stop**: the amount called at "box box" stays the minimum at pit entry (energy could drop from 63% to 55%).
 - 🇫🇷 **« Il est dans tes roues »** : une seule fois par voiture qui te prend un tour (il pouvait le redire sans arrêt quand tu es loin derrière).

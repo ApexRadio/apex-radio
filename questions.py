@@ -2881,6 +2881,11 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     r = PILOTES.reponse(t, s, _wanted_place(t))  # « note ce pilote dangereux », « oublie ce pilote »…
     if r:
         return r
+    from suivi import SUIVI
+
+    r = SUIVI.reponse(t, s)  # « où est mon coéquipier ? », « où sont mes rivaux ? » (01/01)
+    if r:
+        return r
     if s.on_track and re.search(REJOIN_RX, t) and re.search(HYPOTHETICAL_RX, t):
         return rejoin(s, p)  # « si je rentre maintenant, je ressors où / dans le trafic ? » : avant le trafic et les ordres
     if TRAFFIC_INFO and re.search(r"\b(trafic|traffic|bouchon)\b", t):

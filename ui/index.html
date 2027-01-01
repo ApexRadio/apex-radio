@@ -594,6 +594,7 @@
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Changes how the engineer talks, not how much: in the race, the radio sticks to what matters. Numbers, alerts and the spotter stay the same.">Change la façon de parler, pas la quantité : en course, la radio reste à l'essentiel. Les chiffres, les alertes et le spotter ne changent pas.</div>
       <div class="setrow"><label for="cs_setup" data-en="Setup advice (what to change in the garage)">Conseils setup (ce qu'il faut changer au garage)</label><div class="setctl"><input type="checkbox" id="cs_setup"></div></div>
       <div class="setrow"><label for="cs_course" data-en="Race advice (pace, undercut, rivals' stops)">Conseils course (rythme, undercut, arrêts des rivaux)</label><div class="setctl"><input type="checkbox" id="cs_course"></div></div>
+      <div class="setrow"><label for="cs_meilleur" data-en="Fastest lap in the race (driver's name, in your class)">Meilleur tour en course (nom du pilote, dans ta catégorie)</label><div class="setctl"><input type="checkbox" id="cs_meilleur"></div></div>
       <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="Driving coach: in practice and quali. By voice: « turn off driving tips », « turn on driving tips in races too », « turn off the setup advice », « turn on race advice »… The spotter, flags, penalties, fuel and pit stops are never cut.">Coach de pilotage : en essais et qualif. À la voix : « coupe les conseils de pilotage », « active les conseils de pilotage aussi en course », « coupe les conseils setup », « active les conseils de course »… Le spotter, les drapeaux, les pénalités, l'essence et les arrêts ne sont jamais coupés.</div>
       <div hidden class="setrow"><label for="brakebeep" data-en="Beep at your braking point (practice)">Bip à ton point de freinage (essais)</label><div class="setctl"><input type="checkbox" id="brakebeep"></div></div>
       <div hidden class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In practice only: a short beep where you started braking on your best lap, corner by corner, to find your marks.">En essais seulement : un petit bip là où tu commençais à freiner sur ton meilleur tour, virage par virage, pour trouver tes repères.</div>
@@ -613,9 +614,9 @@
       <div hidden><button id="lmulaunch2" data-en="▶ LAUNCH LE MANS ULTIMATE">▶ LANCER LE MANS ULTIMATE</button><div class="setrow"><label for="coaching" data-en="Driving tips on track">Conseils de pilotage en piste</label><div class="setctl"><input type="checkbox" id="coaching"></div></div><div class="setrow"><label for="coachrace" data-en="Corner time loss also in races">Temps perdu par virage aussi en course</label><div class="setctl"><input type="checkbox" id="coachrace"></div></div></div>
     </section>
     <section class="setsec" id="pilsec"><h2>👥 <span data-en="Marked drivers">Pilotes notés</span></h2>
-      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In the race, tell the engineer « mark this driver as dangerous » (or « clean »): the one who just hit you, otherwise the closest car, or « the driver ahead » / « behind ». He warns you when you meet him again, in this race or another.">En course, dis à l'ingé « note ce pilote dangereux » (ou « propre ») : celui qui vient de te toucher, sinon la voiture la plus proche, ou « le pilote devant » / « derrière ». Il te prévient quand tu le recroises, dans cette course ou une autre.</div>
+      <div class="sub" style="font-size:13px;font-family:inherit;letter-spacing:0" data-en="In the race, tell the engineer « mark this driver as dangerous » (or « clean »): the one who just hit you, otherwise the closest car, or « the driver ahead » / « behind ». He warns you when you meet him again, in this race or another. Mark a « teammate » or a « rival » too: the engineer keeps you posted on them (pit stops, places), and answers « where is my teammate? ».">En course, dis à l'ingé « note ce pilote dangereux » (ou « propre ») : celui qui vient de te toucher, sinon la voiture la plus proche, ou « le pilote devant » / « derrière ». Il te prévient quand tu le recroises, dans cette course ou une autre. Note aussi un « coéquipier » ou un « rival » : l'ingé te tient au courant d'eux (arrêts, places), et répond à « où est mon coéquipier ? ».</div>
       <div id="pillist" style="display:flex;flex-direction:column;gap:6px"></div>
-      <div class="setrow"><input id="pilnom" maxlength="60" spellcheck="false" autocomplete="off" placeholder="Nom du pilote, comme dans le jeu" data-en-placeholder="Driver name, as in the game" aria-label="Nom du pilote" data-en-aria="Driver name" style="flex:1;min-width:0;max-width:none;margin-right:8px"><div class="setctl" style="gap:6px"><select id="pilnote" aria-label="Note" style="max-width:none;padding:2px 4px"><option value="dangereux" data-en="Dangerous">Dangereux</option><option value="propre" data-en="Clean">Propre</option></select><button id="piladd" class="pill" data-en="Add">Ajouter</button></div></div>
+      <div class="setrow"><input id="pilnom" maxlength="60" spellcheck="false" autocomplete="off" placeholder="Nom du pilote, comme dans le jeu" data-en-placeholder="Driver name, as in the game" aria-label="Nom du pilote" data-en-aria="Driver name" style="flex:1;min-width:0;max-width:none;margin-right:8px"><div class="setctl" style="gap:6px"><select id="pilnote" aria-label="Note" style="max-width:none;padding:2px 4px"><option value="dangereux" data-en="Dangerous">Dangereux</option><option value="propre" data-en="Clean">Propre</option><option value="coequipier" data-en="Teammate">Coéquipier</option><option value="rival" data-en="Rival">Rival</option></select><button id="piladd" class="pill" data-en="Add">Ajouter</button></div></div>
     </section>
     <section class="setsec"><h2>🎮 <span data-en="Wheel &amp; game">Volant et jeu</span></h2>
       <div class="setrow"><span data-en="Radio button">Bouton radio</span><div class="setctl"><span id="pttbtn2" style="color:var(--accent)">–</span></div></div>
@@ -1072,6 +1073,7 @@ function render(d) {
   if (document.activeElement !== $("coaching")) $("coaching").checked = d.coaching !== false;
   if (document.activeElement !== $("cs_setup")) $("cs_setup").checked = d.conseils_setup !== false;
   if (document.activeElement !== $("cs_course")) $("cs_course").checked = d.conseils_course !== false;
+  if (document.activeElement !== $("cs_meilleur")) $("cs_meilleur").checked = d.meilleur_tour === true;
   if (document.activeElement !== $("coachrace")) $("coachrace").checked = d.coach_race !== false;
   if (d.encourage && document.activeElement !== $("encourage")) $("encourage").value = d.encourage;
   if (d.annonces) paintAnnonces(d.annonces);
@@ -1417,7 +1419,7 @@ function pilShow(list) {
     box.appendChild(e);
     return;
   }
-  const names = { dangereux: T("Dangereux", "Dangerous"), propre: T("Propre", "Clean") };
+  const names = { dangereux: T("Dangereux", "Dangerous"), propre: T("Propre", "Clean"), coequipier: T("Coéquipier", "Teammate"), rival: T("Rival", "Rival") };
   list.forEach(p => {
     const row = document.createElement("div"); row.className = "setrow";
     const who = document.createElement("span");
@@ -1566,6 +1568,10 @@ $("talk").onchange = e => {
 };
 ["encourage", ...AN_IDS].forEach(id => $(id).addEventListener("change", paintTalk));
 
+$("cs_meilleur").onchange = e => {
+  fetch("/api/reglage", { method: "POST", body: JSON.stringify({ key: "meilleur_tour", on: e.target.checked }) });
+  e.target.blur();
+};
 ["setup", "course"].forEach(k => $("cs_" + k).onchange = e => {
   fetch("/api/reglage", { method: "POST", body: JSON.stringify({ key: "conseils_" + k, on: e.target.checked }) });
   e.target.blur();

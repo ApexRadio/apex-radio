@@ -27,7 +27,12 @@ try:
 except Exception:  # tests hors appli
     DATA = Path(".")
 
-NOTES = {"dangereux", "propre"}  # (un ensemble : deux textes entre parenthèses passeraient pour une paire français / anglais)
+NOTES = {
+    "dangereux",
+    "propre",
+    "coequipier",
+    "rival",
+}  # (un ensemble : deux textes entre parenthèses passeraient pour une paire français / anglais)
 MAX = 500  # pilotes gardés : au-delà, les plus anciens partent
 
 
@@ -53,17 +58,21 @@ def _wrap(x: float) -> float:
     return (x + 0.5) % 1.0 - 0.5
 
 
+SUIVIS = {"coequipier", "rival"}  # 01/01 : pilotes suivis (joueur AMS2) : l'ingé te tient au courant d'eux (suivi.py)
+
 # phrases (déjà en minuscules, sans accents ni ponctuation : questions._norm)
 _DANGER = (
     r"dangereu\w*|agressi\w*|kamikaze\w*|bourrin\w*|fou|folle|dingue|cingle\w*|sale|crade|pas propre|pas net|pas fiable"
     r"|a eviter|dangerous|reckless|aggressive|dirty|crazy|divebomb\w*|dive bomb\w*|wrecker"
 )
 _PROPRE = r"propre|reglo|fair|fair play|respectueu\w*|clean|respectful"
+_EQUIPE = r"coequipier\w*|equipier\w*|teammate\w*|team mate\w*"
+_RIVAL = r"rival|rivale|rivaux|rivales|rivals?"
 _QUI = r"pilote|gars|mec|type|lui|il|elle|celui|driver|guy|dude|him|he|she"
 _OU = r"devant|derriere|ahead|behind|in front"
 _NOTER = r"note|notes|noter|notez|retiens|retenir|marque|marquer|memorise|memoriser|enregistre|mark|remember|flag|tag"
-NOTE_RX = rf"\b({_NOTER})\b.{{0,40}}\b({_DANGER}|{_PROPRE})\b"
-EST_RX = rf"\b({_QUI}|(voiture|car) ({_OU}))\b.{{0,30}}\b(est|c est|is|s)\b.{{0,20}}\b({_DANGER}|{_PROPRE})\b"
+NOTE_RX = rf"\b({_NOTER})\b.{{0,40}}\b({_DANGER}|{_PROPRE}|{_EQUIPE}|{_RIVAL})\b"
+EST_RX = rf"\b({_QUI}|(voiture|car) ({_OU}))\b.{{0,30}}\b(est|c est|is|s)\b.{{0,20}}\b({_DANGER}|{_PROPRE}|{_EQUIPE}|{_RIVAL})\b"
 COURT_RX = rf"^\s*(pilote|driver)\s+({_DANGER}|{_PROPRE})\s*$|^\s*({_DANGER}|{_PROPRE})\s+(pilote|driver)\s*$"
 QUESTION_RX = (
     r"\b(est ce que|est ce qu|est il|est elle|tu crois|tu penses|j ai note|tu as note|is he|is she|is this|is that|do you think"
@@ -288,7 +297,7 @@ class Memoire:
         for gap, c in autour:
             k = cle(c.get("name"))
             e = self.data.get(k)
-            if not e:
+            if not e or e.get("note") in SUIVIS:
                 continue
             st = self.seen.setdefault(k, {"n": 0, "far": True, "vu": True})
             a = abs(gap)
@@ -340,6 +349,10 @@ class Memoire:
     def suffixe(self, car) -> str:
         """« C'est qui devant ? » : ce que tu as noté sur lui, à ajouter à la réponse."""
         n = self.note_of((car or {}).get("name"))
+        if n == "coequipier":
+            return L(" C'est ton coéquipier.", " That's your teammate.")
+        if n == "rival":
+            return L(" C'est ton rival.", " That's your rival.")
         if n == "dangereux":
             return L(" Tu l'as noté dangereux.", " You marked him as dangerous.")
         if n == "propre":
@@ -442,6 +455,10 @@ class Memoire:
         question = bool(re.search(QUESTION_RX, t))
         noter = re.search(NOTE_RX, t) or re.search(COURT_RX, t) or re.search(EST_RX, t)
         if noter and not question:
+            if re.search(rf"\b({_EQUIPE})\b", t):
+                return self._noter(t, s, "coequipier", place)
+            if re.search(rf"\b({_RIVAL})\b", t):
+                return self._noter(t, s, "rival", place)
             danger = re.search(rf"\b({_DANGER})\b", t) and not re.search(NEGATION_RX, t)
             return self._noter(t, s, "dangereux" if danger else "propre", place)
         if re.search(INFO_RX, t) or (question and noter):
@@ -462,6 +479,10 @@ class Memoire:
         self.last = (time.monotonic(), suivant, note, autres)
         self.set(suivant, note, s)
         dit = _dit(suivant) or L("ce pilote", "that driver")
+        if note == "coequipier":
+            return L(f"Corrigé : {dit}, ton coéquipier.", f"Fixed: {dit}, your teammate.")
+        if note == "rival":
+            return L(f"Corrigé : {dit}, ton rival.", f"Fixed: {dit}, your rival.")
         if note == "dangereux":
             return L(f"Corrigé : {dit}, pilote dangereux.", f"Fixed: {dit}, dangerous driver.")
         return L(f"Corrigé : {dit}, pilote propre.", f"Fixed: {dit}, clean driver.")
@@ -489,6 +510,17 @@ class Memoire:
         self._sync(s)
         self.seen[cle(c["name"])] = {"n": 1, "far": False, "vu": True}  # il est à côté : pas de rappel tout de suite
         nom = _dit(c["name"])
+        if note == "coequipier":
+            q = nom or L("ce pilote", "that driver")
+            return L(
+                f"C'est noté : {q}, ton coéquipier. Je te tiens au courant de lui.",
+                f"Noted: {q}, your teammate. I'll keep you posted on him.",
+            )
+        if note == "rival":
+            q = nom or L("ce pilote", "that driver")
+            return L(
+                f"C'est noté : {q}, ton rival. Je te tiens au courant de lui.", f"Noted: {q}, your rival. I'll keep you posted on him."
+            )
         if note == "dangereux" and nom:
             return L(
                 f"C'est noté : {nom}, pilote dangereux. Je te préviendrai quand tu le recroiseras.",
@@ -524,6 +556,10 @@ class Memoire:
             return L("Je ne vois personne près de toi. Précise devant ou derrière.", "I can't see anyone near you. Say ahead or behind.")
         nom = _dit(c["name"]) or str(c["name"])
         n = self.note_of(c["name"])
+        if n == "coequipier":
+            return L(f"{nom} : c'est ton coéquipier.", f"{nom}: that's your teammate.")
+        if n == "rival":
+            return L(f"{nom} : c'est ton rival.", f"{nom}: that's your rival.")
         if n == "dangereux":
             return L(f"{nom} : tu l'as noté dangereux.", f"{nom}: you marked him as dangerous.")
         if n == "propre":
@@ -539,7 +575,7 @@ class Memoire:
             if n == 1
             else L(f"Tu as noté {n} pilotes.", f"You've marked {n} drivers.")
         ]
-        here = {"dangereux": [], "propre": []}
+        here = {n: [] for n in NOTES}
         for c in getattr(s, "cars", None) or []:
             note = None if c.get("me") else self.note_of(c.get("name"))
             nom = (_dit(c.get("name")) or str(c.get("name"))) if note else ""

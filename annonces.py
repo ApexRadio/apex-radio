@@ -22,6 +22,8 @@ DEFAULT = {
     "spotter_son": "voix",
     # 29/12 : conseils de course (rythme, undercut, arrêts des rivaux) ; coupés, Apex répond toujours aux questions
     "conseils_course": True,
+    # 01/01 (joueur AMS2) : « Meilleur tour pour Dupont, 1:46.2 » en course ; coupé par défaut (Laurent), chacun l'active
+    "meilleur_tour": False,
 }
 
 CFG: dict = {}

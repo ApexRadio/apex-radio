@@ -1,6 +1,14 @@
 # Apex Radio — historique des versions / changelog
 
 ## 1.6.0
+- 🇫🇷 **Kart Racing Pro (bêta)** : nouveau jeu, demandé par un joueur. Apex installe tout seul son petit plugin dans le dossier « plugins » du jeu (relance le jeu la première fois) : chronos, écarts, places, spotter, essence, annonces de course. Pas de pneus ni de dégâts (le jeu ne les donne pas). Premiers essais à faire.
+- 🇬🇧 **Kart Racing Pro (beta)**: new game, requested by a player. Apex installs its small plugin in the game's "plugins" folder by itself (restart the game the first time): lap times, gaps, places, spotter, fuel, race calls. No tyres or damage (the game doesn't provide them). First tests to do.
+- 🇫🇷 **L'énergie en tours** : l'ingé dit « énergie à 63 %, de quoi faire 6 tours » (box box, plan, menu des stands). Tu peux aussi commander en tours : « mets de quoi faire 8 tours », « 8 tours d'énergie », et demander « combien d'énergie pour 8 tours ? ».
+- 🇬🇧 **Energy in laps**: the engineer says "energy to 63 %, enough for 6 laps" (box box, plan, pit menu). You can also order in laps: "put enough for 8 laps", "8 laps of energy", and ask "how much energy for 8 laps?".
+- 🇫🇷 **Coéquipier et rivaux** : note un pilote « coéquipier » ou « rival » (« note le pilote devant comme rival », ou ⚙️ Réglages → Pilotes notés). En course, l'ingé te dit quand il rentre au stand et quand il gagne ou perd une place ; demande « où est mon coéquipier ? » / « où sont mes rivaux ? » pour sa place et l'écart (pilotes de ta catégorie).
+- 🇬🇧 **Teammate and rivals**: mark a driver as "teammate" or "rival" ("mark the driver ahead as rival", or ⚙️ Settings → Marked drivers). In the race, the engineer tells you when he pits and when he gains or loses a place; ask "where is my teammate?" / "where are my rivals?" for his place and gap (drivers in your class).
+- 🇫🇷 **Meilleur tour en course** : « Meilleur tour pour Dupont, 1 minute 46,2 », dans ta catégorie, au plus une fois toutes les 2 minutes. Coupé par défaut : ⚙️ Réglages → Conseils, « Meilleur tour en course ».
+- 🇬🇧 **Fastest lap in the race**: "Fastest lap for Dupont, 1:46.2", in your class, at most once every 2 minutes. Off by default: ⚙️ Settings → Advice, "Fastest lap in the race".
 - 🇫🇷 **Arrêt au stand** : la quantité annoncée au « box box » reste le minimum à l'entrée des stands (l'énergie pouvait baisser de 63 % à 55 %).
 - 🇬🇧 **Pit stop**: the amount called at "box box" stays the minimum at pit entry (energy could drop from 63% to 55%).
 - 🇫🇷 **« Il est dans tes roues »** : une seule fois par voiture qui te prend un tour (il pouvait le redire sans arrêt quand tu es loin derrière).

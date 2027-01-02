@@ -27,6 +27,26 @@ BOX_RESERVE = 0.2  # réserve gardée en arrivant au stand : on roule jusqu'au d
 GO_SAVE = 0.06  # économie jusqu'à 6 % de la conso : on vise un arrêt de moins (un arrêt coûte ~30 s, et le plan se recalcule)
 
 
+def energy_laps(level: float | None, per_lap: float | None) -> int | None:
+    """Tours qu'on fait avec ce niveau d'énergie (0..1), à la conso moyenne. 01/01 (joueur LMU) : « parler en tours
+    c'est plus parlant » : « énergie à 63 %, de quoi faire 6 tours »."""
+    if not level or not per_lap or per_lap <= 0:
+        return None
+    n = int(level / per_lap + 1e-6)
+    return n if n >= 1 else None
+
+
+def energy_txt(level: float, per_lap: float | None) -> str:
+    """« énergie à 63 %, de quoi faire 6 tours » (sans les tours si la conso n'est pas encore connue)."""
+    v = round(level * 100)
+    n = energy_laps(level, per_lap)
+    if n is None:
+        return L(f"énergie à {v} %", f"energy to {v} %")
+    if n == 1:
+        return L(f"énergie à {v} %, de quoi faire 1 tour", f"energy to {v} %, enough for 1 lap")
+    return L(f"énergie à {v} %, de quoi faire {n} tours", f"energy to {v} %, enough for {n} laps")
+
+
 def save_txt(x: float) -> str:
     """Économie par tour à dire : arrondie AU-DESSUS au 0,05 près (13/12 : 0,148 L était dit « 0,1 litre »)."""
     v = max(0.05, math.ceil(x * 20 - 1e-9) / 20)
@@ -666,7 +686,7 @@ class Engineer:
             n = round(p.fuel_to_add)
             parts.append(L(f"{n} litre{'s' if n > 1 else ''}", f"{n} litre{'s' if n != 1 else ''} of fuel"))
         if p.energy_target is not None:
-            parts.append(L(f"énergie à {p.energy_target * 100:.0f} %", f"energy to {p.energy_target * 100:.0f} %"))
+            parts.append(energy_txt(p.energy_target, p.energy_per_lap))
         if p.tyre_compound == "pluie":
             parts.append(L("pneus pluie", "wet tyres"))
         elif p.tyre_compound == "slicks":

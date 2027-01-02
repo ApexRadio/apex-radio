@@ -70,6 +70,7 @@ import discordrpc
 import evenements
 import obsclips
 import pilotes
+import suivi
 from pitmenu import PitCrew
 from radio import save_config
 from radio import Radio
@@ -567,6 +568,13 @@ def loop(state: State, demo: bool) -> None:
                     "Copy, no more race advice. I still answer your questions.",
                 )
             )
+        elif key == "meilleur_tour":
+            ann["meilleur_tour"] = bool(val)
+            out = (
+                L("C'est noté, je t'annonce les meilleurs tours en course.", "Copy, I'll call fastest laps in the race.")
+                if val
+                else L("C'est noté, plus d'annonce de meilleur tour.", "Copy, no more fastest lap calls.")
+            )
         elif key == "spotter":
             sp = getattr(state, "spotter", None)
             if sp is None:
@@ -913,6 +921,10 @@ def loop(state: State, demo: bool) -> None:
             inc.update(snap)
             traffic.update(snap, plan, say)
             pilotes.PILOTES.update(snap, say)  # pilotes notés : « attention, Dupont juste derrière »
+            try:
+                suivi.SUIVI.update(snap, say)  # meilleur tour en course, coéquipier et rivaux (01/01)
+            except Exception:
+                traceback.print_exc()
             beh.game = getattr(snap, "game", "lmu")
             if snap.on_track and snap.track:
                 bkey = (beh.game, snap.track, snap.car)
@@ -1024,6 +1036,7 @@ def loop(state: State, demo: bool) -> None:
                 "coaching": state.radio.cfg.get("coaching", True),
                 "conseils_setup": not _bh_mod.FIXED,  # 29/12 : les trois catégories de conseils (aussi à la voix)
                 "conseils_course": bool(annonces.get("conseils_course", True)),
+                "meilleur_tour": bool(annonces.get("meilleur_tour", False)),
                 "coach_race": state.radio.cfg.get("coach_race", False),
                 "brake_beep": bool(state.radio.cfg.get("brake_beep")),
                 "pilotes_rev": pilotes.PILOTES.rev,  # la liste des pilotes notés a changé : la page la recharge
@@ -1611,7 +1624,7 @@ def make_handler(state: State):
 
                 n = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(n) or b"{}")
-                if req.get("key") in {"conseils_setup", "conseils_course"} and reglagesvoix.APPLY is not None:
+                if req.get("key") in {"conseils_setup", "conseils_course", "meilleur_tour"} and reglagesvoix.APPLY is not None:
                     reglagesvoix.APPLY(req["key"], bool(req.get("on")))
             elif self.path == "/api/coaching":
                 n = int(self.headers.get("Content-Length") or 0)
@@ -2350,6 +2363,7 @@ R3E_STEAM_ID = 211500  # RaceRoom Racing Experience
 ACC_STEAM_ID = 805550  # Assetto Corsa Competizione
 RF2_STEAM_ID = 365960  # rFactor 2
 AC1_STEAM_ID = 244210  # Assetto Corsa
+KRP_STEAM_ID = 415600  # Kart Racing Pro
 GAME_NAMES = {
     "lmu": "Le Mans Ultimate",
     "acevo": "Assetto Corsa EVO",
@@ -2359,6 +2373,7 @@ GAME_NAMES = {
     "rf2": "rFactor 2",
     "ac1": "Assetto Corsa",
     "iracing": "iRacing",
+    "krp": "Kart Racing Pro",
 }
 
 
@@ -2519,6 +2534,8 @@ def launch_lmu(mode: str = "ask", game: str = "lmu") -> bool:
         return launch_steam_game(AC1_STEAM_ID, "Assetto Corsa")
     if game == "iracing":
         return launch_iracing()
+    if game == "krp":
+        return launch_steam_game(KRP_STEAM_ID, "Kart Racing Pro")
     url = f"steam://rungameid/{LMU_STEAM_ID}"
     try:
         if sys.platform == "win32":

@@ -163,6 +163,10 @@ def why_strategy(s: Snapshot, p: Plan) -> str:
 
 
 def energy(s: Snapshot, p: Plan) -> str:
+    if re.search(r"^(combien|quelle quantite|how much)", LAST_TEXT) and re.search(_LAPS_FOR, LAST_TEXT):
+        r = _laps_amount(LAST_TEXT, s, p)  # « combien d'énergie pour 8 tours ? » (01/01)
+        if r:
+            return r
     if s.energy is None:
         return L(
             "Pas d'énergie virtuelle sur cette voiture, c'est l'essence qui compte.", "No virtual energy on this car, fuel is what counts."
@@ -282,7 +286,9 @@ def pit(s: Snapshot, p: Plan) -> str:
     if p.fuel_to_add is not None and p.energy_target is None:
         serv.append(L(f"{_f(p.fuel_to_add, 0)} litres", f"{_f(p.fuel_to_add, 0)} litres of fuel"))
     if p.energy_target is not None:
-        serv.append(L(f"énergie à {_f(p.energy_target * 100, 0)} %", f"energy to {_f(p.energy_target * 100, 0)} %"))
+        from strategy import energy_txt
+
+        serv.append(energy_txt(p.energy_target, p.energy_per_lap))
     if p.tyre_compound == "pluie":
         serv.append(L("pneus pluie", "wet tyres"))
     elif p.tyre_compound == "slicks":
@@ -2334,6 +2340,77 @@ def _fuel_target(t: str, s, p) -> tuple[float | None, str | None]:
     return max(0.0, base - less), None
 
 
+_LAPS_FOR = (
+    rf"\b(?:de quoi|pour|assez pour|enough for|for)(?: faire| tenir| rouler| finir| do| run)? {_NUM} (?:tours?|trs|laps?)\b"
+    rf"|\b{_NUM} (?:tours?|trs|laps?) (?:d |de |en |of )(?:energie|energy|essence|carburant|fuel|ve|ev|nrg)\b"
+)
+_LAPS_VERB = (
+    r"\b(mets|met|mettre|mettez|remets|remet|remettre|prevois|prevoir|prepare|regle|donne|rajoute|ajoute|faut|veux"
+    r"|voudrais|fais|put|give|set|fill|want|need)\b"
+)
+
+
+def _laps_amount(t: str, s, p) -> str | None:
+    """01/01 (joueur LMU) : « parler en tours c'est plus parlant » : « mets de quoi faire 8 tours », « 8 tours
+    d'énergie » : énergie (ou essence) pour ces tours au prochain arrêt, à la conso moyenne + une demi-tour de marge."""
+    m = re.search(_LAPS_FOR, t)
+    if not m or re.search(r"\b(dans|tous les|toutes les|au tour|every|in) \d", t):
+        return None
+    if not re.search(_LAPS_VERB, t) and not re.search(r"\b(energie|energy|essence|carburant|fuel|ve|ev|nrg)\b", t):
+        return None
+    ask = re.search(r"^(combien|quelle quantite|how much)", t)
+    if not ask and re.search(r"^(est ce|tu crois|on tient|je tiens|ca tient|how)", t):
+        return None
+    n = float(next(g for g in m.groups() if g).replace(",", "."))
+    if not 1 <= n <= 200:
+        return None
+    from strategy import MARGIN_LAPS, energy_txt
+
+    epl = getattr(p, "energy_per_lap", None) if p is not None else None
+    fpl = getattr(p, "fuel_per_lap", None) if p is not None else None
+    virt = s is not None and getattr(s, "energy", None) is not None
+    nl = int(n)
+    if ask:  # « combien d'énergie pour 8 tours ? » : la réponse, sans toucher au menu
+        if virt and epl:
+            v = f"{min(1.0, (n + MARGIN_LAPS) * epl) * 100:.0f}"
+            return L(f"Pour {nl} tours, il faut l'énergie à {v} %.", f"For {nl} laps, you need energy at {v} %.")
+        if not virt and fpl:
+            lt = f"{(n + MARGIN_LAPS) * fpl:.0f}"
+            return L(f"Pour {nl} tours, il faut {lt} litres.", f"For {nl} laps, you need {lt} litres.")
+        return None
+    if (virt and not epl) or (not virt and not fpl):
+        return L(
+            "Je n'ai pas encore ta consommation au tour : donne-moi un ou deux tours propres, ou dis-le en pourcentage ou en litres.",
+            "I don't have your consumption per lap yet: give me one or two clean laps, or say it in percent or litres.",
+        )
+    if AMOUNT_SET is None:
+        return L("Je ne peux pas changer le menu des stands pour l'instant.", "I can't change the pit menu right now.")
+    if virt:
+        energy = min(1.0, (n + MARGIN_LAPS) * epl)
+        cur = float(getattr(s, "energy", 0) or 0)
+        if energy <= cur + 0.005:
+            left = int(cur / epl + 1e-6)
+            return L(
+                f"Tu as déjà de quoi faire {left} tours en énergie, le stand n'en remet pas pour {nl} tours.",
+                f"You already have energy for {left} laps, the pit won't add any for {nl} laps.",
+            )
+        menu = AMOUNT_SET(None, energy)
+        et = energy_txt(energy, epl)
+        out = L(f"C'est noté, {et}, au prochain arrêt.", f"Copy, {et}, at the next stop.")
+    else:
+        cap = float(getattr(s, "fuel_capacity", 0) or 0) if s is not None else 0.0
+        litres = (n + MARGIN_LAPS) * fpl
+        if cap and litres > cap:
+            litres = cap
+        menu = AMOUNT_SET(litres, None)
+        lt = f"{litres:.0f}"
+        out = L(
+            f"C'est noté, {lt} litres dans le réservoir au prochain arrêt, de quoi faire {nl} tours.",
+            f"Copy, {lt} litres in the tank at the next stop, enough for {nl} laps.",
+        )
+    return out + (L(" Je corrige le menu des stands.", " Updating the pit menu.") if menu else "")
+
+
 def amount_command(t: str, s: Snapshot | None = None, p=None) -> str | None:
     """« mets l'énergie à 100 % » / « fais le plein » / « mets 40 litres » : quantité voulue au prochain arrêt."""
     if re.search(r"^(il faut|faut il|est ce qu|on doit|je dois|tu crois|ca vaut|combien|quel)", t):
@@ -2354,6 +2431,9 @@ def amount_command(t: str, s: Snapshot | None = None, p=None) -> str | None:
             f"Copy, {target:.0f} litres in the tank leaving the next stop.",
         )
         return out + (L(" Je corrige le menu des stands.", " Updating the pit menu.") if menu else "")
+    laps_order = _laps_amount(t, s, p)
+    if laps_order:
+        return laps_order
     # (le « % » disparaît dans le texte nettoyé : « énergie à 100 % » devient « energie a 100 »)
     m = (
         re.search(rf"\b(energie|energy|ve|ev|nrg|batterie)\b(?: virtuelle| virtual)?(?: a| at| to| sur| de)? {_NUM}\b", t)
@@ -2422,7 +2502,10 @@ def amount_command(t: str, s: Snapshot | None = None, p=None) -> str | None:
     if energy is not None and energy >= 0.995:
         out = L("C'est noté, on fait le plein au prochain arrêt.", "Copy, full tank at the next stop.")
     elif energy is not None:
-        out = L(f"C'est noté, énergie à {energy * 100:.0f} % au prochain arrêt.", f"Copy, energy to {energy * 100:.0f} % at the next stop.")
+        from strategy import energy_txt
+
+        et = energy_txt(energy, getattr(p, "energy_per_lap", None))
+        out = L(f"C'est noté, {et}, au prochain arrêt.", f"Copy, {et}, at the next stop.")
     else:
         out = L(
             f"C'est noté, on remplit jusqu'à {litres:.0f} litres au prochain arrêt.",
@@ -2914,6 +2997,11 @@ def answer(text: str, s: Snapshot, p: Plan) -> str:
     from pilotes import PILOTES
 
     r = PILOTES.reponse(t, s, _wanted_place(t))  # « note ce pilote dangereux », « oublie ce pilote »…
+    if r:
+        return r
+    from suivi import SUIVI
+
+    r = SUIVI.reponse(t, s)  # « où est mon coéquipier ? », « où sont mes rivaux ? » (01/01)
     if r:
         return r
     if s.on_track and re.search(REJOIN_RX, t) and re.search(HYPOTHETICAL_RX, t):
